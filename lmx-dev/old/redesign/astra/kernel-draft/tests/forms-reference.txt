@@ -1,0 +1,369 @@
+== else_block 57 175 9
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: i 0
+        if: i = 5
+            i := i + 1,
+        else:
+            i := i + 2,
+        return: i
+} else {
+== record_local 57 101 15
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_1: local
+        return: 1
+Frame_1 local;
+== cast_record_pointer 57 109 26
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: @Frame_1
+    run:
+        return: cast: (@Frame_1) e\cells[7]
+((Frame_1 *)e -> cells[7])== deref_target 58 100 14
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \ (f\p) := 3,
+        return: 1
+*(f -> p) = 3;== else_statements 57 175 6
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 0
+        if: x = 0
+            x := 1,
+        else:
+            x := 5,
+            x := x + 1,
+        return: x
+x = 5;== lmx_local 57 78 8
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        @lmx: p
+        return: 0
+Lmx * p;== lmx_field 61 62 13
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: parent
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: 0
+Lmx * parent;== tls_places 93 82 52
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+tls:
+    size_t: lmx_unattributed 0
+probe:
+    @Ctx: e
+    return: size_t
+    run:
+        return: c.lmx_unattributed
+static LMX_THREAD_LOCAL size_t lmx_unattributed = 0;== lmx_cast 57 85 22
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: @lmx
+    run:
+        return: cast: (@lmx) e\cells[0]
+((Lmx *)e -> cells[0])== else_three_statements 57 199 6
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 0
+        if: x = 0
+            x := 1,
+        else:
+            x := 5,
+            x := x + 1,
+            x := x * 2,
+        return: x
+x = 5;== actual_address_word 57 114 11
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: a 1
+        int: b 2
+        ext(a @b)
+        return: 0
+ext(a, &b);== else_declaration 57 172 10
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 0
+        if: x = 0
+            x := 1,
+        else:
+            int: y 2
+            x := y,
+        return: x
+int y = 2;== float_literal 57 86 9
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: (cast: (int) (2.5 * 4.0))
+2.5 * 4.0== float_literal_whole 57 84 15
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        double: z 0.0
+        return: 0
+double z = 0.0;== float_literal_single 57 84 15
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        float: s 0.0f
+        return: 0
+float s = 0.0f;== float_literal_digits 57 84 15
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        double: h 0.1
+        return: 0
+double h = 0.1;== float_literal_more_digits 57 100 31
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        double: n 0.30000000000000004
+        return: 0
+double n = 0.30000000000000004;== float_literal_single_digits 57 84 15
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        float: s 0.1f
+        return: 0
+float s = 0.1f;== pointer_zero_local 57 80 12
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        @int: p 0
+        return: 0
+int * p = 0;== char_local 57 82 12
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        char: c 'a'
+        return: 0
+char c = 97;== short_local 57 81 12
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        short: n 5
+        return: 0
+short n = 5;== uchar_local 57 83 22
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        uchar: u 200
+        return: 0
+unsigned char u = 200;== element_address 57 111 22
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        @int: base 0
+        @int: item @base[1]
+        return: 0
+int * item = &base[1];== door_assignment 57 86 17
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        c.counter := 5,
+        return: 0
+    counter = 5;
+== float_literal_exponent 57 105 36
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        double: big 18446744073709551616.0
+        return: 0
+double big = 1.8446744073709552e+19;== cast_void_pointer 57 79 23
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: @
+    run:
+        return: cast: (@) e\cells[3]
+((void *)e -> cells[3])== cast_void_pointer_pointer 57 81 24
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: @@
+    run:
+        return: cast: (@@) e\cells[3]
+((void **)e -> cells[3])== struct_lmx_forward 68 50 23
+struct: lmx
+    @lmx: parent
+    size_t: length 0
+    @@: storage 0
+probe:
+    return: int
+    run:
+        return: 0
+typedef struct Lmx Lmx;== struct_lmx_definition 68 50 73
+struct: lmx
+    @lmx: parent
+    size_t: length 0
+    @@: storage 0
+probe:
+    return: int
+    run:
+        return: 0
+struct Lmx {
+    Lmx * parent;
+    size_t length;
+    void ** storage;
+};== fnptr_two_params 103 62 49
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+fnptr: Bridge_1 (@Ctx: e; @Frame_1: args) int
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: 0
+typedef int (*Bridge_1)(Ctx * e, Frame_1 * args);== fnptr_local_cast_call 103 142 39
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+fnptr: Bridge_1 (@Ctx: e; @Frame_1: args) int
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_a
+        Bridge_1: p cast: (Bridge_1) e\cells[0]
+        return: p(e, @lm_a)
+Bridge_1 p = ((Bridge_1)e -> cells[0]);

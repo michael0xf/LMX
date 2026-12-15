@@ -1,0 +1,2 @@
+address :@db\sql\sqlite3\sqlite3_file db\sql\sqlite3\database_file_object(inputCharPtr1)
+hasAddress :int (address != 0)

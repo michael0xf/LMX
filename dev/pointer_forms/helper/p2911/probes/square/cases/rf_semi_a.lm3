@@ -1,0 +1,9 @@
+# rf_semi_a, 4 Dec 2026 (helper, Request CODER-HELPER-S3-SQUARE-20261204-S3): f(1;2) -- norm 466: one entry into f with 1 and 2.
+# Agreement with rf_semi_b = calls 1 and r 12.
+int: calls 0
+int: r 0
+fn: f (int: a; int: b) int
+    node\calls := node\calls + 1
+    node\r := a * 10 + b
+    return: a
+int: q f(1;2)

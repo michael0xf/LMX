@@ -1,0 +1,14 @@
+reference_ops:
+    T :lmx
+    @int: left right
+    required: left right
+    return: @
+    keep_left:
+        return: left
+
+references:
+    return: int
+    demo:
+        import: reference_ops
+        selected :@ (17 keep_left 99)
+        return: selected@

@@ -1,0 +1,105 @@
+C99Help_control_extra_nanomodbus:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "control_extra:nanomodbus"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/control_extra_nanomodbus.lmx"
+    methodGuide :[]char "help/control_extra_nanomodbus.md#method-capi_bce7824b23c58671"
+    Brief:
+        title :[]char "nanoMODBUS protocol"
+        summary :[]char "Modbus RTU/TCP client and server operations with application-supplied transport callbacks. CRC calculation is local and needs no serial port or socket."
+        operation :[]char "Compute the library wire-order CRC of the ASCII bytes 123456789."
+        nativeSymbol :[]char "nmbs_crc_calc"
+        cDeclaration :[]char "uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )"
+        nativeResult :[]char "uint16_t"
+        resultModel :[]char "uint16_t"
+        adapterResult :[]char "uint16_t"
+        version :[]char "snapshot 91d6782930ee"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "nanoMODBUS — протокол Modbus"
+            summary :[]char "Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. CRC вычисляется локально без последовательного порта или сокета."
+            operation :[]char "Вычисление CRC байтов 123456789 в порядке байтов, принятом библиотекой для передачи."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_bce7824b23c58671"
+        adapter :[]char "net\\modbus\\nmbs_crc_calc"
+        call :[]char "net\\modbus\\nmbs_crc_calc"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "data"
+            meaning :[]char "A readable nine-byte ASCII input buffer."
+            valueNotation :[]char "\"123456789\""
+        argument01:
+            name :[]char "length"
+            meaning :[]char "Input byte length, excluding a terminator."
+            valueNotation :[]char "9"
+        argument02:
+            name :[]char "arg"
+            meaning :[]char "Unused native user-data pointer."
+            valueNotation :[]char "0"
+    ---
+    Examples:
+        usage:
+            const: data :@uint8_t
+            length :uint32_t
+            arg :@
+            return: uint16_t
+            run:
+                return: net\modbus\nmbs_crc_calc(data length arg)
+    ---
+    Tests:
+        file :[]char "control_extra_nanomodbus.help.lm2"
+        entry :[]char "C99Help_control_extra_nanomodbus\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_control_extra_nanomodbus\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the library wire-order CRC of the ASCII bytes 123456789."
+        behavior:
+            const: data :@uint8_t
+            length :uint32_t
+            arg :@
+            return: int
+            check:
+                const: input00_00 :@uint8_t data
+                input00_01 :uint32_t length
+                input00_02 :@ arg
+                actual00 :uint16_t C99Help_control_extra_nanomodbus\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (14155)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nanomodbus/nanomodbus.c"
+            line :int 281
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Computes Modbus CRC 0x4B37, then swaps its two bytes before returning 0x374B (14155)."
+            sha256 :[]char "5037b93817a787136472e551e3e5fd749bd5249d76da42bfa3725a3fce03bceb"
+        upstream000:
+            url :[]char "https://github.com/debevv/nanoMODBUS"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/debevv/nanoMODBUS/commit/91d6782930ee263bc760f27b0cbc5b82773c5f0d"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://codeload.github.com/debevv/nanoMODBUS/tar.gz/91d6782930ee263bc760f27b0cbc5b82773c5f0d"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nanomodbus/nanomodbus.c"
+            line :int 281
+            kind :[]char "c_source"
+            symbol :[]char "nmbs_crc_calc"
+            sha256 :[]char "5037b93817a787136472e551e3e5fd749bd5249d76da42bfa3725a3fce03bceb"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-281"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-281"

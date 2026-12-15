@@ -1,0 +1,9 @@
+ShapeMismatch:
+    values :[]
+    useSingleton :int
+    return: @
+    run:
+        throws: copy(@(`?:`\throws)) copy(@(`:=`\throws))
+        []int: one := [9], two := [7 8]
+        values := (useSingleton ? one : two)
+        return: values

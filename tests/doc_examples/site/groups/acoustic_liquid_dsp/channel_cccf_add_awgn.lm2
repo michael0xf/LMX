@@ -1,0 +1,3 @@
+int:
+    observed := audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
+    matches := observed = expected

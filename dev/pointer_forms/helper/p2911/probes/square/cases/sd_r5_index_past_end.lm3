@@ -1,0 +1,16 @@
+# SD D5: the index 3 on a 3-element Array -- one past the end.
+(
+    Observed:
+        int: taken 0
+)
+sub: main () (
+    [3]int: v [7 8 9]
+    int: taken 0
+)
+    data\taken := v[3]
+main()
+int: taken main\data\taken
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\taken := taken
+observe()

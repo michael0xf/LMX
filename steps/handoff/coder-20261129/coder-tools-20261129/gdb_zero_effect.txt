@@ -1,0 +1,28 @@
+set pagination off
+set confirm off
+break lmx_graph_reach_array_place
+commands
+silent
+printf "EFFECT reach_array_place\n"
+continue
+end
+break lmx_graph_eval_value
+commands
+silent
+printf "EFFECT eval_value\n"
+continue
+end
+break lmx_graph_eval_fncall_value
+commands
+silent
+printf "EFFECT eval_fncall_value\n"
+continue
+end
+break lmx_graph_block_declaration
+commands
+silent
+printf "EFFECT block_declaration\n"
+continue
+end
+run
+quit

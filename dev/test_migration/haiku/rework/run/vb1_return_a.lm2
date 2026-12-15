@@ -1,0 +1,10 @@
+@: mix_case (
+    int: a
+    return: int
+    os_mix:
+        return: a
+    end: os_mix
+)
+int: r mix_case\os_mix(3)
+send: exit(exit_code: r; stdout: ""; stderr: "")
+return

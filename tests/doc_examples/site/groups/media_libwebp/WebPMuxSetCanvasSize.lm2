@@ -1,0 +1,6 @@
+ReadWebPMuxSetCanvasSize:
+    mux :@image\libwebp\WebPMux
+    int: width height
+    return: image\libwebp\WebPMuxError
+    run:
+        return: image\libwebp\WebPMuxSetCanvasSize(mux width height)

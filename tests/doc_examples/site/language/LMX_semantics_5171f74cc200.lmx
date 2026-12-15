@@ -1,0 +1,6 @@
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x

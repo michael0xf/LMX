@@ -1,0 +1,132 @@
+C99Help_nnabla_c_runtime_nnabla_c_runtime:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "nnabla_c_runtime:nnabla_c_runtime"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ml.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/nnabla_c_runtime_nnabla_c_runtime.lmx"
+    methodGuide :[]char "help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ba13fbc7a4db6d45"
+    Brief:
+        title :[]char "NNabla C Runtime: NNB format compatibility"
+        summary :[]char "Executes NNabla networks with explicit tensors and function contexts. The NNB format number is distinct from runtime version text and the operator API level."
+        operation :[]char "Read the binary-format version expected by the pinned runtime before admitting a serialized network."
+        nativeSymbol :[]char "rt_nnb_version"
+        cDeclaration :[]char "const int rt_nnb_version ( void )"
+        nativeResult :[]char "const int"
+        resultModel :[]char "const: int"
+        adapterResult :[]char "const: int"
+        version :[]char "v1.38.0 (release tag); shipped NNabla header 1.34.0.dev1; C runtime 1.2.0.dev1_c1; NNB 2–3; compiled API level 44"
+        license :[]char "Apache-2.0"
+        nativeAvailability :[]char "selected_cpu_symbol_observed"
+        upstreamNote00 :[]char "Use only selected-profile implemented operations for executable tests; a documented signature is not proof of an implemented native operation."
+        upstreamNote01 :[]char "The retained usage document swaps its NNB/C-source conversion headings. The command output.nnb is NNB; -O CSRC selects generated C source."
+        upstreamNote02 :[]char "Forced FLOAT/FIXED16/FIXED8 implementation selectors are marked unimplemented in the retained usage document."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "NNabla C Runtime — совместимость NNB"
+            summary :[]char "Исполнение сетей NNabla с явными тензорами и контекстами функций. Номер формата NNB, текстовая версия runtime и уровень API операторов — отдельные величины."
+            operation :[]char "Чтение ожидаемой версии бинарного формата перед приёмом сериализованной сети."
+            upstreamNote00 :[]char "Включайте в исполняемые тесты только операции, реализованные в выбранном профиле. Наличие сигнатуры в документации не подтверждает реализацию нативной операции."
+            upstreamNote01 :[]char "В имеющемся руководстве переставлены заголовки преобразований в NNB и исходный код C. Команда с output.nnb создаёт NNB; -O CSRC выбирает генерацию исходного кода C."
+            upstreamNote02 :[]char "Принудительный выбор реализаций FLOAT/FIXED16/FIXED8 отмечен в имеющемся руководстве как нереализованный."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        condition00 :[]char "This fixed expected value applies to the retained runtime snapshot, whose NN_BINARY_FORMAT_VERSION is 3; it is not a claim about future releases."
+    ---
+    Fixture:
+        entry :[]char "capi_ba13fbc7a4db6d45"
+        adapter :[]char "ml\\nnabla\\rt_nnb_version"
+        call :[]char "ml\\nnabla\\rt_nnb_version"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: const: int
+            run:
+                return: ml\nnabla\rt_nnb_version()
+    ---
+    Tests:
+        file :[]char "nnabla_c_runtime_nnabla_c_runtime.help.lm2"
+        entry :[]char "C99Help_nnabla_c_runtime_nnabla_c_runtime\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_nnabla_c_runtime_nnabla_c_runtime\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read the binary-format version expected by the pinned runtime before admitting a serialized network."
+        behavior:
+            return: int
+            check:
+                const: actual00 :int C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            line :int 320
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for rt_nnb_version."
+            sha256 :[]char "a81e6a014471d1b0a1808d30bce6ebe03e409a6a6c87d5e3ae2712c12eef0b20"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/runtime/runtime.c"
+            line :int 401
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns NN_BINARY_FORMAT_VERSION."
+            sha256 :[]char "fe480d1959a1c27b3e8ebb7b9dbe6dac66585ec7cab3d735e17f1a89f3080d33"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/network.h"
+            line :int 31
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The pinned binary-format constant is 3."
+            sha256 :[]char "aff1cdb2df3c9ceae8f206279f4c5d5ef33aa1434f0e8ac0d77a99e51f337a20"
+        local003:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/collection/nnabla_c_runtime_inference.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "9f9dac0674359639c6ca74487f8652593f29a32fb90673fd75686b3f29976541"
+        local004:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnabla_c_runtime/doc/USAGE.md"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "3aac346c1d7375e4fd9994b43cc19f92b75b887a0f290018d37436d2c382eb91"
+        local005:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnabla_c_runtime/PACKAGE_README.md"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "475c179a6539c08c03a1faa374219f0c7f53f457f7c571bd1ec264e932542126"
+        upstream000:
+            url :[]char "https://github.com/sony/nnabla-c-runtime"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://github.com/sony/nnabla-c-runtime/blob/master/doc/USAGE.md"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream002:
+            url :[]char "https://github.com/sony/nnabla-c-runtime/releases/tag/v1.38.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            url :[]char "https://codeload.github.com/sony/nnabla-c-runtime/tar.gz/8ca090d0ca3e1bf36beec897bde83872ff8f438d"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/compat/src/runtime/runtime.c"
+            line :int 238
+            kind :[]char "c_source"
+            symbol :[]char "rt_nnb_version"
+            sha256 :[]char "33af6535b19a2baa6c5e8a756d07f7d1a20b60d12e149fcf73661c88f61532b9"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-238"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-238"
+        nativeImplementation001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/runtime/runtime.c"
+            line :int 401
+            kind :[]char "c_source"
+            symbol :[]char "rt_nnb_version"
+            sha256 :[]char "fe480d1959a1c27b3e8ebb7b9dbe6dac66585ec7cab3d735e17f1a89f3080d33"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-401"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-401"

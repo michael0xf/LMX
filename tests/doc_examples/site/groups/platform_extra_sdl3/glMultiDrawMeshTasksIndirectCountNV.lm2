@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glMultiDrawMeshTasksIndirectCountNV(indirect drawcount maxdrawcount stride)
+    calls += 1

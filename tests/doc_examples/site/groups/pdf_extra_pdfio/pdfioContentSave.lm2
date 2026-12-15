@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool document\pdf\pdfio\pdfioContentSave(st)
+if: flag
+    matches += 1

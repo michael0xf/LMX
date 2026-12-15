@@ -1,0 +1,27 @@
+AdderPrototype:
+    saved :int 0
+    inputs:
+        x :int
+        return: int
+        add:
+            owner :@ parent()
+            return: x + owner\saved
+
+AdderFactory:
+    increment :int
+    return: @
+    create:
+        AdderPrototype\saved := increment
+        instance :@ (merge(@AdderPrototype, ()))
+        return: @(instance\inputs\add)
+
+ReturnedMethodProbe:
+    return: int
+    run:
+        @: plus5 := AdderFactory\create(5), plus9 := AdderFactory\create(9)
+        AdderPrototype\saved := 99
+        int:
+            saved := 1000
+            a := plus5(1)
+            b := plus9(1)
+        return: a * 100 + b

@@ -1,0 +1,6 @@
+include: "<stdlib.h>"
+fn: run () int
+    return: c.abs(-7)
+end: run
+send: exit(exit_code: run(); stdout: ""; stderr: "")
+return

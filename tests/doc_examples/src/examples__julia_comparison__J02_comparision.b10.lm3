@@ -1,0 +1,7 @@
+Example:
+    xs :@
+    int: lo hi
+    return: @
+    run:
+        throws: copy(@(slice\throws))
+        return: slice(xs lo hi)

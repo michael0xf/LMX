@@ -1,0 +1,3 @@
+double:
+    observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
+    difference := observed - reference

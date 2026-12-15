@@ -1,0 +1,9 @@
+Arithmetic:
+    T :lmx
+    T:
+        a
+        b
+        c
+    return: T
+    calculate:
+        return: a * b + c

@@ -1,0 +1,11 @@
+# R7_two_structures: same-named definitions of Structures are no variables: no refusal at the build
+# Form: Same: twice at the root
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Same:
+    int: v 1
+Same:
+    int: v 2
+Case:
+    int: seen 0
+    run:
+        data\seen := 42

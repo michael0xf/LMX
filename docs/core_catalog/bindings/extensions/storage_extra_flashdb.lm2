@@ -1,0 +1,52 @@
+include: "../db.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "<string.h>" "../../examples/more_data_flashdb_types.h"
+
+FlashdbNative:
+    Database:
+        lmxType :[]char "Database"
+        cType :[]char "struct fdb_kvdb"
+        cRole :[]char "any"
+        header :[]char "flashdb.h"
+        binding :[]char "native_alias"
+        component :[]char "storage_extra:flashdb"
+        target :[]char "LMX::flashdb"
+        source :[]char "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    StorageFileNameCall:
+        buffer :@[]char
+        capacity :size_t
+        sector :int
+        return: int
+        run:
+            return: c.snprintf(sys.storage(buffer), capacity, "example.fdb.%d", sector)
+    ---
+    StorageFileNameCallSignature :: StorageFileNameCall
+    storageFileName :@StorageFileNameCallSignature @(StorageFileNameCall\run)
+    FDB_KVDB_CTRL_SET_FILE_MODECall:
+        return: int
+        run:
+            return: c.FDB_KVDB_CTRL_SET_FILE_MODE
+    ---
+    FDB_KVDB_CTRL_SET_FILE_MODECallSignature :: FDB_KVDB_CTRL_SET_FILE_MODECall
+    FDB_KVDB_CTRL_SET_FILE_MODE :@FDB_KVDB_CTRL_SET_FILE_MODECallSignature @(FDB_KVDB_CTRL_SET_FILE_MODECall\run)
+    FDB_KVDB_CTRL_SET_MAX_SIZECall:
+        return: int
+        run:
+            return: c.FDB_KVDB_CTRL_SET_MAX_SIZE
+    ---
+    FDB_KVDB_CTRL_SET_MAX_SIZECallSignature :: FDB_KVDB_CTRL_SET_MAX_SIZECall
+    FDB_KVDB_CTRL_SET_MAX_SIZE :@FDB_KVDB_CTRL_SET_MAX_SIZECallSignature @(FDB_KVDB_CTRL_SET_MAX_SIZECall\run)
+    FDB_KVDB_CTRL_SET_SEC_SIZECall:
+        return: int
+        run:
+            return: c.FDB_KVDB_CTRL_SET_SEC_SIZE
+    ---
+    FDB_KVDB_CTRL_SET_SEC_SIZECallSignature :: FDB_KVDB_CTRL_SET_SEC_SIZECall
+    FDB_KVDB_CTRL_SET_SEC_SIZE :@FDB_KVDB_CTRL_SET_SEC_SIZECallSignature @(FDB_KVDB_CTRL_SET_SEC_SIZECall\run)
+    FDB_NO_ERRCall:
+        return: db\flash\flashdb\fdb_err_t
+        run:
+            return: c.FDB_NO_ERR
+    ---
+    FDB_NO_ERRCallSignature :: FDB_NO_ERRCall
+    FDB_NO_ERR :@FDB_NO_ERRCallSignature @(FDB_NO_ERRCall\run)

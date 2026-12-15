@@ -1,0 +1,27 @@
+diff --git a/a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 b/b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+index f05c9680e..576e7cc03 100644
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -8875,7 +8875,11 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
+         # Fable 19.2: the pair is checked here -- the value itself goes to the frame, into the
+         # frame's own copy of the formal (work_open_row, the frame leaf store).
+         source_description := c.lmx_graph_value_description_in(g\arena, @ leaf_actual)
+-        if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
++        # D-113: the scalar place admits by its row of the conversion table -- a value
++        # whose description the row does not admit (a Structure value, a declaration
++        # record) never satisfies it, even when the canonical spellings agree (the
++        # canonical of a declaration collapses to its leaf row; the row admission does not).
++        if: source_description = 0 || c.lmx_types_admits(g\arena, held_description, source_description) = 0
+             return: 4
+         out[0] := actual
+         return: 0
+@@ -9043,7 +9047,8 @@ fn: lmx_graph_admit_value_in (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; c.Lmx@
+             ---
+         ---
+         source_description := c.lmx_graph_value_description_in(g\arena, out)
+-        if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
++        # D-113: the same row admission as admit_field's leaf branch (see there).
++        if: source_description = 0 || c.lmx_types_admits(g\arena, held_description, source_description) = 0
+             return: 4
+         status := c.lmx_graph_leaf_store(g, fresh, out)
+         if: status != 0

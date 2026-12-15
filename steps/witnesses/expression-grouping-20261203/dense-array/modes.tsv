@@ -1,0 +1,8 @@
+case	verdict
+control_int_same_shape	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:aece8d384bd6cb68 native:aece8d384bd6cb68 forced:aece8d384bd6cb68
+control_no_values	exit 0 | interp=PASS native=PASS forced=PASS | interp:ans7 native:stop forced:stop | interp:c739dd484bff4f85 native:c739dd484bff4f85 forced:c739dd484bff4f85
+control_unsigned_into_int_place	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:46ec73827f92f2e7 native:46ec73827f92f2e7 forced:46ec73827f92f2e7
+dense_double	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:4ad31ee714e28647 native:4ad31ee714e28647 forced:4ad31ee714e28647
+dense_size_t	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:044491fa8003c2a0 native:044491fa8003c2a0 forced:044491fa8003c2a0
+dense_unsigned_one	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:374cee72ec9d0d41 native:374cee72ec9d0d41 forced:374cee72ec9d0d41
+dense_unsigned_two	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:c32b2eef71cb2c8f native:c32b2eef71cb2c8f forced:c32b2eef71cb2c8f

@@ -1,0 +1,11 @@
+include: "<stdio.h>"
+
+probe:
+    data:
+        int: x
+        return: int
+        read:
+            return: x
+    ---
+    run:
+        data\read(missing := c.puts("LMX_BOOTSTRAP_MUST_NOT_EXECUTE"))

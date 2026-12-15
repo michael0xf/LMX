@@ -1,0 +1,20 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_embeddings_static_embeddings:
+    Facades:
+        lmx_embedding_status_string :: ml\embedding\static_embeddings\case\lmx_embedding_status_arguments\status_to_const_char_ptr
+        lmx_static_embeddings_encode_ids :: ml\embedding\static_embeddings\case\mixed_ref_const_lmx_embedding_table_const_uint32_t_ptr_size_t_int_ref_float_size_t\table_ids_token_count_normalize_output_output_count_to_lmx_embedding_status
+    Native:
+        lmx_embedding_status_string :: ml\embedding\static_embeddings\case\lmx_embedding_status_arguments\status_to_const_char_ptr
+        lmx_static_embeddings_encode_ids :: ml\embedding\static_embeddings\case\mixed_ref_const_lmx_embedding_table_const_uint32_t_ptr_size_t_int_ref_float_size_t\table_ids_token_count_normalize_output_output_count_to_lmx_embedding_status
+
+C99SignatureIndex_embeddings_static_embeddings:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "embeddings:static_embeddings"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_1366d11eaa6d7b12 :@ ("lmx_static_embeddings_encode_ids";"function";"C99Signatures_embeddings_static_embeddings\\Facades\\lmx_static_embeddings_encode_ids";"C99Signatures_embeddings_static_embeddings\\Native\\lmx_static_embeddings_encode_ids";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_embeddings_static_embeddings\\Entries\\capi_1366d11eaa6d7b12";"")
+        capi_2d81a5a9e0f0d3cc :@ ("lmx_embedding_status_string";"function";"C99Signatures_embeddings_static_embeddings\\Facades\\lmx_embedding_status_string";"C99Signatures_embeddings_static_embeddings\\Native\\lmx_embedding_status_string";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_embeddings_static_embeddings\\Entries\\capi_2d81a5a9e0f0d3cc";"")

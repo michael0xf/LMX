@@ -1,0 +1,11 @@
+Viewport:
+    x :int 0
+    y :int 0
+    width :int 800
+    height :int 600
+
+Scissor:
+    x :int 100
+    y :int 50
+    width :int 200
+    height :int 150

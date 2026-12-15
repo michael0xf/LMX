@@ -1,0 +1,3 @@
+probe:
+    run:
+        i :size_t sys.indexof(probe probe)

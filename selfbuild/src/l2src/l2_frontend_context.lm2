@@ -1,0 +1,2736 @@
+# Ordinary L2 frontend context, visibility and source identity helpers.
+# The67 inherited compiler cells remain in the existing frontend; aliases address those same cells.
+predef: "l2src/l2_application.h.lm1"
+predef: "l2src/l2_frontend_helpers.h.lm1"
+predef: "l2src/l2_frontend_alloc.h.lm1"
+predef: "l2src/l2_frontend_values.h.lm1"
+predef: "l2src/l2_frontend_views.h.lm1"
+include: "<stddef.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
+
+fn: lm_compiler_node_file (const: (char@: path); const: (c.LmP0Node@: source_node)) const: char@
+    c.LmP0Document@@@: part_doc_cell (cast: (c.LmP0Document@@@) (@ c.l2_part_doc))
+    int@: part_n_cell (cast: (int@) (@ c.l2_part_n))
+    char@@@: part_path_cell (cast: (char@@@) (@ c.l2_part_path))
+    int: k 0
+    const: (c.LmP0Node@: owner c.lm_compiler_head_source_node(source_node))
+    while: owner != 0 && part_doc_cell[0] != 0 && k < part_n_cell[0]
+        if: part_doc_cell[0][k] != 0 && c.lm_compiler_node_in(c.lm_p0_document_root(part_doc_cell[0][k]), owner) != 0
+            path := part_path_cell[0][k]
+        k := k + 1
+    ---
+    if: path = 0
+        path := ""
+    return: (cast: (const: char@) (path))
+end: lm_compiler_node_file
+
+# The index of the program part a node was read from (lm_compiler_node_file names that part's path); -1 for a node of
+# the source itself.  With the offset of the node it names one place of the whole program.
+fn: lm_compiler_node_part (const: (c.LmP0Node@: source_node)) int
+    c.LmP0Document@@@: part_doc_cell (cast: (c.LmP0Document@@@) (@ c.l2_part_doc))
+    int@: part_n_cell (cast: (int@) (@ c.l2_part_n))
+    int: k 0
+    int: found -1
+    const: (c.LmP0Node@: owner c.lm_compiler_head_source_node(source_node))
+    while: owner != 0 && part_doc_cell[0] != 0 && k < part_n_cell[0]
+        if: part_doc_cell[0][k] != 0 && c.lm_compiler_node_in(c.lm_p0_document_root(part_doc_cell[0][k]), owner) != 0
+            found := k
+        k := k + 1
+    ---
+    return: (cast: (int) (found))
+end: lm_compiler_node_part
+
+fn: lm_compiler_vis_ok (const: (c.LmP0Node@: at)) int
+    size_t@: vis_at_cell (cast: (size_t@) (@ c.l2_vis_at))
+    int@: vis_on_cell (cast: (int@) (@ c.l2_vis_on))
+    if: vis_on_cell[0] = 0 || at = 0 || at\span = 0
+        return: (cast: (int) (1))
+    # A method of a program part reads another unit (§8): places of two files do not compare, and nothing the
+    # source declares is visible from it by its place.
+    if: vis_on_cell[0] = 2
+        return: (cast: (int) (0))
+    return: (cast: (int) (at\span\offset <= vis_at_cell[0]))
+end: lm_compiler_vis_ok
+
+fn: lm_compiler_vis_from (const: (c.LmP0Node@: at)) int
+    size_t@: vis_at_cell (cast: (size_t@) (@ c.l2_vis_at))
+    int@: vis_on_cell (cast: (int@) (@ c.l2_vis_on))
+    vis_on_cell[0] := 0
+    if: at != 0 && at\span != 0
+        vis_on_cell[0] := 1
+        vis_at_cell[0] := at\span\offset
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_vis_from
+
+fn: lm_compiler_vis_method (int: mi) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@: here_source_mi_cell (cast: (int@) (@ c.l2_here_source_mi))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Node@@@: ns_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_ns_at))
+    int@: vis_on_cell (cast: (int@) (@ c.l2_vis_on))
+    int: ns
+    lm_compiler_here_at_method(mi, 0)
+    here_source_mi_cell[0] := mi
+    vis_on_cell[0] := 0
+    if: mi >= 0 && mi != e_cell[0] && mi < m_n_cell[0] && m_node_cell[0][mi] != 0
+        lm_compiler_vis_from(m_node_cell[0][mi])
+    ---
+    # A named Structure's code reads the unit from the Structure's declaration, as a method's from its header: an
+    # ordinary declaration is visible forward and down from where it stands, a later one is not (docs
+    # #declaration-visibility) -- a name the code reads that only a later declaration spells is a free name.
+    if: mi >= 0 && mi != e_cell[0] && mi < m_n_cell[0] && m_node_cell[0][mi] = 0
+        ns := c.lm_compiler_m_nsof(mi)
+        if: ns >= 0 && ns_at_cell[0][ns] != 0
+            lm_compiler_vis_from(ns_at_cell[0][ns])
+        ---
+    ---
+    # Code of a program part -- a method a part gave (§8), its root's procedure (§10): nothing of the source is
+    # visible from it by its place (l2_vis_ok).
+    if: lm_compiler_m_code_file(mi) >= 0
+        vis_on_cell[0] := 2
+    return: (cast: (int) (0))
+end: lm_compiler_vis_method
+
+fn: lm_compiler_vis_stmt (int: mi; const: (c.LmP0Node@: stmt)) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    lm_compiler_here_at_method(mi, stmt)
+    if: mi >= 0 && mi = e_cell[0]
+        lm_compiler_vis_from(stmt)
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_vis_stmt
+
+fn: lm_compiler_own_unit_seen (int: oi; int: mi) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int@@: part_ns_cell (cast: (int@@) (@ c.l2_part_ns))
+    int: k
+    c.LmP0Node@: source
+    if: oi < 0 || oi >= own_n_cell[0] || own_host_cell[0][oi] != 0
+        return: (cast: (int) (0))
+    if: own_mi_cell[0][oi] = mi
+        return: (cast: (int) (0))
+    # §10: a method of a program part sees its part's root's fields -- own fields of that root's procedure, in
+    # the root's slots -- declared above it in the part, as a method of the source sees the unit's fields.
+    k := lm_compiler_m_code_file(mi)
+    if: k >= 0 && part_ns_cell[0][k] >= 0 && ns_proc_cell[0][part_ns_cell[0][k]] >= 0 && own_mi_cell[0][oi] = ns_proc_cell[0][part_ns_cell[0][k]]
+        if: c.lm_compiler_source_definition_method(oi) >= 0
+            return: (cast: (int) (1))
+        source := lm_compiler_callable_source_node(mi)
+        if: own_decl_cell[0][oi] = 0 || own_decl_cell[0][oi]\span = 0 || source = 0 || source\span = 0
+            return: (cast: (int) (1))
+        return: (cast: (int) ((cast: (int) (own_decl_cell[0][oi]\span\offset <= source\span\offset))))
+    if: e_cell[0] < 0 || own_mi_cell[0][oi] != e_cell[0] || mi = e_cell[0]
+        return: (cast: (int) (0))
+    # Code of a program part -- a method a part gave, its root's procedure -- is another unit's (§8, §10): the
+    # source's fields are not in its scope -- a name it reads that it does not declare is a free name, bound
+    # by its callers or unresolved.
+    if: k >= 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_source_definition_method(oi) >= 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (lm_compiler_vis_ok(own_decl_cell[0][oi])))
+end: lm_compiler_own_unit_seen
+
+fn: lm_compiler_occ_n () int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    if: e_cell[0] >= 0
+        return: (cast: (int) (e_cell[0]))
+    return: (cast: (int) (m_n_cell[0]))
+end: lm_compiler_occ_n
+
+fn: lm_compiler_hidden_reserve (int: mi; int: need) int
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    int@: alloc_kind_cell (cast: (int@) (@ c.l2_alloc_kind))
+    @@@: m_dn_cell void (cast: (@@@) (@ c.l2_m_dn))
+    int@@@: m_dt_cell (cast: (int@@@) (@ c.l2_m_dt))
+    int@@: m_dyn_cell (cast: (int@@) (@ c.l2_m_dyn))
+    int@@: m_hcap_cell (cast: (int@@) (@ c.l2_m_hcap))
+    size_t: cap
+    size_t: need_u
+    int: i
+    size_t: nb
+    size_t: ni
+    size_t: psz
+    c.LmP0Text@@: nn 0
+    int@: nt 0
+    c.LmP0Text@@: on
+    int@: ot
+    if: mi < 0 || need < 0
+        return: (cast: (int) (1))
+    if: need <= m_hcap_cell[0][mi]
+        return: (cast: (int) (0))
+    need_u := (cast: (size_t) need)
+    cap := (cast: (size_t) m_hcap_cell[0][mi])
+    if: cap < 1U
+        cap := 4U
+    while: cap < need_u
+        if: cap > ((cast: (size_t) -1) / 2U)
+            alloc_err_cell[0] := 2
+            return: (cast: (int) (1))
+        cap := cap * 2U
+    if: cap > (cast: (size_t) c.INT_MAX) && need_u > (cast: (size_t) c.INT_MAX)
+        alloc_err_cell[0] := 2
+        return: (cast: (int) (1))
+    if: cap > (cast: (size_t) c.INT_MAX)
+        cap := need_u
+        ---
+    psz := c.sizeof((cast: (char@) 0))
+    if: c.lm_compiler_mul_ok((cast: (size_t) cap), psz) = 0
+        alloc_err_cell[0] := 2
+        return: (cast: (int) (1))
+    if: c.lm_compiler_mul_ok((cast: (size_t) cap), c.sizeof(c.int)) = 0
+        alloc_err_cell[0] := 2
+        return: (cast: (int) (1))
+    nb := cap * psz
+    ni := cap * c.sizeof(c.int)
+    alloc_kind_cell[0] := 2
+    nn := (cast: (c.LmP0Text@@) c.lm_compiler_xmalloc(nb))
+    nt := (cast: (int@) c.lm_compiler_xmalloc(ni))
+    if: nn = 0 || nt = 0
+        if: nn != 0
+            c.lm_compiler_xfree((cast: (@) nn))
+        if: nt != 0
+            c.lm_compiler_xfree((cast: (@) nt))
+        return: (cast: (int) (1))
+    c.memset((cast: (@) nn), 0, nb)
+    c.memset((cast: (@) nt), 0, ni)
+    on := (cast: (c.LmP0Text@@) m_dn_cell[0][mi])
+    ot := m_dt_cell[0][mi]
+    i := 0
+    while: i < m_dyn_cell[0][mi]
+        nn[i] := on[i]
+        nt[i] := ot[i]
+        i := i + 1
+    if: on != 0
+        c.lm_compiler_xfree((cast: (@) on))
+    if: ot != 0
+        c.lm_compiler_xfree((cast: (@) ot))
+    m_dn_cell[0][mi] := nn
+    m_dt_cell[0][mi] := nt
+    m_hcap_cell[0][mi] := (cast: (int) cap)
+    return: (cast: (int) (0))
+end: lm_compiler_hidden_reserve
+
+fn: lm_compiler_method_source_scope (const: (c.LmP0Node@: source_node)) c.LmP0Structure@
+    const: (c.LmP0Structure@@: cur_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_cur_unit)))
+    c.LmP0Document@@@: part_doc_cell (cast: (c.LmP0Document@@@) (@ c.l2_part_doc))
+    int@: part_n_cell (cast: (int@) (@ c.l2_part_n))
+    const: (c.LmP0Structure@@: ruse_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_ruse_unit)))
+    c.LmP0Structure@: scope c.lm_compiler_source_parent_body(ruse_unit_cell[0], source_node)
+    const: (c.LmP0Node@: root)
+    int: part 0
+    if: scope = 0 && cur_unit_cell[0] != ruse_unit_cell[0]
+        scope := c.lm_compiler_source_parent_body(cur_unit_cell[0], source_node)
+    while: scope = 0 && part_doc_cell[0] != 0 && part < part_n_cell[0]
+        root := c.lm_p0_document_root(part_doc_cell[0][part])
+        if: root != 0 && root\kind = c.LM_P0_NODE_STRUCTURE && root\as != 0
+            scope := c.lm_compiler_source_parent_body(root\as\structure, source_node)
+        part := part + 1
+    ---
+    return: (cast: (c.LmP0Structure@) (scope))
+end: lm_compiler_method_source_scope
+
+fn: lm_compiler_method_duplicate (const: (c.LmP0Node@: source_node); const: (c.LmP0Text@: name); int: host) int
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Text@@@: m_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_m_name))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Structure@: scope lm_compiler_method_source_scope(source_node)
+    int: mi 0
+    while: mi < m_n_cell[0]
+        if: c.lm_compiler_text_same(m_name_cell[0][mi], name) != 0 && c.lm_compiler_mad_host_of(mi) = host
+            if: host < 0 || lm_compiler_method_source_scope(m_node_cell[0][mi]) = scope
+                return: (cast: (int) (mi))
+            ---
+        ---
+        mi := mi + 1
+    return: (cast: (int) (-1))
+end: lm_compiler_method_duplicate
+
+fn: lm_compiler_method_source_own (int: mi) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int: own 0
+    if: mi < 0 || mi >= m_n_cell[0] || m_node_cell[0][mi] = 0
+        return: (cast: (int) (-1))
+    while: own < own_n_cell[0]
+        if: own_decl_cell[0][own] = m_node_cell[0][mi]
+            if: own_mi_cell[0][own] = e_cell[0] && own_host_cell[0][own] = 0
+                return: (cast: (int) (-1))
+            return: (cast: (int) (own))
+        own := own + 1
+    return: (cast: (int) (-1))
+end: lm_compiler_method_source_own
+
+fn: lm_compiler_unit_names_method (const: (c.LmP0Text@: name)) int
+    const: (c.LmP0Structure@@: cur_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_cur_unit)))
+    c.LmP0Document@@@: part_doc_cell (cast: (c.LmP0Document@@@) (@ c.l2_part_doc))
+    int@: part_n_cell (cast: (int@) (@ c.l2_part_n))
+    const: (c.LmP0Structure@@: ruse_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_ruse_unit)))
+    int: k 0
+    const: (c.LmP0Node@: source_node)
+    const: (c.LmP0Structure@: root)
+    if: name = 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_root_names_method(cur_unit_cell[0], name) != 0
+        return: (cast: (int) (1))
+    if: ruse_unit_cell[0] != cur_unit_cell[0] && c.lm_compiler_root_names_method(ruse_unit_cell[0], name) != 0
+        return: (cast: (int) (1))
+    while: part_doc_cell[0] != 0 && k < part_n_cell[0]
+        source_node := c.lm_p0_document_root(part_doc_cell[0][k])
+        if: source_node != 0 && source_node\kind = c.LM_P0_NODE_STRUCTURE && source_node\as != 0
+            root := source_node\as\structure
+            if: root != cur_unit_cell[0] && root != ruse_unit_cell[0] && c.lm_compiler_root_names_method(root, name) != 0
+                return: (cast: (int) (1))
+            ---
+        ---
+        k := k + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_unit_names_method
+
+fn: lm_compiler_unit_item (const: (c.LmP0Node@: item)) int
+    const: (c.LmP0Structure@@: cur_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_cur_unit)))
+    c.LmP0Field@: f
+    if: cur_unit_cell[0] = 0 || item = 0
+        return: (cast: (int) (0))
+    f := c.lm_compiler_next_active(cur_unit_cell[0]\first_field)
+    while: f != 0
+        if: f\value = item
+            return: (cast: (int) (1))
+        f := c.lm_compiler_next_active(f\next)
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_unit_item
+
+fn: lm_compiler_unit_defines_branch (const: (c.LmP0Text@: t); const: (c.LmP0Node@: stop)) int
+    const: (c.LmP0Structure@@: cur_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_cur_unit)))
+    c.LmP0Field@: f
+    if: cur_unit_cell[0] = 0 || t = 0
+        return: (cast: (int) (0))
+    f := c.lm_compiler_next_active(cur_unit_cell[0]\first_field)
+    while: f != 0 && f\value != stop
+        if: c.lm_compiler_frame_head(f\value, "independent") != 0 && c.lm_compiler_tree_branch_root(f\value, t) != 0
+            return: (cast: (int) (1))
+        f := c.lm_compiler_next_active(f\next)
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_unit_defines_branch
+
+fn: lm_compiler_ns_procs_free () int
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@: ns_n_cell (cast: (int@) (@ c.l2_ns_n))
+    int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
+    int: ni 0
+    int: mi
+    while: ni < ns_n_cell[0]
+        mi := ns_proc_cell[0][ni]
+        if: mi >= 0
+            c.lm_compiler_ns_proc_body_free(ni, m_body_cell[0][mi])
+            m_body_cell[0][mi] := 0
+            ns_proc_cell[0][ni] := -1
+        ---
+        ni := ni + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_ns_procs_free
+
+fn: lm_compiler_ns_source_body (int: ni) c.LmP0Structure@
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
+    int: mi
+    c.LmP0Structure@: body c.lm_compiler_ns_original_body(ni)
+    if: body = 0
+        return: (cast: (c.LmP0Structure@) (0))
+    mi := ns_proc_cell[0][ni]
+    if: mi < 0 || m_body_cell[0][mi] = 0 || m_body_cell[0][mi]\as = 0 || m_body_cell[0][mi]\as\structure != body
+        return: (cast: (c.LmP0Structure@) (0))
+    return: (cast: (c.LmP0Structure@) (body))
+end: lm_compiler_ns_source_body
+
+fn: lm_compiler_m_file (int: mi) int
+    int: k
+    k := lm_compiler_m_part(mi)
+    if: k < 0
+        k := c.lm_compiler_ns_part(c.lm_compiler_m_nsof(mi))
+    return: (cast: (int) (k))
+end: lm_compiler_m_file
+
+fn: lm_compiler_m_code_file (int: mi) int
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int: k
+    int: ni
+    int: steps 0
+    while: mi >= 0 && mi < m_n_cell[0] && steps <= m_n_cell[0]
+        k := lm_compiler_m_file(mi)
+        if: k >= 0
+            return: (cast: (int) (k))
+        ni := c.lm_compiler_m_nsof(mi)
+        if: ni >= 0
+            ni := c.lm_compiler_ns_top(ni)
+            k := c.lm_compiler_ns_part(ni)
+            if: k >= 0
+                return: (cast: (int) (k))
+            mi := ns_local_cell[0][ni]
+            ---
+        else:
+            mi := c.lm_compiler_mad_host_of(mi)
+            ---
+        steps := steps + 1
+    return: (cast: (int) (-1))
+end: lm_compiler_m_code_file
+
+fn: lm_compiler_own_find (int: mi; const: (c.LmP0Text@: t)) int
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int: i 0
+    if: t = 0
+        return: (cast: (int) (-1))
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        if: own_mi_cell[0][i] = mi && c.lm_compiler_text_same(own_name_cell[0][i], t) && own_host_cell[0][i] = 0
+            return: (cast: (int) (i))
+        if: own_mi_cell[0][i] = mi && c.lm_compiler_text_same(own_name_cell[0][i], t) && lm_compiler_scope_has(own_host_cell[0][i])
+            return: (cast: (int) (i))
+        i := lm_compiler_oix_after(i)
+    ---
+    # A unit field is an own field of the entry E, whose occurrence is the unit:
+    # visible through the callable's node chain from below its declaration.
+    # Prefer a method/body occurrence above; only then fall back to it.
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        # The cheap name compare first, the unit-visibility walk (m_code_file, source_definition_method, callable_source_node, vis_ok --
+        # reads only) after it: the same rows satisfy both, so the result is the same; own_unit_seen runs for same-name rows only
+        # (prof02 gdb snapshots 1, 2 sat in this walk under own_at). The same order in own_find_last, own_at and own_lexical below.
+        if: c.lm_compiler_text_same(own_name_cell[0][i], t) && lm_compiler_own_unit_seen(i, mi) != 0
+            return: (cast: (int) (i))
+        i := lm_compiler_oix_after(i)
+    return: (cast: (int) (-1))
+end: lm_compiler_own_find
+
+fn: lm_compiler_own_binding_after (int: row; int: previous) int
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    int: i 0
+    int: row_depth 0
+    int: previous_depth 0
+    if: previous < 0
+        return: (cast: (int) (1))
+    while: i < scope_n_cell[0]
+        if: own_host_cell[0][row] = scope_at_cell[0][i]
+            row_depth := i + 1
+        if: own_host_cell[0][previous] = scope_at_cell[0][i]
+            previous_depth := i + 1
+        i := i + 1
+    if: row_depth != previous_depth
+        return: (cast: (int) (row_depth > previous_depth))
+    return: (cast: (int) (c.lm_compiler_own_source_after(row, previous)))
+end: lm_compiler_own_binding_after
+
+fn: lm_compiler_own_source_visible (int: row; int: mi; const: (c.LmP0Node@: at)) int
+    int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
+    int@: here_source_mi_cell (cast: (int@) (@ c.l2_here_source_mi))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    const: (c.LmP0Node@: source c.lm_compiler_head_source_node(own_decl_cell[0][row]))
+    # An activation owns all its CODE storage, but only reached declarations
+    # in the current lexical chain answer a name. A missing source position
+    # is not permission to select a future or sibling CODE declaration.
+    if: c.lm_compiler_m_machine(mi) = 0 && c.lm_compiler_fn_parts_on(mi) != 0 && lm_compiler_own_code_local(mi, row) != 0
+        if: own_host_cell[0][row] != 0 && lm_compiler_scope_has(own_host_cell[0][row]) = 0
+            return: 0
+        if: at = 0 && here_mi_cell[0] = mi
+            at := here_node_cell[0]
+        at := c.lm_compiler_head_source_node(at)
+        if: at = 0 || at\span = 0 || source = 0 || source\span = 0
+            return: (cast: (int) (source != 0 && source = at))
+        return: (cast: (int) (source\span\offset <= at\span\offset))
+    ---
+    if: c.lm_compiler_source_definition_method(row) >= 0
+        return: (cast: (int) (1))
+    at := c.lm_compiler_head_source_node(at)
+    return: (cast: (int) (at = 0 || at\span = 0 || (here_mi_cell[0] = mi && here_source_mi_cell[0] != mi) || source = 0 || source\span = 0 || source\span\offset <= at\span\offset))
+end: lm_compiler_own_source_visible
+
+fn: lm_compiler_own_same_activation (int: row; int: mi) int
+    # Storage ownership only; own_source_visible separately checks CODE scope.
+    int@@: for_mi_cell (cast: (int@@) (@ c.l2_for_mi))
+    c.LmP0Node@@@: for_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_node))
+    int@@: for_parent_cell (cast: (int@@) (@ c.l2_for_parent))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int: fid
+    if: row < 0 || row >= own_n_cell[0] || own_mi_cell[0][row] != mi
+        return: (cast: (int) (0))
+    if: own_host_cell[0][row] = 0
+        return: (cast: (int) (1))
+    fid := lm_compiler_for_find(own_host_cell[0][row])
+    if: fid < 0
+        return: (cast: (int) (0))
+    while: fid >= 0
+        if: for_mi_cell[0][fid] != mi || c.lm_compiler_frame_head(for_node_cell[0][fid], "catch") != 0
+            return: (cast: (int) (0))
+        fid := for_parent_cell[0][fid]
+    ---
+    return: (cast: (int) (1))
+end: lm_compiler_own_same_activation
+
+fn: lm_compiler_own_find_occ (int: mi; const: (c.LmP0Text@: t); int: occ) int
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int: i 0
+    int: j
+    int: n 0
+    if: t = 0 || occ < 0
+        return: (cast: (int) (-1))
+    while: i < own_n_cell[0]
+        if: c.lm_compiler_text_same(own_name_cell[0][i], t)
+            if: own_mi_cell[0][i] = mi && (own_host_cell[0][i] = 0 || lm_compiler_scope_has(own_host_cell[0][i]))
+                n := 0
+                j := 0
+                while: j < own_n_cell[0]
+                    if: j != i && own_mi_cell[0][j] = mi && c.lm_compiler_text_same(own_name_cell[0][j], t) != 0 && (own_host_cell[0][j] = 0 || lm_compiler_scope_has(own_host_cell[0][j]) != 0) && c.lm_compiler_own_source_after(i, j) != 0
+                        n := n + 1
+                    j := j + 1
+                if: n = occ
+                    return: (cast: (int) (i))
+            ---
+        ---
+        i := i + 1
+    return: (cast: (int) (-1))
+end: lm_compiler_own_find_occ
+
+fn: lm_compiler_own_find_last (int: mi; const: (c.LmP0Text@: t)) int
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int: i 0
+    int: hit -1
+    if: t = 0
+        return: (cast: (int) (-1))
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        if: i != own_excl_cell[0] && c.lm_compiler_text_same(own_name_cell[0][i], t)
+            if: own_mi_cell[0][i] = mi && (own_host_cell[0][i] = 0 || lm_compiler_scope_has(own_host_cell[0][i]))
+                if: lm_compiler_own_binding_after(i, hit) != 0
+                    hit := i
+        ---
+        i := lm_compiler_oix_after(i)
+    if: hit >= 0
+        return: (cast: (int) (hit))
+    # A unit field is an own field of the entry E, whose occurrence is the
+    # unit: visible through the callable's node chain from below its
+    # declaration (FABLE-SONNET-UNIT-FIELD-WRITE-20260923-129, author's
+    # backward-visibility norm, 2026-09-22 blog 857692c). l2_own_find already
+    # falls back to it this same way; an assignment target needs the same
+    # fallback its own-name lookup lacked -- no new mechanism, this function's
+    # sibling already has it.
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        if: i != own_excl_cell[0] && c.lm_compiler_text_same(own_name_cell[0][i], t) && lm_compiler_own_unit_seen(i, mi) != 0
+            if: c.lm_compiler_own_source_after(i, hit) != 0
+                hit := i
+        ---
+        i := lm_compiler_oix_after(i)
+    return: (cast: (int) (hit))
+end: lm_compiler_own_find_last
+
+fn: lm_compiler_own_local_at_mode (int: mi; const: (c.LmP0Text@: t); const: (c.LmP0Node@: at); int: dynamic) int
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    int: i 0
+    int: hit -1
+    if: t = 0
+        return: (cast: (int) (-1))
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        if: i != own_excl_cell[0] && (dynamic = 0 || c.lm_compiler_binding_private(own_decl_cell[0][i]) = 0) && own_mi_cell[0][i] = mi && c.lm_compiler_text_same(own_name_cell[0][i], t) != 0 && (lm_compiler_scope_has(own_host_cell[0][i]) != 0 || lm_compiler_own_same_activation(i, mi) != 0)
+            # Same activation does not bypass a CODE declaration's lexical
+            # host or its sequential source visibility.
+            if: lm_compiler_own_source_visible(i, mi, at) != 0 && lm_compiler_own_binding_after(i, hit) != 0
+                hit := i
+        ---
+        i := lm_compiler_oix_after(i)
+    if: hit >= 0
+        return: (cast: (int) (hit))
+    return: (cast: (int) (-1))
+end: lm_compiler_own_local_at_mode
+
+fn: lm_compiler_own_local_at (int: mi; const: (c.LmP0Text@: t); const: (c.LmP0Node@: at)) int
+    return: lm_compiler_own_local_at_mode(mi, t, at, 0)
+end: lm_compiler_own_local_at
+
+fn: lm_compiler_own_at_mode (int: mi; const: (c.LmP0Text@: t); const: (c.LmP0Node@: at); int: dynamic) int
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    int: i 0
+    int: hit lm_compiler_own_local_at_mode(mi, t, at, dynamic)
+    if: hit >= 0
+        return: (cast: (int) (hit))
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        if: i != own_excl_cell[0] && (dynamic = 0 || c.lm_compiler_binding_private(own_decl_cell[0][i]) = 0) && c.lm_compiler_text_same(own_name_cell[0][i], t) != 0 && lm_compiler_own_unit_seen(i, mi) != 0
+            if: c.lm_compiler_own_source_after(i, hit) != 0
+                hit := i
+        ---
+        i := lm_compiler_oix_after(i)
+    return: (cast: (int) (hit))
+end: lm_compiler_own_at_mode
+
+fn: lm_compiler_own_at (int: mi; const: (c.LmP0Text@: t); const: (c.LmP0Node@: at)) int
+    return: lm_compiler_own_at_mode(mi, t, at, 0)
+end: lm_compiler_own_at
+
+fn: lm_compiler_own_dynamic_visible (int: mi; const: (c.LmP0Text@: t)) int
+    int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    if: here_mi_cell[0] = mi
+        return: lm_compiler_own_at_mode(mi, t, here_node_cell[0], 1)
+    return: lm_compiler_own_at_mode(mi, t, 0, 1)
+end: lm_compiler_own_dynamic_visible
+
+fn: lm_compiler_own_visible (int: mi; const: (c.LmP0Text@: t)) int
+    int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    if: here_mi_cell[0] = mi
+        return: (cast: (int) (lm_compiler_own_at(mi, t, here_node_cell[0])))
+    return: (cast: (int) (lm_compiler_own_at(mi, t, 0)))
+end: lm_compiler_own_visible
+
+fn: lm_compiler_own_host_at (int: mi; const: (c.LmP0Text@: t); const: (c.LmP0Node@: host); const: (c.LmP0Node@: at)) int
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int: i 0
+    int: hit -1
+    if: mi < 0 || t = 0
+        return: (cast: (int) (-1))
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        if: i != own_excl_cell[0] && own_mi_cell[0][i] = mi && own_host_cell[0][i] = host && c.lm_compiler_text_same(own_name_cell[0][i], t) != 0 && lm_compiler_own_source_visible(i, mi, at) != 0 && c.lm_compiler_own_source_after(i, hit) != 0
+            hit := i
+        i := lm_compiler_oix_after(i)
+    return: (cast: (int) (hit))
+end: lm_compiler_own_host_at
+
+fn: lm_compiler_own_output_at (int: mi; const: (c.LmP0Text@: t); const: (c.LmP0Node@: at)) int
+    int: own c.lm_compiler_own_find_decl(mi, t, at)
+    if: own >= 0
+        return: (cast: (int) (own))
+    return: (cast: (int) (lm_compiler_own_local_at(mi, t, at)))
+end: lm_compiler_own_output_at
+
+fn: lm_compiler_ml_find (const: (c.LmP0Text@: t)) int
+    int@: ml_n_cell (cast: (int@) (@ c.l2_ml_n))
+    c.LmP0Text@@@: ml_nm_cell (cast: (c.LmP0Text@@@) (@ c.l2_ml_nm))
+    int: i 0
+    if: t = 0 || ml_nm_cell[0] = 0
+        return: (cast: (int) (0 - 1))
+    while: i < ml_n_cell[0]
+        if: c.lm_compiler_text_same(ml_nm_cell[0][i], t)
+            return: (cast: (int) (i))
+        i := i + 1
+    ---
+    return: (cast: (int) (0 - 1))
+end: lm_compiler_ml_find
+
+fn: lm_compiler_bound_place (const: (c.LmP0Structure@: body)) size_t
+    c.LmP0Structure@@@: bnd_body_cell (cast: (c.LmP0Structure@@@) (@ c.l2_bnd_body))
+    int@@: bnd_index_cell (cast: (int@@) (@ c.l2_bnd_index))
+    size_t@: bnd_index_size_cell (cast: (size_t@) (@ c.l2_bnd_index_size))
+    size_t: h (cast: (size_t) body)
+    h := ((h >> 4) * 2654435761U) & (bnd_index_size_cell[0] - 1U)
+    while: bnd_index_cell[0][h] != 0 && bnd_body_cell[0][bnd_index_cell[0][h] - 1] != body
+        h := (h + 1U) & (bnd_index_size_cell[0] - 1U)
+    ---
+    return: (cast: (size_t) (h))
+end: lm_compiler_bound_place
+
+fn: lm_compiler_bound_find (const: (c.LmP0Structure@: body)) int
+    int@@: bnd_index_cell (cast: (int@@) (@ c.l2_bnd_index))
+    size_t@: bnd_index_size_cell (cast: (size_t@) (@ c.l2_bnd_index_size))
+    if: body = 0 || bnd_index_size_cell[0] = 0U
+        return: (cast: (int) (-1))
+    return: (cast: (int) (bnd_index_cell[0][lm_compiler_bound_place(body)] - 1))
+end: lm_compiler_bound_find
+
+fn: lm_compiler_call_actuals (const: (c.LmP0Structure@: body)) c.LmP0Field@
+    c.LmP0Field@@@: bnd_first_cell (cast: (c.LmP0Field@@@) (@ c.l2_bnd_first))
+    int: bi lm_compiler_bound_find(body)
+    if: body = 0
+        return: (cast: (c.LmP0Field@) (0))
+    if: bi >= 0
+        return: (cast: (c.LmP0Field@) (bnd_first_cell[0][bi]))
+    return: (cast: (c.LmP0Field@) (body\first_field))
+end: lm_compiler_call_actuals
+
+fn: lm_compiler_m_part (int: mi) int
+    int@@: part_m0_cell (cast: (int@@) (@ c.l2_part_m0))
+    int@@: part_m1_cell (cast: (int@@) (@ c.l2_part_m1))
+    int@: part_n_cell (cast: (int@) (@ c.l2_part_n))
+    int: k 0
+    while: mi >= 0 && k < part_n_cell[0] && part_m0_cell[0] != 0
+        if: mi >= part_m0_cell[0][k] && mi < part_m1_cell[0][k]
+            return: (cast: (int) (k))
+        k := k + 1
+    return: (cast: (int) (0 - 1))
+end: lm_compiler_m_part
+
+fn: lm_compiler_method_src (int: mi; const: (char@: path)) const: char@
+    char@@@: part_path_cell (cast: (char@@@) (@ c.l2_part_path))
+    int: k
+    k := lm_compiler_m_code_file(mi)
+    if: k >= 0
+        return: (cast: (const: char@) (part_path_cell[0][k]))
+    return: (cast: (const: char@) (path))
+end: lm_compiler_method_src
+
+fn: lm_compiler_ns_host_of (int: mi) int
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int: ni c.lm_compiler_m_nsof(mi)
+    if: ni < 0
+        return: (cast: (int) (0 - 1))
+    return: (cast: (int) (ns_local_cell[0][ni]))
+end: lm_compiler_ns_host_of
+
+fn: lm_compiler_own_of_local_ns (int: mi; int: ni) int
+    c.LmP0Node@@@: ns_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_ns_at))
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int@: ns_n_cell (cast: (int@) (@ c.l2_ns_n))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int: oi 0
+    if: ni < 0 || ni >= ns_n_cell[0] || ns_local_cell[0][ni] != mi
+        return: (cast: (int) (0 - 1))
+    while: oi < own_n_cell[0]
+        if: own_mi_cell[0][oi] = mi && own_decl_cell[0][oi] = ns_at_cell[0][ni] && c.lm_compiler_own_nsty_get(oi) = ni
+            return: (cast: (int) (oi))
+        oi := oi + 1
+    ---
+    return: (cast: (int) (0 - 1))
+end: lm_compiler_own_of_local_ns
+
+fn: lm_compiler_body_receives (const: (c.LmP0Structure@: body)) int
+    c.LmP0Field@: field
+    c.LmP0Field@: inner
+    c.LmP0Node@: stmt
+    c.LmP0Text@: nm
+    if: body = 0
+        return: (cast: (int) (0))
+    field := c.lm_compiler_next_active(body\first_field)
+    while: field != 0
+        stmt := field\value
+        if: stmt != 0 && stmt\kind = c.LM_P0_NODE_STRUCTURE && stmt\as != 0 && stmt\as\structure != 0 && lm_compiler_body_receives((cast: (const: c.LmP0Structure@) (stmt\as\structure))) != 0
+            return: (cast: (int) (1))
+        if: c.lm_compiler_receive_msg_shape(stmt, @ nm, 0) = 0
+            return: (cast: (int) (1))
+        if: stmt != 0 && stmt\kind = c.LM_P0_NODE_FRAME && stmt\as != 0 && stmt\as\frame != 0 && stmt\as\frame\body != 0
+            if: lm_compiler_for_find(stmt) >= 0 && c.lm_compiler_scope_block(stmt) = stmt\as\frame\body && lm_compiler_body_receives((cast: (const: c.LmP0Structure@) (stmt\as\frame\body))) != 0
+                return: (cast: (int) (1))
+            inner := c.lm_compiler_next_active(lm_compiler_call_actuals((cast: (const: c.LmP0Structure@) (stmt\as\frame\body))))
+            while: inner != 0
+                if: inner\value != 0 && inner\value\kind = c.LM_P0_NODE_STRUCTURE && inner\value\as != 0 && lm_compiler_body_receives((cast: (const: c.LmP0Structure@) (inner\value\as\structure))) != 0
+                    return: (cast: (int) (1))
+                inner := c.lm_compiler_next_active(inner\next)
+            ---
+        ---
+        field := c.lm_compiler_next_active(field\next)
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_body_receives
+
+fn: lm_compiler_own_direct (int: mi; int: k) int
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int@@: own_ty_cell (cast: (int@@) (@ c.l2_own_ty))
+    int: ty
+    if: mi < 0 || k < 0 || k >= own_n_cell[0]
+        return: (cast: (int) (0))
+    ty := own_ty_cell[0][k]
+    return: (cast: (int) (ty = 0 || ty = 1 || ty = 2 || ty = 3 || ty = 36 || c.lm_compiler_own_is_pointer(ty) != 0))
+end: lm_compiler_own_direct
+
+# The explicit reserved data reference is an activation input. Its
+# source spelling may also label a retained Structure; that source child
+# is not another storage cell for the already bound input.
+fn: lm_compiler_default_data_name (int: mi; const: (c.LmP0Text@: name)) int
+    if: mi < 0 || c.lm_compiler_asgn_root(mi) != 0 || c.lm_compiler_m_machine(mi) != 0
+        return: 0
+    return: c.lm_compiler_text_eq(name, "data")
+end: lm_compiler_default_data_name
+
+fn: lm_compiler_default_data_input (int: mi; int: pk) int
+    int@@: arity (cast: (int@@) (@ c.l2_m_arity))
+    if: mi < 0 || pk < arity[0][mi]
+        return: 0
+    return: lm_compiler_default_data_name(mi, c.lm_compiler_dn(mi, pk - arity[0][mi]))
+end: lm_compiler_default_data_input
+
+fn: lm_compiler_formal_row (int: mi; int: pk) int
+    int@@: m_arity_cell (cast: (int@@) (@ c.l2_m_arity))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    c.LmP0Text@: name
+    int: own
+    if: mi < 0 || pk < 0
+        return: (cast: (int) (-1))
+    if: pk < m_arity_cell[0][mi]
+        name := c.lm_compiler_fn(mi, pk)
+    else:
+        name := c.lm_compiler_dn(mi, pk - m_arity_cell[0][mi])
+    if: lm_compiler_default_data_input(mi, pk) != 0
+        return: -1
+    own := lm_compiler_own_visible(mi, name)
+    if: own >= 0 && own_mi_cell[0][own] = mi
+        return: (cast: (int) (own))
+    return: (cast: (int) (-1))
+end: lm_compiler_formal_row
+
+# An existing input without an own receiving cell is assigned in place.
+# Retained source syntax does not make that reached statement inert.
+fn: lm_compiler_assignment_input (int: mi; const: (c.LmP0Node@: stmt)) int
+    int: input
+    if: c.lm_compiler_is_asgn(stmt, mi) = 0
+        return: -1
+    input := c.lm_compiler_param_find(mi, (cast: (const: c.LmP0Text@) (stmt\as\frame\head)))
+    if: input < 0 || lm_compiler_formal_row(mi, input) >= 0
+        return: -1
+    return: input
+end: lm_compiler_assignment_input
+
+# A retained Structure value and an ordinary expression use their existing
+# source classification. Assigning the former does not evaluate its fields.
+fn: lm_compiler_input_source_definition (int: mi; const: (c.LmP0Node@: stmt)) int
+    int: own
+    const: (c.LmP0Frame@: frame)
+    if: lm_compiler_assignment_input(mi, stmt) < 0
+        return: -1
+    own := c.lm_compiler_own_by_decl(mi, stmt)
+    if: own < 0 || c.lm_compiler_source_definition_ns(own) < 0
+        return: -1
+    frame := stmt\as\frame
+    if: c.lm_compiler_atom_only_tail(frame) != 0 || c.lm_compiler_expr_only_tail(frame) != 0
+        return: -1
+    return: own
+end: lm_compiler_input_source_definition
+
+fn: lm_compiler_inert_source_row (int: mi; const: (c.LmP0Node@: stmt)) int
+    # Keeping an anonymous child's data field does not suppress the same
+    # body's execution in the surrounding activation.
+    if: stmt != 0 && stmt\kind = c.LM_P0_NODE_STRUCTURE
+        return: -1
+    if: lm_compiler_assignment_input(mi, stmt) >= 0 && lm_compiler_input_source_definition(mi, stmt) < 0
+        return: -1
+return: c.lm_compiler_ns_constructed_row(mi, stmt)
+
+fn: lm_compiler_name_cell (int: mi; const: (c.LmP0Text@: t)) int
+    int: pi c.lm_compiler_param_find(mi, t)
+    int: k
+    if: pi >= 0
+        return: (cast: (int) (lm_compiler_formal_row(mi, pi)))
+    k := lm_compiler_own_visible(mi, t)
+    if: k >= 0 && lm_compiler_own_direct(mi, k) != 0
+        return: (cast: (int) (k))
+    return: (cast: (int) (0 - 1))
+end: lm_compiler_name_cell
+
+fn: lm_compiler_resolved_own (int: mi; const: (c.LmP0Text@: t)) int
+    int: k lm_compiler_name_cell(mi, t)
+    if: k < 0 && c.lm_compiler_param_find(mi, t) < 0
+        k := lm_compiler_own_visible(mi, t)
+    return: (cast: (int) (k))
+end: lm_compiler_resolved_own
+
+fn: lm_compiler_asgn_root (int: i) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
+    int@: part_n_cell (cast: (int@) (@ c.l2_part_n))
+    int@@: part_ns_cell (cast: (int@@) (@ c.l2_part_ns))
+    int: k 0
+    if: i = e_cell[0]
+        return: (cast: (int) (1))
+    while: k < part_n_cell[0]
+        if: part_ns_cell[0] != 0 && part_ns_cell[0][k] >= 0 && ns_proc_cell[0][part_ns_cell[0][k]] = i
+            return: (cast: (int) (1))
+        k := k + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_asgn_root
+
+fn: lm_compiler_dyn_add (int: mi; const: (c.LmP0Text@: t); int: ty) int
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    int@: alloc_kind_cell (cast: (int@) (@ c.l2_alloc_kind))
+    int@@: m_dyn_cell (cast: (int@@) (@ c.l2_m_dyn))
+    int: k
+    int: i
+    c.LmP0Text@: saved
+    if: mi < 0 || t = 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_formal_find(mi, t) >= 0
+        return: (cast: (int) (0))
+    k := c.lm_compiler_dyn_find(mi, t)
+    if: k >= 0
+        return: (cast: (int) (0))
+    if: m_dyn_cell[0][mi] >= c.INT_MAX
+        alloc_err_cell[0] := 2
+        return: (cast: (int) (1))
+    if: lm_compiler_hidden_reserve(mi, m_dyn_cell[0][mi] + 1) != 0
+        return: (cast: (int) (1))
+    # The table owns its Text view, not the original source bytes. Prefix
+    # views may be machine locals, but their bytes belong to the live P0
+    # document. Preserve that byte identity for exact source diagnostics.
+    alloc_kind_cell[0] := 5
+    saved := (cast: (c.LmP0Text@) c.lm_compiler_xmalloc(c.sizeof(c.LmP0Text)))
+    if: saved = 0
+        return: (cast: (int) (1))
+    saved\data := t\data
+    saved\length := t\length
+    i := m_dyn_cell[0][mi]
+    while: i > 0 && c.lm_compiler_name_before(t, c.lm_compiler_dn(mi, i - 1))
+        if: c.lm_compiler_dn_set(mi, i, c.lm_compiler_dn(mi, i - 1)) != 0
+            return: (cast: (int) (1))
+        if: c.lm_compiler_dt_set(mi, i, c.lm_compiler_dt(mi, i - 1)) != 0
+            return: (cast: (int) (1))
+        i := i - 1
+    if: c.lm_compiler_dn_set(mi, i, saved) != 0
+        return: (cast: (int) (1))
+    if: c.lm_compiler_dt_set(mi, i, ty) != 0
+        return: (cast: (int) (1))
+    m_dyn_cell[0][mi] := m_dyn_cell[0][mi] + 1
+    return: (cast: (int) (0))
+end: lm_compiler_dyn_add
+
+fn: lm_compiler_source_save (c.L2SourceSite@: saved) int
+    int@: check_unevaluated_cell (cast: (int@) (@ c.l2_check_unevaluated))
+    int@: cur_mi_cell (cast: (int@) (@ c.l2_cur_mi))
+    int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    int@: here_source_mi_cell (cast: (int@) (@ c.l2_here_source_mi))
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    size_t@: vis_at_cell (cast: (size_t@) (@ c.l2_vis_at))
+    int@: vis_on_cell (cast: (int@) (@ c.l2_vis_on))
+    int: i 0
+    saved\method := here_mi_cell[0]
+    saved\source_method := here_source_mi_cell[0]
+    saved\current_method := cur_mi_cell[0]
+    saved\source := here_node_cell[0]
+    saved\excluded := own_excl_cell[0]
+    saved\visibility := vis_on_cell[0]
+    saved\visible_at := vis_at_cell[0]
+    saved\unevaluated := check_unevaluated_cell[0]
+    saved\scope_count := scope_n_cell[0]
+    saved\scopes := 0
+    if: scope_n_cell[0] > 0
+        if: c.lm_compiler_mul_ok((cast: (size_t) scope_n_cell[0]), c.sizeof((cast: (c.LmP0Node@) 0))) = 0
+            return: (cast: (int) (1))
+        c.lm_compiler_alloc_note("source-scopes")
+        saved\scopes := (cast: (c.LmP0Node@@) c.lm_compiler_xmalloc((cast: (size_t) scope_n_cell[0]) * c.sizeof((cast: (c.LmP0Node@) 0))))
+        if: saved\scopes = 0
+            return: (cast: (int) (1))
+        while: i < scope_n_cell[0]
+            saved\scopes[i] := scope_at_cell[0][i]
+            i := i + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_source_save
+
+fn: lm_compiler_source_restore (const: (c.L2SourceSite@: saved)) int
+    int@: check_unevaluated_cell (cast: (int@) (@ c.l2_check_unevaluated))
+    int@: cur_mi_cell (cast: (int@) (@ c.l2_cur_mi))
+    int@: here_source_mi_cell (cast: (int@) (@ c.l2_here_source_mi))
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    size_t@: vis_at_cell (cast: (size_t@) (@ c.l2_vis_at))
+    int@: vis_on_cell (cast: (int@) (@ c.l2_vis_on))
+    int: i 0
+    scope_n_cell[0] := 0
+    lm_compiler_here_at_method((cast: (int) (saved\method)), (cast: (const: c.LmP0Node@) (saved\source)))
+    here_source_mi_cell[0] := saved\source_method
+    cur_mi_cell[0] := saved\current_method
+    own_excl_cell[0] := saved\excluded
+    vis_on_cell[0] := saved\visibility
+    vis_at_cell[0] := saved\visible_at
+    check_unevaluated_cell[0] := saved\unevaluated
+    while: i < saved\scope_count
+        if: lm_compiler_scope_push((cast: (const: c.LmP0Node@) (saved\scopes[i]))) != 0
+            return: (cast: (int) (1))
+        i := i + 1
+    return: (cast: (int) (0))
+end: lm_compiler_source_restore
+
+fn: lm_compiler_own_lexical (int: mi; const: (c.LmP0Text@: t)) int
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    c.L2SourceSite: saved
+    int: own -1
+    int: i 0
+    int: restored
+    if: lm_compiler_source_save(@ saved) != 0
+        return: (cast: (int) (-1))
+    scope_n_cell[0] := 0
+    own_excl_cell[0] := -1
+    lm_compiler_vis_method(mi)
+    i := lm_compiler_oix_first(t)
+    while: i >= 0
+        if: c.lm_compiler_text_same(own_name_cell[0][i], t) != 0 && lm_compiler_own_unit_seen(i, mi) != 0
+            if: c.lm_compiler_own_source_after(i, own) != 0
+                own := i
+        ---
+        i := lm_compiler_oix_after(i)
+    restored := lm_compiler_source_restore(@ saved)
+    c.L2SourceSite@: saved_view (cast: (c.L2SourceSite@) (@ saved))
+    c.lm_compiler_xfree((cast: (@) saved_view\scopes))
+    if: restored != 0
+        return: (cast: (int) (-1))
+    return: (cast: (int) (own))
+end: lm_compiler_own_lexical
+
+fn: lm_compiler_scope_free () int
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_cap_cell (cast: (int@) (@ c.l2_scope_cap))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    if: scope_at_cell[0] != 0
+        c.lm_compiler_xfree((cast: (@) scope_at_cell[0]))
+    scope_at_cell[0] := 0
+    scope_n_cell[0] := 0
+    scope_cap_cell[0] := 0
+    return: (cast: (int) (0))
+end: lm_compiler_scope_free
+
+fn: lm_compiler_scope_reserve (int: need) int
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    int@: alloc_kind_cell (cast: (int@) (@ c.l2_alloc_kind))
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_cap_cell (cast: (int@) (@ c.l2_scope_cap))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    size_t: cap
+    size_t: need_u
+    size_t: psz
+    size_t: nb
+    c.LmP0Node@@: nn 0
+    int: i
+    if: need < 0
+        return: (cast: (int) (1))
+    if: need <= scope_cap_cell[0]
+        return: (cast: (int) (0))
+    if: need > c.INT_MAX
+        alloc_err_cell[0] := 2
+        return: (cast: (int) (1))
+    need_u := (cast: (size_t) need)
+    cap := (cast: (size_t) scope_cap_cell[0])
+    if: cap < 1U
+        cap := 4U
+    while: cap < need_u
+        if: cap > ((cast: (size_t) -1) / 2U)
+            alloc_err_cell[0] := 2
+            return: (cast: (int) (1))
+        cap := cap * 2U
+    psz := c.sizeof((cast: (char@) 0))
+    if: c.lm_compiler_mul_ok(cap, psz) = 0
+        alloc_err_cell[0] := 2
+        return: (cast: (int) (1))
+    nb := cap * psz
+    alloc_kind_cell[0] := 5
+    nn := (cast: (c.LmP0Node@@) c.lm_compiler_xmalloc(nb))
+    if: nn = 0
+        return: (cast: (int) (1))
+    c.memset((cast: (@) nn), 0, nb)
+    i := 0
+    while: i < scope_n_cell[0]
+        nn[i] := scope_at_cell[0][i]
+        i := i + 1
+    if: scope_at_cell[0] != 0
+        c.lm_compiler_xfree((cast: (@) scope_at_cell[0]))
+    scope_at_cell[0] := nn
+    scope_cap_cell[0] := (cast: (int) cap)
+    return: (cast: (int) (0))
+end: lm_compiler_scope_reserve
+
+fn: lm_compiler_scope_push (const: (c.LmP0Node@: source_node)) int
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    if: source_node = 0
+        return: (cast: (int) (1))
+    if: lm_compiler_scope_reserve(scope_n_cell[0] + 1) != 0
+        return: (cast: (int) (1))
+    scope_at_cell[0][scope_n_cell[0]] := (cast: (c.LmP0Node@) source_node)
+    scope_n_cell[0] := scope_n_cell[0] + 1
+    return: (cast: (int) (0))
+end: lm_compiler_scope_push
+
+fn: lm_compiler_scope_pop () int
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    if: scope_n_cell[0] <= 0
+        return: (cast: (int) (1))
+    scope_n_cell[0] := scope_n_cell[0] - 1
+    scope_at_cell[0][scope_n_cell[0]] := 0
+    return: (cast: (int) (0))
+end: lm_compiler_scope_pop
+
+fn: lm_compiler_scope_has (const: (c.LmP0Node@: source_node)) int
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    int: i 0
+    if: source_node = 0
+        return: (cast: (int) (0))
+    while: i < scope_n_cell[0]
+        if: scope_at_cell[0][i] = source_node
+            return: (cast: (int) (1))
+        i := i + 1
+    return: (cast: (int) (0))
+end: lm_compiler_scope_has
+
+fn: lm_compiler_scope_host () c.LmP0Node@
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    if: scope_n_cell[0] <= 0
+        return: (cast: (c.LmP0Node@) (0))
+    return: (cast: (c.LmP0Node@) (scope_at_cell[0][scope_n_cell[0] - 1]))
+end: lm_compiler_scope_host
+
+fn: lm_compiler_source_definition_unit_ns (int: own) int
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int@@: ns_parent_cell (cast: (int@@) (@ c.l2_ns_parent))
+    int: ni c.lm_compiler_source_definition_ns(own)
+    if: ni < 0 || ns_local_cell[0][ni] >= 0 || ns_parent_cell[0][ni] >= 0
+        return: (cast: (int) (-1))
+    return: (cast: (int) (ni))
+end: lm_compiler_source_definition_unit_ns
+
+fn: lm_compiler_for_find (const: (c.LmP0Node@: source_node)) int
+    int@: for_n_cell (cast: (int@) (@ c.l2_for_n))
+    c.LmP0Node@@@: for_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_node))
+    int: i 0
+    if: source_node = 0
+        return: (cast: (int) (-1))
+    while: i < for_n_cell[0]
+        if: for_node_cell[0][i] = source_node
+            return: (cast: (int) (i))
+        i := i + 1
+    return: (cast: (int) (-1))
+end: lm_compiler_for_find
+
+fn: lm_compiler_for_owner (int: k) int
+    int@@: for_mi_cell (cast: (int@@) (@ c.l2_for_mi))
+    int@: for_n_cell (cast: (int@) (@ c.l2_for_n))
+    if: k >= 0 && k < for_n_cell[0]
+        return: (cast: (int) (for_mi_cell[0][k]))
+    return: (cast: (int) (0 - 1))
+end: lm_compiler_for_owner
+
+fn: lm_compiler_m_own_count (int: mi) int
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int: i 0
+    int: n 0
+    if: c.lm_compiler_m_nsof(mi) >= 0
+        return: (cast: (int) (0))
+    while: i < own_n_cell[0]
+        if: own_host_cell[0][i] = 0 && own_mi_cell[0][i] = mi
+            n := n + 1
+        i := i + 1
+    ---
+    return: (cast: (int) (n))
+end: lm_compiler_m_own_count
+
+fn: lm_compiler_ns_source_rank (int: ni; const: (c.LmP0Node@: site)) int
+    c.LmP0Node@@@: ns_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_ns_at))
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int@: ns_n_cell (cast: (int@) (@ c.l2_ns_n))
+    int@@: ns_parent_cell (cast: (int@@) (@ c.l2_ns_parent))
+    const: (c.LmP0Structure@@: ruse_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_ruse_unit)))
+    int@: vis_on_cell (cast: (int@) (@ c.l2_vis_on))
+    int: parent
+    int: depth 0
+    if: ni < 0 || ni >= ns_n_cell[0] || ns_local_cell[0][ni] >= 0 || vis_on_cell[0] = 2
+        return: (cast: (int) (-1))
+    parent := ns_parent_cell[0][ni]
+    if: parent < 0
+        if: lm_compiler_vis_ok(ns_at_cell[0][ni]) = 0
+            return: (cast: (int) (-1))
+        ---
+    else:
+        if: site = 0 || c.lm_compiler_node_in(c.lm_compiler_head_source_node(ns_at_cell[0][parent]), site) = 0
+            return: (cast: (int) (-1))
+        ---
+    ---
+    # Offsets compare only within one original source tree. The unchanged
+    # part visibility boundary decides cross-file eligibility, not byte order.
+    if: site != 0 && site\span != 0 && ns_at_cell[0][ni] != 0 && ns_at_cell[0][ni]\span != 0 && (parent >= 0 || (c.lm_compiler_struct_has(ruse_unit_cell[0], site) != 0 && c.lm_compiler_struct_has(ruse_unit_cell[0], ns_at_cell[0][ni]) != 0)) && ns_at_cell[0][ni]\span\offset > site\span\offset
+        return: (cast: (int) (-1))
+    while: parent >= 0 && parent < ns_n_cell[0]
+        depth := depth + 1
+        parent := ns_parent_cell[0][parent]
+    ---
+    return: (cast: (int) (depth))
+end: lm_compiler_ns_source_rank
+
+fn: lm_compiler_contract_source_node (c.L2TypeContract@: value) const: c.LmP0Node@
+    c.L2Declaration@@: declarations_cell (cast: (c.L2Declaration@@) (@ c.l2_declarations))
+    int@: cmap_n_cell (cast: (int@) (@ c.l2_cmap_n))
+    int@: cmap_cap_cell (cast: (int@) (@ c.l2_cmap_cap))
+    c.L2TypeContract@@@: cmap_key_cell (cast: (c.L2TypeContract@@@) (@ c.l2_cmap_key))
+    int@@: cmap_head_cell (cast: (int@@) (@ c.l2_cmap_head))
+    c.L2Declaration@@@: ent_decl_cell (cast: (c.L2Declaration@@@) (@ c.l2_cmap_ent_decl))
+    int@@: ent_next_cell (cast: (int@@) (@ c.l2_cmap_ent_next))
+    c.L2Declaration@@@: csn_buf_cell (cast: (c.L2Declaration@@@) (@ c.l2_csn_buf))
+    int@@: csn_ord_cell (cast: (int@@) (@ c.l2_csn_ord))
+    int@: decl_gen_cell (cast: (int@) (@ c.l2_decl_gen))
+    int@: cmap_gen_cell (cast: (int@) (@ c.l2_cmap_gen))
+    const: (c.LmP0Node@: best 0)
+    c.L2Declaration@: declaration 0
+    c.L2TypeContract@: contract
+    int: matched
+    int: i
+    int: e
+    int: k 0
+    int: j
+    int: pick
+    if: value = 0
+        return: (cast: (const: c.LmP0Node@) (0))
+    # tp112: the candidates come from the contract index (l2_cmap_*, written by l2_frontend_resolve at every declaration
+    # creation and contract rewrite); each is re-checked against its current chains exactly as the list walk tested it,
+    # then the fold runs newest first (descending creation ordinal l2_dord_*, the order of l2_declarations). An empty
+    # list or an empty index answers 0, as the walk did.
+    if: declarations_cell[0] = 0 || cmap_gen_cell[0] != decl_gen_cell[0] || cmap_n_cell[0] = 0 || cmap_key_cell[0] = 0 || cmap_cap_cell[0] <= 0
+        return: (cast: (const: c.LmP0Node@) (0))
+    i := lm_compiler_cmap_rslot(value, cmap_cap_cell[0])
+    while: cmap_key_cell[0][i] != 0 && cmap_key_cell[0][i] != value
+        i := i + 1
+        if: i >= cmap_cap_cell[0]
+            i := 0
+    ---
+    if: cmap_key_cell[0][i] = 0
+        return: (cast: (const: c.LmP0Node@) (0))
+    e := cmap_head_cell[0][i]
+    while: e > 0
+        declaration := ent_decl_cell[0][e - 1]
+        matched := 0
+        contract := declaration\contract
+        while: contract != 0
+            if: contract = value
+                matched := 1
+            contract := contract\operand
+        ---
+        contract := declaration\asserted_contract
+        while: contract != 0
+            if: contract = value
+                matched := 1
+            contract := contract\operand
+        ---
+        if: matched != 0
+            j := 0
+            while: j < k && csn_buf_cell[0][j] != declaration
+                j := j + 1
+            if: j = k
+                if: lm_compiler_csn_room(k + 1) != 0
+                    return: (cast: (const: c.LmP0Node@) (0))
+                csn_buf_cell[0][k] := declaration
+                csn_ord_cell[0][k] := lm_compiler_dord_rget(declaration)
+                k := k + 1
+            ---
+        ---
+        e := ent_next_cell[0][e - 1]
+    ---
+    while: k > 0
+        pick := 0
+        j := 1
+        while: j < k
+            if: csn_ord_cell[0][j] > csn_ord_cell[0][pick]
+                pick := j
+            j := j + 1
+        ---
+        declaration := csn_buf_cell[0][pick]
+        if: best = 0 || c.lm_compiler_node_in(best, declaration\source) != 0
+            best := declaration\source
+        ---
+        csn_buf_cell[0][pick] := csn_buf_cell[0][k - 1]
+        csn_ord_cell[0][pick] := csn_ord_cell[0][k - 1]
+        k := k - 1
+    ---
+    return: (cast: (const: c.LmP0Node@) (best))
+end: lm_compiler_contract_source_node
+
+fn: lm_compiler_contract_source_begin (c.L2TypeContract@: contract; c.L2SourceSite@: saved; int@: horizon_on; size_t@: horizon_at) int
+    return: (cast: (int) (lm_compiler_contract_source_begin_at(lm_compiler_contract_source_node(contract), -1, saved, horizon_on, horizon_at)))
+end: lm_compiler_contract_source_begin
+
+fn: lm_compiler_contract_source_begin_at (const: (c.LmP0Node@: site); int: owner; c.L2SourceSite@: saved; int@: horizon_on; size_t@: horizon_at) int
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    int@: cur_mi_cell (cast: (int@) (@ c.l2_cur_mi))
+    int@@: for_mi_cell (cast: (int@@) (@ c.l2_for_mi))
+    int@: for_n_cell (cast: (int@) (@ c.l2_for_n))
+    c.LmP0Node@@@: for_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_node))
+    size_t@: here_cell (cast: (size_t@) (@ c.l2_here))
+    int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    int@: here_on_cell (cast: (int@) (@ c.l2_here_on))
+    int@: here_source_mi_cell (cast: (int@) (@ c.l2_here_source_mi))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@: own_excl_cell (cast: (int@) (@ c.l2_own_excl))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    const: (c.LmP0Node@: owner_node 0)
+    const: (c.LmP0Node@: source)
+    int: i 0
+    \horizon_on := here_on_cell[0]
+    \horizon_at := here_cell[0]
+    if: site = 0 || (site = here_node_cell[0] && (owner < 0 || owner = here_mi_cell[0]))
+        return: (cast: (int) (0))
+    if: owner < 0
+        # tp111/tp114: the owning method of a site is memoized (l2_omemo_*: site -> owner, -1 for none; -3 = no entry).
+        # The memo forgets everything when the method table changes (its count l2_m_n or its generation l2_m_gen) and
+        # when any document is destroyed (l2_doc_gen, bumped by every lm_p0_document_destroy of the frontend; a
+        # destroyed document's node addresses may be reused), so an entry is the current owner of the node at that
+        # address and is trusted without the walk of the owner's tree that tp111 re-checked it with.
+        owner := lm_compiler_omemo_get(site)
+        if: owner = -3
+            owner := -1
+            while: i < m_n_cell[0]
+                source := lm_compiler_callable_source_node(i)
+                if: source != 0 && c.lm_compiler_node_in(source, site) != 0
+                    if: owner_node = 0 || c.lm_compiler_node_in(owner_node, source) != 0
+                        owner := i
+                        owner_node := source
+                    ---
+                ---
+                i := i + 1
+            ---
+            lm_compiler_omemo_put(site, owner)
+        ---
+    ---
+    if: lm_compiler_source_save(saved) != 0
+        return: (cast: (int) (-1))
+    scope_n_cell[0] := 0
+    own_excl_cell[0] := -1
+    if: owner >= 0
+        lm_compiler_vis_method(owner)
+    else:
+        lm_compiler_vis_from(site)
+    lm_compiler_here_at_method(owner, site)
+    here_source_mi_cell[0] := owner
+    cur_mi_cell[0] := owner
+    i := 0
+    while: i < for_n_cell[0] && alloc_err_cell[0] = 0
+        if: for_mi_cell[0][i] = owner && c.lm_compiler_node_in(for_node_cell[0][i], site) != 0
+            if: lm_compiler_scope_push(for_node_cell[0][i]) != 0
+                break
+            ---
+        ---
+        i := i + 1
+    ---
+    if: alloc_err_cell[0] != 0
+        lm_compiler_contract_source_end(saved, (\horizon_on), (\horizon_at))
+        return: (cast: (int) (-1))
+    return: (cast: (int) (1))
+end: lm_compiler_contract_source_begin_at
+
+fn: lm_compiler_contract_source_end (c.L2SourceSite@: saved; int: horizon_on; size_t: horizon_at) int
+    size_t@: here_cell (cast: (size_t@) (@ c.l2_here))
+    int@: here_on_cell (cast: (int@) (@ c.l2_here_on))
+    int: restored lm_compiler_source_restore(saved)
+    here_on_cell[0] := horizon_on
+    here_cell[0] := horizon_at
+    c.lm_compiler_xfree((cast: (@) saved\scopes))
+    return: (cast: (int) (restored))
+end: lm_compiler_contract_source_end
+
+fn: lm_compiler_nsty_set (int: mi; int: k; int: ni) int
+    int@: nsty_cap_cell (cast: (int@) (@ c.l2_nsty_cap))
+    int@@: nsty_k_cell (cast: (int@@) (@ c.l2_nsty_k))
+    int@@: nsty_mi_cell (cast: (int@@) (@ c.l2_nsty_mi))
+    int@: nsty_n_cell (cast: (int@) (@ c.l2_nsty_n))
+    int@@: nsty_ni_cell (cast: (int@@) (@ c.l2_nsty_ni))
+    int: cap
+    int@: nmi 0
+    int@: nk 0
+    int@: nni 0
+    if: ni < 0
+        return: (cast: (int) (0))
+    if: nsty_n_cell[0] >= nsty_cap_cell[0]
+        cap := nsty_cap_cell[0]
+        if: cap < 1
+            cap := 8
+        while: cap <= nsty_n_cell[0]
+            if: cap > c.INT_MAX / 2
+                cap := nsty_n_cell[0] + 1
+            else:
+                cap := cap * 2
+            ---
+        nmi := (cast: (int@) c.malloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        nk := (cast: (int@) c.malloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        nni := (cast: (int@) c.malloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        if: nmi = 0 || nk = 0 || nni = 0
+            if: nmi != 0
+                c.free((cast: (@) nmi))
+            if: nk != 0
+                c.free((cast: (@) nk))
+            if: nni != 0
+                c.free((cast: (@) nni))
+            return: (cast: (int) (1))
+        if: nsty_n_cell[0] > 0
+            c.memcpy((cast: (@) nmi), (cast: (@) nsty_mi_cell[0]), (cast: (size_t) nsty_n_cell[0]) * c.sizeof(c.int))
+            c.memcpy((cast: (@) nk), (cast: (@) nsty_k_cell[0]), (cast: (size_t) nsty_n_cell[0]) * c.sizeof(c.int))
+            c.memcpy((cast: (@) nni), (cast: (@) nsty_ni_cell[0]), (cast: (size_t) nsty_n_cell[0]) * c.sizeof(c.int))
+        if: nsty_mi_cell[0] != 0
+            c.free((cast: (@) nsty_mi_cell[0]))
+        if: nsty_k_cell[0] != 0
+            c.free((cast: (@) nsty_k_cell[0]))
+        if: nsty_ni_cell[0] != 0
+            c.free((cast: (@) nsty_ni_cell[0]))
+        nsty_mi_cell[0] := nmi
+        nsty_k_cell[0] := nk
+        nsty_ni_cell[0] := nni
+        nsty_cap_cell[0] := cap
+    nsty_mi_cell[0][nsty_n_cell[0]] := mi
+    nsty_k_cell[0][nsty_n_cell[0]] := k
+    nsty_ni_cell[0][nsty_n_cell[0]] := ni
+    nsty_n_cell[0] := nsty_n_cell[0] + 1
+    return: (cast: (int) (0))
+end: lm_compiler_nsty_set
+
+fn: lm_compiler_own_nsty_set (int: oi; int: ni) int
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    if: oi < 0 || ni < 0
+        return: (cast: (int) (0))
+    return: (cast: (int) (lm_compiler_nsty_set(own_mi_cell[0][oi], 0 - 2 - oi, ni)))
+end: lm_compiler_own_nsty_set
+
+fn: lm_compiler_callable_source_node (int: mi) c.LmP0Node@
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Node@@@: ns_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_ns_at))
+    int: ni
+    if: m_node_cell[0][mi] != 0
+        return: (cast: (c.LmP0Node@) (m_node_cell[0][mi]))
+    ni := c.lm_compiler_m_nsof(mi)
+    if: ni >= 0
+        return: (cast: (c.LmP0Node@) (ns_at_cell[0][ni]))
+    return: (cast: (c.LmP0Node@) (0))
+end: lm_compiler_callable_source_node
+
+fn: lm_compiler_source_is_callable_definition (const: (c.LmP0Node@: source_node)) int
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Node@@@: ns_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_ns_at))
+    int: mi 0
+    int: ni
+    if: source_node = 0
+        return: (cast: (int) (0))
+    while: mi < m_n_cell[0]
+        if: m_node_cell[0][mi] = source_node
+            return: (cast: (int) (1))
+        ni := c.lm_compiler_m_nsof(mi)
+        if: ni >= 0 && c.lm_compiler_ns_original_body(ni) != 0 && ns_at_cell[0][ni] = source_node
+            return: (cast: (int) (1))
+        mi := mi + 1
+    return: (cast: (int) (0))
+end: lm_compiler_source_is_callable_definition
+
+fn: lm_compiler_callable_source_frame (int: mi) c.LmP0Frame@
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Node@: source_node m_node_cell[0][mi]
+    if: source_node != 0 && source_node\kind = c.LM_P0_NODE_FRAME && source_node\as != 0
+        return: (cast: (c.LmP0Frame@) (source_node\as\frame))
+    return: (cast: (c.LmP0Frame@) (c.lm_compiler_ns_defining_frame(c.lm_compiler_m_nsof(mi))))
+end: lm_compiler_callable_source_frame
+
+fn: lm_compiler_m_consumer (int: m) int
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    if: m < 0 || m >= m_n_cell[0]
+        return: (cast: (int) (0))
+    if: m_node_cell[0][m] != 0 && m_node_cell[0][m]\as != 0 && m_node_cell[0][m]\as\frame != 0
+        return: (cast: (int) (1))
+    return: (cast: (int) ((cast: (int) (m_node_cell[0][m] = 0 && m_body_cell[0][m] != 0 && c.lm_compiler_m_nsof(m) >= 0))))
+end: lm_compiler_m_consumer
+
+fn: lm_compiler_graph_nsty (int: mi; const: (c.LmP0Text@: name)) int
+    int@@: ml_ns_cell (cast: (int@@) (@ c.l2_ml_ns))
+    int: i
+    if: mi < 0 || name = 0
+        return: (cast: (int) (0 - 1))
+    i := lm_compiler_resolved_own(mi, name)
+    if: i >= 0
+        return: (cast: (int) (c.lm_compiler_own_nsty_get(i)))
+    i := c.lm_compiler_param_find(mi, name)
+    if: i >= 0
+        return: (cast: (int) (lm_compiler_input_model(mi, i)))
+    i := lm_compiler_own_visible(mi, name)
+    if: i >= 0
+        return: (cast: (int) (c.lm_compiler_own_nsty_get(i)))
+    i := lm_compiler_ml_find(name)
+    if: i >= 0
+        return: (cast: (int) (ml_ns_cell[0][i]))
+    return: (cast: (int) (0 - 1))
+end: lm_compiler_graph_nsty
+
+fn: lm_compiler_catch_find (int: mi; const: (c.LmP0Text@: tname); const: (char@: cname); c.LmP0Structure@@: out_blk; int@: out_idx) c.LmP0Node@
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    int: lv
+    int: idx 0
+    c.LmP0Node@: prev 0
+    c.LmP0Node@: cf 0
+    c.LmP0Structure@: blk 0
+    lv := scope_n_cell[0] - 1
+    while: lv >= -1
+        blk := 0
+        if: lv >= 0
+            blk := c.lm_compiler_scope_block(scope_at_cell[0][lv])
+        if: lv < 0 && mi >= 0 && mi < m_n_cell[0] && m_body_cell[0][mi] != 0 && m_body_cell[0][mi]\kind = c.LM_P0_NODE_STRUCTURE && m_body_cell[0][mi]\as != 0
+            blk := m_body_cell[0][mi]\as\structure
+        cf := c.lm_compiler_block_catch(blk, tname, cname, @ idx)
+        if: cf != 0 && cf != prev
+            if: out_blk != 0
+                \out_blk := blk
+            if: out_idx != 0
+                \out_idx := idx
+            return: (cast: (c.LmP0Node@) (cf))
+        prev := 0
+        if: lv >= 0 && c.lm_compiler_frame_head(scope_at_cell[0][lv], "catch")
+            prev := scope_at_cell[0][lv]
+        lv := lv - 1
+    return: (cast: (c.LmP0Node@) (0))
+end: lm_compiler_catch_find
+
+fn: lm_compiler_is_letter_name (int: mi; const: (c.LmP0Node@: source_node)) int
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    c.LmP0Text@: name 0
+    int: oi
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_ATOM || source_node\as = 0 || source_node\as\atom = 0
+        return: (cast: (int) (0))
+    oi := lm_compiler_own_visible(mi, (cast: (const: c.LmP0Text@) (source_node\as\atom)))
+    if: oi < 0 || own_decl_cell[0][oi] = 0
+        return: (cast: (int) (0))
+    return: (cast: (int) ((cast: (int) (c.lm_compiler_receive_msg_shape(own_decl_cell[0][oi], @ name, 0) = 0))))
+end: lm_compiler_is_letter_name
+
+fn: lm_compiler_letter_value_own (int: mi; c.LmP0Field@: first; int: count) int
+    c.LmP0Node@: value
+    int: own
+    first := c.lm_compiler_next_active(first)
+    if: first = 0 || first\value = 0
+        return: (cast: (int) (-1))
+    value := first\value
+    if: count = 2 && value\kind = c.LM_P0_NODE_ATOM && c.lm_compiler_text_eq(value\as\atom, "@") != 0
+        return: (cast: (int) (lm_compiler_letter_value_own(mi, (cast: (c.LmP0Field@) (first\next)), 1)))
+    if: count != 1
+        return: (cast: (int) (-1))
+    if: value\kind = c.LM_P0_NODE_STRUCTURE
+        return: (cast: (int) (lm_compiler_letter_value_own(mi, (cast: (c.LmP0Field@) (value\as\structure\first_field)), (cast: (int) (c.lm_compiler_count_active(value\as\structure))))))
+    if: c.lm_compiler_frame_head(value, "@") != 0 && c.lm_compiler_count_active(value\as\frame\body) = 1
+        return: (cast: (int) (lm_compiler_letter_value_own(mi, (cast: (c.LmP0Field@) (value\as\frame\body\first_field)), 1)))
+    if: value\kind != c.LM_P0_NODE_ATOM || value\as = 0 || value\as\atom = 0
+        return: (cast: (int) (-1))
+    if: lm_compiler_is_letter_name(mi, value) = 0
+        return: (cast: (int) (-1))
+    own := lm_compiler_own_visible(mi, (cast: (const: c.LmP0Text@) (value\as\atom)))
+    if: own < 0
+        return: (cast: (int) (-1))
+    return: (cast: (int) (own))
+end: lm_compiler_letter_value_own
+
+fn: lm_compiler_is_letter_value (int: mi; c.LmP0Field@: first; int: count) int
+    return: (cast: (int) ((cast: (int) (lm_compiler_letter_value_own(mi, first, count) >= 0))))
+end: lm_compiler_is_letter_value
+
+fn: lm_compiler_here_at_method (int: mi; const: (c.LmP0Node@: n)) int
+    int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
+    int@: here_source_mi_cell (cast: (int@) (@ c.l2_here_source_mi))
+    if: here_mi_cell[0] != mi
+        here_source_mi_cell[0] := mi
+    here_mi_cell[0] := mi
+    return: (cast: (int) (lm_compiler_here_at(n)))
+end: lm_compiler_here_at_method
+
+fn: lm_compiler_here_at (const: (c.LmP0Node@: n)) int
+    size_t@: here_cell (cast: (size_t@) (@ c.l2_here))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    int@: here_on_cell (cast: (int@) (@ c.l2_here_on))
+    here_node_cell[0] := (cast: (c.LmP0Node@) n)
+    here_on_cell[0] := 0
+    if: n != 0 && n\span != 0
+        here_cell[0] := n\span\offset
+        here_on_cell[0] := 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_here_at
+
+fn: lm_compiler_body_root (int: mi; const: (char@: pd); size_t: off; size_t: len) int
+    int@@: for_mi_cell (cast: (int@@) (@ c.l2_for_mi))
+    int@: for_n_cell (cast: (int@) (@ c.l2_for_n))
+    c.LmP0Node@@@: for_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_node))
+    int@@: for_parent_cell (cast: (int@@) (@ c.l2_for_parent))
+    c.LmP0Node@@@: for_stmt_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_stmt))
+    size_t@: here_cell (cast: (size_t@) (@ c.l2_here))
+    int@: here_on_cell (cast: (int@) (@ c.l2_here_on))
+    int: k 0
+    int: best 0 - 1
+    int: pk
+    const: (c.LmP0Node@: st)
+    if: mi < 0 || pd = 0 || len = 0U
+        return: (cast: (int) (0 - 1))
+    while: k < for_n_cell[0]
+        st := for_stmt_cell[0][k]
+        pk := for_parent_cell[0][k]
+        if: for_mi_cell[0][k] = mi && st != 0 && st\kind = c.LM_P0_NODE_FRAME && st\as != 0 && st\as\frame != 0 && st\as\frame\head != 0 && c.lm_compiler_name_is_seg(st\as\frame\head, pd, off, len) != 0 && (pk < 0 || lm_compiler_scope_has(for_node_cell[0][pk]) != 0) && (lm_compiler_scope_has(for_node_cell[0][k]) != 0 || here_on_cell[0] = 0 || st\span = 0 || st\span\offset < here_cell[0])
+            best := k
+        k := k + 1
+    ---
+    return: (cast: (int) (best))
+end: lm_compiler_body_root
+
+fn: lm_compiler_body_named (int: mi; const: (c.LmP0Text@: t)) int
+    if: t = 0 || t\data = 0
+        return: (cast: (int) (0 - 1))
+    return: (cast: (int) (lm_compiler_body_root(mi, (cast: (const: char@) (t\data)), 0U, (cast: (size_t) (t\length)))))
+end: lm_compiler_body_named
+
+fn: lm_compiler_body_seg (int: mi; int: pk; const: (char@: pd); size_t: off; size_t: len; int: here_mi) int
+    int@@: for_mi_cell (cast: (int@@) (@ c.l2_for_mi))
+    int@: for_n_cell (cast: (int@) (@ c.l2_for_n))
+    c.LmP0Node@@@: for_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_node))
+    int@@: for_parent_cell (cast: (int@@) (@ c.l2_for_parent))
+    c.LmP0Node@@@: for_stmt_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_stmt))
+    size_t@: here_cell (cast: (size_t@) (@ c.l2_here))
+    int@: here_on_cell (cast: (int@) (@ c.l2_here_on))
+    int: k 0
+    int: best 0 - 1
+    const: (c.LmP0Node@: st)
+    if: mi < 0 || pd = 0 || len = 0U
+        return: (cast: (int) (0 - 1))
+    while: k < for_n_cell[0]
+        st := for_stmt_cell[0][k]
+        if: for_mi_cell[0][k] = mi && for_parent_cell[0][k] = pk && st != 0 && st\kind = c.LM_P0_NODE_FRAME && st\as != 0 && st\as\frame != 0 && st\as\frame\head != 0 && c.lm_compiler_name_is_seg(st\as\frame\head, pd, off, len) != 0 && (mi != here_mi || lm_compiler_scope_has(for_node_cell[0][k]) != 0 || here_on_cell[0] = 0 || st\span = 0 || st\span\offset < here_cell[0])
+            best := k
+        k := k + 1
+    ---
+    return: (cast: (int) (best))
+end: lm_compiler_body_seg
+
+fn: lm_compiler_body_head_word (const: (c.LmP0Text@: t)) int
+    int@: for_n_cell (cast: (int@) (@ c.l2_for_n))
+    c.LmP0Node@@@: for_stmt_cell (cast: (c.LmP0Node@@@) (@ c.l2_for_stmt))
+    int: k 0
+    const: (c.LmP0Node@: st)
+    if: t = 0 || t\data = 0
+        return: (cast: (int) (0))
+    while: k < for_n_cell[0]
+        st := for_stmt_cell[0][k]
+        if: st != 0 && st\kind = c.LM_P0_NODE_FRAME && st\as != 0 && st\as\frame != 0 && st\as\frame\head != 0 && c.lm_compiler_name_is_seg(st\as\frame\head, t\data, 0U, t\length) != 0
+            return: (cast: (int) (1))
+        k := k + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_body_head_word
+
+# DATA contains only its written declarations. CODE source fields remain in
+# their own body; activation locals are not appended to the graph DATA.
+fn: lm_compiler_method_part_contains_own (int: mi; int: part; int: own) int
+    if: part = 2 || part = 12
+        return: lm_compiler_method_source_contains_own(mi, 2, own)
+    if: part = 3
+        return: lm_compiler_method_source_contains_own(mi, 3, own)
+    return: 0
+end: lm_compiler_method_part_contains_own
+
+fn: lm_compiler_own_code_local (int: mi; int: own) int
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    if: own < 0 || own >= own_n_cell[0] || own_mi_cell[0][own] != mi || c.lm_compiler_source_definition_method(own) >= 0 || c.lm_compiler_source_definition_ns(own) >= 0
+        return: 0
+    if: lm_compiler_method_source_contains_own(mi, 3, own) = 0 && lm_compiler_inline_body_holds(mi, own) = 0
+        return: 0
+    # A declaration the Structure's constructor filled is inert when reached (lm_compiler_inert_source_row): its value
+    # is in the cell of the run's data, so it is no CODE variable that acquires a value at its declaration.
+    return: (cast: (int) (c.lm_compiler_ns_constructed_row(mi, own_decl_cell[0][own]) < 0))
+end: lm_compiler_own_code_local
+
+fn: lm_compiler_path_fact_same (const: (c.L2PathFact@: fact); const: (c.L2Path@: path)) int
+    int@: cur_mi_cell (cast: (int@) (@ c.l2_cur_mi))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    int@: here_source_mi_cell (cast: (int@) (@ c.l2_here_source_mi))
+    if: fact = 0 || path = 0 || fact\method != cur_mi_cell[0] || fact\source_method != here_source_mi_cell[0] || fact\source != here_node_cell[0]
+        return: (cast: (int) (0))
+    return: (cast: (int) (c.lm_compiler_path_same_grammar(@ fact\resolved, path)))
+end: lm_compiler_path_fact_same
+
+fn: lm_compiler_unit_defined_fn (const: (c.LmP0Node@: self); const: (c.LmP0Text@: name)) c.LmP0Node@
+    const: (c.LmP0Structure@@: cur_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_cur_unit)))
+    if: cur_unit_cell[0] = 0 || name = 0
+        return: (cast: (c.LmP0Node@) (0))
+    return: (cast: (c.LmP0Node@) (c.lm_compiler_items_defined_fn(cur_unit_cell[0], self, name)))
+end: lm_compiler_unit_defined_fn
+
+fn: lm_compiler_bound_nsty (int: mi; const: (c.LmP0Text@: name)) int
+    return: (cast: (int) (lm_compiler_graph_nsty(mi, name)))
+end: lm_compiler_bound_nsty
+
+fn: lm_compiler_structure_own_place (int: own) int
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int: ni
+    if: own < 0 || own >= own_n_cell[0]
+        return: (cast: (int) (own))
+    ni := lm_compiler_source_definition_unit_ns(own)
+    if: ni >= 0
+        return: (cast: (int) (own_n_cell[0] + ni))
+    return: (cast: (int) (own))
+end: lm_compiler_structure_own_place
+
+fn: lm_compiler_split_place (int: k; int: layout) int
+    int@: ns_n_cell (cast: (int@) (@ c.l2_ns_n))
+    int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int@@: own_ty_cell (cast: (int@@) (@ c.l2_own_ty))
+    c.LmP0Structure@: body
+    c.LmP0Field@: f
+    c.LmP0Node@: s
+    c.LmP0Text@: n
+    int: lp
+    int: heads 0
+    int: place -1
+    int: j 0
+    if: k < 0 || k >= own_n_cell[0] || layout < 0 || layout >= ns_n_cell[0]
+        return: (cast: (int) (0 - 1))
+    n := own_name_cell[0][k]
+    body := c.lm_compiler_ns_original_body(layout)
+    lp := ns_proc_cell[0][layout]
+    if: body = 0 || lp < 0
+        return: (cast: (int) (0 - 1))
+    f := c.lm_compiler_next_active(body\first_field)
+    while: f != 0
+        s := f\value
+        if: s != 0 && s\kind = c.LM_P0_NODE_FRAME && s\as != 0 && s\as\frame != 0 && s\as\frame\head != 0 && c.lm_compiler_text_same(s\as\frame\head, n) != 0
+            heads := heads + 1
+        f := c.lm_compiler_next_active(f\next)
+    ---
+    if: heads >= 2
+        return: (cast: (int) (0 - 1))
+    while: j < own_n_cell[0]
+        if: own_mi_cell[0][j] = lp && own_host_cell[0][j] = 0 && c.lm_compiler_text_same(own_name_cell[0][j], n) != 0
+            place := j
+        j := j + 1
+    ---
+    if: place < 0 || own_ty_cell[0][place] != own_ty_cell[0][k]
+        return: (cast: (int) (0 - 1))
+    return: (cast: (int) (place))
+end: lm_compiler_split_place
+
+fn: lm_compiler_m_unit_level (int: mi) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int@@: ns_parent_cell (cast: (int@@) (@ c.l2_ns_parent))
+    int@@: part_ns_cell (cast: (int@@) (@ c.l2_part_ns))
+    if: mi < 0 || mi >= m_n_cell[0] || mi = e_cell[0]
+        return: (cast: (int) (0))
+    if: lm_compiler_m_part(mi) >= 0 && part_ns_cell[0][lm_compiler_m_part(mi)] >= 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_mad_host_of(mi) >= 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_m_nsof(mi) >= 0 && (ns_parent_cell[0][c.lm_compiler_m_nsof(mi)] >= 0 || ns_local_cell[0][c.lm_compiler_m_nsof(mi)] >= 0)
+        return: (cast: (int) (0))
+    return: (cast: (int) (1))
+end: lm_compiler_m_unit_level
+
+fn: lm_compiler_m_native (int: i) int
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    if: i < 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_mad_on(i) != 0
+        return: (cast: (int) (1))
+    return: (cast: (int) ((cast: (int) (m_body_cell[0][i] != 0 || (m_node_cell[0][i] != 0 && m_node_cell[0][i]\as != 0 && c.lm_compiler_ret_tr(m_node_cell[0][i]\as\frame) != 0)))))
+end: lm_compiler_m_native
+
+fn: lm_compiler_rw_find (const: (c.LmP0Text@: t)) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@: rw_mi_cell (cast: (int@) (@ c.l2_rw_mi))
+    int: oi
+    if: rw_mi_cell[0] != e_cell[0] && c.lm_compiler_param_find(rw_mi_cell[0], t) >= 0
+        oi := lm_compiler_rw_bound(t)
+        if: oi >= 0
+            return: (cast: (int) (oi))
+        return: (cast: (int) (0 - 1))
+    return: (cast: (int) (lm_compiler_own_visible(rw_mi_cell[0], t)))
+end: lm_compiler_rw_find
+
+fn: lm_compiler_rw_bound (const: (c.LmP0Text@: t)) int
+    int@: rw_mi_cell (cast: (int@) (@ c.l2_rw_mi))
+    int: input c.lm_compiler_param_find(rw_mi_cell[0], t)
+    return: lm_compiler_formal_row(rw_mi_cell[0], input)
+end: lm_compiler_rw_bound
+
+fn: lm_compiler_rw_formal_slot (const: (c.LmP0Text@: t)) int
+    int@: rw_mi_cell (cast: (int@) (@ c.l2_rw_mi))
+    int: input c.lm_compiler_param_find(rw_mi_cell[0], t)
+    return: lm_compiler_formal_row(rw_mi_cell[0], input)
+end: lm_compiler_rw_formal_slot
+
+fn: lm_compiler_rw_code_inside (int: mi) int
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: rw_mi_cell (cast: (int@) (@ c.l2_rw_mi))
+    int: own
+    int: steps 0
+    while: mi >= 0 && steps <= m_n_cell[0]
+        if: mi = rw_mi_cell[0]
+            return: (cast: (int) (1))
+        own := lm_compiler_method_source_own(mi)
+        if: own < 0
+            return: (cast: (int) (0))
+        mi := own_mi_cell[0][own]
+        steps := steps + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_rw_code_inside
+
+fn: lm_compiler_rw_seen (int: oi) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@@: part_ns_cell (cast: (int@@) (@ c.l2_part_ns))
+    int@: rw_mi_cell (cast: (int@) (@ c.l2_rw_mi))
+    int: k
+    if: oi < 0
+        return: (cast: (int) (0))
+    if: own_mi_cell[0][oi] = rw_mi_cell[0] || own_mi_cell[0][oi] = e_cell[0]
+        return: (cast: (int) (1))
+    k := lm_compiler_m_code_file(rw_mi_cell[0])
+    return: (cast: (int) ((cast: (int) (k >= 0 && part_ns_cell[0][k] >= 0 && own_mi_cell[0][oi] = ns_proc_cell[0][part_ns_cell[0][k]]))))
+end: lm_compiler_rw_seen
+
+fn: lm_compiler_use_ns_depth (int: ni) int
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int@: ns_n_cell (cast: (int@) (@ c.l2_ns_n))
+    int@@: ns_parent_cell (cast: (int@@) (@ c.l2_ns_parent))
+    int: n 0
+    while: ni >= 0 && ni < ns_n_cell[0]
+        if: ns_local_cell[0][ni] >= 0
+            return: (cast: (int) (0))
+        n := n + 1
+        ni := ns_parent_cell[0][ni]
+    ---
+    return: (cast: (int) (n))
+end: lm_compiler_use_ns_depth
+
+fn: lm_compiler_input_model (int: mi; int: k) int
+    int@@: m_arity_cell (cast: (int@@) (@ c.l2_m_arity))
+    int@@: m_dyn_cell (cast: (int@@) (@ c.l2_m_dyn))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int: model
+    int: own c.lm_compiler_d105_key_own(k)
+    if: own >= 0 && own < own_n_cell[0]
+        return: (cast: (int) (c.lm_compiler_own_nsty_get(own)))
+    if: mi < 0 || mi >= m_n_cell[0]
+        return: (cast: (int) (-1))
+    if: k < m_arity_cell[0][mi]
+        return: (cast: (int) (c.lm_compiler_nsty_get(mi, k)))
+    if: k >= m_arity_cell[0][mi] + m_dyn_cell[0][mi]
+        return: (cast: (int) (-1))
+    model := lm_compiler_cap_arg_ns(mi, k)
+    if: model >= 0
+        return: (cast: (int) (model))
+    # A lexical source is a default value. Its model does not constrain a
+    # different binding supplied by the reached caller.
+    if: c.lm_compiler_ft_is_free(c.lm_compiler_input_ft(mi, k)) != 0
+        return: 0 - 1
+    own := lm_compiler_own_lexical(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_input_name(mi, k))))
+    if: own >= 0
+        return: (cast: (int) (c.lm_compiler_own_nsty_get(own)))
+    return: (cast: (int) (-1))
+end: lm_compiler_input_model
+
+fn: lm_compiler_input_undeclared (int: mi; int: j) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int@@: m_arity_cell (cast: (int@@) (@ c.l2_m_arity))
+    int@@: m_dyn_cell (cast: (int@@) (@ c.l2_m_dyn))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    if: mi < 0 || mi >= m_n_cell[0] || mi = e_cell[0] || j < m_arity_cell[0][mi] || j >= m_arity_cell[0][mi] + m_dyn_cell[0][mi]
+        return: (cast: (int) (0))
+    return: (cast: (int) ((cast: (int) (lm_compiler_own_lexical(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_dn(mi, j - m_arity_cell[0][mi])))) < 0))))
+end: lm_compiler_input_undeclared
+
+fn: lm_compiler_method_visible_at (int: r; int: mi) int
+    int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
+    c.LmP0Node@@: here_node_cell (cast: (c.LmP0Node@@) (@ c.l2_here_node))
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Node@@@: ns_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_ns_at))
+    c.LmP0Node@@@: scope_at_cell (cast: (c.LmP0Node@@@) (@ c.l2_scope_at))
+    int@: scope_n_cell (cast: (int@) (@ c.l2_scope_n))
+    int: host c.lm_compiler_mad_host_of(r)
+    int: m mi
+    int: hops 0
+    int: ni
+    int: scope_index 0
+    c.LmP0Structure@: scope
+    c.LmP0Node@: query 0
+    if: host < 0
+        return: (cast: (int) (1))
+    scope := lm_compiler_method_source_scope(m_node_cell[0][r])
+    if: scope = 0
+        return: (cast: (int) (0))
+    if: mi >= 0 && mi < m_n_cell[0]
+        query := m_node_cell[0][mi]
+        ni := c.lm_compiler_m_nsof(mi)
+        if: query = 0 && ni >= 0
+            query := ns_at_cell[0][ni]
+        ---
+    ---
+    if: here_mi_cell[0] = mi && here_node_cell[0] != 0
+        query := here_node_cell[0]
+    while: m >= 0 && hops <= m_n_cell[0]
+        if: m = host
+            if: m_body_cell[0][host] != 0 && m_body_cell[0][host]\as != 0 && c.lm_compiler_source_inline_member(m_body_cell[0][host]\as\structure, m_node_cell[0][r]) != 0 && c.lm_compiler_source_inline_member(m_body_cell[0][host]\as\structure, query) != 0
+                return: (cast: (int) (1))
+            # Expression lowering can manufacture a call node. Its enclosing
+            # written method still has an exact source declaration in scope.
+            if: c.lm_compiler_source_parent_body(scope, query) != 0 || (mi >= 0 && mi < m_n_cell[0] && c.lm_compiler_source_parent_body(scope, m_node_cell[0][mi]) != 0)
+                return: (cast: (int) (1))
+            # Collection also queries a lexical block before selecting its
+            # first statement. The active original scope supplies that site.
+            while: scope_index < scope_n_cell[0]
+                if: c.lm_compiler_scope_block(scope_at_cell[0][scope_index]) = scope
+                    return: (cast: (int) (1))
+                scope_index := scope_index + 1
+            ---
+            if: query = 0 && m_body_cell[0][host] != 0 && m_body_cell[0][host]\as != 0 && m_body_cell[0][host]\as\structure = scope
+                return: (cast: (int) (1))
+            return: (cast: (int) (0))
+        m := c.lm_compiler_mad_host_of(m)
+        hops := hops + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_method_visible_at
+
+fn: lm_compiler_site_method (int: mi; const: (c.LmP0Text@: t)) int
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Text@@@: m_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_m_name))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    int: i 0
+    int: best -1
+    int: best_depth -1
+    int: linear 0
+    if: t = 0
+        return: (cast: (int) (-1))
+    # tp113: the rows of t's bucket in row order (lm_compiler_mix_*, module end) instead of every row; the text_same and
+    # method_visible_at filters and the selection below are the scan's, so the chosen row is the scan's. Without the index
+    # (allocation failure, -2) the scan runs over every row as before.
+    i := lm_compiler_mix_first(t)
+    if: i = -2
+        linear := 1
+        i := 0
+    ---
+    while: i >= 0 && (linear = 0 || i < m_n_cell[0])
+        if: c.lm_compiler_text_same(m_name_cell[0][i], t) != 0 && lm_compiler_method_visible_at(i, mi) != 0
+            if: best < 0 || c.lm_compiler_method_depth(i) > best_depth || (lm_compiler_method_source_scope(m_node_cell[0][best]) != lm_compiler_method_source_scope(m_node_cell[0][i]) && c.lm_compiler_source_parent_body(lm_compiler_method_source_scope(m_node_cell[0][best]), m_node_cell[0][i]) != 0)
+                best := i
+                best_depth := c.lm_compiler_method_depth(i)
+            ---
+        i := lm_compiler_mix_step(i, linear)
+    ---
+    return: (cast: (int) (best))
+end: lm_compiler_site_method
+
+fn: lm_compiler_mad_mentions (const: (c.LmP0Node@: source_node); const: (c.LmP0Text@: name)) int
+    c.LmP0Field@: f
+    if: source_node = 0 || name = 0
+        return: (cast: (int) (0))
+    if: source_node\kind = c.LM_P0_NODE_ATOM && source_node\as != 0 && c.lm_compiler_text_same(source_node\as\atom, name) != 0
+        return: (cast: (int) (1))
+    if: source_node\kind = c.LM_P0_NODE_STRUCTURE && source_node\as != 0 && source_node\as\structure != 0
+        f := c.lm_compiler_next_active(source_node\as\structure\first_field)
+        while: f != 0
+            if: lm_compiler_mad_mentions((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                return: (cast: (int) (1))
+            f := c.lm_compiler_next_active(f\next)
+        ---
+        if: source_node\as\structure\trailer != 0 && source_node\as\structure\trailer\body != 0
+            f := c.lm_compiler_next_active(source_node\as\structure\trailer\body\first_field)
+            while: f != 0
+                if: lm_compiler_mad_mentions((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                    return: (cast: (int) (1))
+                f := c.lm_compiler_next_active(f\next)
+            ---
+        return: (cast: (int) (0))
+    if: source_node\kind = c.LM_P0_NODE_FRAME && source_node\as != 0 && source_node\as\frame != 0 && source_node\as\frame\head != 0 && c.lm_compiler_text_same(source_node\as\frame\head, name) != 0
+        return: (cast: (int) (1))
+    if: source_node\kind = c.LM_P0_NODE_FRAME && source_node\as != 0 && source_node\as\frame != 0
+        if: source_node\as\frame\body != 0
+            f := c.lm_compiler_next_active(lm_compiler_call_actuals((cast: (const: c.LmP0Structure@) (source_node\as\frame\body))))
+            while: f != 0
+                if: lm_compiler_mad_mentions((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                    return: (cast: (int) (1))
+                f := c.lm_compiler_next_active(f\next)
+            ---
+        if: source_node\as\frame\trailer != 0 && source_node\as\frame\trailer\body != 0
+            f := c.lm_compiler_next_active(source_node\as\frame\trailer\body\first_field)
+            while: f != 0
+                if: lm_compiler_mad_mentions((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                    return: (cast: (int) (1))
+                f := c.lm_compiler_next_active(f\next)
+            ---
+        ---
+    return: (cast: (int) (0))
+end: lm_compiler_mad_mentions
+
+fn: lm_compiler_mad_has_return (const: (c.LmP0Node@: source_node)) int
+    c.LmP0Field@: f
+    c.LmP0Structure@: st 0
+    if: source_node = 0 || source_node\as = 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_frame_head(source_node, "return") != 0
+        return: (cast: (int) (1))
+    if: source_node\kind = c.LM_P0_NODE_FRAME && source_node\as\frame != 0
+        if: c.lm_compiler_ret_tr(source_node\as\frame) != 0
+            return: (cast: (int) (1))
+        st := source_node\as\frame\body
+        ---
+    if: source_node\kind = c.LM_P0_NODE_STRUCTURE
+        st := source_node\as\structure
+    if: st = 0
+        return: (cast: (int) (0))
+    if: st\trailer != 0 && st\trailer\spelling != 0 && c.lm_compiler_text_eq(st\trailer\spelling, "return") != 0
+        return: (cast: (int) (1))
+    f := c.lm_compiler_next_active(lm_compiler_call_actuals(st))
+    while: f != 0
+        if: lm_compiler_mad_has_return((cast: (const: c.LmP0Node@) (f\value))) != 0
+            return: (cast: (int) (1))
+        f := c.lm_compiler_next_active(f\next)
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_mad_has_return
+
+fn: lm_compiler_mad_mentions_value (const: (c.LmP0Node@: source_node); const: (c.LmP0Text@: name)) int
+    c.LmP0Field@: f
+    if: source_node = 0 || name = 0
+        return: (cast: (int) (0))
+    if: source_node\kind = c.LM_P0_NODE_ATOM && source_node\as != 0 && c.lm_compiler_text_same(source_node\as\atom, name) != 0
+        return: (cast: (int) (1))
+    if: source_node\kind = c.LM_P0_NODE_STRUCTURE && source_node\as != 0 && source_node\as\structure != 0
+        f := c.lm_compiler_next_active(source_node\as\structure\first_field)
+        while: f != 0
+            if: lm_compiler_mad_mentions_value((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                return: (cast: (int) (1))
+            f := c.lm_compiler_next_active(f\next)
+        ---
+        if: source_node\as\structure\trailer != 0 && source_node\as\structure\trailer\body != 0
+            f := c.lm_compiler_next_active(source_node\as\structure\trailer\body\first_field)
+            while: f != 0
+                if: lm_compiler_mad_mentions_value((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                    return: (cast: (int) (1))
+                f := c.lm_compiler_next_active(f\next)
+            ---
+        return: (cast: (int) (0))
+    if: source_node\kind = c.LM_P0_NODE_FRAME && source_node\as != 0 && source_node\as\frame != 0
+        if: source_node\as\frame\body != 0
+            f := c.lm_compiler_next_active(lm_compiler_call_actuals((cast: (const: c.LmP0Structure@) (source_node\as\frame\body))))
+            while: f != 0
+                if: lm_compiler_mad_mentions_value((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                    return: (cast: (int) (1))
+                f := c.lm_compiler_next_active(f\next)
+            ---
+        if: source_node\as\frame\trailer != 0 && source_node\as\frame\trailer\body != 0
+            f := c.lm_compiler_next_active(source_node\as\frame\trailer\body\first_field)
+            while: f != 0
+                if: lm_compiler_mad_mentions_value((cast: (const: c.LmP0Node@) (f\value)), name) != 0
+                    return: (cast: (int) (1))
+                f := c.lm_compiler_next_active(f\next)
+            ---
+        ---
+    return: (cast: (int) (0))
+end: lm_compiler_mad_mentions_value
+
+fn: lm_compiler_mad_host_own (int: host; const: (c.LmP0Text@: name)) int
+    c.LmP0Node@@@: own_host_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_host))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int: i 0
+    int: hit 0 - 1
+    if: host < 0 || name = 0
+        return: (cast: (int) (0 - 1))
+    while: i < own_n_cell[0]
+        if: own_mi_cell[0][i] = host && own_host_cell[0][i] = 0 && c.lm_compiler_text_same(own_name_cell[0][i], name) != 0
+            hit := i
+        i := i + 1
+    ---
+    return: (cast: (int) (hit))
+end: lm_compiler_mad_host_own
+
+fn: lm_compiler_mcap_count (int: mi) int
+    int@@: mcap_model_cell (cast: (int@@) (@ c.l2_mcap_model))
+    int@: mcap_n_cell (cast: (int@) (@ c.l2_mcap_n))
+    int: k 0
+    int: n 0
+    while: k < mcap_n_cell[0]
+        if: mcap_model_cell[0][k] = mi
+            n := n + 1
+        k := k + 1
+    ---
+    return: (cast: (int) (n))
+end: lm_compiler_mcap_count
+
+fn: lm_compiler_cap_arg_ns (int: mi; int: k) int
+    int@@: m_arity_cell (cast: (int@@) (@ c.l2_m_arity))
+    int@@: m_dyn_cell (cast: (int@@) (@ c.l2_m_dyn))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@@: mcap_ns_cell (cast: (int@@) (@ c.l2_mcap_ns))
+    int: c
+    if: mi < 0 || mi >= m_n_cell[0] || k < m_arity_cell[0][mi] || k >= m_arity_cell[0][mi] + m_dyn_cell[0][mi]
+        return: (cast: (int) (0 - 1))
+    c := lm_compiler_cap_named(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_dn(mi, k - m_arity_cell[0][mi]))))
+    if: c = 0
+        return: (cast: (int) (0 - 1))
+    return: (cast: (int) (mcap_ns_cell[0][c - 1]))
+end: lm_compiler_cap_arg_ns
+
+fn: lm_compiler_mad_slot (int: mi; const: (c.LmP0Text@: name)) int
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@@: mcap_model_cell (cast: (int@@) (@ c.l2_mcap_model))
+    int@: mcap_n_cell (cast: (int@) (@ c.l2_mcap_n))
+    c.LmP0Text@@@: mcap_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_mcap_name))
+    int: k 0
+    int: slot 2
+    if: c.lm_compiler_mad_host_of(mi) < 0 || name = 0 || m_body_cell[0][mi] = 0
+        return: (cast: (int) (0 - 1))
+    while: k < mcap_n_cell[0]
+        if: mcap_model_cell[0][k] = mi
+            if: c.lm_compiler_text_same(mcap_name_cell[0][k], name) != 0
+                return: (cast: (int) (slot))
+            slot := slot + 1
+            ---
+        k := k + 1
+    ---
+    return: (cast: (int) (0 - 1))
+end: lm_compiler_mad_slot
+
+fn: lm_compiler_cap_path_head (int: mi; const: (c.LmP0Text@: t)) int
+    int@@: mcap_model_cell (cast: (int@@) (@ c.l2_mcap_model))
+    int@: mcap_n_cell (cast: (int@) (@ c.l2_mcap_n))
+    c.LmP0Text@@@: mcap_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_mcap_name))
+    int@@: mcap_ns_cell (cast: (int@@) (@ c.l2_mcap_ns))
+    size_t: e 0U
+    int: k 0
+    if: t = 0 || t\data = 0 || mi < 0
+        return: (cast: (int) (0))
+    while: e < t\length && t\data[e] != 92
+        e := e + 1U
+    ---
+    if: e = 0U || e >= t\length
+        return: (cast: (int) (0))
+    while: k < mcap_n_cell[0]
+        if: mcap_model_cell[0][k] = mi && c.lm_compiler_schema_kind(mcap_ns_cell[0][k]) != 0 && mcap_name_cell[0][k] != 0 && mcap_name_cell[0][k]\length = e && c.memcmp(mcap_name_cell[0][k]\data, t\data, e) = 0
+            return: (cast: (int) (k + 1))
+        k := k + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_cap_path_head
+
+fn: lm_compiler_cap_named (int: mi; const: (c.LmP0Text@: name)) int
+    int@@: mcap_model_cell (cast: (int@@) (@ c.l2_mcap_model))
+    int@: mcap_n_cell (cast: (int@) (@ c.l2_mcap_n))
+    c.LmP0Text@@@: mcap_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_mcap_name))
+    int@@: mcap_ns_cell (cast: (int@@) (@ c.l2_mcap_ns))
+    int: k 0
+    if: name = 0 || mi < 0
+        return: (cast: (int) (0))
+    while: k < mcap_n_cell[0]
+        if: mcap_model_cell[0][k] = mi && c.lm_compiler_schema_kind(mcap_ns_cell[0][k]) != 0 && c.lm_compiler_text_same(mcap_name_cell[0][k], name) != 0
+            return: (cast: (int) (k + 1))
+        k := k + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_cap_named
+
+fn: lm_compiler_pap_method_of (const: (c.LmP0Node@: source_node)) int
+    int@: e_cell (cast: (int@) (@ c.l2_e))
+    int: idx
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_ATOM || source_node\as = 0 || source_node\as\atom = 0
+        return: (cast: (int) (0 - 1))
+    idx := c.lm_compiler_find_method(source_node\as\atom)
+    if: idx < 0 || idx = e_cell[0]
+        return: (cast: (int) (0 - 1))
+    return: (cast: (int) (idx))
+end: lm_compiler_pap_method_of
+
+fn: lm_compiler_pap_sole (int: mi) c.LmP0Node@
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Field@: f
+    if: mi < 0 || mi >= m_n_cell[0] || m_body_cell[0][mi] = 0 || m_body_cell[0][mi]\as = 0 || m_body_cell[0][mi]\as\structure = 0
+        return: (cast: (c.LmP0Node@) (0))
+    if: m_node_cell[0][mi] != 0 && m_node_cell[0][mi]\as != 0 && c.lm_compiler_ret_tr(m_node_cell[0][mi]\as\frame) != 0
+        return: (cast: (c.LmP0Node@) (0))
+    if: c.lm_compiler_count_active(m_body_cell[0][mi]\as\structure) != 1
+        return: (cast: (c.LmP0Node@) (0))
+    f := c.lm_compiler_next_active(m_body_cell[0][mi]\as\structure\first_field)
+    if: f = 0
+        return: (cast: (c.LmP0Node@) (0))
+    return: (cast: (c.LmP0Node@) (f\value))
+end: lm_compiler_pap_sole
+
+fn: lm_compiler_source_count_owner (int: mi) int
+    int@@: ns_local_cell (cast: (int@@) (@ c.l2_ns_local))
+    int@@: ns_parent_cell (cast: (int@@) (@ c.l2_ns_parent))
+    int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int: own lm_compiler_method_source_own(mi)
+    int: ni c.lm_compiler_m_nsof(mi)
+    if: own >= 0
+        return: (cast: (int) (own_mi_cell[0][own]))
+    if: ni >= 0
+        if: ns_parent_cell[0][ni] >= 0
+            return: (cast: (int) (ns_proc_cell[0][ns_parent_cell[0][ni]]))
+        return: (cast: (int) (ns_local_cell[0][ni]))
+    return: (cast: (int) (c.lm_compiler_mad_host_of(mi)))
+end: lm_compiler_source_count_owner
+
+fn: lm_compiler_has_own_ty (int: ty) int
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int@@: own_ty_cell (cast: (int@@) (@ c.l2_own_ty))
+    int: i 0
+    while: i < own_n_cell[0]
+        if: own_ty_cell[0][i] = ty
+            return: (cast: (int) (1))
+        i := i + 1
+    return: (cast: (int) (0))
+end: lm_compiler_has_own_ty
+
+fn: lm_compiler_mres_find (int: mi; const: (c.LmP0Text@: t)) int
+    return: (cast: (int) (c.lm_compiler_mres_of_own(lm_compiler_resolved_own(mi, t))))
+end: lm_compiler_mres_find
+
+# tp111: the owner memo of lm_compiler_contract_source_begin_at -- open addressing on the site address, keys and
+# int values in the frontend state (l2_omemo_key/_val/_cap/_n), valid for one method table (l2_omemo_m_n = l2_m_n
+# it was filled under), half load, grown by doubling; cleared by lm_compiler_head_expression_dispose too.
+fn: lm_compiler_omemo_slot (const: (c.LmP0Node@: at); int: cap) int
+    size_t: k (cast: (size_t) at)
+    return: (cast: (int) ((k / 8U + k / 4096U) % (cast: (size_t) cap)))
+end: lm_compiler_omemo_slot
+
+fn: lm_compiler_omemo_get (const: (c.LmP0Node@: at)) int
+    int@: n_cell (cast: (int@) (@ c.l2_omemo_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_omemo_cap))
+    int@: memo_m_n_cell (cast: (int@) (@ c.l2_omemo_m_n))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@: memo_gen_cell (cast: (int@) (@ c.l2_omemo_gen))
+    int@: m_gen_cell (cast: (int@) (@ c.l2_m_gen))
+    int@: memo_doc_gen_cell (cast: (int@) (@ c.l2_omemo_doc_gen))
+    int@: doc_gen_cell (cast: (int@) (@ c.l2_doc_gen))
+    c.LmP0Node@@@: key_cell (cast: (c.LmP0Node@@@) (@ c.l2_omemo_key))
+    int@@: val_cell (cast: (int@@) (@ c.l2_omemo_val))
+    int: i
+    if: memo_m_n_cell[0] != m_n_cell[0] || memo_gen_cell[0] != m_gen_cell[0] || memo_doc_gen_cell[0] != doc_gen_cell[0]
+        if: n_cell[0] != 0 && key_cell[0] != 0 && cap_cell[0] > 0
+            c.memset((cast: (@) key_cell[0]), 0, (cast: (size_t) cap_cell[0]) * sizeof(@))
+        n_cell[0] := 0
+        memo_m_n_cell[0] := m_n_cell[0]
+        memo_gen_cell[0] := m_gen_cell[0]
+        memo_doc_gen_cell[0] := doc_gen_cell[0]
+        return: (cast: (int) (-3))
+    if: at = 0 || n_cell[0] = 0 || key_cell[0] = 0 || cap_cell[0] <= 0
+        return: (cast: (int) (-3))
+    i := lm_compiler_omemo_slot(at, cap_cell[0])
+    while: key_cell[0][i] != 0
+        if: key_cell[0][i] = at
+            return: (cast: (int) (val_cell[0][i]))
+        i := i + 1
+        if: i >= cap_cell[0]
+            i := 0
+    ---
+    return: (cast: (int) (-3))
+end: lm_compiler_omemo_get
+
+fn: lm_compiler_omemo_grow () int
+    int@: n_cell (cast: (int@) (@ c.l2_omemo_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_omemo_cap))
+    c.LmP0Node@@@: key_cell (cast: (c.LmP0Node@@@) (@ c.l2_omemo_key))
+    int@@: val_cell (cast: (int@@) (@ c.l2_omemo_val))
+    c.LmP0Node@@: old_key key_cell[0]
+    int@: old_val val_cell[0]
+    int: old_cap cap_cell[0]
+    int: cap 1024
+    int: i 0
+    int: j
+    if: old_cap > 0
+        cap := old_cap * 2
+    key_cell[0] := (cast: (c.LmP0Node@@) c.lm_compiler_xmalloc((cast: (size_t) cap) * sizeof(@)))
+    if: key_cell[0] = 0
+        key_cell[0] := old_key
+        return: (cast: (int) (1))
+    val_cell[0] := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+    if: val_cell[0] = 0
+        c.lm_compiler_xfree((cast: (@) key_cell[0]))
+        key_cell[0] := old_key
+        val_cell[0] := old_val
+        return: (cast: (int) (1))
+    c.memset((cast: (@) key_cell[0]), 0, (cast: (size_t) cap) * sizeof(@))
+    c.memset((cast: (@) val_cell[0]), 0, (cast: (size_t) cap) * c.sizeof(c.int))
+    cap_cell[0] := cap
+    n_cell[0] := 0
+    while: i < old_cap
+        if: old_key[i] != 0
+            j := lm_compiler_omemo_slot(old_key[i], cap)
+            while: key_cell[0][j] != 0
+                j := j + 1
+                if: j >= cap
+                    j := 0
+            ---
+            key_cell[0][j] := old_key[i]
+            val_cell[0][j] := old_val[i]
+            n_cell[0] := n_cell[0] + 1
+        i := i + 1
+    ---
+    if: old_key != 0
+        c.lm_compiler_xfree((cast: (@) old_key))
+    if: old_val != 0
+        c.lm_compiler_xfree((cast: (@) old_val))
+    return: (cast: (int) (0))
+end: lm_compiler_omemo_grow
+
+fn: lm_compiler_omemo_put (const: (c.LmP0Node@: at); int: owner) int
+    int@: n_cell (cast: (int@) (@ c.l2_omemo_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_omemo_cap))
+    c.LmP0Node@@@: key_cell (cast: (c.LmP0Node@@@) (@ c.l2_omemo_key))
+    int@@: val_cell (cast: (int@@) (@ c.l2_omemo_val))
+    int: i
+    if: at = 0
+        return: (cast: (int) (0))
+    if: key_cell[0] = 0 || (n_cell[0] + 1) * 2 > cap_cell[0]
+        if: lm_compiler_omemo_grow() != 0
+            return: (cast: (int) (1))
+        ---
+    i := lm_compiler_omemo_slot(at, cap_cell[0])
+    while: key_cell[0][i] != 0 && key_cell[0][i] != at
+        i := i + 1
+        if: i >= cap_cell[0]
+            i := 0
+    ---
+    if: key_cell[0][i] = 0
+        key_cell[0][i] := (cast: (c.LmP0Node@) at)
+        n_cell[0] := n_cell[0] + 1
+    val_cell[0][i] := owner
+    return: (cast: (int) (0))
+end: lm_compiler_omemo_put
+
+# tp112: readers of the contract index and the ordinal map that l2_frontend_resolve writes (same state cells).
+fn: lm_compiler_cmap_rslot (c.L2TypeContract@: at; int: cap) int
+    size_t: k (cast: (size_t) at)
+    return: (cast: (int) ((k / 8U + k / 4096U) % (cast: (size_t) cap)))
+end: lm_compiler_cmap_rslot
+
+fn: lm_compiler_dord_rget (c.L2Declaration@: at) int
+    int@: n_cell (cast: (int@) (@ c.l2_dord_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_dord_cap))
+    c.L2Declaration@@@: key_cell (cast: (c.L2Declaration@@@) (@ c.l2_dord_key))
+    int@@: val_cell (cast: (int@@) (@ c.l2_dord_val))
+    size_t: k (cast: (size_t) at)
+    int: i
+    if: at = 0 || n_cell[0] = 0 || key_cell[0] = 0 || cap_cell[0] <= 0
+        return: (cast: (int) (0))
+    i := (cast: (int) ((k / 8U + k / 4096U) % (cast: (size_t) cap_cell[0])))
+    while: key_cell[0][i] != 0
+        if: key_cell[0][i] = at
+            return: (cast: (int) (val_cell[0][i]))
+        i := i + 1
+        if: i >= cap_cell[0]
+            i := 0
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_dord_rget
+
+# Scratch of the contract-source fold: at least n candidates.
+fn: lm_compiler_csn_room (int: n) int
+    int@: cap_cell (cast: (int@) (@ c.l2_csn_cap))
+    c.L2Declaration@@@: buf_cell (cast: (c.L2Declaration@@@) (@ c.l2_csn_buf))
+    int@@: ord_cell (cast: (int@@) (@ c.l2_csn_ord))
+    c.L2Declaration@@: new_buf 0
+    int@: new_ord 0
+    int: cap 64
+    if: n <= cap_cell[0] && buf_cell[0] != 0
+        return: (cast: (int) (0))
+    while: cap < n
+        cap := cap * 2
+    new_buf := (cast: (c.L2Declaration@@) c.lm_compiler_xmalloc((cast: (size_t) cap) * sizeof(@)))
+    if: new_buf = 0
+        return: (cast: (int) (1))
+    new_ord := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+    if: new_ord = 0
+        c.lm_compiler_xfree((cast: (@) new_buf))
+        return: (cast: (int) (1))
+    if: buf_cell[0] != 0 && cap_cell[0] > 0
+        c.memcpy((cast: (@) new_buf), (cast: (const: @) buf_cell[0]), (cast: (size_t) cap_cell[0]) * sizeof(@))
+        c.memcpy((cast: (@) new_ord), (cast: (const: @) ord_cell[0]), (cast: (size_t) cap_cell[0]) * c.sizeof(c.int))
+        c.lm_compiler_xfree((cast: (@) buf_cell[0]))
+        c.lm_compiler_xfree((cast: (@) ord_cell[0]))
+    ---
+    buf_cell[0] := new_buf
+    ord_cell[0] := new_ord
+    cap_cell[0] := cap
+    return: (cast: (int) (0))
+end: lm_compiler_csn_room
+
+# tp112: the own-name index -- name hash -> the chain of own rows carrying that name, in ascending row order (the
+# order every own lookup walked). Rows are only appended (lm_compiler_own_add) until lm_compiler_own_free starts the
+# table over and bumps l2_own_gen; the index follows: it forgets on a new generation, indexes the rows added since
+# its last use, and rebuilds when it outgrows its buckets. A row with no name is left out, as text_same refused it.
+fn: lm_compiler_oix_hash (const: (c.LmP0Text@: t)) unsigned
+    unsigned: h 2166136261U
+    size_t: i 0U
+    if: t = 0 || t\data = 0
+        return: (cast: (unsigned) (0U))
+    while: i < t\length
+        h := h * 16777619U + (cast: (unsigned) (cast: (uchar) t\data[i]))
+        i := i + 1U
+    ---
+    return: (cast: (unsigned) (h))
+end: lm_compiler_oix_hash
+
+fn: lm_compiler_oix_insert (int: r) int
+    c.LmP0Text@@@: own_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_own_name))
+    int@: cap_cell (cast: (int@) (@ c.l2_oix_cap))
+    int@@: bucket_cell (cast: (int@@) (@ c.l2_oix_bucket))
+    int@@: tail_cell (cast: (int@@) (@ c.l2_oix_tail))
+    int@@: next_cell (cast: (int@@) (@ c.l2_oix_next))
+    int: b
+    next_cell[0][r] := -1
+    if: own_name_cell[0][r] = 0
+        return: (cast: (int) (0))
+    b := (cast: (int) (lm_compiler_oix_hash(own_name_cell[0][r]) % (cast: (unsigned) cap_cell[0])))
+    if: bucket_cell[0][b] < 0
+        bucket_cell[0][b] := r
+    else:
+        next_cell[0][tail_cell[0][b]] := r
+    ---
+    tail_cell[0][b] := r
+    return: (cast: (int) (0))
+end: lm_compiler_oix_insert
+
+fn: lm_compiler_oix_sync () int
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int@: own_gen_cell (cast: (int@) (@ c.l2_own_gen))
+    int@: n_cell (cast: (int@) (@ c.l2_oix_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_oix_cap))
+    int@: rows_cell (cast: (int@) (@ c.l2_oix_rows))
+    int@: gen_cell (cast: (int@) (@ c.l2_oix_gen))
+    int@@: bucket_cell (cast: (int@@) (@ c.l2_oix_bucket))
+    int@@: tail_cell (cast: (int@@) (@ c.l2_oix_tail))
+    int@@: next_cell (cast: (int@@) (@ c.l2_oix_next))
+    int: cap
+    if: gen_cell[0] != own_gen_cell[0] || n_cell[0] > own_n_cell[0]
+        if: bucket_cell[0] != 0 && cap_cell[0] > 0
+            c.memset((cast: (@) bucket_cell[0]), 255, (cast: (size_t) cap_cell[0]) * c.sizeof(c.int))
+            c.memset((cast: (@) tail_cell[0]), 255, (cast: (size_t) cap_cell[0]) * c.sizeof(c.int))
+        ---
+        n_cell[0] := 0
+        gen_cell[0] := own_gen_cell[0]
+    ---
+    if: own_n_cell[0] <= n_cell[0]
+        return: (cast: (int) (0))
+    if: bucket_cell[0] = 0 || own_n_cell[0] * 2 > cap_cell[0] || own_n_cell[0] > rows_cell[0]
+        cap := 1024
+        while: cap < own_n_cell[0] * 4
+            cap := cap * 2
+        if: bucket_cell[0] != 0
+            c.lm_compiler_xfree((cast: (@) bucket_cell[0]))
+        if: tail_cell[0] != 0
+            c.lm_compiler_xfree((cast: (@) tail_cell[0]))
+        if: next_cell[0] != 0
+            c.lm_compiler_xfree((cast: (@) next_cell[0]))
+        bucket_cell[0] := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        tail_cell[0] := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        next_cell[0] := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        if: bucket_cell[0] = 0 || tail_cell[0] = 0 || next_cell[0] = 0
+            cap_cell[0] := 0
+            rows_cell[0] := 0
+            n_cell[0] := 0
+            return: (cast: (int) (1))
+        ---
+        c.memset((cast: (@) bucket_cell[0]), 255, (cast: (size_t) cap) * c.sizeof(c.int))
+        c.memset((cast: (@) tail_cell[0]), 255, (cast: (size_t) cap) * c.sizeof(c.int))
+        cap_cell[0] := cap
+        rows_cell[0] := cap
+        n_cell[0] := 0
+    ---
+    while: n_cell[0] < own_n_cell[0]
+        lm_compiler_oix_insert(n_cell[0])
+        n_cell[0] := n_cell[0] + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_oix_sync
+
+fn: lm_compiler_oix_first (const: (c.LmP0Text@: t)) int
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_oix_cap))
+    int@@: bucket_cell (cast: (int@@) (@ c.l2_oix_bucket))
+    int: b
+    if: t = 0 || own_n_cell[0] = 0
+        return: (cast: (int) (-1))
+    if: lm_compiler_oix_sync() != 0 || bucket_cell[0] = 0 || cap_cell[0] <= 0
+        return: (cast: (int) (-1))
+    b := (cast: (int) (lm_compiler_oix_hash(t) % (cast: (unsigned) cap_cell[0])))
+    return: (cast: (int) (bucket_cell[0][b]))
+end: lm_compiler_oix_first
+
+fn: lm_compiler_oix_after (int: r) int
+    int@: n_cell (cast: (int@) (@ c.l2_oix_n))
+    int@@: next_cell (cast: (int@@) (@ c.l2_oix_next))
+    if: r < 0 || r >= n_cell[0] || next_cell[0] = 0
+        return: (cast: (int) (-1))
+    return: (cast: (int) (next_cell[0][r]))
+end: lm_compiler_oix_after
+
+# tp113: the method-name index -- the l2_m_name rows bucketed by the name's bytes (FNV), each bucket a chain in row
+# order (bucket/tail/next), built incrementally up to l2_m_n and valid for one method table: l2_m_gen is bumped where
+# l2_m_n is reset (lm_compiler_meth_free in core, the per-unit reset of translate_unit in emit). A row with a null name
+# is in no chain; text_same never admits it. The chain of a name holds every row text_same could admit, in row order, so
+# a reader that keeps its filters sees the rows the scan of every row saw. The same five helpers, under the prefix
+# lm_compiler_vmix_, serve lm_compiler_find_method in l2_frontend_values (internal helpers are per module; the state
+# cells are one).
+fn: lm_compiler_mix_hash (const: (c.LmP0Text@: t)) unsigned
+    unsigned: h 2166136261U
+    size_t: i 0U
+    if: t = 0 || t\data = 0
+        return: (cast: (unsigned) (0U))
+    while: i < t\length
+        h := h * 16777619U + (cast: (unsigned) (cast: (uchar) t\data[i]))
+        i := i + 1U
+    ---
+    return: (cast: (unsigned) (h))
+end: lm_compiler_mix_hash
+
+fn: lm_compiler_mix_insert (int: r) int
+    c.LmP0Text@@@: m_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_m_name))
+    int@: cap_cell (cast: (int@) (@ c.l2_mix_cap))
+    int@@: bucket_cell (cast: (int@@) (@ c.l2_mix_bucket))
+    int@@: tail_cell (cast: (int@@) (@ c.l2_mix_tail))
+    int@@: next_cell (cast: (int@@) (@ c.l2_mix_next))
+    int: b
+    next_cell[0][r] := -1
+    if: m_name_cell[0][r] = 0
+        return: (cast: (int) (0))
+    b := (cast: (int) (lm_compiler_mix_hash(m_name_cell[0][r]) % (cast: (unsigned) cap_cell[0])))
+    if: bucket_cell[0][b] < 0
+        bucket_cell[0][b] := r
+    else:
+        next_cell[0][tail_cell[0][b]] := r
+    ---
+    tail_cell[0][b] := r
+    return: (cast: (int) (0))
+end: lm_compiler_mix_insert
+
+fn: lm_compiler_mix_sync () int
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@: m_gen_cell (cast: (int@) (@ c.l2_m_gen))
+    int@: n_cell (cast: (int@) (@ c.l2_mix_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_mix_cap))
+    int@: rows_cell (cast: (int@) (@ c.l2_mix_rows))
+    int@: gen_cell (cast: (int@) (@ c.l2_mix_gen))
+    int@@: bucket_cell (cast: (int@@) (@ c.l2_mix_bucket))
+    int@@: tail_cell (cast: (int@@) (@ c.l2_mix_tail))
+    int@@: next_cell (cast: (int@@) (@ c.l2_mix_next))
+    int: cap
+    if: gen_cell[0] != m_gen_cell[0] || n_cell[0] > m_n_cell[0]
+        if: bucket_cell[0] != 0 && cap_cell[0] > 0
+            c.memset((cast: (@) bucket_cell[0]), 255, (cast: (size_t) cap_cell[0]) * c.sizeof(c.int))
+            c.memset((cast: (@) tail_cell[0]), 255, (cast: (size_t) cap_cell[0]) * c.sizeof(c.int))
+        ---
+        n_cell[0] := 0
+        gen_cell[0] := m_gen_cell[0]
+    ---
+    if: m_n_cell[0] <= n_cell[0]
+        return: (cast: (int) (0))
+    if: bucket_cell[0] = 0 || m_n_cell[0] * 2 > cap_cell[0] || m_n_cell[0] > rows_cell[0]
+        cap := 1024
+        while: cap < m_n_cell[0] * 4
+            cap := cap * 2
+        if: bucket_cell[0] != 0
+            c.lm_compiler_xfree((cast: (@) bucket_cell[0]))
+        if: tail_cell[0] != 0
+            c.lm_compiler_xfree((cast: (@) tail_cell[0]))
+        if: next_cell[0] != 0
+            c.lm_compiler_xfree((cast: (@) next_cell[0]))
+        bucket_cell[0] := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        tail_cell[0] := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        next_cell[0] := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) cap) * c.sizeof(c.int)))
+        if: bucket_cell[0] = 0 || tail_cell[0] = 0 || next_cell[0] = 0
+            cap_cell[0] := 0
+            rows_cell[0] := 0
+            n_cell[0] := 0
+            return: (cast: (int) (1))
+        ---
+        c.memset((cast: (@) bucket_cell[0]), 255, (cast: (size_t) cap) * c.sizeof(c.int))
+        c.memset((cast: (@) tail_cell[0]), 255, (cast: (size_t) cap) * c.sizeof(c.int))
+        cap_cell[0] := cap
+        rows_cell[0] := cap
+        n_cell[0] := 0
+    ---
+    while: n_cell[0] < m_n_cell[0]
+        lm_compiler_mix_insert(n_cell[0])
+        n_cell[0] := n_cell[0] + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_mix_sync
+
+fn: lm_compiler_mix_first (const: (c.LmP0Text@: t)) int
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    int@: cap_cell (cast: (int@) (@ c.l2_mix_cap))
+    int@@: bucket_cell (cast: (int@@) (@ c.l2_mix_bucket))
+    int: b
+    if: t = 0 || m_n_cell[0] = 0
+        return: (cast: (int) (-1))
+    if: lm_compiler_mix_sync() != 0 || bucket_cell[0] = 0 || cap_cell[0] <= 0
+        return: (cast: (int) (-2))
+    b := (cast: (int) (lm_compiler_mix_hash(t) % (cast: (unsigned) cap_cell[0])))
+    return: (cast: (int) (bucket_cell[0][b]))
+end: lm_compiler_mix_first
+
+fn: lm_compiler_mix_step (int: r; int: linear) int
+    int@: n_cell (cast: (int@) (@ c.l2_mix_n))
+    int@@: next_cell (cast: (int@@) (@ c.l2_mix_next))
+    if: linear != 0
+        return: (cast: (int) (r + 1))
+    if: r < 0 || r >= n_cell[0] || next_cell[0] = 0
+        return: (cast: (int) (-1))
+    return: (cast: (int) (next_cell[0][r]))
+end: lm_compiler_mix_step
+
+# Slice 292: membership in a method's written source parts by the declaration's head -- part 2 the written var part
+# (lm_compiler_fn_var_source), part 3 the body; the rule lm_compiler_method_part_contains_own had for its parts 2 and 3.
+fn: lm_compiler_method_source_contains_own (int: mi; int: part; int: own) int
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    int@@: own_mi_cell (cast: (int@@) (@ c.l2_own_mi))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    const: (c.LmP0Node@: source_node 0)
+    c.LmP0Field@: field
+    if: mi < 0 || mi >= m_n_cell[0] || own < 0 || own >= own_n_cell[0] || own_mi_cell[0][own] != mi || own_decl_cell[0][own] = 0
+        return: (cast: (int) (0))
+    if: part = 2
+        source_node := c.lm_compiler_fn_var_source(m_node_cell[0][mi])
+    if: part = 3
+        source_node := m_body_cell[0][mi]
+    if: source_node = 0 || source_node\as = 0 || source_node\as\structure = 0
+        return: (cast: (int) (0))
+    field := c.lm_compiler_next_active(source_node\as\structure\first_field)
+    while: field != 0
+        if: c.lm_compiler_head_source_node(field\value) = c.lm_compiler_head_source_node(own_decl_cell[0][own])
+            return: (cast: (int) (1))
+        field := c.lm_compiler_next_active(field\next)
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_method_source_contains_own
+
+# Whether a declaration of this activation belongs to an inline statement of the
+# method's written body -- the body of an `if`, of its `else`, of a `while`, of a C-style `for` (with its first declaration),
+# an anonymous body -- at any depth, by the statements lm_compiler_collect_decls walks for that method.  A catch's handler is
+# another activation's (lm_compiler_own_same_activation) and a retained definition no statement of this body; the walk
+# enters neither.
+fn: lm_compiler_inline_body_holds (int: mi; int: own) int
+    c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
+    int@: m_n_cell (cast: (int@) (@ c.l2_m_n))
+    c.LmP0Node@@@: own_decl_cell (cast: (c.LmP0Node@@@) (@ c.l2_own_decl))
+    int@: own_n_cell (cast: (int@) (@ c.l2_own_n))
+    if: mi < 0 || mi >= m_n_cell[0] || own < 0 || own >= own_n_cell[0] || own_decl_cell[0][own] = 0 || m_body_cell[0][mi] = 0 || m_body_cell[0][mi]\as = 0 || m_body_cell[0][mi]\as\structure = 0
+        return: (cast: (int) (0))
+    return: (cast: (int) (lm_compiler_inline_structure_holds((cast: (const: c.LmP0Structure@) (m_body_cell[0][mi]\as\structure)), (cast: (const: c.LmP0Node@) (c.lm_compiler_head_source_node(own_decl_cell[0][own]))), 0)))
+end: lm_compiler_inline_body_holds
+
+# The walk of lm_compiler_inline_body_holds over one statement list: nested != 0 when the list is an inline statement's body,
+# whose own statements are then compared with the declaration's source.
+fn: lm_compiler_inline_structure_holds (const: (c.LmP0Structure@: body); const: (c.LmP0Node@: source); int: nested) int
+    c.LmP0Field@: field
+    c.LmP0Field@: last
+    c.LmP0Node@: stmt
+    int: n
+    int: j
+    if: body = 0 || source = 0
+        return: (cast: (int) (0))
+    field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (body\first_field)))
+    while: field != 0
+        stmt := field\value
+        if: nested != 0 && stmt != 0 && c.lm_compiler_head_source_node(stmt) = source
+            return: (cast: (int) (1))
+        if: stmt != 0 && stmt\kind = c.LM_P0_NODE_STRUCTURE && stmt\as != 0 && stmt\as\structure != 0 && c.lm_compiler_discard_run(field) <= 0
+            if: lm_compiler_inline_structure_holds((cast: (const: c.LmP0Structure@) (stmt\as\structure)), source, 1) != 0
+                return: (cast: (int) (1))
+            ---
+        ---
+        if: (c.lm_compiler_frame_head(stmt, "if") != 0 || c.lm_compiler_frame_head(stmt, "while") != 0) && stmt\as\frame\body != 0
+            n := c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (stmt\as\frame\body)))
+            last := c.lm_compiler_next_active((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field)))
+            j := 1
+            while: j < n && last != 0
+                last := c.lm_compiler_next_active((cast: (c.LmP0Field@) (last\next)))
+                j := j + 1
+            ---
+            if: last != 0 && last\value != 0 && last\value\kind = c.LM_P0_NODE_STRUCTURE && last\value\as != 0 && lm_compiler_inline_structure_holds((cast: (const: c.LmP0Structure@) (last\value\as\structure)), source, 1) != 0
+                return: (cast: (int) (1))
+            ---
+        ---
+        if: c.lm_compiler_frame_head(stmt, "else") != 0 && stmt\as\frame\body != 0 && lm_compiler_inline_structure_holds((cast: (const: c.LmP0Structure@) (stmt\as\frame\body)), source, 1) != 0
+            return: (cast: (int) (1))
+        if: c.lm_compiler_frame_head(stmt, "for") != 0 && c.lm_compiler_for_cstyle(stmt) != 0
+            last := c.lm_compiler_next_active((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field)))
+            if: last != 0 && last\value != 0 && c.lm_compiler_head_source_node((cast: (const: c.LmP0Node@) (last\value))) = source
+                return: (cast: (int) (1))
+            j := 0
+            while: j < 4 && last != 0
+                last := c.lm_compiler_next_active((cast: (c.LmP0Field@) (last\next)))
+                j := j + 1
+            ---
+            if: last != 0 && last\value != 0 && last\value\kind = c.LM_P0_NODE_STRUCTURE && last\value\as != 0 && lm_compiler_inline_structure_holds((cast: (const: c.LmP0Structure@) (last\value\as\structure)), source, 1) != 0
+                return: (cast: (int) (1))
+            ---
+        ---
+        field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_inline_structure_holds

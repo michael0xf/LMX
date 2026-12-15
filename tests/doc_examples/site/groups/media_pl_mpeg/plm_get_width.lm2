@@ -1,0 +1,1 @@
+int: measured := video\pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16

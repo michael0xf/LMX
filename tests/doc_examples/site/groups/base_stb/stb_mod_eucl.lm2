@@ -1,0 +1,3 @@
+int:
+    observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+    matches := observed = expected

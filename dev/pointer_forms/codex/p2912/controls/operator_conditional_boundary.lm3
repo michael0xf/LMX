@@ -1,0 +1,47 @@
+Observed:
+    int: flag 0
+    int: order 0
+    int: calls 0
+    int: seen 0
+Values: 5
+Left:
+    return: int
+    put:
+        Observed\flag := 1
+        Observed\order := Observed\order * 10 + 1
+        return: 7
+    end: put
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    take_right:
+        Observed\calls := Observed\calls + 1
+        return: \right
+    end: take_right
+Choice:
+    return: lmx
+    pick:
+        Observed\order := Observed\order * 10 + 2
+        if: Observed\flag
+            return: @(Ops\take_right)
+        ---
+        return: @Values
+    end: pick
+Sink:
+    int: a 0
+    int: b 0
+    int: c 0
+    save:
+        Observed\seen := a * 100 + b * 10 + c
+    end: save
+Case:
+    dynamic:
+        Sink\save(Left\put() Choice\pick() 3)
+    preset:
+        Observed\flag := 1
+        Sink\save(Left\put() Choice\pick() 3)
+    simple:
+        Sink\save(7; 5; 3)

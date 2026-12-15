@@ -1,0 +1,3 @@
+if: hasItem
+    net\event\libevent\evdns_getaddrinfo_cancel(req)
+    calls += 1

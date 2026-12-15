@@ -1,0 +1,303 @@
+predef: "l3_interp/l3_recv.h.lm1"
+predef: "l2src/lmx_pool.lm1"
+predef: "l2src/lmx_arena.lm1"
+predef: "l2src/lmx_arena_refs.h.lm1"
+predef: "l2src/lmx_scratch.lm1"
+predef: "l2src/lmx_interp.h.lm1"
+predef: "l2src/lmx_implements.h.lm1"
+predef: "l2src/lmx_value_owned.h.lm1"
+predef: "l2src/lmx_primitive.h.lm1"
+predef: "l3_interp/l3_path.lm1"
+include: "<string.h>"
+
+# -187 c4: no lmx_own working copies / checkpoint. ASSIGN stores into the field
+# cell on self; nested calls see writes immediately (no flush).
+# k.4 (FABLE-SONNET-NATIVE-WORD-20260926-191 c.3): no lmx_plan / LmxCallable descriptor.
+# Dispatch is the occurrence's own \native word; a nested occurrence encountered as a
+# plain body field is a declaration (skipped, never auto-invoked) -- invoking one is
+# always an explicit L3_NODE_CALL.
+
+prototype:
+    fn: l3_exec_stmt (@: LmxArena arena; @: L3Frame f; @: void v) int
+    fn: l3_exec_range (@: LmxArena arena; @: L3Frame f; @: Lmx node; size_t: from) int
+    fn: l3_exec_op (@: LmxArena arena; @: L3Frame f; @: Lmx host; @: LmxOp op) int
+    fn: l3_cond_int (@: LmxArena arena; @: void v; @: int out) int
+    fn: l3_exec_frame (@: LmxArena arena; @: L3Frame f; @: Lmx node) int
+    fn: l3_is_self_field (@: L3Frame f; @: void v) int
+end: prototype
+
+fn: l3_cond_int (@: LmxArena arena; @: void v; @: int out) int
+    if: v = 0
+        return: c.L3_ABSENT
+    if: lmx_domain_kind(arena, v) != c.LMX_KIND_PRIMITIVE
+        return: c.L3_UNSUPPORTED
+    if: lmx_domain_type(arena, v) != c.LMX_TYPE_INT
+        return: c.L3_UNSUPPORTED
+    \out: lmx_int_value_known(v)
+return: c.L3_OK
+
+# True when v is a direct child cell of the activation Structure (slot 1..).
+fn: l3_is_self_field (@: L3Frame f; @: void v) int
+    size_t: i
+    if: f = 0 || f\self = 0 || v = 0
+        return: 0
+    i: 1U
+    while: i < f\self\array.size
+        if: lmx_arena_ref_value(f\self, i) = v
+            return: 1
+        ---
+        i: i + 1U
+    ---
+return: 0
+
+fn: l3_exec_op (@: LmxArena arena; @: L3Frame f; @: Lmx host; @: LmxOp op) int
+    int: code
+    int: st
+    int: cond 0
+    int: n 0
+    int: idx
+    int: native_value 0
+    @: void body
+    @: void arg
+    @: void leaf 0
+    @: void want
+    @: Lmx path
+    @: Lmx callee
+    @: Lmx data
+    @: void native_out 0
+    LmxPrimitiveEntry: entry
+    LmxScratchMark: mark
+    @: void slice 0
+    @: L3Frame child
+    if: op = 0 || f = 0
+        return: c.L3_INVALID
+    code: op\code
+    if: code = c.L3_NODE_RETURN
+        f\has_ret: 0
+        if: host = 0 || host\array.size < 2U
+            return: c.L3_RETURN
+        ---
+        if: host\array.size > 2U
+            return: c.L3_UNSUPPORTED
+        arg: lmx_arena_ref_value(host, 1U)
+        if: arg = 0
+            return: c.L3_ABSENT
+        if: lmx_domain_kind(arena, arg) != c.LMX_KIND_PRIMITIVE
+            return: c.L3_UNSUPPORTED
+        if: lmx_domain_type(arena, arg) != c.LMX_TYPE_INT
+            return: c.L3_UNSUPPORTED
+        f\last_int: lmx_int_value_known(arg)
+        f\has_ret: 1
+        return: c.L3_RETURN
+    ---
+    if: code = c.L3_NODE_MATCH || code = c.L3_NODE_EACH || code = c.L3_NODE_YIELD || code = c.L3_NODE_FINALLY || code = c.L3_NODE_THROW
+        return: c.L3_UNSUPPORTED
+    ---
+    if: code = c.L3_NODE_EXPECT_INT
+        if: f\subject = 0
+            return: c.L3_UNSUPPORTED
+        if: host = 0 || host\array.size < 3U
+            return: c.L3_INVALID
+        if: lmx_domain_kind(arena, lmx_arena_ref_value(host, 1U)) != c.LMX_KIND_STRUCT
+            return: c.L3_UNSUPPORTED
+        path: (cast: (@: Lmx) lmx_arena_ref_value(host, 1U))
+        st: l3_path_leaf(arena, f\subject, path, @ leaf)
+        if: st != c.L3_OK
+            return: st
+        want: lmx_arena_ref_value(host, 2U)
+        if: leaf = 0 || want = 0
+            return: c.L3_ABSENT
+        if: lmx_domain_type(arena, leaf) != c.LMX_TYPE_INT
+            return: c.L3_ABSENT
+        if: lmx_int_value_known(leaf) != lmx_int_value_known(want)
+            return: c.L3_ABSENT
+        return: c.L3_OK
+    ---
+    if: host = 0
+        return: c.L3_INVALID
+    if: code = c.L3_NODE_ASSIGN
+        if: host\array.size < 3U || f\self = 0
+            return: c.L3_INVALID
+        st: l3_cond_int(arena, lmx_arena_ref_value(host, 1U), @ idx)
+        if: st != c.L3_OK
+            return: st
+        if: idx < 1 || (cast: (size_t) idx) >= f\self\array.size
+            return: c.L3_UNSUPPORTED
+        ---
+        arg: lmx_arena_ref_value(host, 2U)
+        # Direct typed store into the field cell / slot (no working copy).
+        if: lmx_arena_ref_store(f\self, (cast: (size_t) idx), arg) != 0
+            return: c.L3_INVALID
+        ---
+        return: c.L3_OK
+    ---
+    if: code = c.L3_NODE_IF
+        if: host\array.size < 3U
+            return: c.L3_INVALID
+        st: l3_cond_int(arena, lmx_arena_ref_value(host, 1U), @ cond)
+        if: st != c.L3_OK
+            return: st
+        if: cond != 0
+            return: l3_exec_stmt(arena, f, lmx_arena_ref_value(host, 2U))
+        if: host\array.size > 3U
+            return: l3_exec_stmt(arena, f, lmx_arena_ref_value(host, 3U))
+        return: c.L3_OK
+    ---
+    if: code = c.L3_NODE_WHILE
+        if: host\array.size < 3U
+            return: c.L3_INVALID
+        body: lmx_arena_ref_value(host, 2U)
+        while: n < c.L3_WHILE_CAP
+            st: l3_cond_int(arena, lmx_arena_ref_value(host, 1U), @ cond)
+            if: st != c.L3_OK
+                return: st
+            if: cond = 0
+                return: c.L3_OK
+            st: l3_exec_stmt(arena, f, body)
+            if: st = c.L3_RETURN
+                return: c.L3_RETURN
+            if: st != c.L3_OK
+                return: st
+            n: n + 1
+        ---
+        return: c.L3_UNSUPPORTED
+    ---
+    if: code = c.L3_NODE_CALL
+        if: host\array.size < 4U
+            return: c.L3_INVALID
+        ---
+        callee: (cast: (@: Lmx) lmx_arena_ref_value(host, 1U))
+        data: (cast: (@: Lmx) lmx_arena_ref_value(host, 2U))
+        if: callee = 0 || lmx_domain_kind(arena, (cast: (@: void) callee)) != c.LMX_KIND_STRUCT
+            return: c.L3_INVALID
+        if: data = 0 || lmx_domain_kind(arena, (cast: (@: void) data)) != c.LMX_KIND_STRUCT
+            return: c.L3_INVALID
+        ---
+        if: callee\native != 0
+            entry: (cast: (LmxPrimitiveEntry) callee\native)
+            native_value: 0
+            native_out: 0
+            st: entry((cast: (@: void) data), 0, 0U, (cast: (@: void) (@ native_value)), @ native_out, arena, callee)
+            if: st != 0
+                return: c.L3_UNSUPPORTED
+            ---
+            return: c.L3_OK
+        ---
+        # Walked path: a fresh child frame, own-field target = data. The call's own value
+        # is not read by the caller (D-03: a call used as a statement discards its value,
+        # only status and the direct field writes it made are visible).
+        if: f\scratch = 0
+            return: c.L3_INVALID
+        if: lmx_scratch_mark(f\scratch, @ mark) != c.LMX_SCRATCH_OK
+            return: c.L3_INVALID
+        if: lmx_scratch_take(f\scratch, c.sizeof(c.L3Frame), @ slice) != c.LMX_SCRATCH_OK
+            lmx_scratch_rewind(f\scratch, @ mark)
+            return: c.L3_INVALID
+        ---
+        child: (cast: (@: L3Frame) slice)
+        memset((cast: (@: void) child), 0, c.sizeof(c.L3Frame))
+        child\scratch: f\scratch
+        child\subject: f\subject
+        st: l3_exec_frame(arena, child, data)
+        lmx_scratch_rewind(f\scratch, @ mark)
+        return: st
+    ---
+return: c.L3_UNSUPPORTED
+
+fn: l3_exec_stmt (@: LmxArena arena; @: L3Frame f; @: void v) int
+    @: Lmx host
+    @: void head
+    int: kind
+    if: v = 0
+        return: c.L3_ABSENT
+    kind: lmx_domain_kind(arena, v)
+    # N7 / D-03: a primitive that is a field cell of this activation is not a
+    # statement (shared child range with body steps). Other primitives are
+    # headless data -- explicit UNSUPPORTED until discard exists.
+    if: kind = c.LMX_KIND_PRIMITIVE
+        if: lmx_domain_type(arena, v) = c.LMX_TYPE_INT && l3_is_self_field(f, v) != 0
+            return: c.L3_OK
+        ---
+        return: c.L3_UNSUPPORTED
+    if: kind = c.LMX_DOMAIN_KIND_OP
+        return: l3_exec_op(arena, f, 0, (cast: (@: LmxOp) v))
+    ---
+    if: kind = c.LMX_KIND_STRUCT
+        host: (cast: (@: Lmx) v)
+        if: host\array.size >= 1U
+            head: lmx_arena_ref_value(host, 0U)
+            if: head != 0 && lmx_domain_kind(arena, head) = c.LMX_DOMAIN_KIND_OP
+                return: l3_exec_op(arena, f, host, (cast: (@: LmxOp) head))
+            ---
+        ---
+        # k.4 (L3 §11, c.3): not an op-wrapper -- a declaration, not a statement to run.
+        # Constructing/naming a Structure never executes it; only an explicit CALL does
+        # (l3_exec_op's L3_NODE_CALL branch). No recursion here.
+        return: c.L3_OK
+    ---
+return: c.L3_UNSUPPORTED
+
+fn: l3_exec_range (@: LmxArena arena; @: L3Frame f; @: Lmx node; size_t: from) int
+    size_t: i
+    int: st
+    if: node = 0
+        return: c.L3_INVALID
+    i: from
+    while: i < node\array.size
+        st: l3_exec_stmt(arena, f, lmx_arena_ref_value(node, i))
+        if: st = c.L3_RETURN
+            return: c.L3_RETURN
+        if: st != c.L3_OK
+            return: st
+        i: i + 1U
+    ---
+return: c.L3_OK
+
+# ENTRY (k.4, c.3, mirrors lmx_walk_enter): node classifying as a Structure is the
+# whole check -- no descriptor, no plan, no refusal for a zero-step body (slot 0 stays
+# reserved/unused for the hand-built fixtures; l3_exec_range from 1U already returns OK
+# on zero iterations, same as an occurrence with no other fields at all).
+fn: l3_exec_frame (@: LmxArena arena; @: L3Frame f; @: Lmx node) int
+    int: st
+    @: Lmx saved_self
+    if: arena = 0 || f = 0 || node = 0
+        return: c.L3_INVALID
+    if: lmx_domain_kind(arena, (cast: (@: void) node)) != c.LMX_KIND_STRUCT
+        return: c.L3_UNSUPPORTED
+    saved_self: f\self
+    f\self: node
+    st: l3_exec_range(arena, f, node, 1U)
+    f\self: saved_self
+    if: st = c.L3_RETURN
+        return: c.L3_OK
+return: st
+
+fn: l3_exec_run (@: LmxArena arena; @: Lmx node) int
+return: l3_exec_run_on(arena, node, 0, 0)
+
+fn: l3_exec_run_on (@: LmxArena arena; @: Lmx node; @: Lmx subject; @: L3Result out) int
+    LmxArena: sa
+    LmxPool: cells
+    LmxScratch: scratch
+    L3Frame: frame
+    int: st
+    memset((cast: (@: void) (@ sa)), 0, c.sizeof(c.LmxArena))
+    memset((cast: (@: void) (@ cells)), 0, c.sizeof(c.LmxPool))
+    memset((cast: (@: void) (@ scratch)), 0, c.sizeof(c.LmxScratch))
+    memset((cast: (@: void) (@ frame)), 0, c.sizeof(c.L3Frame))
+    if: lmx_arena_open(@ sa) != 0
+        return: c.L3_INVALID
+    if: lmx_scratch_open(@ scratch, @ sa, @ cells, 64U) != c.LMX_SCRATCH_OK
+        lmx_arena_release(@ sa)
+        return: c.L3_INVALID
+    ---
+    frame.scratch: @ scratch
+    frame.subject: subject
+    st: l3_exec_frame(arena, @ frame, node)
+    if: out != 0
+        out\present: frame.has_ret
+        out\value: frame.last_int
+    ---
+    lmx_scratch_close(@ scratch)
+    lmx_arena_release(@ sa)
+return: st

@@ -1,0 +1,37 @@
+{
+  "file": "../comparision/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+  "checks": 11054,
+  "errors": [],
+  "sha256": "4e6739990a5c254f01ddf747bfdac9a202dc70800792ac052dc5ed10c0210475",
+  "data_cells": 174,
+  "numeric_count_cells": 87,
+  "formula_totals": 3,
+  "sheets": [
+    "Сравнения",
+    "Реализации"
+  ],
+  "green_winner_cells": 31,
+  "tied_groups": 1,
+  "status": "PASS",
+  "client_totals": {
+    "lmx_procedural": 6398,
+    "lmx_functional": 5865,
+    "foreign": 4411
+  },
+  "complete_pairs": 23,
+  "implementation_primary_totals": {
+    "lmx": {
+      "characters_nonwhitespace": 8521,
+      "characters_all": 13710,
+      "nonblank_lines": 386,
+      "utf8_bytes": 13710
+    },
+    "foreign": {
+      "characters_nonwhitespace": 5619,
+      "characters_all": 7585,
+      "nonblank_lines": 180,
+      "utf8_bytes": 7585
+    }
+  },
+  "native_excel_execution": "NOT_RUN"
+}

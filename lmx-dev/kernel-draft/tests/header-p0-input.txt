@@ -1,0 +1,225 @@
+include: "<stddef.h>"
+
+type: LmP0NodeKind int
+type: LmP0FrameFlags uint
+type: LmP0NodeFlags uint
+type: LmP0TrailerFlags uint
+type: LmP0StreamEventKind int
+type: LmP0TrailerRole int
+type: LmP0DashFenceStatus int
+type: LmP0FieldParseFlags uint
+type: LmP0FieldParseLoopContinuation int
+
+fnptr: LmOwnDestroyFields (object :@void) void
+fnptr: LmOwnDelete (object :@void) void
+
+struct: LmOwnPtrStack
+    items :@@void
+    count :size_t
+    capacity :size_t
+    LmOwnDelete: delete_item
+
+struct: LmOwnArena
+    allocations :@LmOwnPtrStack
+    frozen :int
+
+struct: LmP0Text
+    immutable: data :@char
+    length :size_t
+
+struct: LmP0Span
+    line :size_t
+    column :size_t
+    offset :size_t
+    length :size_t
+
+struct: LmP0Diagnostic
+    code :int
+    line :size_t
+    column :size_t
+
+struct: LmP0Structure
+    first_field :@LmP0Field
+    last_field :@LmP0Field
+    field_count :size_t
+    trailer :@LmP0Trailer
+
+struct: LmP0Trailer
+    spelling :@LmP0Text
+    flags :uint
+    body :@LmP0Structure
+
+struct: LmP0Frame
+    head :@LmP0Text
+    flags :uint
+    body :@LmP0Structure
+    trailer :@LmP0Trailer
+
+struct: LmP0NodeAs
+    structure :@LmP0Structure
+    frame :@LmP0Frame
+    atom :@LmP0Text
+
+struct: LmP0Node
+    LmP0NodeKind: kind
+    flags :uint
+    span :@LmP0Span
+    as :@LmP0NodeAs
+
+struct: LmP0Field
+    value :@LmP0Node
+    next :@LmP0Field
+
+struct: LmP0StreamEvent
+    LmP0StreamEventKind: kind
+    node_flags :uint
+    level :size_t
+    immutable: text :@char
+    text_length :size_t
+    line :size_t
+    column :size_t
+    offset :size_t
+
+struct: LmP0Document
+    source :@char
+    source_length :size_t
+    root :@LmP0Node
+    diagnostic :@LmP0Diagnostic
+    source_owner :@LmOwnArena
+    token_arena :@LmOwnArena
+    tree_arena :@LmOwnArena
+    diagnostic_arena :@LmOwnArena
+    owners_initialized :int
+    frozen :int
+
+struct: LmP0PendingDelimiter
+    active :int
+    event :@LmP0StreamEvent
+
+struct: LmP0PendingMix
+    events :@LmP0StreamEvent
+    count :size_t
+    capacity :size_t
+
+struct: LmP0IndentStack
+    columns :@size_t
+    count :size_t
+    capacity :size_t
+
+struct: LmP0DisabledState
+    body_started :int
+    pending_item :int
+    base_level :size_t
+    top_level :size_t
+    pending_level :size_t
+
+struct: LmP0Stack
+    parents :@@LmP0Structure
+    owners :@@LmP0Node
+    hard :@uchar
+    capacity :size_t
+
+struct: LmP0Dump
+    data :@char
+    length :size_t
+    capacity :size_t
+    failed :int
+
+struct: LmP0DumpFrame
+    phase :int
+    immutable: node :@LmP0Node
+    immutable: structure :@LmP0Structure
+    immutable: trailer :@LmP0Trailer
+    immutable: field :@LmP0Field
+    indent :size_t
+
+struct: LmP0FieldParseLoopFrame
+    indent_stack :@LmP0IndentStack
+    structure :@LmP0Structure
+    immutable: text :@char
+    length :size_t
+    line :size_t
+    column :size_t
+    offset :size_t
+    flags :uint
+    short_source_level :size_t
+    layout_base_level :size_t
+    i :size_t
+    current_source_level :size_t
+    allow_empty_fields :int
+    expect_field :int
+    headless_group_after_separator :int
+    indent_stack_owned :int
+    LmP0FieldParseLoopContinuation: continuation
+    node :@LmP0Node
+    start :size_t
+    close_index :size_t
+
+struct: LmP0PostprocessFrame
+    phase :int
+    node :@LmP0Node
+    structure :@LmP0Structure
+    trailer :@LmP0Trailer
+    field :@LmP0Field
+
+prototype:
+    lm_p0_parse_string:
+        immutable: source :@char
+        out_document :@@LmP0Document
+        return: int
+    lm_p0_parse_bytes:
+        immutable: source :@char
+        source_length :size_t
+        out_document :@@LmP0Document
+        return: int
+    lm_p0_parse_file:
+        immutable: path :@char
+        out_document :@@LmP0Document
+        return: int
+    lm_p0_document_destroy:
+        document :@LmP0Document
+    lm_p0_document_root:
+        immutable: document :@LmP0Document
+        return: immutable: @LmP0Node
+    lm_p0_document_mutable_root:
+        document :@LmP0Document
+        return: @LmP0Node
+    lm_p0_document_diagnostic:
+        immutable: document :@LmP0Document
+        return: immutable: @LmP0Diagnostic
+    lm_p0_node_structure:
+        immutable: node :@LmP0Node
+        return: immutable: @LmP0Structure
+    lm_p0_node_frame:
+        immutable: node :@LmP0Node
+        return: immutable: @LmP0Frame
+    lm_p0_node_atom:
+        immutable: node :@LmP0Node
+        return: immutable: @LmP0Text
+    lm_p0_structure_trailer:
+        immutable: structure :@LmP0Structure
+        return: immutable: @LmP0Trailer
+    lm_p0_frame_head:
+        immutable: frame :@LmP0Frame
+        return: immutable: @LmP0Text
+    lm_p0_frame_body:
+        immutable: frame :@LmP0Frame
+        return: immutable: @LmP0Structure
+    lm_p0_frame_trailer:
+        immutable: frame :@LmP0Frame
+        return: immutable: @LmP0Trailer
+    lm_p0_trailer_spelling:
+        immutable: trailer :@LmP0Trailer
+        return: immutable: @LmP0Text
+    lm_p0_trailer_body:
+        immutable: trailer :@LmP0Trailer
+        return: immutable: @LmP0Structure
+    lm_p0_node_kind_class_name:
+        LmP0NodeKind: kind
+        return: immutable: @char
+    lm_p0_dump_alloc:
+        immutable: document :@LmP0Document
+        return: @char
+    lm_p0_free:
+        ptr :@void
+        return: void

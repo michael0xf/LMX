@@ -1,0 +1,2 @@
+address :@net\ssh\libssh2\LIBSSH2_AGENT net\ssh\libssh2\agent_init(session)
+hasAddress :int (address != 0)

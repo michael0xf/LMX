@@ -1,0 +1,19 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d72/node_unexecuted.v72.lm3 
+Observed:
+    int: r 7
+end: Observed
+f_case:
+    int: hits 4
+    return: int
+    f:
+        if: 0 ((return (node \ hits)))
+        return: 7
+    end: f
+end: f_case
+int: r f_case\f()
+main_case:
+    main: (:= (Observed \ r) r)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3055

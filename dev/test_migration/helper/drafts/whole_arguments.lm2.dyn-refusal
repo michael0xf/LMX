@@ -1,0 +1,263 @@
+@: Point (
+    int: x 1
+    int: y 2
+)
+@: Args (
+    int: c 4
+    int: a 6
+)
+@: GArgs (
+    Point: p
+    int: q 7
+)
+@: CArgs (
+    char: c '2'
+    int: a 5
+)
+@: Wrong (
+    int: x 5
+    int: y 6
+    int: z 3
+)
+@: Shape (
+    int: x 1
+    int: y 2
+    int: w 9
+)
+@: SArgs (
+    Shape: p
+    int: q 7
+)
+@: Only (
+    int: a 9
+)
+@: Calls (
+    int: n 0
+)
+@: Made (
+    int: n 0
+)
+@: ConvertArea (
+    char: v
+    return: int
+    lm_stg_convert_char_int(
+        Calls\n := Calls\n + 1
+        return: (cast: (int) v)
+    )
+)
+@: MytestArea (
+    int: c 3
+    int: a
+    return: int
+    mytest(
+        return: c * 10 + a
+    )
+)
+@: GArea (
+    Point: p
+    int: q
+    return: int
+    g(
+        return: p\x + p\y + q
+    )
+)
+@: HArea (
+    Point: pp
+    int: q
+    return: int
+    h(
+        return: pp\x * 100 + q
+    )
+)
+@: TakeArea (
+    Point: p
+    return: int
+    take(
+        return: p\x * 10 + p\y
+    )
+)
+@: WrongArea (
+    Point: p
+    int: q 1
+    return: int
+    wrong(
+        return: p\x * 10 + q
+    )
+)
+@: MkGargsArea (
+    return: @: GArgs
+    mk_gargs(
+        Made\n := Made\n + 1
+        return: GArgs
+    )
+)
+@: Places (
+    return: int
+    f(
+        Point: p
+        int: q
+        return: p\x * 100 + p\y * 10 + q
+    )
+)
+@: Hw g g
+@: Hx h h
+@: WritePlaceArea (
+    return: int
+    write_place(
+        ---
+            @: Places\f Hw
+            return: 1
+            catch: satisfies ()
+                return: 24
+        ---
+    )
+)
+@: RewritePlaceArea (
+    return: int
+    rewrite_place(
+        ---
+            @: Places\f Hx
+            return: 1
+            catch: satisfies ()
+                return: 24
+        ---
+    )
+)
+@: ByPlaceArea (
+    return: int
+    by_place(
+        pack: merge(MytestArea\args; (int: a 5))
+        return: MytestArea\mytest(pack)
+    )
+)
+@: ByDefaultArea (
+    return: int
+    by_default(
+        return: MytestArea\mytest(Only)
+    )
+)
+@: ByInlineArea (
+    return: int
+    by_inline(
+        return: MytestArea\mytest(merge(MytestArea\args; (int: a 5)))
+    )
+)
+@: EarlyFormArea (
+    return: int
+    early_form(
+        ---
+            int: got Places\f(MkGargsArea\mk_gargs())
+            return: got
+            catch: call ()
+                return: 28
+        ---
+    )
+)
+@: ByDeclaredArea (
+    return: int
+    by_declared(
+        return: MytestArea\mytest(Args)
+    )
+)
+@: ByFieldsArea (
+    return: int
+    by_fields(
+        return: GArea\g(GArgs)
+    )
+)
+@: ByShapeArea (
+    return: int
+    by_shape(
+        return: GArea\g(SArgs)
+    )
+)
+@: ByConvertArea (
+    return: int
+    by_convert(
+        return: MytestArea\mytest(CArgs)
+    )
+)
+@: ByCallablePlaceArea (
+    return: int
+    by_callable_place(
+        return: Places\f(GArgs)
+    )
+)
+@: OtherNamesArea (
+    return: int
+    other_names(
+        ---
+            int: got Places\f(GArgs)
+            return: got
+            catch: call ()
+                return: 27
+        ---
+    )
+)
+@: SingleArea (
+    return: int
+    single(
+        return: TakeArea\take(Point)
+    )
+)
+@: NamedArea (
+    return: int
+    named(
+        return: TakeArea\take(p := Point)
+    )
+)
+@: NotWholeArea (
+    return: int
+    not_whole(
+        return: WrongArea\wrong(Wrong)
+    )
+)
+@: RunArea (
+    return: int
+    run(
+        if: WritePlaceArea\write_place() != 1
+            return: 80
+        if: ByPlaceArea\by_place() != 35
+            return: 82
+        if: ByDeclaredArea\by_declared() != 46
+            return: 83
+        if: Args\c != 4 || Args\a != 6
+            return: 84
+        if: ByFieldsArea\by_fields() != 10
+            return: 85
+        if: ByConvertArea\by_convert() != 505
+            return: 86
+        if: Calls\n != 1
+            return: 87
+        if: ByCallablePlaceArea\by_callable_place() != 10
+            return: 88
+        if: RewritePlaceArea\rewrite_place() != 1
+            return: 89
+        if: OtherNamesArea\other_names() != 27
+            return: 90
+        if: SingleArea\single() != 12
+            return: 91
+        if: NamedArea\named() != 12
+            return: 92
+        if: NotWholeArea\not_whole() != 51
+            return: 93
+        if: MytestArea\mytest(a := 5) != 35
+            return: 94
+        if: ByDefaultArea\by_default() != 39
+            return: 95
+        if: ByInlineArea\by_inline() != 35
+            return: 96
+        if: EarlyFormArea\early_form() != 28
+            return: 97
+        if: Made\n != 0
+            return: 98
+        if: ByShapeArea\by_shape() != 10
+            return: 99
+        return: 7
+    )
+)
+
+int: Hw 0
+int: Hx 0
+send: exit(exit_code: RunArea\run(); stdout: ""; stderr: "")
+return

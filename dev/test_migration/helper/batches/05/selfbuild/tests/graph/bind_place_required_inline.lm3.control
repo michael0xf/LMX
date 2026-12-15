@@ -1,0 +1,19 @@
+# CONTROL: the refused construction is fixed - exit 0 with the former value expected.
+# level is no source); the reached `required: x` refuses 5.
+@: Observed (int: seen 0)
+@: WorkArea (
+    return: int
+    work(
+        int: x 5
+        if: x = 5
+            required: x
+        return: x
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := WorkArea\work()
+    )
+)
+MainArea\main()

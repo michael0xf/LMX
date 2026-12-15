@@ -1,0 +1,174 @@
+== row 1 | N=3 double+single | exit 0
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom """"abc""""
+  frame head="y" body=structure fields=1
+    atom "'''abc'''"
+== row 1 | N=4 double+single | exit 0
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom """""abc"""""
+  frame head="y" body=structure fields=1
+    atom "''''abc''''"
+== row 1 | N=80 double+single | exit 0
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""abc"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+  frame head="y" body=structure fields=1
+    atom "''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''abc''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+== row 1 | N=4 D-96 hello | exit 0
+structure fields=1
+  frame head="a" body=structure fields=1
+    atom """""hello"""""
+== row 2 | doubles with 4 singles inside | exit 0
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom """"''''text""""
+== row 3 | singles with 2 doubles inside | exit 0
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom "'''""text'''"
+== row 4 | 81 doubles | exit 1
+P0 parse error 18 at 1:6: missing separator after quoted token
+== row 4 | 81 singles | exit 1
+P0 parse error 18 at 1:6: missing separator after quoted token
+== row 4 | 81 dashes | exit 1
+P0 parse error 25 at 2:1: dash delimiter fence length exceeds 80 characters
+== row 5 | inner N=3 (M=N-1,N,N+1,N+2) | exit 0
+structure fields=9
+  frame head="a" body=structure fields=1
+    atom """"x""y""""
+  frame head="b" body=structure fields=1
+    atom """"x""""
+  frame head="cont" body=structure fields=1
+    atom "1"
+  frame head="d" body=structure fields=1
+    atom """"x""""y""""
+  frame head="e" body=structure fields=1
+    atom """"x"""""y""""
+  frame head="f" body=structure fields=1
+    atom "'''x''y'''"
+  frame head="g" body=structure fields=1
+== row 5 | inner N=4 | exit 0
+structure fields=9
+  frame head="a" body=structure fields=1
+    atom """""x"""y"""""
+  frame head="b" body=structure fields=1
+    atom """""x"""""
+  frame head="cont" body=structure fields=1
+    atom "1"
+  frame head="d" body=structure fields=1
+    atom """""x"""""y"""""
+  frame head="e" body=structure fields=1
+    atom """""x""""""y"""""
+  frame head="f" body=structure fields=1
+    atom "''''x'''y''''"
+  frame head="g" body=structure fields=1
+== row 5 | inner N=80 | exit 0
+structure fields=9
+  frame head="a" body=structure fields=1
+    atom """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""x"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""y"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+  frame head="b" body=structure fields=1
+    atom """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""x"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+  frame head="cont" body=structure fields=1
+    atom "1"
+  frame head="d" body=structure fields=1
+    atom """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""x"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""y"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+  frame head="e" body=structure fields=1
+    atom """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""x""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""y"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+  frame head="f" body=structure fields=1
+    atom "''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''x'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''y''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+  frame head="g" body=structure fields=1
+== row 6 | block = N=3 | exit 0
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "line one
+      atom "doc"
+== row 6 | block = N=4 | exit 0
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "line one
+      atom "doc"
+== row 6 | block = N=80 | exit 0
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "line one
+      atom "doc"
+== row 6 | raw * N=3 | exit 0
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom "2"
+== row 6 | raw * N=4 | exit 0
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom "2"
+== row 6 | raw * N=80 | exit 0
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom "2"
+== row 7 | dash markers 3/4/80 | exit 0
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=4
+      frame head="Point" body=structure fields=1
+        frame head="int" body=structure fields=2
+          atom "x"
+          atom "4"
+      frame head="Mid" body=structure fields=1
+        frame head="int" body=structure fields=2
+          atom "m"
+          atom "1"
+      frame head="Tail" body=structure fields=1
+        frame head="int" body=structure fields=2
+          atom "t"
+== row 8 | code 0 | exit 0
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom """"al2_eternal_driver: 42 checks, 0 roots
+== row 8 | backslash | exit 0
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom """"a\b\c""""
+  frame head="y" body=structure fields=1
+    atom "'''a\b\c'''"
+== row 8 | blank line inside | exit 0
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom """"a
+== row 9 | quotes_n80 whole (the breaks are item 4) | exit 0
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""abc"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+  frame head="y" body=structure fields=1
+    atom "''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''abc''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+== row 10 | adjacent separated literals | exit 0
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""a""
+    atom ""b""
+== row 10 | no delimiter (2 quotes) | exit 0
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""abc""
+== row 11 | unclosed double | exit 1
+P0 parse error 4 at 1:4: unterminated python-like string literal
+== row 11 | unclosed single | exit 1
+P0 parse error 4 at 1:4: unterminated python-like string literal
+== row 11 | unclosed n80 | exit 1
+P0 parse error 4 at 1:4: unterminated python-like string literal
+== row 11 | field and nested | exit 0
+structure fields=2
+  frame head="D" body=structure fields=1
+    structure fields=2
+      frame head="x" body=structure fields=1
+        atom """"s""""
+      frame head="y" body=structure fields=1
+        atom "'''t'''"
+  frame head="z" body=structure fields=1
+    atom """"u""""

@@ -1,0 +1,464 @@
+include: "<stdio.h>"
+
+MailCheck:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        if: canonical = 0
+            return: 1
+        arena :@KernelArena 0
+        thread :@KernelLmx canonical_result_arena\create(canonical @arena)
+        if: thread = 0 || arena = 0
+            return: 2
+        thread_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+        box :@KernelLmx (cast: (@KernelLmx) (thread_fields\mail)@)
+        if: box = 0 || (thread_fields\api)@ = 0 || (thread_fields\mail_api)@ = 0 || (thread_fields\api)@ = (thread_fields\mail_api)@
+            return: 3
+        result :int canonical_arena_thread_box\all(canonical arena thread box)
+        if: result != 0
+            return: result
+        if: ThreadMail\arena_item\close(arena thread) != Post\status\ok
+            return: 4
+        if: Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 5
+        Platform\text\line("kernel mail: PASS")
+        return: 0
+    canonical_result_arena:
+        canonical :@KernelArena
+        result_arena :@@KernelArena
+        return: @KernelLmx
+        create:
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: arena = 0
+                return: 0
+            @KernelLmx:
+                graph := Graph\arena_parent_count\create(arena 0 0U)
+                result := Thread\arena_graph_limit\create(arena graph 10000U)
+            if: result = 0
+                Ownership\arena\release(arena)
+                return: 0
+            result_arena@ := arena
+            return: result
+        ---
+    arena_payload_model_answer:
+        arena :@KernelArena
+        @KernelLmx: payload model
+        answer :@int
+        return: int
+        accept:
+            if: arena = 0 || answer = 0
+                return: Post\status\invalid
+            answer@ := ThreadMail\decision\no
+            if: payload = model
+                answer@ := ThreadMail\decision\yes
+            return: Post\status\ok
+        ---
+    canonical_arena_thread_box:
+        @KernelArena: canonical arena
+        @KernelLmx: thread box
+        return: int
+        canonical_marker_result_arena:
+            canonical :@KernelArena
+            marker :int
+            result_arena :@@KernelArena
+            return: @KernelLmx
+            create:
+                arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+                if: arena = 0
+                    return: 0
+                @KernelLmx:
+                    graph := Graph\arena_parent_count\create(arena 0 2U)
+                    payload := Graph\arena_parent_count\create(arena graph 1U)
+                value :@byte Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @marker)
+                if: graph = 0 || payload = 0 || value = 0
+                    return: 0
+                if: Graph\arena_owner_index_value\put(arena payload 0U value) != 0 || Graph\arena_owner_index_value\put(arena, graph, 0U, (cast: (@byte) graph)) != 0 || Graph\arena_owner_index_value\put(arena, graph, 1U, (cast: (@byte) payload)) != 0
+                    return: 0
+                result :@KernelLmx Message\arena_graph\plain(arena graph)
+                if: result = 0
+                    return: 0
+                result_arena@ := arena
+                return: result
+            ---
+        all:
+            result :int inbox()
+            if: result != 0
+                return: result
+            result := outgoing()
+            if: result != 0
+                return: result
+            result := closing()
+            if: result != 0
+                return: result
+            result := selection()
+            if: result != 0
+                return: result
+            result := registry()
+            if: result != 0
+                return: result
+            result := full_registry()
+            if: result != 0
+                return: result
+            return: relay()
+        inbox:
+            donor :@KernelArena 0
+            letter :@KernelLmx canonical_marker_result_arena\create(canonical 11 @donor)
+            if: letter = 0 || donor = 0
+                return: 10
+            message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+            graph :@KernelLmx (cast: (@KernelLmx) (message\graph)@)
+            if: ThreadMail\arena_item_target_donor_queue\accept(arena thread letter donor Post\lane\inbox) != Post\status\ok
+                return: 11
+            if: Post\box_to_ref_lmx\inbox(box) != 0 || Post\box_to_size_t\inbox(box) != 1U
+                return: 12
+            fields :@PostFields Post\box_to_ref_PostFields\fields(box)
+            ring :@KernelLmx (cast: (@KernelLmx) (fields\inbox)@)
+            slots :@@ (cast: (@@) ring\storage)
+            row :@KernelLmx (cast: (@KernelLmx) slots[(fields\inbox_head)@])
+            queued :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
+            if: (queued\target)@ != letter || (queued\source_arena)@ != donor
+                return: 13
+            last :@KernelChunk donor\last
+            Memory\cell_value\release(@(last\next) donor\first)
+            refused :@KernelLmx Post\arena_box_to_ref_lmx\take_receive(arena box)
+            Memory\cell_value\release(@(last\next) 0)
+            if: refused != 0 || Post\box_to_size_t\inbox(box) != 1U || (queued\target)@ != letter || (queued\source_arena)@ != donor
+                return: 14
+            if: ThreadMail\item_queue_to_ref_lmx\take(thread Post\lane\inbox) != letter || Post\box_to_size_t\inbox(box) != 0U
+                return: 15
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) letter)) = 0 || Records\owner_index_to_ref\read(graph 0U) != graph
+                return: 16
+            if: Memory\flag\load(message\success) != 1 || Memory\flag\load(message\running) != 1 || Memory\flag\load(message\handoff_ready) != 0
+                return: 17
+            expected :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena arena\root 4U)
+            targets :@@ (cast: (@@) expected\storage)
+            index :size_t 0U
+            while: index < 4U
+                home :@KernelArena 0
+                item :@KernelLmx canonical_marker_result_arena\create(canonical, (cast: (int) index), @home)
+                if: item = 0 || Post\arena_box_target_donor\accept(arena box item home) != Post\status\ok
+                    return: 18
+                targets[index] := item
+                index += 1U
+            if: Post\box_to_size_t\inbox(box) != 4U
+                return: 19
+            snapshot :@KernelLmx Post\arena_box_parent\inbox(arena box arena\root)
+            if: snapshot = 0 || length(snapshot) != 4U
+                return: 20
+            copied :@@ (cast: (@@) snapshot\storage)
+            index := 0U
+            while: index < 4U
+                if: copied[index] != targets[index]
+                    return: 21
+                index += 1U
+            cursor :@KernelLmx Post\arena_box_to_ref_lmx\open(arena box)
+            if: cursor = 0 || Post\cursor_to_ref_lmx\next(cursor) != targets[0] || Post\cursor_to_ref_lmx\next(cursor) != targets[1]
+                return: 22
+            if: Post\arena_cursor\take(arena cursor) != targets[1] || Post\cursor_to_ref_lmx\next(cursor) != targets[2]
+                return: 23
+            if: Post\cursor_to_int\close(cursor) != Post\status\ok || Post\cursor_to_ref_lmx\next(cursor) != 0
+                return: 24
+            if: Post\arena_box_to_ref_lmx\take_receive(arena box) != targets[0] || Post\arena_box_to_ref_lmx\take_receive(arena box) != targets[2] || Post\arena_box_to_ref_lmx\take_receive(arena box) != targets[3]
+                return: 25
+            if: Post\box_to_size_t\inbox(box) != 0U || Post\arena_box_to_ref_lmx\take_receive(arena box) != 0
+                return: 26
+            Platform\text\line("mail inbox: donor refusal, growth, FIFO, cursor PASS")
+            return: 0
+        outgoing:
+            donor :@KernelArena 0
+            letter :@KernelLmx canonical_marker_result_arena\create(canonical 21 @donor)
+            if: letter = 0 || Ownership\destination_source_to_int\attach(arena donor) != 0 || Ownership\arena\release(donor) != 0
+                return: 30
+            if: ThreadMail\arena_item_target_donor_queue\accept(arena thread letter 0 Post\lane\outbox) != Post\status\ok
+                return: 31
+            if: ThreadMail\item_queue_to_size_t\count(thread Post\lane\outbox) != 0U || ThreadMail\item_queue_to_size_t\count(thread Post\lane\staged) != 1U
+                return: 32
+            if: Post\box_to_int\publish(box) != Post\status\ok || Post\box_to_size_t\outbox(box) != 1U || Post\box_to_size_t\staged(box) != 0U
+                return: 33
+            if: Post\arena_box_target\stage(arena box letter) != Post\status\ok || Post\box_to_int\discard(box) != Post\status\ok
+                return: 34
+            if: Post\box_to_size_t\outbox(box) != 1U || Post\box_to_size_t\staged(box) != 0U
+                return: 35
+            fields :@PostFields Post\box_to_ref_PostFields\fields(box)
+            recycled :@KernelLmx (cast: (@KernelLmx) (fields\free_nodes)@)
+            if: recycled = 0 || Post\arena_box_target\stage(arena box letter) != Post\status\ok || (fields\staged)@ != recycled
+                return: 36
+            if: Post\box_to_int\publish(box) != Post\status\ok || Post\box_to_size_t\outbox(box) != 2U || Post\box_to_size_t\staged(box) != 0U
+                return: 38
+            if: ThreadMail\item_queue_to_ref_lmx\take(thread Post\lane\outbox) != letter || ThreadMail\item_queue_to_ref_lmx\take(thread Post\lane\outbox) != letter
+                return: 39
+            if: Post\box_to_size_t\outbox(box) != 0U || Post\arena_box_target\stage(arena box arena\root) != Post\status\refused
+                return: 40
+            Platform\text\line("mail staged: publish, discard, reuse PASS")
+            return: 0
+        closing:
+            other_arena :@KernelArena 0
+            other :@KernelLmx MailCheck\canonical_result_arena\create(canonical @other_arena)
+            if: other = 0 || other_arena = 0
+                return: 41
+            other_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(other)
+            other_box :@KernelLmx (cast: (@KernelLmx) (other_fields\mail)@)
+            if: other_box = 0
+                return: 42
+            donor :@KernelArena 0
+            plain :@KernelLmx canonical_marker_result_arena\create(canonical 41 @donor)
+            if: plain = 0 || donor = 0 || Post\arena_box_target_donor\accept(other_arena other_box plain donor) != Post\status\ok
+                return: 43
+            held :@KernelArena 0
+            stuck :@KernelLmx canonical_marker_result_arena\create(canonical 42 @held)
+            if: stuck = 0 || held = 0 || Post\arena_box_target_donor\accept(other_arena other_box stuck held) != Post\status\ok
+                return: 44
+            # a token retained in the arena of a letter refuses the release of that arena: the close of the box refuses and changes nothing
+            hold :@KernelLmx ExecutionRoots\arena_value\retain(held, (cast: (@byte) stuck))
+            if: hold = 0
+                return: 45
+            if: Post\arena_box_to_int\close(other_arena other_box) = Post\status\ok || Post\box_to_size_t\inbox(other_box) != 2U
+                return: 46
+            if: ExecutionRoots\arena_token\release(held hold) != 0
+                return: 47
+            if: Post\arena_box_to_int\close(other_arena other_box) != Post\status\ok || Post\box_to_size_t\inbox(other_box) != 0U
+                return: 48
+            if: ThreadMail\arena_item\close(other_arena other) != Post\status\ok || Ownership\arena\release(other_arena) != 0
+                return: 49
+            Platform\text\line("mail close: refused donor keeps the inbox, close after the refusal PASS")
+            return: 0
+        selection:
+            @KernelArena: first_arena := 0, second_arena := 0
+            @KernelLmx:
+                first := canonical_marker_result_arena\create(canonical 31 @first_arena)
+                second := canonical_marker_result_arena\create(canonical 32 @second_arena)
+            if: first = 0 || second = 0
+                return: 50
+            @MessageFields:
+                first_fields := Message\item_to_ref_MessageFields\fields(first)
+                second_fields := Message\item_to_ref_MessageFields\fields(second)
+            @KernelLmx:
+                first_graph := (cast: (@KernelLmx) (first_fields\graph)@)
+                second_graph := (cast: (@KernelLmx) (second_fields\graph)@)
+                wanted := (cast: (@KernelLmx) Records\owner_index_to_ref\read(second_graph 1U))
+            if: Post\arena_box_target_donor\accept(arena box first first_arena) != Post\status\ok || Post\arena_box_target_donor\accept(arena box second second_arena) != Post\status\ok
+                return: 51
+            selected :@ 0
+            if: ThreadMail\arena_item_model_admit_result\select(arena thread wanted @(MailCheck\arena_payload_model_answer\accept) @selected) != Post\status\ok
+                return: 52
+            if: selected != second_graph || Post\box_to_size_t\inbox(box) != 1U || Arena\arena_address\owns_value(arena, (cast: (@byte) second)) = 0
+                return: 53
+            # no letter is admitted: the receive reports empty, takes nothing and leaves the first letter in the inbox
+            unmatched :@ 0
+            if: ThreadMail\arena_item_model_admit_result\select(arena thread wanted @(MailCheck\arena_payload_model_answer\accept) @unmatched) != Post\status\empty || unmatched != 0 || Post\box_to_size_t\inbox(box) != 1U
+                return: 56
+            if: ThreadMail\item\take(thread) != first_graph || Post\box_to_size_t\inbox(box) != 0U
+                return: 54
+            # an empty inbox admits no letter either
+            none_left :@ 0
+            if: ThreadMail\arena_item_model_admit_result\select(arena thread wanted @(MailCheck\arena_payload_model_answer\accept) @none_left) != Post\status\empty || none_left != 0
+                return: 57
+            no_cursor :@KernelLmx 0
+            if: Post\cursor_to_int\close(no_cursor) != Post\status\ok
+                return: 55
+            Platform\text\line("mail receive: matching callback and selected donor PASS")
+            return: 0
+        registry:
+            service :@KernelLmx Service\arena\create(arena)
+            if: service = 0 || Service\service_to_int\open(service) != Service\status\ok
+                return: 60
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            if: Service\arena_service_target_target_arena\registrable(arena service thread arena) != Service\status\ok || Service\service_to_size_t\count(service) != 0U || (fields\service)@ != 0
+                return: 78
+            if: Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\ok
+                return: 61
+            stable :@KernelLmx Service\service_address_to_ref_lmx\row(service thread)
+            # a registry lists whom its owner puts into it; a registration writes nothing into the target
+            if: stable = 0 || (fields\service)@ != 0 || Service\service_to_size_t\count(service) != 1U
+                return: 62
+            if: Service\arena_service_target_target_arena\register(arena service thread arena) != Service\status\duplicate || Service\service_to_size_t\count(service) != 1U
+                return: 63
+            other :@KernelLmx Service\arena\create(arena)
+            if: other = 0 || Service\arena_service_target_target_arena\register(arena other thread arena) != Service\status\ok || Service\service_to_size_t\count(other) != 1U
+                return: 64
+            if: Service\arena_service_target_target_arena\registrable(arena service thread arena) != Service\status\duplicate || Service\arena_service_target_target_arena\registrable(arena other thread arena) != Service\status\duplicate || Service\service_target\unregister(other thread) != Service\status\ok || Service\service_to_size_t\count(service) != 1U || Service\service_to_size_t\count(other) != 0U
+                return: 79
+            @KernelLmx:
+                addresses := RuntimeRecords\arena_parent_count\create_array(arena arena\root 6U)
+                homes := RuntimeRecords\arena_parent_count\create_array(arena arena\root 6U)
+            @@: peers := (cast: (@@) addresses\storage), owners := (cast: (@@) homes\storage)
+            index :size_t 0U
+            while: index < 6U
+                home :@KernelArena 0
+                peer :@KernelLmx MailCheck\canonical_result_arena\create(canonical @home)
+                if: peer = 0
+                    return: 65
+                peers[index] := peer
+                owners[index] := home
+                index += 1U
+            index := 6U
+            while: index > 0U
+                index -= 1U
+                if: Service\arena_service_target_target_arena\register(arena, service, (cast: (@KernelLmx) peers[index]), (cast: (@KernelArena) owners[index])) != Service\status\ok
+                    return: 66
+                ---
+            if: Service\service_to_size_t\count(service) != 7U || Service\service_address_to_ref_lmx\row(service thread) != stable || (fields\service)@ != 0
+                return: 67
+            entry :@ServiceEntryFields (cast: (@ServiceEntryFields) stable\storage)
+            if: (entry\target)@ != thread || (entry\arena)@ != arena || (entry\service)@ != service
+                return: 68
+            letter_arena :@KernelArena 0
+            @KernelLmx:
+                letter := canonical_marker_result_arena\create(canonical 41 @letter_arena)
+                destination := (cast: (@KernelLmx) peers[3])
+            if: letter = 0 || Service\service_address_letter_letter_arena\post(service destination letter letter_arena) != Service\status\ok
+                return: 69
+            if: ThreadMail\item_queue_to_ref_lmx\take(destination Post\lane\inbox) != letter || Service\service_address_to_ref_lmx\find(service destination) != destination
+                return: 70
+            missing_arena :@KernelArena 0
+            missing :@KernelLmx canonical_marker_result_arena\create(canonical 42 @missing_arena)
+            if: missing = 0 || Service\service_address_letter_letter_arena\post(service arena\root missing missing_arena) != Service\status\missing
+                return: 71
+            if: Service\service_to_int\release(service) != Service\status\invalid || Service\service_to_size_t\count(service) != 7U
+                return: 72
+            index := 0U
+            while: index < 6U
+                peer :@KernelLmx (cast: (@KernelLmx) peers[index])
+                home :@KernelArena (cast: (@KernelArena) owners[index])
+                if: Service\service_target\unregister(service peer) != Service\status\ok || Thread\item_to_ref_lmx\service(peer) != 0
+                    return: 73
+                if: ThreadMail\arena_item\close(home peer) != Post\status\ok || Ownership\arena\release(home) != 0
+                    return: 74
+                index += 1U
+            if: Service\service_address_to_ref_lmx\row(service thread) != stable || Service\service_to_size_t\count(service) != 1U
+                return: 75
+            if: Service\service_target\unregister(service thread) != Service\status\ok || (fields\service)@ != 0
+                return: 76
+            if: Service\service_to_int\release(service) != Service\status\ok || Service\service_to_int\release(other) != Service\status\ok
+                return: 77
+            Platform\text\line("mail service: sorted growth, stable registry, delivery, removal PASS")
+            return: 0
+        full_registry:
+            full :@KernelLmx Service\arena\create(arena)
+            if: full = 0 || Service\service_to_int\open(full) != Service\status\ok
+                return: 110
+            @KernelLmx:
+                addresses := RuntimeRecords\arena_parent_count\create_array(arena arena\root 4U)
+                homes := RuntimeRecords\arena_parent_count\create_array(arena arena\root 4U)
+            @@: peers := (cast: (@@) addresses\storage), owners := (cast: (@@) homes\storage)
+            index :size_t 0U
+            while: index < 4U
+                home :@KernelArena 0
+                peer :@KernelLmx MailCheck\canonical_result_arena\create(canonical @home)
+                if: peer = 0 || Service\arena_service_target_target_arena\register(arena full peer home) != Service\status\ok
+                    return: 111
+                peers[index] := peer
+                owners[index] := home
+                index += 1U
+            full_fields :@ServiceFields Service\service_to_ref_ServiceFields\fields(full)
+            @KernelLmx: entries := (cast: (@KernelLmx) (full_fields\entries)@), first := (cast: (@KernelLmx) peers[0])
+            if: Service\service_to_size_t\count(full) != 4U || length(entries) != 4U
+                return: 112
+            if: Service\arena_service_target_target_arena\register(arena, full, first, (cast: (@KernelArena) owners[0])) != Service\status\duplicate || Service\service_to_size_t\count(full) != 4U || length(entries) != 4U
+                return: 113
+            if: Service\arena_service_target_target_arena\registrable(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 4U || length(entries) != 4U
+                return: 114
+            if: Service\arena_service_target_target_arena\register(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 5U || length(entries) != 8U
+                return: 115
+            index := 0U
+            while: index < 4U
+                peer :@KernelLmx (cast: (@KernelLmx) peers[index])
+                home :@KernelArena (cast: (@KernelArena) owners[index])
+                if: Service\service_target\unregister(full peer) != Service\status\ok
+                    return: 116
+                if: ThreadMail\arena_item\close(home peer) != Post\status\ok || Ownership\arena\release(home) != 0
+                    return: 117
+                index += 1U
+            if: Service\service_target\unregister(full thread) != Service\status\ok || Service\service_to_int\release(full) != Service\status\ok
+                return: 118
+            Platform\text\line("mail service: a refused registration changes nothing, the growth is the first change of place PASS")
+            return: 0
+        relay:
+            registry :@KernelLmx
+            registry := Service\arena\create(arena)
+            middle_arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: registry = 0 || middle_arena = 0
+                return: 80
+            middle :@KernelLmx Deliver\arena_limit\create(middle_arena 10000U)
+            end_arena :@KernelArena 0
+            destination :@KernelLmx MailCheck\canonical_result_arena\create(canonical @end_arena)
+            if: middle = 0 || destination = 0
+                return: 81
+            if: Thread\arena_parent_child\add(arena thread middle) != Thread\status\ok || Thread\arena_parent_child\add(middle_arena middle destination) != Thread\status\ok
+                return: 82
+            if: Service\arena_service_target_target_arena\register(arena registry thread arena) != Service\status\ok || Service\arena_service_target_target_arena\register(arena registry middle middle_arena) != Service\status\ok || Service\arena_service_target_target_arena\register(arena registry destination end_arena) != Service\status\ok
+                return: 83
+            middle_message :@MessageFields Message\item_to_ref_MessageFields\fields(middle)
+            @KernelLmx:
+                middle_graph := (cast: (@KernelLmx) (middle_message\graph)@)
+                binding := Deliver\arena_postman_registry\create(arena middle registry)
+            bound :@DeliverServiceFields Deliver\service_to_ref_DeliverServiceFields\fields(binding)
+            middle_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(middle)
+            middle_box :@KernelLmx (cast: (@KernelLmx) (middle_fields\mail)@)
+            if: bound = 0 || (bound\postman)@ != middle || (bound\registry)@ != registry || (bound\api)@ != @(Deliver\API) || Service\service_address_to_ref_lmx\find(registry middle) != middle
+                return: 84
+            if: parent(middle_graph) != 0 || length(middle_graph) != 0U || parent(binding) != arena\root || Arena\arena_address\owns_value(arena, (cast: (@byte) binding)) = 0 || Arena\arena_address\owns_value(middle_arena, (cast: (@byte) binding)) != 0
+                return: 84
+            if: Deliver\arena_postman_registry\create(middle_arena middle registry) != 0
+                return: 84
+            if: Deliver\postman_destination_to_int\step(middle middle) != Deliver\status\here || Deliver\postman_destination_to_int\step(middle destination) != Deliver\status\down || Deliver\postman_destination_to_int\step(middle thread) != Deliver\status\up
+                return: 85
+            published :@KernelLmx Thread\item_to_ref_lmx\children(middle)
+            published_count :size_t length(published)
+            published\length := 0U
+            unpublished :@KernelLmx Deliver\postman_destination_to_ref_lmx\child(middle destination)
+            published\length := published_count
+            if: unpublished != 0 || Deliver\postman_destination_to_ref_lmx\child(middle destination) != destination
+                return: 86
+            donor :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            @KernelLmx:
+                payload := Graph\arena_parent_count\create(donor 0 0U)
+                letter := Deliver\arena_destination_payload\create(donor destination payload)
+            if: letter = 0 || Deliver\service_letter_donor\post(binding letter donor) != Deliver\status\ok
+                return: 87
+            flags :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+            if: Thread\item_entry_now\turn(middle 0 100U) != Thread\status\ok
+                return: 88
+            if: Post\box_to_size_t\inbox(middle_box) != 0U || ThreadMail\item_queue_to_size_t\count(destination Post\lane\inbox) != 1U
+                return: 89
+            if: Memory\flag\load(flags\success) != 0 || Arena\arena_address\owns_value(donor, (cast: (@byte) letter)) = 0 || Service\service_address_to_ref_lmx\find(registry middle) != middle
+                return: 90
+            if: ThreadMail\item_queue_to_ref_lmx\take(destination Post\lane\inbox) != letter || Arena\arena_address\owns_value(end_arena, (cast: (@byte) letter)) = 0
+                return: 91
+            upward_arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            @KernelLmx:
+                upward_payload := Graph\arena_parent_count\create(upward_arena 0 0U)
+                upward := Deliver\arena_destination_payload\create(upward_arena thread upward_payload)
+            if: upward = 0 || Deliver\service_letter_donor\post(binding upward upward_arena) != Deliver\status\ok || Deliver\service_to_int\turn(binding) != Deliver\status\ok
+                return: 92
+            root_binding :@KernelLmx Deliver\arena_postman_registry\create(arena thread registry)
+            if: root_binding = 0 || Deliver\service_to_int\turn(root_binding) != Deliver\status\ok || Post\box_to_size_t\inbox(box) != 1U
+                return: 93
+            upward_flags :@MessageFields Message\item_to_ref_MessageFields\fields(upward)
+            if: Memory\flag\load(upward_flags\success) != 0 || ThreadMail\item_queue_to_ref_lmx\take(thread Post\lane\inbox) != upward
+                return: 94
+            local_donor :@KernelArena 0
+            local :@KernelLmx canonical_marker_result_arena\create(canonical 51 @local_donor)
+            if: local = 0 || Ownership\destination_source_to_int\attach(middle_arena local_donor) != 0 || Ownership\arena\release(local_donor) != 0
+                return: 95
+            local_fields :@MessageFields Message\item_to_ref_MessageFields\fields(local)
+            @KernelLmx:
+                local_graph := (cast: (@KernelLmx) (local_fields\graph)@)
+                address_type := Types\arena_item\pointer(middle_arena Types\arena_to_ref_lmx\thread(middle_arena))
+            address :@byte Records\arena_description_source\write(middle_arena address_type @destination)
+            if: address = 0 || Graph\arena_owner_index_value\put(middle_arena local_graph 0U address) != 0 || Deliver\service_letter_donor\post(binding local 0) != Deliver\status\ok
+                return: 96
+            if: Deliver\service_to_int\turn(binding) != Deliver\status\refused || Post\box_to_size_t\inbox(middle_box) != 1U || ThreadMail\item_queue_to_size_t\count(destination Post\lane\inbox) != 0U
+                return: 97
+            if: Post\arena_box_to_ref_lmx\take_receive(middle_arena middle_box) != local
+                return: 98
+            if: Deliver\service_address\find(binding destination) != destination || Service\service_target\unregister(registry destination) != Service\status\ok || Service\service_target\unregister(registry middle) != Service\status\ok || Service\service_target\unregister(registry thread) != Service\status\ok
+                return: 99
+            if: Thread\parent_child\remove(middle destination) != Thread\status\ok || Thread\parent_child\remove(thread middle) != Thread\status\ok
+                return: 100
+            if: ThreadMail\arena_item\close(end_arena destination) != Post\status\ok || ThreadMail\arena_item\close(middle_arena middle) != Post\status\ok
+                return: 101
+            if: Ownership\arena\release(end_arena) != 0 || Ownership\arena\release(middle_arena) != 0 || Service\service_to_int\release(registry) != Service\status\ok
+                return: 102
+            Platform\text\line("mail relay: ordinary Thread service, DOWN/UP/HERE, donor preservation, refusal PASS")
+            return: 0

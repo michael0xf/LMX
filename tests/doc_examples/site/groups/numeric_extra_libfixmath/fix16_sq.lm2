@@ -1,0 +1,5 @@
+ReadFix16Sq:
+    x :number\fixed\libfixmath\fix16_t
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_sq(x)

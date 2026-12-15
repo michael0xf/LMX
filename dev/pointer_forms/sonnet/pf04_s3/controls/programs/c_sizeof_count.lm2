@@ -1,0 +1,4 @@
+fn: ctl_size_count (int: x) int
+    size_t: n 0U
+    n := sizeof(@(2)int)
+    return: 42

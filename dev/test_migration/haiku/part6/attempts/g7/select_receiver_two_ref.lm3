@@ -1,0 +1,23 @@
+# An actual of unknown description (an application of a receiver) is possible at any formal, a reference formal
+# too; its value is checked at its reception (fable 2026-11-21, R103 item 2): f(merge(A; B); 3) runs, seen 23.
+@: Observed (
+    int: seen 0
+)
+@: Model ()
+@: f_case (
+    @Model: s
+    int: n
+    return: int
+    f:
+        return: length(s) * 10 + n
+    end: f
+)
+@: main_case (
+    A(int: a 1)
+    B(int: b 2)
+    main:
+        Observed\seen := f_case\f(merge(A; B); 3)
+    end: main
+)
+main_case\main()
+

@@ -1,0 +1,13 @@
+Mask:
+    matched :@Match
+    return: []char
+    make:
+        throws: copy(@(FxTextCycle\cycle\throws))
+        return: cycle("*", matched\end - matched\begin)
+
+Example:
+    text :[]char
+    return: []char
+    run:
+        throws: copy(@(byteText\throws)) copy(@(atLeast\throws)) copy(@(replace\throws)) copy(@(Mask\make\throws))
+        return: replace(byteText(text), (asciiDigit atLeast 1), @(Mask\make))

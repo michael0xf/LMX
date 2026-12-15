@@ -1,0 +1,3 @@
+int:
+    observed := math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
+    matches := observed = expected

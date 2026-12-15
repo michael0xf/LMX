@@ -1,0 +1,2 @@
+measured :uint64_t image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
+atLeast16 :int (measured >= 16)

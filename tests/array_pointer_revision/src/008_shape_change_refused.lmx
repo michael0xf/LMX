@@ -1,0 +1,7 @@
+ArrayShapeChangeRefused:
+    return: int
+    run:
+        destination :[2]int [1 2]
+        source :[3]int [7 8 9]
+        destination := source
+        return: 7

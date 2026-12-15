@@ -1,0 +1,39 @@
+# Ordinary graph data for the open sys.operators table.
+# Registration happens before translation/grouping. L2 native uses prepared
+# addresses; it does not search operator names or modifier tables at runtime.
+FxOperatorTemplates:
+    prefix:
+        left :int 0
+        right :int 1
+    suffix:
+        left :int 1
+        right :int 0
+    binary:
+        left :int 1
+        right :int 1
+
+FxOperatorRegistration:
+    operation :@ nil
+    template :lmx nil
+
+# A library helper, not a new kernel registration API. The input names of the
+# registered method are arbitrary; its ordinary DATA defines their types/roles.
+# Automatic type and explicit named depth are not operand sides.
+FxRegisterOperator:
+    operation :@
+    template :lmx
+    required: operation template
+    return: @
+    register:
+        throws: FxArity copy(@(FxThrows\selection))
+        if: template\left < 0 || template\left > 1 || template\right < 0 || template\right > 1
+            throw: FxArity()
+        if: template\left + template\right = 0
+            throw: FxArity()
+        registration :@ (merge(@FxOperatorRegistration, ()))
+        registration\operation := operation
+        registration\template := template
+        at :size_t length(sys.operators)
+        sys.resize(sys.operators, at + 1)
+        sys.operators[at] := registration
+        return: operation

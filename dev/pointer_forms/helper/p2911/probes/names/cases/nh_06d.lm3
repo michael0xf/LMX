@@ -1,0 +1,14 @@
+# nh_06d — check 6, the end form with the exact spelling `foo` is a different key (projects/graph-input.md :29) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/LMX_grammar.ru.md :123, :131; field-name-keys.md :38 (one spelling per written segment;
+# `foo` carries key 60 66 6F 6F 60 and does not equal foo).
+# Expected by the norm: end: `foo` does NOT close fn: foo — a refusal; the refusal text is recorded.
+Observed:
+    int: seen 0
+fn: foo () int
+    return: 7
+end: `foo`
+Case:
+    int: seen 0
+    run:
+        data\seen := foo()

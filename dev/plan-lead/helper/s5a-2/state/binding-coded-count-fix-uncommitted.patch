@@ -1,0 +1,112 @@
+diff --git a/lmx-dev/kernel-draft/kernel/binding.lm2 b/lmx-dev/kernel-draft/kernel/binding.lm2
+index c628e4558..b6fa1604f 100644
+--- a/lmx-dev/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/kernel-draft/kernel/binding.lm2
+@@ -1490,12 +1490,16 @@ Binding:
+                     walk\refusal\slot := slot
+                     return: 1
+             # the members of one level that carry the word are its occurrences (the bracket contract, section 10): a word that
+-            # does not say which one it wants is refused (B5), as a step without its occurrence is (member)
++            # does not say which one it wants is refused (B5), as a step without its occurrence is (member). A call of CODE is
++            # not a member: where the word was found in a level of CODE, only its declarations are counted
+             if: walk\kind = Binding\denotes\variable && walk\slot != 0 && walk\container != 0
+                 # the count of the members is kept in walk\slot of the scan: what the lookup found is held while it runs
+                 @@: kept walk\slot
+                 int: guarded walk\guarded
+-                size_t: members Binding\walk_level_word_occurrence\count(walk walk\container word (cast: (size_t) -1))
++                int: coded 0
++                if: walk\place = Binding\stands\local
++                    coded := walk\coded
++                size_t: members Binding\walk_level_word_coded_occurrence\count(walk walk\container word (cast: (size_t) -1) coded)
+                 walk\slot := kept
+                 walk\guarded := guarded
+                 if: members = (cast: (size_t) -1)
+@@ -2607,6 +2611,88 @@ Binding:
+             Memory\address\free(stack)
+             return: total
+     ---
++    walk_level_word_coded_occurrence:
++        @BindingWalk: walk
++        @lmx: level
++        @lmx: word
++        size_t: occurrence
++        int: coded
++        return: size_t
++        # how many declarations of word level holds, those under its modifiers among them, or, where word is 0, how many
++        # variables it declares: the members the unadorned access is refused over (B5). A call of CODE is not a member:
++        # where coded says CODE, a Frame with a plain word at its head declares nothing, while the Frame in DATA is the
++        # member Structure it names. walk\slot is the slot of the one at occurrence, 0 where there is none; the largest
++        # size_t where memory is short. A Frame after a \ is a step of a path, which declares nothing unless it ends a
++        # TYPE written as a path
++        count:
++            @KernelArena: arena walk\arena
++            size_t: room 8U
++            @BindingScan: stack (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
++            if: stack = 0
++                return: (cast: (size_t) -1)
++            walk\slot := 0
++            walk\guarded := 0
++            stack\parent := level
++            stack\next := 0U
++            size_t: depth 0U
++            size_t: total 0U
++            while: 1
++                @BindingScan: top stack + depth
++                @lmx: here top\parent
++                if: top\next >= length(here)
++                    if: depth = 0U
++                        break
++                    depth := depth - 1U
++                    continue
++                size_t: index top\next
++                top\next := index + 1U
++                @@: slots (cast: (@@) here\storage)
++                if: index != 0U && Binding\arena_place_to_int\backslash(arena slots + (index - 1U)) != 0 && Binding\walk_container_at_to_int\typed(walk here index) = 0
++                    continue
++                int: declares Binding\walk_container_at_coded_to_int\declares(walk here index coded)
++                if: declares = 0 && coded = 0 && Printer\arena_place\field(arena slots + index) = Printer\field\frame
++                    @lmx: head Names\arena_slot\lookup(arena slots + index)
++                    if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\plain
++                        declares := 2
++                # an os receiver holds the members of the branch that the target takes; where no target is given it tells nothing
++                if: declares = 5 && walk\target = 0
++                    walk\guarded := 1
++                    continue
++                if: declares = 4 || declares = 5
++                    @lmx: inside (cast: (@lmx) slots[index])
++                    if: declares = 5
++                        @@: taken Binding\walk_receiver_to_ref\chosen(walk inside)
++                        inside := 0
++                        if: taken != 0
++                            inside := (cast: (@lmx) \taken)
++                    if: inside = 0
++                        continue
++                    if: depth + 1U = room
++                        room := 2U * room
++                        @BindingScan: grown (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
++                        if: grown = 0
++                            Memory\address\free(stack)
++                            return: (cast: (size_t) -1)
++                        Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(BindingScan))
++                        Memory\address\free(stack)
++                        stack := grown
++                    depth := depth + 1U
++                    @BindingScan: pushed stack + depth
++                    pushed\parent := inside
++                    pushed\next := 0U
++                    continue
++                # the fields named word, of any kind; where no word is given, the variables, in order
++                int: hit (cast: (int) (word = 0 && declares = 1))
++                if: word != 0 && declares != 0 && Binding\walk_container_at_to_lmx\declared(walk here index) = word
++                    hit := 1
++                if: hit != 0
++                    if: total = occurrence
++                        walk\slot := slots + index
++                        walk\container := here
++                    total := total + 1U
++            Memory\address\free(stack)
++            return: total
++    ---
+     walk_level_limit_word_coded:
+         @BindingWalk: walk
+         @lmx: level

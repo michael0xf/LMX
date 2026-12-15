@@ -1,0 +1,2 @@
+address :@document\xml\libxml2\xmlXPathObject document\xml\libxml2\xmlXPtrEval(str ctx)
+hasAddress :int (address != 0)

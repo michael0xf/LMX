@@ -1,0 +1,2 @@
+const: address :@char net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+hasAddress :int (address != 0)

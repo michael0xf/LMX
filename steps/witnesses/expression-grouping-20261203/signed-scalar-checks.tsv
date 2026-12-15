@@ -1,0 +1,5 @@
+case	verdict
+expr_n01	exit 0 | interp=PASS native=PASS forced=PASS | interp:ans2 native:stop forced:stop | interp:14ac4fb6beffe134 native:14ac4fb6beffe134 forced:14ac4fb6beffe134
+expr_n02	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:83b8432af3f2c007 native:83b8432af3f2c007 forced:83b8432af3f2c007
+expr_p15	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:56a3e4948e421d0b native:56a3e4948e421d0b forced:56a3e4948e421d0b
+sc_typed_place_range_size_t	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:? forced:? | interp:- native:- forced:-

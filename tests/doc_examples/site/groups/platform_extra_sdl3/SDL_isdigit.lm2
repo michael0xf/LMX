@@ -1,0 +1,5 @@
+DigitCheck:
+    return: int
+    run:
+        ascii :int 55
+        return: text\sdl\isdigit(ascii)

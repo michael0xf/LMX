@@ -1,0 +1,15 @@
+# nh_03b — check 3: occurrence-indexed reads of two same-named root fields (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: LMX_semantics #fields :344 (struct\[index]field; at several entries the index is mandatory).
+Observed:
+    int: seen 0
+M:
+    int: x 11
+    int: x 22
+end: M
+Case:
+    int: seen 0
+    run:
+        data\seen := M\[0]x + M\[1]x
+    end: run
+end: Case

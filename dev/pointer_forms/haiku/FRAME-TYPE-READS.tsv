@@ -1,0 +1,78 @@
+file	line	function	head_tested	kind	frame	field_read	field_read_as
+selfbuild/src/l2src/l2_frontend_context.lm2	1557	lm_compiler_letter_value_own	@	A	value		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_context.lm2	1558	lm_compiler_letter_value_own	@	D	value	value\as\frame\body\first_field	read as the field after the head
+selfbuild/src/l2src/l2_frontend_core.lm2	8477	lm_compiler_ns_array_field	[]	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	8482	lm_compiler_ns_array_field	[]	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	9293	lm_compiler_take_ns_body	size_t	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	9315	lm_compiler_take_ns_body	int	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	9336	lm_compiler_take_ns_body	unsigned	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	9350	lm_compiler_take_ns_body	ulong	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	9364	lm_compiler_take_ns_body	char	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	10000	lm_compiler_take_eternal	const	A	cur		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	10002	lm_compiler_take_eternal	const	D	cur	cur\as\frame\body\first_field	assigned from the field
+selfbuild/src/l2src/l2_frontend_core.lm2	10005	lm_compiler_take_eternal	const	D	cur	cur\as\frame\body\first_field	assigned from the field
+selfbuild/src/l2src/l2_frontend_core.lm2	10010	lm_compiler_take_eternal	const	D	cur	cur\as\frame\body\first_field	assigned from the field
+selfbuild/src/l2src/l2_frontend_core.lm2	10693	lm_compiler_place_write_lower	@	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	10747	lm_compiler_receiver_literal_lower	int	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	10749	lm_compiler_receiver_literal_lower	char	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	10751	lm_compiler_receiver_literal_lower	size_t	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	10753	lm_compiler_receiver_literal_lower	unsigned	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	10755	lm_compiler_receiver_literal_lower	ulong	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_core.lm2	13434	lm_compiler_rw_span_ty	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_emit.lm2	2344	lm_compiler_collect_decls	[]	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_emit.lm2	5014	lm_compiler_check_primary	@	A	source_node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_emit.lm2	5021	lm_compiler_check_primary	@	D	source_node	source_node\as\frame\body\first_field	read as the field after the head
+selfbuild/src/l2src/l2_frontend_emit.lm2	5506	lm_compiler_check_value_span	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_emit.lm2	6125	lm_compiler_check_body	[]	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_emit.lm2	11338	lm_compiler_rw_span	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	722	lm_compiler_tree_branch_root	const	A	n		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1187	lm_compiler_chain_levels	[]	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1191	lm_compiler_chain_levels	[]	D	stmt	stmt\as\frame\body\first_field	assigned from the field
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1663	lm_compiler_lit_field_kind	size_t	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1665	lm_compiler_lit_field_kind	char	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1667	lm_compiler_lit_field_kind	int	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1669	lm_compiler_lit_field_kind	unsigned	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1671	lm_compiler_lit_field_kind	ulong	A	fld		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1951	lm_compiler_unimpl_numeric	float	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1953	lm_compiler_unimpl_numeric	short	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1959	lm_compiler_unimpl_numeric	double	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1961	lm_compiler_unimpl_numeric	long	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1965	lm_compiler_unimpl_numeric	ullong	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1967	lm_compiler_unimpl_numeric	uint	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	1973	lm_compiler_unimpl_numeric	wchar_t	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	2866	lm_compiler_address_operand_span	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_helpers.lm2	3304	lm_compiler_receiver_frame	@	C	stmt		compared as text with the head
+selfbuild/src/l2src/l2_frontend_helpers.lm2	3306	lm_compiler_receiver_frame	@	D	stmt	stmt\as\frame\body\first_field	assigned from the field
+selfbuild/src/l2src/l2_frontend_lower.lm2	3121	lm_compiler_scan_node_value	@	A	source_node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	3124	lm_compiler_scan_node_value	@	D	source_node	source_node\as\frame\body\first_field	read as the field after the head
+selfbuild/src/l2src/l2_frontend_lower.lm2	3288	lm_compiler_scan_value_span	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	4820	lm_compiler_slot_decl_ty	@	A	stmt		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	5890	lm_compiler_value_letter_span	@	A	value\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	9470	lm_compiler_cproto_type_ft	const	A	form		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	9472	lm_compiler_cproto_type_ft	const	D	form	form\as\frame\body\first_field	assigned from the field
+selfbuild/src/l2src/l2_frontend_lower.lm2	9484	lm_compiler_cproto_type_ft	mark depth of the head	B	form		counts the marks of the head
+selfbuild/src/l2src/l2_frontend_lower.lm2	9488	lm_compiler_cproto_type_ft	depth	D	form	form\as\frame\body\first_field	assigned from the field
+selfbuild/src/l2src/l2_frontend_lower.lm2	9851	lm_compiler_emit_dyn_span_full	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	11533	lm_compiler_prep_context_full	@	A	source_node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	11540	lm_compiler_prep_context_full	@	D	source_node	source_node\as\frame\body\first_field	read as the field after the head
+selfbuild/src/l2src/l2_frontend_lower.lm2	11544	lm_compiler_prep_context_full	@	D	source_node	source_node\as\frame\body\first_field	read as the field after the head
+selfbuild/src/l2src/l2_frontend_lower.lm2	11545	lm_compiler_prep_context_full	@	D	source_node	source_node\as\frame\body\first_field	read as the field after the head
+selfbuild/src/l2src/l2_frontend_lower.lm2	13316	lm_compiler_emit_native_span_full	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	17106	lm_compiler_emit_unevaluated_span	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_lower.lm2	21459	lm_compiler_whole_candidate	@	A	operand		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_resolve.lm2	904	lm_compiler_declaration	[]	C	frame		compared as text with the head
+selfbuild/src/l2src/l2_frontend_resolve.lm2	904	lm_compiler_declaration	const	C	frame		compared as text with the head
+selfbuild/src/l2src/l2_frontend_resolve.lm2	944	lm_compiler_declaration	[]	C	frame		compared as text with the head
+selfbuild/src/l2src/l2_frontend_resolve.lm2	946	lm_compiler_declaration	const	C	frame		compared as text with the head
+selfbuild/src/l2src/l2_frontend_resolve.lm2	1645	lm_compiler_own_is_slot	@	A	k		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_resolve.lm2	4202	lm_compiler_address_node	@	A	source_node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_resolve.lm2	4204	lm_compiler_address_node	@	D	source_node	source_node\as\frame\body\first_field	read as the field after the head
+selfbuild/src/l2src/l2_frontend_resolve.lm2	4313	lm_compiler_address_value_span	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_resolve.lm2	4534	lm_compiler_value_source_children	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_resolve.lm2	4635	lm_compiler_value_span_prepare	@	A	f\value		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_resolve.lm2	4884	lm_compiler_value_span_type	@	A	span\node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_types.lm2	1543	lm_compiler_value_type_operand	mark depth of the head	B	value\node		counts the marks of the head
+selfbuild/src/l2src/l2_frontend_values.lm2	929	lm_compiler_contract_type	mark depth of the head	B	source_node		counts the marks of the head
+selfbuild/src/l2src/l2_frontend_values.lm2	932	lm_compiler_contract_type	[]	A	source_node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_values.lm2	934	lm_compiler_contract_type	const	A	source_node		tested as the head of the frame
+selfbuild/src/l2src/l2_frontend_values.lm2	942	lm_compiler_contract_type	const	D	source_node	source_node\as\frame\body\first_field	assigned from the field

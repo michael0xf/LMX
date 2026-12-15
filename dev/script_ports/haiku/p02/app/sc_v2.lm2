@@ -1,0 +1,1000 @@
+# ---- replacement definitions (round 2): fixed Unicode whitespace, separators, non-overlapping scans, decoding ----
+
+fn: name_ends (char@: name; char@: suffix) int
+    size_t: l c.strlen(name)
+    size_t: s c.strlen(suffix)
+    if: l < s
+        return: 0
+    ---
+    size_t: k 0U
+    while: k < s
+        unsigned: x lower_byte(byte_at(name, l - s + k))
+        unsigned: y lower_byte(byte_at(suffix, k))
+        if: x != y
+            return: 0
+        ---
+        k := k + 1U
+    ---
+    return: 1
+end: name_ends
+
+# Bytes of one code point starting at i (its lead byte decides the length), bounded by n.
+fn: cp_len (char@: text; size_t: n; size_t: i) size_t
+    unsigned: b byte_at(text, i)
+    size_t: l 1U
+    if: b > 191U && b < 224U
+        l := 2U
+    ---
+    if: b > 223U && b < 240U
+        l := 3U
+    ---
+    if: b > 239U
+        l := 4U
+    ---
+    if: i + l > n
+        return: n - i
+    ---
+    return: l
+end: cp_len
+
+# Python str.isspace() for the characters of the fixed list, as re \s: length in bytes of the whitespace code point at i, 0 if none.
+fn: ws_at (char@: text; size_t: n; size_t: i) size_t
+    if: i >= n
+        return: 0U
+    ---
+    unsigned: b byte_at(text, i)
+    if: b = 32U || (b > 8U && b < 14U) || (b > 27U && b < 33U)
+        return: 1U
+    ---
+    if: b = 194U && i + 1U < n
+        unsigned: b1 byte_at(text, i + 1U)
+        if: b1 = 133U || b1 = 160U
+            return: 2U
+        ---
+        return: 0U
+    ---
+    if: b = 225U && i + 2U < n && byte_at(text, i + 1U) = 154U && byte_at(text, i + 2U) = 128U
+        return: 3U
+    ---
+    if: b = 226U && i + 2U < n
+        unsigned: b1 byte_at(text, i + 1U)
+        unsigned: b2 byte_at(text, i + 2U)
+        if: b1 = 128U && ((b2 > 127U && b2 < 139U) || b2 = 168U || b2 = 169U || b2 = 175U)
+            return: 3U
+        ---
+        if: b1 = 129U && b2 = 159U
+            return: 3U
+        ---
+        return: 0U
+    ---
+    if: b = 227U && i + 2U < n && byte_at(text, i + 1U) = 128U && byte_at(text, i + 2U) = 128U
+        return: 3U
+    ---
+    return: 0U
+end: ws_at
+
+# Length in bytes of the whitespace code point that ends at t, 0 if none.
+fn: ws_before (char@: text; size_t: t) size_t
+    if: t = 0U
+        return: 0U
+    ---
+    unsigned: b byte_at(text, t - 1U)
+    if: b = 32U || (b > 8U && b < 14U) || (b > 27U && b < 33U)
+        return: 1U
+    ---
+    if: t >= 2U && byte_at(text, t - 2U) = 194U && (b = 133U || b = 160U)
+        return: 2U
+    ---
+    if: t >= 3U
+        unsigned: a byte_at(text, t - 3U)
+        unsigned: m byte_at(text, t - 2U)
+        if: a = 225U && m = 154U && b = 128U
+            return: 3U
+        ---
+        if: a = 226U && m = 128U && ((b > 127U && b < 139U) || b = 168U || b = 169U || b = 175U)
+            return: 3U
+        ---
+        if: a = 226U && m = 129U && b = 159U
+            return: 3U
+        ---
+        if: a = 227U && m = 128U && b = 128U
+            return: 3U
+        ---
+    ---
+    return: 0U
+end: ws_before
+
+# First position at or after i that is not whitespace (re \s*).
+fn: ws_skip (char@: text; size_t: n; size_t: i) size_t
+    size_t: p i
+    size_t: w ws_at(text, n, p)
+    while: w > 0U
+        p := p + w
+        w := ws_at(text, n, p)
+    ---
+    return: p
+end: ws_skip
+
+# Number of code points in [from, to).
+fn: cp_count (char@: text; size_t: from; size_t: to) size_t
+    size_t: c 0U
+    size_t: k from
+    while: k < to
+        unsigned: b byte_at(text, k)
+        if: b < 128U || b > 191U
+            c := c + 1U
+        ---
+        k := k + 1U
+    ---
+    return: c
+end: cp_count
+
+# Line of text from pos: returns the separator position e (or n) and sepv = separator length (0 at the end).
+# Separators as str.splitlines(): \n, \x0b, \x0c, \x1c-\x1e, U+0085, U+2028, U+2029 (\r is removed by the reader).
+fn: line_end (char@: text; size_t: n; size_t: pos; size_t@: sepv) size_t
+    size_t: e pos
+    while: e < n
+        unsigned: b byte_at(text, e)
+        if: b = 10U || b = 11U || b = 12U || (b > 27U && b < 31U)
+            sepv[0] := 1U
+            return: e
+        ---
+        if: b = 194U && e + 1U < n && byte_at(text, e + 1U) = 133U
+            sepv[0] := 2U
+            return: e
+        ---
+        if: b = 226U && e + 2U < n && byte_at(text, e + 1U) = 128U && (byte_at(text, e + 2U) = 168U || byte_at(text, e + 2U) = 169U)
+            sepv[0] := 3U
+            return: e
+        ---
+        e := e + 1U
+    ---
+    sepv[0] := 0U
+    return: n
+end: line_end
+
+# Python line.strip() on [b, e): first and last+1 non-whitespace positions.
+fn: strip_span (char@: text; size_t: b; size_t: e; size_t@: sb; size_t@: se) int
+    size_t: s b
+    size_t: w ws_at(text, e, s)
+    while: s < e && w > 0U
+        s := s + w
+        w := ws_at(text, e, s)
+    ---
+    size_t: t e
+    while: t > s
+        size_t: v ws_before(text, t)
+        if: v = 0U || t - v < s
+            break
+        ---
+        t := t - v
+    ---
+    sb[0] := s
+    se[0] := t
+    return: 0
+end: strip_span
+
+# First line of text from `from` whose stripped text is not empty and does not start with '#': its start.
+fn: next_code_line (char@: text; size_t: n; size_t: from; size_t@: found) int
+    size_t: p from
+    while: p < n
+        size_t: sepv 0U
+        size_t: e line_end(text, n, p, @ sepv)
+        size_t: sb 0U
+        size_t: se 0U
+        strip_span(text, p, e, @ sb, @ se)
+        if: sb < se && text[sb] != 35
+            found[0] := p
+            return: 1
+        ---
+        if: sepv = 0U
+            return: 0
+        ---
+        p := e + sepv
+    ---
+    return: 0
+end: next_code_line
+
+fn: term_word (char@: text; size_t: sb; size_t: se; char@: lit) int
+    size_t: l c.strlen(lit)
+    if: sb + l > se
+        return: 0
+    ---
+    if: c.memcmp(text + sb, lit, l) != 0
+        return: 0
+    ---
+    size_t: t sb + l
+    if: t = se
+        return: 1
+    ---
+    if: ws_at(text, se, t) > 0U || text[t] = 58
+        return: 1
+    ---
+    return: 0
+end: term_word
+
+# Python: terminal(s) on the stripped text [sb, se)
+fn: terminal_span (char@: text; size_t: sb; size_t: se) int
+    if: term_word(text, sb, se, "return") != 0 || term_word(text, sb, se, "throw") != 0
+        return: 1
+    ---
+    if: term_word(text, sb, se, "break") != 0 || term_word(text, sb, se, "continue") != 0
+        return: 1
+    ---
+    return: 0
+end: terminal_span
+
+fn: lint_lines (char@: name; char@: text; size_t: n; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    size_t: pos 0U
+    size_t: number 0U
+    int: prev_ok 0
+    size_t: prev_indent 0U
+    size_t: prev_sb 0U
+    size_t: prev_se 0U
+    while: pos < n
+        size_t: sepv 0U
+        size_t: e line_end(text, n, pos, @ sepv)
+        number := number + 1U
+        size_t: sb 0U
+        size_t: se 0U
+        strip_span(text, pos, e, @ sb, @ se)
+        if: sb = se
+            size_t: nxt 0U
+            if: next_code_line(text, n, e + sepv, @ nxt) != 0 && text[nxt] = 32
+                vpush_char(errs, nerr, cerr, msg_line(name, number, ": blank line closes a continuing nested block"))
+            ---
+            prev_ok := 0
+        else:
+            if: text[sb] != 35
+                size_t: indent cp_count(text, pos, sb)
+                if: indent % 4U != 0U
+                    vpush_char(errs, nerr, cerr, msg_line(name, number, ": non-four-space indentation"))
+                ---
+                if: prev_ok != 0 && prev_indent > indent + 4U
+                    int: ok 0
+                    if: str_at(text, n, sb, "---") != 0
+                        ok := 1
+                    ---
+                    if: str_at(text, n, sb, "end:") != 0
+                        ok := 1
+                    ---
+                    if: terminal_span(text, sb, se) != 0
+                        ok := 1
+                    ---
+                    if: terminal_span(text, prev_sb, prev_se) != 0
+                        ok := 1
+                    ---
+                    if: ok = 0
+                        vpush_char(errs, nerr, cerr, msg_line(name, number, ": multi-level dedent needs an explicit cutter"))
+                    ---
+                ---
+                prev_ok := 1
+                prev_indent := indent
+                prev_sb := sb
+                prev_se := se
+            ---
+        ---
+        pos := e + sepv
+    ---
+    return: 0
+end: lint_lines
+
+fn: has_sync (char@: code; size_t: n) int
+    size_t: i 0U
+    while: i + 12U < n + 1U
+        if: (i = 0U || re_word(byte_at(code, i - 1U)) = 0) && c.memcmp(code + i, "synchronized", 12U) = 0
+            size_t: j ws_skip(code, n, i + 12U)
+            if: j < n && (code[j] = 58 || code[j] = 40)
+                return: 1
+            ---
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: has_sync
+
+# re.match(r"^((?:Map|P0Mix)\w*)\s*:(?::|$)", line) on code[b:e]; returns the token length or 0
+fn: root_token_len (char@: code; size_t: b; size_t: e) size_t
+    size_t: t b
+    while: t < e && re_word(byte_at(code, t)) != 0
+        t := t + 1U
+    ---
+    size_t: len t - b
+    int: okp 0
+    if: len >= 3U && c.memcmp(code + b, "Map", 3U) = 0
+        okp := 1
+    ---
+    if: len >= 5U && c.memcmp(code + b, "P0Mix", 5U) = 0
+        okp := 1
+    ---
+    if: okp = 0
+        return: 0U
+    ---
+    size_t: k ws_skip(code, e, t)
+    if: k < e && code[k] = 58
+        if: k + 1U = e || code[k + 1U] = 58
+            return: len
+        ---
+    ---
+    return: 0U
+end: root_token_len
+
+# re.match(r"^    (?:[^\s:]+:\s+)?([A-Za-z_]\w*)(?::|\s|$)", line) on code[b:e]; name span in cs, ce
+fn: child_span (char@: code; size_t: b; size_t: e; size_t@: cs; size_t@: ce) int
+    if: e < b + 4U
+        return: 0
+    ---
+    if: c.memcmp(code + b, "    ", 4U) != 0
+        return: 0
+    ---
+    size_t: start b + 4U
+    size_t: j start
+    while: j < e && ws_at(code, e, j) = 0U && code[j] != 58
+        j := j + cp_len(code, e, j)
+    ---
+    if: j > start && j < e && code[j] = 58
+        size_t: m ws_skip(code, e, j + 1U)
+        if: m > j + 1U && m < e && re_alpha(byte_at(code, m)) != 0
+            size_t: t m + 1U
+            while: t < e && re_word(byte_at(code, t)) != 0
+                t := t + 1U
+            ---
+            if: t = e || ws_at(code, e, t) > 0U || code[t] = 58
+                cs[0] := m
+                ce[0] := t
+                return: 1
+            ---
+        ---
+    ---
+    if: start < e && re_alpha(byte_at(code, start)) != 0
+        size_t: u start + 1U
+        while: u < e && re_word(byte_at(code, u)) != 0
+            u := u + 1U
+        ---
+        if: u = e || ws_at(code, e, u) > 0U || code[u] = 58
+            cs[0] := start
+            ce[0] := u
+            return: 1
+        ---
+    ---
+    return: 0
+end: child_span
+
+fn: defs_scan (char@: name; char@: code; size_t: n; char@@@: dnames; size_t@: nd; size_t@: capd; char@@@: fields; size_t@: nfl; size_t@: capfl; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    size_t: pos 0U
+    char@: cur 0
+    while: pos < n
+        size_t: sepv 0U
+        size_t: e line_end(code, n, pos, @ sepv)
+        size_t: rl root_token_len(code, pos, e)
+        if: rl > 0U
+            char@: rname txt_ndup(code + pos, rl)
+            size_t: had def_find(dnames[0], nd[0], rname)
+            if: had < nd[0]
+                vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": duplicate root "), rname))
+            ---
+            def_put(dnames, nd, capd, fields, nfl, capfl, rname)
+            cur := rname
+        else:
+            if: e > pos && code[pos] != 32
+                cur := 0
+            else:
+                if: cur != 0
+                    size_t: cs 0U
+                    size_t: ce 0U
+                    if: child_span(code, pos, e, @ cs, @ ce) != 0
+                        char@: field txt_ndup(code + cs, ce - cs)
+                        vpush_char(fields, nfl, capfl, txt_cat(txt_cat(cur, "\\"), field))
+                    ---
+                ---
+            ---
+        ---
+        pos := e + sepv
+    ---
+    # re.search(r"^const:\s+@:\s+MapNil\b", code, re.M)
+    size_t: p 0U
+    int: nil_found 0
+    while: p < n && nil_found = 0
+        if: (p = 0U || code[p - 1U] = 10) && p + 6U < n + 1U && c.memcmp(code + p, "const:", 6U) = 0
+            size_t: q1 ws_skip(code, n, p + 6U)
+            if: q1 > p + 6U && q1 + 2U < n + 1U && c.memcmp(code + q1, "@:", 2U) = 0
+                size_t: q3 ws_skip(code, n, q1 + 2U)
+                if: q3 > q1 + 2U && q3 + 6U < n + 1U && c.memcmp(code + q3, "MapNil", 6U) = 0
+                    if: q3 + 6U = n || re_word(byte_at(code, q3 + 6U)) = 0
+                        nil_found := 1
+                    ---
+                ---
+            ---
+        ---
+        p := p + 1U
+    ---
+    if: nil_found != 0
+        if: def_find(dnames[0], nd[0], "MapNil") < nd[0]
+            vpush_char(errs, nerr, cerr, txt_cat(name, ": duplicate MapNil"))
+        ---
+        def_put(dnames, nd, capd, fields, nfl, capfl, "MapNil")
+    ---
+    return: 0
+end: defs_scan
+
+# Non-overlapping scans as re.findall: owner\field pairs and Map/P0Mix tokens.
+fn: names_check (char@: name; char@: code; size_t: n; char@@@: dnames; size_t@: nd; char@@@: fields; size_t@: nfl; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    char@@: unk c.calloc(n + 1U, sizeof(char@))
+    size_t: nunk 0U
+    size_t: capunk n + 1U
+    size_t: p 0U
+    while: p < n
+        size_t: plen 0U
+        if: (p = 0U || re_word(byte_at(code, p - 1U)) = 0) && c.memcmp(code + p, "Map", 3U) = 0 && p + 3U <= n
+            plen := 3U
+        ---
+        if: (p = 0U || re_word(byte_at(code, p - 1U)) = 0) && c.memcmp(code + p, "P0Mix", 5U) = 0 && p + 5U <= n
+            plen := 5U
+        ---
+        if: plen > 0U
+            size_t: q p + plen
+            while: q < n && re_word(byte_at(code, q)) != 0
+                q := q + 1U
+            ---
+            if: q = n || re_word(byte_at(code, q)) = 0
+                char@: tok txt_ndup(code + p, q - p)
+                if: def_find(dnames[0], nd[0], tok) = nd[0] && c.strcmp(tok, "MapFailure") != 0 && c.strcmp(tok, "P0MixFailure") != 0 && c.strcmp(tok, "P0MixPortFailure") != 0
+                    add_unique(@ unk, @ nunk, @ capunk, tok)
+                ---
+                p := q
+            else:
+                p := p + 1U
+            ---
+        else:
+            p := p + 1U
+        ---
+    ---
+    if: nunk > 0U
+        sort_names(unk, nunk, 0)
+        char@: body "["
+        size_t: k 0U
+        while: k < nunk
+            if: k > 0U
+                body := txt_cat(body, ", ")
+            ---
+            body := txt_cat(txt_cat(txt_cat(body, "'"), unk[k]), "'")
+            k := k + 1U
+        ---
+        body := txt_cat(body, "]")
+        vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": undefined project names "), body))
+    ---
+    char@@: seen c.calloc(n + 1U, sizeof(char@))
+    size_t: nseen 0U
+    size_t: capseen n + 1U
+    p := 0U
+    while: p < n
+        size_t: plen2 0U
+        if: (p = 0U || re_word(byte_at(code, p - 1U)) = 0) && c.memcmp(code + p, "Map", 3U) = 0 && p + 3U <= n
+            plen2 := 3U
+        ---
+        if: (p = 0U || re_word(byte_at(code, p - 1U)) = 0) && c.memcmp(code + p, "P0Mix", 5U) = 0 && p + 5U <= n
+            plen2 := 5U
+        ---
+        if: plen2 > 0U
+            size_t: w p + plen2
+            while: w < n && re_word(byte_at(code, w)) != 0
+                w := w + 1U
+            ---
+            if: w + 1U < n && code[w] = 92 && re_alpha(byte_at(code, w + 1U)) != 0
+                size_t: ft w + 2U
+                while: ft < n && re_word(byte_at(code, ft)) != 0
+                    ft := ft + 1U
+                ---
+                char@: owner txt_ndup(code + p, w - p)
+                char@: field txt_ndup(code + w + 1U, ft - w - 1U)
+                if: def_find(dnames[0], nd[0], owner) < nd[0] && fld_has(fields[0], nfl[0], owner, field) = 0
+                    char@: pair txt_cat(txt_cat(owner, "\\"), field)
+                    size_t: dup 0U
+                    size_t: qz 0U
+                    while: qz < nseen
+                        if: c.strcmp(seen[qz], pair) = 0
+                            dup := 1
+                        ---
+                        qz := qz + 1U
+                    ---
+                    if: dup = 0
+                        vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": unresolved first path step "), pair))
+                        vpush_char(@ seen, @ nseen, @ capseen, pair)
+                    ---
+                ---
+                p := ft
+            else:
+                p := p + 1U
+            ---
+        else:
+            p := p + 1U
+        ---
+    ---
+    return: 0
+end: names_check
+
+# Percent-decoding as urllib.parse.unquote, then UTF-8 with U+FFFD replacements; NUL becomes the sentinel byte 0xFF
+# and sets nul[0]. The sentinel never occurs in valid UTF-8 text.
+fn: unquote_text (char@: raw; size_t: n; int@: nul) char@
+    char@: buf c.malloc(n + 1U)
+    if: buf = 0
+        return: 0
+    ---
+    size_t: m 0U
+    size_t: i 0U
+    while: i < n
+        int: hi -1
+        int: lo -1
+        if: raw[i] = 37 && i + 2U < n
+            hi := hex_value(byte_at(raw, i + 1U))
+            lo := hex_value(byte_at(raw, i + 2U))
+        ---
+        if: hi >= 0 && lo >= 0
+            buf[m] := (cast: (char) (hi * 16 + lo))
+            i := i + 3U
+        else:
+            buf[m] := raw[i]
+            i := i + 1U
+        ---
+        m := m + 1U
+    ---
+    char@: out c.malloc(3U * m + 1U)
+    if: out = 0
+        return: 0
+    ---
+    size_t: k 0U
+    i := 0U
+    while: i < m
+        unsigned: b byte_at(buf, i)
+        if: b < 128U
+            if: b = 0U
+                out[k] := (cast: (char) 255)
+                nul[0] := 1
+            else:
+                out[k] := (cast: (char) b)
+            ---
+            k := k + 1U
+            i := i + 1U
+        else:
+            unsigned: need 0U
+            unsigned: lo1 128U
+            unsigned: hi1 191U
+            if: b > 193U && b < 224U
+                need := 1U
+            ---
+            if: b = 224U
+                need := 2U
+                lo1 := 160U
+            ---
+            if: (b > 224U && b < 237U) || b = 238U || b = 239U
+                need := 2U
+            ---
+            if: b = 237U
+                need := 2U
+                hi1 := 159U
+            ---
+            if: b = 240U
+                need := 3U
+                lo1 := 144U
+            ---
+            if: b > 240U && b < 244U
+                need := 3U
+            ---
+            if: b = 244U
+                need := 3U
+                hi1 := 143U
+            ---
+            if: need = 0U
+                out[k] := (cast: (char) 239)
+                out[k + 1U] := (cast: (char) 191)
+                out[k + 2U] := (cast: (char) 189)
+                k := k + 3U
+                i := i + 1U
+            else:
+                size_t: j i + 1U
+                int: ok 1
+                unsigned: step 0U
+                while: step < need
+                    if: j >= m
+                        ok := 0
+                        break
+                    ---
+                    unsigned: cb byte_at(buf, j)
+                    unsigned: clo 128U
+                    unsigned: chi 191U
+                    if: step = 0U
+                        clo := lo1
+                        chi := hi1
+                    ---
+                    if: cb < clo || cb > chi
+                        ok := 0
+                        break
+                    ---
+                    j := j + 1U
+                    step := step + 1U
+                ---
+                if: ok != 0
+                    size_t: z i
+                    while: z < j
+                        out[k] := buf[z]
+                        k := k + 1U
+                        z := z + 1U
+                    ---
+                else:
+                    out[k] := (cast: (char) 239)
+                    out[k + 1U] := (cast: (char) 191)
+                    out[k + 2U] := (cast: (char) 189)
+                    k := k + 3U
+                ---
+                i := j
+            ---
+        ---
+    ---
+    out[k] := 0
+    c.free(buf)
+    return: out
+end: unquote_text
+
+fn: check_links (char@: md_rel_bs; char@: md_dir; char@: text; size_t: n; size_t@: links; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    size_t: i 0U
+    while: i < n
+        if: text[i] != 91
+            i := i + 1U
+        else:
+            size_t: j i + 1U
+            while: j < n && text[j] != 93
+                j := j + 1U
+            ---
+            int: matched 0
+            size_t: a 0U
+            size_t: b 0U
+            if: j + 1U < n && text[j] = 93 && text[j + 1U] = 40
+                a := j + 2U
+                size_t: k a
+                while: k < n && text[k] != 41
+                    k := k + 1U
+                ---
+                if: k < n && k > a
+                    matched := 1
+                    b := k
+                ---
+            ---
+            if: matched != 0
+                int: scheme 0
+                if: re_letter(byte_at(text, a)) != 0
+                    size_t: q a + 1U
+                    while: q < b && scheme_char(byte_at(text, q)) != 0
+                        q := q + 1U
+                    ---
+                    if: q < b && text[q] = 58
+                        scheme := 1
+                    ---
+                ---
+                if: scheme = 0 && text[a] != 35
+                    size_t: h a
+                    while: h < b && text[h] != 35
+                        h := h + 1U
+                    ---
+                    size_t: qq a
+                    while: qq < h && text[qq] != 63
+                        qq := qq + 1U
+                    ---
+                    if: qq > a
+                        int: nul 0
+                        char@: rel unquote_text(text + a, qq - a, @ nul)
+                        if: rel != 0 && c.strlen(rel) > 0U
+                            links[0] := links[0] + 1U
+                            size_t: rl c.strlen(rel)
+                            size_t: trim rl
+                            while: trim > 0U && (rel[trim - 1U] = 47 || rel[trim - 1U] = 92)
+                                trim := trim - 1U
+                            ---
+                            int: exists 0
+                            if: nul = 0
+                                if: trim = 0U
+                                    exists := 1
+                                else:
+                                    char@: stripped txt_ndup(rel, trim)
+                                    char@: target join_link(md_dir, stripped)
+                                    int: kind os_path_kind(target)
+                                    if: kind = 1 || kind = 2
+                                        exists := 1
+                                    ---
+                                ---
+                            ---
+                            if: exists = 0
+                                vpush_char(errs, nerr, cerr, txt_cat(txt_cat(md_rel_bs, ": missing local link "), rel))
+                            ---
+                        ---
+                    ---
+                ---
+                i := b + 1U
+            else:
+                i := i + 1U
+            ---
+        ---
+    ---
+    return: 0
+end: check_links
+
+# json.dumps string body with ensure_ascii=False; the NUL sentinel 0xFF is written as \u0000
+fn: json_out (c.FILE@: out; char@: s) int
+    c.fputc(34, out)
+    size_t: i 0U
+    while: s[i] != 0
+        unsigned: b byte_at(s, i)
+        if: b = 34U
+            c.fputc(92, out)
+            c.fputc(34, out)
+        else:
+            if: b = 92U
+                c.fputc(92, out)
+                c.fputc(92, out)
+            else:
+                if: b = 255U
+                    c.fprintf(out, "\\u0000")
+                else:
+                    if: b = 10U
+                        c.fprintf(out, "\\n")
+                    else:
+                        if: b = 13U
+                            c.fprintf(out, "\\r")
+                        else:
+                            if: b = 9U
+                                c.fprintf(out, "\\t")
+                            else:
+                                if: b = 8U
+                                    c.fprintf(out, "\\b")
+                                else:
+                                    if: b = 12U
+                                        c.fprintf(out, "\\f")
+                                    else:
+                                        if: b < 32U
+                                            c.fprintf(out, "\\u%04x", (cast: (unsigned) b))
+                                        else:
+                                            c.fputc((cast: (int) b), out)
+                                        ---
+                                    ---
+                                ---
+                            ---
+                        ---
+                    ---
+                ---
+            ---
+        ---
+        i := i + 1U
+    ---
+    c.fputc(34, out)
+    return: 0
+end: json_out
+
+fn: emit_hashes (c.FILE@: out; char@@: names; char@@: hexes; size_t: ns) int
+    if: ns = 0U
+        c.fprintf(out, "  \"input_sha256\": {},\n")
+        return: 0
+    ---
+    c.fprintf(out, "  \"input_sha256\": {\n")
+    size_t: i 0U
+    while: i < ns
+        c.fprintf(out, "    ")
+        json_out(out, names[i])
+        c.fprintf(out, ": ")
+        json_out(out, hexes[i])
+        if: i + 1U < ns
+            c.fprintf(out, ",\n")
+        else:
+            c.fprintf(out, "\n")
+        ---
+        i := i + 1U
+    ---
+    c.fprintf(out, "  },\n")
+    return: 0
+end: emit_hashes
+
+fn: emit_errors (c.FILE@: out; char@@: errs; size_t: nerr) int
+    if: nerr = 0U
+        c.fprintf(out, "  \"errors\": []")
+        return: 0
+    ---
+    c.fprintf(out, "  \"errors\": [\n")
+    size_t: i 0U
+    while: i < nerr
+        c.fprintf(out, "    ")
+        json_out(out, errs[i])
+        if: i + 1U < nerr
+            c.fprintf(out, ",\n")
+        else:
+            c.fprintf(out, "\n")
+        ---
+        i := i + 1U
+    ---
+    c.fprintf(out, "  ]")
+    return: 0
+end: emit_errors
+
+fn: emit_report (c.FILE@: out; char@: stamp; char@: status; size_t: ns; size_t: nd; size_t: links; size_t: retained; char@@: names; char@@: hexes; char@@: errs; size_t: nerr) int
+    c.fprintf(out, "{\n")
+    c.fprintf(out, "  \"generated_utc\": \"%s\",\n", stamp)
+    c.fprintf(out, "  \"status\": \"%s\",\n", status)
+    c.fprintf(out, "  \"scope\": \"text, references, first path steps, limited delimiters/indentation, links and original-byte preservation\",\n")
+    c.fprintf(out, "  \"lmx_files\": %zu,\n", ns)
+    c.fprintf(out, "  \"project_definitions\": %zu,\n", nd)
+    c.fprintf(out, "  \"local_links_checked\": %zu,\n", links)
+    c.fprintf(out, "  \"original_files_verified\": %zu,\n", retained)
+    emit_hashes(out, names, hexes, ns)
+    emit_errors(out, errs, nerr)
+    c.fprintf(out, ",\n")
+    c.fprintf(out, "  \"not_run\": [\n")
+    c.fprintf(out, "    \"production LMX parsing\",\n")
+    c.fprintf(out, "    \"LMX TYPE/effect admission\",\n")
+    c.fprintf(out, "    \"LMX interpretation/native execution\",\n")
+    c.fprintf(out, "    \"native incremental P0 integration\"\n")
+    c.fprintf(out, "  ]\n")
+    c.fprintf(out, "}\n")
+    return: 0
+end: emit_report
+
+fn: emit_summary (c.FILE@: out; char@: status; size_t: ns; size_t: nd; size_t: links; size_t: retained; char@@: errs; size_t: nerr) int
+    c.fprintf(out, "{\n")
+    c.fprintf(out, "  \"status\": \"%s\",\n", status)
+    c.fprintf(out, "  \"lmx_files\": %zu,\n", ns)
+    c.fprintf(out, "  \"project_definitions\": %zu,\n", nd)
+    c.fprintf(out, "  \"local_links_checked\": %zu,\n", links)
+    c.fprintf(out, "  \"original_files_verified\": %zu,\n", retained)
+    emit_errors(out, errs, nerr)
+    c.fprintf(out, "\n}\n")
+    return: 0
+end: emit_summary
+
+# Path parts as pathlib compares them on Windows: segment by segment, case-insensitive.
+fn: parts_less (char@: a; char@: b) int
+    size_t: i 0U
+    size_t: j 0U
+    while: 1 = 1
+        size_t: ea i
+        while: ea < c.strlen(a) && byte_at(a, ea) != 47U
+            ea := ea + 1U
+        ---
+        size_t: eb j
+        while: eb < c.strlen(b) && byte_at(b, eb) != 47U
+            eb := eb + 1U
+        ---
+        size_t: p i
+        size_t: q j
+        int: res 0
+        while: res = 0 && (p < ea || q < eb)
+            if: p = ea
+                res := -1
+            else:
+                if: q = eb
+                    res := 1
+                else:
+                    unsigned: x lower_byte(byte_at(a, p))
+                    unsigned: y lower_byte(byte_at(b, q))
+                    if: x < y
+                        res := -1
+                    else:
+                        if: x > y
+                            res := 1
+                        ---
+                    ---
+                    p := p + 1U
+                    q := q + 1U
+                ---
+            ---
+        ---
+        if: res < 0
+            return: 1
+        ---
+        if: res > 0
+            return: 0
+        ---
+        if: ea = c.strlen(a) && eb = c.strlen(b)
+            return: 0
+        ---
+        if: ea = c.strlen(a)
+            return: 1
+        ---
+        if: eb = c.strlen(b)
+            return: 0
+        ---
+        i := ea + 1U
+        j := eb + 1U
+    ---
+    return: 0
+end: parts_less
+
+fn: sort_paths (char@@: items; size_t: n) int
+    size_t: i 1U
+    while: i < n
+        char@: v items[i]
+        size_t: k i
+        while: k > 0U && parts_less(v, items[k - 1U]) != 0
+            items[k] := items[k - 1U]
+            k := k - 1U
+        ---
+        items[k] := v
+        i := i + 1U
+    ---
+    return: 0
+end: sort_paths
+
+# UTC timestamp in the format of datetime.isoformat(); microseconds are included, the fraction is omitted at zero.
+fn: gen_stamp () char@
+    size_t: ft os_filetime()
+    size_t: unix100 0U
+    if: ft > 116444736000000000U
+        unix100 := ft - 116444736000000000U
+    ---
+    size_t: secs unix100 / 10000000U
+    size_t: micro (unix100 % 10000000U) / 10U
+    size_t: days secs / 86400U
+    size_t: rem secs % 86400U
+    size_t: z days + 719468U
+    size_t: era z / 146097U
+    size_t: doe z - era * 146097U
+    size_t: yoe (doe - doe / 1460U + doe / 36524U - doe / 146096U) / 365U
+    size_t: y yoe + era * 400U
+    size_t: doy doe - (365U * yoe + yoe / 4U - yoe / 100U)
+    size_t: mp (5U * doy + 2U) / 153U
+    size_t: d doy - (153U * mp + 2U) / 5U + 1U
+    size_t: m 0U
+    if: mp < 10U
+        m := mp + 3U
+    else:
+        m := mp - 9U
+    ---
+    if: m <= 2U
+        y := y + 1U
+    ---
+    char@: buf c.malloc(80U)
+    if: buf = 0
+        return: 0
+    ---
+    if: micro = 0U
+        c.snprintf(buf, 80U, "%04zu-%02zu-%02zuT%02zu:%02zu:%02zu+00:00", y, m, d, rem / 3600U, (rem % 3600U) / 60U, rem % 60U)
+    else:
+        c.snprintf(buf, 80U, "%04zu-%02zu-%02zuT%02zu:%02zu:%02zu.%06zu+00:00", y, m, d, rem / 3600U, (rem % 3600U) / 60U, rem % 60U, micro)
+    ---
+    return: buf
+end: gen_stamp
+
+fn: list_sources (char@: base; char@@@: names; size_t@: ns; size_t@: cs) int
+    char@: folders "examples"
+    size_t: f 0U
+    while: f < 3U
+        if: f = 0U
+            folders := "examples"
+        ---
+        if: f = 1U
+            folders := "p0"
+        ---
+        if: f = 2U
+            folders := "src"
+        ---
+        char@@: ents 0
+        unsigned@: kinds 0
+        size_t: cnt 0U
+        if: os_directory_entries(txt_cat(txt_cat(base, "\\"), folders), @ ents, @ kinds, @ cnt) = 0
+            char@@: local c.calloc(cnt + 1U, sizeof(char@))
+            size_t: nl 0U
+            size_t: k 0U
+            while: k < cnt
+                if: kinds[k] = 0U && name_ends(ents[k], ".lmx") != 0
+                    local[nl] := txt_cat(txt_cat(folders, "/"), ents[k])
+                    nl := nl + 1U
+                ---
+                k := k + 1U
+            ---
+            sort_names(local, nl, 1)
+            k := 0U
+            while: k < nl
+                vpush_char(names, ns, cs, local[k])
+                k := k + 1U
+            ---
+            fs_entries_free(ents, kinds, cnt)
+        ---
+        f := f + 1U
+    ---
+    return: 0
+end: list_sources

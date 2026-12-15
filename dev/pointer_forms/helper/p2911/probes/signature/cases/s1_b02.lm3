@@ -1,0 +1,10 @@
+# s1_b02 — shape guard B02 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): int -> ()
+# Norm: one right occurrence = one PRESENT empty group; the group supplies no last result TYPE;
+# this is NOT the nullary form `->`(int) and not absence of a right vector.
+Case:
+    int: seen 0
+    run:
+        int -> ()
+        data\seen := 42

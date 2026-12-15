@@ -1,0 +1,24 @@
+Observed:
+    int: seen 0
+    int: second 0
+    int: caller 0
+
+D:
+    int: x 0
+    int: w 0
+    int: v 100
+    Run:
+        Observed\seen := x * 1000 + v
+        Observed\second := w
+    end: Run
+end: D
+
+Trial:
+    ordinary:
+        int: v 88
+        D\Run(1 + (v := 2) + 3, 11)
+        Observed\caller := v
+    explicit:
+        int: v 88
+        call((1 + (v := 2) + 3, 11), @D\Run)
+        Observed\caller := v

@@ -1,0 +1,6 @@
+# row 7: a root-level declaration of KernelArena is a process-global arena; the same name inside a group is not refused
+Sample:
+    run:
+        @KernelArena: inside Arena\chunk_size\create(64U)
+        return: 0
+@KernelArena: process_arena Arena\chunk_size\create(64U)

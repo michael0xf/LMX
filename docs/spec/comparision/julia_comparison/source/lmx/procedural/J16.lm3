@@ -1,0 +1,17 @@
+Example:
+    xs :[]int
+    int: lo hi
+    return: int
+    run:
+        n :int length(xs)
+        if: n = 0
+            return: 0
+        int:
+            accepted := 0
+            i := 0
+        while: i < n
+            if: xs[i] >= lo && xs[i] <= hi
+                accepted += 1
+            i += 1
+        scaled :int (1000 * accepted)
+        return: (scaled - scaled % n) / n

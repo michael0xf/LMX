@@ -1,0 +1,34 @@
+(
+    Observed:
+        int: sum 0
+        int: stored 0
+        int: field_result 0
+        int: field_written 0
+        int: calls 0
+        int: last 0
+        int: iterations 0
+)
+
+fn: read () int
+    @: shared node[0]
+    shared\Observed\calls := shared\Observed\calls + 1
+    if: shared\Observed\calls = 3
+        return: -1
+    ---
+    return: 44
+end: read
+
+sub: main ()
+    @: shared node[0]
+    int: x 5
+    int: c 0
+    shared\Observed\sum := (x := 7) * 10 + (x := 9)
+    shared\Observed\stored := x
+    shared\Observed\field_result := (shared\Observed\field_written := 37) + 1
+    while: (c := read()) != -1
+        shared\Observed\iterations := shared\Observed\iterations + 1
+    ---
+    shared\Observed\last := c
+end: main
+
+main()

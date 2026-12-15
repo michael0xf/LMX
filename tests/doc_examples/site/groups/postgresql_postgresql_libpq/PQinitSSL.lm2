@@ -1,0 +1,3 @@
+if: settingsChanged
+    db\sql\postgresql_libpq\PQinitSSL(do_init)
+    settingsChanged := 0

@@ -1,0 +1,949 @@
+# The header registry of the L1 writer for phase P2 of stage 3 (the former l1_hdr_* bodies, group HDR-REG): the header types
+# declared by the forms struct, enum, fnptr and type (L1_spec 17) and foreign (L1_spec 21); the forms include and predef
+# (L1_spec 21) are accepted, predef walks its header; the names emitted for the importing unit; the header units loaded by
+# the platform; and the dependencies of a declaration by value, which decide the order of printing.
+# A kind is the word of the form itself (struct, enum, fnptr, foreign, type), never a numeric code. A check returns its
+# problem as a text, and 0 when the item is accepted. The state of the job is the record of L1State (job).
+L1Headers:
+    heads:
+        @KernelArena: arena
+        @lmx: head
+        @char: word
+        size_t: count
+        return: int
+        # the head of a cell is the word, or the word between the backquotes of a name written so
+        same:
+            if: head = 0 || word = 0
+                return: 0
+            @char: bytes := (cast: (@char) head\storage)
+            size_t: n := length(head), start := 0U
+            if: n >= 2U && bytes[0] = '`' && bytes[n - 1U] = '`'
+                start := 1U
+                n := n - 2U
+            return: n = count && Memory\left_right_count\compare(bytes + start word count) = 0
+    ---
+    # the nth active cell of a Structure (a disabled cell is not counted), or 0 when there is none
+    cells:
+        @KernelArena: arena
+        @lmx: structure
+        size_t: n
+        return: @@
+        nth:
+            if: structure = 0
+                return: 0
+            size_t:
+                count := L1Graph\slots\count(structure)
+                at := 0U
+                seen := 0U
+            while: at < count
+                @@: cell := L1Graph\slot_at\address(structure at)
+                if: L1Graph\disabled\named(arena cell) = 0
+                    if: seen = n
+                        return: cell
+                    seen := seen + 1U
+                at := at + 1U
+            return: 0
+    ---
+    arena_unit:
+        @KernelArena: arena
+        @lmx: unit
+        return: @lmx
+        tls:
+            size_t: i := 0U
+            @@: slot := cells\nth(arena unit i)
+            while: slot != 0
+                if: heads\same(arena L1Graph\cell_name\lookup(arena slot) "tls" 3U) != 0
+                    return: \slot
+                i += 1U
+                slot := cells\nth(arena unit i)
+            return: 0
+    ---
+    arena_registry_word_count:
+        @KernelArena: arena
+        @lmx: registry
+        @char: word
+        size_t: count
+        return: @@
+        tls_field:
+            size_t: i := 0U
+            @@: slot := cells\nth(arena registry i)
+            while: slot != 0
+                if: heads\same(arena L1Graph\declaration_name\lookup(arena slot) word count) != 0
+                    return: slot
+                i += 1U
+                slot := cells\nth(arena registry i)
+            return: 0
+    ---
+    # the parts of a declaration whose body is a Structure: its name is the first active cell, its fields the second
+    # the parts of a declaration whose body is a Structure: its name is the first active cell of the body
+    frame:
+        name:
+            @KernelArena: arena
+            @lmx: body
+            return: @lmx
+            of:
+                @@: first := L1Headers\cells\nth(arena body 0U)
+                if: first = 0
+                    return: 0
+                return: L1State\types\word\of(arena first)
+        ---
+        # the Structure of the fields: the second active cell, which must hold an unnamed Structure
+        fields:
+            @KernelArena: arena
+            @lmx: body
+            return: @lmx
+            of:
+                @@: second := L1Headers\cells\nth(arena body 1U)
+                if: second = 0
+                    return: 0
+                @lmx: value := \second
+                if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                if: L1Graph\cell_name\lookup(arena second) != 0
+                    return: 0
+                return: value
+        ---
+        # a function pointer has exactly three parts: its name, its parameters and its return type; 1 when it has not
+        fnptr_parts:
+            @KernelArena: arena
+            @lmx: body
+            return: int
+            test:
+                if: L1Headers\cells\nth(arena body 2U) = 0 || L1Headers\cells\nth(arena body 3U) != 0
+                    return: 1
+                return: 0
+        ---
+    ---
+    # whether the unit declares a Structure named by the first bytes of text: its declaration is a struct item (the head struct) or a function
+    # pointer type (fnptr), and its name is the type word of the first cell of its value, read as frame's name reads it. A name the unit declares is
+    # a TYPE: a local of it is a declaration (H2), a cast to a pointer to it names the record (H3), and a cast by value to a fnptr is its name
+    # (H10). 0 with no declarations
+    declared:
+        @KernelArena: arena
+        @lmx: declarations
+        @char: text
+        size_t: bytes
+        # 1 asks only for a function pointer type (a cast to one is by value, a cast to a struct is only through a pointer)
+        int: only_fnptr := 0
+        return: int
+        named:
+            if: declarations = 0 || text = 0 || bytes = 0U
+                return: 0
+            size_t: count := L1Graph\slots\count(declarations), k := 0U
+            while: k < count
+                @@: item := L1Graph\slot_at\address(declarations k)
+                @lmx: head := L1Graph\cell_name\lookup(arena item), value := \item
+                if: head != 0 && value != 0 && ((L1Headers\heads\same(arena head "struct" 6U) != 0 && only_fnptr = 0) || L1Headers\heads\same(arena head "fnptr" 5U) != 0)
+                    @@: first := L1Headers\cells\nth(arena value 0U)
+                    if: first != 0
+                        @lmx: word_name := L1State\types\word\of(arena first)
+                        if: word_name != 0 && length(word_name) = bytes && Memory\left_right_count\compare((cast: (@char) word_name\storage) text bytes) = 0
+                            return: 1
+                k := k + 1U
+            return: 0
+    ---
+    # the kinds of the header types are the words of their forms, as interned names
+    kinds:
+        @KernelArena: arena
+        @char: spelled
+        size_t: count
+        return: @lmx
+        of:
+            return: Names\arena_bytes_count\intern(arena spelled count)
+    ---
+    # the header types declared so far, a list of nodes of three cells (name, kind, next) in cell 2 of the job
+    types:
+        has:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            return: int
+            test:
+                return: L1Headers\types\kind_of\get(arena state text count) != 0
+        ---
+        kind_of:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            return: @lmx
+            get:
+                @lmx: name := Names\arena_bytes_count\intern(arena text count)
+                if: name = 0 || state = 0
+                    return: 0
+                @@: heads
+                heads := (cast: (@@) state\storage)
+                @lmx: item := (cast: (@lmx) heads[2])
+                while: item != 0
+                    @@: cells
+                    cells := (cast: (@@) item\storage)
+                    if: (cast: (@lmx) cells[0]) = name
+                        return: (cast: (@lmx) cells[1])
+                    item := (cast: (@lmx) cells[2])
+                return: 0
+        ---
+        # the type is added with its kind (the word of its form); a second declaration of a name is refused, except the
+        # completion of an alias: type Foo struct Foo and then struct: Foo, as the C shape is typedef then body
+        add:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            @lmx: kind
+            return: @char
+            run:
+                @lmx: name := Names\arena_bytes_count\intern(arena text count)
+                if: name = 0 || state = 0
+                    return: "type name is empty"
+                @lmx: prev := L1Headers\types\kind_of\get(arena state text count)
+                if: prev != 0
+                    if: kind = L1Headers\kinds\of(arena "struct" 6U) && prev = L1Headers\kinds\of(arena "type" 4U)
+                        return: 0
+                    return: "duplicate type name in header unit"
+                @lmx: item := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 3U)
+                if: item = 0
+                    return: "out of memory for header type names"
+                @@: heads cells
+                heads := (cast: (@@) state\storage)
+                cells := (cast: (@@) item\storage)
+                cells[0] := (cast: (@) name)
+                cells[1] := (cast: (@) kind)
+                cells[2] := heads[2]
+                heads[2] := (cast: (@) item)
+                return: 0
+        ---
+        # the types of a unit are forgotten (the names emitted too), the loaded units stay
+        reset:
+            @KernelArena: arena
+            @lmx: state
+            return: int
+            run:
+                if: state = 0
+                    return: 1
+                @@: heads
+                heads := (cast: (@@) state\storage)
+                heads[2] := 0
+                heads[3] := 0
+                return: 0
+        ---
+    ---
+    # the names emitted: the declarations the importing unit can already use (cell 3 of the job)
+    emitted:
+        has:
+            @KernelArena: arena
+            @lmx: state name
+            return: int
+            test:
+                if: name = 0 || state = 0
+                    return: 0
+                @lmx: canonical := Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name))
+                @@: heads
+                heads := (cast: (@@) state\storage)
+                @lmx: item := (cast: (@lmx) heads[3])
+                while: item != 0
+                    @@: cells
+                    cells := (cast: (@@) item\storage)
+                    if: (cast: (@lmx) cells[0]) = canonical
+                        return: 1
+                    item := (cast: (@lmx) cells[1])
+                return: 0
+        ---
+        add:
+            @KernelArena: arena
+            @lmx: state name
+            return: int
+            run:
+                if: name = 0 || state = 0
+                    return: 1
+                @lmx:
+                    canonical := Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name))
+                    item := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 2U)
+                if: item = 0
+                    return: 1
+                @@: heads cells
+                heads := (cast: (@@) state\storage)
+                cells := (cast: (@@) item\storage)
+                cells[0] := (cast: (@) canonical)
+                cells[1] := heads[3]
+                heads[3] := (cast: (@) item)
+                return: 0
+        ---
+        # the names of the declarations of a unit that are printed before its importers
+        mark:
+            @KernelArena: arena
+            @lmx: state root
+            return: int
+            run:
+                size_t: total := L1Graph\slots\count(root), at := 0U
+                while: at < total
+                    @@: cell := L1Graph\slot_at\address(root at)
+                    at := at + 1U
+                    if: L1Graph\disabled\named(arena cell) != 0
+                        continue
+                    @lmx: body := \cell
+                    if: body = 0 || Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    @lmx: head := L1Graph\cell_name\lookup(arena cell)
+                    if: head = 0
+                        continue
+                    if: L1Headers\heads\same(arena head "struct" 6U) = 0 && L1Headers\heads\same(arena head "enum" 4U) = 0 && L1Headers\heads\same(arena head "fnptr" 5U) = 0 && L1Headers\heads\same(arena head "type" 4U) = 0 && L1Headers\heads\same(arena head "foreign" 7U) = 0
+                        continue
+                    @lmx: name := L1Headers\frame\name\of(arena body)
+                    if: name != 0 && L1Headers\emitted\add\run(arena state name) != 0
+                        return: 1
+                return: 0
+        ---
+    ---
+    # the header units the platform has read, by path: a list of nodes of three cells (name, root, next) in cell 4
+    loaded:
+        add:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            @lmx: root
+            return: int
+            run:
+                @lmx: name := Names\arena_bytes_count\intern(arena path count)
+                if: name = 0 || state = 0 || root = 0
+                    return: 1
+                @lmx: item := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 3U)
+                if: item = 0
+                    return: 1
+                @@: heads cells
+                heads := (cast: (@@) state\storage)
+                cells := (cast: (@@) item\storage)
+                cells[0] := (cast: (@) name)
+                cells[1] := (cast: (@) root)
+                cells[2] := heads[4]
+                heads[4] := (cast: (@) item)
+                return: 0
+        ---
+        root:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            return: @lmx
+            get:
+                @lmx: name := Names\arena_bytes_count\intern(arena path count)
+                if: name = 0 || state = 0
+                    return: 0
+                @@: heads
+                heads := (cast: (@@) state\storage)
+                @lmx: item := (cast: (@lmx) heads[4])
+                while: item != 0
+                    @@: cells
+                    cells := (cast: (@@) item\storage)
+                    if: (cast: (@lmx) cells[0]) = name
+                        return: (cast: (@lmx) cells[1])
+                    item := (cast: (@lmx) cells[2])
+                return: 0
+        ---
+    ---
+    # the head of a declaration: the name of the cell that holds its frame, a Structure of its body; 0 for any other cell
+    # (a declaration such as Point: a 0 is a frame named Point, whose body holds its name and its value)
+    spell:
+        @KernelArena: arena
+        @@: cell
+        return: @lmx
+        head:
+            @lmx: value := \cell
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: L1Graph\cell_name\lookup(arena cell)
+    ---
+    # the by-value dependency of a field: a header type it holds by value (a struct or a function pointer), or 0. A pointer,
+    # an array, a type that is not registered, and the other forms are no dependency; const is looked through
+    byval:
+        field:
+            @KernelArena: arena
+            @lmx: state
+            @@: cell
+            return: @lmx
+            name:
+                @@: at := cell
+                @lmx: value := \at, head := L1Graph\cell_name\lookup(arena at)
+                while: value != 0 && head != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "const" 5U) != 0
+                    @@: first := L1Headers\cells\nth(arena value 0U)
+                    if: first = 0
+                        return: 0
+                    at := first
+                    value := \at
+                    head := L1Graph\cell_name\lookup(arena at)
+                @lmx: spelled := L1Headers\spell\head(arena at)
+                if: spelled = 0 || L1Graph\pointer_depth\leading(arena spelled) != 0U
+                    return: 0
+                if: (cast: (@char) spelled\storage)[0] = '['
+                    return: 0
+                if: L1Headers\types\has\test(arena state (cast: (@char) spelled\storage) length(spelled)) = 0
+                    return: 0
+                @lmx: spec := L1Headers\types\kind_of\get(arena state (cast: (@char) spelled\storage) length(spelled))
+                if: spec != L1Headers\kinds\of(arena "struct" 6U) && spec != L1Headers\kinds\of(arena "fnptr" 5U)
+                    return: 0
+                return: spelled
+        ---
+        # the by-value dependency of a type node in a return position: a header type of any kind, or a field's dependency
+        atom:
+            @KernelArena: arena
+            @lmx: state
+            @@: cell
+            return: @lmx
+            name:
+                @lmx: word := L1State\types\word\of(arena cell)
+                if: word != 0
+                    if: L1Headers\types\has\test(arena state (cast: (@char) word\storage) length(word)) = 0
+                        return: 0
+                    return: word
+                return: L1Headers\byval\field\name(arena state cell)
+        ---
+    ---
+    # the readiness of a declaration: the first by-value dependency that is not emitted yet, or 0 when all are
+    deps:
+        # a cell is ready when its dependency is emitted; an immutable body is walked in its order, its cells on an
+        # explicit stack of the bodies entered and their positions (no recursion)
+        first_unready:
+            @KernelArena: arena
+            @lmx: state
+            @@: cell
+            return: @lmx
+            of:
+                if: L1Graph\disabled\named(arena cell) != 0
+                    return: 0
+                @lmx: value := \cell
+                if: value = 0
+                    return: 0
+                @lmx: head := L1Graph\cell_name\lookup(arena cell)
+                if: head = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena) || L1Headers\heads\same(arena head "immutable" 9U) = 0
+                    @lmx: dep := L1Headers\byval\field\name(arena state cell)
+                    if: dep != 0 && L1Headers\emitted\has\test(arena state dep) = 0
+                        return: dep
+                    return: 0
+                # the body of an immutable cell: its cells in order, an immutable one entered in turn, on an explicit stack
+                size_t: room := 16U
+                @@lmx: bodies := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                @size_t: positions := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                size_t: depth := 1U
+                @lmx: result := 0
+                bodies[0] := value
+                positions[0] := 0U
+                while: depth != 0U
+                    @lmx: body := bodies[depth - 1U]
+                    size_t: at := positions[depth - 1U]
+                    @@: item := L1Headers\cells\nth(arena body at)
+                    if: item = 0
+                        depth := depth - 1U
+                        continue
+                    positions[depth - 1U] := at + 1U
+                    @lmx: inner := \item, inner_head := L1Graph\cell_name\lookup(arena item)
+                    if: inner != 0 && inner_head != 0 && Records\value\type_of((cast: (@byte) inner)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena inner_head "immutable" 9U) != 0
+                        if: depth = room
+                            room := room * 2U
+                            @@lmx: wider := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                            @size_t: wider_at := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                            size_t: k := 0U
+                            while: k < depth
+                                wider[k] := bodies[k]
+                                wider_at[k] := positions[k]
+                                k := k + 1U
+                            Memory\address\free(bodies)
+                            Memory\address\free(positions)
+                            bodies := wider
+                            positions := wider_at
+                        bodies[depth] := inner
+                        positions[depth] := 0U
+                        depth := depth + 1U
+                        continue
+                    @lmx: dep2 := L1Headers\byval\field\name(arena state item)
+                    if: dep2 != 0 && L1Headers\emitted\has\test(arena state dep2) = 0
+                        result := dep2
+                        break
+                Memory\address\free(bodies)
+                Memory\address\free(positions)
+                return: result
+        ---
+        # the Structure of fields is ready when each of its fields is ready
+        struct_ready:
+            @KernelArena: arena
+            @lmx: state body
+            return: int
+            of:
+                @lmx: fields := L1Headers\frame\fields\of(arena body)
+                if: fields = 0
+                    return: 1
+                size_t: at := 0U
+                @@: item := L1Headers\cells\nth(arena fields at)
+                while: item != 0
+                    if: L1Headers\deps\first_unready\of(arena state item) != 0
+                        return: 0
+                    at := at + 1U
+                    item := L1Headers\cells\nth(arena fields at)
+                return: 1
+        ---
+        # the function pointer is ready when its parameters and its return type are emitted
+        fnptr_ready:
+            @KernelArena: arena
+            @lmx: state body
+            return: int
+            of:
+                if: L1Headers\frame\fnptr_parts\test(arena body) != 0
+                    return: 0
+                @@: params_cell := L1Headers\cells\nth(arena body 1U)
+                @lmx: params := \params_cell
+                if: params != 0 && Records\value\type_of((cast: (@byte) params)) = Types\arena_to_ref_lmx\structure(arena)
+                    size_t: at := 0U
+                    @@: item := L1Headers\cells\nth(arena params at)
+                    while: item != 0
+                        @lmx: dep := L1Headers\byval\field\name(arena state item)
+                        if: dep != 0 && L1Headers\emitted\has\test(arena state dep) = 0
+                            return: 0
+                        at := at + 1U
+                        item := L1Headers\cells\nth(arena params at)
+                @@: ret_cell := L1Headers\cells\nth(arena body 2U)
+                if: ret_cell != 0
+                    @lmx: ret_dep := L1Headers\byval\atom\name(arena state ret_cell)
+                    if: ret_dep != 0 && L1Headers\emitted\has\test(arena state ret_dep) = 0
+                        return: 0
+                return: 1
+        ---
+    ---
+    # the check of one item of a header unit: the form it declares is registered, or its problem is returned as a text
+    check:
+        @KernelArena: arena
+        @lmx: state
+        @@: cell
+        return: @char
+        item:
+            if: L1Graph\disabled\named(arena cell) != 0
+                return: 0
+            @lmx: value := \cell, head := L1Graph\cell_name\lookup(arena cell)
+            if: head = 0
+                return: "executable body"
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: "unsupported header unit form"
+            if: L1Headers\heads\same(arena head "struct" 6U) != 0 || L1Headers\heads\same(arena head "enum" 4U) != 0 || L1Headers\heads\same(arena head "fnptr" 5U) != 0
+                @lmx: name := L1Headers\frame\name\of(arena value)
+                if: name = 0
+                    return: "type missing name"
+                return: L1Headers\types\add\run(arena state (cast: (@char) name\storage) length(name) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
+            if: L1Headers\heads\same(arena head "foreign" 7U) != 0
+                @lmx: foreign_name := L1Headers\frame\name\of(arena value)
+                if: foreign_name = 0
+                    return: "foreign type missing name"
+                return: L1Headers\types\add\run(arena state (cast: (@char) foreign_name\storage) length(foreign_name) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
+            if: L1Headers\heads\same(arena head "include" 7U) != 0 || L1Headers\heads\same(arena head "external" 8U) != 0 || L1Headers\heads\same(arena head "prototype" 9U) != 0
+                return: 0
+            if: L1Headers\heads\same(arena head "type" 4U) != 0
+                @@: first_part := L1Headers\cells\nth(arena value 0U)
+                if: first_part = 0
+                    return: "type alias missing name"
+                @lmx: alias := L1State\types\word\of(arena first_part)
+                if: alias = 0
+                    return: "type alias missing name"
+                if: L1Headers\cells\nth(arena value 1U) = 0
+                    return: "type alias missing type"
+                size_t: at := 1U
+                int: after_tag := 0
+                @@: part := L1Headers\cells\nth(arena value at)
+                while: part != 0
+                    @lmx: word_part := L1State\types\word\of(arena part)
+                    if: word_part = 0
+                        return: "type alias expects type name atoms"
+                    @char: chars := (cast: (@char) word_part\storage)
+                    size_t: n := length(word_part)
+                    if: after_tag != 0
+                        after_tag := 0
+                    else:
+                        if: L1Headers\heads\same(arena word_part "enum" 4U) != 0 || L1Headers\heads\same(arena word_part "struct" 6U) != 0 || L1Headers\heads\same(arena word_part "union" 5U) != 0
+                            after_tag := 1
+                        else:
+                            if: L1State\types\name\test(arena state chars n) = 0
+                                return: "type alias expects type name atoms"
+                    at := at + 1U
+                    part := L1Headers\cells\nth(arena value at)
+                return: L1Headers\types\add\run(arena state (cast: (@char) alias\storage) length(alias) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
+            if: L1Headers\heads\same(arena head "if" 2U) != 0 || L1Headers\heads\same(arena head "while" 5U) != 0 || L1Headers\heads\same(arena head "for" 3U) != 0 || L1Headers\heads\same(arena head "switch" 6U) != 0 || L1Headers\heads\same(arena head "goto" 4U) != 0 || L1Headers\heads\same(arena head "throw" 5U) != 0 || L1Headers\heads\same(arena head "return" 6U) != 0
+                return: "executable body"
+            # the registry tls is printed by the unit writer, as its OS-thread-local places (L1Receivers tls_unit_text)
+            if: L1Headers\heads\same(arena head "tls" 3U) != 0
+                return: 0
+            if: L1Headers\heads\same(arena head "predef" 6U) != 0
+                return: 0
+            if: L1Headers\heads\same(arena head "import" 6U) != 0 || L1Headers\heads\same(arena head "os" 2U) != 0 || L1Headers\heads\same(arena head "ifdef" 5U) != 0
+                return: "executable body"
+            return: "unsupported header unit form"
+    ---
+    # The type words of the declarations of an item, checked when every item of the unit is registered (a type may be declared
+    # after its use): the fields of a struct, the parameters and the return of a function pointer, and the declarations of a
+    # prototype. A declaration is peeled of its wrappers (const and immutable hold the declaration they modify); a typed
+    # declaration holds a system TYPE already; a declaration with no word (an array, or a head that is no word) is left to the
+    # writer, which refuses it. Any other declaration spells a word, which must be a system TYPE or a type of the unit: the
+    # closed set that the alias check reads. The first word outside the set is returned as a text, 0 when every word is in it.
+    words:
+        word:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            return: @char
+            of:
+                if: text = 0 || count = 0U || text[0] = '['
+                    return: 0
+                size_t: steps := 0U
+                while: steps < count && text[steps] = '@'
+                    steps := steps + 1U
+                if: L1State\types\name\test(arena state text + steps count - steps) != 0
+                    return: 0
+                return: "a declaration spells a type word that is no system TYPE and no type of the unit"
+        ---
+        declaration:
+            @KernelArena: arena
+            @lmx: state
+            @@: cell
+            return: @char
+            of:
+                @@: at := cell
+                @lmx: value := \at, head := L1Graph\cell_name\lookup(arena at)
+                while: value != 0 && head != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && (L1Graph\head_equals\same(arena head "const") != 0 || L1Graph\head_equals\same(arena head "immutable") != 0)
+                    @@: first := L1Headers\cells\nth(arena value 0U)
+                    if: first = 0
+                        return: 0
+                    at := first
+                    value := \at
+                    head := L1Graph\cell_name\lookup(arena at)
+                if: head = 0 || L1Graph\declaration_type\record(arena at) != 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                return: L1Headers\words\word\of(arena state (cast: (@char) head\storage) length(head))
+        ---
+        list:
+            @KernelArena: arena
+            @lmx: state structure
+            return: @char
+            of:
+                if: structure = 0
+                    return: 0
+                size_t: at := 0U
+                @@: decl := L1Headers\cells\nth(arena structure at)
+                while: decl != 0
+                    @char: problem := L1Headers\words\declaration\of(arena state decl)
+                    if: problem != 0
+                        return: problem
+                    at := at + 1U
+                    decl := L1Headers\cells\nth(arena structure at)
+                return: 0
+        ---
+        elements:
+            @KernelArena: arena
+            @lmx: state body
+            return: @char
+            of:
+                if: body = 0
+                    return: 0
+                size_t: at := 0U
+                @@: element := L1Headers\cells\nth(arena body at)
+                while: element != 0
+                    @lmx: fields := \element
+                    if: fields != 0 && Records\value\type_of((cast: (@byte) fields)) = Types\arena_to_ref_lmx\structure(arena)
+                        size_t: k := 0U
+                        @@: decl := L1Headers\cells\nth(arena fields k)
+                        while: decl != 0
+                            @char: problem := 0
+                            @lmx: decl_head := L1Graph\cell_name\lookup(arena decl)
+                            if: decl_head != 0 && L1Graph\head_equals\same(arena decl_head "return") != 0
+                                @lmx: ret := \decl
+                                if: ret != 0 && Records\value\type_of((cast: (@byte) ret)) = Types\arena_to_ref_lmx\structure(arena)
+                                    @@: inner := L1Headers\cells\nth(arena ret 0U)
+                                    if: inner != 0
+                                        problem := L1Headers\words\declaration\of(arena state inner)
+                            else:
+                                problem := L1Headers\words\declaration\of(arena state decl)
+                            if: problem != 0
+                                return: problem
+                            k := k + 1U
+                            decl := L1Headers\cells\nth(arena fields k)
+                    at := at + 1U
+                    element := L1Headers\cells\nth(arena body at)
+                return: 0
+        ---
+        # the declarations of one item: the fields of a struct, the parameters and the return of a function pointer, the
+        # declarations of a prototype; every other item holds no declaration
+        item:
+            @KernelArena: arena
+            @lmx: state
+            @@: cell
+            return: @char
+            of:
+                @lmx: value := \cell, head := L1Graph\cell_name\lookup(arena cell)
+                if: head = 0 || value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                if: L1Headers\heads\same(arena head "struct" 6U) != 0
+                    @lmx: fields := L1Headers\frame\fields\of(arena value)
+                    return: L1Headers\words\list\of(arena state fields)
+                if: L1Headers\heads\same(arena head "fnptr" 5U) != 0
+                    @@: params_cell := L1Headers\cells\nth(arena value 1U)
+                    @lmx: params := 0
+                    if: params_cell != 0
+                        params := \params_cell
+                    @char: problem := L1Headers\words\list\of(arena state params)
+                    if: problem != 0
+                        return: problem
+                    @@: ret_cell := L1Headers\cells\nth(arena value 2U)
+                    if: ret_cell != 0
+                        @lmx: ret := L1State\types\word\of(arena ret_cell)
+                        if: ret != 0
+                            return: L1Headers\words\word\of(arena state (cast: (@char) ret\storage) length(ret))
+                    return: 0
+                if: L1Headers\heads\same(arena head "prototype" 9U) != 0
+                    return: L1Headers\words\elements\of(arena state value)
+                return: 0
+        ---
+    ---    # the walk of a unit and of the headers it imports, in the order of its items: an import walks its headers first, depth
+    # first, on an explicit stack of the units entered (their roots, paths and cursors); a header is marked emitted when its
+    # walk is done. A problem is returned as a text (0 when the walk is done).
+    walk:
+        @KernelArena: arena
+        @lmx: state root path
+        return: @char
+        unit:
+            size_t: room := 16U
+            @@lmx:
+                roots := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                paths := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                pendings := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+            @size_t:
+                cursors := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                atoms := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                headers := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+            size_t: depth := 1U
+            @char: message := 0
+            roots[0] := root
+            paths[0] := path
+            pendings[0] := 0
+            cursors[0] := 0U
+            atoms[0] := 0U
+            headers[0] := 0U
+            while: depth != 0U
+                size_t: top := depth - 1U
+                @lmx: frame_root := roots[top], frame_path := paths[top]
+                if: pendings[top] != 0
+                    @lmx: body := pendings[top]
+                    @@: atom_cell := L1Headers\cells\nth(arena body atoms[top])
+                    if: atom_cell = 0
+                        pendings[top] := 0
+                        continue
+                    atoms[top] := atoms[top] + 1U
+                    @lmx: atom_value := \atom_cell
+                    if: atom_value = 0 || (Records\value\type_of((cast: (@byte) atom_value)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) atom_value)) != Types\arena_to_ref_lmx\quoted(arena))
+                        message := "import expects a string path"
+                        break
+                    @lmx: resolved := L1State\imports\resolve\bare(arena (cast: (@char) frame_path\storage) length(frame_path) (cast: (@char) atom_value\storage) length(atom_value))
+                    if: resolved = 0
+                        message := "cannot allocate import path"
+                        break
+                    if: L1Text\paths\is_h_lm1\test((cast: (@char) resolved\storage) length(resolved)) = 0
+                        message := "header unit predef expects a header source"
+                        break
+                    if: L1State\imports\found\entry(arena state (cast: (@char) resolved\storage) length(resolved) 1) != 0
+                        message := "import cycle"
+                        break
+                    if: L1State\imports\found\entry(arena state (cast: (@char) resolved\storage) length(resolved) 0) != 0
+                        continue
+                    @lmx: loaded_root := L1Headers\loaded\root\get(arena state (cast: (@char) resolved\storage) length(resolved))
+                    if: loaded_root = 0
+                        message := "cannot read import"
+                        break
+                    if: L1State\imports\push\entry(arena state (cast: (@char) resolved\storage) length(resolved) 1) != 0
+                        message := "cannot store import path"
+                        break
+                    if: depth = room
+                        room := room * 2U
+                        @@lmx:
+                            wider_roots := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                            wider_paths := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                            wider_pendings := (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                        @size_t:
+                            wider_cursors := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                            wider_atoms := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                            wider_headers := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                        size_t: k := 0U
+                        while: k < depth
+                            wider_roots[k] := roots[k]
+                            wider_paths[k] := paths[k]
+                            wider_pendings[k] := pendings[k]
+                            wider_cursors[k] := cursors[k]
+                            wider_atoms[k] := atoms[k]
+                            wider_headers[k] := headers[k]
+                            k := k + 1U
+                        Memory\address\free(roots)
+                        Memory\address\free(paths)
+                        Memory\address\free(pendings)
+                        Memory\address\free(cursors)
+                        Memory\address\free(atoms)
+                        Memory\address\free(headers)
+                        roots := wider_roots
+                        paths := wider_paths
+                        pendings := wider_pendings
+                        cursors := wider_cursors
+                        atoms := wider_atoms
+                        headers := wider_headers
+                    roots[depth] := loaded_root
+                    paths[depth] := resolved
+                    pendings[depth] := 0
+                    cursors[depth] := 0U
+                    atoms[depth] := 0U
+                    headers[depth] := 1U
+                    depth := depth + 1U
+                    continue
+                if: cursors[top] >= L1Graph\slots\count(frame_root)
+                    if: headers[top] != 0
+                        if: L1Headers\emitted\mark\run(arena state frame_root) != 0
+                            message := "too many header types"
+                            break
+                        L1State\imports\pop\entry(state)
+                        if: L1State\imports\push\entry(arena state (cast: (@char) frame_path\storage) length(frame_path) 0) != 0
+                            message := "cannot store import path"
+                            break
+                    depth := depth - 1U
+                    continue
+                @@: cell := L1Graph\slot_at\address(frame_root cursors[top])
+                cursors[top] := cursors[top] + 1U
+                if: L1Graph\disabled\named(arena cell) != 0
+                    continue
+                @lmx: head := L1Graph\cell_name\lookup(arena cell), value := \cell
+                if: head != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "predef" 6U) != 0
+                    pendings[top] := value
+                    atoms[top] := 0U
+                    continue
+                @char: problem := L1Headers\check\item(arena state cell)
+                if: problem != 0
+                    message := problem
+                    break
+            Memory\address\free(roots)
+            Memory\address\free(paths)
+            Memory\address\free(pendings)
+            Memory\address\free(cursors)
+            Memory\address\free(atoms)
+            Memory\address\free(headers)
+            return: message
+        ---
+    ---
+    # the message of a by-value cycle between two declarations that wait for each other: a function pointer is named by
+    # its form, a struct by its form too; a cell without a registered kind is a struct
+    cycles:
+        put:
+            @char: buffer
+            size_t: at
+            @char: text
+            size_t: count
+            return: size_t
+            run:
+                Memory\destination_source_count\copy(buffer + at text count)
+                return: at + count
+        ---
+        message:
+            @KernelArena: arena
+            @lmx: state a dep
+            return: @char
+            run:
+                @lmx:
+                    kind_a := L1Headers\types\kind_of\get(arena state (cast: (@char) a\storage) length(a))
+                    kind_d := L1Headers\types\kind_of\get(arena state (cast: (@char) dep\storage) length(dep))
+                    fnptr_kind := L1Headers\kinds\of(arena "fnptr" 5U)
+                    struct_kind := L1Headers\kinds\of(arena "struct" 6U)
+                if: kind_a = 0
+                    kind_a := struct_kind
+                if: kind_d = 0
+                    kind_d := struct_kind
+                size_t: named_a := length(a), named_d := length(dep)
+                @lmx: label_a := struct_kind, label_d := struct_kind
+                size_t: total := 0U
+                if: kind_a = fnptr_kind || kind_d = fnptr_kind
+                    label_a := kind_a
+                    label_d := kind_d
+                    total := 23U + length(label_a) + 1U + named_a + 5U + length(label_d) + 1U + named_d + 20U
+                else:
+                    total := 23U + 6U + 1U + named_a + 5U + 6U + 1U + named_d + 20U
+                @char: buffer := (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+                if: buffer = 0
+                    return: 0
+                size_t: at := 0U
+                if: kind_a = fnptr_kind || kind_d = fnptr_kind
+                    at := L1Headers\cycles\put\run(buffer at "by-value cycle between " 23U)
+                    at := L1Headers\cycles\put\run(buffer at (cast: (@char) label_a\storage) length(label_a))
+                else:
+                    at := L1Headers\cycles\put\run(buffer at "by-value cycle between " 23U)
+                    at := L1Headers\cycles\put\run(buffer at "struct" 6U)
+                at := L1Headers\cycles\put\run(buffer at " " 1U)
+                at := L1Headers\cycles\put\run(buffer at (cast: (@char) a\storage) named_a)
+                at := L1Headers\cycles\put\run(buffer at " and " 5U)
+                if: kind_a = fnptr_kind || kind_d = fnptr_kind
+                    at := L1Headers\cycles\put\run(buffer at (cast: (@char) label_d\storage) length(label_d))
+                else:
+                    at := L1Headers\cycles\put\run(buffer at "struct" 6U)
+                at := L1Headers\cycles\put\run(buffer at " " 1U)
+                at := L1Headers\cycles\put\run(buffer at (cast: (@char) dep\storage) named_d)
+                at := L1Headers\cycles\put\run(buffer at "; make one a pointer" 20U)
+                buffer[at] := 0
+                return: buffer
+        ---
+        # the cycle of the unit: the first declaration not yet emitted that waits for a declaration not yet emitted
+        diagnose:
+            @KernelArena: arena
+            @lmx: state root
+            return: @char
+            run:
+                size_t: total := L1Graph\slots\count(root), at := 0U
+                while: at < total
+                    @@: cell := L1Graph\slot_at\address(root at)
+                    at := at + 1U
+                    if: L1Graph\disabled\named(arena cell) != 0
+                        continue
+                    @lmx: body := \cell
+                    if: body = 0 || Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    @lmx: head := L1Graph\cell_name\lookup(arena cell)
+                    if: head = 0
+                        continue
+                    if: L1Headers\heads\same(arena head "struct" 6U) != 0
+                        @lmx: name := L1Headers\frame\name\of(arena body)
+                        if: name = 0 || L1Headers\emitted\has\test(arena state name) != 0
+                            continue
+                        @lmx: fields := L1Headers\frame\fields\of(arena body)
+                        if: fields = 0
+                            continue
+                        size_t: field_at := 0U
+                        @@: field := L1Headers\cells\nth(arena fields field_at)
+                        while: field != 0
+                            @lmx: dep := L1Headers\deps\first_unready\of(arena state field)
+                            if: dep != 0
+                                return: L1Headers\cycles\message\run(arena state name dep)
+                            field_at := field_at + 1U
+                            field := L1Headers\cells\nth(arena fields field_at)
+                        continue
+                    if: L1Headers\heads\same(arena head "fnptr" 5U) != 0
+                        @lmx: fname := L1Headers\frame\name\of(arena body)
+                        if: fname = 0 || L1Headers\emitted\has\test(arena state fname) != 0 || L1Headers\frame\fnptr_parts\test(arena body) != 0
+                            continue
+                        @@: params_cell := L1Headers\cells\nth(arena body 1U)
+                        @lmx: params := \params_cell
+                        if: params != 0 && Records\value\type_of((cast: (@byte) params)) = Types\arena_to_ref_lmx\structure(arena)
+                            size_t: p_at := 0U
+                            @@: p_field := L1Headers\cells\nth(arena params p_at)
+                            while: p_field != 0
+                                @lmx: p_dep := L1Headers\byval\field\name(arena state p_field)
+                                if: p_dep != 0 && L1Headers\emitted\has\test(arena state p_dep) = 0
+                                    return: L1Headers\cycles\message\run(arena state fname p_dep)
+                                p_at := p_at + 1U
+                                p_field := L1Headers\cells\nth(arena params p_at)
+                        @@: ret_cell := L1Headers\cells\nth(arena body 2U)
+                        if: ret_cell != 0
+                            @lmx: r_dep := L1Headers\byval\atom\name(arena state ret_cell)
+                            if: r_dep != 0 && L1Headers\emitted\has\test(arena state r_dep) = 0
+                                return: L1Headers\cycles\message\run(arena state fname r_dep)
+                        continue
+                return: "by-value cycle between structs; make one a pointer"
+        ---
+    ---

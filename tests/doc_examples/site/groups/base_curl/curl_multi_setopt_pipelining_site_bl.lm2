@@ -1,0 +1,2 @@
+status :net\curl\CURLMcode net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
+accepted :int (status = 0)

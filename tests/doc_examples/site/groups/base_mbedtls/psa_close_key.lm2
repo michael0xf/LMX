@@ -1,0 +1,2 @@
+observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_close_key(handle)
+matched :int (observed = expectedStatus)

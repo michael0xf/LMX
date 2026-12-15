@@ -1,0 +1,49 @@
+C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX sandbox-build --cwd C:/Nyasha_Planet/LMX/build2/sonnet-physw/visibility/s2k04 -- C:/Nyasha_Planet/LMX/build2/opus-s2/stage-s2k04/opus-s2k04-graph02/graph_trans-prod.exe 0 entry 0 -- run C:/Nyasha_Planet/LMX/dev/physical_write/sonnet/controls2/visibility/later_sibling.lm2
+GRAPH-BEFORE-BEGIN
+L2:
+    D:
+        return: int
+        first:
+            return: (second)
+        end: first
+        second:
+            return: 7
+        end: second
+    end: D
+    int: a D\first()
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    D:
+        return: int
+        first:
+            return: (second)
+        end: first
+        second:
+            return: 7
+        end: second
+    end: D
+    int: a D\first()
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3

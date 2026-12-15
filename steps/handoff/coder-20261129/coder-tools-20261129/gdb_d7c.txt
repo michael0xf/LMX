@@ -1,0 +1,107 @@
+set pagination off
+set confirm off
+set print address on
+define poolof
+  # poolof ADDR: sets $found to the pool holding ADDR (both pool lists, no call into the program); 0 when in none
+  set $found = 0
+  set $list = $arena->arrays
+  while $list != 0 && $found == 0
+    set $pp = $list
+    while $pp != 0 && $found == 0
+      set $cc = $pp->head
+      while $cc != 0 && $found == 0
+        set $base = (char *) $cc->cells.array.data
+        set $top = $base + $cc->cells.array.len
+        if (char *) $arg0 >= $base && (char *) $arg0 < $top
+          set $found = $pp
+        end
+        set $cc = $cc->next
+      end
+      set $pp = $pp->next
+    end
+    set $list = $arena->hot_arrays
+  end
+end
+define onecode
+  # onecode ROWPTR: the row's code and, when it has one, its descriptor: pool, kind, profile, against Q
+  set $r = $arg0
+  poolof $r->code
+  printf "  row code %p: pool kind %d profile %p in Q: %d; parent %p; slots %lu\n", $r->code, $found->kind, $found->profile, $found->profile == $q, $r->code->parent, $r->code->array.size
+  set $desc = $r->descriptor
+  if $desc != 0
+    poolof $desc
+    printf "    descriptor %p: pool kind %d profile %p outside Q: %d; parent %p; slots %lu\n", $desc, $found->kind, $found->profile, $found->profile != $q, $desc->parent, $desc->array.size
+    set $cells = (void **) $desc->array.data
+    if $desc->array.size > 0 && $cells[0] != 0
+      poolof $cells[0]
+      printf "    children cells: pool kind %d profile %p outside Q: %d\n", $found->kind, $found->profile, $found->profile != $q
+    end
+    set $k = 0
+    set $in_q_slots = 0
+    while $k < $desc->array.size
+      set $cell = $cells[$k]
+      if $cell != 0
+        poolof $cell
+        if $found->profile == $q
+          set $in_q_slots = $in_q_slots + 1
+        end
+      end
+      set $k = $k + 1
+    end
+    printf "    descriptor slots whose cell lies in Q: %d of %lu\n", $in_q_slots, $desc->array.size
+  else
+    printf "    descriptor 0 (no native entry)\n"
+  end
+end
+define poolsq
+  # poolsq: every pool of the list $list that carries Q: kind, used cells
+  set $pp = $list
+  while $pp != 0
+    if $pp->profile == $q
+      set $cc = $pp->head
+      set $used = 0
+      while $cc != 0
+        set $used = $used + $cc->cells.array.len / $pp->stride
+        set $cc = $cc->next
+      end
+      printf "  pool %p kind %d stride %lu used %lu sealed %u\n", $pp, $pp->kind, $pp->stride, $used, $pp->sealed
+    end
+    set $pp = $pp->next
+  end
+end
+break lmx_qualify_profile_coverage
+run
+set $arena = l2_p50_0_arena
+set $root = l2_p50_1_root
+poolof $root
+set $q = $found->profile
+printf "AT COVERAGE root %p pool kind %d profile Q %p\n", $root, $found->kind, $q
+set $n = 0
+set $bound = 0
+set $inq = 0
+set $desc_in_q = 0
+while $n < $arena->native_calls.cap
+  set $row = &$arena->native_calls.rows[$n]
+  if $row->code != 0
+    set $bound = $bound + 1
+    poolof $row->code
+    if $found->profile == $q
+      set $inq = $inq + 1
+      printf "ROW %d (code in Q):\n", $n
+      onecode $row
+      if $row->descriptor != 0
+        poolof $row->descriptor
+        if $found->profile == $q
+          set $desc_in_q = $desc_in_q + 1
+        end
+      end
+    end
+  end
+  set $n = $n + 1
+end
+printf "ROWS len %lu cap %lu; non-zero codes over the whole cap %d (equal to len: %d); codes in Q %d; their descriptors in Q %d\n", $arena->native_calls.len, $arena->native_calls.cap, $bound, $bound == $arena->native_calls.len, $inq, $desc_in_q
+echo === pools of Q (arena->arrays): kind, used cells\n
+set $list = $arena->arrays
+poolsq
+continue
+quit

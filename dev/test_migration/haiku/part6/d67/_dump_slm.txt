@@ -1,0 +1,33 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d67/struct_launch_method.v67.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: seen 0
+    int: own_n 0
+    int: counter_n 0
+end: Observed
+main_case:
+    Own:
+        int: n 5
+        :=: n (n + 1)
+    end: Own
+    Bump: (:= n (n + 1))
+    Counter:
+        int: n 0
+    end: Counter
+    f_case:
+        return: int
+        f:
+            Own:
+            Own:
+            Bump: Counter
+            Bump: (:= n Counter)
+            return: (((Own \ n) * 10) + (Counter \ n))
+        end: f
+    end: f_case
+    main: (:= (Observed \ seen) f_case\f())
+end: main_case
+main_case\main()
+int: seen (Observed \ seen)
+int: own_n ((main_case \ Own) \ n)
+int: counter_n ((main_case \ Counter) \ n)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2919

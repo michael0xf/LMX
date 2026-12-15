@@ -1,0 +1,16 @@
+# SD D5: the slice form on a properly declared Array -- the build refusal is about the slice, not the Array.
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    [3]int: v [7 8 9]
+    int: done 0
+)
+    data\done := v[0:3:1]
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

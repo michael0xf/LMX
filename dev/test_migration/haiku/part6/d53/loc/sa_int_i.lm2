@@ -1,0 +1,20 @@
+# A reference saved before the first write must address that same int cell after both writes.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: first 0
+    int: second 0
+)
+@int: p @i
+i := 5
+int: first \p
+i := 7
+int: second \p
+
+@: main_case (
+    main:
+        Observed\first := first
+        Observed\second := second
+    end: main
+)
+main_case\main()
+

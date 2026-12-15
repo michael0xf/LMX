@@ -1,0 +1,10 @@
+# S4_addr_pointer: the operator over a pointer: its TYPE is @ over the pointer's TYPE
+# Form: @@int: q @p
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        int: i 5
+        @int: p @i
+        @@int: q @p
+        data\seen := 42

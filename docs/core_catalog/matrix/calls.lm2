@@ -1,0 +1,46 @@
+# Real LMX orchestration over admitted CODE references. Required providers are
+# in ports.lmx; candidate profile DATA is in backend_profiles.lmx.
+# Bind the managed call in each selected profile before invoking it.
+# Direct adapters in ../bindings/*.lm2 have their own native argument lists.
+MatrixBackendCall:
+    port :@MatrixBackendPort
+    profile :@
+    operands :@[]@
+    context :@
+    return: @BridgeData\CallResult
+    run:
+        throws: copy(@MatrixBackendThrows)
+        activePort :@MatrixBackendPort port
+        prepared :@MatrixPreparedCall activePort\prepare(profile := profile, operands := operands, context := context)
+        selected :@MatrixNativeCallAPI prepared\call
+        result :@BridgeData\CallResult selected(request := prepared\request)
+        return: activePort\finish(prepared := prepared, result := result)
+
+# The caller supplies a managed request for the exact catalogue entry.
+MatrixNativePrepared:
+    request :@BridgeData\CallRequest
+    return: @BridgeData\CallResult
+    liquidFloatMul:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\liquidFloatMul\call(request := request)
+    liquidComplexFloatTranspose:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\liquidComplexFloatTranspose\call(request := request)
+    liquidComplexFloatAdjoint:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\liquidComplexFloatAdjoint\call(request := request)
+    fixedPointMul:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\fixedMul\call(request := request)
+    qrHouseholder:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\cminpackQr\call(request := request)
+    complexFloatGramColumns:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\liquidComplexFloatGramColumns\call(request := request)
+    symmetricTridiagonal:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\klibSymmetricTridiagonal\call(request := request)
+    tridiagonalEigen:
+        throws: BridgeLowerError
+        return: MatrixBackendProfiles\klibTridiagonalEigen\call(request := request)

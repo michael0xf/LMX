@@ -1,0 +1,20 @@
+# Повтор объявления на том же уровне — то же место: без правой части 5 сохраняется, с правой частью 7: seen 57.
+# Норма: книга, #shadowing-levels, наблюдение B25.
+@: Observed (int: seen 0)
+@: FArea (
+    return: int
+    f(
+        int: x 5
+        int: x
+        int: a x
+        int: x 7
+        return: a * 10 + x
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f()
+    )
+)
+MainArea\main()

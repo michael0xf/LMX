@@ -1,0 +1,2 @@
+observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_softmax(f)
+matched :int (observed = expectedStatus)

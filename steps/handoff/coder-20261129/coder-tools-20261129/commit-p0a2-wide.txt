@@ -1,0 +1,16 @@
+[coder] Record the wide checks of the sequential-input set and name the observations of its tool mode
+
+The wide checks of coder-p0a205, run after the publication on a copy of the
+stage: the full list 237 rows, 48 failures (the verdict lines and the failure
+rows equal the base as multisets); the kernel self-tests 17/0; the graph set
+665 of 665 verdicts equal to the base; bootstrap quick 0 failures; G1 = G2.
+
+The witness names the observations of the tool mode apart, as Sol asked
+(SOL-CODER-P0MIX-A2-LIMITS-20261128): no growth (the counts before and after a
+repeated continue), the structure at a cut (the check that the follow-up adds)
+and the structural equality (the final whole-versus-parts comparison). It
+records that the retry of the indent with every arriving byte is not the
+finished contract of the reader, and the admission of the closure
+`sequential-input-p0a205` under a five-minute permit.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

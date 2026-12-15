@@ -1,0 +1,731 @@
+C99Native_text_paths_utf8:
+    component :[]char "text_paths:utf8"
+    Types:
+        lmx_text_paths_utf8_readonly_utf8_int32_t_be9c6dec25:
+            source :[]char "const utf8_int32_t"
+            role :[]char "parameter"
+        lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532:
+            source :[]char "const utf8_int8_t *"
+            role :[]char "parameter"
+        lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c:
+            source :[]char "const utf8_int8_t * utf8_restrict"
+            role :[]char "parameter"
+        lmx_text_paths_utf8_utf8_constexpr14_impl_int_047b7fdb84:
+            source :[]char "utf8_constexpr14_impl int"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_constexpr14_impl_utf8_int8_t_a6e143ade2:
+            source :[]char "utf8_constexpr14_impl utf8_int8_t *"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712:
+            source :[]char "utf8_int32_t * utf8_restrict"
+            role :[]char "parameter"
+        lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb:
+            source :[]char "utf8_int8_t * ( * ) ( utf8_int8_t * , size_t )"
+            role :[]char "parameter"
+        lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca:
+            source :[]char "utf8_int8_t * utf8_restrict"
+            role :[]char "parameter"
+        lmx_text_paths_utf8_utf8_nonnull_size_t_244b5147d5:
+            source :[]char "utf8_nonnull size_t"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_nonnull_utf8_int8_t_5124c975c3:
+            source :[]char "utf8_nonnull utf8_int8_t *"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_nonnull_utf8_pure_int_11b9fde080:
+            source :[]char "utf8_nonnull utf8_pure int"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75:
+            source :[]char "utf8_nonnull utf8_pure size_t"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363:
+            source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_nonnull_utf8_weak_int_cff846212a:
+            source :[]char "utf8_nonnull utf8_weak int"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_nonnull_utf8_weak_utf8_int8_t_abd3c4b605:
+            source :[]char "utf8_nonnull utf8_weak utf8_int8_t *"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_nonnull_utf8_weak_void_89dbb03f62:
+            source :[]char "utf8_nonnull utf8_weak void"
+            role :[]char "result"
+        lmx_text_paths_utf8_utf8_weak_utf8_int8_t_b987247536:
+            source :[]char "utf8_weak utf8_int8_t *"
+            role :[]char "result"
+    Entries:
+        capi_e6711380456bad58:
+            symbol :[]char "utf8casecmp"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure int"
+            line :size_t 136
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_int_11b9fde080"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_232a6c001a15f2c5:
+            symbol :[]char "utf8casestr"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_int8_t * haystack , const utf8_int8_t * needle )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            line :size_t 241
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_2906612735113e7f:
+            symbol :[]char "utf8cat"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak utf8_int8_t *"
+            line :size_t 140
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca"
+                item1 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c"
+                item2 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_utf8_int8_t_abd3c4b605"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_4a78281581f3d204:
+            symbol :[]char "utf8catcodepoint"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8_int32_t chr , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak utf8_int8_t *"
+            line :size_t 275
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_utf8_int8_t_abd3c4b605"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_886733e3c7c58baf:
+            symbol :[]char "utf8chr"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_t * src , utf8_int32_t chr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            line :size_t 144
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_35d7f1dc07c470be:
+            symbol :[]char "utf8cmp"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure int"
+            line :size_t 148
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_int_11b9fde080"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_39a4a737ac469144:
+            symbol :[]char "utf8codepoint"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_int8_t *"
+            line :size_t 260
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c"
+                item1 :[]char "lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712"
+                item2 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_int8_t_5124c975c3"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_ccb68f0c180bb2ef:
+            symbol :[]char "utf8codepointcalcsize"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull size_t"
+            line :size_t 265
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_size_t_244b5147d5"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_53f1a42c1a9d876a:
+            symbol :[]char "utf8codepointsize"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 268
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_54e0658770c43c1e:
+            symbol :[]char "utf8coll"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_unimplemented"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_constexpr14_impl int"
+            line :size_t 429
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_constexpr14_impl_int_047b7fdb84"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+            Requirements:
+                item0 :[]char "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_fac68830b9d34f04:
+            symbol :[]char "utf8cpy"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak utf8_int8_t *"
+            line :size_t 153
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca"
+                item1 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c"
+                item2 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_utf8_int8_t_abd3c4b605"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_635fb3bca4c57100:
+            symbol :[]char "utf8cspn"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * src , const utf8_int8_t * reject )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure size_t"
+            line :size_t 158
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_02dc4a6cd8914159:
+            symbol :[]char "utf8dup"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_weak utf8_int8_t *"
+            line :size_t 162
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_weak_utf8_int8_t_b987247536"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_bf9266591a899e9c:
+            symbol :[]char "utf8dup_ex"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_weak utf8_int8_t *"
+            line :size_t 304
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb"
+                item2 :[]char "lmx_text_paths_utf8_utf8_weak_utf8_int8_t_b987247536"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_dc43988428ce0c5f:
+            symbol :[]char "utf8fry"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_unimplemented"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_constexpr14_impl utf8_int8_t *"
+            line :size_t 540
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_constexpr14_impl_utf8_int8_t_a6e143ade2"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+            Requirements:
+                item0 :[]char "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_6cdf68dd97272057:
+            symbol :[]char "utf8islower"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 int utf8islower ( utf8_int32_t chr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 278
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_b5e22c2dc6c171c2:
+            symbol :[]char "utf8isupper"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 281
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_4fda53d8fdb7c33c:
+            symbol :[]char "utf8len"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure size_t"
+            line :size_t 166
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_0e0831e3724ca341:
+            symbol :[]char "utf8lwr"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak void"
+            line :size_t 284
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_void_89dbb03f62"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_e81d3fcc84c908a8:
+            symbol :[]char "utf8lwrcodepoint"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_int32_t"
+            line :size_t 290
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_972e0758a5a5fff8:
+            symbol :[]char "utf8makevalid"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_t replacement )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak int"
+            line :size_t 254
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int32_t_be9c6dec25"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_int_cff846212a"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_d41ec3b26ed672ad:
+            symbol :[]char "utf8ncasecmp"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure int"
+            line :size_t 176
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_int_11b9fde080"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_9ffd9125ac9cdca7:
+            symbol :[]char "utf8ncat"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak utf8_int8_t *"
+            line :size_t 182
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca"
+                item1 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c"
+                item2 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_utf8_int8_t_abd3c4b605"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_cde14fea8273125d:
+            symbol :[]char "utf8ncmp"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure int"
+            line :size_t 189
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_int_11b9fde080"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_aec90389b03506c1:
+            symbol :[]char "utf8ncpy"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak utf8_int8_t *"
+            line :size_t 198
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca"
+                item1 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c"
+                item2 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_utf8_int8_t_abd3c4b605"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_6b3da43c17b9d43c:
+            symbol :[]char "utf8ndup"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_weak utf8_int8_t *"
+            line :size_t 205
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_weak_utf8_int8_t_b987247536"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_f049d65b26e393db:
+            symbol :[]char "utf8ndup_ex"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_weak utf8_int8_t *"
+            line :size_t 313
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb"
+                item2 :[]char "lmx_text_paths_utf8_utf8_weak_utf8_int8_t_b987247536"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_c987edc43b55b993:
+            symbol :[]char "utf8nlen"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * str , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure size_t"
+            line :size_t 169
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_b5f9fa92914e7c0e:
+            symbol :[]char "utf8nsize_lazy"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_t * str , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure size_t"
+            line :size_t 227
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_1b75e8745ea98eec:
+            symbol :[]char "utf8nvalid"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_int8_t * str , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            line :size_t 250
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_6d5a7259e943a550:
+            symbol :[]char "utf8pbrk"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8_t * str , const utf8_int8_t * accept )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            line :size_t 210
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_8fd7400b89d99c6b:
+            symbol :[]char "utf8rchr"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8_t * src , int chr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            line :size_t 214
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_7f0cca0d23648775:
+            symbol :[]char "utf8rcodepoint"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_int8_t *"
+            line :size_t 298
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c"
+                item1 :[]char "lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712"
+                item2 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_int8_t_5124c975c3"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_c88f69cfeff3c4d1:
+            symbol :[]char "utf8size"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure size_t"
+            line :size_t 218
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_1cdde520273e7e30:
+            symbol :[]char "utf8size_lazy"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure size_t"
+            line :size_t 222
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_2ac0db37a43cd112:
+            symbol :[]char "utf8spn"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src , const utf8_int8_t * accept )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure size_t"
+            line :size_t 232
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_size_t_8aebb90e75"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_f4cc4fb5c2d48869:
+            symbol :[]char "utf8str"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_t * haystack , const utf8_int8_t * needle )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            line :size_t 236
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_7e21b60a12aeec03:
+            symbol :[]char "utf8upr"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_weak void"
+            line :size_t 287
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_weak_void_89dbb03f62"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_6a51423fc7c61027:
+            symbol :[]char "utf8uprcodepoint"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_int32_t"
+            line :size_t 293
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"
+        capi_35a450c3f204b811:
+            symbol :[]char "utf8valid"
+            header :[]char "utf8.h"
+            signature :[]char "utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int8_t * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf8_nonnull utf8_pure utf8_int8_t *"
+            line :size_t 246
+            Aliases:
+                item0 :[]char "lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532"
+                item1 :[]char "lmx_text_paths_utf8_utf8_nonnull_utf8_pure_utf8_int8_t_11dac5c363"
+            Conditions:
+                item0 :[]char "ifndef SHEREDOM_UTF8_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::utf8_headers"

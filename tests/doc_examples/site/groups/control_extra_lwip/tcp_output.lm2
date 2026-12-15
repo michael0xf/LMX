@@ -1,0 +1,2 @@
+observed :net\lwip\err_t net\lwip\tcp_output(pcb)
+matched :int (observed = expectedStatus)

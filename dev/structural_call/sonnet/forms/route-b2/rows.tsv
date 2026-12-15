@@ -1,0 +1,6 @@
+runs	f1_literal.lm2	7	n
+runs	f2_success_empty.lm2	0	n
+runs	f3_local_from_path.lm2	7	n
+runs	f4_local_assigned_path.lm2	7	n
+runs	f5_if_over_path.lm2	7	n
+runs	f6_arithmetic.lm2	7	n

@@ -1,0 +1,9 @@
+# S4C_read_char_in_int_expression: the number route reads the target of a pointer to a char and receives it as an int by the pair char -> int: 5 + 37
+# Form: data\seen := \pc + 37
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        char: c 5
+        @char: pc @c
+        data\seen := \pc + 37

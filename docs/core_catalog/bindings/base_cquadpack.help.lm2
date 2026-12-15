@@ -1,0 +1,94 @@
+C99Help_base_cquadpack:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:cquadpack"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_cquadpack.lmx"
+    methodGuide :[]char "help/base_cquadpack.md#method-capi_1ac1cfcc2ebda39f"
+    Brief:
+        title :[]char "C QUADPACK integration"
+        summary :[]char "Adaptive quadrature and weighting functions behind collection-prefixed entry points. Integrand callbacks return a scalar synchronously."
+        operation :[]char "Evaluate the Cauchy weight 1/(x-c) at x=3 and c=1."
+        nativeSymbol :[]char "lmx_quadpack_dqwgtc"
+        cDeclaration :[]char "double lmx_quadpack_dqwgtc ( double x , double c , double p2 , double p3 , double p4 , int kp )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "1.1.1"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "C QUADPACK — интегрирование"
+            summary :[]char "Адаптивные квадратуры и весовые функции с префиксами коллекции. Подынтегральная функция синхронно возвращает скаляр."
+            operation :[]char "Вычисление веса Коши 1/(x-c) при x=3 и c=1."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_1ac1cfcc2ebda39f"
+        adapter :[]char "math\\integrate\\lmx_quadpack_dqwgtc"
+        call :[]char "math\\integrate\\lmx_quadpack_dqwgtc"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            double:
+                x := 3.0
+                c := 1.0
+                p2 := 0.0
+                p3 := 0.0
+                p4 := 0.0
+            kp :int 0
+            return: double
+            run:
+                return: math\integrate\lmx_quadpack_dqwgtc(x c p2 p3 p4 kp)
+    ---
+    Tests:
+        file :[]char "base_cquadpack.help.lm2"
+        entry :[]char "C99Help_base_cquadpack\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_cquadpack\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Evaluate the Cauchy weight 1/(x-c) at x=3 and c=1."
+        behavior:
+            return: int
+            check:
+                double:
+                    input00_00 := 3.0
+                    input00_01 := 1.0
+                    input00_02 := 0.0
+                    input00_03 := 0.0
+                    input00_04 := 0.0
+                input00_05 :int 0
+                actual00 :double C99Help_base_cquadpack\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
+                if: actual00 != (0.5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cquadpack/src/dqwgt.c"
+            line :int 5
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "dqwgtc returns 1.0/(x-c); the other arguments are unused by this weight."
+            sha256 :[]char "04357d07a854fa778524bc3ec05dcd8c38f0b69ee802a3859fbe08ec779dccc6"
+        upstream000:
+            url :[]char "https://codeload.github.com/ESSS/cquadpack/tar.gz/refs/tags/v1.1.1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/ESSS/cquadpack"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cquadpack/src/dqwgt.c"
+            line :int 5
+            kind :[]char "c_source"
+            symbol :[]char "dqwgtc"
+            sha256 :[]char "04357d07a854fa778524bc3ec05dcd8c38f0b69ee802a3859fbe08ec779dccc6"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=en#line-5"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=ru#line-5"

@@ -1,0 +1,2 @@
+observed :size_t document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+matches :int (observed = expected)

@@ -1,0 +1,14 @@
+# v2 (Fable, section 20.6): Later is written after Call; Inner, under const:, reads it by its bare name.
+# By the rule neither Inner nor Call sees Later: a refusal of the name Later, no entry into Later.
+@: D (
+    return: int
+    const:
+        Inner(return: Later())
+    end: const
+    Call(return: Inner())
+    Later(return: 7)
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

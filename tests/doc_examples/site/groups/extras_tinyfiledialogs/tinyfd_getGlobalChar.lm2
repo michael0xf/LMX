@@ -1,0 +1,2 @@
+const: address :@char ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
+hasAddress :int (address != 0)

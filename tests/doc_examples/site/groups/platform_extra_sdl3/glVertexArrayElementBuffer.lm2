@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glVertexArrayElementBuffer(vaobj buffer)
+    calls += 1

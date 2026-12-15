@@ -1,0 +1,1117 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+include: "<time.h>"
+layout:
+    # the C types that <time.h> defines: a receiver prints the include and never a body (CORE §0.5); timespec names its
+    # fields, and time_t states its signed integer of eight bytes, which the C compiler checks
+    timespec:
+        foreign: "<time.h>"
+        c.time_t: tv_sec
+        long: tv_nsec
+    time_t:
+        foreign: "<time.h>"
+        scalar: longlong
+    lmx:
+        @lmx: parent
+        size_t: length
+        @: storage
+    KernelTypeFields:
+        @lmx: family
+        @size_t: bytes
+        @size_t: alignment
+        @@: target
+        @@: axes
+        @@: requirements
+        @@: numeric
+        # the template of a TYPE with expression counters: the Structure the builder makes for the form,
+        # its slot name the interned template text, its fields the counter graphs in the written order;
+        # 0 for a TYPE without expressions (the project of REPORT-S3A section 1.8)
+        @@: template
+        # 0 = the rank is the number of the axes, as always; the marker expression_size = the rank is
+        # computed when the declaration runs ([](n)int, [](sizes)T)
+        @@: rank
+    KernelRootFields:
+        @lmx: meta
+        @lmx: size
+        @lmx: pointer
+        @lmx: structure
+        @lmx: character
+        @lmx: integer
+        @lmx: unsigned_integer
+        @lmx: long_integer
+        @lmx: real
+        @lmx: characters
+        @lmx: absent_size
+        # the marker of an axis whose extent is computed when the declaration runs: [n] stores it
+        # instead of absent_size, so a template family and a dynamic Array differ at the descriptions
+        @lmx: expression_size
+        @lmx: message
+        @lmx: thread_type
+        @lmx: thread_pointer
+        @lmx: message_pointer
+        @lmx: absent_pointer
+        @lmx: pointer_array
+        @lmx: name
+        @lmx: decimal
+        @lmx: hex
+        @lmx: octal
+        @lmx: quoted
+        # the TYPE of a literal left as written: a pointer of its own to the characters of its spelling
+        @lmx: literal_spelling
+        @lmx: signed_class
+        @lmx: unsigned_class
+        @lmx: logical_class
+        @lmx: floating_class
+        @lmx: opaque_class
+        @lmx: types
+        @@: type_rows
+        # the rows of spellings (canonical), slot names and declarations, newest first, and the buckets of those rows
+        @@: names
+        @@: name_index
+        @@: slot_names
+        @@: slot_index
+        @@: declarations
+        @@: declaration_index
+        @@: native
+        @@: reserves
+        @@: absents
+        @@: execution_roots
+        @@: canonical
+        @@: owner
+        @@: thread
+        @int: opened
+        # the head and the index of the conversion table's rows, keyed by the descriptor of their from
+        @@: conversion_head
+        @@: conversion_index
+        # the Thread of the context's parser service, which sys\fromLmx asks: set before its lane starts
+        @@: parser
+    KernelLinkFields:
+        @lmx: value
+        @@: next
+    KernelAssociationFields:
+        @@: key
+        @: value
+        @@: next
+    # a row of a name table, chained also in a bucket: of the address of its key, or, a spelling's row having no key,
+    # of the bytes of its value
+    KernelNameRowFields:
+        @@: key
+        @: value
+        @@: next
+        @@: chain
+    # a row of the conversion table: the descriptors of its from and to, its receiver (0: not authored yet), whether the table forbids
+    # the pair, and the previous row of the same from
+    KernelConversionFields:
+        @lmx: from
+        @lmx: to
+        @@: receiver
+        int: forbidden
+        @@: next
+    KernelReserveFields:
+        @@: key
+        @size_t: capacity
+        @@: next
+    KernelAbsentFields:
+        @lmx: description
+        @byte: value
+        @@: next
+    # a parse of P0 into arena: its source, its first diagnostic, the scratch arena of its open bodies, the root when the
+    # source is read, and the state of a stream whose source still arrives
+    P0Document:
+        @KernelArena: arena
+        @KernelArena: scratch
+        @char: source
+        size_t: source_length
+        size_t: source_room
+        int: incomplete
+        int: code
+        size_t: line
+        size_t: column
+        @char: message
+        @lmx: root
+        @P0Stream: stream
+    # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
+    # of a composite name, or 0); how it was written, which only the parse reads
+    P0Field:
+        @byte: value
+        @lmx: name
+        int: flags
+    P0Body:
+        @P0Field: fields
+        size_t: count
+        size_t: capacity
+        # the wrap of a Frame that had a tail on its line (P0Level): the body that will hold its Structure and the slot of that
+        # body kept for it, so that a separator at the start of its first line marks the field before the slot, as in the one
+        # list the later lines are written in
+        @P0Body: outer
+        size_t: outer_slot
+    # a piece of source a reader reads: its bytes, and the line and column of its first one
+    P0Slice:
+        @char: text
+        size_t: count
+        size_t: line
+        size_t: column
+    # A context of the field reader: what it reads (kind) and how the one under it takes it (then); the slice, where it
+    # stands and where it ends; the body its fields or the parts of its run go to
+    P0Context:
+        int: kind
+        int: then
+        @P0Slice: slice
+        size_t: at
+        size_t: end
+        @P0Body: body
+        # a Frame's head; the form's start in the slice under it; a run's colon or parenthesis, a bounded one's closer
+        @lmx: head
+        size_t: start
+        size_t: mark
+        int: expect_field
+        int: headless
+        int: closed
+        int: returned
+        # the prefix chain of a run, and just past the ) of a .(E) in a list
+        size_t: prefix_end
+        int: prefix_chain
+        int: after_count
+        int: implicit
+        size_t: depth_end
+        # a [...] of a run glued after a word, which belongs to it, and a part of a run that is a prefix of the next one
+        int: suffix
+        int: prefixing
+        # the Structure a % precedes, which takes the % into its name
+        int: disabled
+    # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
+    # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
+    # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)
+    P0Level:
+        @P0Body: body
+        @lmx: head
+        @P0Body: owner
+        size_t: slot
+        int: hard
+        int: tail
+        @P0Body: wrap
+        size_t: wrap_slot
+    # a comment or a Mix mark waiting for the next item, with the level of its line and the name its field takes
+    P0Comment:
+        @byte: record
+        size_t: level
+        @lmx: name
+    # an open ( or [ of a layout line with the indent of the line it stands on
+    P0Delimiter:
+        size_t: indent
+        size_t: dots
+        char: sign
+    # where the scan of a layout line stands, kept while its bytes arrive
+    P0Layout:
+        size_t: scan_index
+        size_t: depth
+        int: region
+        int: token
+        int: token_prefixed
+        int: token_stage
+        char: token_quote
+        char: fence_char
+        size_t: mark_depth
+        size_t: mark_open
+        size_t: token_start
+        size_t: token_line
+        size_t: fence_count
+        int: prefix_done
+        size_t: prefix_from
+        size_t: prefix_offset
+        size_t: prefix_indent
+        size_t: prefix_dots
+        int: prefix_stage
+        size_t: line_indent
+        size_t: line_dots
+        @P0Delimiter: delimiters
+        size_t: delimiter_room
+        # the diagnostic code of a refused line: 1 no memory, 23 a quote series past 80
+        int: refusal
+    # where the scan of a *** or === block stands
+    P0Fence:
+        int: kind
+        int: stage
+        size_t: line_start
+        size_t: line
+        size_t: fence_count
+        size_t: scan_start
+        size_t: scan_index
+        size_t: scan_line
+        int: refusal
+    # a string whose marks are being read: the slice that holds the atom, the content still to scan there, the
+    # characters of the atom counted up to counted, the body of the atom, the { of the content that find no } and how
+    # many of them are passed
+    P0Quoted:
+        @P0Slice: slice
+        size_t: next
+        size_t: stop
+        size_t: counted
+        size_t: chars
+        @P0Body: body
+        @size_t: open
+        size_t: open_count
+        size_t: open_room
+        size_t: passed
+    # the stream of a document between its steps
+    P0Stream:
+        size_t: offset
+        size_t: line
+        int: phase
+        size_t: need_offset
+        int: has_last_level
+        size_t: last_level
+        # a --- or a dotted line waiting for the level of the next line, and the comments written before it
+        int: pending
+        size_t: pending_level
+        size_t: pending_line
+        size_t: pending_column
+        size_t: pending_comments
+        @size_t: columns
+        size_t: column_count
+        size_t: column_room
+        @P0Level: levels
+        size_t: level_count
+        size_t: level_room
+        @P0Comment: comments
+        size_t: comment_count
+        size_t: comment_room
+        @P0Layout: layout
+        @P0Fence: fence
+        # the contexts of the field reader, each made once, and the Frames an item leaves open for the lines below it
+        @@P0Context: contexts
+        size_t: context_count
+        size_t: context_room
+        @P0Level: opened
+        size_t: opened_count
+        size_t: opened_room
+        # the comment that ends the item being read, placed after its fields
+        int: commented
+        size_t: comment_from
+        size_t: comment_to
+        # the canonical names the reader compares by their address
+        @lmx: square
+        @lmx: hash
+        @lmx: modifier
+        @lmx: brace
+        # the string whose marks are read after it, and whether this stream reads one: it fails with no diagnostic
+        @P0Quoted: quoted
+        int: quoting
+        int: of_string
+        # a stream read inside another: the outer one, the bytes [start, limit) of the source, and the column of start
+        @P0Stream: under
+        size_t: start
+        size_t: limit
+        size_t: start_column
+        # what it reads (Parser\form): the source, a bracket group or a Mix document
+        int: form
+        # of a bracket group: the kind of its fields, the prefix of the line of its bracket, and whether a line has given
+        # the column of its level 0
+        int: item_kind
+        size_t: group_indent
+        size_t: group_dots
+        int: based
+        # the form an item or a line leaves to be read in a stream of its own
+        @P0Context: nested
+        # the layout line being read, and its marks still to read before its event
+        size_t: line_start
+        size_t: line_end
+        size_t: line_number
+        size_t: line_column
+        size_t: marks_at
+        size_t: marks_end
+        size_t: marks_level
+        int: waiting
+        int: event_kind
+        size_t: event_level
+        size_t: event_offset
+        size_t: event_count
+        size_t: event_column
+        # the last line has been read
+        int: at_end
+        # the item whose fields are being read, and the place on the context stack of the Structure a # disables, 0 none
+        size_t: item_level
+        @P0Body: item_body
+        size_t: disable
+    KernelChunk:
+        @KernelChunk: next
+        size_t: capacity
+        size_t: used
+        @byte: bytes
+        # a chunk of the eternal chain (an immutable branch); the collector judges only the other chain
+        int: sealed
+        # the Arrays whose storage lies in the chunk, as entries at its end, in the order of their storage
+        size_t: owned
+    # the storage of an Array in a chunk: where it begins, the bytes taken for it and the Array that took it
+    KernelOwned:
+        @byte: start
+        size_t: bytes
+        @lmx: owner
+    KernelArena:
+        @lmx: creator
+        @KernelChunk: first
+        @KernelChunk: last
+        @KernelChunk: eternal_first
+        @KernelChunk: eternal_last
+        int: run
+        size_t: chunk_size
+        @lmx: root
+        int: ready
+        @KernelContext: context
+        @KernelArena: scratch
+        @KernelChunk: mark
+        size_t: mark_used
+        size_t: mark_owned
+        int: warm
+        @KernelPages: pages
+    # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
+    # at least half of the slots empty
+    KernelPages:
+        @uintptr_t: keys
+        @@KernelChunk: chunks
+        size_t: mask
+        size_t: count
+    # A set of addresses a collection keeps in its scratch: the members in the order added, and an open-addressed table
+    KernelSet:
+        @@: items
+        size_t: count
+        size_t: room
+        @@: slots
+        size_t: mask
+    # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
+    # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
+    # when there was no row)
+    KernelContext:
+        @: packet
+        @lmx: item
+        int: whole
+        @: entry
+        uint: ticks
+        ulong: now
+        @lmx: graph
+        @lmx: row
+        @: table
+    ExecutorFields:
+        @@: canonical
+        @@: parent_arena
+        @@: parent
+        @@: arena
+        @@: thread
+        @@: root_token
+        @size_t: close_limit
+        @int: state
+    ReservationFields:
+        @@: result
+        @@: message
+        @@: arena
+        @@: thread
+        @@: registration
+        @@: next
+    OrphanFields:
+        @@: owner
+        @size_t: reclaimed
+    TransferFields:
+        @@: source
+        @@: destination
+        @@: scratch
+        @@: pairs
+        @@: eternal_roots
+        @@: eternal_records
+        @int: error
+        @int: external
+        @int: materialize
+    TransferPairFields:
+        @@: source
+        @@: value
+        @@: description
+        @size_t: bytes
+    NativeEntryFields:
+        @@: body
+    MessageFields:
+        @int: running
+        @int: success
+        @int: handoff_ready
+        @@: graph
+    ThreadFields:
+        @int: running
+        @int: success
+        @int: handoff_ready
+        @@: graph
+        @@: mail
+        @@: slot
+        @uint: turn
+        @int: state
+        @int: body_status
+        @@: prepared
+        @@: parent
+        @@: service
+        @@: children
+        @@: counts
+        @size_t: alive
+        @ulong: stopped
+        @size_t: close_deadline
+        @int: orphaned
+        @ulong: orphan_started
+        @ulong: orphan_limit
+        @@: result
+        @@: manager
+        @@: api
+        @@: mail_api
+        # the requests this Thread has sent to the parser service, which number their replies
+        @size_t: requests
+        # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
+        @@: entered_from
+    ScheduleFields:
+        @@: owner
+        @@: arena
+        @ulong: started
+        @ulong: limit
+        @int: state
+        @@: lane
+        @@: body
+    ManagerFields:
+        @@: owner
+        @size_t: cursor
+        @@: api
+    PostFields:
+        @@: inbox
+        @@: inbox_arena
+        @size_t: inbox_head
+        @size_t: inbox_tail
+        @size_t: monitor_owner
+        @size_t: monitor_depth
+        @int: monitor_held
+        @@: outbox
+        @@: outbox_tail
+        @@: staged
+        @@: staged_tail
+        @@: free_nodes
+        @size_t: inbox_count
+        @size_t: outbox_count
+        @size_t: staged_count
+        @@: api
+    PostInboxSlotFields:
+        @@: target
+        @@: source_arena
+    PostLinkFields:
+        @@: target
+        @@: next
+    PostCursorFields:
+        @@: box
+        @size_t: index
+        @int: has_current
+        @int: open
+    ServiceFields:
+        @@: entries
+        @size_t: count
+    ServiceEntryFields:
+        @@: address
+        @@: target
+        @@: arena
+        @@: service
+    DeliverServiceFields:
+        @@: postman
+        @@: registry
+        @@: api
+    CheckpointFields:
+        @@: arena
+        @@: last
+        @size_t: used
+        @size_t: owned
+        @@: root
+        @int: ready
+        @@: slot_names
+        @@: slot_index
+        @@: declarations
+        @@: declaration_index
+        @@: native
+        @@: reserves
+        @@: absents
+        @@: owner
+        @@: thread
+        @@: execution_roots
+        @int: opened
+    CollectionFields:
+        @@: arena
+        @@: scratch
+        @@: queue
+        @@: visited
+        @@: chunks
+        @size_t: cursor
+        @size_t: budget
+    RunningWorkFields:
+        @@: entry
+        @@: argument
+        @@: thread
+        @@: callback
+        @int: finished
+        @int: started
+        @int: status
+        @@: child
+        @@: payload
+        # the ticket of the request, numbered by the starter, which the reply carries back; the starter and the arena of its thread, to post to
+        @size_t: ticket
+        @@: starter
+        @@: starter_arena
+        # the ready donor the reply is made in; taking the reply gives it to the starter's arena, which releases it with that arena
+        @@: reply_donor
+    ProcessDeadlineFields:
+        @@: thread
+        @@: callback
+        # the absolute monotonic deadline the executor gave; the watcher reads the time left from it (A6)
+        @size_t: deadline
+        @int: signaled
+        @int: armed
+    # the carrier of a native callback (design note design/stage-3-translator/P2-CALLBACK-CARRIER.md): the typed entry it runs,
+    # the payload that entry gets, and the int outcome, which is read after the join of the thread that ran it
+    CallbackFields:
+        @@: entry
+        @@: argument
+        @int: status
+    RetentionVisitFields:
+        @@: value
+        @@: description
+        @size_t: bytes
+    ReparentFields:
+        @@: moved
+        @@: proposed
+        @@: scratch
+        @@: home
+        @@: view
+        @@: subjects
+        @@: branches
+        @@: edges
+        @int: external
+    ReparentBranchFields:
+        @@: branch
+        @@: owner
+    ReparentEdgeFields:
+        @@: place
+        @@: before
+        @@: after
+        @@: owner
+    ExecutorEnvelopeFields:
+        @@: sender
+        @lmx: payload
+    ExecutorSettingsFields:
+        @lmx: mainArgs
+        @lmx: environment
+    ExecutorEnvironmentFields:
+        @lmx: workingDirectory
+    ExecutorExitFields:
+        @int: code
+        @lmx: standard_output
+        @lmx: standard_error
+    # the printer: its text, the jobs still to do, and where its lines go
+    PrinterState:
+        @KernelArena: arena
+        @char: out
+        size_t: used
+        size_t: room
+        @PrinterJob: jobs
+        size_t: count
+        size_t: capacity
+        # the column of the current line, and that of the line after a comment, which ends its own
+        size_t: column
+        size_t: resume
+        int: broken
+        # what stands on the line of a list of lines takes the rest of it
+        int: closed
+        int: failed
+        # the part that holds the # of the disabled head being written, which stands before the head already
+        @lmx: hashed
+        # the string about to be written has marks of its own
+        int: marked
+        # scratch bytes for a number
+        @char: digits
+    # a job of the printer: the fields of list from at, in the layout of kind, or a text
+    PrinterJob:
+        int: kind
+        int: flags
+        @lmx: list
+        size_t: at
+        size_t: column
+        @char: text
+    # the C facilities requested by the bodies emitted for a unit
+    L1CUses:
+        int: tls
+        int: atomics
+    # a job of the expression printer (L1EmitExpr): a stream, group, square, call, actual or cast body open in the walk, with
+    # its list, the next cell of it, its operands and operators written so far, and whether a dereference stands before it
+    L1ExprJob:
+        int: kind
+        @lmx: list
+        size_t: at
+        size_t: operands
+        size_t: ops
+        int: deref_wait
+    # a name given to a method of a unit by the function emission (L1EmitFn, section 7n): the C name and the path it was given
+    # for, both as bytes with their sizes; a name is kept until the unit ends
+    L1FnName:
+        @char: name
+        size_t: name_size
+        @char: path
+        size_t: path_size
+    # a frame of the statement printer (L1EmitStmt): a body open in the walk, its list, the next index of it, its count of
+    # cells, and whether its end writes a closing brace (the body of a block does, the root list does not)
+    L1StmtFrame:
+        @lmx: list
+        size_t: at
+        size_t: count
+        int: closes
+    # an axis in the walk of an Array literal: its written extent, and the rows and the elements of a row at its depth,
+    # (size_t) -1 until one is known
+    AdmissionAxis:
+        size_t: extent
+        size_t: rows
+        size_t: count
+    # a row the walk stands in: the next of its slots and the elements it held so far
+    AdmissionRow:
+        @lmx: square
+        size_t: next
+        size_t: count
+    # the walk of an Array literal: the arena, the element TYPE, the Array it fills or 0, its axes and its stack
+    AdmissionWalk:
+        @KernelArena: arena
+        @lmx: element
+        @lmx: made
+        @AdmissionAxis: axis
+        @AdmissionRow: stack
+        size_t: rank
+        size_t: room
+    # a Structure the walk of Builder has open and the next of its slots
+    BuilderStep:
+        @lmx: structure
+        size_t: next
+    # a Structure Binding stands in while it looks a word up, and the number of the field of it that holds the way down to the
+    # word; coded says whether it is the body of a method or a block in one, whose later fields the word does not see
+    BindingLevel:
+        @lmx: structure
+        size_t: at
+        int: coded
+        int: before
+    # a Structure a scan of the fields of a level has open, and the next of its fields
+    BindingScan:
+        @lmx: parent
+        size_t: next
+    # a list of fields the walk of Binding has open: the Structure it reads and its next field, how its fields are read (Binding
+    # classes), whether they are the members of a DATA, how the list was opened (Binding openings), whether a TYPE is what it holds,
+    # whether the Frame that holds it gives a value, the slot of that Frame and the Structure that holds that slot; and what stands in
+    # the expression it reads: the class of
+    # what stands before the next field, whether the field before it is a \ that joins a step, the kind and the slot, in its
+    # Structure, of what that step goes from, whether the path begins with a word written with @, and how many fields were read
+    BindingFrame:
+        @lmx: list
+        size_t: next
+        int: class
+        int: members
+        int: opening
+        int: typing
+        int: squared
+        int: yields
+        @@: opener
+        @lmx: placed
+        int: prev
+        int: step
+        int: before_kind
+        @@: before_slot
+        @lmx: before_container
+        int: pathats
+        size_t: count
+        size_t: first
+        size_t: row
+        int: member
+        size_t: path_first
+        int: ended
+        int: operating
+        int: rowed
+    # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
+    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. A step written with an
+    # occurrence, S\[N]f, carries how it was selected (Binding selections), the member word it names, and the number of the
+    # same-named members of the owner with the number this one is; the selection of an expression is the run-time one, which no
+    # consumer reads as a statically selected member (K50)
+    BindingResult:
+        @@: key
+        int: noun
+        int: kind
+        int: place
+        int: selection
+        @lmx: word
+        size_t: count
+        size_t: occurrence
+        @@: target
+        @lmx: container
+    # a receiver the language reads by its word, and how (Binding receivers)
+    BindingContract:
+        @lmx: name
+        int: class
+        int: evaluated
+    # a field of a list the walk read: its slot, its class as an argument of an operation, and what stands before the next field once
+    # it was read; each an Operand class, or Binding fields skipped, which no field of an expression is, or depth, the modifier of
+    # the operation after it, or qualifier, a word or a step of a path that names an operation, which only qualifies the word that does.
+    # The classes differ for the Frame that is called as a member of a path, which is the member the step selects and leaves nothing
+    # where it gives no value, and for the last word of a path that names a TYPE, which is a value to the step that selects it and
+    # leaves a TYPE; and the number, plus one, of the list in the table of lists that the field opened, 0 where it opened none
+    BindingField:
+        @@: slot
+        int: class
+        int: after
+        size_t: opens
+    # a list the walk read, in the order it opened: the Structure, where its fields begin in the rows of the fields and how many they
+    # are, how its fields were read (Binding classes), whether they are those of a DATA, how it was opened (Binding openings), whether it
+    # was read in the CODE of the method, whether it was a square (1 a free one, 2 one glued to a word, 3 the body of a Frame that
+    # starts a slice), whether the Frame that holds it gives a value, the slot of the field that opened it, and whether it is a square
+    # that names an operation, which is no list of expressions
+    BindingList:
+        @lmx: list
+        size_t: first
+        size_t: count
+        int: class
+        int: members
+        int: opening
+        int: coded
+        int: squared
+        int: yields
+        @@: opener
+        int: operation
+    # what Binding refuses: the rule, the slot of the graph where the form starts, and the numbers of the fields from the group of the
+    # method down to it, which the caller frees
+    BindingRefusal:
+        @char: rule
+        @@: slot
+        @size_t: path
+        size_t: count
+    # the Structures a call tree reaches, and, for the gate of Expression, how many actuals of the calls it grouped were matched with
+    # the inputs of what they call, how many nodes it made and how many of them are of a TYPE that is known
+    BindingWork:
+        @@: items
+        size_t: count
+        size_t: room
+        size_t: matched
+        size_t: nodes
+        size_t: known
+    # the walk of Binding over the graph of a method: what it reads, the open lists, the levels of the word it looks up, what it found,
+    # its results, and the log of the lists it opened and of the fields of each, which Expression groups; the root of the declarations
+    # of an L1 text, whose `struct:` items name records (0 for a program of L2), which the driver that binds an L1 text names
+    BindingWalk:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: group
+        @lmx: code
+        @lmx: layout
+        @lmx: declarations
+        @BindingRefusal: refusal
+        @BindingWork: work
+        @BindingFrame: frames
+        size_t: depth
+        size_t: room
+        @BindingLevel: levels
+        size_t: count
+        size_t: capacity
+        @BindingResult: results
+        size_t: result_count
+        size_t: result_room
+        @BindingContract: contracts
+        size_t: contract_count
+        @BindingField: fields
+        size_t: field_count
+        size_t: field_room
+        # Opt-in only while binding internally generated L1, never source L2/L3.
+        int: l1_controls
+        # Optional checked lookup scope; ordinary callers leave it null.
+        @int: lookup_failed
+        @BindingList: lists
+        size_t: list_count
+        size_t: list_room
+        int: coded
+        int: kind
+        int: place
+        @@: slot
+        @lmx: container
+        @lmx: owner
+        int: guarded
+        int: shape
+        size_t: pointers
+        @lmx: target
+        @@: alias
+        @lmx: alias_container
+        int: typing
+        @lmx: push_list
+        int: push_class
+        int: push_members
+        int: push_opening
+        int: push_typing
+        int: push_squared
+        int: push_yields
+        int: push_member
+        @lmx: head_squares
+        @@: head_opener
+        size_t: bridge_at
+        # the selection a step written with an occurrence binds with (Binding selections), the member word it names, and the
+        # number of the same-named members of its owner with the number the step selects; taken into the result at the binding
+        # and cleared there, so that no later result carries them
+        int: selection
+        @lmx: member_word
+        size_t: member_count
+        size_t: member_occurrence
+    # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
+    # or logical TYPE it is a value of
+    StaticValue:
+        int: state
+        int: negative
+        ulonglong: magnitude
+        @lmx: type
+        @char: rule
+        @@: slot
+    # a sign of the language: its word, the templates it declares (Operand shapes), its priority where it takes two arguments or one
+    # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
+    # as (Expression kinds)
+    ExpressionSign:
+        @lmx: name
+        int: shapes
+        int: priority
+        int: rightward
+        int: threshold
+        int: kind
+    # a node of the tree of an expression: the slot of the field it comes from, how it is formed (Expression forms), the nodes it holds
+    # as numbers (1 and up, 0 for none; the argument of a prefix or of a suffix is left, the condition of a conditional is left, its
+    # first branch right and its second branch second), the slot of the depth modifier it takes, and the number, plus one, of the list
+    # of Binding that the field of the node opened (the actuals of a call, the body of a square), 0 where it opened none; then what the
+    # typing gives it: the TYPE its value has as P1 describes it (type, 0 where it is none or not known), the Structure of the program
+    # or the record of a layout it is a value of, or a pointer to with levels of pointers over it, where no description of P1 holds it
+    # (owner), what the node is (Expression sorts: a value, or a TYPE written as an operand), and whether it was typed
+    ExpressionNode:
+        @@: slot
+        int: form
+        size_t: left
+        size_t: right
+        size_t: second
+        @@: depth
+        size_t: opens
+        @lmx: type
+        @lmx: owner
+        size_t: levels
+        int: sort
+        int: done
+    # what waits for its argument in the grouping of an expression: the number of the node it becomes, and its strength in the reductions;
+    # a question mark waits open for its colon, which no operation reduces, and holds the number of the operands that stood before it
+    ExpressionStep:
+        size_t: number
+        int: strength
+        int: open
+        size_t: base
+    # the roots of the expressions of a list: where its numbers begin in the table of roots, how many they are, and the node whose
+    # field opened the list, 0 for the CODE of a method or a group of a depth modifier; for a square that is an index or a slice, how
+    # many parts it has (one for an index, two or three for a slice) and the node of each, 0 where it is left out
+    ExpressionRoots:
+        size_t: first
+        size_t: count
+        size_t: owner
+        size_t: parts
+        size_t: start
+        size_t: stop
+        size_t: step
+    # what an actual of a call is, at the place of its root in the table of roots: the position of the formal it fills (1 and up in the
+    # order of their declaration, 0 where it fills none), and the slot of the label that names it, 0 where it is not written a := value
+    ExpressionActual:
+        size_t: place
+        @@: label
+    # Isolated runtime experiment: one source occurrence and one dynamic demand attempt. These are not ExpressionActual.
+    ActualSource:
+        @KernelArena: owner
+        @lmx: retained
+        @@: slot
+        @lmx: region
+        @lmx: label
+        size_t: root
+        int: group
+        @: context
+        @: producer
+        @: resolver
+        @: reader
+        int: place_expression
+        @: body
+    ActualAttemptState:
+        @KernelArena: owner
+        @lmx: retained
+        @lmx: root_token
+        @@: slot
+        @lmx: region
+        @lmx: label
+        size_t: root
+        int: group
+        @: context
+        @: producer
+        @: resolver
+        @: reader
+        int: place_expression
+        @: body
+        @: value
+        @: place
+        int: value_state
+        int: value_status
+        int: place_state
+        int: place_status
+        int: read_active
+    # an input of the call being matched: its name, and whether an actual filled it
+    ExpressionFormal:
+        @lmx: name
+        int: filled
+    # the grouping of the lists that a walk of Binding read: the table of the signs, the row of the words that name an operation, the
+    # nodes, the roots of each list, the stacks of one expression, and the list being grouped with its field, whether an operand
+    # stands before the next field, its class, and the slot of the depth modifier that waits for its operation
+    ExpressionWalk:
+        @BindingWalk: binding
+        @BindingRefusal: refusal
+        @ExpressionSign: signs
+        size_t: sign_count
+        @ExpressionSign: words
+        @@: word_keys
+        size_t: word_count
+        @lmx: question
+        @lmx: colon
+        @lmx: twice
+        @lmx: assign
+        @lmx: depth_word
+        @ExpressionActual: actuals
+        @ExpressionFormal: formals
+        size_t: formal_room
+        @ExpressionNode: nodes
+        @StaticValue: values
+        size_t: node_count
+        @size_t: roots
+        size_t: root_count
+        @ExpressionRoots: lists
+        @size_t: operands
+        size_t: operand_count
+        @ExpressionStep: steps
+        size_t: step_count
+        @BindingList: row
+        @BindingField: fields
+        size_t: here
+        int: have
+        int: held
+        @@: depth
+        size_t: separators
+    # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran
+    # short once
+    LowerText:
+        @char: bytes
+        size_t: used
+        size_t: room
+        int: failed
+    # a group that holds methods the unit lowers (P5, kernel/lower_unit.lm2): its DATA Structure, the places of it in the order of their
+    # declaration (their positions in the DATA) and how many they are, the number of its frame (1 and up in the order the groups were
+    # met, 0 where it has no place and so no frame), and where three texts stand in the bodies text of the unit: the header of its group
+    # (the parameters and the result), the fields of its frame record, and the lines that give its places their defaults
+    LowerOwner:
+        @lmx: data
+        @size_t: places
+        size_t: count
+        size_t: number
+        size_t: header_start
+        size_t: header_bytes
+        size_t: fields_start
+        size_t: fields_bytes
+        size_t: init_start
+        size_t: init_bytes
+        int: bridged
+        int: context_init
+    # a method lowered into the unit: its Structure, and where its text (the line of its name, then its lines) stands in the bodies text
+    LowerMethod:
+        @lmx: code
+        size_t: start
+        size_t: bytes
+    # the unit being lowered (P5): the roots of the program, the groups met, the methods lowered, how many frames there are, and the
+    # texts: the bodies written one after another, and the declarations and the methods the unit ends with
+    LowerUnit:
+        @lmx: roots
+        @lmx: target
+        @LowerOwner: owners
+        size_t: owner_count
+        size_t: owner_room
+        @LowerMethod: methods
+        size_t: method_count
+        size_t: method_room
+        size_t: frame_count
+        size_t: depth
+        @LowerText: bodies
+        @LowerText: declarations
+        @LowerText: methods_text
+        @@: references
+        size_t: reference_count
+        size_t: reference_room
+        size_t: reference_done
+        @LowerText: synthetic
+        int: natives
+        int: callback_release
+    TranslationJob:
+        @KernelArena: arena
+        @LowerUnit: unit
+        @BindingWork: work
+        @BindingRefusal: refusal
+        size_t: cursor
+        int: failed
+        int: finished
+    TranslationMapNode:
+        @lmx: original
+        @lmx: representation
+        @lmx: token
+    TranslationOccurrence:
+        size_t: node_id
+        size_t: index
+        int: empty
+    TranslationMapState:
+        @KernelArena: arena
+        @KernelArena: scratch
+        @lmx: roots
+        @lmx: root_token
+        @lmx: admitted
+        @TranslationMapNode: nodes
+        size_t: node_count
+        size_t: node_room
+        @TranslationOccurrence: occurrences
+        size_t: occurrence_count
+        size_t: occurrence_room
+        int: failed
+        int: sealed
+    TranslationPacketState:
+        @TranslationMapState: map
+        @KernelArena: donor
+        @lmx: payload
+        @lmx: letter
+    # one lowering of a method (P5, kernel/lower.lm2, lower_call.lm2): the unit it is part of, the grouping it reads, the text of its lines
+    # and the text of what stands at the top of its function, the stack of what is left to write of the expression being written, the
+    # stack of the blocks of statements that are open, the frames whose local records the function declares (and how many), the frames of
+    # the groups above the method it takes from the context (and how many), for each node
+    # what stands for it in the text once it was written out (twice the number of the call, or twice that and one for a value kept), for
+    # each node what is known of it, the nodes of the statement in the order they are written out (and how many), the stack of the walk
+    # over a statement (a node and a phase), and how many calls and kept values the function has written out
+    LowerJob:
+        @LowerUnit: unit
+        @ExpressionWalk: grouping
+        @LowerText: body
+        @LowerText: prefix
+        @size_t: stack
+        size_t: top
+        size_t: room
+        @size_t: blocks
+        size_t: block_top
+        size_t: block_room
+        @size_t: used
+        size_t: used_count
+        size_t: used_room
+        @size_t: lex
+        size_t: lex_count
+        size_t: lex_room
+        @size_t: subs
+        @size_t: sites
+        @size_t: flags
+        @size_t: units
+        size_t: unit_count
+        @size_t: scopes
+        size_t: scope_stride
+        @size_t: path
+        size_t: call_count
+end: layout
+sys\c\layout:

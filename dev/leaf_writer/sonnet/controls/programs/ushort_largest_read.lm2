@@ -1,0 +1,10 @@
+# ushort_largest_read: a path reads the largest value (ushort).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    ushort: x 65535U
+)
+int: a 41
+if: S\x = 65535U
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,5 @@
+Model:
+    value :int 5
+Holder:
+    Model: value
+    model :@Model @Model

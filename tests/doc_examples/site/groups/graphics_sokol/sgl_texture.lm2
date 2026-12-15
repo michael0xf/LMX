@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sokol\sgl_texture(tex_view smp)
+    calls += 1

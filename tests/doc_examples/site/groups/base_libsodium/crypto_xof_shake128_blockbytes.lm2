@@ -1,0 +1,2 @@
+measured :size_t crypto\libsodium\crypto_xof_shake128_blockbytes()
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,18 @@
+row	tool	exit	verdict	actual	after_sha256_prefix
+checks_data_read_not_reference	a4e	exit 0	interp=PASS native=PASS forced=PASS	interp:ok native:ok forced:ok	interp:1fb442be917647d6 native:1fb442be917647d6 forced:1fb442be917647d6
+copy_held_state	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ok native:ok forced:ok	interp:7940f2fc6760c74c native:7940f2fc6760c74c forced:7940f2fc6760c74c
+declare_forms	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ok native:ok forced:ok	interp:c2c6a0557ad05528 native:c2c6a0557ad05528 forced:c2c6a0557ad05528
+descriptor_merge	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ok native:ok forced:ok	interp:b9e98a8acab5d5a0 native:b9e98a8acab5d5a0 forced:b9e98a8acab5d5a0
+k3_reference_places	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:? native:stop forced:stop	interp:87c1ea80ff59408b native:87c1ea80ff59408b forced:87c1ea80ff59408b
+known_data_mutable_alias	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ans3 native:stop forced:stop	interp:19935f425f784074 native:19935f425f784074 forced:19935f425f784074
+merge_held	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ans4 native:stop forced:stop	interp:2ab30e4143e1b45d native:2ab30e4143e1b45d forced:2ab30e4143e1b45d
+merge_nested_part	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ans3 native:stop forced:stop	interp:9d11bacb25b720ff native:9d11bacb25b720ff forced:9d11bacb25b720ff
+merge_reference	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ans3 native:stop forced:stop	interp:0d569b694de34a2c native:0d569b694de34a2c forced:0d569b694de34a2c
+place_reference_launch	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ok native:ok forced:ok	interp:5fae4c6a0d40e481 native:5fae4c6a0d40e481 forced:5fae4c6a0d40e481
+received_assignment_snapshots	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ok native:ok forced:ok	interp:e773058994579f78 native:e773058994579f78 forced:e773058994579f78
+received_field_read_refused	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ok native:ok forced:ok	interp:329cd1423154becc native:329cd1423154becc forced:329cd1423154becc
+reference_alias	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ok native:ok forced:ok	interp:b492ec103b70ec55 native:b492ec103b70ec55 forced:b492ec103b70ec55
+reference_work	a4e	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ans3 native:stop forced:stop	interp:4d6c4e378c243c41 native:4d6c4e378c243c41 forced:4d6c4e378c243c41
+checks_data_read_not_reference	decimal-answer	exit 0	interp=PASS native=PASS forced=PASS	interp:ok native:ok forced:ok	interp:1fb442be917647d6 native:1fb442be917647d6 forced:1fb442be917647d6
+known_data_deferred	decimal-answer	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ans11 native:stop forced:stop	interp:0da3ae29d49969d3 native:0da3ae29d49969d3 forced:0da3ae29d49969d3
+own_initializer	decimal-answer	exit 1	interp=FAIL native=FAIL forced=FAIL	interp:ans11 native:stop forced:stop	interp:4bb9ed982f0ade60 native:4bb9ed982f0ade60 forced:4bb9ed982f0ade60

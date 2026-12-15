@@ -1,0 +1,3 @@
+int:
+    measured := math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+    atLeast16 := measured >= 16

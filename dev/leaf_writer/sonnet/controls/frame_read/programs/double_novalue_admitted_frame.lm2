@@ -1,0 +1,9 @@
+# double_novalue_admitted_frame: a declaration admits a record without a value (double).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    double: x
+)
+double: v S\x
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,775 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<stdint.h>"
+
+# The output layer of P0 (STEP2-PLAN 5): each sample is written as the calls step 4 will make, printed like the former
+# P0's tree and compared with parser-output-reference.txt (lmx-dev/redesign/sonnet/parser-port/parser_output_samples.py);
+# then the records, the names and the refusals are checked on the graph itself.
+ParserOutputCheck:
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        document :@P0Document Parser\arena_source_count\open(arena "" 0U)
+        count :size_t 0U
+        reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-output-reference.txt" @count)
+        if: document = 0 || reference = 0
+            return: 3
+        result :int arena_document_reference_count\check(arena document reference count)
+        Memory\address\free(reference)
+        Parser\document\close(document)
+        if: result != 0
+            return: result
+        result := arena_to_int\borrowed(arena)
+        if: result != 0
+            return: result
+        return: arena_to_int\diagnostics(arena)
+    # An independently runnable lifetime check; it needs no reference file or test-root environment.
+    borrowed_case:
+        return: int
+        run:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 2
+            result :int Types\arena_to_int\start(arena)
+            if: result = 0
+                result := ParserOutputCheck\arena_to_int\borrowed(arena)
+            else:
+                result := 2
+            Arena\arena\release(arena)
+            return: result
+        ---
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        # A whole source is borrowed only until close. No trailing byte is supplied.
+        borrowed:
+            bytes :@char (cast: (@char) Memory\count_size\allocate(9U 1U))
+            if: bytes = 0
+                return: 90
+            Memory\destination_source_count\copy(bytes "x 42 \"ok\"" 9U)
+            document :@P0Document Parser\arena_source_count\parse_borrowed(arena bytes 9U)
+            graph :@KernelLmx 0
+            if: document != 0 && document\code = 0 && document\source = bytes
+                graph := document\root
+            Parser\document\close(document)
+            # Destroy the borrowed bytes before inspecting the completed graph.
+            Memory\destination_value_count\fill(bytes 63 9U)
+            Memory\address\free(bytes)
+            if: graph = 0 || length(graph) != 3U
+                return: 91
+            slots :@@ (cast: (@@) graph\storage)
+            name :@KernelLmx Names\arena_slot\lookup(arena @slots[0])
+            number :@KernelLmx Names\arena_slot\lookup(arena @slots[1])
+            if: Printer\arena_name_word\equals(arena name "x") = 0 || Printer\arena_name_word\equals(arena number "42") = 0
+                return: 92
+            if: Records\value\type_of((cast: (@byte) slots[1])) != Types\arena_to_ref_lmx\literal_spelling(arena)
+                return: 93
+            if: (cast: (@KernelLmx) ((cast: (@@) slots[1]))@) != number
+                return: 103
+            text :@KernelLmx (cast: (@KernelLmx) slots[2])
+            if: text = 0 || length(text) != 2U || Memory\left_right_count\compare(text\storage "ok" 2U) != 0
+                return: 94
+            # Both null and non-null empty ranges are accepted without reading a byte.
+            document := Parser\arena_source_count\parse_borrowed(arena 0 0U)
+            if: document = 0
+                return: 95
+            empty :@KernelLmx document\root
+            result :int (document\code != 0 || empty = 0)
+            if: empty != 0 && length(empty) != 0U
+                result := 1
+            Parser\document\close(document)
+            if: result != 0
+                return: 96
+            document := Parser\arena_source_count\parse_borrowed(arena "x" 0U)
+            if: document = 0
+                return: 97
+            empty := document\root
+            result := (document\code != 0 || empty = 0)
+            if: empty != 0 && length(empty) != 0U
+                result := 1
+            Parser\document\close(document)
+            if: result != 0
+                return: 98
+            document := Parser\arena_source_count\parse_borrowed(arena 0 1U)
+            if: document != 0
+                Parser\document\close(document)
+                return: 99
+            # A syntax refusal remains a live document until the caller closes it.
+            document := Parser\arena_source_count\parse_borrowed(arena "(" 1U)
+            if: document = 0
+                return: 100
+            result := (document\code = 0)
+            Parser\document\close(document)
+            if: result != 0
+                return: 101
+            # A missing destination arena makes stream setup fail; the scratch document is closed.
+            document := Parser\arena_source_count\parse_borrowed(0 "x" 1U)
+            if: document != 0
+                Parser\document\close(document)
+                return: 102
+            return: 0
+        # the first diagnostic stays; positions in a source and in a payload of it
+        diagnostics:
+            outer :@char "x\r\n(a\nb)"
+            @P0Document:
+                document := Parser\arena_source_count\open(arena outer 8U)
+                payload := Parser\arena_source_count\open(arena "a\nb" 3U)
+            if: document = 0 || payload = 0
+                return: 60
+            Parser\document_code_line_column_message\set_diagnostic(payload 7 2U 1U "first")
+            Parser\document_code_line_column_message\set_diagnostic(payload 8 4U 5U "second")
+            if: payload\code != 7 || payload\line != 2U || Memory\left_right\compare(payload\message "first") != 0
+                return: 61
+            if: Parser\text_byte_count_line_column\offset_from_line_column("ab\r\ncd" 6U 2U 2U) != 5U
+                return: 62
+            size_t: line := 0U, column := 0U
+            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice("ab\r\ncd" 6U 5U 1U 1U @line @column)
+            if: line != 2U || column != 2U
+                return: 63
+            offset :size_t 0U
+            if: Parser\document_pointer_out_offset\pointer_source_offset(document, outer + 4U, @offset) = 0 || offset != 4U
+                return: 64
+            if: Parser\document_pointer_out_offset\pointer_source_offset(document, outer + 9U, @offset) != 0
+                return: 65
+            Parser\document_payload_document_payload_offset\copy_payload_diagnostic(document payload 4U)
+            if: document\code != 7 || document\line != 3U || document\column != 1U || Memory\left_right\compare(document\message "first") != 0
+                return: 66
+            Parser\document\close(payload)
+            Parser\document\close(document)
+            return: 0
+    ---
+    arena_document_reference_count:
+        arena :@KernelArena
+        document :@P0Document
+        reference :@char
+        count :size_t
+        return: int
+        check:
+            result :int samples()
+            if: result != 0
+                return: result
+            result := literals()
+            if: result != 0
+                return: result
+            result := records()
+            if: result != 0
+                return: result
+            result := names()
+            if: result != 0
+                return: result
+            result := glued_names()
+            if: result != 0
+                return: result
+            return: declarations()
+        # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
+        samples:
+            @char:
+                words
+                literals
+                calls
+                squares
+                records
+                trees
+                heads
+                depth
+                paths
+            words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
+            literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
+            calls := "D{ f{ a ,, c } g{ } h{ a b } }"
+            squares := "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
+            records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
+            trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
+            heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
+            depth := "D{ x{ a .{ d } + b } }"
+            paths := "D{ a \\ b{ 1 } }"
+            []@char:
+                sample_labels := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
+                texts := [words literals calls squares records trees heads depth paths]
+            i :size_t 0U
+            while: i < length(sample_labels)
+                if: named_text\matches(sample_labels[i] texts[i]) = 0
+                    return: 10 + (cast: (int) i)
+                i := i + 1U
+            if: comment() = 0
+                return: 18
+            return: 0
+        # a comment is a field named # in the body it stands in; the trailing one of a short form in the enclosing body
+        comment:
+            @P0Body:
+                root := Parser\document_to_ref_P0Body\body(document)
+                d := Parser\document_to_ref_P0Body\body(document)
+                f := Parser\document_to_ref_P0Body\body(document)
+            Parser\document_body_text_count\comment(document root " top" 4U)
+            Parser\document_body_text_count\comment(document d " inner" 6U)
+            Parser\document_body_text_count\word(document f "a" 1U)
+            Parser\document_body_head_inner\frame(document, d, Names\arena_bytes_count\intern(arena "f" 1U), f)
+            Parser\document_body_text_count\comment(document d " tail" 5U)
+            Parser\document_body_head_inner\frame(document, root, Names\arena_bytes_count\intern(arena "D" 1U), d)
+            whole :@KernelLmx Parser\document_body_to_ref_lmx\close(document root)
+            if: whole = 0 || named_structure\printed("comment" whole) = 0 || length(whole) != 2U
+                return: 0
+            written :@KernelLmx (cast: (@KernelLmx) slot_value\at(whole 0U))
+            if: slot_name\is(whole 0U "#") = 0 || length(written) != 4U || Memory\left_right_count\compare(written\storage " top" 4U) != 0
+                return: 0
+            inside :@KernelLmx (cast: (@KernelLmx) slot_value\at(whole 1U))
+            if: length(inside) != 3U || slot_name\is(inside 0U "#") = 0 || slot_name\is(inside 1U "f") = 0 || slot_name\is(inside 2U "#") = 0
+                return: 0
+            return: parent(inside) = whole
+        # a literal field: its family tells how it is written, its target the C type
+        literals:
+            x :@KernelLmx frame\inside("x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" }" )
+            if: x = 0 || length(x) != 8U
+                return: 20
+            if: slot_name\is(x 0U "5") = 0 || slot_name\is(x 1U "0x1f") = 0 || slot_name\is(x 2U "010") = 0 || slot_name\is(x 3U "10U") = 0 || slot_name\is(x 4U "1.5") = 0
+                return: 28
+            if: literal_slot\is(x 0U "decimal" "int") = 0 || literal_slot\is(x 1U "hex" "int") = 0 || literal_slot\is(x 2U "octal" "int") = 0
+                return: 21
+            if: literal_slot\is(x 3U "decimal" "uint") = 0 || literal_slot\is(x 4U "decimal" "double") = 0
+                return: 22
+            if: literal_slot\is(x 5U "quoted" "char") = 0 || literal_slot\is(x 6U "quoted" "wchar_t") = 0
+                return: 23
+            if: ((cast: (@int) slot_value\at(x 1U)))@ != 31 || ((cast: (@int) slot_value\at(x 2U)))@ != 8 || ((cast: (@double) slot_value\at(x 4U)))@ != 1.5
+                return: 24
+            string :@KernelLmx (cast: (@KernelLmx) slot_value\at(x 7U))
+            if: Records\value\type_of((cast: (@byte) string)) != Types\arena_to_ref_lmx\characters(arena) || length(string) != 3U || parent(string) != x
+                return: 25
+            # a raw series, a malformed string kept as the atom written, and numbers that name none, kept as their spelling
+            y :@KernelLmx frame\inside("y{ '''a''b''' \"\\q\" 12ab 0x }")
+            if: y = 0 || length(y) != 4U
+                return: 26
+            raw :@KernelLmx (cast: (@KernelLmx) slot_value\at(y 0U))
+            if: Records\value\type_of((cast: (@byte) raw)) != Types\arena_to_ref_lmx\characters(arena) || length(raw) != 4U || Memory\left_right_count\compare(raw\storage "a''b" 4U) != 0
+                return: 27
+            if: atom_slot\is(y 1U "\"\\q\"") = 0 || spelling_slot\is(y 2U "12ab") = 0 || spelling_slot\is(y 3U "0x") = 0
+                return: 28
+            block :@P0Body Parser\document_to_ref_P0Body\body(document)
+            Parser\document_body_text_count\word(document block "===\nline\n===" 12U)
+            @KernelLmx:
+                text := Parser\document_body_to_ref_lmx\close(document block)
+                line := (cast: (@KernelLmx) slot_value\at(text 0U))
+            if: length(line) != 4U || Memory\left_right_count\compare(line\storage "line" 4U) != 0
+                return: 29
+            return: 0
+        # the records of declarations: their TYPEs, values, names and parents
+        records:
+            d :@KernelLmx frame\inside("D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }")
+            if: d = 0 || length(d) != 9U
+                return: 30
+            if: record_slot\is(d 0U "x" "int" 5) = 0 || record_slot\is(d, 1U, "n", "int", -5) = 0
+                return: 31
+            if: Records\value\type_of(slot_value\at(d 2U)) != spelled\system("char") || ((cast: (@char) slot_value\at(d 2U)))@ != 'a' || slot_name\is(d 2U "c") = 0
+                return: 32
+            @KernelLmx:
+                integer := Types\arena_to_ref_lmx\integer(arena)
+                pointer := Types\arena_item\pointer(arena Types\arena_item\pointer(arena integer))
+            if: absent_slot\is(d 3U integer) = 0 || absent_slot\is(d 4U pointer) = 0 || absent_slot\is(d 5U Types\arena_to_ref_lmx\pointer(arena)) = 0
+                return: 33
+            if: absent_slot\is(d 6U Types\arena_to_ref_lmx\structure(arena)) = 0 || slot_name\is(d 3U "u") = 0 || slot_name\is(d 6U "m") = 0
+                return: 34
+            ints :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 7U))
+            if: length(ints) != 2U || parent(ints) != d || Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) ints))) != integer || ((cast: (@int) ints\storage))@ != 0
+                return: 35
+            chars :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 8U))
+            if: Records\value\type_of((cast: (@byte) chars)) != Types\arena_to_ref_lmx\characters(arena) || length(chars) != 2U || parent(chars) != d || slot_name\is(d 8U "s") = 0
+                return: 36
+            return: 0
+        # the name atom is one record of an arena; a composite name is the Structure of its parts; a named Structure is
+        # found from its slot
+        names:
+            d :@KernelLmx frame\inside("D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }")
+            if: d = 0 || length(d) != 5U
+                return: 40
+            atom :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+            if: slot_value\at(d 0U) != atom || slot_value\at(d 1U) != atom || slot_value\at(d 2U) != atom || slot_name\is(d 1U "b") = 0
+                return: 41
+            parts :@KernelLmx Names\arena_slot\lookup(arena, (cast: (@@) d\storage) + 2U)
+            if: parts = 0 || length(parts) != 2U || slot_name\is(parts 0U "[") = 0 || atom_slot\is(parts 1U "x") = 0
+                return: 42
+            f :@KernelLmx (cast: (@KernelLmx) slot_value\at(d 3U))
+            if: parent(f) != d || Names\arena_structure\find(arena f) != (cast: (@@) d\storage) + 3U
+                return: 43
+            head :@KernelLmx Names\arena_slot\lookup(arena, (cast: (@@) d\storage) + 4U)
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) != 3U
+                return: 44
+            return: 0
+        # P0 keeps glued pointer words as one canonical name per slot; the
+        # spaced form is separate, and a square remains a composite head.
+        glued_names:
+            head_source :@char "a :@Model\nb :@Model\np :@@int\nq :@@int\n"
+            head_doc :@P0Document Parser\arena_source_count\parse(arena head_source Memory\text\measure(head_source))
+            if: head_doc = 0
+                return: 80
+            head_result :int 0
+            if: head_doc\code != 0 || head_doc\root = 0 || length(head_doc\root) != 4U || head_doc\root\storage = 0
+                head_result := 81
+            else:
+                head_slots :@@ (cast: (@@) head_doc\root\storage)
+                @KernelLmx:
+                    first_model := Names\arena_slot\lookup(arena @head_slots[0])
+                    second_model := Names\arena_slot\lookup(arena @head_slots[1])
+                    first_int := Names\arena_slot\lookup(arena @head_slots[2])
+                    second_int := Names\arena_slot\lookup(arena @head_slots[3])
+                if: @head_slots[0] = @head_slots[1] || @head_slots[2] = @head_slots[3] || first_model = 0 || first_int = 0
+                    head_result := 82
+                else:
+                    if: first_model != second_model || first_int != second_int || first_model != Names\arena_bytes_count\intern(arena "@Model" 6U) || first_int != Names\arena_bytes_count\intern(arena "@@int" 5U)
+                        head_result := 83
+                    if: Records\value\type_of((cast: (@byte) first_model)) != Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) first_int)) != Types\arena_to_ref_lmx\characters(arena)
+                        head_result := 84
+            Parser\document\close(head_doc)
+            if: head_result != 0
+                return: head_result
+            spaced_source :@char "@ x\n"
+            spaced_doc :@P0Document Parser\arena_source_count\parse(arena spaced_source Memory\text\measure(spaced_source))
+            if: spaced_doc = 0
+                return: 85
+            if: spaced_doc\code != 0 || spaced_doc\root = 0 || length(spaced_doc\root) != 2U || spaced_doc\root\storage = 0
+                head_result := 86
+            else:
+                spaced_slots :@@ (cast: (@@) spaced_doc\root\storage)
+                @KernelLmx:
+                    spaced_at := Names\arena_slot\lookup(arena @spaced_slots[0])
+                    spaced_x := Names\arena_slot\lookup(arena @spaced_slots[1])
+                if: spaced_at = 0 || spaced_x = 0 || spaced_at != Names\arena_bytes_count\intern(arena "@" 1U) || spaced_x != Names\arena_bytes_count\intern(arena "x" 1U)
+                    head_result := 87
+            Parser\document\close(spaced_doc)
+            if: head_result != 0
+                return: head_result
+            square_source :@char "r :@[2]q\n"
+            square_doc :@P0Document Parser\arena_source_count\parse(arena square_source Memory\text\measure(square_source))
+            if: square_doc = 0
+                return: 88
+            if: square_doc\code != 0 || square_doc\root = 0 || length(square_doc\root) != 1U || square_doc\root\storage = 0
+                head_result := 89
+            else:
+                square_slots :@@ (cast: (@@) square_doc\root\storage)
+                square_head :@KernelLmx Names\arena_slot\lookup(arena @square_slots[0])
+                if: square_head = 0 || Records\value\type_of((cast: (@byte) square_head)) != Types\arena_to_ref_lmx\structure(arena)
+                    head_result := 90
+                else:
+                    square_parts :@@ (cast: (@@) square_head\storage)
+                    square_index :size_t 0U
+                    square_found :int 0
+                    while: square_parts != 0 && square_index < length(square_head)
+                        square_piece :@KernelLmx (cast: (@KernelLmx) square_parts[square_index])
+                        if: square_piece != 0 && Records\value\type_of((cast: (@byte) square_piece)) = Types\arena_to_ref_lmx\structure(arena)
+                            square_end :size_t 0U
+                            if: SquareParts\arena_square_end_to_int\view(arena square_piece @square_end) = SquareParts\status\present && square_end = 1U
+                                square_terminal :@@ SquareParts\arena_square_to_ref_slot\terminal(arena square_piece)
+                                if: square_terminal != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena square_terminal) "]q") != 0 && slot_value\at(square_piece 0U) != 0 && literal_slot\is(square_piece 0U "decimal" "int") != 0
+                                    if: ((cast: (@int) slot_value\at(square_piece 0U)))@ = 2
+                                        square_found := 1
+                        square_index := square_index + 1U
+                    if: square_found = 0
+                        head_result := 91
+            Parser\document\close(square_doc)
+            return: head_result
+        # when a declaration of a system TYPE is its record, and when it stays a tree
+        declarations:
+            []@char:
+                record_samples := ["int{ n ( 5 ) }" "int{ n ( - 5 ) }" "int{ n - ( 5 ) }" "int{ v 'a' }" "bool{ t 1 }" "short{ s - 32768 }"]
+                types := ["int" "int" "int" "int" "bool" "short"]
+            numbers :[]int [5, -5, -5, 97, 1, -32768]
+            i :size_t 0U
+            while: i < length(record_samples)
+                if: record_text\is(record_samples[i] types[i] numbers[i]) = 0
+                    Platform\text_code\line(record_samples[i] 50)
+                    return: 50
+                i := i + 1U
+            # no literal value, or not one name and one value
+            []@char:
+                expressions := ["int{ n - - 1 }" "int{ n + 5 }" "int{ n 2 - 5 }" "int{ n ( 5 6 ) }" "int{ n [ 5 ] }"]
+                shapes := ["int{ n 5 6 }" "int{ 5 }" "int{ }" "int{ < @ b > 5 }" "%int{ x }"]
+            # a value that is not exactly one of the TYPE, or a TYPE whose value is not written as a literal
+            []@char:
+                values := ["short{ s 32768 }" "int{ n 0x80000000 }" "float{ f 1.0e39 }" "int{ n 5.5 }" "int{ n \"a\" }" "lmx{ m 0 }" "void{ v }"]
+                addresses := ["@int{ p - 1 }" "@int{ p 1.5 }" "@int{ p x }" "@int{ p @i }" "@int{ p \"ab\" }" "@char{ s L\"ab\" }" "@{ q \"ab\" }"]
+            # an extent that is no integer literal, an element no Array holds, a string of another length or element
+            []@char:
+                extents := ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ 2.0 ] int >{ k }" "< [ ] void >{ z }"]
+                strings := ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }"]
+            # elements that are no admitted literals, too few or many, rows among elements and rows against an extent
+            squares :[]@char ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] @ int >{ s [ \"a\" ] }" "int{ a [ 1 ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }"]
+            if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
+                return: 51
+            # a Frame after a \ ends a path and declares nothing
+            stepped :@KernelLmx text_to_ref_lmx\structure("p \\ int{ x 5 }")
+            if: stepped = 0 || length(stepped) != 3U || Records\value\type_of((cast: (@byte) slot_value\at(stepped 2U))) != Types\arena_to_ref_lmx\structure(arena)
+                return: 63
+            if: string_text\is("@char{ s \"ab\" }" "ab" 2U) = 0 || string_text\is("@char{ s \"\" }" "" 0U) = 0
+                return: 55
+            []int: signed := [1, -2, 3, 4], nothing := [0]
+            if: values_text\are("< [ ] int >{ a [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ ] int >{ z [ 0 ] }", nothing, 1U) = 0
+                return: 56
+            if: values_text\are("< [ 2 ] [ 2 ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ ] [ 2 ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ 1 ] [ 2 ] int >{ c [ [ [ 1 - 2 ] ] [ [ 3 4 ] ] ] }", signed, 4U) = 0
+                return: 57
+            # rows only bound the axes: on one axis they part the stream, and the elements alone are kept
+            rows :[]int [1, -2, 3, 4]
+            if: values_text\are("< [ ] int >{ a [ [ 1 - 2 ] [ 3 4 ] ] }", rows, 4U) = 0 || values_text\are("< [ ] [ ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", rows, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m [ ( 1 - 2 ) ( 3 4 ) ] }", rows, 4U) = 0 || values_text\are("< [ ] int >{ d [ [ [ [ [ [ [ [ [ [ 1 - 2 ] ] ] ] ] ] ] ] ] 3 4 ] }", rows, 4U) = 0
+                return: 64
+            # a group is an Array's initializer as [...] is
+            if: values_text\are("< [ ] int >{ a ( 1 - 2 3 4 ) }", rows, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m ( ( 1 - 2 ) ( 3 4 ) ) }", rows, 4U) = 0
+                return: 69
+            # an all-zero or empty value is a record as the Array without a value is
+            zeros :[]int [0, 0]
+            if: values_text\are("< [ 2 ] int >{ a [ 0 0 ] }", zeros, 2U) = 0 || array_text\is("< [ ] int >{ a [ ] }" 0U) = 0 || array_text\is("< [ ] char >{ s \"\" }" 0U) = 0 || array_text\is("< [ 2 ] char >{ z \"\\0\\0\" }" 2U) = 0
+                return: 65
+            # a floating TYPE takes a number by the C rounding
+            rounded :@byte slot_text\first("float{ f 0.1 }")
+            if: rounded = 0 || Records\value\type_of(rounded) != Literal\arena_spelled\system(arena "float") || (cast: (@float) rounded)@ != (cast: (float) 0.1)
+                return: 66
+            # [...] of character constants is the string it spells
+            spelled :@byte
+            spelled := slot_text\first("< [ ] char >{ s [ 'a' 98 ] }")
+            if: array_text\is("< [ ] char >{ s [ 'a' 98 ] }" 2U) = 0 || Memory\left_right_count\compare((cast: (@KernelLmx) spelled)\storage, "ab", 2U) != 0
+                return: 58
+            # an Array of pointers to characters holds the address of each string's first character
+            names :@byte
+            names := slot_text\first("< [ ] @ char >{ s [ \"ab\" \"c\" ] }")
+            if: names = 0 || length((cast: (@KernelLmx) names)) != 2U
+                return: 67
+            held_names :@@ (cast: (@@) ((cast: (@KernelLmx) names)\storage))
+            @KernelLmx:
+                char_pointer := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+                second := Printer\arena_type_address\string(arena char_pointer (cast: (@byte) held_names[1]))
+            if: second = 0 || length(second) != 1U || Memory\left_right_count\compare(held_names[0], "ab", 3U) != 0
+                return: 68
+            # a graph write into a string pointer stores the address
+            retyped :@KernelLmx text_to_ref_lmx\structure("@char{ s \"ab\" }")
+            @byte:
+                held := (cast: (@byte) slot_value\at(retyped 0U))
+                pointed := slot_text\first("char{ x 'x' }")
+            if: held = 0 || pointed = 0 || Records\arena_value_source\assign(arena held @pointed) != 0
+                return: 59
+            if: Records\value\type_of(held) != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena)) || (cast: (@@) held)@ != pointed
+                return: 60
+            numbered :@ (cast: (@) (cast: (uintptr_t) 4096U))
+            if: Records\arena_value_source\assign(arena held @numbered) != 0 || Records\arena_value_source\assign(arena, (cast: (@byte) retyped), @numbered) = 0
+                return: 61
+            @char:
+                wanted := "structure fields=1\n  frame head=\"@char\" body=structure fields=2\n    atom \"s\"\n    atom \"4096\"\n"
+                shown := GraphDump\arena_structure\print(arena retyped)
+            if: shown = 0 || Memory\text\measure(shown) != Memory\text\measure(wanted) || Memory\left_right_count\compare(shown, wanted, Memory\text\measure(wanted)) != 0
+                return: 62
+            Memory\address\free(shown)
+            # a non-negative integer literal is the address of a pointer
+            if: address_text\is("@{ q 16384 }" 16384ULL) = 0 || address_text\is("@int{ p 0 }" 0ULL) = 0 || address_text\is("@@int{ pp 'a' }" 97ULL) = 0
+                return: 54
+            arrays :[]@char ["< [ 2 ] [ 3 ] int >{ g }" "< [ ] [ 3 ] int >{ h }" "< [ 2 ] char >{ t \"ab\" }" "< [ ] wchar_t >{ w L\"x\" }" "< [ 2 ] @int >{ r }"]
+            elements :[]size_t [6U 0U 2U 1U 2U]
+            i := 0U
+            while: i < length(arrays)
+                if: array_text\is(arrays[i] elements[i]) = 0
+                    Platform\text_code\line(arrays[i] 52)
+                    return: 52
+                i := i + 1U
+            @byte:
+                bare := slot_text\first("@void{ v }")
+                reference := slot_text\first("< @ [ 3 ] int >{ pa }")
+            if: Records\value\type_of(bare) != Types\arena_to_ref_lmx\absent_pointer(arena) || Records\value\type_of(reference) = Records\value\type_of(bare)
+                return: 53
+            return: 0
+        listed:
+            listed :[]@char
+            return: int
+            trees:
+                i :size_t 0U
+                while: i < length(listed)
+                    if: tree_text\is(listed[i]) = 0
+                        Platform\text_code\line(listed[i] 51)
+                        return: 0
+                    i := i + 1U
+                return: 1
+        ---
+        # the fields of a body written as words: ( ) a group, [ ] a square group, < > a composite word or head, H{ } a
+        # Frame, ,, a passed actual; the bodies open are on a stack, which no text nests deeper than its bytes
+        text_body:
+            text :@char
+            body :@P0Body
+            fill:
+                room :size_t (Memory\text\measure(text) + 1U)
+                bodies :@@P0Body (cast: (@@P0Body) Memory\count_size\allocate(room sizeof(@)))
+                @size_t:
+                    openers := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                    sizes := (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                heads :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))
+                bodies[0] := body
+                size_t: depth := 1U, index := 0U
+                while: text[index] != 0
+                    if: text[index] = ' '
+                        index := index + 1U
+                        continue
+                    start :size_t index
+                    while: text[index] != 0 && text[index] != ' '
+                        index := index + 1U
+                    size :size_t (index - start)
+                    char: first := text[start], last := text[start + size - 1U]
+                    if: (size = 1U && (first = '(' || first = '[' || first = '<')) || (last = '{' && first != '>')
+                        bodies[depth] := Parser\document_to_ref_P0Body\body(document)
+                        openers[depth] := start
+                        sizes[depth] := size
+                        heads[depth] := 0
+                        depth := depth + 1U
+                        continue
+                    if: (size = 1U && (first = ')' || first = ']' || first = '}')) || first = '>'
+                        depth := depth - 1U
+                        @P0Body: outer := bodies[depth - 1U], inner := bodies[depth]
+                        if: first = ')'
+                            Parser\document_body_inner\group(document outer inner)
+                        if: first = ']'
+                            Parser\document_body_head_inner\frame(document, outer, Names\arena_bytes_count\intern(arena "[" 1U), inner)
+                        if: first = '}'
+                            head :@KernelLmx heads[depth]
+                            if: head = 0
+                                head := Names\arena_bytes_count\intern(arena, text + openers[depth], sizes[depth] - 1U)
+                            Parser\document_body_head_inner\frame(document outer head inner)
+                        if: first = '>' && size = 1U
+                            Parser\document_body_inner\composite(document outer inner)
+                        if: first = '>' && size = 2U
+                            # >{ : the Structure of the parts is the head of the body that follows
+                            heads[depth] := Parser\document_body_to_ref_lmx\close(document inner)
+                            bodies[depth] := Parser\document_to_ref_P0Body\body(document)
+                            depth := depth + 1U
+                        continue
+                    current :@P0Body bodies[depth - 1U]
+                    if: size = 2U && first = ',' && last = ','
+                        Parser\document_body\skip(document current)
+                        continue
+                    Parser\document_body_text_count\word(document, current, text + start, size)
+                Memory\address\free(bodies)
+                Memory\address\free(openers)
+                Memory\address\free(sizes)
+                Memory\address\free(heads)
+        ---
+        text_to_ref_lmx:
+            text :@char
+            return: @KernelLmx
+            structure:
+                body :@P0Body Parser\document_to_ref_P0Body\body(document)
+                text_body\fill(text body)
+                # as sys\fromLmx reads: the output of the parser, then Builder's value or tree
+                made :@KernelLmx Parser\document_body_to_ref_lmx\close(document body)
+                if: made = 0 || Builder\arena_root\graph(arena made) != 0
+                    return: 0
+                return: made
+        ---
+        # the fields inside the one Frame text writes
+        frame:
+            text :@char
+            return: @KernelLmx
+            inside:
+                whole :@KernelLmx text_to_ref_lmx\structure(text)
+                if: whole = 0 || length(whole) != 1U
+                    return: 0
+                return: (cast: (@KernelLmx) slot_value\at(whole 0U))
+        ---
+        slot_text:
+            text :@char
+            return: @byte
+            first:
+                return: slot_value\at(text_to_ref_lmx\structure(text) 0U)
+        ---
+        slot_value:
+            structure :@KernelLmx
+            position :size_t
+            return: @byte
+            at:
+                slots :@@ (cast: (@@) structure\storage)
+                return: (cast: (@byte) slots[position])
+        ---
+        slot_name:
+            structure :@KernelLmx
+            position :size_t
+            word :@char
+            return: int
+            is:
+                name :@KernelLmx Names\arena_slot\lookup(arena, (cast: (@@) structure\storage) + position)
+                return: name = Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+        ---
+        spelled:
+            spelled :@char
+            return: @KernelLmx
+            system:
+                return: Types\arena_spelling\system(arena, Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled)))
+        ---
+        literal_slot:
+            structure :@KernelLmx
+            position :size_t
+            @char: family target
+            return: int
+            is:
+                type :@KernelLmx Records\value\type_of(slot_value\at(structure position))
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                expected :@KernelLmx Types\arena_to_ref_lmx\decimal(arena)
+                if: Memory\left_right\compare(family "hex") = 0
+                    expected := Types\arena_to_ref_lmx\hex(arena)
+                if: Memory\left_right\compare(family "octal") = 0
+                    expected := Types\arena_to_ref_lmx\octal(arena)
+                if: Memory\left_right\compare(family "quoted") = 0
+                    expected := Types\arena_to_ref_lmx\quoted(arena)
+                return: type_fields\family = expected && (type_fields\target)@ = spelled\system(target) && (Names\arena_slot\lookup(arena, (cast: (@@) structure\storage) + position) = 0) = (expected = Types\arena_to_ref_lmx\quoted(arena))
+        ---
+        atom_slot:
+            structure :@KernelLmx
+            position :size_t
+            word :@char
+            return: int
+            is:
+                return: Records\value\type_of(slot_value\at(structure position)) = Types\arena_to_ref_lmx\name(arena) && slot_name\is(structure position word) != 0
+        ---
+        spelling_slot:
+            structure :@KernelLmx
+            position :size_t
+            word :@char
+            return: int
+            is:
+                value :@byte slot_value\at(structure position)
+                if: Records\value\type_of(value) != Types\arena_to_ref_lmx\literal_spelling(arena)
+                    return: 0
+                held :@@ (cast: (@@) value)
+                characters :@KernelLmx (cast: (@KernelLmx) held@)
+                return: length(characters) = Memory\text\measure(word) && Memory\left_right_count\compare(characters\storage word length(characters)) = 0
+        ---
+        absent_slot:
+            structure :@KernelLmx
+            position :size_t
+            type :@KernelLmx
+            return: int
+            is:
+                return: Records\value\type_of(slot_value\at(structure position)) = Types\arena_item\absent(arena type)
+        ---
+        record_slot:
+            structure :@KernelLmx
+            position :size_t
+            @char: word type
+            number :int
+            return: int
+            is:
+                return: slot_name\is(structure position word) != 0 && value_type\holds(slot_value\at(structure position), type, number) != 0
+        ---
+        # a record of the integer TYPE spelled type holding number
+        value_type:
+            value :@byte
+            type :@char
+            number :int
+            return: int
+            holds:
+                system :@KernelLmx spelled\system(type)
+                if: value = 0 || Records\value\type_of(value) != system
+                    return: 0
+                if: Types\item\bytes(system) = sizeof(short)
+                    return: (cast: (int) (cast: (@short) value)@) = number
+                return: (cast: (@int) value)@ = number
+        ---
+        record_text:
+            @char: text type
+            number :int
+            return: int
+            is:
+                return: value_type\holds(slot_text\first(text) type number)
+        ---
+        address_text:
+            text :@char
+            address :ulonglong
+            return: int
+            is:
+                value :@byte slot_text\first(text)
+                if: value = 0
+                    return: 0
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(value)\storage)
+                return: type_fields\family = Types\arena_to_ref_lmx\pointer(arena) && (cast: (ulonglong) (cast: (@uintptr_t) value)@) = address
+        ---
+        tree_text:
+            text :@char
+            return: int
+            is:
+                value :@byte slot_text\first(text)
+                return: value != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)
+        ---
+        # a string record over @char: the address of its characters, the NUL past them
+        string_text:
+            @char: text characters
+            count :size_t
+            return: int
+            is:
+                value :@byte slot_text\first(text)
+                if: value = 0
+                    return: 0
+                type :@KernelLmx Records\value\type_of(value)
+                if: type != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+                    return: 0
+                first :@@ (cast: (@@) value)
+                array :@KernelLmx Printer\arena_type_address\string(arena type (cast: (@byte) first@))
+                return: array != 0 && length(array) = count && Memory\left_right_count\compare(first@, characters, count + 1U) = 0
+        ---
+        values_text:
+            text :@char
+            expected :[]int
+            count :size_t
+            return: int
+            are:
+                value :@byte slot_text\first(text)
+                if: value = 0
+                    return: 0
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(value)\storage)
+                array :@KernelLmx (cast: (@KernelLmx) value)
+                if: type_fields\family != Types\arena_to_ref_lmx\characters(arena) || length(array) != count
+                    return: 0
+                values :@int (cast: (@int) array\storage)
+                i :size_t 0U
+                while: i < count
+                    if: values[i] != expected[i]
+                        return: 0
+                    i := i + 1U
+                return: 1
+        ---
+        array_text:
+            text :@char
+            elements :size_t
+            return: int
+            is:
+                value :@byte slot_text\first(text)
+                if: value = 0
+                    return: 0
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of(value)\storage)
+                return: type_fields\family = Types\arena_to_ref_lmx\characters(arena) && length((cast: (@KernelLmx) value)) = elements
+        ---
+        named_text:
+            @char: name text
+            return: int
+            matches:
+                whole :@KernelLmx text_to_ref_lmx\structure(text)
+                return: whole != 0 && named_structure\printed(name whole) != 0
+        ---
+        # the section == name of the reference against the print of structure
+        named_structure:
+            name :@char
+            structure :@KernelLmx
+            return: int
+            printed:
+                size_t: size := Memory\text\measure(name), at := 0U
+                while: at + size + 4U <= count
+                    if: (at = 0U || reference[at - 1U] = '\n') && Memory\left_right_count\compare(reference + at, "== ", 3U) = 0 && Memory\left_right_count\compare(reference + at + 3U, name, size) = 0 && reference[at + 3U + size] = '\n'
+                        break
+                    at := at + 1U
+                if: at + size + 4U > count
+                    return: 0
+                size_t: start := at + size + 4U, stop := start
+                while: stop < count && (reference[stop] != '\n' || stop + 3U >= count || Memory\left_right_count\compare(reference + stop + 1U, "== ", 3U) != 0)
+                    stop := stop + 1U
+                if: stop < count
+                    stop := stop + 1U
+                printed :@char GraphDump\arena_structure\print(arena structure)
+                if: printed = 0
+                    return: 0
+                same :int (Memory\text\measure(printed) = stop - start && Memory\left_right_count\compare(printed, reference + start, stop - start) = 0)
+                if: same = 0
+                    Platform\text_code\line(printed 17)
+                Memory\address\free(printed)
+                return: same

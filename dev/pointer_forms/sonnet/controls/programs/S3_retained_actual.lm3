@@ -1,0 +1,13 @@
+# S3_retained_actual: an Array actual given twice to an existing DATA place is copied into it each time: after the second call held[0] is 4
+# Form: inspect(b) then inspect(c)
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing); LMX_semantics #retained-data-frame
+Case:
+    [3]int: held [1 2 3]
+    int: seen 0
+    inspect:
+        data\seen := held[0] + 38
+    run:
+        [3]int: b [0 5 6]
+        [3]int: c [4 5 6]
+        inspect(b)
+        inspect(c)

@@ -1,0 +1,761 @@
+C99Native_archives_kuba_zip:
+    component :[]char "archives:kuba_zip"
+    Types:
+        lmx_archives_kuba_zip_char_const_cff3b202eb:
+            source :[]char "char * const [ ]"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c:
+            source :[]char "int ( * ) ( const char * filename , void * arg )"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_readonly_char_59dff5457b:
+            source :[]char "const char * [ ]"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_readonly_char_7d2a35575a:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_readonly_char_fdbfca21fa:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_archives_kuba_zip_readonly_void_8e87888ee3:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_size_t_2eed2dac93:
+            source :[]char "size_t [ ]"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_size_t_void_arg_uint64_t_offset_readonly_void_da_9b842f1337:
+            source :[]char "size_t ( * ) ( void * arg , uint64_t offset , const void * data , size_t size )"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_struct_zip_t_96678a129e:
+            source :[]char "struct zip_t *"
+            role :[]char "result"
+        lmx_archives_kuba_zip_struct_zip_t_f6244a5338:
+            source :[]char "struct zip_t *"
+            role :[]char "parameter"
+        lmx_archives_kuba_zip_unsigned_long_long_defbd7650f:
+            source :[]char "unsigned long long"
+            role :[]char "result"
+    Entries:
+        capi_8ac385023df4bdf0:
+            symbol :[]char "zip_close"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT void zip_close ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 216
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_cd79a07b71af3108:
+            symbol :[]char "zip_create"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames [ ] , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 699
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_readonly_char_59dff5457b"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_DEFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_51d14c89a1023d41:
+            symbol :[]char "zip_cstream_close"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 686
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_605708a1f79615e9:
+            symbol :[]char "zip_cstream_open"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , char mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 659
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_e02077be556131c7:
+            symbol :[]char "zip_cstream_openwitherror"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int level , char mode , int * errnum )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 678
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_58c22a1bf46c20dd:
+            symbol :[]char "zip_entries_delete"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const entries [ ] , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 526
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_char_const_cff3b202eb"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_DEFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_7310ee83d2f9a8a6:
+            symbol :[]char "zip_entries_deletebyindex"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_t entries [ ] , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 537
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_size_t_2eed2dac93"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_DEFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_cafd60720e1ee524:
+            symbol :[]char "zip_entries_total"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_entries_total ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 514
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_a9d9a36d16d6e7df:
+            symbol :[]char "zip_entry_close"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 287
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_00c60ebb8e58b467:
+            symbol :[]char "zip_entry_comp_size"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT unsigned long long zip_entry_comp_size ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long long"
+            line :size_t 360
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_f38e3feb24123668:
+            symbol :[]char "zip_entry_crc32"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT unsigned int zip_entry_crc32 ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned int"
+            line :size_t 369
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_2beb7545f08ce267:
+            symbol :[]char "zip_entry_dir_offset"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long long"
+            line :size_t 379
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_2c6db1713f7cb10c:
+            symbol :[]char "zip_entry_extract"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_extract ) ( void * arg , uint64_t offset , const void * data , size_t size ) , void * arg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 498
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_size_t_void_arg_uint64_t_offset_readonly_void_da_9b842f1337"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_INFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_a5c7a6280c53f37b:
+            symbol :[]char "zip_entry_fread"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_fread ( struct zip_t * zip , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 485
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_INFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_53802a76bc6d0a84:
+            symbol :[]char "zip_entry_fwrite"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_fwrite ( struct zip_t * zip , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 412
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_DEFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_2e8ec1f70a1f0c9b:
+            symbol :[]char "zip_entry_header_offset"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long long"
+            line :size_t 388
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_a6c3caf17c7afbd3:
+            symbol :[]char "zip_entry_index"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 312
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_912de4f45cdab70e:
+            symbol :[]char "zip_entry_isdir"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_isdir ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 322
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_24fc15f4a09683db:
+            symbol :[]char "zip_entry_issymlink"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 332
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_3b5826a9745bb4f1:
+            symbol :[]char "zip_entry_name"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT const char * zip_entry_name ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 303
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_readonly_char_fdbfca21fa"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_2f6646e260c16e97:
+            symbol :[]char "zip_entry_noallocread"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * buf , size_t bufsize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 453
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_INFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_365c13157eb57695:
+            symbol :[]char "zip_entry_noallocreadwithoffset"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip , size_t offset , size_t size , void * buf )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 472
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_INFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_6b944e7fb95e80e3:
+            symbol :[]char "zip_entry_open"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_open ( struct zip_t * zip , const char * entryname )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 250
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_2395e31527190e2f:
+            symbol :[]char "zip_entry_openbyindex"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_openbyindex ( struct zip_t * zip , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 278
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_b9101252565df1f9:
+            symbol :[]char "zip_entry_opencasesensitive"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const char * entryname )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 264
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_4f17861b68c605b4:
+            symbol :[]char "zip_entry_read"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_entry_read ( struct zip_t * zip , void * * buf , size_t * bufsize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 433
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_INFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_f65ca532064869ff:
+            symbol :[]char "zip_entry_size"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT unsigned long long zip_entry_size ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long long"
+            line :size_t 342
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_229c88073ab9303c:
+            symbol :[]char "zip_entry_uncomp_size"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long long"
+            line :size_t 351
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_7a31ad0555924465:
+            symbol :[]char "zip_entry_write"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , size_t bufsize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 401
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+                item1 :[]char "lmx_archives_kuba_zip_readonly_void_8e87888ee3"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_DEFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_d77a201e748c0329:
+            symbol :[]char "zip_extract"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , int ( * on_extract_entry ) ( const char * filename , void * arg ) , void * arg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 722
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_INFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_530dcb56943e3feb:
+            symbol :[]char "zip_is64"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 226
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_9d75fc1847b88a41:
+            symbol :[]char "zip_offset"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 236
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_04eb4cc70b84b6f0:
+            symbol :[]char "zip_open"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_open ( const char * zipname , int level , char mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 159
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_91cecfc8b91873e3:
+            symbol :[]char "zip_open_with_password"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_open_with_password ( const char * zipname , int level , char mode , const char * password )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 191
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_4c9bd5bcf68436db:
+            symbol :[]char "zip_open_with_password_and_error"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_open_with_password_and_error ( const char * zipname , int level , char mode , const char * password , int * errnum )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 208
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_91d8527519970d95:
+            symbol :[]char "zip_openwitherror"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_openwitherror ( const char * zipname , int level , char mode , int * errnum )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 177
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_852d4628b1e51572:
+            symbol :[]char "zip_stream_close"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 643
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_3e8e7542a5e49038:
+            symbol :[]char "zip_stream_copy"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , size_t * bufsize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 633
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_struct_zip_t_f6244a5338"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_4fa962875eff8aa2:
+            symbol :[]char "zip_stream_extract"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , const char * dir , int ( * on_extract ) ( const char * filename , void * arg ) , void * arg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 563
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+                item1 :[]char "if ZIP_ENABLE_INFLATE"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_6cf5f7a2e65c7a2d:
+            symbol :[]char "zip_stream_open"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t size , int level , char mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 584
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_f55c5dab39ed07d4:
+            symbol :[]char "zip_stream_open_with_password"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * stream , size_t size , int level , char mode , const char * password )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 599
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_954666ac4401e4b1:
+            symbol :[]char "zip_stream_openwitherror"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream , size_t size , int level , char mode , int * errnum )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct zip_t *"
+            line :size_t 619
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_7d2a35575a"
+                item1 :[]char "lmx_archives_kuba_zip_struct_zip_t_96678a129e"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"
+        capi_28d1d364fc475166:
+            symbol :[]char "zip_strerror"
+            header :[]char "kuba_zip/zip.h"
+            signature :[]char "extern ZIP_EXPORT const char * zip_strerror ( int errnum )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 137
+            Aliases:
+                item0 :[]char "lmx_archives_kuba_zip_readonly_char_fdbfca21fa"
+            Conditions:
+                item0 :[]char "ifndef ZIP_H"
+            Targets:
+                item0 :[]char "LMX::kuba_zip"

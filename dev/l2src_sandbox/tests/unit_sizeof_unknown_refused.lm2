@@ -1,0 +1,10 @@
+# sizeof: of an unknown name is refused at translation.
+fn: probe () int
+    size_t: n
+    n: sizeof: unknownName
+    return: 0
+end: probe
+
+probe()
+return
+

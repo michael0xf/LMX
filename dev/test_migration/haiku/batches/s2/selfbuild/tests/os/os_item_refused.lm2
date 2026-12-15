@@ -1,0 +1,20 @@
+# An os branch holds methods and include, define or predef directives only.
+os:
+    win:
+        int: x 3
+        @: os_one_case (
+            return: int
+            os_one:
+                return: 1
+            end: os_one
+        )
+    default:
+        @: os_one_case (
+            return: int
+            os_one:
+                return: 1
+            end: os_one
+        )
+end: os
+send: exit(exit_code: os_one_case\os_one(); stdout: ""; stderr: "")
+return

@@ -1,0 +1,25 @@
+entry	route	expected	phase	executed	entered	operatorCalls	leftSeen	rightSeen	verdict	diagnosis
+single	interp	ok (1, 1, 13, 0)	ok	yes	1	1	13	0	PASS	-
+single	native	ok (1, 1, 13, 0)	ok	yes	1	1	13	0	PASS	-
+single	forced	ok (1, 1, 13, 0)	ok	yes	1	1	13	0	PASS	-
+single_spaced_group	interp	ok (1, 1, 13, 0)	ok	yes	1	1	13	0	PASS	-
+single_spaced_group	native	ok (1, 1, 13, 0)	ok	yes	1	1	13	0	PASS	-
+single_spaced_group	forced	ok (1, 1, 13, 0)	ok	yes	1	1	13	0	PASS	-
+comma	interp	ok (1, 1, 3, 10)	ok	yes	1	1	3	10	PASS	-
+comma	native	ok (1, 1, 3, 10)	ok	yes	1	1	3	10	PASS	-
+comma	forced	ok (1, 1, 3, 10)	ok	yes	1	1	3	10	PASS	-
+adjacent	interp	ok (1, 1, 3, 10)	ok	yes	1	1	3	10	PASS	-
+adjacent	native	ok (1, 1, 3, 10)	ok	yes	1	1	3	10	PASS	-
+adjacent	forced	ok (1, 1, 3, 10)	ok	yes	1	1	3	10	PASS	-
+connected	interp	ok (1, 1, 4, 0)	ok	yes	1	1	4	0	PASS	-
+connected	native	ok (1, 1, 4, 0)	ok	yes	1	1	4	0	PASS	-
+connected	forced	ok (1, 1, 4, 0)	ok	yes	1	1	4	0	PASS	-
+missing_left	interp	rejected (0, 0, 0, 0)	run-2	yes	0	0	0	0	PASS	graph: run answered 2
+missing_left	native	rejected (0, 0, 0, 0)	stop	yes	0	0	0	0	PASS	-
+missing_left	forced	rejected (0, 0, 0, 0)	stop	yes	0	0	0	0	PASS	-
+missing_left_two	interp	rejected (0, 0, 0, 0)	run-2	yes	0	0	0	0	PASS	graph: run answered 2
+missing_left_two	native	rejected (0, 0, 0, 0)	stop	yes	0	0	0	0	PASS	-
+missing_left_two	forced	rejected (0, 0, 0, 0)	stop	yes	0	0	0	0	PASS	-
+missing_right	interp	rejected (0, 0, 0, 0)	run-2	yes	0	0	0	0	PASS	graph: run answered 2
+missing_right	native	rejected (0, 0, 0, 0)	stop	yes	0	0	0	0	PASS	-
+missing_right	forced	rejected (0, 0, 0, 0)	stop	yes	0	0	0	0	PASS	-

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "Every file in immutable reference and vendor trees, compared by bytes and executable mode against current uploaded archive",
+  "trees": [
+    {
+      "tree": "selfbuild",
+      "files": 1939,
+      "bytes": 12137746,
+      "content_manifest_sha256": "61e4ea0dde8dcb5ec55ac8b96425efde28bd1edc77bd2e4cdd53666ff43e1758",
+      "changed_or_missing": []
+    },
+    {
+      "tree": "third_party",
+      "files": 13648,
+      "bytes": 254821872,
+      "content_manifest_sha256": "d32a6cb6c7aed1eb29c196ccda44f5cec1606199982d99a3f354df0bf7efdded",
+      "changed_or_missing": []
+    },
+    {
+      "tree": "docs/c99_archive",
+      "files": 30,
+      "bytes": 5604701,
+      "content_manifest_sha256": "069c747efbde6bd2d87205561fce726c6df242cc1054b8588237c61e30c5aa07",
+      "changed_or_missing": []
+    }
+  ]
+}

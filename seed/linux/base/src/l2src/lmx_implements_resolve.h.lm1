@@ -1,0 +1,73 @@
+predef: "l2src/lmx_scratch.h.lm1"
+
+# Stable records belonging to ONE admission operation, outside its graph.
+# Templates borrow coordinates. Only computed temporary maps own storage.
+struct: LmxImplPreparedView
+    LmxImplEntry: view
+    int: release_map
+    # ORDINAL/LAST uncertainty; never stored with an arena correspondence.
+    @: size_t unknown
+    int: release_unknown
+    @: LmxImplPreparedView next
+end: LmxImplPreparedView
+
+# One pending/seen requirement inside this admission operation only.
+# Borrow original fact identities, never a temporary scope/template address.
+# These are control records in scratch, not graph fields or cached permission.
+struct: LmxImplObligation
+    # 0: receiving; 1: owner root fields; 2: actual Source CALL row.
+    int: kind
+    @: Lmx value
+    @: Lmx req
+    @: Lmx receiving
+    @: Lmx source
+    @: Lmx source_references
+    # Actual CALL jobs borrow the original carrier, never a temporary row.
+    @: Lmx calls
+    size_t: call_at
+    # Root-only field-walk arguments borrow the owner's synchronous call.
+    @: LmxImplEntry pending_views
+    size_t: pending_count
+    int: skip_unused
+    int: interface
+    int: has_uses
+    LmxImplUses: scope
+    @: LmxImplObligation pending_next
+    @: LmxImplObligation seen_next
+end: LmxImplObligation
+
+fnptr: LmxImplReadName (@: void context; @: Lmx owner; size_t: field; @: size_t name; @: int answer) int
+fnptr: LmxImplReadFact (@: void context; @: LmxArena arena; @: Lmx owner; size_t: field; int: interface; @: Lmx references; @: LmxScratch scratch; @: LmxImplContractFact out; @: int answer) int
+struct: LmxImplSourceReader
+    @: void context
+    LmxImplReadName: name
+    LmxImplReadFact: fact
+end: LmxImplSourceReader
+
+prototype:
+    fn: lmx_implements_source_interface (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplSourceReader reader; @: int out_answer) int
+end: prototype
+
+struct: LmxImplResolve
+    @: LmxScratch scratch
+    # Optional borrowed reader of this operation; never persisted in arena entries.
+    @: LmxImplSourceReader source_reader
+    const: @: LmxImplTemplate templates
+    size_t: template_count
+    # Ordinary current data: [count, (required layout, field, pointee model)*].
+    # This is a declared type obligation, never the pointer's current value.
+    @: Lmx references
+    # The CURRENT giving namespace, not the candidate's physical origin.
+    # Its declarations follow the same DFS edges as the receiving contract.
+    @: Lmx source
+    @: Lmx source_references
+    @: LmxImplContract contract
+    # An explicit coordinate-view API supplies positional identity as its
+    # declared default, with pending views as overrides. A source catalog
+    # supplies NO default; unknown source evidence never enables identity.
+    int: identity_default
+    @: LmxImplPreparedView views
+    size_t: count
+    @: LmxImplObligation pending
+    @: LmxImplObligation seen
+end: LmxImplResolve

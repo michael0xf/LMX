@@ -1,0 +1,2241 @@
+# Command line for building, inspecting, translating and running clean graphs.
+predef: "l1src/p0.h.lm1"
+predef: "l1src/parser.lm1"
+predef: "l2src/lmx_arena.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_graph_run.h.lm1"
+predef: "l2src/lmx_source_names.h.lm1"
+predef: "l2src/lmx_graph_copy_owned.h.lm1"
+predef: "l2src/l2_graph_build.h.lm1"
+predef: "l2src/l2_graph_retype.h.lm1"
+predef: "l2src/l2_graph_emit.h.lm1"
+predef: "l1src/libc_abi.lm1"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# ---- The command line of tools/graph_trans.lm2 ---------------------------------------------------------------------
+
+# Is text a count -- digits only, not empty? The last argument of a command that is not one is its ENTRY.
+fn: lm_graph_is_count (const: (char@: text)) int
+    size_t: i 0U
+    if: text = 0 || text[0] = 0
+        return: 0
+    while: text[i] != 0
+        if: text[i] < 48 || text[i] > 57
+            return: 0
+        i := i + 1U
+    ---
+    return: 1
+
+# SOURCES of a command: one path, or several joined by `;`. Several are built into ONE fresh root as a description, in
+# the order written: their texts are joined, each ended by a blank line (a full boundary of the block, step 21.3), and
+# parsed once; a diagnostic of the parser shows as PATH:LINE:COLUMN of the source it falls in. Nothing is executed.
+# Sources of both levels (.lm2 and others) are not built into one root: answer 2.
+fn: lm_graph_build_sources (c.LmxGraph@: g; const: (char@: paths); c.Lmx@@: out) int
+    char@: copy 0
+    char@: joined 0
+    char@@: names 0
+    char@@: texts 0
+    size_t@: sizes 0
+    size_t@: firsts 0
+    c.LmP0Document@: doc 0
+    c.LmP0Diagnostic@: diag 0
+    size_t: n 1U
+    size_t: i 0U
+    size_t: k 0U
+    size_t: total 0U
+    size_t: used 0U
+    size_t: line 1U
+    size_t: len 0U
+    int: level2 0
+    int: other 0
+    int: r 0
+    if: paths = 0 || out = 0
+        return: 2
+    if: c.strchr(paths, 59) = 0
+        return: lm_graph_build_file(g, paths, out)
+    copy := (cast: (char@) c.malloc(c.strlen(paths) + 1U))
+    if: copy = 0
+        return: 1
+    c.strcpy(copy, paths)
+    while: copy[i] != 0
+        n := n + (cast: (size_t) (copy[i] = 59))
+        i := i + 1U
+    ---
+    names := (cast: (char@@) c.calloc(n, sizeof(char@)))
+    texts := (cast: (char@@) c.calloc(n, sizeof(char@)))
+    sizes := (cast: (size_t@) c.calloc(n, sizeof(size_t)))
+    firsts := (cast: (size_t@) c.calloc(n, sizeof(size_t)))
+    if: names = 0 || texts = 0 || sizes = 0 || firsts = 0
+        r := 1
+    if: r = 0
+        names[0] := copy
+        i := 0U
+        k := 1U
+        while: copy[i] != 0
+            if: copy[i] = 59
+                copy[i] := (cast: (char) 0)
+                names[k] := copy + (i + 1U)
+                k := k + 1U
+            i := i + 1U
+        ---
+        i := 0U
+        while: i < n && r = 0
+            len := c.strlen(names[i])
+            if: len >= 4U && c.strcmp(names[i] + (len - 4U), ".lm2") = 0
+                level2 := 1
+            else:
+                other := 1
+            ---
+            texts[i] := lm_graph_groups_read(names[i], @ sizes[i])
+            if: texts[i] = 0
+                c.fprintf(c.stderr, "graph: %s: cannot read or parse\n", names[i])
+                r := 2
+            total := total + sizes[i]
+            i := i + 1U
+        ---
+    if: r = 0 && level2 != 0 && other != 0
+        c.fputs("graph: sources of both levels (.lm2 and others) are not built into one root\n", c.stderr)
+        r := 2
+    if: r = 0
+        joined := (cast: (char@) c.malloc(total + (2U * n) + 1U))
+        if: joined = 0
+            r := 1
+        ---
+    if: r = 0
+        i := 0U
+        while: i < n
+            firsts[i] := line
+            c.memcpy(joined + used, texts[i], sizes[i])
+            used := used + sizes[i]
+            k := 0U
+            while: k < sizes[i]
+                line := line + (cast: (size_t) (texts[i][k] = 10))
+                k := k + 1U
+            ---
+            if: sizes[i] = 0U || texts[i][sizes[i] - 1U] != 10
+                joined[used] := (cast: (char) 10)
+                used := used + 1U
+                line := line + 1U
+            joined[used] := (cast: (char) 10)
+            used := used + 1U
+            line := line + 1U
+            i := i + 1U
+        ---
+        joined[used] := (cast: (char) 0)
+        if: c.lm_p0_parse_bytes(joined, used, @ doc) != 0
+            r := 2
+            if: doc != 0
+                diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+            if: diag != 0
+                i := n - 1U
+                while: i > 0U && firsts[i] > diag\line
+                    i := i - 1U
+                ---
+                c.fprintf(c.stderr, "graph: %s:%zu:%zu: %s\n", names[i], (cast: (size_t) (diag\line)) - firsts[i] + 1U, (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
+            else:
+                c.fputs("graph: the sources cannot be read or parsed\n", c.stderr)
+            ---
+        else:
+            r := lm_graph_build_root(g, doc, level2, out)
+        ---
+    if: doc != 0
+        c.lm_p0_document_destroy(doc)
+    i := 0U
+    while: texts != 0 && i < n
+        c.free((cast: (@) texts[i]))
+        i := i + 1U
+    ---
+    c.free((cast: (@) texts))
+    c.free((cast: (@) names))
+    c.free((cast: (@) sizes))
+    c.free((cast: (@) firsts))
+    c.free((cast: (@) joined))
+    c.free((cast: (@) copy))
+    return: r
+
+# ENTRY of a command: the path of a body (`Case\run`). Every segment is read from the one before it as a call reads the
+# head of a call (lmx_graph_application_head: a written declaration is loaded, the first segment is looked up from the
+# code of the file). A segment after the first must be a member of the Structure before it (its parent is that
+# Structure): the lookup of the head goes outward, a path does not. The body is a Structure, launched as code over its
+# parent as data (lmx_graph_call_data) -- the structural call of the edition: the DATA of an executable Structure C is
+# parent(C) (CORE.md 3.1, L2_L3_CODING_INSTRUCTION.md 4). A callable (fn, sub) is no entry: it has its own data and its
+# own way of call, and a call of it is written in the body of the case. The root is not executed. A segment that is no
+# Structure body, or not a member, answers 3 and says which path; any other answer of the kernel is the answer.
+fn: lm_graph_call_entry (c.LmxGraph@: g; c.Lmx@: file; const: (char@: entry)) int
+    c.Lmx@: scope c.lmx_graph_file_code(g, file)
+    c.Lmx@: parent 0
+    @: target void 0
+    c.Lmx@: probe 0
+    size_t: start 0U
+    size_t: stop 0U
+    size_t: size 0U
+    int: opened 0
+    int: status 0
+    int: first 1
+    if: entry = 0 || scope = 0
+        return: 5
+    size := c.strlen(entry)
+    if: size = 0U
+        return: 5
+    status := c.lmx_graph_space_open(g, scope, @ opened)
+    if: status != 0
+        return: status
+    parent := scope
+    while: start < size && status = 0
+        stop := start
+        while: stop < size && entry[stop] != 92
+            stop := stop + 1U
+        ---
+        status := c.lmx_graph_application_head(g, scope, c.lmx_graph_intern(entry + start, stop - start), 0, @ target, 0)
+        probe := (cast: (c.Lmx@) target)
+        if: status = 0 && c.lmx_graph_method(g, probe) != 0
+            status := 3
+        if: status = 0 && first = 0 && probe\parent != scope
+            status := 3
+        if: status = 8
+            status := 3
+        if: status = 3
+            c.fprintf(c.stderr, "graph: entry %s is not found or is not a Structure body\n", entry)
+        if: status = 0
+            parent := scope
+            scope := probe
+            first := 0
+        start := stop + 1U
+    ---
+    if: status = 0
+        status := c.lmx_graph_compile_levels(g, parent, scope, 0, 0)
+    if: status = 0
+        status := c.lmx_graph_call_data(g, parent, scope, 0)
+    c.lmx_graph_space_close(g, opened)
+    return: status
+
+# `run FILE`: the clean graph of FILE in a fresh arena, printed before and after the kernel's interpreter ran it
+# (GRAPH-BEFORE / GRAPH-AFTER markers). 0, or the interpreter's answer (printed).
+fn: lm_graph_run_file (const: (char@: path); int: runs; const: (char@: entry)) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
+    c.LmxGraph@: g 0
+    c.Lmx@: root 0
+    int: r 0
+    int: count 0
+    if: arena = 0
+        return: 1
+    if: c.lmx_arena_open(arena) != 0
+        c.fputs("graph: cannot open an arena\n", c.stderr)
+        return: 1
+    g := c.lmx_graph_open(arena)
+    if: g = 0
+        return: 1
+    r := lm_graph_build_sources(g, path, @ root)
+    if: r != 0
+        c.fprintf(c.stderr, "graph: build answered %d\n", r)
+        return: r
+    if: c.lmx_graph_dump_marked(g, root, c.stdout, "BEFORE") != 0
+        c.fputs("graph: the graph does not print\n", c.stderr)
+        return: 1
+    while: count < runs && r = 0
+        if: entry = 0
+            r := c.lmx_graph_call(g, root)
+        else:
+            r := lm_graph_call_entry(g, root, entry)
+        ---
+        count := count + 1
+    ---
+    if: r != 0
+        c.fprintf(c.stderr, "graph: run answered %d\n", r)
+    if: c.lmx_graph_dump_marked(g, root, c.stdout, "AFTER") != 0
+        c.fputs("graph: the graph does not print\n", c.stderr)
+        return: 1
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(arena)
+    c.free((cast: (@) arena))
+    return: r
+end: lm_graph_run_file
+
+# `emit FILE OUT.lm1 native|forced`: the clean graph of FILE emitted as the L1 of a program (lm_graph_emit_program).
+fn: lm_graph_emit_file (const: (char@: path); const: (char@: out_path); int: forced; int: check_root; int: runs; const: (char@: entry)) int
+    c.LmxArena@: arena (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
+    c.LmxGraph@: g 0
+    c.Lmx@: root 0
+    int: r 0
+    if: arena = 0
+        return: 1
+    if: c.lmx_arena_open(arena) != 0
+        c.fputs("graph: cannot open an arena\n", c.stderr)
+        return: 1
+    g := c.lmx_graph_open(arena)
+    if: g = 0
+        return: 1
+    r := lm_graph_build_sources(g, path, @ root)
+    if: r != 0
+        c.fprintf(c.stderr, "graph: build answered %d\n", r)
+        return: r
+    r := c.lm_graph_emit_program(g, root, out_path, forced, check_root, runs, entry)
+    if: r != 0
+        c.fprintf(c.stderr, "graph: emit answered %d\n", r)
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(arena)
+    c.free((cast: (@) arena))
+    return: r
+end: lm_graph_emit_file
+
+# `p0 FILE`: the P0 tree of FILE as the parser dumps it (the builder's input, for the record of a slice).  A file that
+# does not parse prints the parser's diagnostic -- its number, line and column, as the P0 tests record them
+# (tests/parser: `P0 parse error N at L:C`) -- and answers 2.
+# The diagnostic of a document P0 refused, as the P0 tests record it (`P0 parse error N at L:C: message`; a document
+# without one: `cannot read or parse`); the document is destroyed. 2.
+fn: lm_graph_p0_report_diagnostic (const: (char@: path); c.LmP0Document@: doc) int
+    c.LmP0Diagnostic@: diag 0
+    if: doc != 0
+        diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+    if: diag != 0
+        c.fprintf(c.stderr, "P0 parse error %d at %zu:%zu: %s\n", (cast: (int) (diag\code)), (cast: (size_t) (diag\line)), (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
+    else:
+        c.fprintf(c.stderr, "graph: %s: cannot read or parse\n", path)
+    if: doc != 0
+        c.lm_p0_document_destroy(doc)
+    return: 2
+
+fn: lm_graph_p0_open (const: (char@: path); c.LmP0Document@@: out_document) int
+    c.LmP0Document@: doc 0
+    out_document[0] := 0
+    if: c.lm_p0_parse_file(path, @ doc) != 0
+        return: lm_graph_p0_report_diagnostic(path, doc)
+    out_document[0] := doc
+    return: 0
+
+# ---- `p0 FILE [lower-types] [flags|nodes]`: the tree with what the ordinary print hides ------------------------------------
+# The ordinary print shows a node's kind, its text and its field count, and a few of its flags as words before the kind.
+# `flags` adds to every line of that print, after the text ` ##`, the flags of the node in [] and the flags of its Frame or
+# trailer in {}; `nodes` adds the position of the node before them: its offset and length in bytes and its line and column
+# (`@12+4 3:5`). Everything before ` ##` is the ordinary line byte for byte, so a case of the parser suite can pin a flag
+# the ordinary print cannot show (the separator after a field, the colon of a Frame, the mark of a postfix) and a position.
+
+# The name of one flag of a node (table 0), of a Frame (1) or of a trailer (2); the bit is 2 to the power index. 0 when the
+# table has no flag at that bit.
+fn: lm_graph_flag_name (int: flagset; int: index) const: char@
+    if: flagset = 0
+        if: index = 0
+            return: "INACTIVE"
+        if: index = 1
+            return: "MIX"
+        if: index = 2
+            return: "SKIP"
+        if: index = 3
+            return: "SEP"
+        if: index = 4
+            return: "DOCUMENT"
+        if: index = 5
+            return: "STRMARK"
+        if: index = 6
+            return: "SQUARE"
+        if: index = 7
+            return: "POSTFIX"
+        if: index = 8
+            return: "SLICE_SEPARATOR"
+        if: index = 9
+            return: "SEMICOLON"
+        ---
+    if: flagset = 1
+        if: index = 0
+            return: "COLON"
+        if: index = 1
+            return: "COMPACT"
+        if: index = 2
+            return: "INLINE"
+        if: index = 3
+            return: "SEPCLOSED"
+        if: index = 4
+            return: "DELIMCLOSED"
+        if: index = 5
+            return: "ASSIGN"
+        if: index = 6
+            return: "SOLE"
+        if: index = 7
+            return: "DEPTH"
+        ---
+    if: flagset = 2
+        if: index = 0
+            return: "CUTTER"
+        if: index = 1
+            return: "COLON"
+        if: index = 2
+            return: "DELIMCLOSED"
+        if: index = 3
+            return: "SOLE"
+        ---
+    return: 0
+
+# ` [A B]` or ` {A B}`: the names of the set bits, an unknown bit as `?` and its value; nothing when no bit is set.
+sub: lm_graph_flags_text (c.FILE@: out; unsigned: flags; int: flagset; int: open; int: close)
+    unsigned: bit 1U
+    int: index 0
+    int: first 1
+    char@: name 0
+    if: flags = 0U
+        return
+    c.fputc(32, out)
+    c.fputc(open, out)
+    while: index < 32
+        if: (flags & bit) != 0U
+            if: first = 0
+                c.fputc(32, out)
+            name := (cast: (char@) lm_graph_flag_name(flagset, index))
+            if: name != 0
+                c.fputs(name, out)
+            else:
+                c.fprintf(out, "?%u", bit)
+            ---
+            first := 0
+        bit := bit * 2U
+        index := index + 1
+    ---
+    c.fputc(close, out)
+return
+
+# The tail of a line of the print: ` ##` and, by mode, the position and the flags. mode 1 is `flags`, 2 is `nodes`.
+sub: lm_graph_nodes_tail (c.FILE@: out; c.LmP0Node@: item; unsigned: own; int: flagset; int: mode)
+    c.fputs(" ##", out)
+    if: mode = 2 && item != 0
+        c.fprintf(out, " @%zu+%zu %zu:%zu", (cast: (size_t) item\span\offset), (cast: (size_t) item\span\length), (cast: (size_t) item\span\line), (cast: (size_t) item\span\column))
+    if: item != 0
+        lm_graph_flags_text(out, (cast: (unsigned) item\flags), 0, 91, 93)
+    lm_graph_flags_text(out, own, flagset, 123, 125)
+    c.fputc(10, out)
+return
+
+sub: lm_graph_nodes_indent (c.FILE@: out; size_t: indent)
+    size_t: i 0U
+    while: i < indent
+        c.fputs("  ", out)
+        i := i + 1U
+    ---
+return
+
+sub: lm_graph_nodes_text (c.FILE@: out; c.LmP0Text@: text)
+    c.fputc(34, out)
+    if: text != 0
+        c.fwrite((cast: (@) text\data), 1U, (cast: (size_t) text\length), out)
+    c.fputc(34, out)
+return
+
+# The words the ordinary print puts before the kind of a node.
+sub: lm_graph_nodes_prefix (c.FILE@: out; c.LmP0Node@: item)
+    if: (item\flags & c.LM_P0_NODE_INACTIVE) != 0U
+        c.fputs("Inactive ", out)
+    if: (item\flags & c.LM_P0_NODE_MIX) != 0U
+        c.fputs("MIX ", out)
+        if: (item\flags & c.LM_P0_NODE_STRING_MARK) != 0U
+            c.fprintf(out, "at %zu ", (cast: (size_t) item\atom_char))
+        ---
+    if: (item\flags & c.LM_P0_NODE_POSITIONAL_SKIP) != 0U
+        c.fputs("PositionalSkip ", out)
+    if: (item\flags & c.LM_P0_NODE_SQUARE) != 0U
+        c.fputs("Square ", out)
+    if: (item\flags & c.LM_P0_NODE_POSTFIX) != 0U
+        c.fputs("Postfix ", out)
+    if: (item\flags & c.LM_P0_NODE_SLICE_SEPARATOR) != 0U
+        c.fputs("SliceSeparator ", out)
+    ---
+return
+
+sub: lm_graph_nodes_structure (c.FILE@: out; c.LmP0Structure@: structure; size_t: indent; int: mode)
+    c.LmP0Field@: field 0
+    if: structure != 0
+        field := (cast: (c.LmP0Field@) structure\first_field)
+    while: field != 0
+        lm_graph_nodes_node(out, (cast: (c.LmP0Node@) field\value), indent, mode)
+        field := (cast: (c.LmP0Field@) field\next)
+    ---
+return
+
+sub: lm_graph_nodes_trailer (c.FILE@: out; c.LmP0Trailer@: trailer; size_t: indent; int: mode)
+    if: trailer = 0
+        return
+    lm_graph_nodes_indent(out, indent)
+    if: (trailer\flags & c.LM_P0_TRAILER_TAIL_CUTTER) != 0U
+        c.fputs("Tail cutter trailer spelling=", out)
+    else:
+        c.fputs("Trailer spelling=", out)
+    ---
+    lm_graph_nodes_text(out, (cast: (c.LmP0Text@) trailer\spelling))
+    c.fprintf(out, " fields=%zu", (cast: (size_t) trailer\body\field_count))
+    lm_graph_nodes_tail(out, 0, (cast: (unsigned) trailer\flags), 2, mode)
+    lm_graph_nodes_structure(out, (cast: (c.LmP0Structure@) trailer\body), indent + 1U, mode)
+return
+
+# One node, its fields and its trailer, in the order of the ordinary print: the line, the fields, the trailer.
+sub: lm_graph_nodes_node (c.FILE@: out; c.LmP0Node@: item; size_t: indent; int: mode)
+    c.LmP0Frame@: frame 0
+    c.LmP0Structure@: structure 0
+    if: item = 0
+        return
+    lm_graph_nodes_indent(out, indent)
+    lm_graph_nodes_prefix(out, item)
+    if: item\kind = c.LM_P0_NODE_STRUCTURE
+        structure := (cast: (c.LmP0Structure@) item\as\structure)
+        c.fprintf(out, "%s fields=%zu", c.lm_p0_node_kind_class_name((cast: (c.LmP0NodeKind) item\kind)), (cast: (size_t) structure\field_count))
+        lm_graph_nodes_tail(out, item, 0U, 0, mode)
+        lm_graph_nodes_structure(out, structure, indent + 1U, mode)
+        lm_graph_nodes_trailer(out, (cast: (c.LmP0Trailer@) structure\trailer), indent + 1U, mode)
+        return
+    if: item\kind = c.LM_P0_NODE_FRAME
+        frame := (cast: (c.LmP0Frame@) item\as\frame)
+        c.fprintf(out, "%s head=", c.lm_p0_node_kind_class_name((cast: (c.LmP0NodeKind) item\kind)))
+        lm_graph_nodes_text(out, (cast: (c.LmP0Text@) frame\head))
+        c.fprintf(out, " body=%s fields=%zu", c.lm_p0_node_kind_class_name(c.LM_P0_NODE_STRUCTURE), (cast: (size_t) frame\body\field_count))
+        lm_graph_nodes_tail(out, item, (cast: (unsigned) frame\flags), 1, mode)
+        lm_graph_nodes_structure(out, (cast: (c.LmP0Structure@) frame\body), indent + 1U, mode)
+        lm_graph_nodes_trailer(out, (cast: (c.LmP0Trailer@) frame\trailer), indent + 1U, mode)
+        return
+    if: item\kind = c.LM_P0_NODE_ATOM || item\kind = c.LM_P0_NODE_DISABLED
+        c.fprintf(out, "%s ", c.lm_p0_node_kind_class_name((cast: (c.LmP0NodeKind) item\kind)))
+        lm_graph_nodes_text(out, (cast: (c.LmP0Text@) item\as\atom))
+        lm_graph_nodes_tail(out, item, 0U, 0, mode)
+        if: item\kind = c.LM_P0_NODE_ATOM
+            lm_graph_nodes_structure(out, (cast: (c.LmP0Structure@) item\marks), indent + 1U, mode)
+        return
+    c.fprintf(out, "%s kind=%zu", c.lm_p0_node_kind_class_name((cast: (c.LmP0NodeKind) item\kind)), (cast: (size_t) item\kind))
+    lm_graph_nodes_tail(out, item, 0U, 0, mode)
+return
+
+# `p0 FILE [lower-types] [flags|nodes|boundaries|bounds]`: the tree of a file, read by P0 (and, with lower-types, lowered
+# by the pass of the typed notation). Without flags and nodes the print is the parser's own, byte for byte.
+# The P0 dump printed whole, by length: byte 0 inside an atom is data (D-103) -- the C-string print
+# cut the dump at the first 0. The struct comes whole from p0_parser (lm_p0_dump_alloc_struct) and
+# the print goes through fwrite by the dump length.
+sub: lm_graph_p0_print_dump (c.LmP0Document@: doc)
+    c.LmP0Dump@: dump 0
+    if: doc = 0
+        return
+    dump := c.lm_p0_dump_alloc_struct(doc)
+    if: dump = 0
+        return
+    if: dump\failed = 0
+        c.fwrite((cast: (@) dump\data), 1U, (cast: (size_t) dump\length), c.stdout)
+    c.lm_p0_dump_free_struct(dump)
+end: lm_graph_p0_print_dump
+
+fn: lm_graph_p0_file (const: (char@: path); int: lowered; int: mode) int
+    c.LmP0Document@: doc 0
+    c.LmP0Diagnostic@: diag 0
+    c.LmP0BoundaryProbe@: probe 0
+    int: status 0
+    # `boundaries` and `bounds` read the file with the observation of its bounded forms on (lm_p0_probe_* in
+    # p0_parser.lm2); the probe belongs to this command, not to the document.
+    if: mode >= 3
+        probe := (cast: (c.LmP0BoundaryProbe@) c.lm_own_new_zero(c.sizeof(c.LmP0BoundaryProbe)))
+        if: probe = 0
+            c.fputs("graph_trans: out of memory for the observation of the bounded forms\n", c.stderr)
+            return: 2
+        if: c.lm_p0_parse_file_observed(path, probe, @ doc) != 0
+            status := lm_graph_p0_report_diagnostic(path, doc)
+            c.lm_own_delete(probe, 0)
+            return: status
+        if: mode = 3
+            lm_graph_p0_boundaries(c.stdout, doc)
+        else:
+            status := lm_graph_p0_bounds(c.stdout, doc)
+        c.lm_own_delete(probe\rows, 0)
+        c.lm_own_delete(probe, 0)
+        c.lm_p0_document_destroy(doc)
+        return: status
+    if: lm_graph_p0_open(path, @ doc) != 0
+        return: 2
+    if: lowered != 0 && c.lm_p0_lower_types(doc) != 0
+        diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+        if: diag != 0
+            c.fprintf(c.stderr, "P0 parse error %d at %zu:%zu: %s\n", (cast: (int) (diag\code)), (cast: (size_t) (diag\line)), (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
+        c.lm_p0_document_destroy(doc)
+        return: 2
+    if: mode != 0
+        lm_graph_nodes_node(c.stdout, (cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), 0U, mode)
+        c.lm_p0_document_destroy(doc)
+        return: 0
+    lm_graph_p0_print_dump(doc)
+    c.lm_p0_document_destroy(doc)
+return: 0
+
+# ---- `p0 FILE boundaries|bounds`: the observation of the bounded forms of a parse ------------------------------------------------------
+# The rows come from the parser (lm_p0_probe_* in p0_parser.lm2): one for each round or square form the loop of fields,
+# a nested document or an atom really entered, and one for each Mix mark, with the offsets in the bytes of the source.
+# `boundaries` prints them. `bounds` checks them against the bytes of the source and against the tree, which is the
+# receipt of the criterion that a nested area returns to its owner the position after its own delimiter.
+
+fn: lm_graph_bounds_kind_name (int: kind) const: char@
+    if: kind = 1
+        return: "ROUND"
+    if: kind = 2
+        return: "SQUARE"
+    return: "MIX"
+
+fn: lm_graph_bounds_route_name (int: route) const: char@
+    if: route = 1
+        return: "LOOP"
+    if: route = 2
+        return: "DOCUMENT"
+    if: route = 3
+        return: "ATOM"
+    if: route = 4
+        return: "DESIGNATOR"
+    if: route = 5
+        return: "STRING"
+    return: "NONE"
+
+fn: lm_graph_bounds_how_name (int: how) const: char@
+    if: how = 2
+        return: "RETURNED"
+    return: "PRE_SCAN"
+
+# One line per row: the kind of the form, how its body was read, how its owner got its closing delimiter, and the
+# offsets in the bytes of the source: the opening delimiter, the closing one, the position the owner continued from,
+# the token the owner kept, and for a leading Mix mark the item it continues in ((size_t) -1: none).
+sub: lm_graph_p0_boundaries (c.FILE@: out; c.LmP0Document@: doc)
+    c.LmP0BoundaryProbe@: probe 0
+    c.LmP0BoundaryRow: row
+    size_t: i 0U
+    probe := doc\probe
+    if: probe = 0
+        c.fputs("BOUNDARIES none\n", out)
+        return
+    while: i < probe\count
+        row := probe\rows[i]
+        c.fprintf(out, "%s %s %s %zu %zu %zu %zu %zu\n", lm_graph_bounds_kind_name(row\kind), lm_graph_bounds_route_name(row\route), lm_graph_bounds_how_name(row\how), (cast: (size_t) row\open_at), (cast: (size_t) row\close_at), (cast: (size_t) row\next_at), (cast: (size_t) row\token_at), (cast: (size_t) row\anchor_at))
+        i := i + 1U
+    ---
+    c.fprintf(out, "BOUNDARIES rows %zu\n", (cast: (size_t) probe\count))
+return
+
+# One line that is the spelling of a trailer: `end`, `return`, `until`, or `end:` with the name of its target. A trailer
+# is no node: its spelling is a copy in the document, so the tree keeps no offset for it, and its target is no node
+# either. The line is the bytes from start to stop, without its line break.
+fn: lm_graph_bounds_trailer_line (const: (char@: source); size_t: start; size_t: stop) int
+    size_t: last 0U
+    size_t: i 0U
+    last := stop
+    while: last > start && (source[(last - 1U)] = 32 || source[(last - 1U)] = 9 || source[(last - 1U)] = 13)
+        last := (last - 1U)
+    ---
+    if: last = start
+        return: 0
+    if: last = (start + 6U) && c.strncmp((source + start), "return", 6U) = 0
+        return: 1
+    if: last = (start + 5U) && c.strncmp((source + start), "until", 5U) = 0
+        return: 1
+    if: last = (start + 3U) && c.strncmp((source + start), "end", 3U) = 0
+        return: 1
+    # `end:` and the name of the target: word bytes to the end of the line
+    if: last < (start + 5U) || c.strncmp((source + start), "end:", 4U) != 0
+        return: 0
+    i := (start + 4U)
+    while: i < last && (source[i] = 32 || source[i] = 9)
+        i := (i + 1U)
+    if: i = last
+        return: 1
+    while: i < last
+        if: lm_graph_bounds_word_byte(source[i]) = 0
+            return: 0
+        i := (i + 1U)
+    ---
+    return: 1
+
+# A byte of a name: a letter, a digit, the underscore, the backslash of a path, the dot of a path, a backquote.
+fn: lm_graph_bounds_word_byte (char: value) int
+    if: value >= 'a' && value <= 'z'
+        return: 1
+    if: value >= 'A' && value <= 'Z'
+        return: 1
+    if: value >= '0' && value <= '9'
+        return: 1
+    return: (cast: (int) (value = 95 || value = 92 || value = 46 || value = 96))
+end: lm_graph_bounds_word_byte
+
+# The bytes from start to stop are what may stand between the position an owner continued from and the next thing the
+# tree begins there: spaces, tabs, line breaks, comment lines, a field separator, the dot of a dotted level, a fence
+# line of dashes, equals signs or stars, the line of a trailer -- and a bracket or a brace that is the delimiter of
+# an observed form.
+fn: lm_graph_bounds_trivia (const: (char@: source); size_t: byte_count; size_t: start; size_t: stop; c.LmP0BoundaryProbe@: probe) int
+    c.LmP0BoundaryRow: row
+    size_t: i 0U
+    size_t: j 0U
+    int: found 0
+    i := start
+    while: i < stop
+        if: source[i] = 32 || source[i] = 9 || source[i] = 13 || source[i] = 10 || source[i] = 44 || source[i] = 59
+            i := i + 1U
+            continue
+        if: source[i] = 35
+            while: i < stop && c.lm_p0_is_line_break(source[i]) = 0
+                i := i + 1U
+            continue
+        if: source[i] = 46
+            # the dot of a dotted level stands before a space or the end of its line
+            if: (i + 1U) >= stop || source[(i + 1U)] = 32 || source[(i + 1U)] = 9 || c.lm_p0_is_line_break(source[(i + 1U)]) != 0
+                i := i + 1U
+                continue
+            return: 0
+        if: source[i] = 45 || source[i] = 61 || source[i] = 42
+            # a fence line: the same sign, then spaces, then the end of the line
+            j := i
+            while: j < stop && source[j] = source[i]
+                j := j + 1U
+            while: j < stop && (source[j] = 32 || source[j] = 9 || source[j] = 13)
+                j := j + 1U
+            if: j >= stop || c.lm_p0_is_line_break(source[j]) != 0
+                i := j
+                continue
+            return: 0
+        if: source[i] = 40 || source[i] = 41 || source[i] = 91 || source[i] = 93 || source[i] = 123 || source[i] = 125
+            found := 0
+            j := 0U
+            while: j < probe\count
+                row := probe\rows[j]
+                if: row\open_at = i || row\close_at = i
+                    found := 1
+                j := j + 1U
+            if: found = 0
+                return: 0
+            i := i + 1U
+            continue
+        if: source[i] = 'e' || source[i] = 'r' || source[i] = 'u'
+            # the line of a trailer: the gap ends inside it at the latest (its target is the next thing of the tree)
+            j := i
+            while: j < byte_count && c.lm_p0_is_line_break(source[j]) = 0
+                j := j + 1U
+            if: stop <= j && lm_graph_bounds_trailer_line(source, i, j) != 0
+                i := stop
+                continue
+            return: 0
+        ---
+        return: 0
+    ---
+    return: 1
+
+# Does a line break stand in the bytes from start to stop?
+fn: lm_graph_bounds_has_break (const: (char@: source); size_t: start; size_t: stop) int
+    size_t: i 0U
+    i := start
+    while: i < stop
+        if: c.lm_p0_is_line_break(source[i]) != 0
+            return: 1
+        i := i + 1U
+    ---
+    return: 0
+
+# Are the bytes from start to stop spaces and tabs only?
+fn: lm_graph_bounds_only_spaces (const: (char@: source); size_t: start; size_t: stop) int
+    size_t: i 0U
+    i := start
+    while: i < stop
+        if: source[i] != 32 && source[i] != 9
+            return: 0
+        i := i + 1U
+    ---
+    return: 1
+
+# The smaller of two offsets of the source; (size_t) -1 (none) loses against any offset, and against another none.
+fn: lm_graph_bounds_least (size_t: a; size_t: b) size_t
+    if: a = (cast: (size_t) -1)
+        return: b
+    if: b = (cast: (size_t) -1)
+        return: a
+    if: b < a
+        return: b
+    return: a
+
+# The smallest offset, not before limit, at which the tree under this node begins something: the node itself, a node
+# under it, or the spelling of a trailer. (size_t) -1 when there is none. It is found by walking the tree (the receipt
+# is a command of the tool, not a path of a build), so nothing is kept beside the tree.
+fn: lm_graph_bounds_first_node (c.LmP0Node@: item; c.LmP0Document@: doc; size_t: limit) size_t
+    c.LmP0Frame@: frame 0
+    size_t: best 0U
+    size_t: found 0U
+    best := (cast: (size_t) -1)
+    if: item = 0
+        return: best
+    found := best
+    if: item\kind = c.LM_P0_NODE_FRAME
+        frame := (cast: (c.LmP0Frame@) item\as\frame)
+        # A position inside the head of a Frame lies inside one token (an index, a counted group or a prefix square
+        # of the head): the owner of the form goes on right there, and nothing of the tree begins before the body.
+        if: (cast: (size_t) item\span\offset) < limit && limit < ((cast: (size_t) item\span\offset) + (cast: (size_t) frame\head\length))
+            return: limit
+        ---
+    if: (cast: (size_t) item\span\offset) >= limit
+        best := (cast: (size_t) item\span\offset)
+    if: item\kind = c.LM_P0_NODE_STRUCTURE
+        found := lm_graph_bounds_first_structure((cast: (c.LmP0Structure@) item\as\structure), doc, limit)
+    if: item\kind = c.LM_P0_NODE_FRAME
+        frame := (cast: (c.LmP0Frame@) item\as\frame)
+        found := lm_graph_bounds_first_structure((cast: (c.LmP0Structure@) frame\body), doc, limit)
+        found := lm_graph_bounds_least(found, lm_graph_bounds_first_trailer((cast: (c.LmP0Trailer@) frame\trailer), doc, limit))
+    if: item\kind = c.LM_P0_NODE_ATOM
+        found := lm_graph_bounds_first_structure((cast: (c.LmP0Structure@) item\marks), doc, limit)
+    return: lm_graph_bounds_least(best, found)
+
+fn: lm_graph_bounds_first_structure (c.LmP0Structure@: structure; c.LmP0Document@: doc; size_t: limit) size_t
+    c.LmP0Field@: field 0
+    size_t: best 0U
+    size_t: found 0U
+    best := (cast: (size_t) -1)
+    if: structure = 0
+        return: best
+    field := (cast: (c.LmP0Field@) structure\first_field)
+    while: field != 0
+        found := lm_graph_bounds_first_node((cast: (c.LmP0Node@) field\value), doc, limit)
+        best := lm_graph_bounds_least(best, found)
+        field := (cast: (c.LmP0Field@) field\next)
+    found := lm_graph_bounds_first_trailer((cast: (c.LmP0Trailer@) structure\trailer), doc, limit)
+    return: lm_graph_bounds_least(best, found)
+
+# The same for a trailer: the offset of its spelling, when the spelling lies in the source of the document, and what
+# its body begins.
+fn: lm_graph_bounds_first_trailer (c.LmP0Trailer@: trailer; c.LmP0Document@: doc; size_t: limit) size_t
+    c.LmP0Text@: spelling 0
+    size_t: at 0U
+    size_t: best 0U
+    best := (cast: (size_t) -1)
+    if: trailer = 0
+        return: best
+    spelling := (cast: (c.LmP0Text@) trailer\spelling)
+    if: spelling != 0 && spelling\data != 0 && spelling\length != 0U
+        if: c.lm_p0_pointer_source_offset(doc, (cast: (char@) spelling\data), @ at) != 0
+            if: at >= limit && at < doc\source_length
+                best := at
+            ---
+        ---
+    ---
+    return: lm_graph_bounds_least(best, lm_graph_bounds_first_structure((cast: (c.LmP0Structure@) trailer\body), doc, limit))
+
+# The depth Frame of a form `.(E)op` whose row lies in the observation: the node of the tree that is a Frame with the
+# depth flag and whose span runs from the dot at dot_at to the continuation at next_at. The tree is walked in its
+# order -- the fields of a Structure, the body of a Frame, the marks of an atom -- as lm_graph_bounds_first_node
+# walks it. 0 when the tree holds no such Frame.
+fn: lm_graph_bounds_depth_node (c.LmP0Node@: item; size_t: dot_at; size_t: next_at) c.LmP0Node@
+    c.LmP0Frame@: frame 0
+    if: item = 0
+        return: 0
+    if: item\kind = c.LM_P0_NODE_FRAME
+        frame := (cast: (c.LmP0Frame@) item\as\frame)
+        if: ((frame\flags & c.LM_P0_FRAME_DEPTH) != 0U) && ((cast: (size_t) item\span\offset) = dot_at) && (((cast: (size_t) item\span\offset) + (cast: (size_t) item\span\length)) = next_at)
+            return: item
+        return: lm_graph_bounds_depth_structure((cast: (c.LmP0Structure@) frame\body), dot_at, next_at)
+    if: item\kind = c.LM_P0_NODE_STRUCTURE
+        return: lm_graph_bounds_depth_structure((cast: (c.LmP0Structure@) item\as\structure), dot_at, next_at)
+    if: item\kind = c.LM_P0_NODE_ATOM
+        return: lm_graph_bounds_depth_structure((cast: (c.LmP0Structure@) item\marks), dot_at, next_at)
+    return: 0
+
+fn: lm_graph_bounds_depth_structure (c.LmP0Structure@: structure; size_t: dot_at; size_t: next_at) c.LmP0Node@
+    c.LmP0Field@: field 0
+    c.LmP0Node@: found 0
+    if: structure = 0
+        return: 0
+    field := (cast: (c.LmP0Field@) structure\first_field)
+    while: field != 0
+        found := lm_graph_bounds_depth_node((cast: (c.LmP0Node@) field\value), dot_at, next_at)
+        if: found != 0
+            return: found
+        field := (cast: (c.LmP0Field@) field\next)
+    return: 0
+
+# `p0 FILE bounds`: the observation of a parse checked against the bytes of its source and against its tree. For every
+# row: the source has the opening delimiter of its kind at open_at and its closing one at close_at; its owner resumed
+# right after that delimiter (after the designator, for a depth form; at the anchor of its item, for a leading Mix
+# mark); between the position the owner continued from and the next thing the tree begins there is nothing but
+# layout; and the forms lie one inside another. The forms met are counted: nested, empty and written on several lines.
+# 0 when every row stands; 2 when one does not, each one printed as a FAIL line.
+fn: lm_graph_p0_bounds (c.FILE@: out; c.LmP0Document@: doc) int
+    const: (char@: source)
+    size_t: byte_count 0U
+    c.LmP0BoundaryProbe@: probe 0
+    c.LmP0BoundaryRow: row
+    c.LmP0BoundaryRow: other
+    size_t: i 0U
+    size_t: j 0U
+    size_t: first 0U
+    size_t: found 0U
+    size_t: fails 0U
+    size_t: nested 0U
+    size_t: empty 0U
+    size_t: multiline 0U
+    size_t: mix 0U
+    int: inside 0
+    c.LmP0Node@: depth 0
+    c.LmP0Frame@: frame 0
+    size_t: written 0U
+    int: head_ok 0
+    char: opener
+    char: closer
+    source := doc\source
+    byte_count := doc\source_length
+    probe := doc\probe
+    if: probe = 0
+        c.fputs("BOUNDS no observation\n", out)
+        return: 2
+    if: probe\failed != 0
+        c.fputs("BOUNDS the observation ran out of memory\n", out)
+        return: 2
+    while: i < probe\count
+        row := probe\rows[i]
+        opener := '{'
+        closer := '}'
+        if: row\kind = 1
+            opener := '('
+            closer := ')'
+        if: row\kind = 2
+            opener := '['
+            closer := ']'
+        if: row\kind = 3
+            mix := (mix + 1U)
+        if: row\open_at >= byte_count || source[row\open_at] != opener
+            c.fprintf(out, "FAIL row %zu: the source has no opening delimiter of its kind at %zu\n", i, (cast: (size_t) row\open_at))
+            fails := (fails + 1U)
+        if: row\close_at >= byte_count || row\close_at <= row\open_at || source[row\close_at] != closer
+            c.fprintf(out, "FAIL row %zu: the source has no closing delimiter of its kind at %zu\n", i, (cast: (size_t) row\close_at))
+            fails := (fails + 1U)
+        if: row\next_at = (cast: (size_t) -1)
+            c.fprintf(out, "FAIL row %zu: the owner never resumed\n", i)
+            fails := (fails + 1U)
+        else:
+            if: row\next_at <= row\close_at || row\next_at > byte_count
+                c.fprintf(out, "FAIL row %zu: the owner resumed at %zu\n", i, (cast: (size_t) row\next_at))
+                fails := (fails + 1U)
+            if: row\route != 4 && row\next_at != (row\close_at + 1U)
+                c.fprintf(out, "FAIL row %zu: the owner resumed at %zu, not after its delimiter at %zu\n", i, (cast: (size_t) row\next_at), (cast: (size_t) row\close_at))
+                fails := (fails + 1U)
+            if: row\route = 4
+                # The depth modifier `.(E)op`: the form opens with a dot and a parenthesis; the designator stands between
+                # the closing parenthesis and the continuation and is not empty; the token is its last byte; the tree
+                # holds the depth Frame whose span runs from the dot to the continuation, and its raw head is the
+                # designator as written -- or the canonical `:=` that the reader keeps for a written `:`. An exact name in
+                # the designator may hold spaces and brackets: the common parser read it (lm_p0_depth_designator), and its
+                # bytes are not walked a second time here.
+                if: row\open_at = 0U || source[(row\open_at - 1U)] != 46
+                    c.fprintf(out, "FAIL row %zu: no dot opens the depth form before its parenthesis at %zu\n", i, (cast: (size_t) row\open_at))
+                    fails := (fails + 1U)
+                if: row\next_at <= (row\close_at + 1U) || row\next_at > byte_count
+                    c.fprintf(out, "FAIL row %zu: the designator of the depth form is empty or runs past the source\n", i)
+                    fails := (fails + 1U)
+                else:
+                    if: row\token_at != (row\next_at - 1U)
+                        c.fprintf(out, "FAIL row %zu: the token of the depth form is %zu, not the last byte of its designator\n", i, (cast: (size_t) row\token_at))
+                        fails := (fails + 1U)
+                    depth := lm_graph_bounds_depth_node((cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), (cast: (size_t) (row\open_at - 1U)), (cast: (size_t) row\next_at))
+                    if: depth = 0
+                        c.fprintf(out, "FAIL row %zu: the tree holds no depth Frame from the dot at %zu to the continuation at %zu\n", i, (cast: (size_t) (row\open_at - 1U)), (cast: (size_t) row\next_at))
+                        fails := (fails + 1U)
+                    else:
+                        frame := (cast: (c.LmP0Frame@) depth\as\frame)
+                        written := (row\next_at - (row\close_at + 1U))
+                        head_ok := 0
+                        if: (cast: (size_t) frame\head\length) = written && c.strncmp((cast: (const: char@) frame\head\data), (source + (row\close_at + 1U)), (cast: (size_t) written)) = 0
+                            head_ok := 1
+                        if: (cast: (size_t) frame\head\length) = 2U && written = 1U && source[(row\close_at + 1U)] = 58 && c.strncmp((cast: (const: char@) frame\head\data), ":=", 2U) = 0
+                            head_ok := 1
+                        if: head_ok = 0
+                            c.fprintf(out, "FAIL row %zu: the head of the depth Frame differs from the designator written from %zu to %zu\n", i, (cast: (size_t) (row\close_at + 1U)), (cast: (size_t) row\next_at))
+                            fails := (fails + 1U)
+                        ---
+                    ---
+                ---
+                ---
+            if: row\anchor_at != (cast: (size_t) -1)
+                if: row\anchor_at < row\next_at || row\anchor_at > byte_count || lm_graph_bounds_only_spaces(source, row\next_at, row\anchor_at) = 0
+                    c.fprintf(out, "FAIL row %zu: the item of the Mix mark does not continue at %zu\n", i, (cast: (size_t) row\anchor_at))
+                    fails := (fails + 1U)
+        ---
+        if: row\kind != 3
+            if: lm_graph_bounds_has_break(source, (row\open_at + 1U), row\close_at) != 0
+                multiline := (multiline + 1U)
+            if: lm_graph_bounds_trivia(source, byte_count, (row\open_at + 1U), row\close_at, probe) != 0
+                empty := (empty + 1U)
+            inside := 0
+            j := 0U
+            while: j < probe\count
+                other := probe\rows[j]
+                if: other\open_at < row\open_at && row\close_at < other\close_at
+                    inside := 1
+                if: j > i && ((other\open_at < row\open_at && row\open_at < other\close_at && other\close_at < row\close_at) || (row\open_at < other\open_at && other\open_at < row\close_at && row\close_at < other\close_at))
+                    c.fprintf(out, "FAIL row %zu: the form at %zu and the form at %zu cross each other\n", i, (cast: (size_t) row\open_at), (cast: (size_t) other\open_at))
+                    fails := (fails + 1U)
+                j := (j + 1U)
+            if: inside != 0
+                nested := (nested + 1U)
+        ---
+        if: row\route != 5
+            # The owner of a form that lies inside a depth form `.(E)op` goes on only after the designator of that
+            # form: the designator stands between the two. The first thing of the tree is looked for from the farthest
+            # such position.
+            first := row\next_at
+            j := 0U
+            while: j < probe\count
+                other := probe\rows[j]
+                if: other\route = 4 && other\open_at < row\open_at && row\close_at < other\close_at && other\next_at > first
+                    first := other\next_at
+                j := (j + 1U)
+            ---
+            found := lm_graph_bounds_first_node((cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), doc, first)
+            if: found = (cast: (size_t) -1)
+                found := byte_count
+            if: lm_graph_bounds_trivia(source, byte_count, first, found, probe) = 0
+                c.fprintf(out, "FAIL row %zu: between %zu and the next thing of the tree at %zu there is more than layout\n", i, first, found)
+                fails := (fails + 1U)
+        ---
+        i := (i + 1U)
+    ---
+    c.fprintf(out, "BOUNDS rows %zu nested %zu empty %zu multiline %zu mix %zu failed %zu\n", (cast: (size_t) probe\count), nested, empty, multiline, mix, fails)
+    if: fails = 0U
+        return: 0
+    return: 2
+
+# Two texts of the tree (an atom, a head, the spelling of a trailer): the same bytes.
+fn: lm_graph_p0_same_text (c.LmP0Text@: a; c.LmP0Text@: b) int
+    const: (char@: da 0)
+    const: (char@: db 0)
+    size_t: i 0U
+    if: a = 0 || b = 0
+        return: (cast: (int) (a = 0 && b = 0))
+    if: a\length != b\length
+        return: 0
+    da := (cast: (const: char@) a\data)
+    db := (cast: (const: char@) b\data)
+    if: a\length = 0U
+        return: 1
+    if: da = 0 || db = 0
+        return: (cast: (int) (da = db))
+    i := 0U
+    while: i < a\length
+        if: da[i] != db[i]
+            return: 0
+        i := i + 1U
+    ---
+    return: 1
+
+# Two trailers: the same flags, the same spelling, the same body.
+fn: lm_graph_p0_same_trailer (c.LmP0Trailer@: a; c.LmP0Trailer@: b) int
+    if: a = 0 || b = 0
+        return: (cast: (int) (a = 0 && b = 0))
+    if: a\flags != b\flags
+        return: 0
+    if: lm_graph_p0_same_text((cast: (c.LmP0Text@) a\spelling), (cast: (c.LmP0Text@) b\spelling)) = 0
+        return: 0
+    return: lm_graph_p0_same_structure((cast: (c.LmP0Structure@) a\body), (cast: (c.LmP0Structure@) b\body))
+
+# Two Structures: as many fields, the same fields in the same order, the same trailer.
+fn: lm_graph_p0_same_structure (c.LmP0Structure@: a; c.LmP0Structure@: b) int
+    c.LmP0Field@: fa 0
+    c.LmP0Field@: fb 0
+    if: a = 0 || b = 0
+        return: (cast: (int) (a = 0 && b = 0))
+    if: a\field_count != b\field_count
+        return: 0
+    fa := (cast: (c.LmP0Field@) a\first_field)
+    fb := (cast: (c.LmP0Field@) b\first_field)
+    while: fa != 0 && fb != 0
+        if: lm_graph_p0_same_node((cast: (c.LmP0Node@) fa\value), (cast: (c.LmP0Node@) fb\value)) = 0
+            return: 0
+        fa := (cast: (c.LmP0Field@) fa\next)
+        fb := (cast: (c.LmP0Field@) fb\next)
+    ---
+    if: fa != 0 || fb != 0
+        return: 0
+    return: lm_graph_p0_same_trailer((cast: (c.LmP0Trailer@) a\trailer), (cast: (c.LmP0Trailer@) b\trailer))
+
+# Two nodes: the same kind, flags, position in the source (line, column, offset, length) and atom_char; of a
+# Structure its fields; of a Frame its head, its flags, its body and its trailer; of an atom and of a disabled block
+# its text; and the same marks (the same Structures).
+fn: lm_graph_p0_same_node (c.LmP0Node@: a; c.LmP0Node@: b) int
+    if: a = 0 || b = 0
+        return: (cast: (int) (a = 0 && b = 0))
+    if: a\kind != b\kind || a\flags != b\flags || a\atom_char != b\atom_char
+        return: 0
+    if: a\span = 0 || b\span = 0 || a\as = 0 || b\as = 0
+        return: 0
+    if: a\span\line != b\span\line || a\span\column != b\span\column
+        return: 0
+    if: a\span\offset != b\span\offset || a\span\length != b\span\length
+        return: 0
+    if: a\kind = c.LM_P0_NODE_STRUCTURE
+        if: lm_graph_p0_same_structure((cast: (c.LmP0Structure@) a\as\structure), (cast: (c.LmP0Structure@) b\as\structure)) = 0
+            return: 0
+    ---
+    if: a\kind = c.LM_P0_NODE_FRAME
+        if: a\as\frame = 0 || b\as\frame = 0
+            return: 0
+        if: a\as\frame\flags != b\as\frame\flags
+            return: 0
+        if: lm_graph_p0_same_text((cast: (c.LmP0Text@) a\as\frame\head), (cast: (c.LmP0Text@) b\as\frame\head)) = 0
+            return: 0
+        if: lm_graph_p0_same_structure((cast: (c.LmP0Structure@) a\as\frame\body), (cast: (c.LmP0Structure@) b\as\frame\body)) = 0
+            return: 0
+        if: lm_graph_p0_same_trailer((cast: (c.LmP0Trailer@) a\as\frame\trailer), (cast: (c.LmP0Trailer@) b\as\frame\trailer)) = 0
+            return: 0
+    ---
+    if: a\kind = c.LM_P0_NODE_ATOM || a\kind = c.LM_P0_NODE_DISABLED
+        if: lm_graph_p0_same_text((cast: (c.LmP0Text@) a\as\atom), (cast: (c.LmP0Text@) b\as\atom)) = 0
+            return: 0
+    ---
+    return: lm_graph_p0_same_structure((cast: (c.LmP0Structure@) a\marks), (cast: (c.LmP0Structure@) b\marks))
+
+# Two ledgers of the observation: as many rows, and the same seven numbers of every row.
+fn: lm_graph_p0_same_rows (c.LmP0BoundaryProbe@: a; c.LmP0BoundaryProbe@: b) int
+    c.LmP0BoundaryRow: ra
+    c.LmP0BoundaryRow: rb
+    size_t: i 0U
+    if: a = 0 || b = 0
+        return: (cast: (int) (a = 0 && b = 0))
+    if: a\count != b\count
+        return: 0
+    i := 0U
+    while: i < a\count
+        ra := a\rows[i]
+        rb := b\rows[i]
+        if: ra\kind != rb\kind || ra\route != rb\route || ra\how != rb\how
+            return: 0
+        if: ra\open_at != rb\open_at || ra\close_at != rb\close_at || ra\next_at != rb\next_at
+            return: 0
+        if: ra\token_at != rb\token_at || ra\anchor_at != rb\anchor_at
+            return: 0
+        i := i + 1U
+    ---
+    return: 1
+
+# A reading in parts against the reading whole: the status, the diagnostic, the tree and (with the observation on)
+# the rows of the observation. 1 when they are the same; 0, and the first difference is said on stderr.
+fn: lm_graph_p0_same_reading (c.LmP0Document@: whole; int: whole_status; c.LmP0Document@: doc; int: status; c.LmP0BoundaryProbe@: probe; c.LmP0BoundaryProbe@: probe_parts; int: compare_rows) int
+    c.LmP0Diagnostic@: diag_a 0
+    c.LmP0Diagnostic@: diag_b 0
+    int: same 1
+    if: whole_status != status
+        c.fprintf(c.stderr, "graph_trans: PARTS differ: the reading whole answers %d, the reading in parts %d\n", whole_status, status)
+        same := 0
+    diag_a := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(whole))
+    diag_b := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+    if: diag_a != 0 && diag_b != 0
+        if: diag_a\code != diag_b\code || diag_a\line != diag_b\line || diag_a\column != diag_b\column || c.strcmp((cast: (char@) (diag_a\message)), (cast: (char@) (diag_b\message))) != 0
+            c.fprintf(c.stderr, "graph_trans: PARTS differ: the reading whole says %d at %zu:%zu (%s), the reading in parts %d at %zu:%zu (%s)\n", (cast: (int) (diag_a\code)), (cast: (size_t) (diag_a\line)), (cast: (size_t) (diag_a\column)), (cast: (char@) (diag_a\message)), (cast: (int) (diag_b\code)), (cast: (size_t) (diag_b\line)), (cast: (size_t) (diag_b\column)), (cast: (char@) (diag_b\message)))
+            same := 0
+        ---
+    if: (diag_a = 0) != (diag_b = 0)
+        c.fputs("graph_trans: PARTS differ: one of the readings has a diagnostic and the other has none\n", c.stderr)
+        same := 0
+    if: lm_graph_p0_same_node((cast: (c.LmP0Node@) c.lm_p0_document_root(whole)), (cast: (c.LmP0Node@) c.lm_p0_document_root(doc))) = 0
+        c.fputs("graph_trans: PARTS differ: the trees differ\n", c.stderr)
+        same := 0
+    if: compare_rows != 0 && lm_graph_p0_same_rows((cast: (c.LmP0BoundaryProbe@) whole\probe), probe_parts) = 0
+        c.fputs("graph_trans: PARTS differ: the rows of the observation differ\n", c.stderr)
+        same := 0
+    return: same
+
+# ---- `p0 FILE parts [each:]lines|bytes|offsets:k1,k2,...`: the same file read whole and in parts -------------------------------
+# The reading in parts goes through the real parser: the document opens with lm_p0_parse_begin, the bytes are appended
+# cut by cut (lm_p0_parse_append) and the automaton reads on after each append (lm_p0_parse_continue); its answers
+# `need more` are counted. `lines` cuts at the start of every line, `bytes` at every byte, `offsets:` at the given
+# offsets (growing, inside the file), `chunk` makes the whole file one part. With `each:` every cut alone gives a
+# reading of two parts that ends with its last bytes; without it all the cuts give one reading, and a zero-byte
+# append that ends the source closes it. After every `need more` a `continue` without an append is made once more and
+# must change nothing (lm_graph_p0_parts_repeat). Two more words, both with `parts` only (the follow-up of A2): `waits`
+# prints `WAIT offset O line L phase P nodes N` at every answer `need more` of the reading -- where the reader waits and
+# what the tree holds there; `deep` looks at the repeated continue deeply (lm_graph_p0_parts_deep: a fingerprint of the
+# tree, of the rows of the observation and of the diagnostic before and after it) instead of counting the nodes.
+# Every reading is compared with the reading of the file whole (lm_graph_p0_same_reading). What `p0 FILE` prints is
+# printed for the last reading in parts; its last line is
+# `PARTS parts N need-more M readings R equal E moves V` (moves: the appends after which the block of the source
+# moved). The exit does not depend on the status of the input: 0 when every reading equals the reading whole,
+# accepted or refused alike; 2 when one differs or the words are not understood.
+
+# The word after `parts`: `lines`, `bytes`, `offsets:k1,k2,...`, each with or without `each:` before it, and
+# `chunk` alone. how is the name, list the offsets (0 when there are none). 0 when the word is none of them.
+fn: lm_graph_p0_parts_words (const: (char@: word); int@: each; char@@: how; char@@: list) int
+    size_t: n 0U
+    size_t: i 0U
+    each[0] := 0
+    how[0] := 0
+    list[0] := 0
+    n := c.strlen(word)
+    i := 0U
+    if: n >= 5U && word[0] = 'e' && word[1] = 'a' && word[2] = 'c' && word[3] = 'h' && word[4] = ':'
+        each[0] := 1
+        i := 5U
+    if: c.strcmp(word + i, "lines") = 0 || c.strcmp(word + i, "bytes") = 0
+        how[0] := (cast: (char@) (word + i))
+        return: 1
+    if: c.strcmp(word + i, "chunk") = 0
+        # One part: the whole file arrives, then a zero-byte append ends it.
+        if: each[0] != 0
+            return: 0
+        how[0] := (cast: (char@) (word + i))
+        return: 1
+    if: (n >= (i + 8U)) && word[i] = 'o' && word[(i + 1U)] = 'f' && word[(i + 2U)] = 'f' && word[(i + 3U)] = 's' && word[(i + 4U)] = 'e' && word[(i + 5U)] = 't' && word[(i + 6U)] = 's' && word[(i + 7U)] = ':'
+        how[0] := "offsets"
+        list[0] := (cast: (char@) (word + (i + 8U)))
+        return: 1
+    return: 0
+
+# The offsets of the cuts of a text, growing and inside the text; count receives their number. 0 when the offsets
+# are not such a list or memory is missing.
+fn: lm_graph_p0_parts_cuts (const: (char@: how); const: (char@: list); const: (char@: text); size_t: size; size_t@: count) size_t@
+    size_t@: cuts 0
+    size_t: n 0U
+    size_t: i 0U
+    size_t: value 0U
+    size_t: previous 0U
+    int: digits 0
+    count[0] := 0U
+    if: c.strcmp(how, "chunk") = 0
+        cuts := (cast: (size_t@) c.calloc(1U, sizeof(size_t)))
+        return: cuts
+    ---
+    if: c.strcmp(how, "lines") = 0
+        i := 1U
+        while: i < size
+            if: text[(i - 1U)] = 10 || (text[(i - 1U)] = 13 && text[i] != 10)
+                n := n + 1U
+            i := i + 1U
+        ---
+        cuts := (cast: (size_t@) c.calloc(n + 1U, sizeof(size_t)))
+        if: cuts = 0
+            return: 0
+        i := 1U
+        n := 0U
+        while: i < size
+            if: text[(i - 1U)] = 10 || (text[(i - 1U)] = 13 && text[i] != 10)
+                cuts[n] := i
+                n := n + 1U
+            i := i + 1U
+        ---
+        count[0] := n
+        return: cuts
+    ---
+    if: c.strcmp(how, "bytes") = 0
+        n := 0U
+        if: size > 1U
+            n := size - 1U
+        cuts := (cast: (size_t@) c.calloc(n + 1U, sizeof(size_t)))
+        if: cuts = 0
+            return: 0
+        i := 0U
+        while: i < n
+            cuts[i] := i + 1U
+            i := i + 1U
+        count[0] := n
+        return: cuts
+    ---
+    if: list = 0
+        return: 0
+    cuts := (cast: (size_t@) c.calloc(size + 2U, sizeof(size_t)))
+    if: cuts = 0
+        return: 0
+    i := 0U
+    while: list[i] != 0
+        value := 0U
+        digits := 0
+        while: list[i] >= 48 && list[i] <= 57
+            value := (value * 10U) + (cast: (size_t) (list[i] - 48))
+            digits := digits + 1
+            i := i + 1U
+        if: digits = 0 || value = 0U || value >= size || value <= previous
+            c.free(cuts)
+            return: 0
+        cuts[n] := value
+        n := n + 1U
+        previous := value
+        if: list[i] = 44
+            i := i + 1U
+        else:
+            if: list[i] != 0
+                c.free(cuts)
+                return: 0
+        ---
+    ---
+    count[0] := n
+    return: cuts
+
+# ---- The deep look at a repeated continue (the follow-up of the slice P0/MIX A2; the word `deep`) ------------------------------
+# A fingerprint of what a repeated continue must not change: every node of the tree -- its kind, its flags, its atom_char,
+# the four numbers of its span and its text; of a Structure its count of fields, its fields in their order and its trailer;
+# of a Frame its flags, its head, its body and its trailer; its marks --, the rows of the observation and the diagnostic.
+# The count of lm_graph_p0_parts_repeat shows that nothing was added; this shows that nothing was written either. Every
+# number goes into two sums with two multipliers; a difference anywhere changes at least one of them. The word `deep` is
+# for small fixtures: its cost is a walk of the whole tree at every answer `need more`.
+
+# One number into the two sums.
+sub: lm_graph_p0_fp_mix (size_t@: h1; size_t@: h2; size_t: value)
+    h1[0] := ((h1[0] * 1000003U) + value)
+    h2[0] := (((h2[0] + value) * 999983U) + 7U)
+end: lm_graph_p0_fp_mix
+
+# A text of the tree: its length and its bytes; of no text the largest number.
+sub: lm_graph_p0_fp_text (c.LmP0Text@: t; size_t@: h1; size_t@: h2)
+    const: (char@: d 0)
+    size_t: i 0U
+    if: t = 0
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -1))
+        return
+    lm_graph_p0_fp_mix(h1, h2, t\length)
+    d := (cast: (const: char@) t\data)
+    i := 0U
+    while: (i < t\length) && (d != 0)
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (cast: (unsigned) d[i])))
+        i := (i + 1U)
+    ---
+end: lm_graph_p0_fp_text
+
+sub: lm_graph_p0_fp_trailer (c.LmP0Trailer@: t; size_t@: h1; size_t@: h2)
+    if: t = 0
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -1))
+        return
+    lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (t\flags)))
+    lm_graph_p0_fp_text((cast: (c.LmP0Text@) t\spelling), h1, h2)
+    lm_graph_p0_fp_structure((cast: (c.LmP0Structure@) t\body), h1, h2)
+end: lm_graph_p0_fp_trailer
+
+sub: lm_graph_p0_fp_structure (c.LmP0Structure@: s; size_t@: h1; size_t@: h2)
+    c.LmP0Field@: f 0
+    if: s = 0
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -1))
+        return
+    lm_graph_p0_fp_mix(h1, h2, s\field_count)
+    f := (cast: (c.LmP0Field@) s\first_field)
+    while: f != 0
+        lm_graph_p0_fp_node((cast: (c.LmP0Node@) f\value), h1, h2)
+        lm_graph_p0_fp_mix(h1, h2, 1U)
+        f := (cast: (c.LmP0Field@) f\next)
+    ---
+    lm_graph_p0_fp_trailer((cast: (c.LmP0Trailer@) s\trailer), h1, h2)
+end: lm_graph_p0_fp_structure
+
+sub: lm_graph_p0_fp_node (c.LmP0Node@: item; size_t@: h1; size_t@: h2)
+    if: item = 0
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -1))
+        return
+    lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (item\kind)))
+    lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (item\flags)))
+    lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (cast: (unsigned) (item\atom_char))))
+    if: (item\span = 0) || (item\as = 0)
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -2))
+    else:
+        lm_graph_p0_fp_mix(h1, h2, item\span\line)
+        lm_graph_p0_fp_mix(h1, h2, item\span\column)
+        lm_graph_p0_fp_mix(h1, h2, item\span\offset)
+        lm_graph_p0_fp_mix(h1, h2, item\span\length)
+    ---
+    if: item\kind = c.LM_P0_NODE_STRUCTURE
+        lm_graph_p0_fp_structure((cast: (c.LmP0Structure@) item\as\structure), h1, h2)
+    if: item\kind = c.LM_P0_NODE_FRAME
+        if: item\as\frame != 0
+            lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (item\as\frame\flags)))
+            lm_graph_p0_fp_text((cast: (c.LmP0Text@) item\as\frame\head), h1, h2)
+            lm_graph_p0_fp_structure((cast: (c.LmP0Structure@) item\as\frame\body), h1, h2)
+            lm_graph_p0_fp_trailer((cast: (c.LmP0Trailer@) item\as\frame\trailer), h1, h2)
+        else:
+            lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -3))
+        ---
+    ---
+    if: item\kind = c.LM_P0_NODE_ATOM || item\kind = c.LM_P0_NODE_DISABLED
+        lm_graph_p0_fp_text((cast: (c.LmP0Text@) item\as\atom), h1, h2)
+    lm_graph_p0_fp_structure((cast: (c.LmP0Structure@) item\marks), h1, h2)
+end: lm_graph_p0_fp_node
+
+# The fingerprint of a document: its tree, the rows of the probe given (0: none) and its diagnostic.
+sub: lm_graph_p0_fp_document (c.LmP0Document@: doc; c.LmP0BoundaryProbe@: probe; size_t@: h1; size_t@: h2)
+    c.LmP0Diagnostic@: diag 0
+    c.LmP0BoundaryRow: row
+    const: (char@: m 0)
+    size_t: i 0U
+    lm_graph_p0_fp_node((cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), h1, h2)
+    if: probe = 0
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -1))
+    else:
+        lm_graph_p0_fp_mix(h1, h2, probe\count)
+        i := 0U
+        while: i < probe\count
+            row := probe\rows[i]
+            lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (row\kind)))
+            lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (row\route)))
+            lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (row\how)))
+            lm_graph_p0_fp_mix(h1, h2, row\open_at)
+            lm_graph_p0_fp_mix(h1, h2, row\close_at)
+            lm_graph_p0_fp_mix(h1, h2, row\next_at)
+            lm_graph_p0_fp_mix(h1, h2, row\token_at)
+            lm_graph_p0_fp_mix(h1, h2, row\anchor_at)
+            i := (i + 1U)
+        ---
+    ---
+    diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+    if: diag = 0
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) -1))
+    else:
+        lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (diag\code)))
+        lm_graph_p0_fp_mix(h1, h2, diag\line)
+        lm_graph_p0_fp_mix(h1, h2, diag\column)
+        m := (cast: (const: char@) (diag\message))
+        i := 0U
+        while: (i < 256U) && (m[i] != 0)
+            lm_graph_p0_fp_mix(h1, h2, (cast: (size_t) (cast: (unsigned) m[i])))
+            i := (i + 1U)
+        ---
+        lm_graph_p0_fp_mix(h1, h2, i)
+    ---
+end: lm_graph_p0_fp_document
+
+# The repeated continue without an append, looked at deeply: the tree, the rows of the observation and the diagnostic
+# are summed before the call and after it. 1 when the call answers 3 again and the two sums are the same.
+fn: lm_graph_p0_parts_deep (c.LmP0Document@: doc; c.LmP0BoundaryProbe@: probe) int
+    size_t: h1a 0U
+    size_t: h2a 0U
+    size_t: h1b 0U
+    size_t: h2b 0U
+    lm_graph_p0_fp_document(doc, probe, @ h1a, @ h2a)
+    if: c.lm_p0_parse_continue(doc) != 3
+        return: 0
+    lm_graph_p0_fp_document(doc, probe, @ h1b, @ h2b)
+    if: h1a != h1b || h2a != h2b
+        return: 0
+    return: 1
+end: lm_graph_p0_parts_deep
+
+# The lines of a wait (the word `waits`), printed right after an answer `need more` of the reading and at no other time:
+# `WAIT offset O line L phase P nodes N` -- lm_p0_stream_wait_place gives the start of the current layout event (not the
+# cursor of the scanner and not the byte it needs), its line and the phase of the stream; N is the count of the nodes of
+# the tree built so far --, then the print of that tree between the line and `WAIT-END`. So a case can pin that a line
+# whose end is known is applied and a line that waits is not.
+sub: lm_graph_p0_parts_wait_line (c.LmP0Document@: doc)
+    size_t: wait_offset 0U
+    size_t: wait_line 0U
+    int: wait_phase 0
+    if: c.lm_p0_stream_wait_place(doc, @ wait_offset, @ wait_line, @ wait_phase) = 0
+        c.fputs("WAIT no state\n", c.stdout)
+        return
+    c.printf("WAIT offset %zu line %zu phase %d nodes %d\n", (cast: (size_t) wait_offset), (cast: (size_t) wait_line), (cast: (int) wait_phase), lm_graph_p0_count_node((cast: (c.LmP0Node@) c.lm_p0_document_root(doc))))
+    lm_graph_p0_print_dump(doc)
+    c.fputs("WAIT-END\n", c.stdout)
+end: lm_graph_p0_parts_wait_line
+
+# The nodes of a tree with the Structures and the trailers among them: what a reading must not change while it waits.
+fn: lm_graph_p0_count_structure (c.LmP0Structure@: s) int
+    c.LmP0Field@: field 0
+    int: n 0
+    if: s = 0
+        return: 0
+    n := 1
+    field := (cast: (c.LmP0Field@) s\first_field)
+    while: field != 0
+        n := n + lm_graph_p0_count_node((cast: (c.LmP0Node@) field\value))
+        field := (cast: (c.LmP0Field@) field\next)
+    ---
+    n := n + lm_graph_p0_count_trailer((cast: (c.LmP0Trailer@) s\trailer))
+    return: n
+
+fn: lm_graph_p0_count_trailer (c.LmP0Trailer@: trailer) int
+    if: trailer = 0
+        return: 0
+    return: (1 + lm_graph_p0_count_structure((cast: (c.LmP0Structure@) trailer\body)))
+
+fn: lm_graph_p0_count_node (c.LmP0Node@: item) int
+    int: n 0
+    if: item = 0
+        return: 0
+    n := 1
+    if: item\kind = c.LM_P0_NODE_STRUCTURE
+        n := n + lm_graph_p0_count_structure((cast: (c.LmP0Structure@) item\as\structure))
+    if: item\kind = c.LM_P0_NODE_FRAME
+        if: item\as\frame != 0
+            n := n + lm_graph_p0_count_structure((cast: (c.LmP0Structure@) item\as\frame\body))
+            n := n + lm_graph_p0_count_trailer((cast: (c.LmP0Trailer@) item\as\frame\trailer))
+        ---
+    n := n + lm_graph_p0_count_structure((cast: (c.LmP0Structure@) item\marks))
+    return: n
+
+# A `continue` without an append while the source is open answers `need more` again and changes nothing: the nodes
+# of the tree, the rows of the observation and the diagnostic are counted before and after it. 1 when so.
+fn: lm_graph_p0_parts_repeat (c.LmP0Document@: doc; c.LmP0BoundaryProbe@: probe) int
+    c.LmP0Diagnostic@: diag 0
+    int: before 0
+    int: again 0
+    size_t: rows 0U
+    int: code 0
+    before := lm_graph_p0_count_node((cast: (c.LmP0Node@) c.lm_p0_document_root(doc)))
+    if: probe != 0
+        rows := probe\count
+    diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+    if: diag != 0
+        code := diag\code
+    again := c.lm_p0_parse_continue(doc)
+    if: again != 3
+        return: 0
+    if: before != lm_graph_p0_count_node((cast: (c.LmP0Node@) c.lm_p0_document_root(doc)))
+        return: 0
+    if: probe != 0 && probe\count != rows
+        return: 0
+    diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+    if: diag != 0 && diag\code != code
+        return: 0
+    return: 1
+
+# One reading in parts of text[0..size): the cuts cuts[from..to) end the parts. A reading that ends by its last
+# bytes (ends_by_chunk) says with them that the source ends; a reading that ends by a zero-byte append says it in
+# that append. parts, need_more and moves count what their names say. After every answer `need more` the reading
+# calls lm_p0_parse_continue once more without an append (lm_graph_p0_parts_repeat). The answer is that of the last
+# lm_p0_parse_continue: 0, or the code of the diagnostic; -1 when the reader itself failed (no document came, an
+# append was refused); -2 when a `continue` without an append changed something.
+fn: lm_graph_p0_parts_read (const: (char@: text); size_t: size; const: (size_t@: cuts); size_t: from; size_t: to; int: ends_by_chunk; c.LmP0BoundaryProbe@: probe; c.LmP0Document@@: out; int@: parts; int@: need_more; int@: moves; int: deep; int: waits) int
+    c.LmP0Document@: doc 0
+    char@: before 0
+    size_t: start 0U
+    size_t: i 0U
+    int: status 0
+    int: kept 0
+    out[0] := 0
+    if: c.lm_p0_parse_begin(probe, @ doc) != 0 || doc = 0
+        return: -1
+    i := from
+    while: i < to
+        before := (cast: (char@) doc\source)
+        if: c.lm_p0_parse_append(doc, text + start, cuts[i] - start, 0) != 0
+            c.lm_p0_document_destroy(doc)
+            return: -1
+        parts[0] := parts[0] + 1
+        if: (cast: (char@) doc\source) != before
+            moves[0] := moves[0] + 1
+        status := c.lm_p0_parse_continue(doc)
+        if: status = 3
+            need_more[0] := need_more[0] + 1
+            if: waits != 0
+                lm_graph_p0_parts_wait_line(doc)
+            if: deep != 0
+                kept := lm_graph_p0_parts_deep(doc, probe)
+            else:
+                kept := lm_graph_p0_parts_repeat(doc, probe)
+            ---
+            if: kept = 0
+                c.lm_p0_document_destroy(doc)
+                return: -2
+            ---
+        start := cuts[i]
+        i := i + 1U
+    ---
+    before := (cast: (char@) doc\source)
+    if: c.lm_p0_parse_append(doc, text + start, size - start, ends_by_chunk) != 0
+        c.lm_p0_document_destroy(doc)
+        return: -1
+    parts[0] := parts[0] + 1
+    if: (cast: (char@) doc\source) != before
+        moves[0] := moves[0] + 1
+    status := c.lm_p0_parse_continue(doc)
+    if: ends_by_chunk = 0
+        if: status = 3
+            need_more[0] := need_more[0] + 1
+            if: waits != 0
+                lm_graph_p0_parts_wait_line(doc)
+            if: deep != 0
+                kept := lm_graph_p0_parts_deep(doc, probe)
+            else:
+                kept := lm_graph_p0_parts_repeat(doc, probe)
+            ---
+            if: kept = 0
+                c.lm_p0_document_destroy(doc)
+                return: -2
+            ---
+        if: c.lm_p0_parse_append(doc, text, 0U, 1) != 0
+            c.lm_p0_document_destroy(doc)
+            return: -1
+        status := c.lm_p0_parse_continue(doc)
+    ---
+    out[0] := doc
+    return: status
+
+fn: lm_graph_p0_parts_file (const: (char@: path); int: each; const: (char@: how); const: (char@: list); int: lowered; int: mode; int: deep; int: waits) int
+    char@: text 0
+    size_t: size 0U
+    size_t@: cuts 0
+    size_t: count 0U
+    c.LmP0BoundaryProbe@: probe 0
+    c.LmP0BoundaryProbe@: probe_parts 0
+    c.LmP0Document@: whole 0
+    c.LmP0Document@: doc 0
+    c.LmP0Diagnostic@: diag 0
+    int: whole_status 0
+    int: status 0
+    int: parts 0
+    int: need_more 0
+    int: moves 0
+    size_t: readings 0U
+    size_t: equal 0U
+    size_t: i 0U
+    size_t: from 0U
+    size_t: to 0U
+    int: last 0
+    text := lm_graph_groups_read(path, @ size)
+    if: text = 0
+        c.fprintf(c.stderr, "graph: %s: cannot read\n", path)
+        return: 2
+    cuts := lm_graph_p0_parts_cuts(how, list, text, size, @ count)
+    if: cuts = 0
+        c.free(text)
+        c.fputs("graph_trans: p0 parts: the offsets must grow and lie inside the file\n", c.stderr)
+        return: 2
+    if: mode = 3
+        probe := (cast: (c.LmP0BoundaryProbe@) c.lm_own_new_zero(c.sizeof(c.LmP0BoundaryProbe)))
+    whole_status := c.lm_p0_parse_file_observed(path, probe, @ whole)
+    if: whole = 0
+        c.fprintf(c.stderr, "graph: %s: cannot read or parse\n", path)
+        c.free(cuts)
+        c.free(text)
+        c.lm_own_delete(probe, 0)
+        return: 2
+    diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(whole))
+    if: whole_status != 0 && diag != 0
+        c.fprintf(c.stderr, "P0 parse error %d at %zu:%zu: %s\n", (cast: (int) (diag\code)), (cast: (size_t) (diag\line)), (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
+    if: lowered != 0 && whole_status = 0 && c.lm_p0_lower_types(whole) != 0
+        diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(whole))
+        if: diag != 0
+            c.fprintf(c.stderr, "P0 parse error %d at %zu:%zu: %s\n", (cast: (int) (diag\code)), (cast: (size_t) (diag\line)), (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
+        c.lm_own_delete(probe\rows, 0)
+        c.lm_own_delete(probe, 0)
+        c.lm_p0_document_destroy(whole)
+        c.free(cuts)
+        c.free(text)
+        return: 2
+    i := 0U
+    while: 1
+        from := 0U
+        to := count
+        last := 1
+        if: each != 0 && count > 0U
+            from := i
+            to := i + 1U
+            last := 0
+            if: (i + 1U) >= count
+                last := 1
+            ---
+        if: mode = 3
+            probe_parts := (cast: (c.LmP0BoundaryProbe@) c.lm_own_new_zero(c.sizeof(c.LmP0BoundaryProbe)))
+        status := lm_graph_p0_parts_read(text, size, cuts, from, to, each, probe_parts, @ doc, @ parts, @ need_more, @ moves, deep, waits)
+        if: status = -1
+            c.fprintf(c.stderr, "graph: %s: the reading in parts failed\n", path)
+        if: status = -2
+            c.fputs("graph_trans: PARTS differ: a continue without an append changed the tree, the observation or the diagnostic\n", c.stderr)
+        if: status < 0
+            if: mode = 3
+                c.lm_own_delete(probe_parts\rows, 0)
+                c.lm_own_delete(probe_parts, 0)
+            c.lm_own_delete(probe\rows, 0)
+            c.lm_own_delete(probe, 0)
+            c.lm_p0_document_destroy(whole)
+            c.free(cuts)
+            c.free(text)
+            return: 2
+        if: lowered != 0 && whole_status = 0 && status = 0 && c.lm_p0_lower_types(doc) != 0
+            diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(doc))
+            if: diag != 0
+                c.fprintf(c.stderr, "P0 parse error %d at %zu:%zu: %s\n", (cast: (int) (diag\code)), (cast: (size_t) (diag\line)), (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
+            ---
+            status := 2
+        readings := readings + 1U
+        if: lm_graph_p0_same_reading(whole, whole_status, doc, status, probe, probe_parts, (cast: (int) (mode = 3))) != 0
+            equal := equal + 1U
+        if: last != 0
+            break
+        if: mode = 3
+            c.lm_own_delete(probe_parts\rows, 0)
+            c.lm_own_delete(probe_parts, 0)
+            probe_parts := 0
+        ---
+        c.lm_p0_document_destroy(doc)
+        doc := 0
+        i := i + 1U
+    ---
+    if: status = 0
+        if: mode = 1 || mode = 2
+            lm_graph_nodes_node(c.stdout, (cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), 0U, mode)
+        if: mode = 3
+            lm_graph_p0_boundaries(c.stdout, doc)
+        if: mode = 0
+            lm_graph_p0_print_dump(doc)
+        ---
+    ---
+    c.printf("PARTS parts %d need-more %d readings %zu equal %zu moves %d\n", parts, need_more, readings, equal, moves)
+    c.lm_p0_document_destroy(doc)
+    c.lm_p0_document_destroy(whole)
+    if: mode = 3
+        c.lm_own_delete(probe_parts\rows, 0)
+        c.lm_own_delete(probe_parts, 0)
+        c.lm_own_delete(probe\rows, 0)
+        c.lm_own_delete(probe, 0)
+    c.free(cuts)
+    c.free(text)
+    if: equal = readings
+        return: 0
+    return: 2
+
+# The words after the file of the p0 command: lower-types, flags, nodes, boundaries, bounds and `parts HOW`
+# (lm_graph_p0_parts_file), each at most once and in any order; anything else is a usage error (2). With `parts`
+# the print is that of the reading in parts, compared with the reading whole; `bounds` is no mode of it. `waits` and
+# `deep` go with `parts` only.
+fn: lm_graph_p0_command (char@@: args; int: n) int
+    int: lowered 0
+    int: mode 0
+    int: parts_each 0
+    char@: parts_how 0
+    char@: parts_list 0
+    int: deep 0
+    int: waits 0
+    int: i 3
+    int: known 0
+    while: i < n
+        known := 0
+        if: c.strcmp(args[i], "lower-types") = 0
+            lowered := 1
+            known := 1
+        if: c.strcmp(args[i], "flags") = 0
+            mode := 1
+            known := 1
+        if: c.strcmp(args[i], "nodes") = 0
+            mode := 2
+            known := 1
+        if: c.strcmp(args[i], "boundaries") = 0
+            mode := 3
+            known := 1
+        if: c.strcmp(args[i], "bounds") = 0
+            mode := 4
+            known := 1
+        # The two words of the follow-up of A2, with `parts` only: `waits` prints a line at every answer `need more`;
+        # `deep` looks at the repeated continue deeply (lm_graph_p0_parts_deep) instead of counting.
+        if: c.strcmp(args[i], "waits") = 0
+            waits := 1
+            known := 1
+        if: c.strcmp(args[i], "deep") = 0
+            deep := 1
+            known := 1
+        if: c.strcmp(args[i], "parts") = 0
+            known := 1
+            if: parts_how != 0 || (i + 1) >= n || lm_graph_p0_parts_words(args[(i + 1)], @ parts_each, @ parts_how, @ parts_list) = 0
+                known := 0
+            else:
+                i := i + 1
+            ---
+        if: known = 0
+            c.fputs("graph_trans: p0 takes FILE [lower-types] [flags|nodes|boundaries|bounds], or FILE parts [each:]lines|bytes|offsets:k1,k2,...|chunk [lower-types] [flags|nodes|boundaries] [waits] [deep]\n", c.stderr)
+            return: 2
+        i := i + 1
+    ---
+    if: (waits != 0 || deep != 0) && parts_how = 0
+        c.fputs("graph_trans: p0 waits and deep go with parts only\n", c.stderr)
+        return: 2
+    ---
+    if: parts_how != 0
+        if: mode = 4
+            c.fputs("graph_trans: p0 parts takes no bounds\n", c.stderr)
+            return: 2
+        return: lm_graph_p0_parts_file(args[2], parts_each, parts_how, parts_list, lowered, mode, deep, waits)
+    return: lm_graph_p0_file(args[2], lowered, mode)
+
+# ---- `check FILE parts [each:]lines|bytes|offsets:k1,k2,...|chunk`: the graph of a full parse and of a resumed one --------
+# The slice P0/MIX A4, 3.5 (DESIGN-P0MIX-A4.md; Sol, SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128). The file is built
+# twice in arenas of their own: whole and in parts. Whole: the document is parsed as the ordinary loader parses a
+# file (lm_p0_parse_file), built by lm_graph_build_root with the kind of the source of that loader (a file ending in
+# .lm2 is the code of L2: the record L2 wraps it), the document released as soon as the build has answered, and the
+# graph printed after that -- lm_graph_build_file does the same, so the print shows that the graph stands without the
+# document of the P0. In parts: the document is read by the reader of A2 (lm_graph_p0_parts_read: the real parser, the
+# cuts, the answers `need more` counted, a repeated continue after each) and goes through the SAME build and release.
+# Three answers, never one. The parse: the status and the diagnostic (code, line, column, text) of a reading in parts
+# against the reading whole (lm_graph_p0_same_reading). The build: the answer of the builder on both sides; with the
+# answer 0 the two prints of the graph are compared word for word; with another answer the number alone is compared
+# (the kernel prints its refusal on stderr). A failure of the file, of the cuts, of the reader or of the print of the
+# graph is neither: no reading is counted after it and the last line is not written.
+# The print of the graph of the reading whole goes to stdout (what plain `check` prints as BEFORE; nothing when the
+# parse or the build of the reading whole refused); the last line is
+# `GRAPH-PARTS parts N need-more M readings R equal E`. The exit: 0 when every reading equals the reading whole,
+# accepted or refused alike; 2 when one differs, on a failure, or when the words are not understood. Without the word
+# `parts` the command `check` is what it is.
+
+# The graph of one document in an arena of its own: built by lm_graph_build_root, the document released as soon as the
+# build has answered, the graph printed after that, the arena released. The answer of the builder goes to answer; the
+# print to text (0 when the build answered other than 0, and 0 when the print could not be taken: the caller tells
+# the two apart by answer). The document is gone when this returns.
+sub: lm_graph_check_parts_build (c.LmP0Document@: doc; int: level2; int@: answer; char@@: text)
+    c.LmxArena@: arena (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
+    c.LmxGraph@: g 0
+    c.Lmx@: root 0
+    answer[0] := 1
+    text[0] := 0
+    if: arena = 0
+        c.lm_p0_document_destroy(doc)
+        return
+    if: c.lmx_arena_open(arena) != 0
+        c.free((cast: (@) arena))
+        c.lm_p0_document_destroy(doc)
+        return
+    g := c.lmx_graph_open(arena)
+    if: g = 0
+        c.lmx_arena_release(arena)
+        c.free((cast: (@) arena))
+        c.lm_p0_document_destroy(doc)
+        return
+    answer[0] := lm_graph_build_root(g, doc, level2, @ root)
+    c.lm_p0_document_destroy(doc)
+    if: answer[0] = 0 && root != 0
+        text[0] := c.lm_graph_dump_text(g, root)
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(arena)
+    c.free((cast: (@) arena))
+    return
+
+fn: lm_graph_check_parts_file (const: (char@: path); int: each; const: (char@: how); const: (char@: list)) int
+    char@: text 0
+    size_t: size 0U
+    size_t@: cuts 0
+    size_t: count 0U
+    c.LmP0Document@: whole 0
+    c.LmP0Document@: built 0
+    c.LmP0Document@: doc 0
+    c.LmP0Diagnostic@: diag 0
+    int: whole_status 0
+    int: status 0
+    int: level2 0
+    size_t: path_size 0U
+    int: build_whole 2
+    int: build_parts 2
+    int: parts 0
+    int: need_more 0
+    int: moves 0
+    int: same 0
+    int: ok 0
+    int: failed 0
+    size_t: readings 0U
+    size_t: equal 0U
+    size_t: i 0U
+    size_t: from 0U
+    size_t: to 0U
+    int: last 0
+    char@: dump_whole 0
+    char@: dump_parts 0
+    text := lm_graph_groups_read(path, @ size)
+    if: text = 0
+        c.fprintf(c.stderr, "graph: %s: cannot read\n", path)
+        return: 2
+    cuts := lm_graph_p0_parts_cuts(how, list, text, size, @ count)
+    if: cuts = 0
+        c.free(text)
+        c.fputs("graph_trans: check parts: the offsets must grow and lie inside the file\n", c.stderr)
+        return: 2
+    path_size := c.strlen(path)
+    if: path_size >= 4U && c.strcmp(path + (path_size - 4U), ".lm2") = 0
+        level2 := 1
+    # The reading whole: a document kept for the comparisons of the parse, and a document of its own for the build.
+    whole_status := c.lm_p0_parse_file_observed(path, 0, @ whole)
+    if: whole = 0
+        c.fprintf(c.stderr, "graph: %s: cannot read or parse\n", path)
+        failed := 1
+    if: whole_status != 0
+        diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(whole))
+        if: diag != 0
+            c.fprintf(c.stderr, "graph: %s:%zu:%zu: %s\n", path, (cast: (size_t) (diag\line)), (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
+        build_whole := 2
+    if: failed = 0 && whole_status = 0
+        if: c.lm_p0_parse_file(path, @ built) != 0 || built = 0
+            failed := 1
+        else:
+            lm_graph_check_parts_build(built, level2, @ build_whole, @ dump_whole)
+            if: build_whole = 0 && dump_whole = 0
+                failed := 1
+            if: build_whole != 0
+                c.fprintf(c.stderr, "graph: build answered %d\n", build_whole)
+            ---
+        ---
+    i := 0U
+    while: failed = 0
+        from := 0U
+        to := count
+        last := 1
+        if: each != 0 && count > 0U
+            from := i
+            to := i + 1U
+            last := 0
+            if: (i + 1U) >= count
+                last := 1
+            ---
+        status := lm_graph_p0_parts_read(text, size, cuts, from, to, each, 0, @ doc, @ parts, @ need_more, @ moves, 0, 0)
+        if: status < 0
+            failed := 1
+        else:
+            same := lm_graph_p0_same_reading(whole, whole_status, doc, status, 0, 0, 0)
+            ok := 0
+            if: status != 0
+                # The parse refused in parts: equal when the reading whole refused with the same answer and diagnostic.
+                if: same != 0
+                    ok := 1
+                ---
+            else:
+                # The document is accepted: built, released, printed.
+                lm_graph_check_parts_build(doc, level2, @ build_parts, @ dump_parts)
+                doc := 0
+                if: build_parts = 0 && dump_parts = 0
+                    failed := 1
+                else:
+                    if: build_parts != 0
+                        c.fprintf(c.stderr, "graph: build answered %d\n", build_parts)
+                    if: same != 0 && build_whole = build_parts
+                        if: build_parts != 0
+                            ok := 1
+                        else:
+                            if: c.strcmp((cast: (const: char@) dump_whole), (cast: (const: char@) dump_parts)) = 0
+                                ok := 1
+                            ---
+                        ---
+                    ---
+                ---
+                if: dump_parts != 0
+                    c.free((cast: (@) dump_parts))
+                    dump_parts := 0
+                ---
+            ---
+            readings := readings + 1U
+            if: ok != 0
+                equal := equal + 1U
+            ---
+        ---
+        if: doc != 0
+            c.lm_p0_document_destroy(doc)
+            doc := 0
+        if: last != 0
+            break
+        i := i + 1U
+    ---
+    if: failed != 0
+        c.fputs("graph_trans: CHECK-PARTS: a failure of the file, of the reader or of the print of the graph: no reading is counted\n", c.stderr)
+        # The answer of an earlier reading of `each:` stays in ok: a failure after it is still a failure.
+        ok := 0
+    else:
+        if: dump_whole != 0
+            c.fputs((cast: (const: char@) dump_whole), c.stdout)
+        c.printf("GRAPH-PARTS parts %d need-more %d readings %zu equal %zu\n", parts, need_more, readings, equal)
+        if: readings > 0U && equal = readings
+            ok := 1
+        ---
+    ---
+    if: dump_whole != 0
+        c.free((cast: (@) dump_whole))
+    if: dump_parts != 0
+        c.free((cast: (@) dump_parts))
+    if: whole != 0
+        c.lm_p0_document_destroy(whole)
+    c.free(cuts)
+    c.free(text)
+    if: ok != 0
+        return: 0
+    return: 2
+end: lm_graph_check_parts_file
+
+
+# M8 observes a written sole anonymous group without changing its boundary or
+# guessing its head's semantic role. Mix payload is counted separately.
+fn: lm_graph_groups_sole (c.LmP0Structure@: body) int
+    c.LmP0Field@: only 0
+    c.LmP0Node@: item 0
+    if: body = 0 || body\field_count != 1U
+        return: 0
+    only := (cast: (c.LmP0Field@) body\first_field)
+    if: only = 0 || only\value = 0
+        return: 0
+    item := (cast: (c.LmP0Node@) only\value)
+    if: item\kind != c.LM_P0_NODE_STRUCTURE || item\as = 0 || item\as\structure = 0 || (item\flags & (c.LM_P0_NODE_INACTIVE | c.LM_P0_NODE_MIX | c.LM_P0_NODE_POSITIONAL_SKIP)) != 0U
+        return: 0
+return: (cast: (int) (item\as\structure\trailer = 0))
+
+sub: lm_graph_groups_row (c.FILE@: out; char@: path; char@: kind; int: metadata; c.LmP0Node@: owner; c.LmP0Text@: head; unsigned: flags; size_t@: count)
+    c.fprintf(out, "%s\t%s\t%d\t%zu\t%zu\t%zu\t%u\t", path, kind, metadata, (cast: (size_t) owner\span\offset), (cast: (size_t) owner\span\line), (cast: (size_t) owner\span\column), flags)
+    c.lm_graph_emit_quoted_bytes(out, (cast: (char@) head\data), (cast: (size_t) head\length), 1)
+    c.fputc(10, out)
+    count[0] := count[0] + 1U
+return
+
+sub: lm_graph_groups_trailer (c.FILE@: out; char@: path; c.LmP0Node@: owner; c.LmP0Trailer@: tail; int: metadata; size_t@: count)
+    if: tail = 0
+        return
+    if: lm_graph_groups_sole((cast: (c.LmP0Structure@) tail\body)) != 0
+        lm_graph_groups_row(out, path, "trailer", metadata, owner, (cast: (c.LmP0Text@) tail\spelling), (cast: (unsigned) tail\flags), count)
+    lm_graph_groups_structure(out, path, (cast: (c.LmP0Structure@) tail\body), metadata, count)
+return
+
+sub: lm_graph_groups_node (c.FILE@: out; char@: path; c.LmP0Node@: item; int: metadata; size_t@: count)
+    if: item = 0
+        return
+    if: (item\flags & c.LM_P0_NODE_MIX) != 0U
+        metadata := 1
+    if: item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0
+        c.LmP0Frame@: frame (cast: (c.LmP0Frame@) item\as\frame)
+        if: lm_graph_groups_sole((cast: (c.LmP0Structure@) frame\body)) != 0
+            lm_graph_groups_row(out, path, "frame", metadata, item, (cast: (c.LmP0Text@) frame\head), (cast: (unsigned) frame\flags), count)
+        lm_graph_groups_structure(out, path, (cast: (c.LmP0Structure@) frame\body), metadata, count)
+        lm_graph_groups_trailer(out, path, item, (cast: (c.LmP0Trailer@) frame\trailer), metadata, count)
+    if: item\kind = c.LM_P0_NODE_STRUCTURE && item\as != 0 && item\as\structure != 0
+        c.LmP0Structure@: structure (cast: (c.LmP0Structure@) item\as\structure)
+        lm_graph_groups_structure(out, path, structure, metadata, count)
+        lm_graph_groups_trailer(out, path, item, (cast: (c.LmP0Trailer@) structure\trailer), metadata, count)
+    if: item\marks != 0
+        lm_graph_groups_structure(out, path, (cast: (c.LmP0Structure@) item\marks), 1, count)
+return
+
+sub: lm_graph_groups_structure (c.FILE@: out; char@: path; c.LmP0Structure@: structure; int: metadata; size_t@: count)
+    c.LmP0Field@: field 0
+    if: structure != 0
+        field := (cast: (c.LmP0Field@) structure\first_field)
+    while: field != 0
+        lm_graph_groups_node(out, path, (cast: (c.LmP0Node@) field\value), metadata, count)
+        field := (cast: (c.LmP0Field@) field\next)
+return
+
+fn: lm_graph_groups_read (const: (char@: path); size_t@: count) char@
+    c.FILE@: file c.fopen(path, "rb")
+    c.LmP0FileScratch: scratch
+    char@: text 0
+    size_t: got 0U
+    count[0] := 0U
+    if: file = 0
+        return: 0
+    if: c.fseek(file, 0, c.SEEK_END) != 0
+        c.fclose(file)
+        return: 0
+    scratch\file_size := c.ftell(file)
+    if: scratch\file_size < 0 || c.fseek(file, 0, c.SEEK_SET) != 0
+        c.fclose(file)
+        return: 0
+    count[0] := (cast: (size_t) scratch\file_size)
+    text := (cast: (char@) c.malloc(count[0] + 1U))
+    if: text != 0
+        got := c.fread(text, 1U, count[0], file)
+        if: got != count[0]
+            c.free(text)
+            text := 0
+    ---
+    c.fclose(file)
+    if: text != 0
+        text[count[0]] := (cast: (char) 0)
+return: text
+
+# Relative paths come from the selected tracked-source list, not a filesystem traversal of build directories.
+fn: lm_graph_groups_list (char@: root; char@: list; char@: output) int
+    size_t: n 0U
+    char@: text lm_graph_groups_read(list, @ n)
+    c.FILE@: file 0
+    char@: full 0
+    c.LmP0Document@: doc 0
+    size_t: root_length c.strlen(root)
+    size_t: at 0U
+    size_t: start 0U
+    size_t: stop 0U
+    size_t: files 0U
+    size_t: groups 0U
+    int: failed 0
+    if: text = 0
+        return: 2
+    file := c.fopen(output, "rb")
+    if: file != 0
+        c.fclose(file)
+        c.free(text)
+        c.fprintf(c.stderr, "groups: output already exists: %s\n", output)
+        return: 2
+    file := c.fopen(output, "wb")
+    if: file = 0
+        c.free(text)
+        return: 2
+    c.fputs("# file\tkind\tmetadata\toffset\tline\tcolumn\tflags\thead\n", file)
+    while: at < n
+        start := at
+        while: at < n && text[at] != 10 && text[at] != 13
+            at := at + 1U
+        stop := at
+        if: at < n && text[at] = 13
+            at := at + 1U
+        if: at < n && text[at] = 10
+            at := at + 1U
+        text[stop] := (cast: (char) 0)
+        if: stop > start && text[start] != 35
+            files := files + 1U
+            full := (cast: (char@) c.malloc(root_length + 1U + stop - start + 1U))
+            if: full = 0
+                failed := failed + 1
+            else:
+                c.memcpy(full, root, root_length)
+                full[root_length] := (cast: (char) 47)
+                c.memcpy(full + root_length + 1U, text + start, stop - start + 1U)
+                if: lm_graph_p0_open(full, @ doc) != 0
+                    c.fprintf(c.stderr, "groups: %s\n", full)
+                    failed := failed + 1
+                else:
+                    lm_graph_groups_node(file, text + start, (cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), 0, @ groups)
+                    c.lm_p0_document_destroy(doc)
+                    doc := 0
+            ---
+            c.free(full)
+            full := 0
+    ---
+    if: files = 0 || c.ferror(file) != 0
+        failed := failed + 1
+    if: c.fclose(file) != 0
+        failed := failed + 1
+    c.free(text)
+    c.printf("GROUP-REPORT %zu files, %zu groups, %d failed\n", files, groups, failed)
+return: failed
+
+# One line of the intern witness: INTERN-CHECK <what> PASS|FAIL. 0 for a pass, 1 for a failure.
+fn: lm_graph_intern_report (const: (char@: what); int: ok) int
+    if: ok != 0
+        c.fprintf(c.stdout, "INTERN-CHECK %s PASS\n", what)
+        return: 0
+    c.fprintf(c.stdout, "INTERN-CHECK %s FAIL\n", what)
+    return: 1
+end: lm_graph_intern_report
+
+# The spelling "s<i>" (i below 1000000), NUL-terminated, into buf of at least 12 bytes: the distinct spellings of the
+# growth part of the intern witness.
+sub: lm_graph_intern_spelling (char@: buf; int: i)
+    int: k 1
+    int: d 100000
+    int: started 0
+    int: digit 0
+    buf[0] := (cast: (char) 115)
+    while: d > 0
+        digit := (i / d) % 10
+        if: digit != 0 || started != 0 || d = 1
+            buf[k] := (cast: (char) (48 + digit))
+            k := k + 1
+            started := 1
+        ---
+        d := d / 10
+    ---
+    buf[k] := (cast: (char) 0)
+    return
+end: lm_graph_intern_spelling
+
+# `intern`: the witness of section 4 of the specification for this slice. One spelling is one address of the `text`
+# region of the arena that owns the string state: the word x written in two live arenas is two word cells of two arenas
+# holding one spelling address; that address is classified in the owner's region and in neither graph's arena; it does
+# not move while the index grows through its first capacities (300 further spellings); a heap string is no spelling.
+# 0 when every line passes, else 1.
+fn: lm_graph_intern_check () int
+    c.LmxArena@: a1 (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
+    c.LmxArena@: a2 (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
+    char@: buf (cast: (char@) c.calloc(16U, 1U))
+    c.LmxGraph@: g1 0
+    c.LmxGraph@: g2 0
+    @: w1 void 0
+    @: w2 void 0
+    char@: t1 0
+    char@: t2 0
+    char@: first 0
+    char@: again 0
+    int: i 0
+    int: grown 1
+    int: fails 0
+    if: a1 = 0 || a2 = 0 || buf = 0
+        return: 1
+    if: c.lmx_arena_open(a1) != 0 || c.lmx_arena_open(a2) != 0
+        c.fputs("graph: cannot open an arena\n", c.stderr)
+        return: 1
+    g1 := c.lmx_graph_open(a1)
+    g2 := c.lmx_graph_open(a2)
+    if: g1 = 0 || g2 = 0
+        return: 1
+    w1 := c.lmx_graph_word(g1, "x", 1U)
+    w2 := c.lmx_graph_word(g2, "x", 1U)
+    t1 := c.lmx_graph_word_text(g1, w1)
+    t2 := c.lmx_graph_word_text(g2, w2)
+    fails := fails + lm_graph_intern_report("two-word-cells", (cast: (int) (w1 != 0 && w2 != 0 && w1 != w2 && c.lmx_graph_kind(g1, w1) = 2 && c.lmx_graph_kind(g2, w2) = 2)))
+    fails := fails + lm_graph_intern_report("one-spelling-address-from-two-arenas", (cast: (int) (t1 != 0 && t1 = t2 && c.strcmp(t1, "x") = 0)))
+    fails := fails + lm_graph_intern_report("spelling-in-the-owner-text-region", c.lmx_graph_intern_owned(t1))
+    fails := fails + lm_graph_intern_report("spelling-in-neither-graph-arena", (cast: (int) (c.lmx_graph_kind(g1, (cast: (@) t1)) = 0 && c.lmx_graph_kind(g2, (cast: (@) t1)) = 0)))
+    fails := fails + lm_graph_intern_report("heap-string-is-no-spelling", (cast: (int) (c.lmx_graph_intern_owned(buf) = 0)))
+    first := c.lmx_graph_intern("s0", 2U)
+    while: i < 300
+        lm_graph_intern_spelling(buf, i)
+        if: c.lmx_graph_intern(buf, c.strlen(buf)) = 0
+            grown := 0
+        i := i + 1
+    ---
+    again := c.lmx_graph_intern("x", 1U)
+    fails := fails + lm_graph_intern_report("index-grown-by-300-spellings", grown)
+    fails := fails + lm_graph_intern_report("address-stable-after-growth", (cast: (int) (again = t1 && first != 0 && c.lmx_graph_intern("s0", 2U) = first && c.lmx_graph_intern("s299", 4U) != 0 && c.lmx_graph_intern_owned(c.lmx_graph_intern("s299", 4U)) != 0)))
+    c.lmx_graph_close(g1)
+    c.lmx_graph_close(g2)
+    c.lmx_arena_release(a1)
+    c.lmx_arena_release(a2)
+    c.free((cast: (@) a1))
+    c.free((cast: (@) a2))
+    c.free((cast: (@) buf))
+    if: fails != 0
+        return: 1
+    return: 0
+end: lm_graph_intern_check
+
+# The tool's commands: run, emit, emit-check, p0, retype, groups, intern. args[0] is the program, args[1]
+# the command. The exit: 0 done, else the answer; 2 for a usage error.
+fn: lm_graph_main (char@@: args; int: n) int
+    int: forced 0
+    int: check_root 0
+    int: runs 1
+    char@: entry 0
+    int: parts_each 0
+    char@: parts_how 0
+    char@: parts_list 0
+    if: n >= 2 && c.strcmp(args[1], "intern") = 0
+        return: lm_graph_intern_check()
+    # Build/preflight only, through the same loader and dumps; no activation or executor is entered.
+    if: n = 3 && c.strcmp(args[1], "check") = 0
+        return: lm_graph_run_file(args[2], 0, 0)
+    # `check FILE parts HOW` (the slice P0/MIX A4): the graph of the file built from the document read whole and from
+    # the document read in parts, compared (lm_graph_check_parts_file); the words of the cuts are those of `p0 ... parts`.
+    if: n = 5 && c.strcmp(args[1], "check") = 0
+        if: c.strcmp(args[3], "parts") != 0 || lm_graph_p0_parts_words(args[4], @ parts_each, @ parts_how, @ parts_list) = 0
+            c.fputs("graph_trans: check takes FILE, or FILE parts [each:]lines|bytes|offsets:k1,k2,...|chunk\n", c.stderr)
+            return: 2
+        return: lm_graph_check_parts_file(args[2], parts_each, parts_how, parts_list)
+    if: n >= 3 && c.strcmp(args[1], "run") = 0
+        if: n >= 4
+            if: lm_graph_is_count(args[3]) != 0
+                runs := c.atoi(args[3])
+                if: n >= 5
+                    entry := args[4]
+                ---
+            else:
+                entry := args[3]
+            ---
+        if: runs < 1
+            return: 2
+        return: lm_graph_run_file(args[2], runs, entry)
+    if: n >= 3 && c.strcmp(args[1], "p0") = 0
+        return: lm_graph_p0_command(args, n)
+    if: n >= 3 && c.strcmp(args[1], "retype") = 0
+        return: lm_graph_retype_main(args, n)
+    if: n = 5 && c.strcmp(args[1], "groups") = 0
+        return: lm_graph_groups_list(args[2], args[3], args[4])
+    if: n >= 5 && (c.strcmp(args[1], "emit") = 0 || c.strcmp(args[1], "emit-check") = 0)
+        check_root := (cast: (int) (c.strcmp(args[1], "emit-check") = 0))
+        if: c.strcmp(args[4], "forced") = 0
+            forced := 1
+        else:
+            if: c.strcmp(args[4], "native") != 0
+                c.fputs("graph_trans: emit takes native or forced\n", c.stderr)
+                return: 2
+            ---
+        ---
+        if: n >= 6
+            if: lm_graph_is_count(args[5]) != 0
+                runs := c.atoi(args[5])
+                if: n >= 7
+                    entry := args[6]
+                ---
+            else:
+                entry := args[5]
+            ---
+        if: runs < 1
+            return: 2
+        return: lm_graph_emit_file(args[2], args[3], forced, check_root, runs, entry)
+    c.fputs("graph_trans: usage: check FILE | run SOURCES [COUNT] [ENTRY] | emit|emit-check SOURCES OUT.lm1 native|forced [COUNT] [ENTRY] | p0 FILE [lower-types] [flags|nodes|boundaries|bounds] | retype --dry|--write ROOT LIST [REPORT] | groups ROOT LIST NEW_OUT | intern\n", c.stderr)
+    return: 2
+end: lm_graph_main

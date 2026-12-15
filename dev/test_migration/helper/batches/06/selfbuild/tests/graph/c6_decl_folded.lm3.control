@@ -1,0 +1,33 @@
+# CONTROL for c6_decl_folded (positive): the declaration argument is replaced by the literal 5 and the
+# int pair is made the visible one (swapped order, rule 29); the call passes: exit 0, r 5, seen 0.
+# The u8 pair refuses int literals today (admission), so the int pair is the passing visible one.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    u8: a
+    return: int
+    f(
+        return: 2
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(5)
+    )
+)
+MainArea\main()

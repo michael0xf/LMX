@@ -1,0 +1,10 @@
+---
+    Observed:
+        int: seen 1
+    end: Observed
+---
+sub: main ((C (:= ((shared \ Observed) \ seen) (((shared \ Observed) \ seen) + 1))))
+    @: shared (node [] 0)
+    call: C
+end: main
+main:

@@ -1,0 +1,3 @@
+socket :net\curl\curl_socket_t
+status :net\curl\CURLcode net\curl\curl_easy_getinfo_activesocket(easy, @socket)
+connected :int (status = 0 && socket != CurlNative\CURL_SOCKET_BAD())

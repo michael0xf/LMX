@@ -1,0 +1,17 @@
+# CONTROL for close_target_inner: end: Point называет внутреннюю цель — passes.
+@: Observed (
+    int: after 0
+)
+@: main_case (
+    Other:
+        Point:
+            int: x 4
+        end: Point
+        int: y 2
+    end: Other
+    main:
+        int: k 0
+        Observed\after := 1
+    end: main
+)
+main_case\main()

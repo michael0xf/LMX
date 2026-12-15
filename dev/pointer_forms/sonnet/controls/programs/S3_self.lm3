@@ -1,0 +1,9 @@
+# S3_self: the source is the destination: the snapshot is taken before the first write, nothing changes
+# Form: a := a
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    int: seen 0
+    run:
+        [3]int: a [1 2 3]
+        a := a
+        data\seen := a[0] + a[1] + a[2] + 36

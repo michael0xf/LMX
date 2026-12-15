@@ -1,0 +1,35 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_media_jo_mpeg:
+    d_09d1ddc4386716c59f98:
+        arg_b :@BridgeAbi\Pointer
+        int: arg_value arg_count
+    d_881c6ac4c1227b58177e:
+        arg_bits :@BridgeAbi\Pointer
+        @BridgeAbi\NativeArray: arg_A arg_htdc
+        arg_DC :int
+        return: int
+    d_bb4b844e1dc1ecd5488c:
+        @BridgeAbi\Pointer: arg_d0 arg_d1 arg_d2 arg_d3 arg_d4 arg_d5 arg_d6 arg_d7
+
+C99Signatures_media_jo_mpeg:
+    Facades:
+        jo_write_mpeg :: video\jo_mpeg\case\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void
+    Native:
+        jo_DCT :: C99SignatureData_media_jo_mpeg\d_bb4b844e1dc1ecd5488c
+        jo_processDU :: C99SignatureData_media_jo_mpeg\d_881c6ac4c1227b58177e
+        jo_writeBits :: C99SignatureData_media_jo_mpeg\d_09d1ddc4386716c59f98
+        jo_write_mpeg :: video\jo_mpeg\case\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void
+
+C99SignatureIndex_media_jo_mpeg:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "media:jo_mpeg"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_3f94cb5e44d42ee2 :@ ("jo_DCT";"static_header_function";"";"C99Signatures_media_jo_mpeg\\Native\\jo_DCT";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_media_jo_mpeg\\Entries\\capi_3f94cb5e44d42ee2";"")
+        capi_4b1df25f0240a045 :@ ("jo_write_mpeg";"function";"C99Signatures_media_jo_mpeg\\Facades\\jo_write_mpeg";"C99Signatures_media_jo_mpeg\\Native\\jo_write_mpeg";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_media_jo_mpeg\\Entries\\capi_4b1df25f0240a045";"")
+        capi_85962ef9728e0f73 :@ ("jo_writeBits";"static_header_function";"";"C99Signatures_media_jo_mpeg\\Native\\jo_writeBits";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_media_jo_mpeg\\Entries\\capi_85962ef9728e0f73";"")
+        capi_eb77f18fd9cc7c91 :@ ("jo_processDU";"static_header_function";"";"C99Signatures_media_jo_mpeg\\Native\\jo_processDU";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_media_jo_mpeg\\Entries\\capi_eb77f18fd9cc7c91";"")

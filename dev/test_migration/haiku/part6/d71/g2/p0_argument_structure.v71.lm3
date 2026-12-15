@@ -1,0 +1,32 @@
+@: Observed (
+    int: retained 0
+    int: unpacked 0
+)
+@: main_case (
+    @: Q (
+        int: x 0
+    )
+    int: retained 0
+    int: unpacked 0
+    @: take_value_case (
+        @: value Q
+        return: int
+        take_value(
+            return: value\x
+        )
+    )
+    @: take_field_case (
+        int: x
+        return: int
+        take_field(
+            return: x
+        )
+    )
+    main(
+        main_case\retained := take_value_case\take_value((int: x 7))
+        main_case\unpacked := take_field_case\take_field((int: x 7))
+    )
+)
+main_case\main()
+Observed\retained := main_case\retained
+Observed\unpacked := main_case\unpacked

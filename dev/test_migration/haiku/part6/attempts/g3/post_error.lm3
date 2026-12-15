@@ -1,0 +1,12 @@
+@: bad_case (
+    int: count 0
+    return: int
+    bad:
+        ---
+            count := count + 1
+        until: 1 / 0
+        return: count
+    end: bad
+)
+int: result bad_case\bad()
+

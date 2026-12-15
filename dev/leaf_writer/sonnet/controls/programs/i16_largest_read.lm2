@@ -1,0 +1,10 @@
+# i16_largest_read: a path reads the largest value (i16).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    i16: x 32767
+)
+int: a 41
+if: S\x = 32767
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

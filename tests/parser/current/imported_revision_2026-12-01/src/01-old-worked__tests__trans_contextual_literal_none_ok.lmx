@@ -1,0 +1,24 @@
+L2:
+    external:
+        main:
+            return: int
+            run:
+                var :int None
+                var2 :int OK
+                raw :int8 false
+                state :Boolean None
+                no :Boolean false
+                yes :Boolean true
+                status :Boolean OK
+                legacy :Boolean None
+                assert: var = None
+                assert: var2 = OK
+                assert: raw = false
+                assert: state = None
+                assert: no = false
+                assert: yes = true
+                assert: status = OK
+                assert: legacy = None
+                return: 0
+    end: external
+end: L2

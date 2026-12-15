@@ -1,0 +1,8 @@
+ReadTail:
+    clip :@audio\miniaudio\ma_audio_buffer
+    output :@
+    return: audio\miniaudio\ma_uint64
+    run:
+        requested :audio\miniaudio\ma_uint64 256
+        loop :audio\miniaudio\ma_bool32 0
+        return: audio\miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)

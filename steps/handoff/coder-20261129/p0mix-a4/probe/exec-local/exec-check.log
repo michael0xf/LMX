@@ -1,0 +1,55 @@
+[New Thread 10128.0x18a0]
+[New Thread 10128.0x1f18]
+GRAPH-BEFORE-BEGIN
+L2:
+    fn: probe_e4_store_only () int
+        []: int quote 3
+        :=: (quote [] 1U) 4
+        return: 7
+    end: probe_e4_store_only
+    send:
+        exit:
+            exit_code: (probe_e4_store_only)
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    fn: probe_e4_store_only () int
+        []: int quote 3
+        :=: (quote [] 1U) 4
+        return: 7
+    end: probe_e4_store_only
+    send:
+        exit:
+            exit_code: (probe_e4_store_only)
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-AFTER-END
+[New Thread 10128.0x345c]
+l2_eternal_driver: 42 checks, 0 roots
+[Thread 10128.0x345c exited with code 0]
+[Thread 10128.0x18a0 exited with code 0]
+[Thread 10128.0x1f18 exited with code 0]
+[Inferior 1 (process 10128) exited normally]
+EXEC lmx_graph_call calls 0
+EXEC lmx_graph_run calls 0
+EXEC lmx_graph_call_data calls 0
+EXEC lmx_graph_launch calls 0
+EXEC lmx_graph_launch_value calls 0
+EXEC lmx_graph_eval calls 0
+EXEC lmx_graph_eval_value calls 0
+EXEC lmx_graph_eval_tree calls 0
+EXEC lmx_graph_invoke calls 0
+EXEC lm_graph_build_root calls 1
+EXEC lm_graph_build_field calls 3
+EXEC lm_graph_build_node calls 24
+EXEC-END events 28

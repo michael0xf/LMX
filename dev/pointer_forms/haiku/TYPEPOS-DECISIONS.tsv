@@ -1,0 +1,3 @@
+path	word	decision	position	basis
+selfbuild/tests/dyn/whole_arguments.lm2	GArgs	type	result of a head (a written result @: T)	declared in the same file (declaration head at line 31): Opus (e), 1 Dec
+l2src/tests/unit_unknown_type.lm2	Foo	value	the first word of a group after a mark	declared nowhere in the visible tree; the file tests an undeclared type, so it stays flagged (Opus (c), 1 Dec)

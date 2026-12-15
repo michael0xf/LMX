@@ -1,0 +1,50 @@
+@: Observed (
+    int: first 0
+    int: second 0
+    int: leaf_count 0
+    int: sub_count 0
+    int: bumped 0
+    int: touch_calls 0
+    int: from_data 0
+    int: from_data_again 0
+    int: data_count 0
+    int: code_count 0
+    int: ignored_initializer 0
+)
+@: touch_case (
+    return: int
+    touch(
+        Observed\touch_calls := Observed\touch_calls + 1
+        return: 99
+    )
+)
+@: State_case (
+    int: out 0
+    int: bumps 0
+    @: leaf_case (
+        int: count 0
+        return: int
+        leaf(
+            leaf_case\count := leaf_case\count + 1
+            return: leaf_case\count
+        )
+    )
+    @: bump_case (
+        int: n 0
+        bump(
+            bump_case\n := bump_case\n + 1
+            State_case\bumps := State_case\bumps + 1
+        )
+    )
+    State(
+        State_case\out := leaf_case\leaf()
+        bump_case\bump()
+    )
+)
+State_case\State()
+Observed\first := State_case\out
+State_case\State()
+Observed\second := State_case\out
+Observed\leaf_count := State_case\leaf_case\count
+Observed\sub_count := State_case\bump_case\n
+Observed\bumped := State_case\bumps

@@ -1,0 +1,9 @@
+Worker:
+    return: int
+    work:
+        x :int 5
+        if: x = 5
+            x :int 9
+            x := x + 1
+        end: if
+        return: x

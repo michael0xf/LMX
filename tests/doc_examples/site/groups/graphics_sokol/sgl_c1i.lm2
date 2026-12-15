@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sokol\sgl_c1i(rgba)
+    calls += 1

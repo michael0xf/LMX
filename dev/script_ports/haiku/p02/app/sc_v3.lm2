@@ -1,0 +1,217 @@
+fn: static_run (char@: base) int
+    char@@: names 0
+    size_t: ns 0U
+    size_t: cs 0U
+    list_sources(base, @ names, @ ns, @ cs)
+    char@@: texts c.calloc(ns + 1U, sizeof(char@))
+    char@@: codes c.calloc(ns + 1U, sizeof(char@))
+    char@@: hashes c.calloc(ns + 1U, sizeof(char@))
+    size_t@: lens c.calloc(ns + 1U, c.sizeof(c.size_t))
+    if: texts = 0 || codes = 0 || hashes = 0 || lens = 0
+        c.fprintf(c.stderr, "Out of memory\n")
+        return: 1
+    ---
+    char@@: errs 0
+    size_t: nerr 0U
+    size_t: cerr 0U
+    char@@: dnames 0
+    size_t: nd 0U
+    size_t: capd 0U
+    char@@: fields 0
+    size_t: nfl 0U
+    size_t: capfl 0U
+    # first loop: each source as the Python loop does
+    size_t: i 0U
+    while: i < ns
+        char@: full txt_cat(txt_cat(base, "/"), names[i])
+        if: read_source(full, @ texts[i], @ lens[i], @ hashes[i]) != 0
+            c.fprintf(c.stderr, "Cannot read %s as UTF-8 text\n", names[i])
+            return: 1
+        ---
+        int: mr mask_code(texts[i], lens[i], @ codes[i])
+        if: mr = 2
+            c.fprintf(c.stderr, "Out of memory\n")
+            return: 1
+        ---
+        if: mr = 1
+            vpush_char(@ errs, @ nerr, @ cerr, txt_cat(names[i], ": unfinished literal in limited lexical check"))
+        ---
+        if: c.memchr(texts[i], 9, lens[i]) != 0
+            vpush_char(@ errs, @ nerr, @ cerr, txt_cat(names[i], ": tab indentation"))
+        ---
+        lint_lines(names[i], texts[i], lens[i], @ errs, @ nerr, @ cerr)
+        if: stack_check(names[i], codes[i], lens[i], @ errs, @ nerr, @ cerr) != 0
+            c.fprintf(c.stderr, "Out of memory\n")
+            return: 1
+        ---
+        if: has_sync(codes[i], lens[i]) != 0
+            vpush_char(@ errs, @ nerr, @ cerr, txt_cat(names[i], ": L3 draft uses synchronized"))
+        ---
+        defs_scan(names[i], codes[i], lens[i], @ dnames, @ nd, @ capd, @ fields, @ nfl, @ capfl, @ errs, @ nerr, @ cerr)
+        i := i + 1U
+    ---
+    # second loop: undefined project names and first path steps
+    i := 0U
+    while: i < ns
+        names_check(names[i], codes[i], lens[i], @ dnames, @ nd, @ fields, @ nfl, @ errs, @ nerr, @ cerr)
+        i := i + 1U
+    ---
+    # links of every Markdown file below base (java_original excluded), in sorted order
+    char@@: mds 0
+    size_t: nmd 0U
+    size_t: cmd 0U
+    walk_files(base, "", ".md", "java_original", @ mds, @ nmd, @ cmd)
+    sort_paths(mds, nmd)
+    size_t: links 0U
+    size_t: k 0U
+    while: k < nmd
+        char@: md_full txt_cat(txt_cat(base, "/"), mds[k])
+        size_t: mtl 0U
+        char@: mtext 0
+        char@: mhash 0
+        if: read_source(md_full, @ mtext, @ mtl, @ mhash) != 0
+            c.fprintf(c.stderr, "Cannot read %s as UTF-8 text\n", mds[k])
+            return: 1
+        ---
+        char@: md_bs txt_ndup(mds[k], c.strlen(mds[k]))
+        size_t: p 0U
+        while: md_bs[p] != 0
+            if: md_bs[p] = 47
+                md_bs[p] := 92
+            ---
+            p := p + 1U
+        ---
+        size_t: last 0U
+        size_t: sc 0U
+        while: sc < c.strlen(md_bs)
+            if: md_bs[sc] = 92
+                last := sc
+            ---
+            sc := sc + 1U
+        ---
+        char@: md_dir txt_cat(base, "\\")
+        if: last > 0U
+            md_dir := txt_cat(txt_cat(base, "\\"), txt_ndup(md_bs, last))
+        ---
+        check_links(md_bs, md_dir, mtext, mtl, @ links, @ errs, @ nerr, @ cerr)
+        k := k + 1U
+    ---
+    # retained Java tree and its manifest
+    size_t: retained 0U
+    char@: man_path txt_cat(base, "\\validation\\java_original_manifest.json")
+    if: os_path_kind(man_path) != 0
+        size_t: mn 0U
+        char@: mraw file_read(man_path, @ mn)
+        if: mraw = 0
+            c.fprintf(c.stderr, "java_original_manifest.json: cannot be read\n")
+            return: 1
+        ---
+        size_t: mobj 0U
+        size_t: mend 0U
+        if: dj_document(mraw, mn, @ mobj, @ mend) != 2
+            c.fprintf(c.stderr, "java_original_manifest.json: not one JSON object\n")
+            return: 1
+        ---
+        size_t: fv 0U
+        size_t: fa 0U
+        if: dj_property(mraw, mn, mobj, "files", @ fv, @ fa) != 1 || mraw[fv] != 91
+            c.fprintf(c.stderr, "java_original_manifest.json: no files array\n")
+            return: 1
+        ---
+        char@@: mpaths 0
+        char@@: mshas 0
+        size_t: npaths 0U
+        size_t: cpaths 0U
+        size_t: nsh 0U
+        size_t: csh 0U
+        size_t: row dj_ws(mraw, fa, fv + 1U)
+        while: row < fa && mraw[row] != 93
+            if: dj_span(mraw, fa, row, @ mend) != 2
+                c.fprintf(c.stderr, "java_original_manifest.json: a row is not a JSON object\n")
+                return: 1
+            ---
+            char@: rpath json_text(mraw, fa, row, "path")
+            char@: rsha json_text(mraw, fa, row, "sha256")
+            if: rpath = 0 || rsha = 0
+                c.fprintf(c.stderr, "java_original_manifest.json: a row lacks path or sha256\n")
+                return: 1
+            ---
+            vpush_char(@ mpaths, @ npaths, @ cpaths, rpath)
+            vpush_char(@ mshas, @ nsh, @ csh, rsha)
+            if: dj_array_next(mraw, fa, mend, @ row) != 0
+                c.fprintf(c.stderr, "java_original_manifest.json: the files array is not valid JSON\n")
+                return: 1
+            ---
+        ---
+        char@@: actual 0
+        size_t: nact 0U
+        size_t: cact 0U
+        walk_files(txt_cat(base, "\\java_original"), "", 0, "", @ actual, @ nact, @ cact)
+        char@@: sm c.calloc(npaths + 1U, sizeof(char@))
+        size_t: q 0U
+        while: q < npaths
+            sm[q] := mpaths[q]
+            q := q + 1U
+        ---
+        sort_names(sm, npaths, 0)
+        sort_names(actual, nact, 0)
+        size_t: nm2 uniq_sorted(sm, npaths)
+        size_t: na2 uniq_sorted(actual, nact)
+        int: same_tree 1
+        if: nm2 != na2
+            same_tree := 0
+        else:
+            q := 0U
+            while: q < nm2
+                if: c.strcmp(sm[q], actual[q]) != 0
+                    same_tree := 0
+                ---
+                q := q + 1U
+            ---
+        ---
+        if: same_tree = 0
+            vpush_char(@ errs, @ nerr, @ cerr, "retained Java tree differs from original inventory")
+        ---
+        size_t: r 0U
+        while: r < npaths
+            char@: full_java txt_cat(txt_cat(base, "\\java_original\\"), mpaths[r])
+            int: ok 0
+            if: os_path_kind(full_java) != 0 && file_matches_sha(full_java, mshas[r]) != 0
+                ok := 1
+            ---
+            if: ok = 0
+                vpush_char(@ errs, @ nerr, @ cerr, txt_cat("retained Java changed: ", mpaths[r]))
+            ---
+            retained := retained + 1U
+            r := r + 1U
+        ---
+    else:
+        vpush_char(@ errs, @ nerr, @ cerr, "missing original Java preservation manifest")
+    ---
+    # report
+    char@: status "STATIC_CHECKS_PASS"
+    if: nerr > 0U
+        status := "STATIC_CHECKS_FAIL"
+    ---
+    char@: stamp gen_stamp()
+    char@: out_path txt_cat(base, "\\validation\\static_report.json")
+    c.FILE@: fout os_file_open(out_path, "w")
+    if: fout = 0
+        c.fprintf(c.stderr, "Cannot write static_report.json\n")
+        return: 1
+    ---
+    emit_report(fout, stamp, status, ns, nd, links, retained, names, hashes, errs, nerr)
+    int: bad c.ferror(fout) != 0
+    if: c.fclose(fout) != 0
+        bad := 1
+    ---
+    if: bad != 0
+        c.fprintf(c.stderr, "Cannot write static_report.json\n")
+        return: 1
+    ---
+    emit_summary(c.stdout, status, ns, nd, links, retained, errs, nerr)
+    if: nerr > 0U
+        return: 1
+    ---
+    return: 0
+end: static_run

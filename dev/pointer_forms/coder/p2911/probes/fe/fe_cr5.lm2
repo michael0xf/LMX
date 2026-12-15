@@ -1,0 +1,9 @@
+fn: fe_cr5 (const: (char@: source); size_t: p) int
+    if: source[p] = '\r'
+        return: 1
+    ---
+    if: source[p] = '\n'
+        return: 2
+    ---
+    return: 0
+end: fe_cr5

@@ -1,0 +1,18 @@
+# Witness: a formal written as an argument of a modifier takes the value supplied for it (const: сохранён, правило 46).
+@: Observed (
+    int: seen 0
+)
+@: TwiceArea (
+    const: int: a 1
+    return: int
+    twice(
+        return: a * 2
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := TwiceArea\twice(21)
+    )
+)
+MainArea\main()

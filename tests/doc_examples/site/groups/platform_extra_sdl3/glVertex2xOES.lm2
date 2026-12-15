@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glVertex2xOES(x)
+    calls += 1

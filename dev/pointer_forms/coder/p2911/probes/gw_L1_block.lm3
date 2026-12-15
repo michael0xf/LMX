@@ -1,0 +1,8 @@
+# gw_L1_block, 4 Dec 2026 (coder): the level receiver L1 in CODE (L1 is NOT in the receiver list)
+# Norm: docs/spec/LMX_grammar.ru.md :929-:931 (the levels are one family of record heads)
+# Expected by the norm: decided by the norm: the same family as L2
+Case:
+    int: seen 0
+    run:
+        L1:
+            data\seen := 42

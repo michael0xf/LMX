@@ -1,0 +1,616 @@
+C99Native_bundles_extra_cute_sync:
+    component :[]char "bundles_extra:cute_sync"
+    Types:
+        lmx_bundles_extra_cute_sync_readonly_char_232e6cf982:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_bundles_extra_cute_sync_void_void_de52bd7e9a:
+            source :[]char "void ( * ) ( void * )"
+            role :[]char "parameter"
+    Entries:
+        capi_3b197b4c8378747a:
+            symbol :[]char "cute_atomic_add"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 190
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_9b0f17d04a998de7:
+            symbol :[]char "cute_atomic_cas"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 206
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_1485a27592554898:
+            symbol :[]char "cute_atomic_get"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_atomic_get ( cute_atomic_int_t * atomic )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 200
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_9a15bfa1eda3f4fa:
+            symbol :[]char "cute_atomic_ptr_cas"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 222
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_0e1dd35e3e87f689:
+            symbol :[]char "cute_atomic_ptr_get"
+            header :[]char "cute_sync.h"
+            signature :[]char "void * cute_atomic_ptr_get ( void * * atomic )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 216
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_0110f724f313e669:
+            symbol :[]char "cute_atomic_ptr_set"
+            header :[]char "cute_sync.h"
+            signature :[]char "void * cute_atomic_ptr_set ( void * * atomic , void * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 211
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_fb5c01c55b8ba325:
+            symbol :[]char "cute_atomic_set"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_atomic_set ( cute_atomic_int_t * atomic , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 195
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_093da2395376c214:
+            symbol :[]char "cute_cacheline_size"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_cacheline_size ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 180
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_1e5cf3e629de3a08:
+            symbol :[]char "cute_core_count"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_core_count ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 175
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_4db5a852c15c5a59:
+            symbol :[]char "cute_cv_create"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_cv_t cute_cv_create ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_cv_t"
+            line :size_t 102
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_463fce82a5ff5123:
+            symbol :[]char "cute_cv_destroy"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_cv_destroy ( cute_cv_t * cv )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 121
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_56735de19e06366b:
+            symbol :[]char "cute_cv_wait"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 120
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_bb4c907529177bf3:
+            symbol :[]char "cute_cv_wake_all"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_cv_wake_all ( cute_cv_t * cv )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 108
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_8e73aebd5dcff0d1:
+            symbol :[]char "cute_cv_wake_one"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_cv_wake_one ( cute_cv_t * cv )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 114
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_5f88c2dd009e6783:
+            symbol :[]char "cute_lock"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_lock ( cute_mutex_t * mutex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 85
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_976e1f48c0ed3e12:
+            symbol :[]char "cute_mutex_create"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_mutex_t cute_mutex_create ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_mutex_t"
+            line :size_t 80
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_8d9fbf7bab4062b0:
+            symbol :[]char "cute_mutex_destroy"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_mutex_destroy ( cute_mutex_t * mutex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 97
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_60b26145a6d4b5f6:
+            symbol :[]char "cute_ram_size"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_ram_size ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 185
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_2f396e4c4b5f2d11:
+            symbol :[]char "cute_read_lock"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_read_lock ( cute_rw_lock_t * rw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 242
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_3e88166780ee8498:
+            symbol :[]char "cute_read_unlock"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_read_unlock ( cute_rw_lock_t * rw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 247
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_5c534ed27f6792c0:
+            symbol :[]char "cute_rw_lock_create"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_rw_lock_t cute_rw_lock_create ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_rw_lock_t"
+            line :size_t 237
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_47bd4ab7f5be3f30:
+            symbol :[]char "cute_rw_lock_destroy"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_rw_lock_destroy ( cute_rw_lock_t * rw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 265
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_152910621df72896:
+            symbol :[]char "cute_semaphore_create"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_semaphore_t cute_semaphore_create ( int initial_count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_semaphore_t"
+            line :size_t 127
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_68cf45f9d492a2f7:
+            symbol :[]char "cute_semaphore_destroy"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_semaphore_destroy ( cute_semaphore_t * semaphore )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 148
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_2cbf2cb43b92c277:
+            symbol :[]char "cute_semaphore_post"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_semaphore_post ( cute_semaphore_t * semaphore )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 133
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_324231e1dc372afe:
+            symbol :[]char "cute_semaphore_try"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_semaphore_try ( cute_semaphore_t * semaphore )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 139
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_03970cc22bab7d03:
+            symbol :[]char "cute_semaphore_value"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_semaphore_value ( cute_semaphore_t * semaphore )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 147
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_f3cbf45c69d469f5:
+            symbol :[]char "cute_semaphore_wait"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_semaphore_wait ( cute_semaphore_t * semaphore )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 146
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_b69fbdd447c214db:
+            symbol :[]char "cute_thread_create"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , void * udata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_thread_t *"
+            line :size_t 150
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_sync_readonly_char_232e6cf982"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_d6b36eff8e33b8ad:
+            symbol :[]char "cute_thread_detach"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_thread_detach ( cute_thread_t * thread )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 159
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_600144cc7da8077f:
+            symbol :[]char "cute_thread_get_id"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_thread_id_t"
+            line :size_t 160
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_9c76f3f12ee1686d:
+            symbol :[]char "cute_thread_id"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_thread_id_t cute_thread_id ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_thread_id_t"
+            line :size_t 161
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_def9e8b0c15c1ce1:
+            symbol :[]char "cute_thread_wait"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_thread_wait ( cute_thread_t * thread )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 169
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_5309bdba957c9aad:
+            symbol :[]char "cute_threadpool_add_task"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( void * ) , void * param )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 286
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_sync_void_void_de52bd7e9a"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_0f6eb245efb585b9:
+            symbol :[]char "cute_threadpool_create"
+            header :[]char "cute_sync.h"
+            signature :[]char "cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_threadpool_t *"
+            line :size_t 279
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_c826adbcc3ff62e6:
+            symbol :[]char "cute_threadpool_destroy"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_threadpool_destroy ( cute_threadpool_t * pool )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 302
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_7ca1d6785cfa4b14:
+            symbol :[]char "cute_threadpool_kick"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_threadpool_kick ( cute_threadpool_t * pool )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 297
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_892a8321564b6f4c:
+            symbol :[]char "cute_threadpool_kick_and_wait"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 292
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_54d4465b6ed2b8a7:
+            symbol :[]char "cute_trylock"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_trylock ( cute_mutex_t * mutex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 96
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_8a6f831c599e07f8:
+            symbol :[]char "cute_unlock"
+            header :[]char "cute_sync.h"
+            signature :[]char "int cute_unlock ( cute_mutex_t * mutex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 90
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_daaa4b874469aac3:
+            symbol :[]char "cute_write_lock"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_write_lock ( cute_rw_lock_t * rw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 255
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"
+        capi_99ea10d80d5e2f0a:
+            symbol :[]char "cute_write_unlock"
+            header :[]char "cute_sync.h"
+            signature :[]char "void cute_write_unlock ( cute_rw_lock_t * rw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 260
+            Conditions:
+                item0 :[]char "if !defined(CUTE_SYNC_H)"
+            Targets:
+                item0 :[]char "LMX::cute_sync"

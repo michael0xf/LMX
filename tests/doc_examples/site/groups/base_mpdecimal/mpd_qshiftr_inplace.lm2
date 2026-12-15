@@ -1,0 +1,6 @@
+ReadQshiftrInplace:
+    givenResult :@number\decimal\mpdecimal\mpd_t
+    n :number\decimal\mpdecimal\mpd_ssize_t
+    return: number\decimal\mpdecimal\mpd_uint_t
+    run:
+        return: number\decimal\mpdecimal\qshiftr_inplace(givenResult n)

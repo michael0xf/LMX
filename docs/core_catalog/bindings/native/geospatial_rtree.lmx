@@ -1,0 +1,276 @@
+C99Native_geospatial_rtree:
+    component :[]char "geospatial:rtree"
+    Types:
+        lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2:
+            source :[]char "bool ( * ) ( const double * min , const double * max , const void * data , void * udata )"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_bool_readonly_void_item_void_into_void_udata_7b7b6d0d4a:
+            source :[]char "bool ( * ) ( const void * item , void * * into , void * udata )"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_int_readonly_void_a_readonly_void_b_void_udata_3df584d686:
+            source :[]char "int ( * ) ( const void * a , const void * b , void * udata )"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_readonly_double_be7ce79cfa:
+            source :[]char "const double *"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6:
+            source :[]char "const struct rtree *"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_readonly_void_596d4c53fd:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_struct_rtree_8cbfc3b18b:
+            source :[]char "struct rtree *"
+            role :[]char "result"
+        lmx_geospatial_rtree_struct_rtree_db2b581403:
+            source :[]char "struct rtree *"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_void_readonly_void_item_void_udata_36acc7ee37:
+            source :[]char "void ( * ) ( const void * item , void * udata )"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_void_size_t_13154702a6:
+            source :[]char "void * ( * ) ( size_t )"
+            role :[]char "parameter"
+        lmx_geospatial_rtree_void_void_8990912009:
+            source :[]char "void ( * ) ( void * )"
+            role :[]char "parameter"
+    Entries:
+        capi_e17f29fd21dfb122:
+            symbol :[]char "rtree_clone"
+            header :[]char "rtree.h"
+            signature :[]char "struct rtree * rtree_clone ( struct rtree * tr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct rtree *"
+            line :size_t 28
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+                item1 :[]char "lmx_geospatial_rtree_struct_rtree_8cbfc3b18b"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_d9aef1298360f406:
+            symbol :[]char "rtree_count"
+            header :[]char "rtree.h"
+            signature :[]char "size_t rtree_count ( const struct rtree * tr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 78
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_7a3095ca44af00de:
+            symbol :[]char "rtree_delete"
+            header :[]char "rtree.h"
+            signature :[]char "bool rtree_delete ( struct rtree * tr , const double * min , const double * max , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 87
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+                item1 :[]char "lmx_geospatial_rtree_readonly_double_be7ce79cfa"
+                item2 :[]char "lmx_geospatial_rtree_readonly_void_596d4c53fd"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_884a07bfa7f092bb:
+            symbol :[]char "rtree_delete_with_comparator"
+            header :[]char "rtree.h"
+            signature :[]char "bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , const double * max , const void * data , int ( * compare ) ( const void * a , const void * b , void * udata ) , void * udata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 95
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+                item1 :[]char "lmx_geospatial_rtree_readonly_double_be7ce79cfa"
+                item2 :[]char "lmx_geospatial_rtree_readonly_void_596d4c53fd"
+                item3 :[]char "lmx_geospatial_rtree_int_readonly_void_a_readonly_void_b_void_udata_3df584d686"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_249f3d97d609fe05:
+            symbol :[]char "rtree_free"
+            header :[]char "rtree.h"
+            signature :[]char "void rtree_free ( struct rtree * tr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 23
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_4d096ee227d83779:
+            symbol :[]char "rtree_insert"
+            header :[]char "rtree.h"
+            signature :[]char "bool rtree_insert ( struct rtree * tr , const double * min , const double * max , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 59
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+                item1 :[]char "lmx_geospatial_rtree_readonly_double_be7ce79cfa"
+                item2 :[]char "lmx_geospatial_rtree_readonly_void_596d4c53fd"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_ccc9036738a89c4a:
+            symbol :[]char "rtree_new"
+            header :[]char "rtree.h"
+            signature :[]char "struct rtree * rtree_new ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct rtree *"
+            line :size_t 14
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_8cbfc3b18b"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_5fe0027fb179e342:
+            symbol :[]char "rtree_new_with_allocator"
+            header :[]char "rtree.h"
+            signature :[]char "struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void ( * free ) ( void * ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct rtree *"
+            line :size_t 20
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_void_size_t_13154702a6"
+                item1 :[]char "lmx_geospatial_rtree_void_void_8990912009"
+                item2 :[]char "lmx_geospatial_rtree_struct_rtree_8cbfc3b18b"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_2a90151301899328:
+            symbol :[]char "rtree_opt_relaxed_atomics"
+            header :[]char "rtree.h"
+            signature :[]char "void rtree_opt_relaxed_atomics ( struct rtree * tr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 106
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_2c0a805aa5987e82:
+            symbol :[]char "rtree_rect"
+            header :[]char "rtree.h"
+            signature :[]char "void rtree_rect ( struct rtree * tr , double * min , double * max )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 102
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_06279c98eef81c4c:
+            symbol :[]char "rtree_scan"
+            header :[]char "rtree.h"
+            signature :[]char "void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 73
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6"
+                item1 :[]char "lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_56aedb6d5e9b2e25:
+            symbol :[]char "rtree_search"
+            header :[]char "rtree.h"
+            signature :[]char "void rtree_search ( const struct rtree * tr , const double * min , const double * max , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 66
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6"
+                item1 :[]char "lmx_geospatial_rtree_readonly_double_be7ce79cfa"
+                item2 :[]char "lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_28d05c0f42570c11:
+            symbol :[]char "rtree_set_item_callbacks"
+            header :[]char "rtree.h"
+            signature :[]char "void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 38
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+                item1 :[]char "lmx_geospatial_rtree_bool_readonly_void_item_void_into_void_udata_7b7b6d0d4a"
+                item2 :[]char "lmx_geospatial_rtree_void_readonly_void_item_void_udata_36acc7ee37"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"
+        capi_12f5649112263d49:
+            symbol :[]char "rtree_set_udata"
+            header :[]char "rtree.h"
+            signature :[]char "void rtree_set_udata ( struct rtree * tr , void * udata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 46
+            Aliases:
+                item0 :[]char "lmx_geospatial_rtree_struct_rtree_db2b581403"
+            Conditions:
+                item0 :[]char "ifndef RTREE_H"
+            Targets:
+                item0 :[]char "LMX::rtree"

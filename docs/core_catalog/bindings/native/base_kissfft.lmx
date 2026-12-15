@@ -1,0 +1,259 @@
+C99Native_base_kissfft:
+    component :[]char "base:kissfft"
+    Types:
+        lmx_base_kissfft_readonly_int_a8f883e564:
+            source :[]char "const int *"
+            role :[]char "parameter"
+        lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77:
+            source :[]char "const kiss_fft_cpx *"
+            role :[]char "parameter"
+        lmx_base_kissfft_readonly_kiss_fft_scalar_8df1cb6d20:
+            source :[]char "const kiss_fft_scalar *"
+            role :[]char "parameter"
+    Entries:
+        capi_99508543c44899a0:
+            symbol :[]char "kfc_cleanup"
+            header :[]char "kfc.h"
+            signature :[]char "void KISS_FFT_API kfc_cleanup ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kfc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 48
+            Conditions:
+                item0 :[]char "ifndef KFC_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_efbe456a765fdfa1:
+            symbol :[]char "kfc_fft"
+            header :[]char "kfc.h"
+            signature :[]char "void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kfc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 43
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77"
+            Conditions:
+                item0 :[]char "ifndef KFC_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_4d486dcd91cde067:
+            symbol :[]char "kfc_ifft"
+            header :[]char "kfc.h"
+            signature :[]char "void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kfc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 45
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77"
+            Conditions:
+                item0 :[]char "ifndef KFC_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_fe71bec71a4ba0fb:
+            symbol :[]char "kiss_fft"
+            header :[]char "kiss_fft.h"
+            signature :[]char "void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 129
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77"
+            Conditions:
+                item0 :[]char "ifndef KISS_FFT_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_8318dc5908d4364d:
+            symbol :[]char "kiss_fft_alloc"
+            header :[]char "kiss_fft.h"
+            signature :[]char "kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "kiss_fft_cfg"
+            line :size_t 117
+            Conditions:
+                item0 :[]char "ifndef KISS_FFT_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_6b5e51bf4cb6ae9f:
+            symbol :[]char "kiss_fft_cleanup"
+            header :[]char "kiss_fft.h"
+            signature :[]char "void KISS_FFT_API kiss_fft_cleanup ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 144
+            Conditions:
+                item0 :[]char "ifndef KISS_FFT_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_4488a19c73e22051:
+            symbol :[]char "kiss_fft_next_fast_size"
+            header :[]char "kiss_fft.h"
+            signature :[]char "int KISS_FFT_API kiss_fft_next_fast_size ( int n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 150
+            Conditions:
+                item0 :[]char "ifndef KISS_FFT_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_55a4d7c587d73fca:
+            symbol :[]char "kiss_fft_stride"
+            header :[]char "kiss_fft.h"
+            signature :[]char "void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout , int fin_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 134
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77"
+            Conditions:
+                item0 :[]char "ifndef KISS_FFT_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_c4861bb39d1b570d:
+            symbol :[]char "kiss_fftnd"
+            header :[]char "kiss_fftnd.h"
+            signature :[]char "void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 21
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77"
+            Conditions:
+                item0 :[]char "ifndef KISS_FFTND_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_e00b29335be3d451:
+            symbol :[]char "kiss_fftnd_alloc"
+            header :[]char "kiss_fftnd.h"
+            signature :[]char "kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , int inverse_fft , void * mem , size_t * lenmem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "kiss_fftnd_cfg"
+            line :size_t 20
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_int_a8f883e564"
+            Conditions:
+                item0 :[]char "ifndef KISS_FFTND_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_4ca8e1bfccf3006f:
+            symbol :[]char "kiss_fftndr"
+            header :[]char "kiss_fftndr.h"
+            signature :[]char "void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 31
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_scalar_8df1cb6d20"
+            Conditions:
+                item0 :[]char "ifndef KISS_NDR_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_853c2de1df470a8e:
+            symbol :[]char "kiss_fftndr_alloc"
+            header :[]char "kiss_fftndr.h"
+            signature :[]char "kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , int inverse_fft , void * mem , size_t * lenmem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "kiss_fftndr_cfg"
+            line :size_t 23
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_int_a8f883e564"
+            Conditions:
+                item0 :[]char "ifndef KISS_NDR_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_4214401cc8fa50ce:
+            symbol :[]char "kiss_fftndri"
+            header :[]char "kiss_fftndr.h"
+            signature :[]char "void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 40
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77"
+            Conditions:
+                item0 :[]char "ifndef KISS_NDR_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_a3e765d3dfc10e81:
+            symbol :[]char "kiss_fftr"
+            header :[]char "kiss_fftr.h"
+            signature :[]char "void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 37
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_scalar_8df1cb6d20"
+            Conditions:
+                item0 :[]char "ifndef KISS_FTR_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_1bd7eeaf6e1b9b01:
+            symbol :[]char "kiss_fftr_alloc"
+            header :[]char "kiss_fftr.h"
+            signature :[]char "kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "kiss_fftr_cfg"
+            line :size_t 29
+            Conditions:
+                item0 :[]char "ifndef KISS_FTR_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"
+        capi_f184bbf783bbdf1e:
+            symbol :[]char "kiss_fftri"
+            header :[]char "kiss_fftr.h"
+            signature :[]char "void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 43
+            Aliases:
+                item0 :[]char "lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77"
+            Conditions:
+                item0 :[]char "ifndef KISS_FTR_H"
+            Targets:
+                item0 :[]char "LMX::kissfft"

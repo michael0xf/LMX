@@ -1,0 +1,63 @@
+name: Run cross-built LMX on macOS
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  cross-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lmx-dev
+            tools/lmx_dev
+      - name: Build the host P5 translator for the selected-call fixture
+        run: |
+          python3 -B lmx-dev/bootstrap/check_kernel_draft.py --case lower_case \
+            --target-os linux --data-model lp64 --profile fast --cc gcc --jobs 1
+      - name: Build both macOS executables from LMX
+        run: |
+          tool=zig-x86_64-linux-0.15.2
+          curl --fail --retry 2 -sSL "https://ziglang.org/download/0.15.2/$tool.tar.xz" -o "$RUNNER_TEMP/zig.tar.xz"
+          echo "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239  $RUNNER_TEMP/zig.tar.xz" | sha256sum -c
+          tar -xf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP"
+          export LMX_ZIG="$RUNNER_TEMP/$tool/zig"
+          p5=(build/kernel-draft/verification-*/lower_case/program)
+          for target in macos-arm64 macos-x86_64; do
+            python3 -B lmx-dev/c99.py lmx-dev/kernel-draft/tests/translation-entries.txt \
+              --p5 "${p5[0]}" --entry 'Case\keep' --target "$target" --profile small -o "build/$target"
+          done
+          tar -C build -czf build/darwin.tar.gz macos-arm64 macos-x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: darwin-products
+          path: build/darwin.tar.gz
+          retention-days: 1
+
+  execute:
+    needs: cross-build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: macos-15, arch: arm64}
+          - {runner: macos-15-intel, arch: x86_64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: darwin-products
+      - name: Run the binary for this CPU
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(uname -m)" = "$ARCH"
+          tar -xzf darwin.tar.gz "macos-$ARCH"
+          shasum -a 256 "macos-$ARCH"
+          rc=0
+          "./macos-$ARCH" || rc=$?
+          echo "Case keep returned $rc"
+          test "$rc" -eq 42

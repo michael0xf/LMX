@@ -1,0 +1,12 @@
+Original:
+    value :int 4
+    return: int
+    read:
+        return: value
+
+Other:
+    value :int 90
+    alias :@ @(Original\read)
+    return: int
+    demo:
+        return: alias()

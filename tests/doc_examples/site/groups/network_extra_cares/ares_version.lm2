@@ -1,0 +1,2 @@
+const: address :@char net\dns\cares\ares_version(version)
+hasAddress :int (address != 0)

@@ -1,0 +1,6 @@
+QuarterTurn:
+    return: float
+    run:
+        const: degrees :float 180.0
+        halfTurn :float sensor\fusion\FusionDegreesToRadians(degrees)
+        return: halfTurn / 2.0

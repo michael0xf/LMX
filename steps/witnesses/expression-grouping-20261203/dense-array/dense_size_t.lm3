@@ -1,0 +1,9 @@
+# size_t dense initializer; the first element is beyond int. Expected: first = 3000000000, second = 5. Entry Trial\read.
+[]size_t: sizes [3000000000U 5U]
+Observed:
+    size_t: first 0U
+    size_t: second 0U
+Trial:
+    read:
+        Observed\first := sizes[0]
+        Observed\second := sizes[1]

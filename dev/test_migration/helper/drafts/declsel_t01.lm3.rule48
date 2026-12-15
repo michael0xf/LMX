@@ -1,0 +1,19 @@
+# Witness: one declaration with one formal, called with one value
+# Перевод (правило 48, форма batch-20): формал в DATA области; вызов с одним значением.
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        return: a * 2
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\seen := FArea\f(5)
+    end: main
+)
+main_case\main()

@@ -1,0 +1,321 @@
+include: "<string.h>"
+NamesCheck:
+    return: int
+    run:
+        @KernelArena: arena Arena\chunk_size\create(128U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            return: 32
+        @lmx: data Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) 0 2U)
+        @lmx: child Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) data 0U)
+        if: data = 0 || child = 0
+            return: 2
+        @@: slots (cast: (@@) data\storage)
+        slots[0] := child
+        slots[1] := child
+        if: Names\arena_slot_bytes_count\bind(arena @slots[0] "alpha" 5U) != 0 || Names\arena_slot_bytes_count\bind(arena @slots[1] "beta" 4U) != 0
+            return: 3
+        @lmx: first Names\arena_slot\lookup(arena @slots[0])
+        @lmx: second Names\arena_slot\lookup(arena @slots[1])
+        if: first = 0 || second = 0 || first = second || length(first) != 5U || length(second) != 4U
+            return: 4
+        if: Memory\left_right_count\compare(first\storage "alpha" 5U) != 0 || Memory\left_right_count\compare(second\storage "beta" 4U) != 0
+            return: 5
+        if: first != Names\arena_bytes_count\intern(arena "alpha" 5U) || first = Names\arena_bytes_count\intern(arena "`alpha`" 7U)
+            return: 6
+        if: Names\arena_slot_bytes_count\bind(arena @slots[0] "gamma" 5U) = 0 || Names\arena_slot_bytes_count\bind(arena @slots[0] "alpha" 5U) != 0
+            return: 7
+        if: Names\arena_structure_slot\register(arena child @slots[1]) != 0 || Names\arena_structure_slot\register(arena child @slots[1]) != 0
+            return: 12
+        if: Names\arena_structure_slot\register(arena child @slots[0]) = 0 || Names\arena_structure\find(arena child) != @slots[1]
+            return: 13
+        int: number 77
+        slots[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @number)
+        if: Names\arena_slot\lookup(arena @slots[0]) != first || parent(child) != data || slots[1] != child
+            return: 8
+        if: Records\value\type_of((cast: (@byte) first)) != Types\arena_to_ref_lmx\characters(arena)
+            return: 9
+        @lmx: empty Names\arena_bytes_count\intern(arena 0 0U)
+        if: empty = 0 || length(empty) != 0U || empty\storage != 0 || empty != Names\arena_bytes_count\intern(arena 0 0U)
+            return: 10
+        @: foreign 0
+        if: Names\arena_slot_bytes_count\bind(arena @foreign "foreign" 7U) = 0
+            return: 11
+        @KernelArena: child_arena Arena\chunk_size\create(64U)
+        if: child_arena = 0 || Types\arena_canonical\start(child_arena arena) != 0
+            return: 14
+        @KernelRootFields: original (cast: (@KernelRootFields) arena\root\storage)
+        @KernelRootFields: child_state (cast: (@KernelRootFields) child_arena\root\storage)
+        if: Types\arena_to_ref_KernelArena\canonical(child_arena) != arena || original\type_rows != child_state\type_rows || original\names != child_state\names
+            return: 26
+        if: original\slot_names = child_state\slot_names || original\declarations = child_state\declarations || original\owner = child_state\owner || original\thread = child_state\thread
+            return: 27
+        if: Names\arena_bytes_count\intern(child_arena "alpha" 5U) != first || Types\arena_to_ref_lmx\integer(child_arena) != Types\arena_to_ref_lmx\integer(arena)
+            return: 15
+        if: Types\arena_item\pointer(child_arena Types\arena_to_ref_lmx\integer(child_arena)) != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\integer(arena))
+            return: 16
+        @lmx: child_data Graph\arena_parent_count\create(child_arena 0 2U)
+        if: child_data = 0
+            return: 17
+        @@: child_slots (cast: (@@) child_data\storage)
+        if: child_slots[0] != child_slots[1] || Arena\arena_address\owns_value(child_arena, (cast: (@byte) child_slots[0])) = 0
+            return: 28
+        if: Names\arena_slot_bytes_count\bind(child_arena @child_slots[0] "alpha" 5U) != 0 || Names\arena_slot\lookup(child_arena @child_slots[0]) != first
+            return: 18
+        if: Names\arena_slot\lookup(arena @child_slots[0]) != 0 || Names\arena_slot\lookup(child_arena @slots[0]) != 0
+            return: 19
+        @KernelArena: another Arena\chunk_size\create(32U)
+        if: another = 0 || Types\arena_canonical\start(another arena) != 0 || Names\arena_bytes_count\intern(another "alpha" 5U) != first
+            return: 23
+        @lmx: other_data Graph\arena_parent_count\create(another 0 1U)
+        if: other_data = 0 || Records\owner_index_to_ref\read(other_data 0U) = child_slots[0]
+            return: 24
+        # a composite name (a path, a head with prefixes) is the Structure of its parts, held by the row of a slot
+        @lmx: scope Graph\arena_parent_count\create(arena 0 2U)
+        @lmx: frame Graph\arena_parent_count\create(arena scope 0U)
+        if: scope = 0 || frame = 0 || heap\fill(arena) != 0
+            return: 40
+        @lmx: parts Graph\arena_parent_count\create(arena frame 2U)
+        if: parts = 0
+            return: 40
+        @@: scope_slots (cast: (@@) scope\storage)
+        @@: part_slots (cast: (@@) parts\storage)
+        scope_slots[0] := frame
+        if: Names\arena_slot_bytes_count\bind(arena @part_slots[0] "@" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @part_slots[1] "Model" 5U) != 0
+            return: 41
+        if: Names\arena_slot_record\bind(arena @scope_slots[0] parts) != 0 || Names\arena_slot_record\bind(arena @scope_slots[0] parts) != 0
+            return: 42
+        if: Names\arena_slot_record\bind(arena @scope_slots[0] first) = 0 || Names\arena_slot\lookup(arena @scope_slots[0]) != parts
+            return: 43
+        if: Names\arena_slot_bytes_count\bind(arena @scope_slots[1] "alpha" 5U) != 0 || Names\arena_slot\lookup(arena @scope_slots[1]) != first
+            return: 44
+        if: Names\arena_structure_slot\register(arena frame @scope_slots[0]) != 0 || Retention\arena_record_passed\words(arena frame 0) != 0
+            return: 45
+        @lmx: moved GraphTransfer\source_destination_graph_eternal_roots\copy(arena another scope 0)
+        if: moved = 0
+            return: 46
+        @@: moved_slots (cast: (@@) moved\storage)
+        @lmx: moved_parts Names\arena_slot\lookup(another @moved_slots[0])
+        if: moved_parts = 0 || moved_parts = parts || length(moved_parts) != 2U || parent(moved_parts) != (cast: (@lmx) moved_slots[0])
+            return: 47
+        @@: moved_part_slots (cast: (@@) moved_parts\storage)
+        if: Names\arena_slot\lookup(another @moved_slots[1]) != first || Names\arena_slot\lookup(another @moved_part_slots[1]) != Names\arena_bytes_count\intern(arena "Model" 5U)
+            return: 48
+        if: Retention\arena_record_passed\words(another, (cast: (@lmx) moved_slots[0]), 0) != 0
+            return: 49
+        Arena\arena\release(another)
+        Arena\arena\release(child_arena)
+        if: length(first) != 5U || Memory\left_right_count\compare(first\storage "alpha" 5U) != 0
+            return: 21
+        # the collector, never run on the canonical arena, keeps the parts that only the row of a live slot holds and
+        # sweeps what nothing holds; each stands in chunks of its own
+        @KernelArena: third Arena\chunk_size\create(64U)
+        if: third = 0 || Types\arena_canonical\start(third arena) != 0
+            return: 50
+        @lmx: kept Graph\arena_parent_count\create(third 0 1U)
+        if: kept = 0 || heap\fill(third) != 0
+            return: 50
+        @lmx: kept_parts Graph\arena_parent_count\create(third kept 1U)
+        if: kept_parts = 0 || heap\fill(third) != 0
+            return: 50
+        @lmx: dead Graph\arena_parent_count\create(third 0 1U)
+        if: dead = 0 || heap\fill(third) != 0
+            return: 50
+        @@: kept_slots (cast: (@@) kept\storage)
+        if: Names\arena_slot_record\bind(third @kept_slots[0] kept_parts) != 0
+            return: 51
+        @lmx: token ExecutionRoots\arena_value\retain(third, (cast: (@byte) kept))
+        if: token = 0 || Collection\arena_thread\collect(third 0) != 0
+            return: 52
+        if: Arena\arena_address\owns_value(third, (cast: (@byte) dead)) != 0
+            return: 53
+        if: Arena\arena_address\owns_value(third, (cast: (@byte) kept_parts)) = 0 || Names\arena_slot\lookup(third @kept_slots[0]) != kept_parts
+            return: 54
+        if: ExecutionRoots\arena_token\release(third token) != 0
+            return: 55
+        Arena\arena\release(third)
+        int: result many\names(arena)
+        if: result != 0
+            return: result
+        result := large\source()
+        if: result != 0
+            return: result
+        Arena\arena\release(arena)
+        return: 0
+    # a large source is not read quadratically: 4000 lines of new names, then 16000 more into the same arena, look at as
+    # few rows of the name tables for each line
+    large:
+        return: int
+        source:
+            @KernelArena: read Arena\chunk_size\create(65536U)
+            if: read = 0 || Types\arena_to_int\start(read) != 0
+                return: 80
+            size_t: first NamesCheck\arena_letter_count\looked(read 'a' 4000U)
+            size_t: later NamesCheck\arena_letter_count\looked(read 'b' 16000U)
+            Arena\arena\release(read)
+            if: first = 0U || first > 200U
+                return: 81
+            if: later = 0U || later > 200U
+                return: 82
+            return: 0
+    ---
+    arena_letter_count:
+        @KernelArena: arena
+        char: letter
+        size_t: count
+        return: size_t
+        # the rows of the name tables looked at for each line of a source of count lines, each a Structure of a name of its
+        # own, read and built into arena; 0 when it is not read
+        looked:
+            @char: source (cast: (@char) Memory\count_size\allocate(count 16U))
+            if: source = 0
+                return: 0U
+            size_t: used 0U
+            size_t: i 0U
+            while: i < count
+                used := used + (cast: (size_t) c.snprintf(source + used 16U "%c%u: v\n" letter (cast: (uint) i)))
+                i := i + 1U
+            # the counter is the current Thread's: the measurement runs with a Thread of its own made current, and the previous one is restored
+            @KernelArena: thread_arena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 8192U)
+            if: thread_arena = 0
+                return: 0U
+            @lmx: thread_graph Graph\arena_parent_count\create(thread_arena 0 0U)
+            @lmx: thread Thread\arena_graph_limit\create(thread_arena thread_graph 100000U)
+            if: thread = 0
+                return: 0U
+            @lmx: previous Thread\ref_lmx\current()
+            Thread\item\make_current(thread)
+            size_t: before Memory\statistics\name_rows()
+            @P0Document: document Parser\arena_source_count\parse(arena source used)
+            Memory\address\free(source)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                Thread\item\make_current(previous)
+                return: 0U
+            Parser\document\close(document)
+            size_t: rows (Memory\statistics\name_rows() - before) / count
+            Thread\item\make_current(previous)
+            return: rows
+    ---
+    many:
+        @KernelArena: canonical
+        return: int
+        # many names: spellings and slot names found through indexes widened again and again, each spelling once, and
+        # slot names kept by a revert, a collection and a merge
+        names:
+            @KernelArena: work Arena\chunk_size\create(4096U)
+            @KernelArena: scratch Arena\chunk_size\create(4096U)
+            @KernelArena: donor Arena\chunk_size\create(4096U)
+            if: work = 0 || scratch = 0 || donor = 0
+                return: 60
+            if: Types\arena_canonical\start(work canonical) != 0 || Types\arena_canonical\start(scratch canonical) != 0 || Types\arena_canonical\start(donor canonical) != 0
+                return: 60
+            @lmx: held Graph\arena_parent_count\create(work 0 300U)
+            if: held = 0 || NamesCheck\arena_structure_letter\bound(work held 'n') != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 61
+            @lmx: point Checkpoint\scratch_arena\mark(scratch work)
+            @lmx: later Graph\arena_parent_count\create(work 0 600U)
+            if: point = 0 || later = 0 || NamesCheck\arena_structure_letter\bound(work later 'm') != 0
+                return: 63
+            @@: later_slots (cast: (@@) later\storage)
+            @@: first_later @later_slots[0]
+            if: Checkpoint\arena_point\revert(work point) != 0
+                return: 64
+            if: Names\arena_slot\lookup(work first_later) != 0 || NamesCheck\arena_to_int\indexed(work) != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 65
+            # names of a Structure that nothing holds, which a collection drops from the rows and the buckets
+            if: NamesCheck\heap\fill(work) != 0
+                return: 66
+            @lmx: dropped Graph\arena_parent_count\create(work 0 100U)
+            if: dropped = 0 || NamesCheck\heap\fill(work) != 0 || NamesCheck\arena_structure_letter\bound(work dropped 'x') != 0
+                return: 66
+            @lmx: token ExecutionRoots\arena_value\retain(work, (cast: (@byte) held))
+            if: token = 0 || Collection\arena_thread\collect(work 0) != 0
+                return: 66
+            if: NamesCheck\arena_to_int\indexed(work) != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 67
+            @lmx: given Graph\arena_parent_count\create(donor 0 300U)
+            if: given = 0 || NamesCheck\arena_structure_letter\bound(donor given 'd') != 0
+                return: 68
+            if: Ownership\destination_source_to_int\preflight(work donor) != Ownership\status\ok
+                return: 69
+            Ownership\destination_source_to_int\splice(work donor)
+            if: NamesCheck\arena_to_int\indexed(work) != 0 || NamesCheck\arena_structure_letter\found(work given 'd') != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 70
+            if: ExecutionRoots\arena_token\release(work token) != 0
+                return: 71
+            Arena\arena\release(donor)
+            Arena\arena\release(scratch)
+            Arena\arena\release(work)
+            return: 0
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        # every slot name row stands in one bucket, and the buckets hold no other
+        indexed:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            size_t: listed 0U
+            @lmx: row (cast: (@lmx) \roots\slot_names)
+            while: row != 0
+                listed := listed + 1U
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                row := (cast: (@lmx) \fields\next)
+            @lmx: buckets (cast: (@lmx) \roots\slot_index)
+            if: buckets = 0
+                return: listed != 0U
+            @@: slots (cast: (@@) buckets\storage)
+            size_t: chained 0U
+            size_t: i 0U
+            while: i < length(buckets) && chained <= listed
+                row := (cast: (@lmx) slots[i])
+                while: row != 0 && chained <= listed
+                    chained := chained + 1U
+                    @KernelNameRowFields: in_bucket (cast: (@KernelNameRowFields) row\storage)
+                    row := (cast: (@lmx) \in_bucket\chain)
+                i := i + 1U
+            return: chained != listed
+    ---
+    # the name of a slot: letter and the number of a scrambled order, so the spellings arrive out of order
+    arena_structure_letter:
+        @KernelArena: arena
+        @lmx: structure
+        char: letter
+        return: int
+        bound:
+            @char: spelled (cast: (@char) Memory\count_size\allocate(16U 1U))
+            if: spelled = 0
+                return: 1
+            @@: slots (cast: (@@) structure\storage)
+            size_t: i 0U
+            while: i < length(structure)
+                int: size c.snprintf(spelled 16U "%c%u" letter (cast: (uint) ((i * 173U) % length(structure))))
+                if: Names\arena_slot_bytes_count\bind(arena @slots[i] spelled (cast: (size_t) size)) != 0
+                    return: 1
+                i := i + 1U
+            Memory\address\free(spelled)
+            return: 0
+        found:
+            @char: spelled (cast: (@char) Memory\count_size\allocate(16U 1U))
+            if: spelled = 0
+                return: 1
+            @@: slots (cast: (@@) structure\storage)
+            size_t: i 0U
+            while: i < length(structure)
+                int: size c.snprintf(spelled 16U "%c%u" letter (cast: (uint) ((i * 173U) % length(structure))))
+                @lmx: spelling Names\arena_bytes_count\intern(arena spelled (cast: (size_t) size))
+                if: spelling = 0 || Names\arena_slot\lookup(arena @slots[i]) != spelling
+                    return: 1
+                i := i + 1U
+            Memory\address\free(spelled)
+            return: 0
+    ---
+    heap:
+        @KernelArena: heap
+        return: int
+        # takes the rest of the current chunk, so that what is made next lies in chunks of its own
+        fill:
+            size_t: available heap\last\capacity - heap\last\used
+            if: available != 0U && Arena\arena_count_alignment\allocate(heap available sys\alignof(byte)) = 0
+                return: 1
+            return: 0

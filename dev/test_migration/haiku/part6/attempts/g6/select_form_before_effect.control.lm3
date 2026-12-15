@@ -1,0 +1,26 @@
+# #callable-observations C11: a supply impossible by names contains an actual with an effect: the form check refuses before
+# that effect (book #declaration-selection).
+@: Observed (
+    int: seen 0
+)
+@: tick_case (
+    return: int
+    tick:
+        Observed\seen := Observed\seen + 1
+        return: 3
+    end: tick
+)
+@: f_case (
+    int: a
+    return: int
+    f:
+        return: a
+    end: f
+)
+@: main_case (
+    main:
+        f_case\f(a := tick_case\tick())
+    end: main
+)
+main_case\main()
+

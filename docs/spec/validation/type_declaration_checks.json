@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "status": "SOURCE_FORMAT_CHECK_PASS",
+  "generated_at_utc": "2026-12-13T19:20:33.083913+00:00",
+  "checker": "tools/check_type_declaration_sources.py",
+  "scope": "Standalone LMX and Markdown LMX fences in spec and tasks; JSON mirrors use publication checks.",
+  "carriers_checked": 1985,
+  "issues": [],
+  "author_positive_forms": [
+    {
+      "id": "T01",
+      "spelling": "@Model: p",
+      "source_format_issues": []
+    },
+    {
+      "id": "T02",
+      "spelling": "@int: left",
+      "source_format_issues": []
+    },
+    {
+      "id": "T03",
+      "spelling": "[]Model: arr",
+      "source_format_issues": []
+    },
+    {
+      "id": "T04",
+      "spelling": "[]int: values",
+      "source_format_issues": []
+    },
+    {
+      "id": "T05",
+      "spelling": "[]Model: arr := [@Model @Model]",
+      "source_format_issues": []
+    },
+    {
+      "id": "T06",
+      "spelling": "[]Model: [@Model @Model]",
+      "source_format_issues": []
+    },
+    {
+      "id": "T07",
+      "spelling": "[]int: values := [1 2 3]",
+      "source_format_issues": []
+    },
+    {
+      "id": "T08",
+      "spelling": "[]int: [1 2 3]",
+      "source_format_issues": []
+    }
+  ],
+  "checked_carrier_inventory_sha256": "1fd02221087847992a3393c9798ccfd02fc292587d59d2244700cc2592c32ccd",
+  "removed_controls": "The former negative fixture list was retired; several entries were current positive forms, and ambiguous universal-reference initializers cannot be classified by spelling alone.",
+  "source_templates": "FxWrap source string and all publication mirrors use structural catch; generated source execution is NOT_RUN.",
+  "parser_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN"
+}

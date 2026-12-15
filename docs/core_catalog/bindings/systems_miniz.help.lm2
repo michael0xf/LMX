@@ -1,0 +1,120 @@
+C99Help_systems_miniz:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "systems:miniz"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "archive.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/systems_miniz.lmx"
+    methodGuide :[]char "help/systems_miniz.md#method-capi_21c948acc80dbbdd"
+    Brief:
+        title :[]char "miniz: CRC-32 known answer"
+        summary :[]char "Deflate, zlib-compatible compression and ZIP support include standalone checksums."
+        operation :[]char "Calculate the finalized CRC-32 of ASCII 123456789."
+        nativeSymbol :[]char "mz_crc32"
+        cDeclaration :[]char "MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )"
+        nativeResult :[]char "mz_ulong"
+        resultModel :[]char "mz_ulong"
+        adapterResult :[]char "mz_ulong"
+        version :[]char "3.1.2"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "miniz — контрольное значение CRC-32"
+            summary :[]char "Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм."
+            operation :[]char "Вычисление окончательного CRC-32 для ASCII-строки 123456789."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The checksum call borrows the bytes and allocates no archive or compressor state."
+    ---
+    Fixture:
+        entry :[]char "capi_21c948acc80dbbdd"
+        adapter :[]char "archive\\mz_crc32"
+        call :[]char "archive\\mz_crc32"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "crc"
+            meaning :[]char "Initial CRC accumulator for a new input."
+            valueNotation :[]char "0"
+        argument01:
+            name :[]char "ptr"
+            meaning :[]char "A readable byte buffer containing the nine ASCII digits 123456789."
+        argument02:
+            name :[]char "buf_len"
+            meaning :[]char "Exact input byte length."
+            valueNotation :[]char "9"
+    ---
+    Examples:
+        usage:
+            crc :archive\miniz\mz_ulong
+            const: ptr :@uchar
+            buf_len :size_t
+            return: archive\miniz\mz_ulong
+            run:
+                return: archive\mz_crc32(crc ptr buf_len)
+    ---
+    Tests:
+        file :[]char "systems_miniz.help.lm2"
+        entry :[]char "C99Help_systems_miniz\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_systems_miniz\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Calculate the finalized CRC-32 of ASCII 123456789."
+        behavior:
+            crc :archive\miniz\mz_ulong
+            const: ptr :@uchar
+            buf_len :size_t
+            return: int
+            check:
+                input00_00 :archive\miniz\mz_ulong crc
+                const: input00_01 :@uchar ptr
+                input00_02 :size_t buf_len
+                actual00 :archive\miniz\mz_ulong C99Help_systems_miniz\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (3421780262)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            line :int 254
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for mz_crc32."
+            sha256 :[]char "f0b67217bdd8e45b74eb9b7c2c7ae20ed6760a1d76f3276b93617039ebd082df"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            line :int 254
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The checksum API takes an accumulator, byte pointer and explicit size."
+            sha256 :[]char "f0b67217bdd8e45b74eb9b7c2c7ae20ed6760a1d76f3276b93617039ebd082df"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.c"
+            line :int 137
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The active table implementation uses the reflected CRC-32 update and a final complement."
+            sha256 :[]char "f23204efee2bfaffb72a974d2e28c64c3c1d9787144b5c5890f129c465e467bd"
+        upstream000:
+            url :[]char "https://codeload.github.com/richgel999/miniz/tar.gz/3.1.2"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.c"
+            line :int 70
+            kind :[]char "c_source"
+            symbol :[]char "mz_crc32"
+            sha256 :[]char "f23204efee2bfaffb72a974d2e28c64c3c1d9787144b5c5890f129c465e467bd"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-70"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-70"
+        nativeImplementation001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.c"
+            line :int 95
+            kind :[]char "c_source"
+            symbol :[]char "mz_crc32"
+            sha256 :[]char "f23204efee2bfaffb72a974d2e28c64c3c1d9787144b5c5890f129c465e467bd"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-95"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-95"

@@ -1,0 +1,2 @@
+observed :os\thread\apr\apr_status_t os\thread\apr\thread_once(control func)
+matched :int (observed = expectedStatus)

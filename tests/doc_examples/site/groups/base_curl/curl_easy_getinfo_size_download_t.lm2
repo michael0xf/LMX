@@ -1,0 +1,3 @@
+bytes :net\curl\curl_off_t 0
+status :net\curl\CURLcode net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
+completeLength :int (status = 0 && bytes = 4096)

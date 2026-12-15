@@ -1,0 +1,19 @@
+# Formerly: Box\missing := tick() -- write through a missing path: refusal 3.
+# Перевод (правило 48). Негативный; контроль — запись в существующее поле.
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: 5
+    )
+)
+@: main_case (
+    @: Box (
+        int: value 1
+    )
+    main:
+        Box\missing := TickArea\tick()
+    end: main
+)
+main_case\main()

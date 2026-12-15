@@ -1,0 +1,9 @@
+int: hits 0
+@: f_case (
+    return: int
+    f:
+        node := 5
+        return: 1
+    end: f
+)
+int: r f_case\f()

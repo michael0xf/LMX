@@ -1,0 +1,7 @@
+# b_dot_eq: `a .:= 5` -- the scanner makes no `.:=` token (p0_scan: a trailing `=` keeps the old reading).
+Case:
+    int: a 1
+    int: seen 0
+    run:
+        a .:= 5
+        data\seen := a

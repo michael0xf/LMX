@@ -1,0 +1,3 @@
+probe:
+    run:
+        @: s sys\storage(probe)

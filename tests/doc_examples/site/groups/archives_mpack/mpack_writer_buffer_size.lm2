@@ -1,0 +1,2 @@
+observed :size_t document\binary\mpack\mpack_writer_buffer_size(writer)
+matches :int (observed = expected)

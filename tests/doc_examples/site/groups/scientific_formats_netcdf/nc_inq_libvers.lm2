@@ -1,0 +1,2 @@
+const: address :@char document\netcdf\netcdf\nc_inq_libvers()
+hasAddress :int (address != 0)

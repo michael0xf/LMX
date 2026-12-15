@@ -1,0 +1,10 @@
+# size_t_largest_read: a path reads the largest value (size_t).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    size_t: x 18446744073709551615U
+)
+int: a 41
+if: S\x = 18446744073709551615U
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

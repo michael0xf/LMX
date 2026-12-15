@@ -1,0 +1,6 @@
+BlockChecksum:
+    const: digits :@
+    return: archive\lzma_sdk\UInt32_Z7_FASTCALL
+    run:
+        byteCount :size_t 9
+        return: archive\lzma_sdk\CrcCalc(digits byteCount)

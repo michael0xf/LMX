@@ -1,0 +1,31 @@
+---
+    Observed:
+        int: retained 7
+        int: unpacked 7
+    end: Observed
+---
+sub: main () (
+    Q:
+        int: x 0
+    end: Q
+    int: retained 0
+    int: unpacked 0
+)
+    fn: take_value (@: value Q) int
+        return: (value \ x)
+    end: take_value
+    fn: take_field (int: x) int
+        return: x
+    end: take_field
+    :=: (data \ retained) (take_value ((int x 7)))
+    :=: (data \ unpacked) (take_field ((int x 7)))
+end: main
+main:
+int: retained ((main \ data) \ retained)
+int: unpacked ((main \ data) \ unpacked)
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ retained) retained
+    :=: ((shared \ Observed) \ unpacked) unpacked
+end: observe
+observe:

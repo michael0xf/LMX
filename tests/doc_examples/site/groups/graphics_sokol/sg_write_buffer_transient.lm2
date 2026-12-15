@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sokol\sg_write_buffer_transient(desc)
+    calls += 1

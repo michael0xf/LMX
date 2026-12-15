@@ -1,0 +1,5 @@
+DomTextBytes:
+    const: text :@document\dom\libdom\dom_string
+    return: size_t
+    run:
+        return: document\dom\libdom\dom_string_byte_length(text)

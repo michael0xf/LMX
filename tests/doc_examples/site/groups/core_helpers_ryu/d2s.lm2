@@ -1,0 +1,2 @@
+address :@char text\ryu\d2s(f)
+hasAddress :int (address != 0)

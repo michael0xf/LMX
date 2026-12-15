@@ -1,0 +1,21 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_profile_coverage
+run
+set $root = l2_p50_1_root
+set $prof = lmx_range_profile(l2_p50_0_arena, $root)
+printf "ROOT %p profile %p\n", $root, $prof
+echo \n=== native table rows: code, its profile, descriptor, its profile, descriptor's parent and slots\n
+set $i = 0
+while $i < l2_p50_0_arena->native_calls.len
+  set $row = &l2_p50_0_arena->native_calls.rows[$i]
+  printf "%2d code %p prof %p kind %d | desc %p prof %p", $i, $row->code, lmx_range_profile(l2_p50_0_arena, $row->code), lmx_range_classify(l2_p50_0_arena, $row->code), $row->descriptor, ($row->descriptor ? lmx_range_profile(l2_p50_0_arena, $row->descriptor) : 0)
+  if $row->descriptor
+    printf " parent %p slots %lu\n", $row->descriptor->parent, $row->descriptor->array.size
+  else
+    printf "\n"
+  end
+  set $i = $i + 1
+end
+kill

@@ -1,0 +1,7 @@
+[coder] Write the word «среза» in one alphabet in the notes of slices 1a and 1b
+
+Five words in the two witnesses and in the paragraphs of steps/current.md ended
+with a Latin letter where the rest of the word is Cyrillic (a typed key). Only
+that letter changes.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

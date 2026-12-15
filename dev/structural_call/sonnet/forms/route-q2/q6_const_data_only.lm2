@@ -1,0 +1,7 @@
+# q6_const_data_only
+const:
+    Holder:
+        int: k 3
+    end: Holder
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

@@ -1,0 +1,57 @@
+Observed:
+    int: seen 0
+    int: caller 0
+
+fn: probe (int: x; int: v 100) int
+    return: x * 1000 + v
+end: probe
+
+fn: required_probe (int: x; required: int: v) int
+    return: x * 1000 + v
+end: required_probe
+
+fn: named_first (int: v; int: w) int
+    return: v * 10 + w
+end: named_first
+
+fn: no_default (int: x; int: v) int
+    return: x * 1000 + v
+end: no_default
+
+Trial:
+    later_actual:
+        int: v 88
+        Observed\seen := probe(1 + (v := 2), v := 5)
+        Observed\caller := v
+    later_write:
+        int: v 88
+        Observed\seen := probe(v := 5; x := 1 + (v := 2))
+        Observed\caller := v
+    required_write:
+        int: v 88
+        Observed\seen := required_probe(1 + (v := 3))
+        Observed\caller := v
+    required_skipped:
+        int: v 88
+        Observed\seen := required_probe(1 || (v := 3))
+        Observed\caller := v
+    compound_default:
+        int: v 88
+        Observed\seen := probe(1 + (v += 2))
+        Observed\caller := v
+    compound_prior:
+        int: v 88
+        Observed\seen := probe(v := 4; x := 1 + (v += 2))
+        Observed\caller := v
+    named_in_place:
+        int: v 88
+        Observed\seen := named_first(v := 2 + 3; 6)
+        Observed\caller := v
+    named_out_of_place:
+        int: v 88
+        Observed\seen := no_default(v := 2 + 3; 6)
+        Observed\caller := v
+    uninitialized_formal:
+        int: v 88
+        Observed\seen := no_default(1 + v := 2 + 3)
+        Observed\caller := v

@@ -1,0 +1,5 @@
+A [*: 1:0] B
+A [+: 1:0; reduce := min] B
+A [+: 1:0; reduce := max] B
+A [&: 1:0; reduce := `|`] B
+A [&: 1:0; reduce := `^`] B

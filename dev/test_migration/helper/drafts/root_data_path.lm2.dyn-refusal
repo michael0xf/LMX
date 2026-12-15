@@ -1,0 +1,17 @@
+# Slice 418 witness: the code of the unit's root runs over itself, so its `data` is the root Structure.
+# `data\[0]raising := 1` writes the graph field of the root as `node\[0]raising` reads it in a fn;
+# `data\raising` reads the field by the same path.  Entry 7; 83 names a failing check.
+@: PeekArea (
+    return: int
+    peek(
+        return: node\[0]raising
+    )
+)
+
+int: raising 0
+data\[0]raising := 1
+int: answer 83
+if: PeekArea\peek() = 1 && data\raising = 1
+    answer := 7
+send: exit(exit_code: answer; stdout: ""; stderr: "")
+return

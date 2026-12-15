@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool image\gpu\sokol\sg_isvalid()
+if: flag
+    matches += 1

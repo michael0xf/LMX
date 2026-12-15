@@ -1,0 +1,11 @@
+attempts\g8\struct_launch_method.lm3
+attempts\g9\struct_launch_operand_root.lm3
+attempts\g9\sub_calls.lm3
+attempts\g9\sub_error.lm3
+attempts\g9\trailer_return_fn_data.lm3
+attempts\g9\typeof.lm3
+attempts\g9\uninit_reference_merge.lm3
+attempts\g9\uninit_reference_places.lm3
+attempts\g9\uninit_reference_visibility.lm3
+attempts\g9\var_copy_nesting.lm3
+attempts\g9\whole_arguments.lm3

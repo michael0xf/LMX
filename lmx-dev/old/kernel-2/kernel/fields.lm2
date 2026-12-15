@@ -1,0 +1,1327 @@
+include: "<stddef.h>"
+
+# The field reader of P0 (P0-SCOPE steps 4 and 5): the fields of an item, read on a stack of contexts, so the depth of a
+# source never takes the depth of the C stack. A context reads a list of fields -- the item, a headless group, the body
+# of head:, a bounded group, call or [...] -- or a run, the compact pieces of a head or of an atom; when one ends, the
+# one under it takes what it built. A bounded form of several lines and a Mix mark wait for the stream to read them
+# (stream\nested). A comma is read in one place (separator) and never reaches the graph; := is an atom, and so is a :
+# with no head before it. Every [...] is read alike; its meaning is read at compilation or interpretation (html/LMX_grammar.en.md#array-rank-and-values, "5. Square regions and modifiers").
+Fields:
+    kind:
+        int:
+            item := 0
+            list := 1
+            colon := 2
+            group := 3
+            call := 4
+            square := 5
+            depth := 6
+            run := 7
+            mix := 8
+            quoted := 9
+    # how the context under takes what a bounded context or a run built
+    then:
+        int:
+            field := 0
+            part := 1
+            atoms := 2
+            colon_head := 3
+            call_head := 4
+    # how a field was written, for the parse only
+    flag:
+        int:
+            separated := 1
+            semicolon := 2
+            closed := 4
+            skipped := 8
+        # a part of a run glued to the next one as its prefix
+        int: prefix := 16, blank := 32
+        # a comment, a Mix mark or a block disabled by #, which no reading of the fields counts
+        int: inactive := 64
+        # a comma stands after the field (a separated field may be followed by a ; that closes a short form instead)
+        int: comma := 128
+        # a Frame written with a colon: it holds the rest of its item, so that no sign continues it
+        int: colon := 256
+    document_body_level_text_count_line_column_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: level
+        const: @char: text
+        size_t: count line column
+        return: int
+        # The fields of an item into body: 0 read, 1 refused, 2 waiting for a form of its own. The items at level 0 of a
+        # bracket group are its fields, read as the fields of a group that goes on over lines.
+        read:
+            @P0Stream: stream := document\stream
+            stream\context_count := 0U
+            stream\opened_count := 0U
+            stream\commented := 0
+            stream\disable := 0U
+            stream\item_level := level
+            stream\item_body := body
+            @P0Slice: slice := Fields\document_text_count_line_column_to_ref_P0Slice\made(document text count line column)
+            if: slice = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            int: grouped := stream\form = Parser\form\group && level = 0U, of_kind := Fields\kind\item
+            if: grouped != 0
+                of_kind := stream\item_kind
+            @P0Context: item := Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, of_kind, slice, 0U, count)
+            if: item = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            item\body := body
+            if: grouped != 0
+                # a field is expected after a separator, a skipped position or a Frame its ; closed
+                item\expect_field := 1
+                @P0Field: last := Fields\document_body_to_ref_P0Field\last_active(document body)
+                if: last != 0
+                    item\expect_field := (last\flags & (Fields\flag\separated | Fields\flag\skipped | Fields\flag\closed)) != 0
+                ---
+            return: Fields\document_to_int\resume(document)
+    ---
+    document_to_int:
+        @P0Document: document
+        return: int
+        # Reads on until the item ends or a form of its own waits (2); then the comment that ends its line is a field of
+        # its body, and the Frames it left open become the levels below it.
+        resume:
+            int: ran := run()
+            if: ran != 0
+                return: ran
+            @P0Stream: stream := document\stream
+            if: stream\commented != 0
+                if: Parser\document_body_text_count\comment(document, stream\item_body, document\source + stream\comment_from, stream\comment_to - stream\comment_from) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                ---
+            return: Fields\document_level_to_int\opened(document stream\item_level)
+        # contexts end one after another until the item's own does
+        run:
+            @P0Stream: stream := document\stream
+            while: stream\context_count != 0U
+                @P0Context: top := stream\contexts[stream\context_count - 1U]
+                int: failed := 0
+                if: top\kind = Fields\kind\run
+                    failed := Fields\document_context_to_int\piece(document top)
+                else:
+                    failed := Fields\document_context_to_int\field(document top)
+                if: failed != 0 || document\code != 0
+                    return: 1
+                if: stream\nested != 0 || stream\quoting != 0
+                    return: 2
+                ---
+            return: 0
+    ---
+    document_text_count_line_column_to_ref_P0Slice:
+        @P0Document: document
+        const: @char: text
+        size_t: count line column
+        return: @P0Slice
+        made:
+            @P0Slice: slice := (cast: (@P0Slice) Parser\document_bytes_alignment\zeroed(document sizeof(P0Slice) sys\alignof(P0Slice)))
+            if: slice != 0
+                slice\text := (cast: (@char) text)
+                slice\count := count
+                slice\line := line
+                slice\column := column
+            return: slice
+    ---
+    document_slice_start_count_to_ref_P0Slice:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: start count
+        return: @P0Slice
+        # count bytes of slice from start, with the line and column of the first
+        inside:
+            size_t: line := 0U, column := 0U
+            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(slice\text, slice\count, start, slice\line, slice\column, @line, @column)
+            @P0Slice: part := Fields\document_text_count_line_column_to_ref_P0Slice\made(document, slice\text + start, count, line, column)
+            return: part
+    ---
+    document_kind_slice_at_end_to_ref_P0Context:
+        @P0Document: document
+        int: kind
+        @P0Slice: slice
+        size_t: at end
+        return: @P0Context
+        # a context on top that reads slice from at to end into a body of its own; each context is made once and used
+        # again
+        pushed:
+            @P0Stream: stream := document\stream
+            if: stream\context_count = stream\context_room
+                size_t: room := 2U * stream\context_room + 8U
+                @@P0Context: grown := (cast: (@@P0Context) Parser\document_bytes_alignment\zeroed(document, room * sizeof(@), sys\alignof(@)))
+                if: grown = 0
+                    return: 0
+                if: stream\context_room != 0U
+                    Memory\destination_source_count\copy(grown, stream\contexts, stream\context_room * sizeof(@))
+                stream\contexts := grown
+                stream\context_room := room
+            ---
+            @P0Context: made := stream\contexts[stream\context_count]
+            if: made = 0
+                made := (cast: (@P0Context) Parser\document_bytes_alignment\zeroed(document sizeof(P0Context) sys\alignof(P0Context)))
+                if: made = 0
+                    return: 0
+                stream\contexts[stream\context_count] := made
+            ---
+            Memory\destination_value_count\fill(made, 0, sizeof(P0Context))
+            made\kind := kind
+            made\slice := slice
+            made\at := at
+            made\end := end
+            made\body := Parser\document_to_ref_P0Body\body(document)
+            if: made\body = 0
+                return: 0
+            # a list that keeps skipped positions expects a field from its start
+            made\expect_field := kind != Fields\kind\item
+            # the context a # was written before is the Structure it disables
+            if: stream\disable != 0U && stream\context_count = stream\disable
+                made\disabled := 1
+                stream\disable := 0U
+            stream\context_count := stream\context_count + 1U
+            return: made
+    ---
+    # a step of one context
+    document_context_to_int:
+        @P0Document: document
+        @P0Context: context
+        return: int
+        # the next field of a list: a separator, a comment, a group, a [...], .(E), a head, or the end
+        field:
+            @char: text := context\slice\text
+            size_t: end := context\end, i := context\at
+            while: i < end && Text\value\is_horizontal_space(text[i]) != 0
+                i := i + 1U
+            context\at := i
+            if: i >= end
+                return: ended()
+            char: here := text[i]
+            if: here = '#'
+                return: hash()
+            if: here = '{'
+                return: mix()
+            # after a short form its ; closed, a field that starts no Frame opens a headless group
+            if: context\headless != 0 && document\stream\disable = 0U && here != '(' && here != ')' && Text\value\is_field_separator(here) = 0
+                int: explicit := Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, end, i, 0)
+                if: document\code != 0
+                    return: 1
+                if: explicit = 0
+                    return: headless_group()
+                ---
+            if: context\headless != 0 && Text\value\is_field_separator(here) = 0
+                context\headless := 0
+            if: Text\value\is_field_separator(here) != 0
+                return: separator()
+            if: here = ')'
+                return: ended()
+            if: here = '.' && i + 1U < end && text[i + 1U] = '('
+                return: dot()
+            if: here = '('
+                return: parenthesis()
+            if: here = '[' && (i = 0U || text[i - 1U] != ')' || i = context\depth_end)
+                int: explicit := Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, end, i, 1)
+                if: document\code != 0
+                    return: 1
+                # a square a base follows, as the [3] of [3]int, is read in the run of that base
+                if: explicit = 0 && Fields\document_context_at_to_int\based(document context i) = 0
+                    if: document\code != 0
+                        return: 1
+                    return: square()
+                ---
+            return: head()
+        # a # (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source"): a comment, or glued to a Structure it disables it; before anything else it is refused
+        hash:
+            size_t: from := 0U
+            if: Parser\document_pointer_out_offset\pointer_source_offset(document, context\slice\text, @from) = 0
+                return: fault\refused(context\at, 1, "a comment lies outside its source")
+            if: Parser\document_position_to_int\comment_at(document, from + context\at) != 0
+                return: comment()
+            int: glued := disables()
+            if: document\code != 0
+                return: 1
+            if: glued = 0
+                return: fault\refused(context\at, 6, "unexpected character in field list")
+            context\at := context\at + 1U
+            document\stream\disable := document\stream\context_count
+            return: 0
+        # whether a Structure follows the # at the field with no space: a bracket, or a head of a Frame
+        disables:
+            @char: text := context\slice\text
+            size_t: i := context\at + 1U
+            if: i >= context\end
+                return: 0
+            if: text[i] = '(' || text[i] = '{'
+                return: 1
+            if: Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, context\end, i, 0) != 0
+                return: 1
+            # a word with a [...] glued after it, the Structure word[
+            if: Scan\character\is_word_start_byte(text[i]) != 0 || text[i] = '`'
+                size_t: past := 0U
+                if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document context\slice context\end i @past) = 0
+                    return: 0
+                return: past < context\end && text[past] = '['
+            # a [...] the field reader reads as one, not a bare prefix of a head
+            return: text[i] = '[' && Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, context\end, i, 1) = 0
+        # A separator (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"). The graph never holds the comma:
+        # the field before it is marked, and the body groups the expressions that adjoin a comma as it closes
+        # (Fields\document_body_to_int\commaed). A ; also closes a short form or a headless group, and parts the segments of a
+        # body.
+        separator:
+            size_t: at := context\at
+            char: sign := context\slice\text[at]
+            context\at := at + 1U
+            @P0Field: last := Fields\document_body_to_ref_P0Field\last_active(document context\body)
+            if: last != 0
+                last\flags := last\flags | Fields\flag\separated
+                if: sign = ','
+                    last\flags := last\flags | Fields\flag\comma
+            if: sign = ';' && (context\kind = Fields\kind\list || context\kind = Fields\kind\colon)
+                context\closed := 1
+                return: ended()
+            int: empties := context\kind != Fields\kind\item
+            if: empties != 0 && context\expect_field != 0
+                if: place\skipped() != 0
+                    return: 1
+                ---
+            if: sign = ';'
+                @P0Field: closing := Fields\document_body_to_ref_P0Field\last_active(document context\body)
+                if: closing != 0
+                    closing\flags := closing\flags | Fields\flag\semicolon
+                ---
+            context\expect_field := empties
+            return: 0
+        # a comment runs to the end of its line
+        comment:
+            @P0Stream: stream := document\stream
+            size_t: from := 0U
+            if: Parser\document_pointer_out_offset\pointer_source_offset(document, context\slice\text, @from) = 0
+                return: fault\refused(context\at, 1, "a comment lies outside its source")
+            stream\commented := 1
+            stream\comment_from := from + context\at + 1U
+            stream\comment_to := from + context\end
+            context\at := context\end
+            return: 0
+        # a Mix mark is a document of its own, kept as a Structure named {
+        mix:
+            size_t: past := Scan\text_end_index_start_to_size_t\mark_end(context\slice\text, context\end, context\at)
+            if: past = 0U
+                return: fault\refused(context\at, 31, "unterminated brace mark")
+            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\mix, context\at, past - 1U, Fields\then\field)
+        headless_group:
+            context\headless := 0
+            @P0Context: made := Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, Fields\kind\list, context\slice, context\at, context\end)
+            if: made = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            made\start := context\at
+            return: 0
+        # .(E): E is read as the body of the modifier's Frame
+        dot:
+            size_t: i := context\at
+            if: Scan\text_end_index_start_to_size_t\count_line_breaks(context\slice\text, context\end, i + 2U) = 0U
+                return: Fields\document_context_kind_open_then_to_int\returned(document, context, Fields\kind\depth, i + 1U, Fields\then\field)
+            size_t: close := 0U
+            if: Scan\document_slice_end_open_out_close_to_int\paren(document, context\slice, context\end, i + 1U, @close) = 0
+                return: 1
+            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\depth, i + 1U, close, Fields\then\field)
+        # ( where a field starts: a value group, or with a colon after its suffixes the head of a Frame
+        parenthesis:
+            @char: text := context\slice\text
+            size_t:
+                end := context\end
+                i := context\at
+                close := 0U
+            if: Scan\document_slice_end_open_out_close_to_int\paren(document context\slice end i @close) = 0
+                return: 1
+            size_t: stop := 0U
+            Scan\text_end_index_start_out_end\suffix_run(text, end, close + 1U, @stop)
+            if: stop < end && text[stop] = ':' && (stop + 1U >= end || (text[stop + 1U] != ':' && text[stop + 1U] != '='))
+                return: Fields\document_context_start_stop_then_to_int\head(document, context, i, stop, Fields\then\colon_head)
+            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\group, i, close, Fields\then\field)
+        # [ where a field starts: a [...] of its own
+        square:
+            size_t: close := 0U
+            if: Scan\document_slice_end_open_out_close_to_int\bracket(document, context\slice, context\end, context\at, @close) = 0
+                return: 1
+            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, context\at, close, Fields\then\field)
+        # a head span and what follows it: a colon Frame, a call, a mark of the reader, or atoms
+        head:
+            @char: text := context\slice\text
+            size_t:
+                end := context\end
+                start := context\at
+                i := start
+            int: quoted := 0, bare := 0
+            if: Scan\document_slice_end_cursor_out_quoted_out_implicit_to_int\scan_head(document context\slice end @i @quoted @bare) = 0
+                return: 1
+            # the sign .: is an atom whatever follows it
+            if: i = start + 2U && Scan\text_end_index_start_to_int\dot_operator_at(text end start) != 0
+                context\at := i
+                context\expect_field := 0
+                return: span\atom(start i)
+            if: i > start && i < end && text[i] = ':' && (i + 1U >= end || (text[i + 1U] != ':' && text[i + 1U] != '='))
+                if: quoted != 0
+                    return: Fields\document_context_start_stop_then_to_int\quoted(document, context, start, i, Fields\then\colon_head)
+                return: Fields\document_context_start_stop_implicit_to_int\colon_head(document context start i bare)
+            # before a ( a sign heads nothing, but the dot of .( does (html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier")
+            if: i > start && i < end && text[i] = '(' && Scan\text_end_index_start_to_int\dot_operator_at(text end start) = 0 && (Text\value\is_sign(text[i - 1U]) = 0 || text[i - 1U] = '.')
+                if: quoted != 0
+                    return: Fields\document_context_start_stop_then_to_int\quoted(document, context, start, i, Fields\then\call_head)
+                return: Fields\document_context_start_stop_implicit_to_int\call_head(document context start i bare)
+            size_t: stop := i
+            if: stop = start && start + 1U < end && text[start] = ':' && (text[start + 1U] = ':' || text[start + 1U] = '=')
+                stop := start + 2U
+            # a ?, which no head holds, and a : with no head before it are atoms
+            if: stop = start && (text[start] = '?' || text[start] = ':')
+                context\at := start + 1U
+                context\expect_field := 0
+                return: span\atom(start, start + 1U)
+            if: stop = start
+                if: text[start] = ']'
+                    return: fault\refused(start, 33, "unmatched closing bracket")
+                if: text[start] = '}'
+                    return: fault\refused(start, 33, "unmatched closing brace")
+                return: fault\refused(start, 6, "unexpected character in field list")
+            if: quoted != 0
+                # a : may follow a quoted token directly
+                if: stop >= end || text[stop] != ':'
+                    size_t: after := stop
+                    if: Scan\document_slice_end_cursor_to_int\bounded(document context\slice end @after) = 0
+                        return: 1
+                    ---
+                context\at := stop
+                context\expect_field := 0
+                if: span\atom(start stop) != 0
+                    return: 1
+                return: Parser\document_slice_start_stop_body_to_int\quote_marks(document, context\slice, start, stop, context\body)
+            context\at := stop
+            context\expect_field := 0
+            return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start stop bare)
+        # The compact pieces of a run: a counted group or a [...] is a context of its own, whose Structure becomes a part
+        piece:
+            @char: text := context\slice\text
+            size_t: end := context\end, i := context\at
+            while: i < end && Text\value\is_field_space(text[i]) != 0
+                i := i + 1U
+            context\at := i
+            if: i >= end
+                return: ended()
+            if: text[i] = '(' && (i = context\start || (context\prefix_chain != 0 && i = context\prefix_end))
+                return: counted()
+            if: text[i] = '['
+                return: squared()
+            size_t: stop := 0U
+            if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document context\slice end i @stop) = 0
+                return: 1
+            # a piece that takes no byte would never end the reading: the scanner refuses none of the signs now, == among them
+            if: stop <= i
+                return: fault\refused(i, 6, "unexpected character in field list")
+            if: span\word(i stop) != 0
+                return: 1
+            # @ alone is the prefix of a base glued to it, and the prefix chain of a head stays open over it
+            size_t: ats := i
+            while: ats < stop && text[ats] = '@'
+                ats := ats + 1U
+            if: ats = stop && Scan\text_end_index_start_to_int\base_follows(text end stop) != 0
+                @P0Field: made := context\body\fields + (context\body\count - 1U)
+                made\flags := Fields\flag\prefix
+            if: ats = stop && context\prefix_chain != 0 && i = context\prefix_end
+                context\prefix_end := stop
+            else:
+                context\prefix_chain := 0
+            context\after_count := 0
+            context\at := stop
+            return: 0
+        # the ( of a run: the group of a head written (Model)@:, or a counted group of a prefix chain
+        counted:
+            @char: text := context\slice\text
+            size_t: i := context\at, close := 0U
+            if: i = context\start
+                if: Scan\document_slice_end_open_out_close_to_int\paren(document context\slice context\end i @close) = 0
+                    return: 1
+                ---
+            else:
+                size_t: after := 0U
+                if: Scan\document_slice_end_open_out_after_out_close_to_int\counter_after(document context\slice context\end i @after @close) = 0
+                    return: 1
+                if: context\after_count = 0 && after = 0U && context\implicit = 0
+                    if: span\atom(i, i + 1U) != 0
+                        return: 1
+                    context\prefix_chain := 0
+                    context\at := i + 1U
+                    return: 0
+                ---
+            # a counted group stays with the prefix before it where a base follows, as @(N)T
+            int: prefixing := i != context\start && (context\body\fields[context\body\count - 1U]\flags & Fields\flag\prefix) != 0 && Scan\text_end_index_start_to_int\base_follows(text, context\end, close + 1U) != 0
+            context\prefix_end := close + 1U
+            context\after_count := 1
+            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\group, i, close, Fields\then\part) != 0
+                return: 1
+            @P0Context: made := document\stream\contexts[document\stream\context_count - 1U]
+            made\prefixing := prefixing
+            return: 0
+        # the [ of a run: glued after a word it belongs to the word, and one a base follows is its prefix (html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets")
+        squared:
+            @char: text := context\slice\text
+            size_t: i := context\at, close := 0U
+            if: Scan\document_slice_end_open_out_close_to_int\bracket(document context\slice context\end i @close) = 0
+                return: 1
+            size_t: after := close + 1U
+            # a series of @ takes a square no base follows as a word does: @[1] is the Structure @[
+            int: suffix := 0
+            if: i > context\start && Text\value\is_field_space(text[i - 1U]) = 0
+                @P0Field: before := context\body\fields + (context\body\count - 1U)
+                suffix := Fields\document_field_to_int\word(document before)
+                if: suffix = 0 && Fields\document_field_to_int\ats(document before) != 0
+                    suffix := Fields\document_context_at_to_int\based(document context after) = 0
+                ---
+            int: prefixing := suffix = 0 && Fields\document_context_at_to_int\based(document context after) != 0
+            if: context\prefix_chain != 0 && i = context\prefix_end && (context\implicit != 0 || prefixing != 0)
+                context\prefix_end := after
+            else:
+                context\prefix_chain := 0
+            context\after_count := 0
+            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, i, close, Fields\then\part) != 0
+                return: 1
+            @P0Context: made := document\stream\contexts[document\stream\context_count - 1U]
+            made\suffix := suffix
+            made\prefixing := prefixing
+            return: 0
+        # a context ends: what it built goes to the one under it
+        ended:
+            @P0Stream: stream := document\stream
+            int: shares := context\kind = Fields\kind\colon || context\kind = Fields\kind\list
+            if: shares = 0 && context\returned = 0 && context\at < context\end && context\slice\text[context\at] = ')'
+                return: fault\refused(context\at, 33, "unmatched closing parenthesis")
+            stream\context_count := stream\context_count - 1U
+            if: stream\context_count = 0U
+                return: 0
+            @P0Context: below := stream\contexts[stream\context_count - 1U]
+            return: Fields\document_child_below_to_int\hand(document context below)
+        fault:
+            size_t: at
+            int: code
+            const: @char: message
+            return: int
+            refused:
+                Scan\document_slice_index_code_message_to_int\refused(document, context\slice, at, code, message)
+                return: 1
+        ---
+        place:
+            return: int
+            # a skipped position: a field of absence, without a name
+            skipped:
+                if: Parser\document_body\skip(document context\body) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                @P0Field: made := context\body\fields + (context\body\count - 1U)
+                made\flags := Fields\flag\skipped
+                return: 0
+        ---
+        span:
+            size_t: start stop
+            return: int
+            # a word of a list as it is written
+            atom:
+                if: Parser\document_body_text_count\word(document, context\body, context\slice\text + start, stop - start) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                return: 0
+            # a piece of a run: a name or a number has the Mix marks glued inside it cut out, which are no part of its spelling and
+            # stand nowhere in the graph (the author, 10 December: `fo{# c}r` is the word `for`); any other piece is read as it is
+            word:
+                @char: text := context\slice\text
+                size_t: at := start
+                while: at < stop && text[at] != '{'
+                    at := at + 1U
+                if: at >= stop || Scan\text_end_index_start_to_int\is_word_run(text, stop, start) = 0
+                    return: atom()
+                @char: cleaned := (cast: (@char) Parser\document_bytes_alignment\zeroed(document, stop - start, 1U))
+                if: cleaned = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                size_t: kept := 0U
+                at := start
+                while: at < stop
+                    if: text[at] = '{'
+                        at := Scan\text_end_index_start_to_size_t\mark_end(text, stop, at)
+                        continue
+                    cleaned[kept] := text[at]
+                    kept := kept + 1U
+                    at := at + 1U
+                if: Parser\document_body_text_count\word(document, context\body, cleaned, kept) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                return: 0
+    ---
+    document_context_start_stop_implicit_to_int:
+        @P0Document: document
+        @P0Context: context
+        size_t: start stop
+        int: implicit
+        return: int
+        # a run of atoms over [start, stop) of the context's slice
+        atoms:
+            return: pushed\run(Fields\then\atoms)
+        # a run for the head of a Frame, whose colon stands at stop
+        colon_head:
+            return: pushed\headed(Fields\then\colon_head)
+        # a run for the head of a call, whose ( stands at stop
+        call_head:
+            return: pushed\headed(Fields\then\call_head)
+        pushed:
+            int: then
+            return: int
+            # the operators written before a head stay fields; a number is no head, and its : or ( is read on its own
+            headed:
+                size_t: base := Scan\document_slice_start_stop_to_size_t\head_base(document context\slice start stop)
+                if: document\code != 0
+                    return: 1
+                if: base > start
+                    context\at := base
+                    context\expect_field := 0
+                    return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start base 0)
+                if: Scan\text_end_index_start_to_int\number_at(context\slice\text, stop, start) != 0
+                    context\at := stop
+                    context\expect_field := 0
+                    return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start stop 0)
+                return: run()
+            run:
+                if: Fields\document_context_start_stop_then_to_int\head(document context start stop then) != 0
+                    return: 1
+                @P0Context: made := document\stream\contexts[document\stream\context_count - 1U]
+                made\implicit := implicit
+                return: 0
+    ---
+    document_context_start_stop_then_to_int:
+        @P0Document: document
+        @P0Context: context
+        size_t: start stop
+        int: then
+        return: int
+        # a run over [start, stop), its mark at stop
+        head:
+            @P0Context: made := Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, Fields\kind\run, context\slice, start, stop)
+            if: made = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            made\then := then
+            made\start := start
+            made\mark := stop
+            made\prefix_chain := 1
+            made\prefix_end := start
+            return: 0
+        # a quoted head is its token, written whole
+        quoted:
+            @lmx: head
+            head := Names\arena_bytes_count\intern(document\arena, context\slice\text + start, stop - start)
+            if: head = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            return: Fields\document_context_head_mark_then_to_int\headed(document context head stop then)
+    ---
+    document_context_kind_open_close_then_to_int:
+        @P0Document: document
+        @P0Context: context
+        int: kind
+        size_t: open close
+        int: then
+        return: int
+        # A bounded form from open to close, read in a context of its own; the one under goes on past close. One of
+        # several lines and a Mix mark wait for the stream to read them as a document of their own.
+        bounded:
+            int: alone := kind = Fields\kind\mix || Scan\text_end_index_start_to_size_t\count_line_breaks(context\slice\text, close, open) != 0U
+            @P0Slice: slice := Fields\document_slice_start_count_to_ref_P0Slice\inside(document, context\slice, open + 1U, close - open - 1U)
+            if: slice = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Context: made := Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, kind, slice, 0U, close - open - 1U)
+            if: made = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            made\then := then
+            made\start := open
+            made\mark := close
+            if: alone != 0
+                document\stream\nested := made
+            return: 0
+    ---
+    document_context_kind_open_then_to_int:
+        @P0Document: document
+        @P0Context: context
+        int: kind
+        size_t: open
+        int: then
+        return: int
+        # a form read to its ) without looking for it first: its text runs to the end of the one under it, which then
+        # takes the )
+        returned:
+            @P0Slice: slice := Fields\document_slice_start_count_to_ref_P0Slice\inside(document, context\slice, open + 1U, context\end - open - 1U)
+            if: slice = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Context: made := Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, kind, slice, 0U, context\end - open - 1U)
+            if: made = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            made\then := then
+            made\start := open
+            made\returned := 1
+            return: 0
+    ---
+    document_context_head_mark_then_to_int:
+        @P0Document: document
+        @P0Context: context
+        @lmx: head
+        size_t: mark
+        int: then
+        return: int
+        # the body of a Frame whose head is read: after its colon, or in the parentheses at mark
+        headed:
+            @char: text := context\slice\text
+            if: then = Fields\then\colon_head
+                size_t: i := mark + 1U
+                while: i < context\end && Text\value\is_horizontal_space(text[i]) != 0
+                    i := i + 1U
+                @P0Context: body := Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, Fields\kind\colon, context\slice, i, context\end)
+                if: body = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                body\head := head
+                if: body\disabled != 0
+                    body\head := Parser\document_head_to_ref_lmx\disabled(document head)
+                    if: body\head = 0
+                        return: Parser\document_to_int\out_of_memory(document)
+                    ---
+                body\start := mark
+                return: 0
+            # a call whose text is one line from its ( is read without looking for its ) first
+            if: Scan\text_end_index_start_to_size_t\count_line_breaks(text, context\end, mark + 1U) = 0U
+                if: Fields\document_context_kind_open_then_to_int\returned(document context Fields\kind\call mark Fields\then\field) != 0
+                    return: 1
+                ---
+            else:
+                size_t: close := 0U
+                if: Scan\document_slice_end_open_out_close_to_int\paren(document context\slice context\end mark @close) = 0
+                    return: 1
+                if: Fields\document_context_kind_open_close_then_to_int\bounded(document context Fields\kind\call mark close Fields\then\field) != 0
+                    return: 1
+                ---
+            @P0Context: call := document\stream\contexts[document\stream\context_count - 1U]
+            call\head := head
+            if: call\disabled != 0
+                call\head := Parser\document_head_to_ref_lmx\disabled(document head)
+                if: call\head = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                ---
+            return: 0
+    ---
+    document_child_below_to_int:
+        @P0Document: document
+        @P0Context: child below
+        return: int
+        # what an ended context built goes to the one under it
+        hand:
+            if: child\kind = Fields\kind\run
+                return: run_ended()
+            if: child\kind = Fields\kind\colon
+                return: frame_ended()
+            if: child\kind = Fields\kind\list
+                return: list_ended()
+            return: bounded_ended()
+        run_ended:
+            below\at := child\end
+            if: child\then = Fields\then\atoms
+                return: Fields\document_context_run_to_int\atoms(document below child)
+            # the context of the Frame's body takes the place of the run
+            int: disabled := child\disabled
+            if: disabled != 0 && Fields\document_body_to_int\disable_head(document child\body) != 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @lmx: head := Fields\document_body_to_ref_lmx\head(document child\body)
+            if: head = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            if: Fields\document_context_head_mark_then_to_int\headed(document, below, head, child\mark, child\then) != 0
+                return: 1
+            if: disabled != 0
+                @P0Context: made := document\stream\contexts[document\stream\context_count - 1U]
+                made\disabled := 1
+            return: 0
+        frame_ended:
+            below\at := child\at
+            # a Frame whose body the line ends, with only Frames under it, stays open for the lines below it
+            int: open := child\closed = 0 && child\at >= child\end && lineage() != 0
+            if: open != 0
+                if: Parser\document_body_value_name\append(document below\body 0 0) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                if: Fields\document_body_head_owner_slot_to_int\kept(document, child\body, child\head, below\body, below\body\count - 1U) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                ---
+            else:
+                if: Parser\document_body_head_inner\frame(document below\body child\head child\body) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                ---
+            @P0Field: made := below\body\fields + (below\body\count - 1U)
+            if: child\disabled != 0
+                made\flags := Fields\flag\inactive
+            if: child\closed != 0
+                made\flags := made\flags | Fields\flag\closed | Fields\flag\semicolon
+            made\flags := made\flags | Fields\flag\colon
+            below\expect_field := child\closed != 0 && below\kind != Fields\kind\item
+            if: child\closed != 0 && below\kind = Fields\kind\item
+                below\headless := 1
+            return: 0
+        # whether only Frames stand between the child and the item, the bottom context
+        lineage:
+            @P0Stream: stream := document\stream
+            size_t: i := 1U
+            while: i < stream\context_count
+                @P0Context: under := stream\contexts[i]
+                if: under\kind != Fields\kind\colon
+                    return: 0
+                i := i + 1U
+            return: 1
+        list_ended:
+            if: child\at <= child\start
+                below\headless := 0
+                return: 0
+            @lmx: made := Parser\document_body_to_ref_lmx\close(document child\body)
+            if: made = 0 || Parser\document_body_value_name\field(document, below\body, (cast: (@byte) made), 0) != 0
+                return: Parser\document_to_int\out_of_memory(document)
+            if: child\closed != 0
+                @P0Field: group := below\body\fields + (below\body\count - 1U)
+                group\flags := Fields\flag\semicolon
+            below\expect_field := 0
+            below\headless := below\kind = Fields\kind\item && child\closed != 0
+            below\at := child\at
+            return: 0
+        bounded_ended:
+            size_t: close := child\mark
+            if: child\returned != 0
+                close := child\start + 1U + child\at
+                if: close >= below\end || below\slice\text[close] != ')'
+                    Scan\document_slice_index_code_message_to_int\refused(document, below\slice, child\start, 5, "unclosed parenthesized form")
+                    return: 1
+                ---
+            below\at := close + 1U
+            # a Mix mark stands among the fields and takes no part in them
+            if: child\kind = Fields\kind\mix
+                @lmx: brace := document\stream\brace
+                if: child\disabled != 0
+                    brace := Parser\document_head_to_ref_lmx\disabled(document brace)
+                @lmx: mark := Parser\document_body_to_ref_lmx\close(document child\body)
+                if: brace = 0 || mark = 0 || Parser\document_body_value_name\field(document, below\body, (cast: (@byte) mark), brace) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                @P0Field: placed := below\body\fields + (below\body\count - 1U)
+                placed\flags := Fields\flag\inactive
+                return: 0
+            if: child\kind = Fields\kind\call
+                if: Parser\document_body_head_inner\frame(document below\body child\head child\body) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                if: child\disabled != 0
+                    @P0Field: off := below\body\fields + (below\body\count - 1U)
+                    off\flags := Fields\flag\inactive
+                below\expect_field := 0
+                return: 0
+            # .(E) is a field of its own, a Frame headed by . whose body is E; it attaches to nothing (html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier")
+            if: child\kind = Fields\kind\depth
+                if: Parser\document_body_head_inner\frame(document below\body document\stream\modifier child\body) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                below\depth_end := close + 1U
+                below\expect_field := 0
+                return: 0
+            @lmx: name := 0
+            int: off := child\disabled
+            if: child\kind = Fields\kind\square
+                name := document\stream\square
+                # a square glued after a word: the word and [ name its Structure
+                if: child\suffix != 0
+                    below\body\count := below\body\count - 1U
+                    name := Parser\document_head_to_ref_lmx\square(document below\body\fields[below\body\count]\name)
+                    if: name = 0
+                        return: Parser\document_to_int\out_of_memory(document)
+                    # the # before the word of a run of atoms disables this Structure; a head takes it into its name
+                    if: below\then = Fields\then\atoms && below\disabled != 0
+                        off := 1
+                    ---
+                ---
+            if: off != 0
+                name := Parser\document_head_to_ref_lmx\disabled(document name)
+                if: name = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                ---
+            # Segment the index first: [a;b]field keeps ]field as a final
+            # physical field of the square, outside the nested segment.
+            @P0Body: grouped := Fields\document_body_to_ref_P0Body\segmented(document child\body)
+            if: grouped = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            if: child\kind = Fields\kind\square && close + 1U < below\end
+                @char: text := below\slice\text
+                size_t: start := close + 1U
+                if: text[start] = '`' || Scan\character\is_word_start_byte(text[start]) != 0
+                    size_t: stop := start
+                    if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document below\slice below\end start @stop) = 0
+                        return: 1
+                    if: stop <= start
+                        return: 1
+                    # A bare @ run before another bounded part is not the
+                    # final NAME; the complete attached part remains a unit.
+                    size_t: ats := start
+                    while: ats < stop && text[ats] = '@'
+                        ats := ats + 1U
+                    int: pending_prefix := ats = stop && stop < below\end && (text[stop] = '(' || text[stop] = '[')
+                    if: pending_prefix = 0
+                        if: Parser\document_body_text_count\atom(document, grouped, text + close, stop - close) != 0
+                            return: Parser\document_to_int\out_of_memory(document)
+                        below\at := stop
+                        child\prefixing := 0
+            @lmx: made := Parser\document_body_to_ref_lmx\made(document grouped)
+            if: made = 0 || Parser\document_body_value_name\field(document, below\body, (cast: (@byte) made), name) != 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Field: part := below\body\fields + (below\body\count - 1U)
+            if: child\prefixing != 0
+                part\flags := Fields\flag\prefix
+            if: off != 0
+                part\flags := Fields\flag\inactive
+            if: child\then = Fields\then\field
+                below\expect_field := 0
+            return: 0
+    ---
+    document_context_at_to_int:
+        @P0Document: document
+        @P0Context: context
+        size_t: at
+        return: int
+        # whether a base follows the [...] glued from at on: the [3] of [3]int is a prefix, the [j] of m[i][j] is none
+        based:
+            @char: text := context\slice\text
+            size_t: i := at
+            while: i < context\end && text[i] = '['
+                size_t: close := 0U
+                if: Scan\document_slice_end_open_out_close_to_int\bracket(document context\slice context\end i @close) = 0
+                    return: 0
+                i := close + 1U
+            return: Scan\text_end_index_start_to_int\base_follows(text context\end i)
+    ---
+    document_context_run_to_int:
+        @P0Document: document
+        @P0Context: context run
+        return: int
+        # the parts of a run as fields: a prefix and what it is glued to are one field with a composite name, as in a head
+        atoms:
+            @P0Body: parts := run\body
+            size_t: first := 0U
+            while: first < parts\count
+                size_t: last := first
+                while: last + 1U < parts\count && (parts\fields[last]\flags & Fields\flag\prefix) != 0
+                    last := last + 1U
+                if: last = first
+                    if: Fields\document_body_field_to_int\copied(document, context\body, parts\fields + first) != 0
+                        return: Parser\document_to_int\out_of_memory(document)
+                    ---
+                else:
+                    @P0Body: composed := Parser\document_to_ref_P0Body\body(document)
+                    if: composed = 0
+                        return: Parser\document_to_int\out_of_memory(document)
+                    size_t: i := first
+                    while: i <= last
+                        @P0Field: part := parts\fields + i
+                        if: Parser\document_body_value_name\field(document, composed, part\value, part\name) != 0
+                            return: Parser\document_to_int\out_of_memory(document)
+                        i := i + 1U
+                    if: Parser\document_body_inner\composite(document context\body composed) != 0
+                        return: Parser\document_to_int\out_of_memory(document)
+                    ---
+                first := last + 1U
+            context\expect_field := 0
+            return: 0
+    ---
+    document_body_to_ref_lmx:
+        @P0Document: document
+        @P0Body: body
+        return: @lmx
+        # the head the parts of a run write: one word, or the Structure of the parts of a composite head
+        head:
+            if: body\count = 1U
+                @P0Field: only := body\fields
+                if: Records\value\type_of(only\value) = Types\arena_to_ref_lmx\name(document\arena)
+                    return: only\name
+                ---
+            return: Parser\document_body_to_ref_lmx\made(document body)
+    ---
+    document_body_to_int:
+        @P0Document: document
+        @P0Body: body
+        return: int
+        # the # of a disabled Frame goes into the first word of its head, or into its first part where none is a word
+        disable_head:
+            size_t: i := 0U
+            while: i < body\count && Fields\document_field_to_int\word(document, body\fields + i) = 0
+                i := i + 1U
+            if: i >= body\count
+                i := 0U
+            @P0Field: part := body\fields + i
+            part\name := Parser\document_head_to_ref_lmx\disabled(document part\name)
+            return: part\name = 0
+        # The expressions a comma separates, grouped where they hold several fields (html/LMX_grammar.en.md, "2.3 Fields,
+        # segments and missing positions"). The body is read in parts between its separators: of a part that ends at a
+        # comma its last expression is grouped, of one that begins after a comma its first. A value right after a value
+        # begins the next expression, so a comma never gathers earlier expressions or declarations into its Structure.
+        # The fields are written once into a body of their own, which then stands for the body. 0 done, 1 where memory is
+        # short.
+        commaed:
+            int: commas := 0
+            size_t: i := 0U
+            while: i < body\count && commas = 0
+                if: Fields\field_to_int\comma(body\fields + i) != 0
+                    commas := 1
+                i := i + 1U
+            if: commas = 0
+                return: 0
+            @P0Body: into := Parser\document_to_ref_P0Body\body(document)
+            if: into = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            size_t: first := 0U
+            while: first < body\count
+                size_t: last := first
+                while: last + 1U < body\count && Fields\field_to_int\boundary(body\fields + last) = 0
+                    last := last + 1U
+                if: Fields\document_body_first_last_to_int\written(document body first last into) != 0
+                    return: 1
+                first := last + 1U
+            body\fields := into\fields
+            body\count := into\count
+            body\capacity := into\capacity
+            return: 0
+    ---
+    document_body_head_owner_slot_to_int:
+        @P0Document: document
+        @P0Body: body
+        @lmx: head
+        @P0Body: owner
+        size_t: slot
+        return: int
+        # a Frame the item leaves open, the innermost first
+        kept:
+            @P0Stream: stream := document\stream
+            if: stream\opened_count = stream\opened_room
+                size_t: room := 2U * stream\opened_room + 4U
+                @P0Level: grown := (cast: (@P0Level) Parser\document_bytes_alignment\zeroed(document, room * sizeof(P0Level), sys\alignof(P0Level)))
+                if: grown = 0
+                    return: 1
+                if: stream\opened_count != 0U
+                    Memory\destination_source_count\copy(grown, stream\opened, stream\opened_count * sizeof(P0Level))
+                stream\opened := grown
+                stream\opened_room := room
+            ---
+            @P0Level: entry := stream\opened + stream\opened_count
+            entry\body := body
+            entry\head := head
+            entry\owner := owner
+            entry\slot := slot
+            stream\opened_count := stream\opened_count + 1U
+            return: 0
+    ---
+    document_level_to_int:
+        @P0Document: document
+        size_t: level
+        return: int
+        # the Frames left open become the levels below level, the outermost first
+        opened:
+            @P0Stream: stream := document\stream
+            size_t: k := stream\opened_count, deeper := level
+            while: k != 0U
+                k := k - 1U
+                deeper := deeper + 1U
+                if: Parser\document_level_entry_to_int\installed(document, deeper, stream\opened + k) != 0
+                    return: 1
+                ---
+            return: 0
+    ---
+    document_body_to_ref_P0Field:
+        @P0Document: document
+        @P0Body: body
+        return: @P0Field
+        # the last active field, which a separator marks: of the body, else of the body the later lines of a Frame with a tail
+        # on its line (a wrap) will fill, before the slot kept for it, where the former P0 wrote them in one list
+        last_active:
+            @P0Body: from := body
+            size_t: i := body\count
+            while: from != 0
+                while: i != 0U
+                    i := i - 1U
+                    @P0Field: field := from\fields + i
+                    if: (field\flags & Fields\flag\inactive) = 0
+                        return: field
+                    ---
+                i := from\outer_slot
+                from := from\outer
+            return: 0
+    ---
+    document_body_to_ref_P0Body:
+        @P0Document: document
+        @P0Body: body
+        return: @P0Body
+        # The body with the segments a ; parts grouped as Structures (html/LMX_grammar.en.md#separators, "2.3 Fields,
+        # segments and missing positions"); a blank line bounds the segments. The body itself where no ; parts any two of
+        # its fields.
+        segmented:
+            if: Fields\document_body_to_int\commaed(document body) != 0
+                return: 0
+            int: parted := 0
+            size_t: i := 0U
+            while: i < body\count
+                if: Fields\field_to_int\parting(body\fields + i) != 0
+                    parted := 1
+                i := i + 1U
+            if: parted = 0
+                return: body
+            @P0Body: made := Parser\document_to_ref_P0Body\body(document)
+            if: made = 0
+                return: 0
+            size_t: first := 0U
+            while: first < body\count
+                size_t: stop := first
+                while: stop < body\count
+                    stop := stop + 1U
+                    if: (body\fields[stop - 1U]\flags & Fields\flag\blank) != 0
+                        break
+                    ---
+                if: Fields\document_body_first_stop_made_to_int\grouped(document body first stop made) != 0
+                    return: 0
+                first := stop
+            return: made
+    ---
+    document_body_first_last_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: first last
+        @P0Body: into
+        return: int
+        # the part [first, last] of body, between its separators, written into `into`: 0, or 1 where memory is short
+        written:
+            int:
+                after := first > 0U && Fields\field_to_int\comma(body\fields + (first - 1U)) != 0
+                before := Fields\field_to_int\comma(body\fields + last) != 0
+            # the fields that count: the comments and marks between them belong to no expression
+            size_t: from := first
+            while: from <= last && (body\fields[from]\flags & Fields\flag\inactive) != 0
+                from := from + 1U
+            size_t: to := last
+            while: to > from && (body\fields[to]\flags & Fields\flag\inactive) != 0
+                to := to - 1U
+            # where the first expression ends and the last begins: between two values that stand side by side, and after a Frame
+            # written with a colon, which holds the rest of its item, so that no sign continues it. A depth modifier .(E) is the
+            # field of the operation or call after it, no value of its own: it begins the expression it stands in
+            size_t: stop := to, begin := from
+            int: found := 0
+            size_t: at := Fields\document_body_index_to_size_t\counting(document body from)
+            while: from <= last && at <= to
+                size_t: next := Fields\document_body_index_to_size_t\counting(document body at + 1U)
+                if: next > to
+                    break
+                if: (Fields\document_field_to_int\sign(document, body\fields + at) = 0 && Fields\document_field_to_int\sign(document, body\fields + next) = 0) || (body\fields[at]\flags & Fields\flag\colon) != 0
+                    if: found = 0
+                        stop := at
+                    found := 1
+                    begin := Fields\document_body_index_to_size_t\active(document body at + 1U)
+                at := next
+            # the two ranges to group, as many as the commas ask: one expression between two commas is grouped once
+            size_t:
+                beyond := last + 1U
+                a := beyond
+                b := beyond
+                c := beyond
+                d := beyond
+            if: from <= last && after != 0
+                a := from
+                b := stop
+            if: from <= last && before != 0 && (after = 0 || found != 0)
+                c := begin
+                d := to
+            size_t: i := first
+            while: i <= last
+                if: i = a && Fields\document_body_from_to_size_t\counted(document body a b) >= 2U
+                    if: Fields\document_body_from_to_into_to_int\grouped(document body a b into) != 0
+                        return: 1
+                    i := b + 1U
+                    continue
+                if: i = c && Fields\document_body_from_to_size_t\counted(document body c d) >= 2U
+                    if: Fields\document_body_from_to_into_to_int\grouped(document body c d into) != 0
+                        return: 1
+                    i := d + 1U
+                    continue
+                if: Fields\document_body_field_to_int\copied(document, into, body\fields + i) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                i := i + 1U
+            return: 0
+    ---
+    document_body_from_to_size_t:
+        @P0Document: document
+        @P0Body: body
+        size_t: from to
+        return: size_t
+        # how many fields of body from, up to to, count in an expression: no comment, mark or depth modifier among them
+        counted:
+            size_t: found := 0U, i := from
+            while: i <= to
+                if: (body\fields[i]\flags & Fields\flag\inactive) = 0 && Fields\document_field_to_int\depth(document, body\fields + i) = 0
+                    found := found + 1U
+                i := i + 1U
+            return: found
+    ---
+    document_body_from_to_into_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: from to
+        @P0Body: into
+        return: int
+        # the fields [from, to] of body as one field of into, as if written in parentheses; it keeps the separators that
+        # ended its last field
+        grouped:
+            @P0Body: group := Parser\document_to_ref_P0Body\body(document)
+            if: group = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            size_t: i := from
+            while: i <= to
+                if: Fields\document_body_field_to_int\copied(document, group, body\fields + i) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                i := i + 1U
+            int: bounds := body\fields[to]\flags & (Fields\flag\separated | Fields\flag\semicolon | Fields\flag\closed | Fields\flag\comma)
+            @lmx: made := Parser\document_body_to_ref_lmx\made(document group)
+            if: made = 0 || Parser\document_body_value_name\field(document, into, (cast: (@byte) made), 0) != 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Field: whole := into\fields + (into\count - 1U)
+            whole\flags := bounds
+            return: 0
+    ---
+    document_body_index_to_size_t:
+        @P0Document: document
+        @P0Body: body
+        size_t: index
+        return: size_t
+        # the first field of body from index on that is no comment or mark; the count where there is none
+        active:
+            size_t: i := index
+            while: i < body\count && (body\fields[i]\flags & Fields\flag\inactive) != 0
+                i := i + 1U
+            return: i
+        # the first field of body from index on that counts in an expression, no comment, mark or depth modifier; the count
+        # where there is none
+        counting:
+            size_t: i := index
+            while: i < body\count && ((body\fields[i]\flags & Fields\flag\inactive) != 0 || Fields\document_field_to_int\depth(document, body\fields + i) != 0)
+                i := i + 1U
+            return: i
+    ---
+    document_field_to_int:
+        @P0Document: document
+        @P0Field: field
+        return: int
+        # an atom of a series of @ alone, a prefix of a base glued to it
+        ats:
+            @KernelArena: arena := document\arena
+            @lmx: spelled := field\name
+            if: spelled = 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) spelled)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @char: bytes := (cast: (@char) spelled\storage)
+            size_t: i := 0U
+            while: i < length(spelled) && bytes[i] = '@'
+                i := i + 1U
+            return: length(spelled) != 0U && i = length(spelled)
+        # an atom of a word, as the x of @(N)x and the a of a[i]; a series of @ alone is a prefix, no word
+        word:
+            @KernelArena: arena := document\arena
+            @lmx: spelled := field\name
+            if: spelled = 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) spelled)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @char: bytes := (cast: (@char) spelled\storage)
+            size_t: ats
+            ats := 0U
+            while: ats < length(spelled) && bytes[ats] = '@'
+                ats := ats + 1U
+            return: ats < length(spelled) && (Scan\character\is_word_start_byte(bytes[0]) != 0 || bytes[0] = '`')
+        # the depth modifier .(E): a Frame headed by the one byte .
+        depth:
+            @KernelArena: arena := document\arena
+            @lmx: head := field\name
+            if: head = 0 || (field\flags & Fields\flag\inactive) != 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena) || length(head) != 1U
+                return: 0
+            return: \(cast: (@char) head\storage) = '.'
+        # an atom of a sign; a Frame is none, whatever heads it, the depth field .(E) too
+        sign:
+            @KernelArena: arena := document\arena
+            @lmx: word
+            word := field\name
+            if: word = 0 || (field\flags & Fields\flag\inactive) != 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\name(arena)
+                return: 0
+            # a composite word is no sign
+            if: Records\value\type_of((cast: (@byte) word)) = Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            char: first := \(cast: (@char) word\storage)
+            return: Text\value\is_sign(first)
+    ---
+    field_to_int:
+        @P0Field: field
+        return: int
+        # a skipped position and a Frame its own ; closed stand as they are
+        standalone:
+            return: (field\flags & Fields\flag\skipped) != 0 || (field\flags & Fields\flag\closed) != 0
+        # a field that ends a part of its body: before a separator, the position a skipped field holds, a Frame its own ; closed
+        boundary:
+            return: (field\flags & (Fields\flag\separated | Fields\flag\skipped | Fields\flag\closed)) != 0
+        # a comma stands after the field; a skipped position stands between two separators, and a comma follows it unless a ; does
+        comma:
+            if: (field\flags & Fields\flag\comma) != 0
+                return: 1
+            return: (field\flags & Fields\flag\skipped) != 0 && (field\flags & Fields\flag\semicolon) = 0
+        # a ; that parts segments
+        parting:
+            return: (field\flags & Fields\flag\separated) != 0 && (field\flags & Fields\flag\semicolon) != 0 && standalone() = 0
+    ---
+    document_body_field_to_int:
+        @P0Document: document
+        @P0Body: body
+        @P0Field: field
+        return: int
+        copied:
+            if: Parser\document_body_value_name\append(document, body, field\value, field\name) != 0
+                return: 1
+            @P0Field: made := body\fields + (body\count - 1U)
+            made\flags := field\flags
+            return: 0
+    ---
+    document_body_first_stop_made_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: first stop
+        @P0Body: made
+        return: int
+        # the fields [first, stop) into made, each segment between its ; a Structure; a comment, mark or #-disabled block before
+        # the first field of a segment or after its last stays outside it
+        grouped:
+            int: parted := 0
+            size_t: i := first
+            while: i < stop
+                if: Fields\field_to_int\parting(body\fields + i) != 0
+                    parted := 1
+                i := i + 1U
+            i := first
+            while: i < stop
+                @P0Field: field := body\fields + i
+                if: parted = 0 || Fields\field_to_int\standalone(field) != 0 || (field\flags & Fields\flag\inactive) != 0
+                    if: Fields\document_body_field_to_int\copied(document made field) != 0
+                        return: 1
+                    i := i + 1U
+                    continue
+                size_t: last := i
+                while: last + 1U < stop && (body\fields[last]\flags & Fields\flag\semicolon) = 0 && Fields\field_to_int\standalone(body\fields + (last + 1U)) = 0
+                    last := last + 1U
+                while: last > i && (body\fields[last]\flags & Fields\flag\inactive) != 0
+                    last := last - 1U
+                @P0Body: segment := Parser\document_to_ref_P0Body\body(document)
+                if: segment = 0
+                    return: 1
+                size_t: k := i
+                while: k <= last
+                    if: Fields\document_body_field_to_int\copied(document, segment, body\fields + k) != 0
+                        return: 1
+                    k := k + 1U
+                @P0Field: closing := segment\fields + (segment\count - 1U)
+                int: boundary := closing\flags & Fields\flag\semicolon
+                closing\flags := closing\flags - boundary
+                @lmx: grouped := Parser\document_body_to_ref_lmx\made(document segment)
+                if: grouped = 0 || Parser\document_body_value_name\append(document, made, (cast: (@byte) grouped), 0) != 0
+                    return: 1
+                @P0Field: whole := made\fields + (made\count - 1U)
+                whole\flags := boundary
+                i := last + 1U
+            return: 0

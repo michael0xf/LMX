@@ -1,0 +1,10 @@
+(
+    Observed:
+        int: done 0
+)
+S:
+    int: x 11
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := 1
+observe()

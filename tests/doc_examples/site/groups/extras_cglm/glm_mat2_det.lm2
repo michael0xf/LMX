@@ -1,0 +1,1 @@
+float: observed := math\linear\cglm\mat2_det(m), difference := observed - reference

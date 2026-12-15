@@ -1,0 +1,2 @@
+address :@net\lwip\struct_igmp_group net\lwip\igmp_lookfor_group(ifp addr)
+hasAddress :int (address != 0)

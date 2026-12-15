@@ -1,0 +1,15 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -517,8 +517,10 @@
+             return: 2
+         ---
+     else:
+-        # A pointer cell of the older kind 5 reads by the same entry; any other operand is no pointer (2).
+-        if: lmx_graph_kind(g, pointer) != 5
++        # Both the int reference and the untyped reference returned by a Structure
++        # index store the selected address in a registered pointer cell.
++        int: kind lmx_graph_kind(g, pointer)
++        if: kind != 5 && kind != 7
+             return: 2
+         target := c.lmx_arena_pointer_void_read(pointer)
+     ---

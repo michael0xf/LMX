@@ -1,0 +1,122 @@
+C99Help_graphics_tjpgdec:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "graphics:tjpgdec"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/graphics_tjpgdec.lmx"
+    methodGuide :[]char "help/graphics_tjpgdec.md#method-capi_2d369764c2d816c7"
+    Brief:
+        title :[]char "Tiny JPEG stream input"
+        summary :[]char "Decode baseline JPEG through a synchronous stream callback and caller-provided work pool."
+        operation :[]char "A 16-byte zero stream reaches EOF before an SOI marker and returns JDR_INP."
+        nativeSymbol :[]char "jd_prepare"
+        cDeclaration :[]char "JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )"
+        nativeResult :[]char "JRESULT"
+        resultModel :[]char "JRESULT"
+        adapterResult :[]char "JRESULT"
+        version :[]char "R0.03 + official patch1 (2023-05-17; build view)"
+        license :[]char "ChaN permissive notice"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Потоковый ввод Tiny JPEG"
+            summary :[]char "Декодирование baseline JPEG через синхронный обработчик потока и рабочий пул памяти вызывающего."
+            operation :[]char "Поток из 16 нулевых байтов заканчивается до маркера SOI и возвращает JDR_INP."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Keep the callback, stream state and pool alive until the call returns; the expected error depends on reaching stream EOF, not on insufficient pool storage."
+    ---
+    Fixture:
+        entry :[]char "capi_2d369764c2d816c7"
+        adapter :[]char "image\\jd_prepare"
+        call :[]char "image\\jd_prepare"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "jd"
+            meaning :[]char "Writable blank JDEC owned by this fixture."
+        argument01:
+            name :[]char "infunc"
+            meaning :[]char "Admitted synchronous C input callback that reads from dev, returns actual bytes consumed, and returns 0 at EOF; it never sends Message to obtain its return value."
+        argument02:
+            name :[]char "pool"
+            meaning :[]char "Properly aligned writable 4096-byte work pool."
+        argument03:
+            name :[]char "sz_pool"
+            meaning :[]char "Actual pool byte capacity."
+            valueNotation :[]char "4096"
+        argument04:
+            name :[]char "dev"
+            meaning :[]char "Live fixture stream state for exactly 16 zero bytes, initially positioned at offset zero."
+    ---
+    Examples:
+        usage:
+            jd :@image\tjpgdec\JDEC
+            infunc :image\tjpgdec\jd_prepare_infunc_callback
+            pool :@
+            sz_pool :size_t
+            dev :@
+            return: image\tjpgdec\JRESULT
+            run:
+                return: image\jd_prepare(jd infunc pool sz_pool dev)
+    ---
+    Tests:
+        file :[]char "graphics_tjpgdec.help.lm2"
+        entry :[]char "C99Help_graphics_tjpgdec\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_graphics_tjpgdec\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "A 16-byte zero stream reaches EOF before an SOI marker and returns JDR_INP."
+        behavior:
+            jd :@image\tjpgdec\JDEC
+            infunc :image\tjpgdec\jd_prepare_infunc_callback
+            pool :@
+            sz_pool :size_t
+            dev :@
+            return: int
+            check:
+                input00_00 :@image\tjpgdec\JDEC jd
+                input00_01 :image\tjpgdec\jd_prepare_infunc_callback infunc
+                input00_02 :@ pool
+                input00_03 :size_t sz_pool
+                input00_04 :@ dev
+                actual00 :image\tjpgdec\JRESULT C99Help_graphics_tjpgdec\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h"
+            line :int 31
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "JDR_INP is JRESULT ordinal 2."
+            sha256 :[]char "f749c560edb1777be79d904b5829b61859abbb7ad08dcd768432f952c65e6575"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c"
+            line :int 977
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "jd_prepare installs the input callback and scans for SOI; EOF before SOI returns JDR_INP."
+            sha256 :[]char "2e639069ff0e473996476c3cc4f23f6c00d29d68ccb511df8b4fdeb2001ae680"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgdcnf.h"
+            line :int 5
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained configuration requires a 512-byte initial stream buffer."
+            sha256 :[]char "59d5a581fd37b195eef562cc0599ee2d253b146dbef0b3cbccf897b7c560775b"
+        upstream000:
+            url :[]char "https://elm-chan.org/fsw/tjpgd/arc/tjpgd3.zip"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c"
+            line :int 962
+            kind :[]char "c_source"
+            symbol :[]char "jd_prepare"
+            sha256 :[]char "2e639069ff0e473996476c3cc4f23f6c00d29d68ccb511df8b4fdeb2001ae680"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-962"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=ru#line-962"

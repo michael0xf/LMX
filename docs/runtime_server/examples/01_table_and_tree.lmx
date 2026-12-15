@@ -1,0 +1,43 @@
+# Concrete data following the working table example in
+# docs/spec/patterns/03_domain_and_persistence/examples/lmx/026_table_module.lm3.
+# The first column is the row key. Arrays contain references to named rows.
+# No table syntax, automatic registry, padding or implicit missing cell exists.
+
+LmxServerExampleOrderA:
+    id :[]char "A-100"
+    quantity :int 2, price :int 150
+
+LmxServerExampleOrderB:
+    id :[]char "B-200"
+    quantity :int 3, price :int 80
+
+LmxServerExampleOrders:
+    columns :@ ("id"; "quantity"; "price")
+    rows :[]@ [@LmxServerExampleOrderA @LmxServerExampleOrderB]
+
+LmxServerExampleTotal:
+    rows :[]@
+    return: int
+    total:
+        int: result := 0, i := 0
+        while: i < length(rows)
+            row :@ rows[i]
+            result += row\quantity * row\price
+            i += 1
+        return: result
+
+# Ordinary hierarchy and deliberate sharing: both paths select the same table.
+LmxServerExampleWorkspace:
+    name :[]char "orders-review"
+    orders :@ @LmxServerExampleOrders
+    review:
+        question :[]char "Check the order total and show the data used."
+        evidence :@ @LmxServerExampleOrders
+    policy:
+        maxModelRounds :int 4
+        projection :@ ("name"; "type"; "value")
+
+LmxServerExampleTableRead:
+    return: int
+    run:
+        return: LmxServerExampleTotal\total(rows := LmxServerExampleOrders\rows)

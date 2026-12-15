@@ -1,0 +1,101 @@
+C99Help_text_hash_extra_libtess2:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "text_hash_extra:libtess2"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "geo.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/text_hash_extra_libtess2.lmx"
+    methodGuide :[]char "help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b"
+    Brief:
+        title :[]char "libtess2: triangulate one contour"
+        summary :[]char "Polygon tessellation produces vertices and element indices for contours under a selected winding rule."
+        operation :[]char "Tessellate the triangle (0,0), (1,0), (0,1) and count one triangular element."
+        nativeSymbol :[]char "tessGetElementCount"
+        cDeclaration :[]char "int tessGetElementCount ( TESStesselator * tess )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.0.3; pinned upstream commit"
+        license :[]char "SGI-B-2.0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "libtess2 — триангуляция контура"
+            summary :[]char "Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule)."
+            operation :[]char "Тесселяция треугольника (0,0), (1,0), (0,1) с получением одного треугольного элемента."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Create the tessellator successfully and check tessTesselate returned 1 before reading output counts. Use the selected TESSreal layout and correct vertex stride."
+        condition01 :[]char "The tessellator owns generated vertex and index arrays. Keep it live while reading results and destroy it with tessDeleteTess."
+    ---
+    Fixture:
+        entry :[]char "capi_91d3e09bf582cb8b"
+        adapter :[]char "geo\\tessellation\\tessGetElementCount"
+        call :[]char "geo\\tessellation\\tessGetElementCount"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "tess"
+            meaning :[]char "A live TESStesselator after tessAddContour with the three two-dimensional vertices and a successful tessTesselate using TESS_WINDING_ODD, TESS_POLYGONS, polySize=3 and vertexSize=2."
+    ---
+    Examples:
+        usage:
+            tess :@geo\tessellation\libtess2\TESStesselator
+            return: int
+            run:
+                return: geo\tessellation\tessGetElementCount(tess)
+    ---
+    Tests:
+        file :[]char "text_hash_extra_libtess2.help.lm2"
+        entry :[]char "C99Help_text_hash_extra_libtess2\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_text_hash_extra_libtess2\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Tessellate the triangle (0,0), (1,0), (0,1) and count one triangular element."
+        behavior:
+            tess :@geo\tessellation\libtess2\TESStesselator
+            return: int
+            check:
+                input00_00 :@geo\tessellation\libtess2\TESStesselator tess
+                actual00 :int C99Help_text_hash_extra_libtess2\Examples\usage\run(input00_00)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            line :int 242
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for tessGetElementCount."
+            sha256 :[]char "8c7b9eae2b2856856970078522d7dd3416ca974f8d6e5610ae04c63622a444ac"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtess2/Source/tess.c"
+            line :int 1119
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns the produced element count."
+            sha256 :[]char "8f6ad20e75400bb4e33ee4b2cb6ed4b6b1ef4ff51a7f7916eca65ce0674c3398"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/tess2.c"
+            line :int 19
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The retained geometry test demonstrates the same triangulation profile."
+            sha256 :[]char "d1591ff718d124afe83b73609967a8ff998d56914c552af853520eb51c24928f"
+        upstream000:
+            url :[]char "https://github.com/memononen/libtess2"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/memononen/libtess2/tar.gz/8dbd6483e920311a58c9af10a10beb278efebc36"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtess2/Source/tess.c"
+            line :int 1119
+            kind :[]char "c_source"
+            symbol :[]char "tessGetElementCount"
+            sha256 :[]char "8f6ad20e75400bb4e33ee4b2cb6ed4b6b1ef4ff51a7f7916eca65ce0674c3398"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1119"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1119"

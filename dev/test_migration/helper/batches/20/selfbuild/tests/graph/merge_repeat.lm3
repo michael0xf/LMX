@@ -1,0 +1,24 @@
+# Witness: merge(M; N; M)\a -- the merged Structure read by field; the last M wins (r = 1, s = 5).
+# Перевод (правило 48): M и N — области; написание merge(M; N; M) сохранено — попытка.
+@: Observed (
+    int: r 0
+    int: s 0
+    int: m_a 0
+    int: n_a 0
+)
+@: main_case (
+    @: M (
+        int: a 1
+    )
+    @: N (
+        int: a 5
+    )
+    main:
+        int: k 0
+        Observed\r := merge(M; N; M)\a
+        Observed\s := merge(N; M; N)\a
+        Observed\m_a := M\a
+        Observed\n_a := N\a
+    end: main
+)
+main_case\main()

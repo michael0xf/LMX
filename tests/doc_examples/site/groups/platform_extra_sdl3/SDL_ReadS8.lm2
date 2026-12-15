@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool io\sdl\ReadS8(src givenValue)
+if: flag
+    matches += 1

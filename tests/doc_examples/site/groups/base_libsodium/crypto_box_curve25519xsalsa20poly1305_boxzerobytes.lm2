@@ -1,0 +1,2 @@
+measured :size_t crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+atLeast16 :int (measured >= 16)

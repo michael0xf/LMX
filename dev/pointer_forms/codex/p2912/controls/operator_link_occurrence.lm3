@@ -1,0 +1,48 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    int: made 0
+Tail: 3
+Nested: Tail
+Empty:
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    add:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    end: add
+    keep_left:
+        Observed\calls := Observed\calls + 1
+        return: \left
+    end: keep_left
+OperatorField: Ops\add
+Factory:
+    return: lmx
+    tail:
+        Observed\made := Observed\made + 1
+        return: @Tail
+    end: tail
+    operation:
+        Observed\made := Observed\made + 1
+        return: @OperatorField
+    end: operation
+
+Case:
+    static:
+        Observed\seen := (2 Ops\add Tail)
+    nested:
+        Observed\seen := (2 Ops\add Nested)
+    empty:
+        Observed\seen := (2 Empty Ops\add 3)
+    computed_value:
+        Observed\seen := (2 Ops\add Factory\tail())
+    computed_operator_field:
+        Observed\seen := (2 Factory\operation() 3)
+    unused:
+        Observed\seen := (2 Ops\keep_left (Factory\tail()))
+    skipped:
+        Observed\seen := 0 && (2 Factory\operation() 3)

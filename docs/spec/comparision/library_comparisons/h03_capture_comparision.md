@@ -1,0 +1,111 @@
+# Partial application: usage and implementation are separate
+
+Edition: 2026-12-14. Client: [H03](../haskell_comparision/source/lmx/H03.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h03).
+
+## Contract
+
+LMX captures any finite prefix, preserving value/reference rules, remaining input policies and the original result. The Haskell comparison uses a heterogeneous typed argument representation; no Int or binary arity cap is intended.
+
+LMX public names: `partial`. These names belong to the proposed core; no user library import is needed.
+
+**Foreign usage client:** Native Haskell application: makeAdder n = (+) n. The implementation below is for comparison only. It is not on the client's module search path, and [Analogies.hs](../haskell_comparision/Analogies.hs) does not import it.
+
+## LMX implementation
+
+Complete entry definitions, with no omitted branch:
+
+```lmx
+FxPartial:
+    @: operation prefix
+    return: @
+    partial:
+        throws: copy(@(FxThrows\capture))
+        @: target := operation, info := FxKernel\signature(subject := target)
+        int: n := length(info\inputTypes), k := length(prefix)
+        if: k > n
+            throw: FxArity()
+        @:
+            captured := FxCapturePrefix\capture(info\inputTypes prefix)
+            remaining := FxSlice\slice(info\inputTypes, k, n - k)
+            contract := FxSignatures\make(remaining info\resultType)
+            policy := FxPrefixPolicy\make(target captured)
+            emptyPayload := ()
+        return: FxWrap\make(contract, @(FxForwardEngine\run), emptyPayload, info\throws, policy)
+```
+
+Complete canonical source files for the entry and its LMX dependencies:
+
+- [adapter_frames.lmx](../../patterns/LMX_Fn_Receivers/src/adapter_frames.lmx)
+- [coreComparisonGroups.lmx](../../patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx)
+- [coreStandardLisp.lmx](../../patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx)
+- [coreStandardText.lmx](../../patterns/LMX_Fn_Receivers/src/coreStandardText.lmx)
+- [failures.lmx](../../patterns/LMX_Fn_Receivers/src/failures.lmx)
+- [generic_combinators.lmx](../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx)
+- [generic_functions.lmx](../../patterns/LMX_Fn_Receivers/src/generic_functions.lmx)
+- [generic_runtime.lmx](../../patterns/LMX_Fn_Receivers/src/generic_runtime.lmx)
+- [sequences.lmx](../../patterns/LMX_Fn_Receivers/src/sequences.lmx)
+- [sequences_core.lmx](../../patterns/LMX_Fn_Receivers/src/sequences_core.lmx)
+
+The linked files contain the complete shared definitions used by this entry. The same definitions are collected in [LMX_Receivers.lmx](../../patterns/LMX_Fn_Receivers/LMX_Receivers.lmx).
+
+The kernel-provider boundary is explicit in [KERNEL_REQUIREMENTS.md](../../patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The declaration/body bridge and ownership contract are detailed in [CORE_EXAMPLE_HELPERS.md](../../patterns/LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md).
+
+## Haskell comparison implementation
+
+[Exact standalone module](../libraries/haskell/Partial.hs):
+
+```haskell
+{-# LANGUAGE DataKinds, GADTs, KindSignatures, TypeFamilies, TypeOperators #-}
+module Partial (Args(..), Callable(..), Append, appendArgs, partial) where
+import Data.Kind (Type)
+
+data Args (types :: [Type]) where
+  Nil :: Args '[]
+  (:&) :: value -> Args rest -> Args (value ': rest)
+infixr 5 :&
+
+type family Append prefix rest where
+  Append '[] rest = rest
+  Append (value ': prefix) rest = value ': Append prefix rest
+
+appendArgs :: Args prefix -> Args rest -> Args (Append prefix rest)
+appendArgs Nil rest = rest
+appendArgs (value :& prefix) rest = value :& appendArgs prefix rest
+
+newtype Callable inputs result = Callable { invoke :: Args inputs -> result }
+
+partial :: Callable (Append prefix rest) result -> Args prefix -> Callable rest result
+partial (Callable operation) prefix =
+  Callable (\rest -> operation (appendArgs prefix rest))
+```
+
+## Native curried implementation approach
+
+The earlier capture helper uses the host curried function representation. Its result may itself be a function, so the type variables do not impose a numerical or final-result specialization. It is a different representation from the explicit heterogeneous vector above. Clients use native application directly.
+
+```haskell
+module CurryInt (capture) where
+
+capture :: (a -> b -> c) -> a -> b -> c
+capture binary first = \second -> binary first second
+```
+
+## Size boundaries
+
+| Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
+| --- | ---: | ---: | ---: |
+| LMX entry definitions shown above | 505 | 16 | 697 |
+| All reachable LMX source roots, counted once | 14381 | 726 | 21781 |
+| Complete Haskell comparison module | 699 | 17 | 847 |
+
+Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.
+
+На мой взгляд, явные Throws — преимущество LMX: предельно ясно, какие ошибки может породить метод. Общий список и `throws: copy(Throws)` сохраняют этот контракт. Сокращать такие записи ради размера не хочется.
+
+These are implementation sizes, separate from client sizes. They do not compare runtime internals or claim the same type-system representation. A language's built-in function machinery need not be reproduced as a second interpreter just to match LMX's graph representation.
+
+## Ownership and async scope
+
+The reusable helpers here are synchronous computations on their owner. To run an LMX owner operation asynchronously, use existing Message `post`; it already provides delivery and reply handling, including the documented HTTP transport. No cross-Message mutable cache, hidden global scheduler, cancellation guarantee or extra worker pool is claimed. In the Haskell comparison Lazy explicitly checks its owning thread and masks the bookkeeping around an interruptible action.
+
+**Verification:** reproducible source/metric checks only; neither LMX runtime nor GHC execution is claimed. The client dependency list is [lmx-examples.cabal](../haskell_comparision/lmx-examples.cabal).

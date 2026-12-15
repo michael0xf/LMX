@@ -1,0 +1,14 @@
+probe:
+    P:
+        x :int 5
+        run:
+            p :@int (@x)
+            p@ := 9
+            Seen\frame := x
+            Seen\graph := P\x
+    ---
+    Seen:
+        frame :int 0
+        graph :int 0
+    run:
+        P\run()

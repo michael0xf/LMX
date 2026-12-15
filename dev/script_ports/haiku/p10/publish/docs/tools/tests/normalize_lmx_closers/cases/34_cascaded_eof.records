@@ -1,0 +1,10 @@
+        {
+          "line": 4,
+          "closer": "---",
+          "reason": "EOF closes the same forms"
+        },
+        {
+          "line": 5,
+          "closer": "---",
+          "reason": "EOF closes the same forms"
+        }

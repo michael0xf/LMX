@@ -1,0 +1,2 @@
+original :double image\barcode\libdmtx\dmtxVector2Norm(edge)
+usable :int (original > 0.0)

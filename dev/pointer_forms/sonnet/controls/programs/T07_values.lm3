@@ -1,0 +1,8 @@
+# T07_values: three elements in order
+# Form: []int: values [1 2 3]
+# Norm: TYPE_DECLARATION_FORMS section 1
+Case:
+    int: seen 0
+    run:
+        []int: values [1 2 3]
+        data\seen := values[0] * 100 + values[2] * 10 + length(values)

@@ -1,0 +1,18 @@
+probe:
+    Node:
+        left :@Node 0
+        right :@Node 0
+    tree:
+        item:
+            item :@@Node
+            return: int
+            depth:
+                return: 9
+    ---
+    n1 :@Node copy(@Node)
+    n2 :@Node copy(@Node)
+    Seen:
+        total :int 0
+    run:
+        n1\left := n2
+        Seen\total := tree\item\depth(@(n1\left))

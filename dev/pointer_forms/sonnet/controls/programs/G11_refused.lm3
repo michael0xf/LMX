@@ -1,0 +1,10 @@
+# G11_refused: [3]int refuses []int of current length 3
+# Form: b := u
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+Case:
+    int: seen 0
+    run:
+        []int: u [1 2 3]
+        [3]int: b [0 0 0]
+        b := u
+        data\seen := 1

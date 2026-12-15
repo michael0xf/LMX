@@ -1,0 +1,25 @@
+batch 16 receipt - helper - 20 файлов dyn: struct_call/formal (4), split_* (3), typed_* (2), source_occurrences,
+structure_* (2), root_* (3), sub_parts, receiver_* (3), types_codes
+(все базы прогоны: 3 у шестнадцати, 5 у двух, 4 у одного, 81 у одного — живых баз в срезе нет)
+
+CLASSES batch 16: A 0 / B 20.
+- B «интерпретатор не исполняет прежний текст» (перевод = базе, дословные тексты подготовлены, но по -42 в batches/
+  только действующие — тексты в drafts/ как черновики? НЕТ: base-equal тексты к этим двум оставлены в batches/16
+  до указания — см. примечание ниже): root_data_path (3=3, run-1125), typed_value_write (3=3, run-1125).
+  ПРИМЕЧАНИЕ: по букве -42 base-equal тексты — тоже не «действующие» (золотой 7 недостижим) — готов перенести
+  в drafts/ по одному слову; не переносил заранее, чтобы не прятать материалы проверки.
+- B «отказ не воспроизведён» (черновик в drafts/): receiver_literal_unrepresentable_refused — непредставимый
+  литерал прошёл, f() = 7, выход 7 (run-1124); нативная игла 281 недоступна; история лимита по образцу п.5.
+- B настоящие причины (тексты не готовились): struct_call_selected/struct_call_throws/struct_formal_launch/static +
+  split_formal_data/split_selected_code/split_copy_bound_data — правило 30 (call с данными/запуск Structure) +
+  32/35 (слоты, merge-копия) + 18; root_block_declaration — правило 32 (Structure в слот + satisfies);
+  root_pointer_index — маршрут машинных указателей (срезы 287/288/410), база 4; sub_parts — правила 16/18 (поля sub);
+  typed_shift_guards — сдвиги типизированных операндов (родственник free_machine_ops), база 5;
+  receiver_check_statement/receiver_literal_range — приёмник-проверка/литерал (родственники typed_value_write),
+  базы 3/81; source_occurrences (35 форм) и structure_slot_write (36 форм), structure_path_write — очередь base-first;
+  types_codes — machine (ty_codes_check).
+
+Самопроверка: fn:/sub: — 0, CR/TAB — 0, значения/коды из логов тех же файлов (run-1123…1125).
+
+Хэши (по буквам, после последней записи):
+cards.tsv, receipt_batch16.txt — в письме; questions.md f26dea49…; ранние партии без изменений.

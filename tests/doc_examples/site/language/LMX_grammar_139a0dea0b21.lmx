@@ -1,0 +1,2 @@
+b: merge A C
+b: merge(@A @C)

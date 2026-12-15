@@ -1,0 +1,191 @@
+# DRAFT. MapThreads.load/mirror via ordinary post and owner-local pending jobs.
+# No request transmits a live destination Cursor or reads another owner graph.
+
+MapTransferEnvelope:
+    requestId :int 0
+    rootId :int 0
+    text :[]char ""
+
+MapTransferPending:
+    id :int 0
+    baseRevision :int 0
+    cursor :@ 0
+    listener :@ MapNil
+
+MapTransferReceipt:
+    requestId :int 0
+    documentId :int 0
+    revision :int 0
+    rootId :int 0
+
+MapTransferStart:
+    owner :@
+    source :@
+    cursor :@
+    path :[]char ""
+    sourceTagId :int 0
+    listener :@ MapNil
+    return: int
+    start:
+        throws: copy(@MapThrows)
+        if: owner\healthy = 0 || owner\document\txDepth != 0 || cursor\document != owner\document
+            throw: MapFailure("transfer destination owner")
+        pending :@ (merge(@MapTransferPending, ()))
+        pending\id := MapTree\allocateId(owner\document)
+        pending\baseRevision := owner\document\revision
+        pending\cursor := MapCursor\cloneAt(cursor)
+        pending\listener := listener
+        MapTable\putInt(owner\pendingTransfers, pending\id, pending)
+        if: sourceTagId = 0
+            post:
+                ask:
+                    source\readSnapshot(path := path, requestId := pending\id)
+                answer:
+                    owner\loaded
+        ---
+        else:
+            post:
+                ask:
+                    source\exportTag(tagId := sourceTagId, requestId := pending\id)
+                answer:
+                    owner\loaded
+        ---
+        return: pending\id
+
+MapTransferAccept:
+    owner :@
+    envelope :@
+    return: @
+    accept:
+        throws: copy(@MapThrows)
+        pending :@ MapTable\getInt(owner\pendingTransfers, envelope\requestId)
+        if: pending = MapNil
+            throw: MapFailure("unknown or already completed transfer")
+        if: owner\healthy = 0 || owner\document\txDepth != 0
+            throw: MapFailure("transfer owner recovery required")
+        # Strict baseline admission. The live anchor is kept locally for precise
+        # placement, but concurrent source edits do not silently rebase a load.
+        if: pending\baseRevision != owner\document\revision
+            MapCursor\release(pending\cursor)
+            MapTable\removeInt(owner\pendingTransfers, pending\id)
+            throw: MapFailure("transfer destination changed; issue a new load")
+        snapshot :@ sys.fromLmx(envelope\text)
+        MapSnapshot\validate(snapshot)
+        position :int MapCursor\position(pending\cursor)
+        MapSize\sum(MapTree\length(owner\document), MapVector\size(snapshot\body), owner\document\scope\limit)
+        receipt :@ (merge(@MapTransferReceipt, ()))
+        owner\healthy := 0
+        mapping :@ MapSnapshot\import(owner\document, position, snapshot)
+        receipt\requestId := pending\id
+        receipt\documentId := owner\document\id
+        receipt\revision := owner\document\revision
+        if: envelope\rootId != 0
+            root :@ MapTable\getInt(mapping, envelope\rootId)
+            if: root != MapNil
+                receipt\rootId := root\id
+        ---
+        MapCursor\release(pending\cursor)
+        MapTable\removeInt(owner\pendingTransfers, pending\id)
+        owner\healthy := 1
+        MapOwnerPublish\publish(owner)
+        if: pending\listener != MapNil
+            post:
+                ask:
+                    pending\listener\complete(text := sys.toLmx(receipt))
+        ---
+        return: receipt
+
+MapTransferCancel:
+    owner :@
+    requestId :int
+    return: int
+    cancel:
+        throws: copy(@MapThrows)
+        pending :@ MapTable\getInt(owner\pendingTransfers, requestId)
+        if: pending = MapNil
+            return: 0
+        MapCursor\release(pending\cursor)
+        MapTable\removeInt(owner\pendingTransfers, requestId)
+        return: 1
+
+MapTransferExport:
+    owner :@
+    tagId :int
+    requestId :int
+    return: @
+    export:
+        throws: copy(@MapThrows)
+        if: owner\healthy = 0 || owner\document\txDepth != 0
+            throw: MapFailure("transfer source owner")
+        i :int 0
+        while: i < MapVector\size(owner\document\tags)
+            tag :@ MapVector\get(owner\document\tags, i)
+            if: tag\id = tagId
+                snapshot :@ MapSnapshot\export(owner\document, MapCursor\position(tag\cursor), MapCursor\position(tag\tail))
+                envelope :@ (merge(@MapTransferEnvelope, ()))
+                envelope\requestId := requestId
+                envelope\rootId := tagId
+                text :[]char sys.toLmx(snapshot)
+                sys.resize(envelope\text, length(text))
+                envelope\text := text
+                return: envelope
+            i += 1
+        throw: MapFailure("unknown source tag")
+
+# The OS filesystem implementation is the already declared MapFilePort.
+# This Message reads the canonical LMX snapshot, not arbitrary source code.
+MapFileMessage:
+    files :@ 0
+    path :[]char
+    requestId :int
+    return: @
+    readSnapshot:
+        throws: copy(@MapThrows)
+        envelope :@ (merge(@MapTransferEnvelope, ()))
+        envelope\requestId := requestId
+        text :[]char \files\readText(path)
+        sys.resize(envelope\text, length(text))
+        envelope\text := text
+        snapshot :@ sys.fromLmx(envelope\text)
+        MapSnapshot\validate(snapshot)
+        if: MapVector\size(snapshot\items) > 0
+            envelope\rootId := snapshot\items[0]\id
+        return: envelope
+
+MapOwnerAddressEntry:
+    name :[]char ""
+    address :@ 0
+
+MapOwnerRegistry:
+    entries :@ ()
+    name :[]char
+    address :@
+    return: @
+    get:
+        throws: copy(@MapThrows)
+        i :int 0
+        while: i < MapVector\size(\entries)
+            entry :@ MapVector\get(\entries, i)
+            if: MapText\equal(entry\name, name) != 0
+                return: entry\address
+            i += 1
+        return: MapNil
+    register:
+        throws: copy(@MapThrows)
+        existing :@ get(name := name)
+        if: existing != MapNil
+            if: existing != address
+                throw: MapFailure("owner name already registered")
+            return: existing
+        entry :@ (merge(@MapOwnerAddressEntry, ()))
+        sys.resize(entry\name, length(name))
+        entry\name := name
+        entry\address := address
+        MapVector\push(\entries, entry)
+        return: address
+
+MapTransfer:
+    start :@ @(MapTransferStart\start)
+    accept :@ @(MapTransferAccept\accept)
+    cancel :@ @(MapTransferCancel\cancel)
+    export :@ @(MapTransferExport\export)

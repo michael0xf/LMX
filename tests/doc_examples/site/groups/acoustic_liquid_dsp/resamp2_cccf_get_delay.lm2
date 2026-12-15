@@ -1,0 +1,2 @@
+observed :uint audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
+matches :int (observed = expected)

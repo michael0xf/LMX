@@ -1,0 +1,2 @@
+const: address :@char net\http\llhttp\llhttp_method_name(method)
+hasAddress :int (address != 0)

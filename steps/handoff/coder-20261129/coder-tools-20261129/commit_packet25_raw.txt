@@ -1,0 +1,13 @@
+[coder] Archive the author's documentation packet of 2026-11-25 as received
+
+The folder docs/tasks/25-Nov-2026/ exactly as the author delivered it: 929 files - the delta
+CHANGES_2026-11-24.json with APPLY_CHANGES.md and its tool, the review notes of the author to
+the merge of 2026-11-24 (REVIEW_NOTES_2026-11-24.md), REMOVED_FILES.txt, a doc_examples tree with
+its merge receipt, retired places and transitions, and a full spec/ tree (the delta documents,
+patterns with their PDF, XLSX, JSON, CSV and tool files). The author writes that the packet
+changes no semantics. It is stored as history under docs/tasks; the project does not link to it.
+This commit does not apply it to the current documents: the merge into docs/spec, the catalogue
+of examples and the answers to the review notes are the next steps. Checked before the commit:
+no key or token in 929 files.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

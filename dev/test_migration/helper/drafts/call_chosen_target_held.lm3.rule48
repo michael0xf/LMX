@@ -1,0 +1,40 @@
+# Witness: цель выбирается до аргументов; args := D\Flip() заменяет ref на C2, вызов исполняет C1 (first 7, second 0).
+# Перевод (правило 48): попытка с сохранённой формой.
+@: Log (
+    int: first 0
+    int: second 0
+)
+@: Host (
+    int: a 1
+    @: ref 0
+    C1(
+        Log\first := a
+    )
+    C2(
+        Log\second := a
+    )
+)
+@: D (
+    @: Args (
+        int: a 7
+    )
+    return: @
+    Flip(
+        Host\ref := Host\C2
+        return: node\Args
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Host\ref := Host\C1
+        call(code := Host\ref; args := D\Flip())
+        Observed\first := Log\first
+        Observed\second := Log\second
+    end: main
+)
+@: Observed (
+    int: first 0
+    int: second 0
+)
+main_case\main()

@@ -1,0 +1,33 @@
+batch 05 receipt v3 - helper - 20 files bind_place_* binding family (sonnet -32/-33 corrections applied)
+
+CHECKER: parsed 20 of 20 (check-48/49/50). RUN (run_texts.py): 19 PASS - 12 exit 0 + 7 refusal texts PASS with their own codes
+(4/4/3/3/3/5/5 per headers; seen 0 = .expected on each). Values taken from the SAME-FILE run logs (my earlier table wrongly read control-run logs).
+
+MATCH/A (19): bind_place_chain_fallback 506; bind_place_const answered 4, seen 0; bind_place_const_fallback answered 4, seen 0;
+bind_place_default_kept 703; bind_place_fallback_lexical 509 (v3, see below); bind_place_free_write 909; bind_place_nested_sees 909;
+bind_place_owner_refusal answered 3, seen 0; bind_place_owner_refusal_own answered 3, seen 0; bind_place_required_absent answered 3, seen 0;
+bind_place_required_autofilled 7; bind_place_required_computed ticks 0/seen 1; bind_place_required_connected 808; bind_place_required_inline answered 5, seen 0;
+bind_place_required_transit 505; bind_place_required_uninit answered 5, seen 0; bind_place_stale_caller 1010; bind_place_stale_current 1010; bind_place_type 20202.
+Controls: 7 .control files (fixed constructions) all exit 0 PASS.
+
+fallback_lexical v3 per -33: the former chain is kept - outer calls RelayArea\relay(), relay calls InnerArea\inner(); the stray
+line removed from OuterArea; area order Observed, InnerArea, RelayArea, OuterArea, MainArea (declaration before use, rule 36).
+Call-count check: outer 1 (root), relay 1, inner 1. RUN exit 0, seen 509 = .expected. Class A; the Codex question on it is withdrawn.
+
+B (1):
+- bind_place_reference: run answered 3 even after -32 fixes (the collector split into @: Observed / @: First (int: marker 4) / @: Second (int: marker 9)).
+  MINIMAL EXAMPLE = the file itself (small): @: selected Observed-First in the caller, bare @: selected in KeepArea (rule 43), selected := Observed-Second -
+  reference retargeting through the transparent place across areas. Question to Codex (kept).
+
+CLASSES batch 05: A 19 / B 1.
+SELF-CHECK on files: grep fn:/sub: - 0 (full grep, no truncation), doubled root call - 0, group fields ; separated, sibling calls Area-qualified,
+each former fn called the right number of times, declarations before use.
+
+Values source: same-file run logs. Hashes BY LETTER (after last write):
+cards.tsv b33063d02efe039611a701ab62a1ebc862ab42149e776854227f60f98821be86
+receipt_batch01.txt aca85f88d0187b350aa36a0fca514d146a13ffa2350a5697789bd7c27656004a
+receipt_batch02.txt e5de50773f0c679042a2fc220b45ab1c31b48456f3425d040cf31de2f5cb2612
+receipt_batch03.txt f1b6fb6c66e78f15d275642e33f62d9781b9912c36ff1681a045364060e35a4b
+receipt_batch04.txt 08e3b1b804fffe2c448a620d90ab510d64a2aad340671f0a946d5f05097b47aa
+receipt_batch05.txt (self hash computed after write, sent in the letter)
+questions.md 01b258b8230309cfaf0cf609de9407c181bee4a3a3d59007ea34a19a1cdeb2d9

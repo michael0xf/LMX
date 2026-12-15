@@ -1,0 +1,19 @@
+# Witness: the declarations given to private ... are root variables (чтение в своём объёме).
+# Перевод (правило 48): все пять форм private в DATA main_case (пин: seen 12345678).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    private: int: a 1; int: b 2
+    private(int: c 3; int: d 4)
+    private:
+        int: e 5
+        int: f 6
+    private: int: g 7
+    private(int: h 8)
+    main:
+        int: k 0
+        Observed\seen := a * 10000000 + b * 1000000 + c * 100000 + d * 10000 + e * 1000 + f * 100 + g * 10 + h
+    end: main
+)
+main_case\main()

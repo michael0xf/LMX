@@ -1,0 +1,7 @@
+Library:
+    numbers:
+        x :int 10
+        y :int 20
+        return: int
+        add:
+            return: x + y

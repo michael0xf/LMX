@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glImportMemoryFdEXT(memory size handleType fd)
+    calls += 1

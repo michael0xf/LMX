@@ -1,0 +1,348 @@
+--- a/selfbuild/src/l2src/lmx_graph_run.lm2
++++ b/selfbuild/src/l2src/lmx_graph_run.lm2
+@@ -1404,20 +1404,49 @@
+         at := (cast: (c.Lmx@) at\parent)
+     return: 0
+ 
+-# The data of a callee C (the book #call-receivers: C is executed, its actual parent supplies DATA, and a call cannot
+-# supply a replacement parent): its physical parent, the Lmx it is written in; a reference to C does not reparent it.
+-# For a group written in a code record such as `@: C (...)` at R0 that is the record (Р148: such a group stands in
+-# the role of code, it is no Structure of the unit). An FN-pool object, a Structure written inside an fn/sub
+-# declaration (lmx_graph_fn_written_within) and a Structure with no parent give C itself: they keep the reading over
+-# themselves.
+-fn: lmx_graph_callee_data (c.LmxGraph@: g; c.Lmx@: code) c.Lmx@
++# Is record a record of modifiers as a field of its parent -- the field lmx_graph_marked_count counts declarations for
++# (private, required, const, immutable, independent)? A step of the walk passes it; the same sign expands a record in
++# the search of a short name (lmx_graph_data_visible). The record's own kind and receiver class are tested first, before
++# the scan of the parent's fields. 1 or 0; 0 for a record with no parent.
++fn: lmx_graph_walk_passes (c.LmxGraph@: g; c.Lmx@: record) int
++    c.Lmx@: holder 0
++    size_t: at 0U
++    if: record = 0 || c.lmx_graph_kind(g, (cast: (@) record)) != 4 || c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, (cast: (@) record))) != 3
++        return: 0
++    holder := (cast: (c.Lmx@) record\parent)
++    if: holder = 0
++        return: 0
++    at := lmx_graph_field_limit(g, holder, (cast: (@) record))
++    if: at >= c.lmx_graph_count(holder) || lmx_graph_marked_count(g, holder, at) = 0U
++        return: 0
++    return: 1
++
++# The walk (S2): from code->parent through the records of modifiers (lmx_graph_walk_passes) to the first node that is none
++# -- the data that declare code; 0 when a parent is 0 on the way (a Structure under `independent`).
++fn: lmx_graph_walk_data (c.LmxGraph@: g; c.Lmx@: code) c.Lmx@
+     c.Lmx@: owner 0
++    if: code = 0
++        return: 0
++    owner := (cast: (c.Lmx@) code\parent)
++    while: lmx_graph_walk_passes(g, owner) != 0
++        owner := (cast: (c.Lmx@) owner\parent)
++    ---
++    return: owner
++
++# The data of a callee C (the book #call-receivers, #structural-call: the data of a call is the parent of the called
++# target; the three general rules of plan v3). by_name: the head of the call is bound to the declaration of C itself (a
++# short name, lmx_graph_head_bound) -- the namespace gave the name by the declaration, and a modifier does not change the
++# root meaning of what it modifies: the walk (lmx_graph_walk_data) gives the data that declare C; under `independent`
++# C->parent is 0 (the builder) and the data are 0. Any other head -- a pointer, an explicit path, call(A C) -- takes
++# C->parent as it is, 0 included. For a group written in a code record such as `@: C (...)` at R0 that is the record
++# (Р148). An FN-pool object and a Structure written inside an fn/sub declaration (lmx_graph_fn_written_within) give C
++# itself: they keep the reading over themselves until K6.
++fn: lmx_graph_callee_data (c.LmxGraph@: g; c.Lmx@: code; int: by_name) c.Lmx@
+     if: code = 0 || lmx_graph_fn_written_within(g, code) != 0
+         return: code
+-    owner := (cast: (c.Lmx@) code\parent)
+-    if: owner = 0
+-        return: code
+-    return: owner
++    if: by_name != 0
++        return: lmx_graph_walk_data(g, code)
++    return: (cast: (c.Lmx@) code\parent)
+ 
+ # Does a declaration of this name and place sign give an input (lmx_graph_input_next)? It declares a place whose name is
+ # not `return` (the book #fn-signature: `return` describes a result and is no input; #binding-places, Р146). One sign for a
+@@ -2814,6 +2843,9 @@
+     size_t: at 0U
+     size_t: found 0U
+     c.Lmx@: holder 0
++    c.Lmx@: level 0
++    c.Lmx@: below 0
++    c.Lmx@: top 0
+     size_t: field 0U
+     int: dynamic 0
+     int: receiver 0
+@@ -2887,7 +2919,34 @@
+             active_frame := (cast: (c.LmxGraphFrame@) activation\frame)
+             # Only the declarations written before the launched code answer (lmx_graph_data_visible): the walker never
+             # sees ahead; the inputs, the arguments of the frame, answered above as rows.
+-            found := lmx_graph_work_data_visible(g, active_frame, (cast: (c.Lmx@) active_frame\data), name, lmx_graph_field_limit(g, (cast: (c.Lmx@) active_frame\data), (cast: (@) active_frame\code)), dynamic, @ holder, @ at, @ field)
++            # When the data are those the walk reaches from code (lmx_graph_walk_data), code stands under records of
++            # modifiers in them: each record is a level of its own, searched first, nearest first, bounded by the branch
++            # the climb came through; then the data, bounded by the record that holds code. For a direct field there is
++            # no record; for data given apart from the walk the search is that of S1.
++            found := 0U
++            below := (cast: (c.Lmx@) active_frame\code)
++            level := 0
++            if: below != 0 && lmx_graph_walk_data(g, below) = (cast: (c.Lmx@) active_frame\data)
++                level := (cast: (c.Lmx@) below\parent)
++            while: found = 0U && level != 0 && level != (cast: (c.Lmx@) active_frame\data) && lmx_graph_walk_passes(g, level) != 0
++                found := lmx_graph_work_data_visible(g, active_frame, level, name, lmx_graph_field_limit(g, level, (cast: (@) below)), dynamic, @ holder, @ at, @ field)
++                if: found = 0U
++                    below := level
++                    level := (cast: (c.Lmx@) level\parent)
++                ---
++            ---
++            top := 0
++            if: found != 0U
++                # declared[0] keeps one convention (an entry row keeps the field of the data as written): the field of
++                # the data that holds the chain of records.
++                top := level
++                while: top\parent != 0 && (cast: (c.Lmx@) top\parent) != (cast: (c.Lmx@) active_frame\data)
++                    top := (cast: (c.Lmx@) top\parent)
++                ---
++                field := lmx_graph_field_limit(g, (cast: (c.Lmx@) active_frame\data), (cast: (@) top))
++            ---
++            if: found = 0U
++                found := lmx_graph_work_data_visible(g, active_frame, (cast: (c.Lmx@) active_frame\data), name, lmx_graph_field_limit(g, (cast: (c.Lmx@) active_frame\data), (cast: (@) below)), dynamic, @ holder, @ at, @ field)
+             if: found > 1U
+                 return: 0
+             if: found = 1U
+@@ -7053,13 +7112,15 @@
+ 
+ # Select the live head once, before any actual is evaluated. The query's
+ # borrowed parts keep expression heads and ordinary named Frames on one route.
+-fn: lmx_graph_application_head (c.LmxGraph@: g; c.Lmx@: scope; char@: head_name; @: head_expr; @@: out) int
++fn: lmx_graph_application_head (c.LmxGraph@: g; c.Lmx@: scope; char@: head_name; @: head_expr; @@: out; int@: bound) int
+     @: raw void 0
+     @: target void 0
+     int: status 0
+     if: out = 0
+         return: 4
+     out[0] := 0
++    if: bound != 0
++        bound[0] := 0
+     if: head_name != 0
+         status := lmx_graph_operand_read(g, scope, head_name, @ raw)
+     else:
+@@ -7073,8 +7134,24 @@
+     if: c.lmx_graph_kind(g, target) != 4
+         return: 8
+     out[0] := target
++    # The flag the launch carries to lmx_graph_callee_data (S2); 0 for the readers that launch with data given apart
++    # (the entry route). The native route asks this function at run time; the emitted text does not derive it again.
++    if: bound != 0
++        bound[0] := lmx_graph_head_bound(g, head_name, raw)
+     return: 0
+ end: lmx_graph_application_head
++
++# Is the head of a call bound to the declaration of the Structure itself (S2: the DATA of such a call are the data that
++# declare it, lmx_graph_callee_data)? The head is a word, the value read for it is the Structure itself -- no reference
++# place it is reached through (lmx_graph_target(raw) = raw) -- and it bears the written name: the words node and data and
++# a place of a user type answer a Structure with another name. A pointer, an explicit path and a computed head are not.
++# 1 or 0.
++fn: lmx_graph_head_bound (c.LmxGraph@: g; char@: head_name; @: raw) int
++    if: head_name = 0 || raw = 0
++        return: 0
++    if: c.lmx_graph_target(g, raw) != raw || c.lmx_graph_name_of(g, raw) != head_name
++        return: 0
++    return: 1
+ 
+ # Is a declaration of fn or sub of the written name among the fields of block, not applied yet -- a receiver given an
+ # argument the traversal computes (lmx_graph_fn_apply)? The written name is read without evaluation
+@@ -7737,7 +7814,7 @@
+ # without actuals is the launch it was (lmx_graph_launch_structure_value). A Structure that keeps the reading over
+ # itself (lmx_graph_callee_data) keeps it for a record with actuals too: lmx_graph_eval_launch_given. 0, or the
+ # interpreter's answer.
+-fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code; c.Lmx@: expression; int: want_result; c.LmxWalkValue@: out) int
++fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code; c.Lmx@: expression; int: want_result; c.LmxWalkValue@: out; int: by_name) int
+     c.Lmx@: code (cast: (c.Lmx@) c.lmx_graph_target(g, (cast: (@) given_code)))
+     c.Lmx@: data 0
+     @: target void 0
+@@ -7766,8 +7843,8 @@
+         return: 5
+     c.lmx_walk_value_clear(out)
+     if: count = 0U
+-        return: lmx_graph_launch_structure_value(g, code, expression, want_result, out)
+-    data := lmx_graph_callee_data(g, code)
++        return: lmx_graph_launch_structure_value(g, code, expression, want_result, out, by_name)
++    data := lmx_graph_callee_data(g, code, by_name)
+     if: data = code || c.lmx_graph_method(g, code) != 0
+         # A Structure that keeps the reading over itself keeps it for a record with actuals too
+         # (lmx_graph_eval_launch_given).
+@@ -7847,7 +7924,7 @@
+             count := supplied
+         # The launch runs under the same roots: the admitted Values are borrows of this lane and live until it returns.
+         if: status = 0
+-            status := lmx_graph_launch_structure_values(g, code, values, count, bindings, want_result, out)
++            status := lmx_graph_launch_structure_values(g, code, values, count, bindings, want_result, out, by_name)
+         ---
+         c.lmx_execution_roots_restore(g\arena, roots_mark)
+     ---
+@@ -7864,7 +7941,8 @@
+ # potential one (the actual is obtained by execution, the reading as written admits it by description, and its input
+ # receives a Structure); 1 -- the value of the actual is not known here, the question stays with the preparation of the
+ # call; 4 without memory.
+-fn: lmx_graph_structural_diagnosis (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: expression) int
++fn: lmx_graph_structural_diagnosis (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: expression; char@: head_name; @: resolved) int
++    int: by_name lmx_graph_head_bound(g, head_name, resolved)
+     c.Lmx@: data 0
+     @: target void 0
+     @: referent void 0
+@@ -7885,7 +7963,8 @@
+         return: 0
+     if: c.lmx_graph_kind(g, (cast: (@) code)) != 4
+         return: 1
+-    data := lmx_graph_callee_data(g, code)
++    # The same data as the launch (lmx_graph_callee_data, with the sign of the head).
++    data := lmx_graph_callee_data(g, code, by_name)
+     if: data = code || c.lmx_graph_method(g, code) != 0
+         return: 0
+     width := lmx_graph_formal_width(g, data)
+@@ -7952,6 +8031,7 @@
+     @: head void 0
+     c.Lmx@: args 0
+     @: target void 0
++    int: bound 0
+     int: status 0
+     if: c.lmx_graph_application_parts(g, (cast: (@) application), @ name, @ head, @ args) = 0
+         return: 2
+@@ -7960,14 +8040,14 @@
+         if: status != -1
+             return: status
+         status := 0
+-    status := lmx_graph_application_head(g, scope, name, head, @ target)
++    status := lmx_graph_application_head(g, scope, name, head, @ target, @ bound)
+     if: status != 0
+         return: status
+     if: c.lmx_graph_fn_result(g, target) != 0
+         if: want_result != 0 && c.lmx_graph_has_result(g, (cast: (c.Lmx@) target)) = 0
+             return: 5
+         return: lmx_graph_eval_call_value(g, scope, args, (cast: (c.Lmx@) target), out)
+-    return: lmx_graph_eval_structural(g, scope, (cast: (c.Lmx@) target), (cast: (c.Lmx@) args), want_result, out)
++    return: lmx_graph_eval_structural(g, scope, (cast: (c.Lmx@) target), (cast: (c.Lmx@) args), want_result, out, bound)
+ end: lmx_graph_eval_application_value
+ 
+ fn: lmx_graph_eval_application (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: application; int: want_result; int@: out) int
+@@ -7992,7 +8072,7 @@
+     if: c.lmx_graph_count(expression) = 0U
+         return: lmx_graph_call_data(g, 0, (cast: (c.Lmx@) structure), 1)
+     c.lmx_walk_value_clear(@ value)
+-    return: lmx_graph_eval_structural(g, scope, (cast: (c.Lmx@) structure), (cast: (c.Lmx@) expression), 0, @ value)
++    return: lmx_graph_eval_structural(g, scope, (cast: (c.Lmx@) structure), (cast: (c.Lmx@) expression), 0, @ value, 0)
+ 
+ # The record with actuals of a Structure that keeps the reading over itself (lmx_graph_callee_data: written inside the
+ # declaration of an fn or sub, or with no parent): the actual is the data the Structure runs over -- the one argument
+@@ -8310,8 +8390,10 @@
+     if: shorthand = 0 && given_data = 0
+         return: 5
+     c.lmx_walk_value_clear(@ result)
++    # The shorthand of a caller with no head read (the tests, the receiver call): C->parent as is, the flag 0 (S2). The
++    # emitted record without actuals carries its flag through lmx_graph_eval_structural.
+     if: shorthand != 0
+-        return: lmx_graph_launch_structure_value(g, given_code, 0, 0, @ result)
++        return: lmx_graph_launch_structure_value(g, given_code, 0, 0, @ result, 0)
+     return: lmx_graph_launch_value(g, 0, given_data, 0, given_code, @ result)
+ end: lmx_graph_call_data
+ 
+@@ -8327,7 +8409,7 @@
+ # call (step 21.7 K2) arrive here as the Values the choice admitted (lmx_graph_eval_structural): supplied[i] fills the
+ # input whose number the formals of the data give it, bindings[i]; the frame reads them by that number. 0, or the
+ # interpreter's answer.
+-fn: lmx_graph_launch_structure_values (c.LmxGraph@: g; c.Lmx@: given_code; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; int: want_result; c.LmxWalkValue@: out) int
++fn: lmx_graph_launch_structure_values (c.LmxGraph@: g; c.Lmx@: given_code; c.LmxWalkValue@: supplied; size_t: count; size_t@: bindings; int: want_result; c.LmxWalkValue@: out; int: by_name) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.Lmx@: code (cast: (c.Lmx@) c.lmx_graph_target(g, (cast: (@) given_code)))
+     c.Lmx@: data 0
+@@ -8337,7 +8419,7 @@
+     if: out = 0 || c.lmx_graph_kind(g, (cast: (@) code)) != 4
+         return: 5
+     c.lmx_walk_value_clear(out)
+-    data := lmx_graph_callee_data(g, code)
++    data := lmx_graph_callee_data(g, code, by_name)
+     if: data = code || c.lmx_graph_method(g, code) != 0
+         if: want_result != 0 || count != 0U
+             return: 5
+@@ -8432,10 +8514,10 @@
+ 
+ # The same launch of a record without actuals; a record with actuals reaches the launch through the structural call
+ # alone (lmx_graph_eval_structural): 5 here.
+-fn: lmx_graph_launch_structure_value (c.LmxGraph@: g; c.Lmx@: given_code; c.Lmx@: args; int: want_result; c.LmxWalkValue@: out) int
++fn: lmx_graph_launch_structure_value (c.LmxGraph@: g; c.Lmx@: given_code; c.Lmx@: args; int: want_result; c.LmxWalkValue@: out; int: by_name) int
+     if: c.lmx_graph_count(args) != 0U
+         return: 5
+-    return: lmx_graph_launch_structure_values(g, given_code, 0, 0U, 0, want_result, out)
++    return: lmx_graph_launch_structure_values(g, given_code, 0, 0U, 0, want_result, out, by_name)
+ # The launch of code over data by its parts (the book, call-receivers; the author 2026-11-11): the receivers call and
+ # fncall give them -- the Structure of the arguments (0 for none), the data (0 for none), the canonical word of the
+ # description of the result (0 for a launch without one) and the code. A reference stands for its target. The formals
+--- a/selfbuild/src/l2src/l2_graph_tool.lm2
++++ b/selfbuild/src/l2src/l2_graph_tool.lm2
+@@ -969,7 +969,7 @@
+     if: resolved = 0 || target = 0 || c.lmx_graph_kind(g, target) != 4 || c.lmx_graph_fn_result(g, target) != 0
+         return: 0
+     ---
+-    diagnosis := c.lmx_graph_structural_diagnosis(g, scope, (cast: (c.Lmx@) target), actuals)
++    diagnosis := c.lmx_graph_structural_diagnosis(g, scope, (cast: (c.Lmx@) target), actuals, name, (cast: (@) resolved))
+     if: diagnosis = 3
+         c.fprintf(c.stderr, "graph: %s(A): refused at translation, answer 3: the call is admitted as written and by the fields of its one actual at once, or that actual is obtained by execution and may be so\n", name)
+     ---
+@@ -2484,7 +2484,7 @@
+         while: stop < size && entry[stop] != 92
+             stop := stop + 1U
+         ---
+-        c.fprintf(f, "        if: l2_st = 0\n            l2_st: lmx_graph_application_head(l2_g, l2_es, lmx_graph_intern(\"%.*s\", %zuU), 0, @ l2_ev)\n            l2_ex: (cast: (@: Lmx) l2_ev)\n", (cast: (int) (stop - start)), entry + start, stop - start)
++        c.fprintf(f, "        if: l2_st = 0\n            l2_st: lmx_graph_application_head(l2_g, l2_es, lmx_graph_intern(\"%.*s\", %zuU), 0, @ l2_ev, 0)\n            l2_ex: (cast: (@: Lmx) l2_ev)\n", (cast: (int) (stop - start)), entry + start, stop - start)
+         c.fputs("            if: l2_st = 0 && lmx_graph_method(l2_g, l2_ex) != 0\n                l2_st: 3\n", f)
+         if: start > 0U
+             c.fputs("            if: l2_st = 0 && l2_ex\\parent != l2_es\n                l2_st: 3\n", f)
+@@ -2872,7 +2872,7 @@
+         while: stop < size && entry[stop] != 92
+             stop := stop + 1U
+         ---
+-        status := c.lmx_graph_application_head(g, scope, c.lmx_graph_intern(entry + start, stop - start), 0, @ target)
++        status := c.lmx_graph_application_head(g, scope, c.lmx_graph_intern(entry + start, stop - start), 0, @ target, 0)
+         probe := (cast: (c.Lmx@) target)
+         if: status = 0 && c.lmx_graph_method(g, probe) != 0
+             status := 3
+@@ -5169,7 +5169,9 @@
+     if: want_result != 0 && lm_graph_head_proven_fn(g, scope, name) = 0
+         return: lm_graph_emit_evaluated(g, f, scope, application, temps, want_result, temp)
+     temps[0] := temps[0] + 3
+-    c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_application_head(l2_g, lmx_call_code, ", structure)
++    # The flag of the head (lmx_graph_head_bound) is set by the kernel where the head is read, when the code runs; the
++    # launch carries it (S2): the text does not derive the sign again.
++    c.fprintf(f, "        @: void l2_v%d 0\n        int: l2_b%d 0\n        if: lmx_graph_application_head(l2_g, lmx_call_code, ", structure, structure)
+     if: name != 0
+         status := lm_graph_emit_head(g, f, scope, application)
+         c.fputs(", 0", f)
+@@ -5178,7 +5180,7 @@
+         status := lm_graph_emit_address(g, f, scope, application)
+         c.fputs(", 0U)", f)
+     ---
+-    c.fprintf(f, ", @ l2_v%d) != 0\n            %s\n", structure, leave_failure)
++    c.fprintf(f, ", @ l2_v%d, @ l2_b%d) != 0\n            %s\n", structure, structure, leave_failure)
+     if: status != 0
+         return: status
+     if: want_result != 0
+@@ -5189,14 +5191,18 @@
+     c.fprintf(f, "        goto: l2_label%d\n        l2_label%d:\n", finish, other)
+     if: status = 0
+         if: count = 0U
+-            # [code]: the record alone; it selects its data (lmx_graph_call_data, shorthand).
+-            c.fprintf(f, "        if: lmx_graph_call_data(l2_g, 0, (cast: (@: Lmx) l2_v%d), 1) != 0\n            %s\n", structure, leave_failure)
++            # [code]: the record alone -- the structural call with no actual: lmx_graph_eval_structural with expression
++            # 0 (its branch to the one preparation) and the flag of its head (S2). lmx_graph_call_data keeps its C
++            # signature for the tests and the entry route (Codex, LMX-OPUS-S2-EXPORT-DECISION-20261129-01).
++            value := temps[0]
++            temps[0] := temps[0] + 1
++            c.fprintf(f, "        LmxWalkValue: l2_cv%d\n        lmx_walk_value_clear(@ l2_cv%d)\n        if: lmx_graph_eval_structural(l2_g, lmx_call_code, (cast: (@: Lmx) l2_v%d), 0, 0, @ l2_cv%d, l2_b%d) != 0\n            %s\n", value, value, structure, value, structure, leave_failure)
+         else:
+             value := temps[0]
+             temps[0] := temps[0] + 1
+             c.fprintf(f, "        LmxWalkValue: l2_cv%d\n        lmx_walk_value_clear(@ l2_cv%d)\n        if: lmx_graph_eval_structural(l2_g, lmx_call_code, (cast: (@: Lmx) l2_v%d), (cast: (@: Lmx) ", value, value, structure)
+             status := lm_graph_emit_address(g, f, scope, actuals)
+-            c.fprintf(f, "), 0, @ l2_cv%d) != 0\n            %s\n", value, leave_failure)
++            c.fprintf(f, "), 0, @ l2_cv%d, l2_b%d) != 0\n            %s\n", value, structure, leave_failure)
+         ---
+     ---
+     c.fprintf(f, "        l2_label%d:\n", finish)

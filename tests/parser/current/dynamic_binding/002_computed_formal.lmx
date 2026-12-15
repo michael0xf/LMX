@@ -1,0 +1,18 @@
+ComputedInput:
+    T :lmx
+    context: x :T
+    return: T
+    read:
+        return: x + 1
+
+RunComputedActual:
+    return: int
+    run:
+        x :int 100
+        return: ComputedInput\read(type(x) 7)
+
+RunComputedSource:
+    return: int
+    run:
+        x :int 12
+        return: ComputedInput\read(type(x))

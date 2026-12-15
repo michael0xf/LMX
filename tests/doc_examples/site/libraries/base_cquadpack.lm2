@@ -1,0 +1,12 @@
+WeightedValue:
+    return: double
+    run:
+        double:
+            point := 3.0
+            centre := 1.0
+            unused2 := 0.0
+            unused3 := 0.0
+            unused4 := 0.0
+        rule :int 0
+        weight :double math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
+        return: weight * 8.0

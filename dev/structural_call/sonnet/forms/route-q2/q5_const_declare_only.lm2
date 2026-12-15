@@ -1,0 +1,12 @@
+# q5_const_declare_only
+const:
+    SumContext:
+        int: first
+        int: second
+        return: int
+        sum:
+            return: first + second
+        end: sum
+    end: SumContext
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

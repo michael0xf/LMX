@@ -1,0 +1,14 @@
+Consecutive:
+    xs :[]int
+    int: limit i
+    return: int
+    accepts:
+        return: xs[i - 1] > limit && xs[i] > limit
+
+Example:
+    xs :[]int
+    limit :int
+    return: int
+    run:
+        throws: copy(@(partial\throws)) copy(@(FxSeqRange\range\throws)) copy(@(any\throws))
+        return: any(range(1, length(xs), 1), partial(@(Consecutive\accepts), (xs; limit)))

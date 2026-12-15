@@ -1,0 +1,3 @@
+finalUrl :@char
+status :net\curl\CURLcode net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
+canRead :int (status = 0 && finalUrl != 0)

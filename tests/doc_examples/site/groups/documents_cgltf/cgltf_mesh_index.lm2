@@ -1,0 +1,6 @@
+ReadCgltfMeshIndex:
+    const: data :@image\scene\cgltf\cgltf_data
+    const: object :@image\scene\cgltf\cgltf_mesh
+    return: image\scene\cgltf\cgltf_size
+    run:
+        return: image\scene\cgltf\cgltf_mesh_index(data object)

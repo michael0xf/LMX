@@ -1,0 +1,3 @@
+if: hasItem
+    ui\nuklear\nk_fill_rect_multi_color(inputStructNkCommandBuffer1 inputStructNkRect2 left top right bottom)
+    calls += 1

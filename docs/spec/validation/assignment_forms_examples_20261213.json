@@ -1,0 +1,706 @@
+{
+  "revision": "2026-12-13",
+  "status": "SOURCE_MD_SYNC_PASS",
+  "historical_reports": [
+    "validation/assignment_forms_examples_20261202_v5.json",
+    "validation/assignment_forms_examples_20261127.json"
+  ],
+  "scope": "Additive assignment_forms cohort; no production execution",
+  "examples": 23,
+  "positive_examples": 17,
+  "negative_fixtures": 6,
+  "places": 46,
+  "normalization": "LF and one final LF; all other bytes retained",
+  "cases": [
+    {
+      "id": "assignment_forms__001_scalar_place",
+      "source": "spec/examples/assignment_forms/001_scalar_place.lm3",
+      "title": "Скалярное := меняет одно существующее место",
+      "entrypoint": "ScalarPlace\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 42
+      },
+      "note": "В `int: total := price * quantity` тип нового имени задан структурой `int`. Далее `total := total + 6` читает уже известное значение 36 и записывает 42 в то же место.",
+      "negative": false,
+      "sha256": "f949bb3f73bd489c936c42dbc1ce323ee252a9242c3d6f78b4f6865987ee5017",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 1,
+      "line": 62,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__002_reference_rebinding",
+      "source": "spec/examples/assignment_forms/002_reference_rebinding.lm3",
+      "title": "Присваивание := перепривязывает переменную-ссылку",
+      "entrypoint": "ReferenceRebinding\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          1,
+          1,
+          70,
+          70
+        ]
+      },
+      "note": "selected начинает указывать на other. Ссылка original по-прежнему ведёт на source; копирования содержимого двух массивов здесь нет. Четыре наблюдения показывают обе сохранённые идентичности.",
+      "negative": false,
+      "sha256": "944d53ad901b90f5053a49cd5cb617f6badaf6d726bd4af6d72dacce7ca5a17a",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 2,
+      "line": 83,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__003_element_assignment_identity",
+      "source": "spec/examples/assignment_forms/003_element_assignment_identity.lm3",
+      "title": "Поэлементное := сохраняет массив назначения и его алиасы",
+      "entrypoint": "ElementAssignmentIdentity\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          7,
+          80,
+          7,
+          80,
+          8
+        ]
+      },
+      "note": "Обычный := копирует значения элементов в существующий Array; прежний alias видит изменения, отдельный other сохраняет свои данные.",
+      "negative": false,
+      "sha256": "20b91ec3e44b8f710a7b7bc192794e4a897cb400fe2cef1e578624c8c3ffcb39",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 3,
+      "line": 103,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__004_place_rotation",
+      "source": "spec/examples/assignment_forms/004_place_rotation.lm3",
+      "title": "Перестановка трёх настоящих переменных",
+      "entrypoint": "PlaceRotation\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          2,
+          3,
+          1
+        ]
+      },
+      "note": "Левая группа содержит настоящие PLACE, не копии их значений. Вся RHS удерживается до первой записи, поэтому исходное a=1 не теряется.",
+      "negative": false,
+      "sha256": "d3f2124c5c6b6b856ee9757d51cad09ef21d82358524160f142eaf8af7d09a47",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 4,
+      "line": 123,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__005_scalar_fill",
+      "source": "spec/examples/assignment_forms/005_scalar_fill.lm3",
+      "title": "Транслирование singleton RHS на срез",
+      "entrypoint": "ScalarFill\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          7,
+          8,
+          7
+        ]
+      },
+      "note": "Срезовое .: транслирует Array длины 1 на длину назначения. Это разрешение принадлежит .:, а обычный := такого broadcasting Array не выполняет.",
+      "negative": false,
+      "sha256": "875b42e2135a3c9b6e2efa707713d5dba2fa3d5e8606e0ab93a47bf2c0f72d82",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 5,
+      "line": 144,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__006_compound_updates",
+      "source": "spec/examples/assignment_forms/006_compound_updates.lm3",
+      "title": "Обычное += обновляет скаляр и элементы массива",
+      "entrypoint": "CompoundUpdates\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          13,
+          15,
+          17
+        ]
+      },
+      "note": "Обычный += использует общие поэлементное сложение и присваивание, разрешая назначение один раз.",
+      "negative": false,
+      "sha256": "1c71add45f73d9891aa985b98f62440df9fe7114dc3087f1c7d628942b318efd",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 6,
+      "line": 163,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__007_overlap_shift",
+      "source": "spec/examples/assignment_forms/007_overlap_shift.lm3",
+      "title": "Сдвиг вправо с перекрывающимися участками",
+      "entrypoint": "OverlapShift\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          0,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "note": "Левый срез задаёт места записи, правый — источник. Общий снимок всех RHS до stores сохраняет значения перекрывающихся областей.",
+      "negative": false,
+      "sha256": "032a8262ebabfbed20ecad3d6372fa7176f0bcf9284af701b09d22252a87b15c",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 7,
+      "line": 183,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__008_reverse_places",
+      "source": "spec/examples/assignment_forms/008_reverse_places.lm3",
+      "title": "Обратный порядок целевых мест и полный снимок источника",
+      "entrypoint": "ReversePlaces\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "note": "Срез .: сохраняет снимок исходного массива перед записью по обратным адресам; shape назначения не меняется.",
+      "negative": false,
+      "sha256": "c8c3ed08361cf47bd1eb61406237f5bf3c5b81125b8dca2e893518ffce535f1b",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 8,
+      "line": 201,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__009_returned_array",
+      "source": "spec/examples/assignment_forms/009_returned_array.lm3",
+      "title": "Элементы возвращённого Array получает потребитель :=",
+      "entrypoint": "ReturnedArray\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          20,
+          30,
+          10
+        ]
+      },
+      "note": "Функция возвращает одно Array-значение; непосредственные элементы читает договор :=, не группировщик.",
+      "negative": false,
+      "sha256": "3bf9b24f1363bf5d7484c14e1601d8e8f2933634d938a0d6758d60da788fb5a8",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 9,
+      "line": 219,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__010_sibling_groups",
+      "source": "spec/examples/assignment_forms/010_sibling_groups.lm3",
+      "title": "Три соседние группы остаются тремя структурными значениями",
+      "entrypoint": "SiblingGroups\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_values": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "note": "Три целевых поля типа @ принимают три Structure-значения; sibling группы не превращаются в шесть полей.",
+      "negative": false,
+      "sha256": "f275e3fa423e463cf2c3655c6c43349c0495ea1216bd3093aa94e4a332199a48",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 10,
+      "line": 246,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__011_conditional_rhs",
+      "source": "spec/examples/assignment_forms/011_conditional_rhs.lm3",
+      "title": "Условная RHS выбирает массив либо скалярное заполнение",
+      "entrypoint": "ConditionalAssignment\\run(chooseFill)",
+      "inputs": [
+        {
+          "chooseFill": 0
+        },
+        {
+          "chooseFill": 1
+        }
+      ],
+      "expected": {
+        "inputs": [
+          0,
+          1
+        ],
+        "values": [
+          [
+            7,
+            8,
+            9
+          ],
+          [
+            5,
+            5,
+            5
+          ]
+        ]
+      },
+      "note": "Условие скалярное. Результат выбранной ветви поступает целиком: Array даёт непосредственные элементы, скаляр — заполнение. Неактивная ветвь не вычисляется.",
+      "negative": false,
+      "sha256": "f096e799904acaf2729aabf1c9e2cd39940690e8bae0ba8edf9592c52f338314",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 11,
+      "line": 266,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__012_fused_assignment",
+      "source": "spec/examples/assignment_forms/012_fused_assignment.lm3",
+      "title": "Свежий результат fuse и обычное присваивание в исходный массив",
+      "entrypoint": "FusedAssignment\\run(values scale bias)",
+      "inputs": [
+        {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "scale": 2,
+          "bias": 1
+        }
+      ],
+      "expected": {
+        "value": [
+          3,
+          5,
+          7
+        ],
+        "target_identity": "preserved",
+        "fuse_final_arrays": 1,
+        "fuse_internal_intermediate_arrays": 0
+      },
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
+      "negative": false,
+      "sha256": "396745b9bc051d4f5d2353a8d7d945b22629b2fdb04cd6a8c558323281ff996a",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 12,
+      "line": 287,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__013_comparison_is_not_assignment",
+      "source": "spec/examples/assignment_forms/013_comparison_is_not_assignment.lm3",
+      "title": "= сравнивает, := меняет значения",
+      "entrypoint": "ComparisonAndAssignment\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "note": "Первое сравнение создаёт [1 0 1], не изменяя left. После присваивания новый результат сравнения — [1 1 1]. Два массива сравнения возвращаются двумя целыми значениями и не превращаются в скалярное условие.",
+      "negative": false,
+      "sha256": "a9af6672c312dbc44020ce857fb226cd5229d3ecc846a3c6059f170f6ff52861",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 13,
+      "line": 306,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__017_nested_places",
+      "source": "spec/examples/assignment_forms/017_nested_places.lm3",
+      "title": "Запись двух ссылочных элементов и отдельная перепривязка скалярного @",
+      "entrypoint": "NestedPlaces\\run()",
+      "inputs": [],
+      "expected": {
+        "value": [
+          [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "note": "Обычный := меняет два поля внешней Structure. first/second сохраняют ссылки на прежние внутренние Structure; присваивание скалярному полю @ selected меняет только его ссылочное значение. Отдельного примитива массива массивов нет.",
+      "negative": false,
+      "sha256": "0e236c4b9cdbebe43da362841763a43da5cebf7301fdea7d40fd7f7b67f77d96",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 14,
+      "line": 326,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__018_dynamic_depth",
+      "source": "spec/examples/assignment_forms/018_dynamic_depth.lm3",
+      "title": "Выражение глубины extra - 1 и скалярный множитель",
+      "entrypoint": "DynamicDepth\\run(extra)",
+      "inputs": [
+        {
+          "extra": 1
+        }
+      ],
+      "expected": {
+        "value": [
+          [
+            10,
+            20
+          ],
+          [
+            30,
+            40
+          ]
+        ],
+        "obtained_depth": 0
+      },
+      "note": "extra=1 даёт depth=0 через общее выражение extra-1. depth=0 запускает максимальный Map и обрабатывает скалярные ячейки плоского Array формы 2×2 и сохраняет его форму.",
+      "negative": false,
+      "sha256": "ddc8a90856061bc48b3f5811e5c88918ffaeb41ad54529328daa6e31cddc4fcf",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 15,
+      "line": 349,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__021_flat_row_places",
+      "source": "spec/examples/assignment_forms/021_flat_row_places.lm3",
+      "title": "Строки flat матрицы как регионы PLACE, затем скалярное изменение",
+      "entrypoint": "FlatRowPlaces\\run()",
+      "inputs": [],
+      "expected": {
+        "shape": [
+          2,
+          2
+        ],
+        "flat_values": [
+          13,
+          14,
+          11,
+          12
+        ],
+        "returned_references_same_identity": true
+      },
+      "note": "Явный прямоугольный RHS меняет порядок строк, затем обычный += добавляет 10 к координатам. Shape 2×2 определена TYPE, values и alias сохраняют один объект.",
+      "negative": false,
+      "sha256": "c6a3f74b285384c7f410ca84d1837c5ec9a718519399dd0340592d2d3096eb25",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 16,
+      "line": 367,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__022_flat_fused_places",
+      "source": "spec/examples/assignment_forms/022_flat_fused_places.lm3",
+      "title": "Свежий fuse-результат для плоской матрицы и запись через :=",
+      "entrypoint": "FlatFusedPlaces\\run()",
+      "inputs": [],
+      "expected": {
+        "shape": [
+          2,
+          2
+        ],
+        "flat_values": [
+          3,
+          5,
+          7,
+          9
+        ],
+        "returned_references_same_identity": true,
+        "fuse_final_arrays": 1,
+        "fuse_internal_intermediate_arrays": 0
+      },
+      "note": "Обе записи прямоугольного initializer создают плоский Array. Scalar/Map fuse имеет свежий результат; обычный := сохраняет identity назначения и проверяет RHS до записей.",
+      "negative": false,
+      "sha256": "ac149079c20bd6dc0f7fedd9f34da702d12d89c6266a6ccb7f5a25d2538d203d",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 17,
+      "line": 388,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__014_shape_mismatch",
+      "source": "spec/examples/assignment_forms/negative/014_shape_mismatch.lm3",
+      "title": "Отказ: число элементов не совпадает; singleton Array не скаляр",
+      "entrypoint": "ShapeMismatch\\run(values useSingleton)",
+      "inputs": [
+        {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "useSingleton": 0
+        },
+        {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "useSingleton": 1
+        }
+      ],
+      "expected": {
+        "diagnostic": "translator if known, otherwise interpreter when reached",
+        "catchable_lmx_exception": false,
+        "target_after_diagnostic": [
+          1,
+          2,
+          3
+        ]
+      },
+      "note": "При входной длине 3 не подходят ни два элемента, ни Array из одного элемента. Во втором случае нельзя применять правило скалярного заполнения. Диагностика возникает до первой записи.",
+      "negative": true,
+      "sha256": "f1fe7bbdb2899c91eb5e924162ef201bd8aa9682fa96a40ed780a621466ba918",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 18,
+      "line": 411,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__015_admission_before_writes",
+      "source": "spec/examples/assignment_forms/negative/015_admission_before_writes.lm3",
+      "title": "Отказ допуска второго элемента до любых записей",
+      "entrypoint": "AdmissionBeforeWrites\\run(values)",
+      "inputs": [
+        {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "actual_array_requirement": "[]int"
+        }
+      ],
+      "expected": {
+        "failure": "ordinary int target admission",
+        "target_after_failure": [
+          1,
+          2,
+          3
+        ]
+      },
+      "note": "Проверяемый профиль: values — []int длины 3, строка \"bad\" не допускается его типом и явного конвертера нет. Число элементов верно, но второй элемент не проходит admission. Даже первый элемент назначения остаётся 1.",
+      "negative": true,
+      "sha256": "fe89f69de11074f20d91d60a142d245f59b9eb7000892c68acfa3a55c6cb7318",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 19,
+      "line": 433,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__016_fuse_contraction",
+      "source": "spec/examples/assignment_forms/negative/016_fuse_contraction.lm3",
+      "title": "Отказ: fuse не превращает свёртку в поэлементное умножение",
+      "entrypoint": "FuseContraction\\run(values factors)",
+      "inputs": [
+        {
+          "values": [
+            1,
+            2
+          ],
+          "factors": [
+            3,
+            4
+          ]
+        }
+      ],
+      "expected": {
+        "diagnostic": "ineligible contraction in fuse; translator/interpreter",
+        "catchable_lmx_exception": false,
+        "target_after_diagnostic": [
+          1,
+          2
+        ]
+      },
+      "note": "[*] выбирает скалярное произведение векторов. Минимальный Scalar/Map fuse не поддерживает contraction и диагностирует план без запасного eager-пути.",
+      "negative": true,
+      "sha256": "a2ad65ae2bbd2ff94730737d3617862339ef5706edf1f7d927f255cdff8b05d0",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 20,
+      "line": 453,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__019_depth_mismatch",
+      "source": "spec/examples/assignment_forms/negative/019_frame_mismatch.lm3",
+      "title": "При depth=1 внешние frames имеют разные размеры",
+      "entrypoint": "FrameMismatch\\run()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "incompatible frames (2) vs (3)",
+        "catchable_lmx_exception": false
+      },
+      "note": "При depth=1 строки обоих Arrays имеют длину 2 и подходят базовому векторному [*], но frames равны (2) и (3). Несовместимые frames не транслируются неявно; ошибка возникает до вызова [*].",
+      "negative": true,
+      "sha256": "cc66c494199cb36180332249d61fb14d7f514dfe5b790118e26bab46fcde51e3",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 21,
+      "line": 471,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__020_excess_depth",
+      "source": "spec/examples/assignment_forms/negative/020_excess_depth.lm3",
+      "title": "Глубина обхода 2 превышает rank=1 входного Array",
+      "entrypoint": "ExcessDepth\\run()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "depth exceeds the actual Array rank",
+        "catchable_lmx_exception": false
+      },
+      "note": "У values одна логическая ось. Стандартный Map не обрезает положительный depth=2 до rank=1: применение диагностируется до базового сложения. Максимальный обход здесь задаётся depth=0 или depth=1. Пользовательский метод без Map сохраняет собственный договор числа.",
+      "negative": true,
+      "sha256": "5f5e6c5a9647021822782284aa18576f28b0c2eead87f493cd04759ebf00a052",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 22,
+      "line": 489,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "assignment_forms__023_scalar_to_row",
+      "source": "spec/examples/assignment_forms/negative/023_broadcast_mismatch.lm3",
+      "title": "Несовместимый broadcast RHS среза",
+      "entrypoint": "BroadcastMismatch\\run()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "slice broadcast shape mismatch",
+        "catchable_lmx_exception": false,
+        "target_shape": [
+          2,
+          2
+        ],
+        "target_flat_after_failure": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "note": "Срез имеет четыре места, RHS — три элемента. В .: размер RHS должен совпадать с размером оси либо быть 1; 3 в 4 не транслируется.",
+      "negative": true,
+      "sha256": "ae4a17ecfd532ed6f1fb96c02fac26c37bf5c02d8c3635d6d635ccaa14ab51fd",
+      "markdown": "spec/examples/assignment_forms/README.md",
+      "block": 23,
+      "line": 506,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    }
+  ]
+}

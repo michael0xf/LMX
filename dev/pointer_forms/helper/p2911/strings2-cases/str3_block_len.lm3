@@ -1,0 +1,15 @@
+# Z3 probe (helper, 5 Dec 2026): length over a block text held by a module declaration.
+# The fixture form (quotes_block_n3): the block hangs under the declaration line; length(v) reads the value.
+# Body = `abc`; expect n_block = 3 (the fence decode does not touch a body without inner runs).
+(
+    Observed:
+        int: n_block 0
+)
+v:
+===
+abc
+===
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n_block := length(v)
+main()

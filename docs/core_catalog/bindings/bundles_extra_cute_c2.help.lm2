@@ -1,0 +1,92 @@
+C99Help_bundles_extra_cute_c2:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "bundles_extra:cute_c2"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "geo.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/bundles_extra_cute_c2.lmx"
+    methodGuide :[]char "help/bundles_extra_cute_c2.md#method-capi_c7c06695b6a0cf60"
+    Brief:
+        title :[]char "cute_c2 collision tests"
+        summary :[]char "Two-dimensional collision tests, manifolds and distance queries for primitive convex shapes. Shape values are passed by value with the exact C layout."
+        operation :[]char "Test overlap of two unit circles whose centers are one unit apart."
+        nativeSymbol :[]char "c2CircletoCircle"
+        cDeclaration :[]char "CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.10"
+        license :[]char "zlib (selected alternative; public-domain alternative also retained)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "cute_c2 — столкновения"
+            summary :[]char "Двумерные проверки столкновений, контактные данные и расстояния между простыми выпуклыми фигурами. Фигуры передаются по значению с точным размещением полей структур C."
+            operation :[]char "Проверка пересечения двух единичных кругов с расстоянием между центрами 1."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_c7c06695b6a0cf60"
+        adapter :[]char "geo\\collision\\c2CircletoCircle"
+        call :[]char "geo\\collision\\c2CircletoCircle"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "A"
+            meaning :[]char "A c2Circle value with p = (0, 0) and r = 1."
+        argument01:
+            name :[]char "B"
+            meaning :[]char "A c2Circle value with p = (1, 0) and r = 1."
+    ---
+    Examples:
+        usage:
+            geo\collision\cute_c2\c2Circle: A B
+            return: int
+            run:
+                return: geo\collision\c2CircletoCircle(A B)
+    ---
+    Tests:
+        file :[]char "bundles_extra_cute_c2.help.lm2"
+        entry :[]char "C99Help_bundles_extra_cute_c2\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_bundles_extra_cute_c2\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Test overlap of two unit circles whose centers are one unit apart."
+        behavior:
+            geo\collision\cute_c2\c2Circle: A B
+            return: int
+            check:
+                geo\collision\cute_c2\c2Circle:
+                    input00_00 := A
+                    input00_01 := B
+                actual00 :int C99Help_bundles_extra_cute_c2\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            line :int 1358
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns center-distance squared < squared sum of radii; 1 < 4 is true."
+            sha256 :[]char "4cdbba9019c9eb11c097fb64124608e8e16c0fcbcdb3579466af849a2ea14a5b"
+        upstream000:
+            url :[]char "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            line :int 1358
+            kind :[]char "header_implementation"
+            symbol :[]char "c2CircletoCircle"
+            sha256 :[]char "4cdbba9019c9eb11c097fb64124608e8e16c0fcbcdb3579466af849a2ea14a5b"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1358"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=ru#line-1358"

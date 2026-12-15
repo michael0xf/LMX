@@ -1,0 +1,2 @@
+pointers :[](R)@(P)int
+arrayPtr :@(P)[](R)int

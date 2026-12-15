@@ -1,0 +1,39 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/archive.lm2"
+
+  ZstdReuseContext:
+      return: int
+      run:
+          []char:
+              first := "first packet"
+              second := "second packet: longer and independent"
+          context :@archive\zstd\ZSTD_CCtx archive\createCCtx()
+          if: context = 0
+              return: 1
+          packed :[128]uchar
+          restored :[64]uchar
+          int:
+              failed := 0
+              i := 0
+          while: i < 2
+              message :@char @first[0]
+              messageSize :size_t length(first)
+              if: i = 1
+                  message := @second[0]
+                  messageSize := length(second)
+              count :size_t archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
+              if: archive\isError(count) != 0
+                  failed := 1
+                  break
+              decoded :size_t archive\decompress(@restored[0] 64 @packed[0] count)
+              if: archive\isError(decoded) != 0 || decoded != messageSize
+                  failed := 1
+                  break
+              if: Standard\memcmp(@restored[0] message messageSize) != 0
+                  failed := 1
+                  break
+              i += 1
+          if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
+              return: 1
+          Standard\puts("zstd-reuse-context: ok")
+          return: 0

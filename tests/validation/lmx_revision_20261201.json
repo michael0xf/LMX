@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "revision": "2026-12-01",
+  "revision_name": "lmx-links-expression-signatures-2026-12-01",
+  "status": "DOCUMENTATION_AND_EXAMPLES_REVISION_VERIFIED",
+  "created_at_utc": "2026-12-02T03:19:25.510671+00:00",
+  "authoritative_input": "LMX-1-Dec-2026-5.tar(1).gz",
+  "authoritative_input_sha256": "3ab94190af0a697ff3f68ade3452b73175bcd72d0e851e9e9ec0e17d900359fd",
+  "authoritative_clarifications": {
+    "attachment": "Pasted text(4).txt",
+    "sha256": "b84bfd64192a11e11fac32b2979a9105787cabda1f529596e8abd8b1ea5c88f1",
+    "precedence": "Final user replies and items 12–13 supersede conflicting earlier statements.",
+    "latest_user_correction": "Deep copying of the used graph belongs to merge, not copy."
+  },
+  "documentation_map": "../../docs/spec/REVISION_2026-12-01_LMX.md",
+  "scope": [
+    "Normative EN/RU chapters, short references, active notes and task documents.",
+    "Canonical LMX examples, receiver helper sources, current mirrors and registries.",
+    "Example identity and immutable result provenance.",
+    "Source metadata, comparison statistics, PDF/XLSX publications and archive manifests."
+  ],
+  "key_rules": {
+    "lmx": "Typed pointer to an existing LMX structure; assignment copies the pointer without a new descriptor.",
+    "expansion": "Any obtained lmx uses the same operator recognition and expansion mechanism, including computed results; unused effects remain unexecuted.",
+    "operator_inputs": {
+      "infix": [
+        "left",
+        "depth",
+        "right"
+      ],
+      "prefix": [
+        "depth",
+        "right"
+      ],
+      "suffix": [
+        "left",
+        "depth"
+      ]
+    },
+    "right": "One argument, which may itself be a group or array.",
+    "grouping": "Selection of occurrences is separate from their consumption; bilateral template first.",
+    "linear": "Ordinary receiver; left-to-right processing at its expression level.",
+    "signature": "Ordered frame-variable TYPE requirements; names and initializers do not define signature identity.",
+    "arrow": "Inputs first; final TYPE is the result. Multiple right TYPEs form one right group.",
+    "declarations": "Different same-level duplicate variable declarations are forbidden; re-executing the same declaration is allowed.",
+    "data": "The explicitly resolved target supplies known ordered DATA places; active DATA reuse remains.",
+    "copy": "Copies the address stored in each slot; records and their original parents remain shared.",
+    "merge": "Deep copies the used graph using one map across sources, preserving internal sharing and cycles and remapping copied parent/reference edges; qualified immutable retention is preserved."
+  },
+  "verification": {
+    "host_reference_tests": {
+      "status": "PASS",
+      "total": 148,
+      "suites": {
+        "expression_grouping": 27,
+        "operand_depth": 12,
+        "array_storage": 33,
+        "array_tensor": 43,
+        "fixture_identity": 7,
+        "operation_forms": 26
+      }
+    },
+    "receiver_static_check": {
+      "status": "PASS",
+      "parts": 52,
+      "lines": 11473,
+      "errors": []
+    },
+    "operand_depth_contract": {
+      "status": "PASS",
+      "checks": 269
+    },
+    "publication": {
+      "status": "PASS",
+      "expected_workbooks": 21,
+      "verified_workbooks": 21,
+      "passed_workbooks": 21,
+      "expected_pdfs": 21,
+      "verified_pdfs": 21,
+      "passed_pdfs": 21,
+      "data_cells": 3662,
+      "numeric_count_cells": 1921,
+      "formula_totals": 71,
+      "green_xlsx_winner_cells": 583,
+      "tied_xlsx_groups": 39,
+      "failed_files": []
+    },
+    "publication_model_sha256": "304513f5a7cbfafbff645bdb50fee5ff23a139a6f757422d0905227ea03cb513",
+    "publication_visual_review": {
+      "status": "PASS",
+      "pdf_pages": 30,
+      "workbook_sheets": 28
+    },
+    "source_metadata": {
+      "status": "PASS",
+      "changed_files_after_sync": 0,
+      "warnings": []
+    },
+    "fixture_identity": {
+      "status": "PASS",
+      "checked_at_utc": "2026-12-02T03:17:44.318991+00:00",
+      "historical_files_checked": 12,
+      "unchanged_history_files": [
+        "tests/doc_examples/history/merge_receipt_138b1690cf908753.json",
+        "tests/doc_examples/history/merge_receipt_708abfcdac55cc9c.json",
+        "tests/doc_examples/history/merge_receipt_10e1379c67b70f02.json",
+        "tests/doc_examples/history/merge_receipt_98aeb413406e9284.json",
+        "tests/doc_examples/history/merge_receipt_465b75c75ee88f3a.json",
+        "tests/doc_examples/history/merge_receipt_131c97c25bee4cc7.json",
+        "tests/doc_examples/history/merge_receipt_7dc9fe5ebe0f31d9.json",
+        "tests/spec_revision_examples/history/README_2026-11-29.md.txt",
+        "tests/spec_revision_examples/history/README.md",
+        "tests/spec_revision_examples/history/manifest_2026-11-29.json",
+        "docs/spec/validation/operator_depth_examples_20261126.json",
+        "docs/spec/validation/operator_depth_examples_20261127.json"
+      ],
+      "new_main_texts_with_NOT_RUN": 224,
+      "original_main_merge_receipt_preserved": true,
+      "original_spec_manifest_preserved": true,
+      "problems": [],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN"
+    },
+    "unchanged_foreign_controls": {
+      "files": 370,
+      "json_fields": 1154,
+      "json_listing_objects": 234,
+      "markdown_fences": 541
+    },
+    "unchanged_historical_results": {
+      "runtime_p0_stdout_artifacts": 321,
+      "golden_files": 258
+    },
+    "new_lmx_acceptance_cases": {
+      "count": 10,
+      "status": "NOT_RUN",
+      "directory": "../lmx_link_revision"
+    },
+    "production_parser": "NOT_RUN",
+    "production_translator": "NOT_RUN",
+    "production_runtime": "NOT_RUN",
+    "native_excel": "NOT_RUN"
+  },
+  "limits": [
+    "Host models and static checks are bounded checks, not execution of the production LMX parser, translator or runtime.",
+    "New or changed LMX texts do not inherit PASS from prior source identities.",
+    "93 existing Markdown file/anchor problems were matched to the original archive; no new problems were introduced.",
+    "Existing XLSX conditional-formatting formulas and styles are preserved. Generic formula-style diagnostics for existing ISNUMBER guards remain; actual totals and winner formatting pass publication validation.",
+    "The delivery excludes unchanged files and must be applied to the original archive for a complete project tree."
+  ],
+  "evidence": [
+    {
+      "path": "lmx_revision_20261201/array_tensor.json",
+      "sha256": "3caec0c7d379d3e4a11323da7dad60da298a7aa38ded05ea3dfc160681cb52a1"
+    },
+    {
+      "path": "lmx_revision_20261201/fixture_sync.json",
+      "sha256": "169f96fdf4a98291825dc2cd7e71b52a5d9f590d59dd0f0e76a05a7985ad8821"
+    },
+    {
+      "path": "lmx_revision_20261201/host_tests.json",
+      "sha256": "31cd497455dcc4ec13b0d70bb3b99e4cc785e22ee409a1ee2f90db7b2b5f9e87"
+    },
+    {
+      "path": "lmx_revision_20261201/markdown.json",
+      "sha256": "91f6831eba1c043baf747d122de7ba0dba2da08f11b22c6296bc1a41f1837a7d"
+    },
+    {
+      "path": "lmx_revision_20261201/metadata.json",
+      "sha256": "8eea9dd9b2637eeaae55c75b31a32efc78e4cdc74977c938c3fa3ce641125ce4"
+    },
+    {
+      "path": "lmx_revision_20261201/operand_depth_contract.json",
+      "sha256": "e6b7ea069677313f96368477c31145211ad2bd47345b8a3fd4b3b042de70f981"
+    },
+    {
+      "path": "lmx_revision_20261201/preservation.json",
+      "sha256": "7d2965abd18b2a06d9505ba4216abfbbb7841a5f0324170edc12fd0bdba8f65d"
+    },
+    {
+      "path": "lmx_revision_20261201/publication.json",
+      "sha256": "2939a2cbe7eabff565349a6438f0a2b3098367cd11de7013ab00281ec9484c98"
+    },
+    {
+      "path": "lmx_revision_20261201/source_checks.json",
+      "sha256": "1ca687b0ff0837da447fb7e63f316bf1780b554bba442c9d0ad86bf700113c5a"
+    },
+    {
+      "path": "lmx_revision_20261201/static_checks.json",
+      "sha256": "ed98abd711c4aed0a41dd7fbaaeb855b6d6aebdbb65fd0bc22ddd415a553a0c4"
+    },
+    {
+      "path": "lmx_revision_20261201/visual_review.json",
+      "sha256": "690705471115c01d22e88a09c8b603e29dcf013b66b7ef1156b0c1d6c71daf38"
+    },
+    {
+      "path": "lmx_revision_20261201/workbook_template.json",
+      "sha256": "5e254c8bb932630ed3f9279d2f48ab4f7a19a925655662cca7960e8922da98d6"
+    }
+  ]
+}

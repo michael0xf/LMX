@@ -1,0 +1,6 @@
+ReadParserutilsVectorGetLength:
+    vector :@text\unicode\libparserutils\parserutils_vector
+    length :@size_t
+    return: text\unicode\libparserutils\parserutils_error
+    run:
+        return: text\unicode\libparserutils\parserutils_vector_get_length(vector length)

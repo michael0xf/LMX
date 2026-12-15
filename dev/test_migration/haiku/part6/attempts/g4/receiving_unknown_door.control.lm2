@@ -1,0 +1,17 @@
+# Control: the same description with the call reached (no `if: 0`) and cold called from the root: the unknown name must refuse.
+@: p_case (
+    int: x
+    return: int
+    p:
+        return: x
+    end: p
+)
+@: cold_case (
+    return: int
+    cold:
+        c.Custom: p_case\p
+        p_case\p(unknown := 1)
+        return: 0
+    end: cold
+)
+int: done cold_case\cold()

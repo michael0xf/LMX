@@ -1,0 +1,88 @@
+C99Help_documents_tomlc99:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "documents:tomlc99"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/documents_tomlc99.lmx"
+    methodGuide :[]char "help/documents_tomlc99.md#method-capi_f17a05b71ce615c8"
+    Brief:
+        title :[]char "TOML arrays"
+        summary :[]char "Parse TOML configuration tables and inspect their typed values; parsed arrays borrow their owning TOML table."
+        operation :[]char "Count the three elements in values = [1, 2, 3]."
+        nativeSymbol :[]char "toml_array_nelem"
+        cDeclaration :[]char "TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "62ce93ceb713"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Массивы TOML"
+            summary :[]char "Разбор конфигурационных таблиц TOML и чтение типизированных значений. Разобранные массивы заимствуют данные владеющей ими TOML-таблицы."
+            operation :[]char "Подсчёт трёх элементов в values = [1, 2, 3]."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Keep the parsed root alive through the call; release it with toml_free after all borrowed arrays are finished."
+    ---
+    Fixture:
+        entry :[]char "capi_f17a05b71ce615c8"
+        adapter :[]char "document\\config\\toml_array_nelem"
+        call :[]char "document\\config\\toml_array_nelem"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "arr"
+            meaning :[]char "Non-null toml_array_t returned by toml_array_in(root, \"values\") after successfully parsing values = [1, 2, 3]."
+    ---
+    Examples:
+        usage:
+            const: arr :@document\config\tomlc99\toml_array_t
+            return: int
+            run:
+                return: document\config\toml_array_nelem(arr)
+    ---
+    Tests:
+        file :[]char "documents_tomlc99.help.lm2"
+        entry :[]char "C99Help_documents_tomlc99\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_documents_tomlc99\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Count the three elements in values = [1, 2, 3]."
+        behavior:
+            const: arr :@document\config\tomlc99\toml_array_t
+            return: int
+            check:
+                const: input00_00 :@document\config\tomlc99\toml_array_t arr
+                actual00 :int C99Help_documents_tomlc99\Examples\usage\run(input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
+            line :int 1940
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The element count is arr->nitem."
+            sha256 :[]char "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26"
+        upstream000:
+            url :[]char "https://codeload.github.com/cktan/tomlc99/tar.gz/62ce93ceb713dc49909d0fef1411f9d37bef83f2"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/cktan/tomlc99"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
+            line :int 1940
+            kind :[]char "c_source"
+            symbol :[]char "toml_array_nelem"
+            sha256 :[]char "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1940"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1940"

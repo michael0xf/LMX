@@ -1,0 +1,9 @@
+file	s5-05 leg	str08 leg
+quotes_81_double_refused	1: 4@1:4 unterminated python-like string literal	1: 23@1:4 raw quote fence length exceeds 80 characters
+quotes_81_single_refused	1: 4@1:4 unterminated python-like string literal	1: 23@1:4 raw quote fence length exceeds 80 characters
+quotes_inner_n4	1: 18@1:12 missing separator after quoted token	0: accepted
+quotes_inner_n80	1: 4@1:4 unterminated python-like string literal	0: accepted
+quotes_n4	1: 4@1:4 unterminated python-like string literal	0: accepted
+quotes_n80	1: 4@1:4 unterminated python-like string literal	0: accepted
+quotes_nul	0 (dump stops at the NUL, 112 bytes)	0 (dump by length, 119 bytes, atom holds a\x00b)
+quotes_n3 / quotes_inner_n3 / quotes_field_and_nested: SAME on both legs (left the str07 DIFFERENT set)

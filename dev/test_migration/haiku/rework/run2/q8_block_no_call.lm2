@@ -1,0 +1,12 @@
+os:
+    win:
+        @: os_win_case (
+            return: int
+            os_win_only:
+                return: 9
+            end: os_win_only
+        )
+end: os
+int: code 7
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

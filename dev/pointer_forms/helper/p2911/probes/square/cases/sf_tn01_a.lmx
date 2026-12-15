@@ -1,0 +1,2 @@
+# sf_tn01_a, 4 Dec 2026 (helper, Request CODER-HELPER-S3-SQUARE-20261204-S3): lazy ternary keeps its colon (BRACKET_SUBPARSER 77)
+a[flag ? 1 : 2:6]

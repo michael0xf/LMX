@@ -1,0 +1,2 @@
+candidate :uint 17
+prime :int audio\dsp\liquid_dsp\liquid_is_prime(candidate)

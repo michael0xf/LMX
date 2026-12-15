@@ -1,0 +1,1017 @@
+C99Native_systems_monocypher:
+    component :[]char "systems:monocypher"
+    Types:
+        lmx_systems_monocypher_readonly_uint8_t_12_f2c9323bcd:
+            source :[]char "const uint8_t [ 12 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962:
+            source :[]char "const uint8_t [ 16 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_readonly_uint8_t_24_45560701dd:
+            source :[]char "const uint8_t [ 24 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e:
+            source :[]char "const uint8_t [ 32 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea:
+            source :[]char "const uint8_t [ 64 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_readonly_uint8_t_8_85fb635f4a:
+            source :[]char "const uint8_t [ 8 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_readonly_uint8_t_d5274311ef:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_systems_monocypher_uint8_t_16_e5f23355cb:
+            source :[]char "uint8_t [ 16 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_uint8_t_32_8664c8247f:
+            source :[]char "uint8_t [ 32 ]"
+            role :[]char "parameter"
+        lmx_systems_monocypher_uint8_t_64_58a7865505:
+            source :[]char "uint8_t [ 64 ]"
+            role :[]char "parameter"
+    Entries:
+        capi_65d0083669bd7a23:
+            symbol :[]char "crypto_aead_init_djb"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 105
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_8_85fb635f4a"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_9d25129663d315e5:
+            symbol :[]char "crypto_aead_init_ietf"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 107
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_12_f2c9323bcd"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_9651e5e3be7c7a79:
+            symbol :[]char "crypto_aead_init_x"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 103
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_24_45560701dd"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_227491c20a823ef3:
+            symbol :[]char "crypto_aead_lock"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 82
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_16_e5f23355cb"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_24_45560701dd"
+                item3 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_0316a740b1025af2:
+            symbol :[]char "crypto_aead_read"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_aead_read ( crypto_aead_ctx * ctx , uint8_t * plain_text , const uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * cipher_text , size_t text_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_7adfb907ea5532f1:
+            symbol :[]char "crypto_aead_unlock"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_aead_unlock ( uint8_t * plain_text , const uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * cipher_text , size_t text_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 88
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_24_45560701dd"
+                item3 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_8a83be9eb1a02676:
+            symbol :[]char "crypto_aead_write"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 110
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_16_e5f23355cb"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_008a874a61beec3d:
+            symbol :[]char "crypto_argon2"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , crypto_argon2_config config , crypto_argon2_inputs inputs , crypto_argon2_extras extras )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 181
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_5e60129d361b6c2e:
+            symbol :[]char "crypto_blake2b"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_blake2b ( uint8_t * hash , size_t hash_size , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 126
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_c2e3c77fe7175bf2:
+            symbol :[]char "crypto_blake2b_final"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 149
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_de7d476f373255e6:
+            symbol :[]char "crypto_blake2b_init"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 144
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_8951e2d212bfaa25:
+            symbol :[]char "crypto_blake2b_keyed"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_blake2b_keyed ( uint8_t * hash , size_t hash_size , const uint8_t * key , size_t key_size , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 129
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_e88c50881d8249e9:
+            symbol :[]char "crypto_blake2b_keyed_init"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_blake2b_keyed_init ( crypto_blake2b_ctx * ctx , size_t hash_size , const uint8_t * key , size_t key_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 145
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_4e926c77875958ce:
+            symbol :[]char "crypto_blake2b_update"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_blake2b_update ( crypto_blake2b_ctx * ctx , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 147
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_de3740ee022f0358:
+            symbol :[]char "crypto_chacha20_djb"
+            header :[]char "monocypher.h"
+            signature :[]char "uint64_t crypto_chacha20_djb ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] , uint64_t ctr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 256
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_8_85fb635f4a"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_3ad2ad99796abd31:
+            symbol :[]char "crypto_chacha20_h"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_chacha20_h ( uint8_t out [ 32 ] , const uint8_t key [ 32 ] , const uint8_t in [ 16 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 250
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_bfa8ba0694e99bdb:
+            symbol :[]char "crypto_chacha20_ietf"
+            header :[]char "monocypher.h"
+            signature :[]char "uint32_t crypto_chacha20_ietf ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] , uint32_t ctr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 262
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_12_f2c9323bcd"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_013c815f79d9dcfb:
+            symbol :[]char "crypto_chacha20_x"
+            header :[]char "monocypher.h"
+            signature :[]char "uint64_t crypto_chacha20_x ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , uint64_t ctr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 268
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_24_45560701dd"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_6149a30314b9161b:
+            symbol :[]char "crypto_ed25519_check"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "int crypto_ed25519_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 124
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_4b0dd7136ba9083e:
+            symbol :[]char "crypto_ed25519_key_pair"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 118
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+                item1 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_a78da4aa22380e2d:
+            symbol :[]char "crypto_ed25519_ph_check"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "int crypto_ed25519_ph_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t message_hash [ 64 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 132
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_a587bd3d7d067776:
+            symbol :[]char "crypto_ed25519_ph_sign"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t message_hash [ 64 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 129
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_01844052d53afd94:
+            symbol :[]char "crypto_ed25519_sign"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_ed25519_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 121
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_b2fea0e053aea5d6:
+            symbol :[]char "crypto_eddsa_check"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_eddsa_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 225
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_dae24583143a317a:
+            symbol :[]char "crypto_eddsa_check_equation"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_eddsa_check_equation ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t h_ram [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 240
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_8b14b575f514e503:
+            symbol :[]char "crypto_eddsa_key_pair"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 219
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+                item1 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_00f4586875e3d90b:
+            symbol :[]char "crypto_eddsa_mul_add"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const uint8_t b [ 32 ] , const uint8_t c [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 235
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_4be0922f97fad5d2:
+            symbol :[]char "crypto_eddsa_reduce"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 234
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_b08c4fc83c8e243d:
+            symbol :[]char "crypto_eddsa_scalarbase"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 239
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_b38ee4947a17e7c4:
+            symbol :[]char "crypto_eddsa_sign"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_eddsa_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 222
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_1a96c4d4019746d8:
+            symbol :[]char "crypto_eddsa_to_x25519"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 230
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_afb124e58d90502c:
+            symbol :[]char "crypto_eddsa_trim_scalar"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 233
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_cce8dc061933a130:
+            symbol :[]char "crypto_elligator_key_pair"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32 ] , uint8_t seed [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 314
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_df3d146475a350d5:
+            symbol :[]char "crypto_elligator_map"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 309
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_96bd24b8a048b54f:
+            symbol :[]char "crypto_elligator_rev"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_elligator_rev ( uint8_t hidden [ 32 ] , const uint8_t curve [ 32 ] , uint8_t tweak )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 310
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_e42d998e7a39d1a6:
+            symbol :[]char "crypto_poly1305"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t message_size , const uint8_t key [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 284
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_16_e5f23355cb"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+                item2 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_3d051ae3f26dc6ff:
+            symbol :[]char "crypto_poly1305_final"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 302
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_16_e5f23355cb"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_b62de33bdd3f09f5:
+            symbol :[]char "crypto_poly1305_init"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 299
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_1d5b01688ef6eb2c:
+            symbol :[]char "crypto_poly1305_update"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_poly1305_update ( crypto_poly1305_ctx * ctx , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 300
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_e861f9254ba496e9:
+            symbol :[]char "crypto_sha512"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512 ( uint8_t hash [ 64 ] , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 90
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_a027cc20a641bf6a:
+            symbol :[]char "crypto_sha512_final"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 89
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_878bb623edff5862:
+            symbol :[]char "crypto_sha512_hkdf"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_hkdf ( uint8_t * okm , size_t okm_size , const uint8_t * ikm , size_t ikm_size , const uint8_t * salt , size_t salt_size , const uint8_t * info , size_t info_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 109
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_69de428f899daf0e:
+            symbol :[]char "crypto_sha512_hkdf_expand"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_hkdf_expand ( uint8_t * okm , size_t okm_size , const uint8_t * prk , size_t prk_size , const uint8_t * info , size_t info_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 106
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_cf86fd4fb260b8f1:
+            symbol :[]char "crypto_sha512_hmac"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_hmac ( uint8_t hmac [ 64 ] , const uint8_t * key , size_t key_size , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 100
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_05e5221c2744eeae:
+            symbol :[]char "crypto_sha512_hmac_final"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 99
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_64_58a7865505"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_0feee801d7e96315:
+            symbol :[]char "crypto_sha512_hmac_init"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_hmac_init ( crypto_sha512_hmac_ctx * ctx , const uint8_t * key , size_t key_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 95
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_9d7fec1b59857b41:
+            symbol :[]char "crypto_sha512_hmac_update"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_hmac_update ( crypto_sha512_hmac_ctx * ctx , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 97
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_485f062d722ec821:
+            symbol :[]char "crypto_sha512_init"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_init ( crypto_sha512_ctx * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 86
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_6533ea3b35cd76ef:
+            symbol :[]char "crypto_sha512_update"
+            header :[]char "monocypher-ed25519.h"
+            signature :[]char "void crypto_sha512_update ( crypto_sha512_ctx * ctx , const uint8_t * message , size_t message_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/optional/monocypher-ed25519.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 87
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_d5274311ef"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_4413cc7f1b85b981:
+            symbol :[]char "crypto_verify16"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_verify16 ( const uint8_t a [ 16 ] , const uint8_t b [ 16 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 70
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_b5bd910ce5815e10:
+            symbol :[]char "crypto_verify32"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_verify32 ( const uint8_t a [ 32 ] , const uint8_t b [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 71
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_ef1a6a609a38235d:
+            symbol :[]char "crypto_verify64"
+            header :[]char "monocypher.h"
+            signature :[]char "int crypto_verify64 ( const uint8_t a [ 64 ] , const uint8_t b [ 64 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 72
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_77bf5443b313f4b8:
+            symbol :[]char "crypto_wipe"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_wipe ( void * secret , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 77
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_fcbcd438516c5b1d:
+            symbol :[]char "crypto_x25519"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secret_key [ 32 ] , const uint8_t their_public_key [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 194
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_1016e58fc612ff24:
+            symbol :[]char "crypto_x25519_dirty_fast"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 212
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_bff702dac6edc445:
+            symbol :[]char "crypto_x25519_dirty_small"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 211
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_9b94762901977381:
+            symbol :[]char "crypto_x25519_inverse"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_key [ 32 ] , const uint8_t curve_point [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 204
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_ed05323c05397ef7:
+            symbol :[]char "crypto_x25519_public_key"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret_key [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 192
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"
+        capi_5ded4ce4c812af2e:
+            symbol :[]char "crypto_x25519_to_eddsa"
+            header :[]char "monocypher.h"
+            signature :[]char "void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 199
+            Aliases:
+                item0 :[]char "lmx_systems_monocypher_uint8_t_32_8664c8247f"
+                item1 :[]char "lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::monocypher"

@@ -1,0 +1,36 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Pair: 3 4
+Ops:
+    @int: left
+    int: depth
+    @: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    weighted:
+        Observed\calls := Observed\calls + 1
+        @: values \right
+        return: \left * 100 + \values[0] * 10 + \values[1]
+    count:
+        Observed\calls := Observed\calls + 1
+        return: length(\right)
+    end: count
+
+Case:
+    named:
+        Observed\seen := Ops\weighted(@2; 0; @Pair)
+    spaced:
+        Observed\seen := Ops\weighted(@2; 0; @ (3 4))
+    compact:
+        Observed\seen := Ops\weighted(@2; 0; @(3 4))
+    compact_count:
+        Observed\seen := Ops\count(@2; 0; @(3 4))
+    named_count:
+        Observed\seen := Ops\count(@2; 0; @Pair)
+    direct:
+        Observed\seen := \Pair[0] * 10 + \Pair[1]
+    outside:
+        Observed\seen := \Pair[2]
+    skipped:
+        Observed\seen := 0 && Ops\weighted(@2; 0; @(3 4))

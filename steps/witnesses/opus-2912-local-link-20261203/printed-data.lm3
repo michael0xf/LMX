@@ -1,0 +1,7 @@
+Model:
+    int: x 15
+end: Model
+Links:
+    lmx: first @Model
+    lmx: second @Model
+end: Links

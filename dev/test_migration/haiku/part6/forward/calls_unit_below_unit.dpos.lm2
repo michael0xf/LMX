@@ -1,0 +1,30 @@
+# The unit twin of calls_unit_below_os.lm2: the unit's own os_run calls helper declared below it. Entry 7.
+int: hits 0
+@: D (
+    int: hits 0
+    @: os_run_case (
+        int: v
+        return: int
+        os_run:
+            D\helper_case\helper(v)
+            return: 0
+        end: os_run
+    )
+    @: helper_case (
+        int: v
+        return: int
+        helper:
+            D\hits := D\hits + v
+            return: 0
+        end: helper
+    )
+    @: count_case (
+        return: int
+        count:
+            return: D\hits
+        end: count
+    )
+)
+int: z D\os_run_case\os_run(3)
+send: exit(exit_code: D\count_case\count() + 4 + z; stdout: ""; stderr: "")
+return

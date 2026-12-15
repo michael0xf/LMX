@@ -1,0 +1,4 @@
+fn: ctl_bare (@char: x) int
+    @: q 0
+    q := (cast: (@) x)
+    return: 42

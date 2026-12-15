@@ -1,0 +1,5 @@
+ReadMpIntBinaryLen:
+    z :number\bigint\imath\mp_int
+    return: number\bigint\imath\mp_size
+    run:
+        return: number\bigint\imath\mp_int_binary_len(z)

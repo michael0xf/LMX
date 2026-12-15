@@ -1,0 +1,98 @@
+C99Help_text_paths_utf8:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "text_paths:utf8"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "text.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/text_paths_utf8.lmx"
+    methodGuide :[]char "help/text_paths_utf8.md#method-capi_53f1a42c1a9d876a"
+    Brief:
+        title :[]char "utf8.h: code-point storage width"
+        summary :[]char "UTF-8 string helpers distinguish code points from the number of bytes needed to encode them."
+        operation :[]char "Calculate the three-byte UTF-8 width of Unicode U+20AC, the euro sign."
+        nativeSymbol :[]char "utf8codepointsize"
+        cDeclaration :[]char "utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "pre-ai"
+        license :[]char "Unlicense"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "utf8.h — ширина кодирования символа"
+            summary :[]char "Операции строк UTF-8 учитывают кодовую точку и число байтов её кодирования как отдельные величины."
+            operation :[]char "Расчёт трёхбайтовой ширины UTF-8 для U+20AC, знака евро."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Supply a valid scalar value. This width helper is not a standalone validator for negative values, surrogates or values beyond Unicode's maximum."
+    ---
+    Fixture:
+        entry :[]char "capi_53f1a42c1a9d876a"
+        adapter :[]char "text\\utf8codepointsize"
+        call :[]char "text\\utf8codepointsize"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "chr"
+            meaning :[]char "A valid Unicode scalar value U+20AC."
+            valueNotation :[]char "8364"
+    ---
+    Examples:
+        usage:
+            chr :text\utf8\utf8_int32_t
+            return: size_t
+            run:
+                return: text\utf8codepointsize(chr)
+    ---
+    Tests:
+        file :[]char "text_paths_utf8.help.lm2"
+        entry :[]char "C99Help_text_paths_utf8\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_text_paths_utf8\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Calculate the three-byte UTF-8 width of Unicode U+20AC, the euro sign."
+        behavior:
+            chr :text\utf8\utf8_int32_t
+            return: int
+            check:
+                input00_00 :text\utf8\utf8_int32_t chr
+                actual00 :size_t C99Help_text_paths_utf8\Examples\usage\run(input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            line :int 268
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for utf8codepointsize."
+            sha256 :[]char "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            line :int 1253
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Values above 0x7ff and within 0xffff use the three-byte branch."
+            sha256 :[]char "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+        upstream000:
+            url :[]char "https://github.com/sheredom/utf8.h"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/sheredom/utf8.h/tar.gz/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/sheredom/utf8.h/releases/tag/pre-ai"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            line :int 1253
+            kind :[]char "header_implementation"
+            symbol :[]char "utf8codepointsize"
+            sha256 :[]char "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1253"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1253"

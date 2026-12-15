@@ -1,0 +1,2 @@
+const: address :@char image\libwebp\WebPAnimEncoderGetError(enc)
+hasAddress :int (address != 0)

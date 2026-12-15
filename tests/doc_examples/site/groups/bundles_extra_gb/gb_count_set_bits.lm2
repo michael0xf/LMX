@@ -1,0 +1,5 @@
+ReadCountSetBits:
+    mask :os\gb\u64
+    return: os\gb\isize
+    run:
+        return: os\gb\count_set_bits(mask)

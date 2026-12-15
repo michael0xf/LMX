@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\ssh\libssh2\channel_set_blocking(channel blocking)
+    settingsChanged := 0

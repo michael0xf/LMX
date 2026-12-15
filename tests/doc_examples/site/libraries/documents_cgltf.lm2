@@ -1,0 +1,6 @@
+TriangleCoordinates:
+    vectorType :image\scene\cgltf\cgltf_type
+    return: image\scene\cgltf\cgltf_size
+    run:
+        components :image\scene\cgltf\cgltf_size image\scene\cgltf\cgltf_num_components(vectorType)
+        return: components * 3

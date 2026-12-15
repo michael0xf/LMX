@@ -1,0 +1,21 @@
+@: tick_case (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: calls
+    )
+)
+@: cached_case (
+    int: seeded tick_case\tick()
+    int: dependent seeded + 1
+    return: int
+    cached(
+        seeded := tick_case\tick()
+        return: seeded
+    )
+)
+int: first cached_case\cached()
+int: second cached_case\cached()
+int: calls tick_case\calls
+int: dependent cached_case\dependent

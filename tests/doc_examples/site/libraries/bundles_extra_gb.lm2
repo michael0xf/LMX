@@ -1,0 +1,5 @@
+LowercaseLetter:
+    return: char
+    run:
+        code :char 65
+        return: os\gb\char_to_lower(code)

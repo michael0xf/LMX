@@ -1,0 +1,2 @@
+address :@document\xml\libxml2\XML_DEPRECATED_const_xmlChar document\xml\libxml2\xmlCatalogGetPublic(pubID)
+hasAddress :int (address != 0)

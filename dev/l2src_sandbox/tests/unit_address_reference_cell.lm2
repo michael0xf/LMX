@@ -1,0 +1,46 @@
+# A real Structure and an explicit reference have different address depths.
+Model:
+    int: value 7
+end: Model
+
+fn: read (Model: item) int
+return: item\value
+
+fn: takeCell (@@: cell Model) int
+    \cell: 0
+return: 7
+
+fn: clearFormal (Model: item) int
+    int: r takeCell(@ item)
+    if: item != 0
+        return: 0
+return: r
+
+fn: check () int
+    @: ref Model Model
+    @@: physical Model @ref
+    int: value read(ref)
+    int: flat takeCell(@ ref)
+    # Explicit cell writes do not reload the caller's working pointer.
+    if: \physical != 0 || ref != Model
+        return: 0
+    ref: Model
+    int: frame takeCell(@: ref)
+    if: \physical != 0 || ref != Model || Model\value != 7
+        return: 0
+    int: n 7
+    @: p int
+    p: @ n
+    \p: 9
+    if: value != 7 || flat != 7 || frame != 7 || \p != 9
+        return: 0
+    int: formal clearFormal(Model)
+    if: formal != 7 || Model = 0
+        return: 0
+    int: root takeCell(@ Model)
+    if: root != 7 || Model != 0
+        return: 0
+return: 7
+
+sendMessage: exit(exit_code: check(); stdout: ""; stderr: "")
+return

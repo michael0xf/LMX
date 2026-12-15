@@ -1,0 +1,39 @@
+[coder] Restore the bytes of the author's C99 bundle and keep it byte for byte
+
+The bundle imported by the author (f2acd36bc, 5bff1ac2f) did not hold the bytes
+its SHA256SUMS names: the root rule `* text=auto eol=lf` had turned 226 files
+to LF, 41 files were left out by the vendors' nested .gitignore files and one
+file differed. The docs check was red by 281 line-ending findings. Decision of
+Sol and Astra (SOL-ASTRA-C99-VENDOR-BYTES-20261125-01): restore the proven
+bytes only, as a separate import slice.
+
+- .gitattributes: third_party/lmx_c99_bundle/** -text. vendor/civetweb/.gitattributes
+  is untouched; its five .cmd keep `text eol=crlf` (LF in the index, CRLF at
+  checkout, the author's bytes).
+- 226 files: the CRLF bytes whose SHA-256 is the author's line.
+- The 41 missing files and vendor/libsodium/builds/msvc/resource.rc: taken
+  without conversion from four source archives, each checked by its SHA-256
+  before it was written; the 41 added forced; seven with the executable bit of
+  the archive (100755).
+- tools/check_docs.py check_eol and selfbuild/tools/docs_check_eol.lm2
+  ce_endings: a working copy w/crlf with i/lf and the effective attribute
+  text eol=crlf is not a finding; the control-byte check is not changed.
+- selfbuild/inputs.sha256: one line (tools/docs_check_eol.lm2), eb9ec0a5.
+
+Acceptance: 10 955 of the 10 955 lines of the author's SHA256SUMS hold the
+author's bytes in the index (the five .cmd as a checkout). A clean checkout of
+the staged tree (git write-tree 40f473d1a, bundle subtree 29a740d5) holds
+10 955 files equal to the author's bytes on disk. The docs check by the
+rebuilt tool (index 284) passes whole for the first time since the import
+(line endings LF in the index for all 50943 tracked files); a control run
+(285) on a CRLF working copy of an ordinary tracked file reports it again.
+Python check_eol and check_ctrl pass. lmx-dev P0 of the module:
+20261125-061656-edc1387f0644. Chain CF/coder-c99-build-01 from the working
+tree: tool 5e138580, frontend 1335e249, runtime fe093e74 (observe f7eb3de9),
+graph cf006880; manifest 1788 eb9ec0a5.
+
+The plan gets 29.5 (this slice) and 29.6 (the procedure of the wide check as
+decided by Sol and Astra: bootstrap quick, the fixed-point comparisons, the
+full list and the graph set on G2; the lmx-dev selfHost profile stays unrun).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

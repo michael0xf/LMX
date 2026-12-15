@@ -1,0 +1,46 @@
+# Native additions for numeric_extra:softfloat.
+include: "../number.lm2"
+
+SoftFloatNative:
+    RoundingModeCall:
+        return: uint_fast8_t
+        run:
+            return: c.softfloat_roundingMode
+    ---
+    RoundingModeCallSignature :: RoundingModeCall
+    roundingMode :@RoundingModeCallSignature @(RoundingModeCall\run)
+    ExceptionFlagsCall:
+        return: uint_fast8_t
+        run:
+            return: c.softfloat_exceptionFlags
+    ---
+    ExceptionFlagsCallSignature :: ExceptionFlagsCall
+    exceptionFlags :@ExceptionFlagsCallSignature @(ExceptionFlagsCall\run)
+    RoundToNearestEvenCall:
+        return: uint_fast8_t
+        run:
+            return: c.softfloat_round_near_even
+    ---
+    RoundToNearestEvenCallSignature :: RoundToNearestEvenCall
+    roundToNearestEven :@RoundToNearestEvenCallSignature @(RoundToNearestEvenCall\run)
+    InexactFlagCall:
+        return: uint_fast8_t
+        run:
+            return: c.softfloat_flag_inexact
+    ---
+    InexactFlagCallSignature :: InexactFlagCall
+    inexactFlag :@InexactFlagCallSignature @(InexactFlagCall\run)
+    SetRoundingModeCall:
+        value :uint_fast8_t
+        run:
+            c.softfloat_roundingMode := value
+    ---
+    SetRoundingModeCallSignature :: SetRoundingModeCall
+    setRoundingMode :@SetRoundingModeCallSignature @(SetRoundingModeCall\run)
+    SetExceptionFlagsCall:
+        value :uint_fast8_t
+        run:
+            c.softfloat_exceptionFlags := value
+    ---
+    SetExceptionFlagsCallSignature :: SetExceptionFlagsCall
+    setExceptionFlags :@SetExceptionFlagsCallSignature @(SetExceptionFlagsCall\run)

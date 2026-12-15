@@ -1,0 +1,10 @@
+# f_operand_infix: the same operand used infix `3 myOp 4` -- the kernel resolves the written word to a target (run:6171).
+Case:
+    int: seen 0
+    myOp:
+        left: @int
+        depth: int
+        right: @int
+        PRIORITY: 100
+    run:
+        data\seen := 3 myOp 4

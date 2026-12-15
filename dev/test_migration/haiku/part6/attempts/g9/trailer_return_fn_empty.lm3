@@ -1,0 +1,34 @@
+# A terminal return at the level that opens an fn (the grammar, section 17) adds the return to the end of its body and closes its Frame: the fn
+# written with no body is a callable, and the same fn written with the return indented under it is the same callable.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: terminal 0
+    int: indented 0
+)
+@: add_terminal_case (
+    int: a
+    int: b
+    return: int
+    add_terminal:
+        return: (a + b)
+    end: add_terminal
+)
+@: add_indented_case (
+    int: a
+    int: b
+    return: int
+    add_indented:
+        return: (a + b)
+    end: add_indented
+)
+int: terminal add_terminal_case\add_terminal(2 3)
+int: indented add_indented_case\add_indented(2 3)
+
+@: main_case (
+    main:
+        Observed\terminal := terminal
+        Observed\indented := indented
+    end: main
+)
+main_case\main()
+

@@ -1,0 +1,4 @@
+OnMainThread:
+    return: native_bool
+    run:
+        return: os\sdl\IsMainThread()

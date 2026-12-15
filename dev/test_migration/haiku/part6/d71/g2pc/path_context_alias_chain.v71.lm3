@@ -1,0 +1,18 @@
+@: Holder (
+    int: h 0
+)
+@: Target (
+    int: y 7
+)
+@: Source (
+    int: x 1
+    @: p int 0
+)
+@: main_case (
+    main(
+        Holder[0] := @(Source\x)
+        Source\x := 9
+        Source\p := @(Target\y)
+    )
+)
+main_case\main()

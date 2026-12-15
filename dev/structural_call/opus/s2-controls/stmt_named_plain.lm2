@@ -1,0 +1,9 @@
+# stmt_named_plain (Fable, section 21.6): the twin of stmt_named_const without const:. The DATA of Inner are D, the
+# named actual fills the input x: 12, on the base too.
+@: D (
+    int: x 1
+    Inner(send: exit(exit_code: x; stdout: ""; stderr: ""))
+    Call(Inner(x := 12))
+)
+D\Call()
+return

@@ -1,0 +1,53 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Maker:
+    return: int
+    value:
+        int: a 6
+        Observed\calls := Observed\calls + 1
+        return: a
+    end: value
+Shelf:
+    int: a 2
+    int: b 7
+    Pair: a b
+    Nested: Pair
+    Math: (a + 1) b
+    Call: Maker\value() b
+    Missing: dangling
+
+Sink:
+    int: w
+    int: x
+    int: y
+    int: z
+    take:
+        Observed\seen := w * 1000 + x * 100 + y * 10 + z
+    end: take
+
+Case:
+    nested:
+        int: a 9
+        int: b 8
+        Sink\take(1; Shelf\Nested; 4)
+    math:
+        int: a 9
+        int: b 8
+        Sink\take(1; Shelf\Math; 4)
+    produced:
+        int: a 9
+        int: b 8
+        Sink\take(1; Shelf\Call; 4)
+    restore:
+        int: a 9
+        int: b 8
+        Sink\take(1; Shelf\Pair; 4)
+        Observed\seen := Observed\seen + a
+    missing:
+        int: dangling 9
+        Sink\take(1; Shelf\Missing; 3; 4)
+    caller:
+        int: a 9
+        int: b 8
+        Sink\take(1; a; b; 4)

@@ -1,0 +1,7 @@
+ExponentialDecay:
+    solver :@math\ode\liblsoda\struct_lsoda_context_t
+    @double: value time
+    return: int
+    run:
+        finish :double 1.0
+        return: math\ode\liblsoda\lsoda(solver value time finish)

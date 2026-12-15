@@ -1,0 +1,25 @@
+# A used external name with no own declaration denotes the caller's local place (R04, #binding-caller-place): the write 9
+# changes the caller's x at once.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    return: int
+    callee(
+        x := 9
+        return: x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: r CalleeArea\callee()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

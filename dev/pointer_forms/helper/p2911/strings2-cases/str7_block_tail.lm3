@@ -1,0 +1,12 @@
+# Z7 probe (helper, 5 Dec 2026): spaces after the opener fence -- outside the value (expect 5).
+(
+    Observed:
+        int: n 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n := length(===   
+hello
+===
+)
+main()

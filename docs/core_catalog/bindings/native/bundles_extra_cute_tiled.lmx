@@ -1,0 +1,144 @@
+C99Native_bundles_extra_cute_tiled:
+    component :[]char "bundles_extra:cute_tiled"
+    Types:
+        lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_e09e1a54bf4a5f1f:
+            symbol :[]char "cute_tiled_free_external_tileset"
+            header :[]char "cute_tiled.h"
+            signature :[]char "void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 189
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_b46b2bb3d9a209b6:
+            symbol :[]char "cute_tiled_free_map"
+            header :[]char "cute_tiled.h"
+            signature :[]char "void cute_tiled_free_map ( cute_tiled_map_t * map )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 165
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_0a9c35c8175b407f:
+            symbol :[]char "cute_tiled_get_flags"
+            header :[]char "cute_tiled.h"
+            signature :[]char "static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CUTE_TILED_INLINE void"
+            line :size_t 328
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_bacd8d415d2c5c6e:
+            symbol :[]char "cute_tiled_load_external_tileset"
+            header :[]char "cute_tiled.h"
+            signature :[]char "cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , void * mem_ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_tiled_tileset_t *"
+            line :size_t 175
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_f7d52b32b7b8e664:
+            symbol :[]char "cute_tiled_load_external_tileset_from_memory"
+            header :[]char "cute_tiled.h"
+            signature :[]char "cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_tiled_tileset_t *"
+            line :size_t 184
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_30a34d217c53af01:
+            symbol :[]char "cute_tiled_load_map_from_file"
+            header :[]char "cute_tiled.h"
+            signature :[]char "cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * mem_ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_tiled_map_t *"
+            line :size_t 150
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_597aeaa91faaf2d4:
+            symbol :[]char "cute_tiled_load_map_from_memory"
+            header :[]char "cute_tiled.h"
+            signature :[]char "cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cute_tiled_map_t *"
+            line :size_t 155
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_62d9235ce830da8d:
+            symbol :[]char "cute_tiled_reverse_layers"
+            header :[]char "cute_tiled.h"
+            signature :[]char "void cute_tiled_reverse_layers ( cute_tiled_map_t * map )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 160
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"
+        capi_1ff8f679298e1845:
+            symbol :[]char "cute_tiled_unset_flags"
+            header :[]char "cute_tiled.h"
+            signature :[]char "static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CUTE_TILED_INLINE int"
+            line :size_t 318
+            Conditions:
+                item0 :[]char "if !defined(CUTE_TILED_H)"
+            Targets:
+                item0 :[]char "LMX::cute_tiled"

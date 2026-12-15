@@ -1,0 +1,23 @@
+admission_structure_snapshot	PS-DECL @ 2	2 Model=written Structure; 14 p=address
+copy_held_state	PS-DECL @ 1 exec	5 left=address; 6 right=address; 7 payload=address; 8 count_place=computed; 14 copied=computed
+declare_forms	PS-DECL @ 1 exec,PS-DECL @ 3	14 p=address; 31 observed_p=address
+declare_merge	PS-DECL @ 1 exec,PS-DECL @ 3	19 R=computed; 20 R=computed; 27 observed_first=address; 28 observed_second=address
+descriptor_merge	PS-DECL @ 1 exec,PS-DECL @ 3	12 R=computed; 22 observed_R=address
+fn_return_forms	PS-DECL @ 3	no program
+k3_reference_places	PS-DECL @ 1 exec	7 plain=none; 8 typed=address; 9 zero=null; 10 untouched=none; 19 h=address; 23 sink=address
+known_data_deferred	PS-DECL @ 1 exec	12 Box=written Structure; 19 shared=address
+known_data_mutable_alias	PS-DECL @ 1 exec	4 Calls=written Structure
+merge_held	PS-DECL @ 1 exec,PS-DECL @ 3	6 pack=computed; 12 observed_pack=address
+merge_nested_part	PS-DECL @ 1 exec,PS-DECL @ 3	13 R=computed; 31 observed_R=address
+merge_reference	PS-DECL @ 1 exec,PS-DECL @ 3	8 R=computed; 9 S=computed; 23 observed_R=address; 24 observed_S=address
+path_context_alias_chain	PS-DECL @ 2	no program
+path_write_native_level2	PS-DECL @ 2	no program
+place_reference_launch	PS-DECL @ 1 exec,PS-DECL @ 3	11 p=address; 12 q=address; 30 observed_p=address; 31 observed_q=address
+received_assignment_snapshots	PS-DECL @ 1 exec,PS-DECL @ 2	6 held=computed; 23 Number=address; 24 Literal=address
+received_structure_values	PS-DECL @ 2	7 Root=written Structure; 22 D=written Structure; 23 Code=written Structure; 27 one=written Structure; 28 many=computed; 29 empty=computed; 30 invocation=computed; 34 Slots=computed; 38 merged=computed; 42 Numbers=written Structure; 43 pointer=computed; 45 twin=address
+reference_alias	PS-DECL @ 1 exec,PS-DECL @ 3	7 h=address; 10 P=address; 31 observed_h=address; 32 observed_P=address
+reference_int_work	PS-DECL @ 1 exec	5 q=computed; 10 r=computed
+reference_work	PS-DECL @ 1 exec	7 p=address; 8 own=computed; 15 body=computed; 20 pending=address
+root_frame_snapshots	PS-DECL @ 2	26 p=address; 33 address=address; 37 shared=address
+struct_index	PS-DECL @ 3	11 p=address; 40 q=address; 43 r=address; 70 observed_p=address; 71 observed_q=address; 72 observed_r=address
+typeof	PS-DECL @ 1 exec,PS-DECL @ 3	7 p=address; 11 h=address; 26 observed_h=address

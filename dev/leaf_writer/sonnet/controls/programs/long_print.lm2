@@ -1,0 +1,9 @@
+# long_print: the declarations are printed from type, value and name (long).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    long: x -3L
+    long: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

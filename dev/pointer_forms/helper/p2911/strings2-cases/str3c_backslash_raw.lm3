@@ -1,0 +1,10 @@
+# Z3 control (helper, 5 Dec 2026): the raw series keeps the backslash ordinary (contrast "a\nb" = 3, observed).
+# Expect length = 4 (the value bytes a, backslash, n, b).
+(
+    Observed:
+        int: n 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n := length("""a\nb""")
+main()

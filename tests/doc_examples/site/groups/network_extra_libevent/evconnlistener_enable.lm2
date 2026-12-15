@@ -1,0 +1,3 @@
+int:
+    observed := net\event\libevent\evconnlistener_enable(lev)
+    matches := observed = expected

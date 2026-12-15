@@ -1,0 +1,27 @@
+batch 02 candidate list (kind-diverse, first 20 to process):
+selfbuild/tests/dyn/absent_head_definition_part.lm2 forms=1 kinds=fn
+selfbuild/tests/dyn/assign_in_structure_refused.lm2 forms=2 kinds=call2+data
+selfbuild/tests/dyn/assign_launch_data_root.lm2 forms=3 kinds=call2+data+fn
+selfbuild/tests/dyn/call_data_first.lm2 forms=7 kinds=call2+fn
+selfbuild/tests/dyn/callable_place_fields.lm2 forms=39 kinds=fn+sub
+selfbuild/tests/dyn/code_write_words.lm2 forms=24 kinds=call2+fn+sub
+selfbuild/tests/dyn/data_source_cells.lm2 forms=2 kinds=call2
+selfbuild/tests/dyn/graph_call_frames.lm2 forms=7 kinds=data+fn
+selfbuild/tests/dyn/graph_call_values.lm2 forms=21 kinds=data+fn+sub
+selfbuild/tests/dyn/graph_call_word.lm2 forms=6 kinds=fn+fncall
+selfbuild/tests/dyn/graph_merge_receivers.lm2 forms=9 kinds=fn+private
+selfbuild/tests/dyn/sub_return_refused.lm2 forms=1 kinds=sub
+selfbuild/tests/graph/bind_place_autofill_private.lm3 forms=5 kinds=fn+private+sub
+selfbuild/tests/graph/c6_fncall_result.lm3 forms=5 kinds=fn+fncall+sub
+selfbuild/tests/graph/call_arity.lm3 forms=2 kinds=call2+sub
+selfbuild/tests/graph/call_frame_local.lm3 forms=12 kinds=data+fn+fncall+sub
+selfbuild/tests/graph/callable_over_given_data.lm3 forms=1 kinds=data
+selfbuild/tests/graph/code_data_no_var.lm3 forms=3 kinds=data+sub
+selfbuild/tests/graph/computed_body_ordinary.lm3 forms=4 kinds=data+fn+fncall
+selfbuild/tests/graph/construction_private_ref.lm3 forms=6 kinds=data+fn+private+sub
+
+reserve (21-40):
+selfbuild/tests/graph/fncall_arity.lm3 forms=2 kinds=fncall+sub
+selfbuild/tests/graph/known_assignment.lm3 forms=13 kinds=call2+data+fn+sub
+selfbuild/tests/graph/marks_chain_code.lm3 forms=3 kinds=private+sub
+selfbuild/tests/graph/marks_private_supplied.lm3 forms=5 kinds=private

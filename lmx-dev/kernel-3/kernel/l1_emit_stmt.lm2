@@ -1,0 +1,943 @@
+# The statement printer of phase P2 (stage 3, P2-C-BODIES section 7m). The statements of a list are printed as C lines at one
+# indentation. A statement is one of: return, with or without a value; if or while, whose frame holds the condition cells
+# and then a vertical body; a call, which is every frame with a body (so `x: y` is the call x(y): the graph keeps no form
+# of a Frame, L1_spec section 22); or an assignment written with := (L1_spec section 19), its head before the operator and
+# its value, which runs to the end of the list (the graph gives a := statement no end; section 7m). A body is printed flat,
+# at the indentation of its block, as the former printer wrote it (l1trans.lm1.c:187-189). The walk keeps the bodies in
+# an explicit stack of frames, so a nested block never recurses. A refused form names its rule. No header cell or G cell
+# is read.
+L1EmitStmt:
+    arena :@KernelArena
+    list :@KernelLmx
+    size_t:
+        first := 0U
+        last := 0U
+        indent := 0U
+    refused_rule :@@char 0
+    refused_node :@@KernelLmx 0
+    out :@char 0
+    size_t: used := 0U, room := 0U
+    failed :int 0
+    # the state of the head last written: 0 none, 1 ends with a name, 2 ends with a step, 3 a dereference with no name yet
+    head_state :int 0
+    # the frames of the walk: one for each body open, the one on top last; depth is their count
+    frames :@L1StmtFrame 0
+    size_t: depth := 0U, capacity := 0U
+    # the finished walk of the binding of the unit and the root of the unit (section 7q), given by the caller: a call bound to a
+    # method of the unit is written by the C name of the method; 0 where no binding is given, and every call is written as before
+    calls :@BindingWalk 0
+    # the declarations of the unit (the graph of its declaration items; 0 where none is given): a head that names a Structure
+    # declared there is a TYPE, so a cell with that head is a declaration of a local of the record (P5 writes Frame_1: local)
+    @KernelLmx: unit_declarations := 0, tls_registry := 0
+    c_uses :@L1CUses 0
+    callee_root :@KernelLmx 0
+    # Explicit internal L1 label/jump records of this one function. Both arrays
+    # are released before returning, including on a malformed or missing label.
+    control_names :@@KernelLmx 0
+    control_kinds :@byte 0
+    size_t: control_count := 0U, control_room := 0U
+    return: @char
+    rule:
+        return: @char
+        composite_head:
+            return: "a composite head is printed only as a square glued after a word, such as items[i]; the occurrence form [N]f is not printed yet"
+        ---
+        head_shape:
+            return: "a head is names joined by the path step, or a dereference before a name; a name is not followed by a name"
+        ---
+        deref_step:
+            return: "a dereference followed by a step or an index needs the grouping of P4 (section 7l)"
+        ---
+        deref_call:
+            return: "a call through a dereference is not printed yet"
+        ---
+        not_a_statement:
+            return: "a statement is a call, an assignment with :=, return, if or while; a bare name is a link, not a call"
+        ---
+        no_name:
+            return: "a cell of a statement has no name"
+        ---
+        no_value:
+            return: "an assignment has no value after its :="
+        ---
+        block_form:
+            return: "a block needs its condition cells and a vertical body"
+        ---
+        memory:
+            return: "out of memory for a statement text"
+        ---
+        control_form:
+            return: "an L1 label or jump needs exactly one bare ASCII identifier"
+        ---
+        control_duplicate:
+            return: "an L1 label is declared twice in one function"
+        ---
+        control_missing:
+            return: "an L1 jump target is not declared in its function"
+        ---
+        control_binding:
+            return: "L1 control statements in a unit need its L1 binding context"
+        ---
+        control_context:
+            return: "the L1 control statement has no reconstructible lexical context"
+        ---
+        control_reserved:
+            return: "an L1 control head collides with a visible ordinary name"
+        ---
+    ---
+    # a refusal: the rule and the graph name of the node are written into the caller's records while they are empty
+    refusal:
+        message :@char
+        named :@KernelLmx
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && refused_rule@ = 0
+                refused_rule@ := message
+            if: refused_node != 0 && named != 0 && refused_node@ = 0
+                refused_node@ := named
+            failed := 1
+            return: 1
+    ---
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                refusal\refuse(rule\memory(), 0)
+                return: 0
+            out[0] := 0
+            return: out
+        ---
+    ---
+    grow:
+        extra :size_t
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            wider :size_t ((used + extra + 1U) * 2U)
+            grown :@char (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: refusal\refuse(rule\memory(), 0)
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    bytes:
+        text :@char
+        size :size_t
+        return: int
+        add:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    word:
+        text :@char
+        return: int
+        add:
+            return: bytes\add(text Memory\text\measure(text))
+    ---
+    # the indentation of a line: indent spaces
+    spaces:
+        return: int
+        add:
+            k :size_t 0U
+            while: k < indent
+                bytes\add(" " 1U)
+                k := k + 1U
+            return: 0
+    ---
+    # the name is a composite Structure (a head with parts, such as a name glued to a square), not a canonical string
+    composite:
+        name :@KernelLmx
+        return: int
+        check:
+            if: name = 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            return: 0
+    ---
+    # the name is the word: equal length and equal bytes; a composite name is no word
+    name_is:
+        name :@KernelLmx
+        word :@char
+        return: int
+        check:
+            if: name = 0 || composite\check(name) != 0
+                return: 0
+            size :size_t Memory\text\measure(word)
+            if: length(name) != size
+                return: 0
+            k :size_t 0U
+            while: k < size
+                if: (cast: (int) ((cast: (@byte) name\storage)[k])) != (cast: (int) ((cast: (@byte) word)[k]))
+                    return: 0
+                k := k + 1U
+            return: 1
+    ---
+    # the name is one step: the path step, a single backslash
+    step:
+        name :@KernelLmx
+        return: int
+        check:
+            if: name = 0 || composite\check(name) != 0
+                return: 0
+            if: length(name) != 1U
+                return: 0
+            if: (cast: (int) ((cast: (@byte) name\storage)[0])) = 92
+                return: 1
+            return: 0
+    ---
+    # the name is a square: a name of characters that ends with [, and its value holds the index
+    square:
+        name :@KernelLmx
+        return: int
+        check:
+            if: name = 0 || composite\check(name) != 0
+                return: 0
+            if: length(name) = 0U
+                return: 0
+            if: (cast: (int) ((cast: (@byte) name\storage)[length(name) - 1U])) = 91
+                return: 1
+            return: 0
+    ---
+    # a composite head is printed when it is a square glued after a word, such as items[i]: its last part is a name ending
+    # with [, and its first part is no free square, which is the occurrence form [N]f and is not printed yet
+    square_head:
+        name :@KernelLmx
+        return: int
+        check:
+            if: name = 0 || composite\check(name) = 0
+                return: 0
+            count :size_t L1Graph\slots\count(name)
+            if: count = 0U
+                return: 0
+            first_name :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(name 0U))
+            if: first_name = 0 || (square\check(first_name) != 0 && length(first_name) = 1U)
+                return: 0
+            last_name :@KernelLmx L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(name count - 1U))
+            if: square\check(last_name) = 0
+                return: 0
+            return: 1
+    ---
+    # the index of the first cell named := from index at to end; end + 1 when there is none
+    assign_at:
+        source :@KernelLmx
+        size_t: at end
+        return: size_t
+        find:
+            k :size_t at
+            while: k <= end
+                cell :@@ L1Graph\slot_at\address(source k)
+                name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                if: name_is\check(name ":=") != 0
+                    return: k
+                k := k + 1U
+            return: end + 1U
+    ---
+    # the index of the first cell that holds a body and is not a square, from index at to end: a call; end + 1 when none
+    call_at:
+        source :@KernelLmx
+        size_t: at end
+        return: size_t
+        find:
+            k :size_t at
+            while: k <= end
+                cell :@@ L1Graph\slot_at\address(source k)
+                @KernelLmx: name := L1Graph\cell_name\lookup(arena cell), value := cell@
+                # a nameless group after a step is the operand of a dereference (\ (f\p)), not actuals; a named cell with a group is the
+                # call of its name, also after a step (pair\sum(e f), H5)
+                before :@KernelLmx 0
+                if: k > at
+                    previous :@@ L1Graph\slot_at\address(source k - 1U)
+                    before := L1Graph\cell_name\lookup(arena previous)
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && square\check(name) = 0 && (name != 0 || step\check(before) = 0)
+                    return: k
+                k := k + 1U
+            return: end + 1U
+    ---
+    # the head from index from to index to, written unspaced: a step between two names is ->, a leading step is the
+    # dereference *, and a square is written by L1EmitExpr with its index in brackets; head_state is the state of its end.
+    # A step after a dereferenced name is refused: *p->q would bind as *(p->q), so the grouping of P4 decides it (7l)
+    prefix:
+        source :@KernelLmx
+        size_t: from to
+        return: int
+        write:
+            previous :int 0
+            k :size_t from
+            while: k < to && failed = 0
+                part :@@ L1Graph\slot_at\address(source k)
+                part_name :@KernelLmx L1Graph\cell_name\lookup(arena part)
+                if: part_name = 0
+                    refusal\refuse(rule\no_name(), 0)
+                else:
+                    if: composite\check(part_name) != 0
+                        refusal\refuse(rule\composite_head(), part_name)
+                    else:
+                        if: step\check(part_name) != 0
+                            if: previous = 0
+                                word\add("*")
+                                previous := 3
+                            else:
+                                if: previous = 1
+                                    word\add("->")
+                                    previous := 2
+                                else:
+                                    if: previous = 3 || previous = 4
+                                        refusal\refuse(rule\deref_step(), part_name)
+                                    else:
+                                        refusal\refuse(rule\head_shape(), part_name)
+                        else:
+                            if: previous = 1 || previous = 4
+                                refusal\refuse(rule\head_shape(), part_name)
+                            else:
+                                if: square\check(part_name) != 0
+                                    if: previous = 3
+                                        refusal\refuse(rule\deref_step(), part_name)
+                                    else:
+                                        index_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                                        if: index_text = 0
+                                            failed := 1
+                                        else:
+                                            word\add(index_text)
+                                            Memory\address\free(index_text)
+                                else:
+                                    # the door c. names a foreign C symbol, written without it (L1_spec section 21), as an operand is (H14)
+                                    head_text :@char (cast: (@char) part_name\storage)
+                                    if: length(part_name) > 2U && head_text[0] = 'c' && head_text[1] = '.'
+                                        symbol :@char (head_text + 2U)
+                                        size :size_t (length(part_name) - 2U)
+                                        if: L1Headers\arena_registry_word_count\tls_field(arena tls_registry symbol size) != 0
+                                            if: c_uses != 0
+                                                c_uses\tls := 1
+                                            word\add("LMX_TLS_PLACE(")
+                                            bytes\add(symbol size)
+                                            word\add(")")
+                                        else:
+                                            bytes\add(symbol size)
+                                    else:
+                                        bytes\add(head_text length(part_name))
+                                if: previous = 3
+                                    previous := 4
+                                else:
+                                    previous := 1
+                k := k + 1U
+            head_state := previous
+            if: previous = 4
+                head_state := 1
+            return: failed
+    ---
+    # an assignment written with := from index at: the head before the operator op, then the value after it, which runs to
+    # the end of the list (section 7m); a dereference head is written in parentheses, as L1_spec section 19 gives it
+    assign_statement:
+        source :@KernelLmx
+        size_t: at op end
+        return: size_t
+        run:
+            if: op = at
+                refusal\refuse(rule\head_shape(), 0)
+                return: end + 1U
+            if: op >= end
+                refusal\refuse(rule\no_value(), 0)
+                return: end + 1U
+            # a target with a nameless part (a dereferenced group) is a place of the expression printer (H5); the other targets are
+            # written by the prefix writer, as before
+            if: nameless_target\check(source := source, from := at, to := op) != 0
+                place_text :@char L1EmitExpr\expr_text(arena := arena, body := source, from := at, take := op, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses)
+                if: place_text = 0
+                    failed := 1
+                    return: end + 1U
+                word\add(place_text)
+                Memory\address\free(place_text)
+            else:
+                opening :@@ L1Graph\slot_at\address(source at)
+                opening_name :@KernelLmx L1Graph\cell_name\lookup(arena opening)
+                deref_head :int 0
+                if: step\check(opening_name) != 0
+                    deref_head := 1
+                if: deref_head != 0
+                    word\add("(")
+                if: prefix\write(source := source, from := at, to := op) != 0
+                    return: end + 1U
+                if: head_state != 1
+                    refusal\refuse(rule\head_shape(), 0)
+                    return: end + 1U
+                if: deref_head != 0
+                    word\add(")")
+            word\add(" = ")
+            value_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            if: value_text = 0
+                failed := 1
+                return: end + 1U
+            word\add(value_text)
+            Memory\address\free(value_text)
+            word\add(";\n")
+            return: end + 1U
+    ---
+    # whether binding's log classes the cell as a declaration (section 7s): a head that names a TYPE of the records, such as a door
+    # c.timespec with its layout record among the roots of the walk, makes the cell a declaration, as a system TYPE head does. 0 without a log
+    declaration_head_bound:
+        cell :@@
+        return: int
+        is:
+            if: calls = 0
+                return: 0
+            bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, cell)
+            if: bound != 0 && bound\noun = Binding\nouns\declaration
+                return: 1
+            return: 0
+    ---
+    # a head that names a Structure the unit declares (a layout record, such as struct: Frame_1) is a TYPE, and the cell is a
+    # declaration of a local of that record; 0 where the unit gives no declarations
+    declared_head:
+        name :@KernelLmx
+        return: int
+        is:
+            if: unit_declarations = 0 || name = 0
+                return: 0
+            return: L1Headers\declared\named(arena unit_declarations (cast: (@char) name\storage) length(name))
+    ---
+    # a target with a part that has no name, such as the dereferenced group of \ (f\p), is a place written by the expression printer (H5)
+    nameless_target:
+        source :@KernelLmx
+        size_t: from to
+        return: int
+        check:
+            k :size_t from
+            while: k < to
+                part :@@ L1Graph\slot_at\address(source k)
+                if: L1Graph\cell_name\lookup(arena part) = 0
+                    return: 1
+                k := k + 1U
+            return: 0
+    ---
+    # a head that names a system TYPE, or a pointer TYPE written with @, is a declaration of the body and not a call: a
+    # Structure named size_t with an expression for its initializer has the graph of a call (section 7m), so its name decides
+    declaration_head:
+        name :@KernelLmx
+        return: int
+        check:
+            if: name = 0 || composite\check(name) != 0 || length(name) = 0U
+                return: 0
+            if: (cast: (int) ((cast: (@byte) name\storage)[0])) = 64
+                return: 1
+            spelled :@char L1Text\ctype\of((cast: (@char) name\storage) length(name))
+            if: spelled != 0
+                return: 1
+            return: 0
+    ---
+    # a local of a CODE method at index of source (section 7n): a typed record, whose name is the cell name and whose value is the
+    # literal, or a Structure named by a TYPE, whose first part is the name and whose rest is the expression of the value. A
+    # declaration with a value is one line, TYPE name = value;, as the former printer wrote it (section 7n); without a value it is TYPE name;
+    local_at:
+        source :@KernelLmx
+        index :size_t
+        return: int
+        write:
+            cell :@@ L1Graph\slot_at\address(source index)
+            @KernelLmx:
+                name := L1Graph\cell_name\lookup(arena cell)
+                value := cell@
+                declared := L1Graph\declaration_type\record(arena cell)
+                variable := name
+            int: typed := 0, has_value := 0
+            if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                if: L1Graph\slots\count(value) = 0U
+                    refusal\refuse(rule\no_name(), name)
+                    return: 1
+                first :@@ L1Graph\slot_at\address(value 0U)
+                variable := L1Graph\cell_name\lookup(arena first)
+                if: variable = 0
+                    refusal\refuse(rule\no_name(), name)
+                    return: 1
+                if: L1Graph\slots\count(value) > 1U
+                    has_value := 1
+            else:
+                typed := 1
+                if: declared != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) declared\storage)
+                    if: fields\family != Types\arena_to_ref_lmx\absent_size(arena)
+                        has_value := 1
+            line :@char L1EmitDecl\declaration_text(arena := arena, declared_cell := cell, refused_rule := refused_rule, refused_node := refused_node)
+            if: line = 0
+                failed := 1
+                return: 1
+            word\add(line)
+            Memory\address\free(line)
+            if: has_value = 0
+                word\add(";\n")
+                return: 0
+            word\add(" = ")
+            value_text :@char 0
+            if: typed != 0
+                value_text := L1EmitExpr\literal_text(arena := arena, literal_value := value, refused_rule := refused_rule, refused_node := refused_node)
+            else:
+                value_text := L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            if: value_text = 0
+                failed := 1
+                return: 1
+            word\add(value_text)
+            Memory\address\free(value_text)
+            word\add(";\n")
+            return: 0
+    ---
+    # a call from index at to its call cell invoked: the head before it, which ends with a step, then the call itself, which
+    # L1EmitExpr writes with its actuals (a comma between two actuals); the statement ends at the call cell
+    call_statement:
+        source :@KernelLmx
+        size_t: at invoked
+        return: size_t
+        run:
+            cell :@@ L1Graph\slot_at\address(source invoked)
+            name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            if: name = 0
+                refusal\refuse(rule\no_name(), 0)
+                return: invoked + 1U
+            if: composite\check(name) != 0 && square_head\check(name) = 0
+                refusal\refuse(rule\composite_head(), name)
+                return: invoked + 1U
+            if: declaration_head\check(name) != 0 || declaration_head_bound\is(cell) != 0 || declared_head\is(name) != 0
+                if: at < invoked
+                    refusal\refuse(rule\head_shape(), name)
+                    return: invoked + 1U
+                if: local_at\write(source := source, index := invoked) != 0
+                    failed := 1
+                return: invoked + 1U
+            # a call of a method of the unit is written at its path by the C name of the method (section 7q): the expression below writes
+            # the path and skips its cells, so the prefix is not written here
+            method_call :int 0
+            if: calls != 0 && composite\check(name) = 0
+                bound :@BindingResult Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    method_call := 1
+            if: at < invoked && method_call = 0
+                if: prefix\write(source := source, from := at, to := invoked) != 0
+                    return: invoked + 1U
+                if: head_state = 3
+                    refusal\refuse(rule\deref_call(), name)
+                    return: invoked + 1U
+                if: head_state != 2
+                    refusal\refuse(rule\head_shape(), name)
+                    return: invoked + 1U
+            # a square head is written by its parts, then its actuals: items[i](x), after the prefix that comes before it
+            if: composite\check(name) != 0
+                if: prefix\write(source := name, from := 0U, to := L1Graph\slots\count(name)) != 0
+                    return: invoked + 1U
+                value :@KernelLmx cell@
+                actuals :@char L1EmitExpr\actuals_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                if: actuals = 0
+                    failed := 1
+                    return: invoked + 1U
+                word\add(actuals)
+                Memory\address\free(actuals)
+                word\add(";\n")
+                return: invoked + 1U
+            from_at :size_t invoked
+            if: method_call != 0
+                from_at := at
+            call_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            if: call_text = 0
+                failed := 1
+                return: invoked + 1U
+            word\add(call_text)
+            Memory\address\free(call_text)
+            word\add(";\n")
+            return: invoked + 1U
+    ---
+    # a word written alone: its cell holds no children: no value, a link to a name, or a Structure without slots
+    bare_word:
+        cell :@@
+        return: int
+        check:
+            value :@KernelLmx cell@
+            if: value = 0
+                return: 1
+            if: Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            return: L1Graph\slots\count(value) = 0U
+    ---
+    # The form is deliberately reserved to internal L1. The argument is one
+    # identifier, not an expression or a CODE receiver to be evaluated.
+    control_target:
+        cell :@@
+        return: @KernelLmx
+        read:
+            args :@KernelLmx cell@
+            if: args = 0 || Records\value\type_of((cast: (@byte) args)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(args) != 1U
+                return: 0
+            target_cell :@@ L1Graph\slot_at\address(args 0U)
+            target :@KernelLmx L1Graph\cell_name\lookup(arena target_cell)
+            if: target = 0 || composite\check(target) != 0 || bare_word\check(target_cell) = 0 || length(target) = 0U
+                return: 0
+            letters :@byte (cast: (@byte) target\storage)
+            i :size_t 0U
+            while: i < length(target)
+                c :int (cast: (int) letters[i])
+                if: (c < 65 || c > 90) && (c < 97 || c > 122) && c != 95 && (i = 0U || c < 48 || c > 57)
+                    return: 0
+                i := i + 1U
+            return: target
+    ---
+    control_equal:
+        @KernelLmx: left right
+        return: int
+        test:
+            if: length(left) != length(right)
+                return: 0
+            return: Memory\left_right_count\compare(left\storage right\storage length(left)) = 0
+    ---
+    control_context_check:
+        source :@KernelLmx
+        slot :@@
+        name :@KernelLmx
+        return: int
+        run:
+            # Unitless block_text remains a low-level statement-printer API.
+            if: callee_root = 0
+                return: 0
+            if: calls = 0 || calls\arena != arena || calls\roots = 0 || calls\declarations != unit_declarations
+                return: refusal\refuse(rule\control_binding(), name)
+            if: Records\value\type_of((cast: (@byte) calls\roots)) != Types\arena_to_ref_lmx\structure(arena)
+                return: refusal\refuse(rule\control_binding(), name)
+            roots :@@ (cast: (@@) calls\roots\storage)
+            i :size_t 0U
+            held :int 0
+            while: i < length(calls\roots)
+                if: (cast: (@KernelLmx) roots[i]) = callee_root
+                    held := 1
+                    break
+                i := i + 1U
+            if: held = 0
+                return: refusal\refuse(rule\control_binding(), name)
+            collision :int BindingControl\walk_code_list_slot_name_live_to_int\visible(calls list source slot name 0)
+            if: collision = -1
+                return: refusal\refuse(rule\memory(), 0)
+            if: collision < 0
+                return: refusal\refuse(rule\control_context(), name)
+            if: collision != 0
+                return: refusal\refuse(rule\control_reserved(), name)
+            return: 0
+    ---
+    control_record:
+        target :@KernelLmx
+        is_label :int
+        return: int
+        add:
+            if: is_label != 0
+                i :size_t 0U
+                while: i < control_count
+                    if: control_kinds[i] != 0 && control_equal\test(control_names[i] target) != 0
+                        return: refusal\refuse(rule\control_duplicate(), target)
+                    i := i + 1U
+            if: control_count = control_room
+                max :size_t (cast: (size_t) -1)
+                if: control_room > (max - 16U) / 2U
+                    return: refusal\refuse(rule\memory(), 0)
+                wider :size_t (2U * control_room + 16U)
+                if: wider > max / sizeof(@)
+                    return: refusal\refuse(rule\memory(), 0)
+                names :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(wider sizeof(@)))
+                kinds :@byte (cast: (@byte) Memory\count_size\allocate(wider sizeof(byte)))
+                if: names = 0 || kinds = 0
+                    Memory\address\free(names)
+                    Memory\address\free(kinds)
+                    return: refusal\refuse(rule\memory(), 0)
+                if: control_count != 0U
+                    Memory\destination_source_count\copy(names control_names control_count * sizeof(@))
+                    Memory\destination_source_count\copy(kinds control_kinds control_count * sizeof(byte))
+                Memory\address\free(control_names)
+                Memory\address\free(control_kinds)
+                control_names := names
+                control_kinds := kinds
+                control_room := wider
+            control_names[control_count] := target
+            control_kinds[control_count] := (cast: (byte) is_label)
+            control_count := control_count + 1U
+            return: 0
+    ---
+    control_finish:
+        return: int
+        check:
+            at :size_t 0U
+            while: at < control_count
+                if: control_kinds[at] = 0
+                    i :size_t 0U
+                    found :int 0
+                    while: i < control_count
+                        if: control_kinds[i] != 0 && control_equal\test(control_names[at] control_names[i]) != 0
+                            found := 1
+                            break
+                        i := i + 1U
+                    if: found = 0
+                        return: refusal\refuse(rule\control_missing(), control_names[at])
+                at := at + 1U
+            return: 0
+    ---
+    # one statement of the list from index at to end, written at the indentation; the index after it is returned
+    statement_at:
+        source :@KernelLmx
+        size_t: at end
+        return: size_t
+        run:
+            cell :@@ L1Graph\slot_at\address(source at)
+            name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            if: name = 0
+                # a statement whose first cell has no name is an assignment when := follows: its target is a place (H5)
+                nameless_op :size_t assign_at\find(source := source, at := at, end := end)
+                if: nameless_op <= end
+                    spaces\add()
+                    return: assign_statement\run(source := source, at := at, op := nameless_op, end := end)
+                refusal\refuse(rule\no_name(), 0)
+                return: end + 1U
+            spaces\add()
+            if: name_is\check(name "l1_label") != 0 || name_is\check(name "l1_jump") != 0
+                if: control_context_check\run(source cell name) != 0
+                    return: end + 1U
+                target :@KernelLmx control_target\read(cell)
+                if: target = 0
+                    refusal\refuse(rule\control_form(), name)
+                    return: end + 1U
+                is_label :int name_is\check(name "l1_label")
+                if: control_record\add(target is_label) != 0
+                    return: end + 1U
+                if: is_label = 0
+                    word\add("goto ")
+                word\add("lm_l1_label_")
+                bytes\add((cast: (@char) target\storage) length(target))
+                if: is_label != 0
+                    word\add(": ;\n")
+                else:
+                    word\add(";\n")
+                return: at + 1U
+            if: name_is\check(name "return") != 0
+                returned :@KernelLmx cell@
+                if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U
+                    word\add("return ")
+                    value_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                    if: value_text = 0
+                        failed := 1
+                        return: end + 1U
+                    word\add(value_text)
+                    Memory\address\free(value_text)
+                    word\add(";\n")
+                else:
+                    word\add("return;\n")
+                return: at + 1U
+            # a word written alone is ordinary control flow (L1_spec section 22): break; and continue;
+            if: name_is\check(name "break") != 0 && bare_word\check(cell) != 0
+                word\add("break;\n")
+                return: at + 1U
+            if: name_is\check(name "continue") != 0 && bare_word\check(cell) != 0
+                word\add("continue;\n")
+                return: at + 1U
+            # a typed record is a declaration (int: x 5 keeps int in its record): a local, written in place (section 7n)
+            declared :@KernelLmx L1Graph\declaration_type\record(arena cell)
+            if: declared != 0 && declared != Types\arena_to_ref_lmx\name(arena)
+                if: local_at\write(source := source, index := at) != 0
+                    failed := 1
+                return: at + 1U
+            size_t:
+                op := assign_at\find(source := source, at := at, end := end)
+                invoked := call_at\find(source := source, at := at, end := end)
+            if: op <= end && op < invoked
+                return: assign_statement\run(source := source, at := at, op := op, end := end)
+            if: invoked <= end
+                return: call_statement\run(source := source, at := at, invoked := invoked)
+            refusal\refuse(rule\not_a_statement(), name)
+            return: end + 1U
+    ---
+    # a frame is pushed on top of the walk: its list, the index it starts at, its count of cells, and whether its end writes
+    # the closing brace of its block (a body does, the root list does not)
+    push_frame:
+        source :@KernelLmx
+        size_t: at count
+        closes :int
+        return: int
+        body:
+            if: depth = capacity
+                wider :size_t (2U * capacity + 16U)
+                grown :@L1StmtFrame (cast: (@L1StmtFrame) Memory\count_size\allocate(wider sizeof(L1StmtFrame)))
+                if: grown = 0
+                    return: refusal\refuse(rule\memory(), 0)
+                if: depth != 0U
+                    Memory\destination_source_count\copy(grown frames depth * sizeof(L1StmtFrame))
+                if: frames != 0
+                    Memory\address\free(frames)
+                frames := grown
+                capacity := wider
+            fresh :@L1StmtFrame (frames + depth)
+            fresh\list := source
+            fresh\at := at
+            fresh\count := count
+            fresh\closes := closes
+            depth := depth + 1U
+            return: 0
+    ---
+    # a block at index at of the source: its header is written (the condition by L1EmitExpr, with the take limit of the
+    # condition cells), and its body is pushed as a frame whose end writes the closing brace; a block without a vertical
+    # body is refused (1)
+    block_open:
+        source :@KernelLmx
+        at :size_t
+        return: int
+        run:
+            cell :@@ L1Graph\slot_at\address(source at)
+            @KernelLmx: name := L1Graph\cell_name\lookup(arena cell), frame := cell@
+            if: Records\value\type_of((cast: (@byte) frame)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\block_form(), name)
+                return: 1
+            count :size_t L1Graph\slots\count(frame)
+            if: count < 2U
+                refusal\refuse(rule\block_form(), name)
+                return: 1
+            condition_cells :size_t (count - 1U)
+            body_cell :@@ L1Graph\slot_at\address(frame condition_cells)
+            @KernelLmx: body_name := L1Graph\cell_name\lookup(arena body_cell), body := body_cell@
+            if: body_name != 0 || Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\block_form(), name)
+                return: 1
+            spaces\add()
+            if: name_is\check(name "if") != 0
+                word\add("if (")
+            else:
+                word\add("while (")
+            condition_text :@char L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            if: condition_text = 0
+                return: 1
+            word\add(condition_text)
+            Memory\address\free(condition_text)
+            word\add(") {\n")
+            body_count :size_t L1Graph\slots\count(body)
+            return: push_frame\body(source := body, at := 0U, count := body_count, closes := 1)
+    ---
+    # an else follows the if whose body is the frame at top: the if is the statement block_open advanced past (at - 1 in the frame
+    # below), and the statement after it is an else
+    else_follows:
+        top :size_t
+        return: int
+        run:
+            if: top = 0U
+                return: 0
+            above :@L1StmtFrame (frames + (top - 1U))
+            if: above\at = 0U || above\at >= above\count
+                return: 0
+            opened_cell :@@ L1Graph\slot_at\address(above\list above\at - 1U)
+            opened_name :@KernelLmx L1Graph\cell_name\lookup(arena opened_cell)
+            if: opened_name = 0 || name_is\check(opened_name "if") = 0
+                return: 0
+            next_cell :@@ L1Graph\slot_at\address(above\list above\at)
+            next_name :@KernelLmx L1Graph\cell_name\lookup(arena next_cell)
+            return: (cast: (int) (next_name != 0 && name_is\check(next_name "else") != 0))
+    ---
+    # the else after the if of frame top: the statements of its block are the cells of its value (an else has no condition, so
+    # it has no body cell as an if has), written as the else of the if, which the walk then goes on in; a block that is no
+    # structure is refused (1)
+    else_open:
+        top :size_t
+        return: int
+        run:
+            @L1StmtFrame: above := frames + (top - 1U), frame := frames + top
+            else_cell :@@ L1Graph\slot_at\address(above\list above\at)
+            @KernelLmx: else_name := L1Graph\cell_name\lookup(arena else_cell), else_struct := else_cell@
+            if: Records\value\type_of((cast: (@byte) else_struct)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\block_form(), else_name)
+                return: 1
+            count :size_t L1Graph\slots\count(else_struct)
+            if: count = 0U
+                refusal\refuse(rule\block_form(), else_name)
+                return: 1
+            above\at := above\at + 1U
+            spaces\add()
+            word\add("} else {\n")
+            frame\list := else_struct
+            frame\at := 0U
+            frame\count := count
+            frame\closes := 1
+            return: 0
+    ---
+    # the C lines of the statements of the list from index first to index last, each at the indentation: 0 when refused.
+    # The walk keeps the bodies of the blocks in the explicit stack of frames: a block pushes its body, and a body whose
+    # statements are all written ends with its closing brace, so a nested block never recurses
+    block_text:
+        if: list = 0 || last < first
+            refusal\refuse(rule\head_shape(), 0)
+            return: 0
+        if: buffer_start\begin() = 0
+            return: 0
+        failed := 0
+        depth := 0U
+        control_names := 0
+        control_kinds := 0
+        control_count := 0U
+        control_room := 0U
+        root_count :size_t (last + 1U)
+        if: push_frame\body(source := list, at := first, count := root_count, closes := 0) != 0
+            failed := 1
+        while: depth != 0U && failed = 0
+            top :size_t (depth - 1U)
+            frame :@L1StmtFrame (frames + top)
+            if: frame\at >= frame\count
+                # the body of an if that an else follows in its list: the else's block is written as the else of that if
+                if: frame\closes != 0 && else_follows\run(top := top) != 0
+                    if: else_open\run(top := top) != 0
+                        failed := 1
+                else:
+                    if: frame\closes != 0
+                        spaces\add()
+                        word\add("}\n")
+                    depth := top
+            else:
+                stop :size_t (frame\count - 1U)
+                cell :@@ L1Graph\slot_at\address(frame\list frame\at)
+                @KernelLmx: name := L1Graph\cell_name\lookup(arena cell), group := cell@
+                if: name = 0 && Records\value\type_of((cast: (@byte) group)) = Types\arena_to_ref_lmx\structure(arena)
+                    # a group at the start of a statement is a statement of its own: a comma ends an expression, and the
+                    # expressions it separates are groups of the list (grammar 2.3); its cells are walked with no brace
+                    frame\at := frame\at + 1U
+                    if: push_frame\body(source := group, at := 0U, count := L1Graph\slots\count(group), closes := 0) != 0
+                        failed := 1
+                else:
+                    if: name != 0 && (name_is\check(name "if") != 0 || name_is\check(name "while") != 0)
+                        block_index :size_t frame\at
+                        frame\at := frame\at + 1U
+                        if: block_open\run(source := frame\list, at := block_index) != 0
+                            failed := 1
+                    else:
+                        if: name != 0 && name_is\check(name "else") != 0
+                            # an else is written only by the end of the if it follows (else_open): met here, it has no if
+                            refusal\refuse(rule\head_shape(), name)
+                            failed := 1
+                        else:
+                            frame\at := statement_at\run(source := frame\list, at := frame\at, end := stop)
+        ---
+        if: frames != 0
+            Memory\address\free(frames)
+        frames := 0
+        capacity := 0U
+        depth := 0U
+        if: failed = 0
+            control_finish\check()
+        Memory\address\free(control_names)
+        Memory\address\free(control_kinds)
+        control_names := 0
+        control_kinds := 0
+        control_count := 0U
+        control_room := 0U
+        if: failed != 0
+            Memory\address\free(out)
+            out := 0
+            return: 0
+        return: out
+    ---
+---

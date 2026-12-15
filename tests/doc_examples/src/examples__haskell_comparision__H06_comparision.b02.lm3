@@ -1,0 +1,16 @@
+Functions:
+    x :int
+    return: int
+    twice:
+        return: x * 2
+    next:
+        return: x + 1
+
+CompositionProbe:
+    return: int
+    run:
+        first :int Functions\twice(4)
+        first := Functions\next(first)
+        second :int Functions\next(4)
+        second := Functions\twice(second)
+        return: first * 100 + second

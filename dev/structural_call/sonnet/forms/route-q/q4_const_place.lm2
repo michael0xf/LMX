@@ -1,0 +1,4 @@
+# q4_const_place
+const: int: a 7
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

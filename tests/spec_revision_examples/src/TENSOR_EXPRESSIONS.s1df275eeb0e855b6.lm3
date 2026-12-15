@@ -1,0 +1,6 @@
+int: x := 7, y := 7
+@int: p := @x, q := @y
+P :[3]@int [p q p]
+Q :[2]@int [q p]
+sameAddress :@ (P [=: ()] Q)
+# [0 1; 1 0; 0 1]

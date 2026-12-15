@@ -1,0 +1,147 @@
+source	mode	tag	count
+graph/bind_inline_new_local	forced	PW-INT-EVAL 5	1
+graph/bind_inline_new_local	interp	PW-INT-EVAL 5	1
+graph/bind_place_autofill_absent	forced	PW-INT-EVAL 5	1
+graph/bind_place_autofill_absent	interp	PW-INT-EVAL 5	1
+graph/bind_place_autofill_kind_read	forced	PW-INT-EVAL 5	1
+graph/bind_place_autofill_kind_read	interp	PW-INT-EVAL 5	1
+graph/bind_place_autofill_private	forced	PW-INT-EVAL 5	1
+graph/bind_place_autofill_private	interp	PW-INT-EVAL 5	1
+graph/bind_place_autofill_receiver_private	forced	PW-INT-EVAL 5	1
+graph/bind_place_autofill_receiver_private	interp	PW-INT-EVAL 5	1
+graph/bind_place_code_autofill_kind	forced	PW-INT-EVAL 5	1
+graph/bind_place_code_autofill_kind	interp	PW-INT-EVAL 5	1
+graph/bind_place_code_autofill_private	forced	PW-INT-EVAL 5	1
+graph/bind_place_code_autofill_private	interp	PW-INT-EVAL 5	1
+graph/bind_place_code_autofill_source_private	forced	PW-INT-EVAL 5	1
+graph/bind_place_code_autofill_source_private	interp	PW-INT-EVAL 5	1
+graph/bind_place_const	forced	PW-INT-EVAL 4	1
+graph/bind_place_const	interp	PW-INT-EVAL 4	1
+graph/bind_place_const_fallback	forced	PW-INT-EVAL 4	1
+graph/bind_place_const_fallback	interp	PW-INT-EVAL 4	1
+graph/bind_place_owner_refusal	forced	PW-INT-EVAL 3	1
+graph/bind_place_owner_refusal	interp	PW-INT-EVAL 3	1
+graph/bind_place_owner_refusal_own	forced	PW-INT-EVAL 3	1
+graph/bind_place_owner_refusal_own	interp	PW-INT-EVAL 3	1
+graph/bind_place_required_absent	forced	PW-INT-EVAL 3	1
+graph/bind_place_required_absent	interp	PW-INT-EVAL 3	1
+graph/bind_place_required_inline	forced	PW-INT-EVAL 5	1
+graph/bind_place_required_inline	interp	PW-INT-EVAL 5	1
+graph/bind_place_required_uninit	forced	PW-INT-EVAL 5	1
+graph/bind_place_required_uninit	interp	PW-INT-EVAL 5	1
+graph/checks_reference_path_int_takes_structure	forced	PW-R11	1
+graph/checks_reference_path_int_takes_structure	interp	PW-R11	1
+graph/checks_reference_path_int_takes_structure	native	PW-R11	1
+graph/checks_reference_path_structure_takes_int	forced	PW-R11	1
+graph/checks_reference_path_structure_takes_int	interp	PW-R11	1
+graph/checks_reference_path_structure_takes_int	native	PW-R11	1
+graph/codebody_own	forced	PW-INT-EVAL 5	1
+graph/codebody_own	interp	PW-INT-EVAL 5	1
+graph/declarg_a01_literal_matched	forced	PW-INT-EVAL 4	1
+graph/declarg_a01_literal_matched	interp	PW-INT-EVAL 4	1
+graph/declarg_a02_a04_unread	forced	PW-INT-EVAL 4	1
+graph/declarg_a02_a04_unread	interp	PW-INT-EVAL 4	1
+graph/declarg_a06_named_on_own_position	forced	PW-INT-EVAL 4	1
+graph/declarg_a06_named_on_own_position	interp	PW-INT-EVAL 4	1
+graph/declarg_a07_named_off_position_then_unnamed	forced	PW-INT-EVAL 5	1
+graph/declarg_a07_named_off_position_then_unnamed	interp	PW-INT-EVAL 5	1
+graph/declarg_a07c_form_after_off_position	forced	PW-INT-EVAL 5	1
+graph/declarg_a07c_form_after_off_position	interp	PW-INT-EVAL 5	1
+graph/declarg_int_by_outer_name	forced	PW-INT-EVAL 4	1
+graph/declarg_int_by_outer_name	interp	PW-INT-EVAL 4	1
+graph/declarg_no_position_left	forced	PW-INT-EVAL 5	1
+graph/declarg_no_position_left	interp	PW-INT-EVAL 5	1
+graph/declsel_b01b	forced	PW-INT-EVAL 3	1
+graph/declsel_b01b	interp	PW-INT-EVAL 3	1
+graph/declsel_b06	forced	PW-INT-EVAL 5	1
+graph/declsel_b06	interp	PW-INT-EVAL 5	1
+graph/declsel_b07	forced	PW-INT-EVAL 4	1
+graph/declsel_b07	interp	PW-INT-EVAL 4	1
+graph/declsel_b08	forced	PW-INT-EVAL 4	1
+graph/declsel_b08	interp	PW-INT-EVAL 4	1
+graph/declsel_both_readings	forced	PW-INT-EVAL 3	1
+graph/declsel_both_readings	interp	PW-INT-EVAL 3	1
+graph/declsel_fncall_self_measure	forced	PW-INT-EVAL 4	1
+graph/declsel_fncall_self_measure	interp	PW-INT-EVAL 4	1
+graph/declsel_g01	forced	PW-INT-EVAL 3	1
+graph/declsel_g01	interp	PW-INT-EVAL 3	1
+graph/declsel_g02	forced	PW-INT-EVAL 3	1
+graph/declsel_g02	interp	PW-INT-EVAL 3	1
+graph/declsel_t02c	forced	PW-INT-EVAL 4	1
+graph/declsel_t02c	interp	PW-INT-EVAL 4	1
+graph/declsel_t02d	forced	PW-INT-EVAL 4	1
+graph/declsel_t02d	interp	PW-INT-EVAL 4	1
+graph/declsel_t13	forced	PW-INT-EVAL 5	1
+graph/declsel_t13	interp	PW-INT-EVAL 5	1
+graph/declsel_t14	forced	PW-INT-EVAL 3	1
+graph/declsel_t14	interp	PW-INT-EVAL 3	1
+graph/marks_code_dynamic_private	forced	PW-INT-EVAL 3	1
+graph/marks_code_dynamic_private	interp	PW-INT-EVAL 3	1
+graph/marks_data_dynamic_private	forced	PW-INT-EVAL 3	1
+graph/marks_data_dynamic_private	interp	PW-INT-EVAL 3	1
+graph/marks_ref_code_undeclared_read	forced	PW-INT-EVAL 3	1
+graph/marks_ref_code_undeclared_read	interp	PW-INT-EVAL 3	1
+graph/path_write_double_field	forced	PW-KIND	1
+graph/path_write_double_field	interp	PW-KIND	1
+graph/path_write_double_field	native	PW-L3-KIND	1
+graph/private_path_write	forced	PW-DESCENT	1
+graph/private_path_write	interp	PW-DESCENT	1
+graph/private_path_write	native	PW-DESCENT	1
+graph/received_assignment_snapshots	forced	PW-CONTRACT2	1
+graph/received_assignment_snapshots	interp	PW-CONTRACT2	1
+graph/received_assignment_snapshots	native	PW-CONTRACT2	1
+graph/received_structure_values	forced	PW-CONTRACT2	1
+graph/received_structure_values	interp	PW-CONTRACT2	1
+graph/sc_result_at_name_data	forced	PW-INT-EVAL 5	1
+graph/sc_result_at_name_data	interp	PW-INT-EVAL 5	1
+graph/sc_result_at_name_data	native	PW-INT-EVAL 5	1
+graph/sc_result_bare_return	forced	PW-INT-EVAL 5	1
+graph/sc_result_bare_return	interp	PW-INT-EVAL 5	1
+graph/sc_result_bare_return	native	PW-INT-EVAL 5	1
+graph/sc_result_end_without_return	forced	PW-INT-EVAL 5	1
+graph/sc_result_end_without_return	interp	PW-INT-EVAL 5	1
+graph/sc_result_end_without_return	native	PW-INT-EVAL 5	1
+graph/sc_result_missing_contract	forced	PW-INT-EVAL 5	1
+graph/sc_result_missing_contract	interp	PW-INT-EVAL 5	1
+graph/sc_result_missing_contract	native	PW-INT-EVAL 5	1
+graph/sc_result_return_at_code	forced	PW-INT-EVAL 2	1
+graph/sc_result_return_at_code	interp	PW-INT-EVAL 2	1
+graph/sc_result_return_at_code	native	PW-INT-EVAL 2	1
+graph/sc_result_type_mismatch	forced	PW-INT-EVAL 4	1
+graph/sc_result_type_mismatch	interp	PW-INT-EVAL 4	1
+graph/sc_result_type_mismatch	native	PW-INT-EVAL 4	1
+graph/select_computed_opened	forced	PW-INT-EVAL 4	1
+graph/select_computed_opened	interp	PW-INT-EVAL 4	1
+graph/select_nested_inner_ambiguous	forced	PW-INT-EVAL 3	1
+graph/select_nested_inner_ambiguous	interp	PW-INT-EVAL 3	1
+graph/select_receiver_sole_ref	forced	PW-INT-EVAL 3	1
+graph/select_receiver_sole_ref	interp	PW-INT-EVAL 3	1
+graph/select_required_none	forced	PW-INT-EVAL 5	1
+graph/select_required_none	interp	PW-INT-EVAL 5	1
+graph/uninit_reference_visibility	forced	PW-REF-NUMBER checked	1
+graph/uninit_reference_visibility	interp	PW-REF-NUMBER checked	1
+graph/uninit_reference_visibility	native	PW-REF-NUMBER checked	1
+selftests/selftests/graph_fn_data_typed-forced/run-root0.log	suite	PW-INDEX-NUMBER	3
+selftests/selftests/graph_fn_data_typed-forced/run-root0.log	suite	PW-SLOT access @index	1
+selftests/selftests/graph_fn_data_typed-forced/run-root0.log	suite	PW-SLOT barrier @index	1
+selftests/selftests/graph_fn_data_typed-forced/run-root1.log	suite	PW-INDEX-NUMBER	3
+selftests/selftests/graph_fn_data_typed-forced/run-root1.log	suite	PW-SLOT access @index	1
+selftests/selftests/graph_fn_data_typed-forced/run-root1.log	suite	PW-SLOT barrier @index	1
+selftests/selftests/graph_fn_data_typed-native/run-root0.log	suite	PW-INDEX-NUMBER	3
+selftests/selftests/graph_fn_data_typed-native/run-root0.log	suite	PW-SLOT access @index	1
+selftests/selftests/graph_fn_data_typed-native/run-root0.log	suite	PW-SLOT barrier @index	1
+selftests/selftests/graph_fn_data_typed-native/run-root1.log	suite	PW-INDEX-NUMBER	3
+selftests/selftests/graph_fn_data_typed-native/run-root1.log	suite	PW-SLOT access @index	1
+selftests/selftests/graph_fn_data_typed-native/run-root1.log	suite	PW-SLOT barrier @index	1
+selftests/selftests/graph_mutation-forced/run-root0.log	suite	PW-REF-NUMBER native	1
+selftests/selftests/graph_mutation-forced/run-root1.log	suite	PW-REF-NUMBER native	1
+selftests/selftests/graph_mutation-native/run-root0.log	suite	PW-REF-NUMBER native	1
+selftests/selftests/graph_mutation-native/run-root1.log	suite	PW-REF-NUMBER native	1
+selftests/selftests/graph_private_binding-forced/run-root0.log	suite	PW-DESCENT	2
+selftests/selftests/graph_private_binding-forced/run-root1.log	suite	PW-DESCENT	2
+selftests/selftests/graph_private_binding-native/run-root0.log	suite	PW-DESCENT	2
+selftests/selftests/graph_private_binding-native/run-root1.log	suite	PW-DESCENT	2
+selftests/selftests/graph_scalar_working-forced/run-root0.log	suite	PW-CONVERT	1
+selftests/selftests/graph_scalar_working-forced/run-root1.log	suite	PW-CONVERT	1
+selftests/selftests/graph_scalar_working-native/run-root0.log	suite	PW-CONVERT	1
+selftests/selftests/graph_scalar_working-native/run-root1.log	suite	PW-CONVERT	1

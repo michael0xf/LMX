@@ -1,0 +1,163 @@
+C99Help_geospatial_geodesic:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "geospatial:geodesic"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "geo.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/geospatial_geodesic.lmx"
+    methodGuide :[]char "help/geospatial_geodesic.md#method-capi_526003efb9fc7595"
+    Brief:
+        title :[]char "Ellipsoidal geodesics"
+        summary :[]char "Solve direct and inverse geodesic problems on an initialized ellipsoid; distances are meters and angular inputs are degrees."
+        operation :[]char "The inverse arc and distance between identical equatorial coordinates are zero."
+        nativeSymbol :[]char "geod_geninverse"
+        cDeclaration :[]char "double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )"
+        nativeResult :[]char "double GEOD_DLL"
+        resultModel :[]char "double_GEOD_DLL"
+        adapterResult :[]char "double_GEOD_DLL"
+        version :[]char "2.2"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Геодезические линии эллипсоида"
+            summary :[]char "Прямая и обратная геодезические задачи на инициализированном эллипсоиде. Расстояния задаются в метрах, углы — в градусах."
+            operation :[]char "Для совпадающих экваториальных координат обратная задача даёт нулевые дугу и расстояние."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_526003efb9fc7595"
+        adapter :[]char "geo\\geod_geninverse"
+        call :[]char "geo\\geod_geninverse"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "g"
+            meaning :[]char "Live geod_geodesic initialized by geod_init with semi-major axis 6378137 and flattening 1/298.257223563."
+        argument01:
+            name :[]char "lat1"
+            meaning :[]char "First latitude in degrees."
+            valueNotation :[]char "0.0"
+        argument02:
+            name :[]char "lon1"
+            meaning :[]char "First longitude in degrees."
+            valueNotation :[]char "0.0"
+        argument03:
+            name :[]char "lat2"
+            meaning :[]char "The same latitude."
+            valueNotation :[]char "0.0"
+        argument04:
+            name :[]char "lon2"
+            meaning :[]char "The same longitude."
+            valueNotation :[]char "0.0"
+        argument05:
+            name :[]char "ps12"
+            meaning :[]char "Writable native double for distance in meters."
+        argument06:
+            name :[]char "pazi1"
+            meaning :[]char "Admitted null double pointer; azimuth is not requested."
+        argument07:
+            name :[]char "pazi2"
+            meaning :[]char "Admitted null double pointer; azimuth is not requested."
+        argument08:
+            name :[]char "pm12"
+            meaning :[]char "Admitted null double pointer; reduced length is not requested."
+        argument09:
+            name :[]char "pM12"
+            meaning :[]char "Admitted null double pointer; scale is not requested."
+        argument10:
+            name :[]char "pM21"
+            meaning :[]char "Admitted null double pointer; scale is not requested."
+        argument11:
+            name :[]char "pS12"
+            meaning :[]char "Admitted null double pointer; area is not requested."
+    ---
+    Contracts:
+        ObserveDistanceMeters :: (const: input0 :@geo\geodesic\struct_geod_geodesic; double: input1 input2 input3 input4; @double: input5 input6 input7 input8 input9 input10 input11; nativeResult :geo\geodesic\double_GEOD_DLL; return: double)
+    ---
+    Examples:
+        usage:
+            const: g :@geo\geodesic\struct_geod_geodesic
+            double: lat1 lon1 lat2 lon2
+            @double: ps12 pazi1 pazi2 pm12 pM12 pM21 pS12
+            return: geo\geodesic\double_GEOD_DLL
+            run:
+                return: geo\geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
+    ---
+    Tests:
+        file :[]char "geospatial_geodesic.help.lm2"
+        entry :[]char "C99Help_geospatial_geodesic\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_geospatial_geodesic\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "The inverse arc and distance between identical equatorial coordinates are zero."
+        observationDistanceMeters:
+            argument :[]char "observeDistanceMeters"
+            meaning :[]char "Read the native double written through ps12."
+            resultType :[]char "double"
+            expected :[]char "0.0"
+        behavior:
+            const: g :@geo\geodesic\struct_geod_geodesic
+            double: lat1 lon1 lat2 lon2
+            @double: ps12 pazi1 pazi2 pm12 pM12 pM21 pS12
+            observeDistanceMeters :@C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters
+            return: int
+            check:
+                throws: copy(@(observeDistanceMeters\throws))
+                savedDistanceMeters :@C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters observeDistanceMeters
+                const: input00_00 :@geo\geodesic\struct_geod_geodesic g
+                double:
+                    input00_01 := lat1
+                    input00_02 := lon1
+                    input00_03 := lat2
+                    input00_04 := lon2
+                @double:
+                    input00_05 := ps12
+                    input00_06 := pazi1
+                    input00_07 := pazi2
+                    input00_08 := pm12
+                    input00_09 := pM12
+                    input00_10 := pM21
+                    input00_11 := pS12
+                actual00 :geo\geodesic\double_GEOD_DLL C99Help_geospatial_geodesic\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11)
+                if: actual00 != (0.0)
+                    return: 0
+                observed0DistanceMeters :double savedDistanceMeters(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11 actual00)
+                if: observed0DistanceMeters != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
+            line :int 277
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "General inverse returns arc length in degrees; optional result pointers may be null."
+            sha256 :[]char "a964a747bc4f388fb3a93cc9bc379aebe4cdd78b3ee909c071be711b82db4b10"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c"
+            line :int 1054
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Implementation returns a native double from geod_geninverse_int."
+            sha256 :[]char "87a91e0e30e7db839cbd1ef5aafea77487524958070565ff9155e50e9bead550"
+        upstream000:
+            url :[]char "https://github.com/geographiclib/geographiclib-c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/geographiclib/geographiclib-c/tar.gz/321c9a61359661fc2afa650dc888f5b1f5652443"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c"
+            line :int 1054
+            kind :[]char "c_source"
+            symbol :[]char "geod_geninverse"
+            sha256 :[]char "87a91e0e30e7db839cbd1ef5aafea77487524958070565ff9155e50e9bead550"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1054"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1054"

@@ -1,0 +1,192 @@
+# A bounded ordinary Message conversation, not another scheduler.
+# Deep-merge an AgentJob model in the agent's owning Message; retain that graph and parents
+# until all prepared post routes settle. A stack-only callback is not valid.
+# All writes below address the actual owning graph via \ / parent(\).
+# Dependencies are explicit arguments or paths in the retained owner graph.
+# Dynamic lookup is opt-in only at a receiving name; these methods use lexical inputs.
+
+LmxServerAgentJob:
+    service :@LmxServerService 0
+    model :@LmxServerModelPort 0
+    sink :@LmxServerEventSinkAPI 0
+    exchange :@LmxServerExchange 0
+    activeModelAnswer :@LmxServerModelAnswer 0
+    remaining :int 0
+    timeoutMs :int 0
+    stopped :int 0
+    eventUndelivered :int 0
+    lastEvent :@LmxServerEvent 0
+    dispatch:
+        job :@ \
+        if: job\stopped != 0
+            return
+        if: job\remaining <= 0
+            job\Stop\finish(kind := "budget", payload := job\exchange)
+            return
+        job\remaining -= 1
+        provider :@LmxServerModelPort job\model
+        post:
+            ask:
+                provider\complete(exchange := job\exchange)
+            answer:
+                OnModel\accept
+            timeout:
+                ms:
+                    time :int job\timeoutMs
+            ---
+            undelivered:
+                ModelDelivery\undelivered()
+            unanswered:
+                ModelDelivery\unanswered()
+            catch:
+                cause :@
+                LmxServerPortFailure:
+                    PortFailure\model(cause := cause)
+    ---
+    OnModel:
+        answer :@LmxServerModelAnswer
+        accept:
+            job :@ parent(\)
+            if: job\stopped != 0
+                job\Events\emit(kind := "late-model-answer", payload := answer)
+                return
+            if: answer\complete != 1
+                job\Stop\finish(kind := "incomplete-model-answer", payload := answer)
+                return
+            job\activeModelAnswer := answer
+            service :@LmxServerService job\service
+            post:
+                ask:
+                    service\submitText(source := answer\text)
+                answer:
+                    OnReceipt\accept
+                timeout:
+                    ms:
+                        time :int job\timeoutMs
+                ---
+                undelivered:
+                    CommandDelivery\undelivered()
+                unanswered:
+                    CommandDelivery\unanswered()
+                catch:
+                    cause :@
+                    LmxServerPortFailure:
+                        PortFailure\command(cause := cause)
+    ---
+    OnReceipt:
+        receipt :@LmxServerReceipt
+        accept:
+            job :@ parent(\)
+            if: job\stopped != 0
+                job\Events\emit(kind := "late-runtime-receipt", payload := receipt)
+                return
+            if: receipt\ok != 1
+                job\Stop\finish(kind := "runtime-outcome", payload := receipt)
+                return
+            if: satisfies(receipt\payload @LmxServerDecision) = 0
+                job\Stop\finish(kind := "invalid-decision", payload := receipt)
+                return
+            decision :@LmxServerDecision receipt\payload
+            if: decision\finished = 1
+                job\Stop\finish(kind := "finished", payload := receipt)
+                return
+            if: decision\finished != 0
+                job\Stop\finish(kind := "invalid-decision", payload := receipt)
+                return
+            job\exchange := LmxServerExchangeMake\make(kind := "observation", payload := receipt, previous := job\exchange)
+            job\Events\emit(kind := "observation", payload := receipt)
+            job\dispatch()
+    ---
+    ModelDelivery:
+        undelivered:
+            job :@ parent(\)
+            job\Stop\finish(kind := "model-undelivered", payload := job\exchange)
+        unanswered:
+            job :@ parent(\)
+            job\Stop\finish(kind := "model-unanswered", payload := job\exchange)
+    ---
+    CommandDelivery:
+        undelivered:
+            job :@ parent(\)
+            job\Stop\finish(kind := "command-undelivered", payload := job\activeModelAnswer)
+        unanswered:
+            job :@ parent(\)
+            job\Stop\finish(kind := "command-unanswered", payload := job\activeModelAnswer)
+    ---
+    PortFailure:
+        cause :@
+        model:
+            job :@ parent(\)
+            job\Stop\finish(kind := "model-failure", payload := cause)
+        command:
+            job :@ parent(\)
+            job\Stop\finish(kind := "command-failure", payload := cause)
+    ---
+    Stop:
+        kind :[]char
+        payload :@
+        finish:
+            job :@ parent(\)
+            if: job\stopped != 0
+                job\Events\emit(kind := "late-outcome", payload := payload)
+                return
+            job\stopped := 1
+            job\Events\emit(kind := kind, payload := payload)
+    ---
+    Events:
+        kind :[]char
+        payload :@
+        emit:
+            @:
+                job := parent(\)
+                event := (merge(@LmxServerEvent, ()))
+            sys.resize(event\kind, length(kind))
+            event\kind := kind
+            event\payload := payload
+            job\lastEvent := event
+            sink :@LmxServerEventSinkAPI job\sink
+            post:
+                ask:
+                    sink(event := event)
+                undelivered:
+                    Delivery\missed()
+    ---
+    Delivery:
+        missed:
+            job :@ parent(\)
+            job\eventUndelivered := 1
+    ---
+    Control:
+        reason :@
+        cancel:
+            job :@ parent(\)
+            job\Stop\finish(kind := "agent-stopped", payload := reason)
+    ---
+    Observation:
+        return: @LmxServerEvent
+        read:
+            job :@ parent(\)
+            return: job\lastEvent
+
+# The question is ordinary LMX data, usually []char, but may include a Table
+# or tree. The empty history root is an explicitly chosen empty Structure;
+# it is not a substitute for a missing runtime result.
+LmxServerAgent:
+    service :@LmxServerService
+    model :@LmxServerModelPort
+    sink :@LmxServerEventSinkAPI
+    question :@
+    int: roundLimit timeoutMs
+    return: @LmxServerAgentJob
+    ask:
+        job :@ (merge(@LmxServerAgentJob, ()))
+        job\service := service
+        job\model := model
+        job\sink := sink
+        job\remaining := roundLimit
+        job\timeoutMs := timeoutMs
+        emptyHistory :@ ()
+        job\exchange := LmxServerExchangeMake\make(kind := "question", payload := question, previous := emptyHistory)
+        job\Events\emit(kind := "started", payload := job\exchange)
+        job\dispatch()
+        return: job

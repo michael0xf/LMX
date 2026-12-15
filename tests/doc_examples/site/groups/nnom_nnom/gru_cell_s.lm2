@@ -1,0 +1,2 @@
+address :@ml\nnom\nnom_rnn_cell_t ml\nnom\gru_cell_s(config)
+hasAddress :int (address != 0)

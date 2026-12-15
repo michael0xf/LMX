@@ -1,0 +1,23 @@
+Resource:
+    id :int 7
+
+Pool:
+    free :@ @Resource
+    item :@
+    return: @
+    take:
+        result :@ \free
+        \free := 0
+        return: result
+    give:
+        \free := item
+        return: item
+
+Demo:
+    return: int
+    run:
+        Pool\free := @Resource
+        @: first := Pool\take(), busy := Pool\take()
+        Pool\give(item := first)
+        again :@ Pool\take()
+        return: first = again && busy = 0

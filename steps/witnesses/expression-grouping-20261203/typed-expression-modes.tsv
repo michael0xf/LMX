@@ -1,0 +1,16 @@
+case	verdict
+call_value	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:2136a1fdbfecca8a native:2136a1fdbfecca8a forced:2136a1fdbfecca8a
+comparison	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:e7e05319444dc7c8 native:e7e05319444dc7c8 forced:e7e05319444dc7c8
+dereferenced	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a808704c3ba6921c native:a808704c3ba6921c forced:a808704c3ba6921c
+explicit_pointer_field	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:88f0f5a0a7c0e0f3 native:88f0f5a0a7c0e0f3 forced:88f0f5a0a7c0e0f3
+grouped_literal	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a808704c3ba6921c native:a808704c3ba6921c forced:a808704c3ba6921c
+grouped_name	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a808704c3ba6921c native:a808704c3ba6921c forced:a808704c3ba6921c
+index_value	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:8c80de7f77eb5ab7 native:8c80de7f77eb5ab7 forced:8c80de7f77eb5ab7
+numeric-name-native-controls	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:6f803417aa37e22b native:6f803417aa37e22b forced:6f803417aa37e22b
+numeric-update-native-controls	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:dd7cf176a6e98747 native:dd7cf176a6e98747 forced:dd7cf176a6e98747
+path_value	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a808704c3ba6921c native:a808704c3ba6921c forced:a808704c3ba6921c
+pointer_field	exit 0 | interp=PASS native=PASS forced=PASS | interp:ans1 native:stop forced:stop | interp:d93aef8b19f092be native:d93aef8b19f092be forced:d93aef8b19f092be
+short_deref	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:f12f80b80473e430 native:f12f80b80473e430 forced:f12f80b80473e430
+structure_index	exit 0 | interp=PASS native=PASS forced=PASS | interp:ans1 native:stop forced:stop | interp:73fd3aa1e2e47d2c native:73fd3aa1e2e47d2c forced:73fd3aa1e2e47d2c
+suffix	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a808704c3ba6921c native:a808704c3ba6921c forced:a808704c3ba6921c
+truth	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:e7e05319444dc7c8 native:e7e05319444dc7c8 forced:e7e05319444dc7c8

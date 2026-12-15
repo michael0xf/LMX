@@ -1,0 +1,9 @@
+# u32_print: the declarations are printed from type, value and name (u32).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    u32: x 3U
+    u32: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

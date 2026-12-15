@@ -1,0 +1,46 @@
+[coder] Give the graph route the ordinary Array of char: the prerequisite П1.1 of the names
+
+A written []char array and a string literal demanded as a value are now a ready
+Array of char, made by the mechanics of Array of int: the builder reads the base
+char as the same literal TYPE as int; one geometry (lmx_graph_literal_cells ->
+lmx_graph_flat_array_extent) checks a literal TypeRef and a TypeRef made when the
+declaration is reached; the storage follows the base and receives the whole
+reference. length knows an Array of char, the value passes, the index step admits it,
+and the decoder is split into bytes (a zero byte is data) and the name contract (a
+zero byte is refused).
+
+- l2_graph_build.lm2: the base char; the static admission of the elements (a number
+  outside the char row is refused at its coordinate).
+- lmx_types.lm2, lmx_array_owned.lm2: the fixed descriptions char and []char; one exit
+  for base, rank, axes and depth; lmx_array_new_chars_with_reference.
+- lmx_graph.lm2, lmx_graph_run.lm2: length, the value pass, the element step, the
+  printer; lmx_graph_char_read (one simple one-byte token, inside an array only);
+  lmx_graph_literal_chars; lmx_graph_string_bytes / lmx_graph_string_value.
+- tools/build.lm2: the name tables and two fields of LmxTypes.
+
+The pair rule holds: [3]char with three elements passes with the reference of the
+fixed form (Array, char, rank 1, axis 3); [2]char with three elements is refused by
+the builder as [2]int is (count 3 against axis 2). The literal value, the written
+[]char and the returned array have one reference; []int is another. The construction
+and the prints call no supplier; a computed extent and a computed element stay nodes
+of the graph until a demanded execution.
+
+Set coder-p108 (tool f4163c7e, frontend 0cff2916, runtime 5df9544c / 43499c91, Graph
+d95ca7d6), built from coder-assign02: the checks of the slice 20/20, 19/19, 14/14,
+29/29 and 19/19; parser-suite 603/0; the corpus, the own sources and docs without
+one changed answer; the hosted frontend gives the same L1 on 201 sources with a
+string literal. The wide checks of the set ran before this commit (13:54-15:56): the
+full list 237 rows with the 48 failures of the base; the kernel self-tests 17 rows, 0
+failures; the graph fixture set 665 verdicts equal to the base (124 rows were run a
+second time by a repaired row runner after they had no result in the first run);
+bootstrap quick 0 failures, G1 = G2.
+
+Not claimed: a typed formal or result of an array (П1.2 and the square subparser), a
+materialized computed element, the matrix form, the round-trip of the source. The
+index gives a char cell; its reading as int and the scalar write are not extended.
+
+Agreed with Sol and Astra before the code (DESIGN-NAMES-3, DESIGN-P1-1; the receipt
+SOL-CODER-P1-1-SHAPE-REVIEW-20261128).
+Witness: steps/witnesses/graph-char-array-20261128/notes.md
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

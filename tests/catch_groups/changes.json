@@ -1,0 +1,467 @@
+{
+  "schema": "lmx-catch-groups-changes-v1",
+  "revision": "2026-12-01",
+  "input_archive": "LMX-1-Dec-2026-3.tar.gz",
+  "scope": "tests/ plus the authorized new canonical docs/spec/examples/catch_shared_handlers.lmx",
+  "execution": {
+    "production_parser": "NOT_RUN",
+    "type_effect_admission": "NOT_RUN",
+    "production_build": "NOT_RUN",
+    "production_runtime": "NOT_RUN"
+  },
+  "self_exclusion": "tests/catch_groups/changes.json is the new receipt and is excluded from its own hashes/counts to avoid recursion.",
+  "counts_excluding_this_receipt": {
+    "added": 14,
+    "modified": 19,
+    "deleted": 1
+  },
+  "new_pending_cases": 9,
+  "new_lmx_sources": {
+    "canonical": 1,
+    "exact_mirror": 1,
+    "separate_negative_fixture": 1
+  },
+  "current_catalogue": {
+    "status": "PASS",
+    "errors": [],
+    "active_texts": 494,
+    "active_places": 936,
+    "file_places": 358,
+    "block_places": 578,
+    "retired_texts": 224,
+    "parser_or_runtime_executed": false,
+    "snapshot_sha256": "2ee121021f0e6772023307721dba8076797ab9a2eeb73b1f4ed5b1d0c648483f"
+  },
+  "historical_source_move": {
+    "former_current": "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3",
+    "current_successor": "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3",
+    "preserved_history": "tests/doc_examples/retired/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3",
+    "old_sha256": "94a74ae53d49f5bc7a99b93ff3c1b73181240b6e5ef3b31e5da7dc4ef8ae6077",
+    "new_sha256": "cb2d23d2d0519cf67628fc987e994662c00777ce0a5cf6e6bb93face8527b438",
+    "reason": "Common catch DATA groups replace adjacent repeated catch containers; the original valid source remains historical, not an active expected-output case."
+  },
+  "live_endpoint_check": {
+    "schema": "lmx-catch-groups-endpoint-check-v1",
+    "scope": "Live source endpoint existence and SHA-256 only",
+    "status": "PASS",
+    "records": 265,
+    "endpoints": 271,
+    "errors": [],
+    "production_execution": "NOT_RUN",
+    "manifest_sha256": "446c06549b98ae8b6db0e4fbcd6e7261d24594959b1a6b07db719c7e9110a49b"
+  },
+  "preserved_existing_counts": {
+    "parser_exact_unchanged_records": 531,
+    "pending_mapping_records": 267,
+    "pending_source_files": 209,
+    "l2_originals": 67,
+    "l2_current_sources": 62,
+    "l2_retired_rules": 5,
+    "dynamic_mirrors": 10,
+    "dynamic_l2_endpoints": 4,
+    "draft_sources": 8,
+    "draft_pending_cases": 43,
+    "spec_mirror_sources": 25,
+    "spec_source_places": 28
+  },
+  "historical_note": "The preceding syntax-cleanup receipt remains a dated record. Current catch-call semantics and the new097 identity transition are stated by this receipt and the live maps.",
+  "changes": [
+    {
+      "path": "docs/spec/examples/catch_shared_handlers.lmx",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "3835629e45ae3ce03dd49c6b11c668add982750f3c6ae61a393baec9730e8a42",
+        "bytes": 2124
+      },
+      "reason": "New actual LMX common-DATA/ordinary-call/failure-delivery examples approved by the parent review."
+    },
+    {
+      "path": "tests/catch_groups/README.md",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "12ccf386adc01cfb97cf55c07a4f9f6b91cf825ac4c415b7d1d383ca2cf2dc24",
+        "bytes": 3916
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/check_sources.py",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "13f81326bd89474ab0cc7344d519e9e88ae689ab58c923aa38de72499ceb25fd",
+        "bytes": 4721
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/pending.json",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "4635454a6b1746bbfc9db00324fa5cb02224bdfc8cf0dfea37d50bddefb9e1b6",
+        "bytes": 11628
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/src/catch_shared_handlers.lmx",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "3835629e45ae3ce03dd49c6b11c668add982750f3c6ae61a393baec9730e8a42",
+        "bytes": 2124
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/src/no_code_local_capture.lmx",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "81e8e9b5c681c29ea6610afb58b0e3f96b62e094dc5b3043af122a3798e459c6",
+        "bytes": 367
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/validation/current_migration_check.json",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "1072f08e4c15e8d0a73b9cacb1a67fdefba7b0cef4180d85a266f1716167b7f1",
+        "bytes": 460
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/validation/doc_catalogue_check.json",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "df3bc7efd3720a591798216083c8292848c012302f75a09cd3f2698d446b838d",
+        "bytes": 283
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/validation/endpoint_check.json",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "ab662c6fa79ddfed012b007881d4718e75a1b9aefeaf2759fc2f7a0806c86959",
+        "bytes": 315
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/validation/source_check.json",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "aa82ba1e0a0e57caebfda65a8b8513e7211fd7475a0458c0f6d175cbde102f95",
+        "bytes": 1436
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/catch_groups/validation/spec_mirror_check.json",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "248718d42efd5ebd45c058f8163c92ff8460f7e9773df1d389a748a200104654",
+        "bytes": 18290
+      },
+      "reason": "New exact canonical mirror, separate negative LMX source, nine pending cases and source-only checks/receipts; all production execution remains NOT_RUN."
+    },
+    {
+      "path": "tests/doc_examples/README.md",
+      "change": "modified",
+      "before": {
+        "sha256": "390caefdc9ec861111b993c129dc7efc1c5194dfdf288ec1552792720c231ebf",
+        "bytes": 3461
+      },
+      "after": {
+        "sha256": "06cb899bcc3782eea9400404a97b00415950d9fad7317d036ba3810f9aa375f9",
+        "bytes": 3460
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/doc_examples/history/merge_receipt_131c97c25bee4cc7.json",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "131c97c25bee4cc7d9c8401b2ddd963a4d73bccbd51f5ebd07b2cd70c81160b0",
+        "bytes": 2240885
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/doc_examples/index.tsv",
+      "change": "modified",
+      "before": {
+        "sha256": "d032aa4cda2ffdfb8ba88ded37ea0ac282c60b2320c9d303bcb81bbd0f045404",
+        "bytes": 106886
+      },
+      "after": {
+        "sha256": "c3cd24fd45a948352349ee4dd2def3c2932b3cf82402b62bd2eeacdf14b8ef30",
+        "bytes": 106886
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/doc_examples/merge_receipt.json",
+      "change": "modified",
+      "before": {
+        "sha256": "131c97c25bee4cc7d9c8401b2ddd963a4d73bccbd51f5ebd07b2cd70c81160b0",
+        "bytes": 2240885
+      },
+      "after": {
+        "sha256": "9188f749d67321c355b10b60ad6e07c356f6a5691ed76111bd8a54bbf45730a8",
+        "bytes": 2216872
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/doc_examples/places.tsv",
+      "change": "modified",
+      "before": {
+        "sha256": "9651dd6fdc4a44c09c5a7fbd22252742a4df92b702a7669d8918e90d5fb8b1f3",
+        "bytes": 119074
+      },
+      "after": {
+        "sha256": "8b74a54cf0d60fa198a23c6fed3ba59bb500db41dc618dc99570e4852a1f06dc",
+        "bytes": 119074
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/doc_examples/removed_sources.json",
+      "change": "modified",
+      "before": {
+        "sha256": "83c5e8c4d6fc208b6c9d1ea2a4aa05a24c5f156a4239b6eb8bdc833dfa2e512a",
+        "bytes": 230383
+      },
+      "after": {
+        "sha256": "446c06549b98ae8b6db0e4fbcd6e7261d24594959b1a6b07db719c7e9110a49b",
+        "bytes": 230383
+      },
+      "reason": "Resolve four live replacement maps to the new current grouped097 ID and actual SHA; historical original hashes stay unchanged."
+    },
+    {
+      "path": "tests/doc_examples/retired.tsv",
+      "change": "modified",
+      "before": {
+        "sha256": "4e7b3d175956d253b0c8a95d9d7448ee73cccb5a59bbeaf87a4794b6b9a053cc",
+        "bytes": 93319
+      },
+      "after": {
+        "sha256": "c9ac4d7f2b085d4f5b51d12d1c8ae7c299a93f41f4a1d73dbf7359734134068a",
+        "bytes": 93998
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/doc_examples/retired/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "94a74ae53d49f5bc7a99b93ff3c1b73181240b6e5ef3b31e5da7dc4ef8ae6077",
+        "bytes": 6833
+      },
+      "reason": "Version the exact grouped097 source: new current text receives a new ID; the prior valid single-handler text is preserved as historical source without transferring a production receipt."
+    },
+    {
+      "path": "tests/doc_examples/retired_places.tsv",
+      "change": "modified",
+      "before": {
+        "sha256": "b0ef12a22193dab670ff0cffb0056c4b8d281f8f271be765ef9677a9127c86f7",
+        "bytes": 148121
+      },
+      "after": {
+        "sha256": "3ea2ecdb3ca3e11512d2f52af9c5bf680fea6f07f25e9527f15a75f19a1a9b57",
+        "bytes": 149285
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b04.lm3",
+      "change": "deleted",
+      "before": {
+        "sha256": "94a74ae53d49f5bc7a99b93ff3c1b73181240b6e5ef3b31e5da7dc4ef8ae6077",
+        "bytes": 6833
+      },
+      "after": null,
+      "reason": "Version the exact grouped097 source: new current text receives a new ID; the prior valid single-handler text is preserved as historical source without transferring a production receipt."
+    },
+    {
+      "path": "tests/doc_examples/src/05_cloud_and_resilience__extended_comparisons__097_retry_library_implementation_generalized_comparision.b05.lm3",
+      "change": "added",
+      "before": null,
+      "after": {
+        "sha256": "cb2d23d2d0519cf67628fc987e994662c00777ce0a5cf6e6bb93face8527b438",
+        "bytes": 6623
+      },
+      "reason": "Version the exact grouped097 source: new current text receives a new ID; the prior valid single-handler text is preserved as historical source without transferring a production receipt."
+    },
+    {
+      "path": "tests/doc_examples/transitions.tsv",
+      "change": "modified",
+      "before": {
+        "sha256": "bd9de8806a2997bfd6151b99909962e1445785007c2398cb057c7a7911618771",
+        "bytes": 358380
+      },
+      "after": {
+        "sha256": "31e85c4f9826e7fe360b83cee2f2d25225b0d1f4b9640c66a1f7ba136b420cd9",
+        "bytes": 361026
+      },
+      "reason": "Reconcile the active catalogue, place maps, identity transitions and immutable prior receipt against current canonical sources."
+    },
+    {
+      "path": "tests/draft_examples/cases.json",
+      "change": "modified",
+      "before": {
+        "sha256": "cc8d27223fa1ea8d70a9091801ad85baf3aa76ce2f48687dfce34e9df10529c0",
+        "bytes": 78153
+      },
+      "after": {
+        "sha256": "07a701f2d006c3c049dc1bbdd40509cb64810affea38076a696879e98fede90a",
+        "bytes": 78153
+      },
+      "reason": "Synchronize exact Map P0 grouped-catch mirror and refresh its source hash plus existing source-only receipt."
+    },
+    {
+      "path": "tests/draft_examples/check_sync.py",
+      "change": "modified",
+      "before": {
+        "sha256": "bb492dae6e3f675ad022f3191725f2cf6afdc383b931c00bac095f0526c4c0da",
+        "bytes": 13102
+      },
+      "after": {
+        "sha256": "93e613b3ef2f8b4aac61bd45ef7b866f84ef5eb798dc565c9446867a2e60a20a",
+        "bytes": 13180
+      },
+      "reason": "Clarify that skipping unselected handler subtrees is a narrow manifest limitation, not a prohibition on ordinary named-handler calls."
+    },
+    {
+      "path": "tests/draft_examples/src/com.mtk.map/p0/example.lmx",
+      "change": "modified",
+      "before": {
+        "sha256": "63b4481d519069e56c79d9d5b3206bb7f0fd97d7843e52800b564c39efa32b91",
+        "bytes": 7924
+      },
+      "after": {
+        "sha256": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
+        "bytes": 7844
+      },
+      "reason": "Synchronize exact Map P0 grouped-catch mirror and refresh its source hash plus existing source-only receipt."
+    },
+    {
+      "path": "tests/draft_examples/validation/sync_report.json",
+      "change": "modified",
+      "before": {
+        "sha256": "25013b4ae9b6092c2edf508f35c8256441df47670416ceebda428d813a7bc141",
+        "bytes": 4525
+      },
+      "after": {
+        "sha256": "4a2d82c7bcb50344427ad5dffb6e85c23ca498c61d2976195d46d189e487fb3d",
+        "bytes": 4525
+      },
+      "reason": "Synchronize exact Map P0 grouped-catch mirror and refresh its source hash plus existing source-only receipt."
+    },
+    {
+      "path": "tests/l2/current/README.md",
+      "change": "modified",
+      "before": {
+        "sha256": "b166c1418199ab31de38ea894ee76dc91592edbb08e2b5ddbc9505cc1db040d0",
+        "bytes": 1913
+      },
+      "after": {
+        "sha256": "87797d523f894840425f4dd9974dc798cf0ac263d99306e7534d1f02ddb9d7ee",
+        "bytes": 2277
+      },
+      "reason": "Make the existing OS failure-delivery observation mode-specific, retain ordinary handler call/return rules, and refresh aggregate source-map hash; add a link to the separate cohort."
+    },
+    {
+      "path": "tests/l2/current/migration.json",
+      "change": "modified",
+      "before": {
+        "sha256": "578b49e5dafc3884f1be88253d1de3195240d2a398d8a6ea1b4525dc851d640a",
+        "bytes": 97437
+      },
+      "after": {
+        "sha256": "41bef6300341f26b2fdcfe08a39c023ecdb5ead00f0502e3655869a3010da31c",
+        "bytes": 97666
+      },
+      "reason": "Make the existing OS failure-delivery observation mode-specific, retain ordinary handler call/return rules, and refresh aggregate source-map hash; add a link to the separate cohort."
+    },
+    {
+      "path": "tests/l2/current/os/README.md",
+      "change": "modified",
+      "before": {
+        "sha256": "35c05348ddc4cadf7d52d23ca82461cf72bd2f9cb99df80a69690389bc2f063e",
+        "bytes": 8784
+      },
+      "after": {
+        "sha256": "5f5728e3aa36b9b9239fc3b0db421af4778178f651de6ef4cbee787bf33e99cd",
+        "bytes": 8877
+      },
+      "reason": "Make the existing OS failure-delivery observation mode-specific, retain ordinary handler call/return rules, and refresh aggregate source-map hash; add a link to the separate cohort."
+    },
+    {
+      "path": "tests/l2/current/os_migration.pending.json",
+      "change": "modified",
+      "before": {
+        "sha256": "81fd0bd28c7770addd847e173d9f9cda1b01e736e8b3e1a7ee5b33fd1e961ca3",
+        "bytes": 24079
+      },
+      "after": {
+        "sha256": "f588a337d8e4f603573e240fe653feec25094b69180ee2d11e4121b2cd3356e9",
+        "bytes": 24308
+      },
+      "reason": "Make the existing OS failure-delivery observation mode-specific, retain ordinary handler call/return rules, and refresh aggregate source-map hash; add a link to the separate cohort."
+    },
+    {
+      "path": "tests/parser/README.en.md",
+      "change": "modified",
+      "before": {
+        "sha256": "6047cd9f515374a3c9f4270474343bac5875c904c15975e205d7c62c381c5176",
+        "bytes": 2295
+      },
+      "after": {
+        "sha256": "c31d36b570f83f8a506dfc9aa48b2b2daffb9b58a6d6541c778e100a7956c6bf",
+        "bytes": 2579
+      },
+      "reason": "Expose the separate nine-case catch-groups cohort without adding invented exact P0 output."
+    },
+    {
+      "path": "tests/parser/README.ru.md",
+      "change": "modified",
+      "before": {
+        "sha256": "58324d61bc85a6232efb4bfd12d2af791cd343698f3175f2b0c45fa4a70635e1",
+        "bytes": 2982
+      },
+      "after": {
+        "sha256": "f1e760103f08fb93b50cca0df492647a5fbc1c4b40b91de05e355e935b3225f5",
+        "bytes": 3433
+      },
+      "reason": "Expose the separate nine-case catch-groups cohort without adding invented exact P0 output."
+    },
+    {
+      "path": "tests/spec_revision_examples/manifest.json",
+      "change": "modified",
+      "before": {
+        "sha256": "c017c16fa1106bc57bb91f8f9ffd39dd411528272fba38472dbbd3e73a9f1ba5",
+        "bytes": 37592
+      },
+      "after": {
+        "sha256": "09fb6046cf83b804e932a477ce332584f0369b35acf0941b76bb289596c2f5c3",
+        "bytes": 37592
+      },
+      "reason": "Refresh six origin document hashes/positions against frozen RU/EN semantics; mirrored code bodies are unchanged."
+    }
+  ]
+}

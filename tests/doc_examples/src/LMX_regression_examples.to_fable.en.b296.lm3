@@ -1,0 +1,17 @@
+Point:
+    x :int 12
+
+LargerPoint:
+    unused :int 99
+    x :int 27
+
+XReader:
+    object :@
+    return: int
+    read:
+        return: object\x
+
+UseProbe:
+    return: int
+    run:
+        return: XReader\read(object := @Point) * 100 + XReader\read(object := @LargerPoint)

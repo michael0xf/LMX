@@ -1,0 +1,31 @@
+batch 07 receipt - helper - 20 files: bind_place_uninit_caller, c6_* (7), call_* (6), callable_data_* + callable_if_write (6)
+
+По -36: в batches/07 только действующие тексты; примеры к вопросам — в drafts/.
+
+CHECKER: parsed 7 of 7 (6 действующих текстов batches/07 + 1 черновик) — check-57. RUN (run_texts.py):
+- Действующие (batches/07): bind_place_uninit_caller, c6_one_decl_ok, callable_if_write — все exit 0 PASS (run-321),
+  значения против .expected: 909 / seen 1 r 3 / 5 — все MATCH.
+- Отказные наблюдения (тексты в drafts/ после расхождения кода): c6_one_decl_refused — answered 3 (против 4),
+  c6_no_effect_no_pair — 3 (против 4) (run-322); c6_sub_argument — 3 (против 5) (run-323); черновик
+  c6_no_effect_ambiguous — answered 5, seen 1 (аргумент вычислен до отказа; против прежних 3/seen 0) (run-327).
+- Контролы (в drafts/ рядом с текстами): c6_one_decl_refused.control exit 0 (run-324), c6_no_effect_no_pair.control
+  exit 0 (run-324), c6_no_effect_no_pair.control2 — 3 как ожидалось (run-325), c6_sub_argument.control exit 0 (run-324),
+  c6_sub_argument.control2 — answered 5, seen 0, r 0 = .expected: прежний отказ «sub не имеет результата»
+  воспроизведён при видимой int-паре (run-326).
+
+A (3): bind_place_uninit_caller (909), c6_one_decl_ok (seen 1, r 3), callable_if_write (5; тела управления не callable).
+
+B (17): 13 карточек без текста (call_* 6 и callable_data_* 5: правило 18 — подстановка DATA/data := /fncall и
+двухоперандный call — правило 30; c6_receiver_result — length записи как значение, правило 19 не определяет;
+c6_no_effect_ambiguous — правило 29, черновик в drafts/) + 3 отказных наблюдения с черновиками в drafts/
+(c6_one_decl_refused, c6_no_effect_no_pair — код допуска 3 против прежнего 4; c6_sub_argument — 3 против 5,
+прежний отказ 5 воспроизведён контролем 2). Вопросы: questions.md п.3 (код допуска) и п.4 (порядок отказа).
+
+Самопроверка: fn:/sub: — 0, private: в действующих текстах — 0 (в партии 07 их и не было), двойной корневой
+вызов — 0, CR/TAB — 0, число вызовов прежних fn в карточках, объявление до использования, значения из логов
+тех же файлов (run-321…327).
+
+CLASSES batch 07: A 3 / B 17.
+Хэши (по буквам, после последней записи):
+cards.tsv (после записи — в письме), questions.md (в письме), receipt_batch07.txt (в письме),
+receipt_batch01..06 — без изменений к письму v2 партии 06.

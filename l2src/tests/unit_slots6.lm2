@@ -1,0 +1,10 @@
+fn: six () int
+    @: char a
+    @: char b
+    @: char c
+    @: char d
+    @: char e
+    @: char f
+    return: 0
+end: six
+return: six()

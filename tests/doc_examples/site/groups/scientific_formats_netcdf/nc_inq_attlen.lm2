@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+    succeeded := status = 0

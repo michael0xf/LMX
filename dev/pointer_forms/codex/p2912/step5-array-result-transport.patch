@@ -1,0 +1,34 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -6862,7 +6862,7 @@
+         return: 5
+     int: ctor 0
+     if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), described, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_ARRAY
+-        if: value\ref = 0 || c.lmx_graph_dense_array(g, value\ref) = 0
++        if: lmx_graph_result_array(g, value) = 0
+             return: 4
+         c.Lmx@: actual c.lmx_types_record_reference(g\arena, value\ref)
+         if: actual = 0 || c.lmx_types_admits(g\arena, described, actual) = 0
+@@ -8157,13 +8157,21 @@
+     return: status
+ end: lmx_graph_eval_call_value
+
++# A transported Array carries its own live header. An ordinary address may point to
++# that header too; its pointer TYPE belongs to the caller's value.
++fn: lmx_graph_result_array (c.LmxGraph@: g; c.LmxWalkValue@: value) int
++    if: value = 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_REFERENCE || value\type != c.LMX_TYPE_DESC
++        return: 0
++    return: (cast: (int) (c.lmx_range_classify(g\arena, value\ref) = c.LMX_KIND_ARRAY))
++end: lmx_graph_result_array
++
+ # Evaluate an address-valued operand. A path returns the actual current field cell/Structure; arithmetic and a call
+ # create a result cell only where a receiving boundary needs an address. Arithmetic's intermediate ints stay local.
+ fn: lmx_graph_result_cell (c.LmxGraph@: g; c.LmxWalkValue@: value; @@: out) int
+     c.LmxWalkValue: boxed
+     if: g = 0 || value = 0 || out = 0 || value\present = 0
+         return: 4
+-    if: value\kind = c.LMX_WALK_VALUE_REFERENCE && value\type = c.LMX_TYPE_DESC && c.lmx_range_classify(g\arena, value\ref) = c.LMX_KIND_ARRAY
++    if: lmx_graph_result_array(g, value) != 0
+         # A returned Array already has an addressable header with its TypeRef.
+         out[0] := value\ref
+         return: 0

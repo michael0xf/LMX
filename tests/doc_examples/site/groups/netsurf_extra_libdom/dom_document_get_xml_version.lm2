@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_get_xml_version(doc givenResult)
+matched :int (observed = expectedStatus)

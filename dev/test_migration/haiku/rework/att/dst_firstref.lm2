@@ -1,0 +1,16 @@
+# Q-C (Codex, OPUS-CODEX-20261023-SLICE170): the C door names a type by one identifier (`c.NAME`), so a tagged C type
+# is spelled through a define -- `define: L2Tm struct tm` -- and then named c.L2Tm in type positions: a declared
+# reference, c.sizeof, the members written and read through it. C99's struct tm (<time.h>), measured on this host
+# before the POSIX struct dirent / struct timespec of lmxtool's default branch use the same form. Exit 7.
+include: "<stdlib.h>"
+include: "<time.h>"
+define: L2Tm struct tm
+@: run_case (
+    return: int
+    run(
+        @c.L2Tm: t c.calloc(1U, c.sizeof(c.L2Tm))
+        return: 7
+    )
+)
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

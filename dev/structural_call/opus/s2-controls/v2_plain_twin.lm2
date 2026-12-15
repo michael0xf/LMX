@@ -1,0 +1,13 @@
+# v2_plain_twin (opus): v2_later_after without const:. Inner reads Later, declared after Call. By the rule (no forward
+# visibility; Fable's v2) the name Later is refused. Base, S1 (s1k04) and S2 (s2k01) answer 7: a route already in S1
+# answers the forward name when Inner is called from Call (compare v2_direct_twin).
+@: D (
+    return: int
+    Inner(return: Later())
+    Call(return: Inner())
+    Later(return: 7)
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

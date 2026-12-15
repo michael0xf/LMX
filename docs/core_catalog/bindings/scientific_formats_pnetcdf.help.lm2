@@ -1,0 +1,114 @@
+C99Help_scientific_formats_pnetcdf:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "scientific_formats:pnetcdf"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/scientific_formats_pnetcdf.lmx"
+    methodGuide :[]char "help/scientific_formats_pnetcdf.md#method-capi_8896a1fa5c62cfff"
+    Brief:
+        title :[]char "PnetCDF: missing-variable lookup"
+        summary :[]char "Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles."
+        operation :[]char "Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR."
+        nativeSymbol :[]char "ncmpi_inq_varid"
+        cDeclaration :[]char "PNETCDF_PUBLIC_API int ncmpi_inq_varid ( int ncid , const char * name , int * varidp )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.15.1"
+        license :[]char "NetCDF-style permissive PnetCDF license AND MIT AND Unicode data notice (embedded utf8proc)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "PnetCDF — поиск отсутствующей переменной"
+            summary :[]char "Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI."
+            operation :[]char "Запрос отсутствующей переменной в корректном пустом наборе PnetCDF с проверкой NC_ENOTVAR."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Initialize the admitted MPI runtime and create/open an isolated fixture with MPI_COMM_SELF or a coordinated single-rank test."
+        condition01 :[]char "The file creation and close follow MPI collective requirements; the metadata query is run only after a valid file ID has been obtained."
+        condition02 :[]char "The fixture owns the dataset and MPI lifetime. Close the dataset before finalizing MPI."
+    ---
+    Fixture:
+        entry :[]char "capi_8896a1fa5c62cfff"
+        adapter :[]char "document\\netcdf\\ncmpi_inq_varid"
+        call :[]char "document\\netcdf\\ncmpi_inq_varid"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "ncid"
+            meaning :[]char "An open PnetCDF file ID for an empty dataset prepared by the fixture."
+        argument01:
+            name :[]char "name"
+            meaning :[]char "A readable NUL-terminated missing_variable name."
+        argument02:
+            name :[]char "varidp"
+            meaning :[]char "A writable int slot whose value is ignored on the expected error."
+    ---
+    Examples:
+        usage:
+            ncid :int
+            const: name :@char
+            varidp :@int
+            return: int
+            run:
+                return: document\netcdf\ncmpi_inq_varid(ncid name varidp)
+    ---
+    Tests:
+        file :[]char "scientific_formats_pnetcdf.help.lm2"
+        entry :[]char "C99Help_scientific_formats_pnetcdf\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_scientific_formats_pnetcdf\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR."
+        behavior:
+            ncid :int
+            const: name :@char
+            varidp :@int
+            return: int
+            check:
+                input00_00 :int ncid
+                const: input00_01 :@char name
+                input00_02 :@int varidp
+                actual00 :int C99Help_scientific_formats_pnetcdf\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (-49)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in"
+            line :int 879
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for ncmpi_inq_varid."
+            sha256 :[]char "427dc594903d0d27fdcc4aaac42f33f1e2c7e34872761eb532590089410c3ddf"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in"
+            line :int 454
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Defines the missing-variable result -49."
+            sha256 :[]char "427dc594903d0d27fdcc4aaac42f33f1e2c7e34872761eb532590089410c3ddf"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c"
+            line :int 289
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Validates the dataset and name before dispatching the lookup."
+            sha256 :[]char "1a7e80d241e6b7b2f9649d439481ca883cb7fd5339da4409ffa36b83c4b53cc1"
+        upstream000:
+            url :[]char "https://parallel-netcdf.github.io/Release/pnetcdf-1.15.1.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://parallel-netcdf.github.io/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c"
+            line :int 289
+            kind :[]char "c_source"
+            symbol :[]char "ncmpi_inq_varid"
+            sha256 :[]char "1a7e80d241e6b7b2f9649d439481ca883cb7fd5339da4409ffa36b83c4b53cc1"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-289"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-289"

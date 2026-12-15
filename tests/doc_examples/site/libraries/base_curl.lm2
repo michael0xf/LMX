@@ -1,0 +1,6 @@
+SameProtocol:
+    const: supplied :@char
+    const: expected :@char
+    return: int
+    run:
+        return: net\curl\curl_strequal(supplied expected)

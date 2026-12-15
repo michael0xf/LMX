@@ -1,0 +1,218 @@
+fn: rs_jnum_probe (c.double: a; int: prec; char@: tmp; int@: found) int
+    c.snprintf(tmp, 64U, "%.*e", prec - 1, a)
+    char@: endp 0
+    c.double: back (cast: (c.double) c.strtod(tmp, @ endp))
+    if: back = a
+        found[0] := prec
+    else:
+        if: prec < 17
+            rs_jnum_probe(a, prec + 1, tmp, found)
+        ---
+    ---
+    return: 0
+end: rs_jnum_probe
+
+fn: rs_jnum_value (c.double: v; char@@: out; size_t@: len; size_t@: cap) int
+    int: neg 0
+    c.double: a v
+    if: a < (cast: (c.double) 0)
+        neg := 1
+        a := (cast: (c.double) 0) - a
+    ---
+    if: a != a
+        if: neg != 0
+            return: rs_buf_str(out, len, cap, "-NaN")
+        ---
+        return: rs_buf_str(out, len, cap, "NaN")
+    ---
+    if: a + a = a && a != (cast: (c.double) 0)
+        if: neg != 0
+            return: rs_buf_str(out, len, cap, "-Infinity")
+        ---
+        return: rs_buf_str(out, len, cap, "Infinity")
+    ---
+    char@: tmp c.malloc(64U)
+    char@: digs c.malloc(32U)
+    char@: rend c.malloc(64U)
+    if: tmp = 0 || digs = 0 || rend = 0
+        c.free(tmp)
+        c.free(digs)
+        c.free(rend)
+        return: 1
+    ---
+    int: found 0
+    rs_jnum_probe(a, 1, tmp, @ found)
+    if: found = 0
+        c.snprintf(tmp, 64U, "%.16e", a)
+    ---
+    int: nd 0
+    int: exp10 0
+    int: k 0
+    int: in_exp 0
+    int: esign 1
+    while: tmp[k] != 0
+        char: y tmp[k]
+        if: y = 101
+            in_exp := 1
+        else:
+            if: in_exp = 0
+                if: y != 46
+                    digs[nd] := y
+                    nd := nd + 1
+                ---
+            else:
+                if: y = 43
+                    esign := 1
+                ---
+                if: y = 45
+                    esign := 0 - 1
+                ---
+                if: y >= 48 && y <= 57
+                    exp10 := exp10 * 10 + (cast: (int) y) - 48
+                ---
+            ---
+        ---
+        k := k + 1
+    ---
+    exp10 := exp10 * esign
+    while: nd > 1 && digs[nd - 1] = 48
+        nd := nd - 1
+    ---
+    digs[nd] := (cast: (char) 0)
+    int: rp 0
+    if: neg != 0
+        rend[0] := (cast: (char) 45)
+        rp := 1
+    ---
+    int: ea 0
+    if: exp10 < -4 || exp10 >= 16
+        rend[rp] := digs[0]
+        rp := rp + 1
+        if: nd > 1
+            rend[rp] := (cast: (char) 46)
+            rp := rp + 1
+            k := 1
+            while: k < nd
+                rend[rp] := digs[k]
+                rp := rp + 1
+                k := k + 1
+            ---
+        ---
+        rend[rp] := (cast: (char) 101)
+        rp := rp + 1
+        ea := exp10
+        if: ea < 0
+            ea := 0 - ea
+            rend[rp] := (cast: (char) 45)
+        else:
+            rend[rp] := (cast: (char) 43)
+        ---
+        rp := rp + 1
+        if: ea >= 100
+            c.snprintf(rend + rp, 8U, "%d", ea)
+            rp := rp + c.strlen(rend + rp)
+        else:
+            c.snprintf(rend + rp, 8U, "%02d", ea)
+            rp := rp + 2
+        ---
+    else:
+        if: exp10 >= 0
+            if: nd > exp10 + 1
+                k := 0
+                while: k <= exp10
+                    rend[rp] := digs[k]
+                    rp := rp + 1
+                    k := k + 1
+                ---
+                rend[rp] := (cast: (char) 46)
+                rp := rp + 1
+                k := exp10 + 1
+                while: k < nd
+                    rend[rp] := digs[k]
+                    rp := rp + 1
+                    k := k + 1
+                ---
+            else:
+                k := 0
+                while: k < nd
+                    rend[rp] := digs[k]
+                    rp := rp + 1
+                    k := k + 1
+                ---
+                k := nd
+                while: k <= exp10
+                    rend[rp] := (cast: (char) 48)
+                    rp := rp + 1
+                    k := k + 1
+                ---
+                rend[rp] := (cast: (char) 46)
+                rp := rp + 1
+                rend[rp] := (cast: (char) 48)
+                rp := rp + 1
+            ---
+        else:
+            rend[rp] := (cast: (char) 48)
+            rp := rp + 1
+            rend[rp] := (cast: (char) 46)
+            rp := rp + 1
+            k := 0
+            while: k < 0 - exp10 - 1
+                rend[rp] := (cast: (char) 48)
+                rp := rp + 1
+                k := k + 1
+            ---
+            k := 0
+            while: k < nd
+                rend[rp] := digs[k]
+                rp := rp + 1
+                k := k + 1
+            ---
+        ---
+    ---
+    rend[rp] := (cast: (char) 0)
+    int: rc rs_buf_str(out, len, cap, rend)
+    c.free(tmp)
+    c.free(digs)
+    c.free(rend)
+    return: rc
+end: rs_jnum_value
+
+fn: rs_jnum (char@: d; size_t: from; size_t: to; char@@: out; size_t@: len; size_t@: cap) int
+    size_t: n to - from
+    size_t: i from
+    int: isfloat 0
+    char@: z 0
+    while: i < to
+        char: x d[i]
+        if: x = 46 || x = 101 || x = 69
+            isfloat := 1
+        ---
+        i := i + 1U
+    ---
+    if: isfloat = 0
+        if: n = 2U && d[from] = 45 && d[from + 1U] = 48
+            return: rs_buf_str(out, len, cap, "0")
+        ---
+        return: rs_buf_put(out, len, cap, d + from, n)
+    ---
+    char: first d[from]
+    if: first = 78
+        return: rs_buf_str(out, len, cap, "NaN")
+    ---
+    if: first = 73
+        return: rs_buf_str(out, len, cap, "Infinity")
+    ---
+    if: first = 45 && n > 1U && d[from + 1U] = 73
+        return: rs_buf_str(out, len, cap, "-Infinity")
+    ---
+    z := c.malloc(n + 1U)
+    if: z = 0
+        return: 1
+    ---
+    c.memcpy(z, d + from, n)
+    z[n] := (cast: (char) 0)
+    char@: endp 0
+    int: rc rs_jnum_value((cast: (c.double) c.strtod(z, @ endp)), out, len, cap)
+    c.free(z)
+    return: rc
+end: rs_jnum

@@ -1,0 +1,16 @@
+Example:
+    []int: left right
+    limit :int
+    return: @
+    run:
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws)) SequenceSize
+        if: length(left) != length(right)
+            throw: SequenceSize()
+        out :[]int []
+        i :int 0
+        while: i < length(left)
+            score :int (2 * left[i] + right[i] * right[i])
+            if: score >= limit
+                FxSeqPush\append(out, (record(score)))
+            i += 1
+        return: out

@@ -1,0 +1,9 @@
+# mm_v6: the Structures declared in DATA; the typed pointer to a target that lacks the required place.
+Case:
+    FactModel(char: missing)
+    FactValue(int: x 11)
+    @FactModel: held @FactValue
+    int: done 1
+    int: seen 0
+    run:
+        data\seen := 1

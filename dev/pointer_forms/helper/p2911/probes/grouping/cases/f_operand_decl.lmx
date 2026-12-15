@@ -1,0 +1,10 @@
+# f_operand_decl: a user operand DATA with left/depth/right/PRIORITY -- the shape lmx_graph_operator_template builds (run:13244).
+Case:
+    int: seen 0
+    myOp:
+        left: @int
+        depth: int
+        right: @int
+        PRIORITY: 100
+    run:
+        data\seen := 42

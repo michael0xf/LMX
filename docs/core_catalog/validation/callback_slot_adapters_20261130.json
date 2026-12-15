@@ -1,0 +1,101 @@
+{
+  "status": "CALLBACK_SLOT_ADAPTERS_PASS",
+  "cases": [
+    {
+      "case": "Fn has source-proved outer shape",
+      "pass": true
+    },
+    {
+      "case": "Fn preserves spelling and source flags",
+      "pass": true
+    },
+    {
+      "case": "Fn * has source-proved outer shape",
+      "pass": true
+    },
+    {
+      "case": "Fn * preserves spelling and source flags",
+      "pass": true
+    },
+    {
+      "case": "Ptr has source-proved outer shape",
+      "pass": true
+    },
+    {
+      "case": "Ptr preserves spelling and source flags",
+      "pass": true
+    },
+    {
+      "case": "Ptr * has source-proved outer shape",
+      "pass": true
+    },
+    {
+      "case": "Ptr * preserves spelling and source flags",
+      "pass": true
+    },
+    {
+      "case": "migration keeps unrelated typedef/header facts",
+      "pass": true
+    },
+    {
+      "case": "migration is idempotent",
+      "pass": true
+    },
+    {
+      "case": "Ptr ** has source-proved outer shape",
+      "pass": true
+    },
+    {
+      "case": "Ptr ** preserves spelling and source flags",
+      "pass": true
+    },
+    {
+      "case": "Ptr const * const has source-proved outer shape",
+      "pass": true
+    },
+    {
+      "case": "Ptr const * const preserves spelling and source flags",
+      "pass": true
+    },
+    {
+      "case": "Ptr [3] has source-proved outer shape",
+      "pass": true
+    },
+    {
+      "case": "Ptr [3] preserves spelling and source flags",
+      "pass": true
+    },
+    {
+      "case": "a callback flag alone does not prove direct/cell shape",
+      "pass": true
+    },
+    {
+      "case": "same spelling in another component does not prove a typedef",
+      "pass": true
+    }
+  ],
+  "native": {
+    "status": "PASS",
+    "probe": {
+      "checks": 17,
+      "status": "PASS"
+    },
+    "flags": [
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic"
+    ],
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "sources_sha256": {
+      "docs/core_catalog/types/test_callback_slots.c": "7063c77f28029e40a794834a27ef364d49c65153ee40b5bbab76147709f4a2ef",
+      "third_party/lmx_c99_compact/vendor/jansson/src/memory.c": "8491373da9294fc5bd86f1bb3d2e8393d2a6ea3282ce3d6832726f643d035a09",
+      "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h": "899dc9038f70430e7c5fc6d76cfc85bd0bd7dab04e600ef8be882e097838c627"
+    },
+    "jansson_config_sha256": "ac284b1c36b2b8f3647554064d1080410449781f4d670f43a798b60d4d0bbdb0"
+  },
+  "parser": "NOT_RUN",
+  "translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN"
+}

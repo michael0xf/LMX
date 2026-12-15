@@ -1,0 +1,3 @@
+@: O (long: x 1L; long: r 1L; int: k 0)
+long: y 1L
+O\k := 1

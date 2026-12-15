@@ -1,0 +1,37 @@
+sub: main () (
+    M:
+        int: a 1
+    end: M
+    N:
+        int: a 5
+    end: N
+    @:
+        R
+        merge: M N ((@int p (@ (N \ a))))
+    end: @
+    @:
+        S
+        merge: M ((@int p (@ (N \ a)))) N
+    end: @
+    int: m_a 0
+    int: n_a 0
+)
+    :=: m_a (M \ a)
+    :=: n_a (N \ a)
+end: main
+main:
+:=: (((main \ data) \ R) \ a) 9
+:=: (((main \ data) \ S) \ a) 7
+int: r_seen 9
+int: s_seen 7
+int: m_a 1
+int: n_a 5
+int: r_a 9
+observed_R:
+    int: a 9
+    @int: p @a
+end: observed_R
+observed_S:
+    int: a 7
+    @int: p @a
+end: observed_S

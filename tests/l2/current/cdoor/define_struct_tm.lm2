@@ -1,0 +1,21 @@
+include: "<stdlib.h>"
+include: "<time.h>"
+define: L2Tm struct tm
+
+Check:
+    return: int
+    run:
+        t :@c.L2Tm c.calloc(1U, c.sizeof(c.L2Tm))
+        if: t = 0
+            return: 80
+        t\tm_year := 123
+        t\tm_mon := 9
+        if: t\tm_year + t\tm_mon != 132
+            c.free(t)
+            return: 81
+        bytes :size_t c.sizeof(c.L2Tm)
+        if: bytes < 36U
+            c.free(t)
+            return: 82
+        c.free(t)
+        return: 7

@@ -1,0 +1,7 @@
+# fe_lit_esc_dquote: the character constant '\"' in a comparison.
+fn: fe_lit_esc_dquote (const: (char@: source); size_t: p) int
+    if: source[p] = '\"'
+        return: 1
+    ---
+    return: 0
+end: fe_lit_esc_dquote

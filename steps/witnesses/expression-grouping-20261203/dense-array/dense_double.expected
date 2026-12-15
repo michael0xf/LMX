@@ -1,0 +1,6 @@
+([]double: values [1.5 2.25])
+Observed:
+    double: first 1.5
+    double: second 2.25
+end: Observed
+Trial: (read (:= (Observed \ first) (values [] 0)) (:= (Observed \ second) (values [] 1)))

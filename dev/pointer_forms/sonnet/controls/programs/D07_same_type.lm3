@@ -1,0 +1,10 @@
+# D07_same_type: its type is the type of @@@[][]int
+# Form: @(3)[](2)int: arrayPtr
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        @(3)[](2)int: arrayPtr
+        @@@[][]int: other
+        if: typeof(arrayPtr) = typeof(other)
+            data\seen := 42

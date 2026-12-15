@@ -1,0 +1,2 @@
+observed :uint32_t number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
+matches :int (observed = expected)

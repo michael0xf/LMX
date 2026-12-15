@@ -1,0 +1,835 @@
+{
+  "date": "2026-11-23",
+  "source": "src/coreStandardText.lmx",
+  "public_count_added": 15,
+  "entries": [
+    {
+      "name": "indexOf",
+      "api": "FxIndexOf\\indexOf",
+      "source": "coreStandardText",
+      "arguments": "text; part; start=0; same=0",
+      "scope": "First literal byte-substring index at or after clamped start; -1 absent. Empty part matches the chosen valid boundary.",
+      "definition": "FxIndexOf",
+      "characters": 139,
+      "sha256": "4cd9a2b359e519d84766e4e16228f253ad8c635e3357db36589250b237f9db12",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxIndexOf\\indexOf",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\indexOf",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [
+          "@: text",
+          "@: part",
+          "start :int 0",
+          "same :@ 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "int",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxIndexOf:\n    @: text part\n    start :int 0\n    same :@ 0\n    return: int"
+      }
+    },
+    {
+      "name": "lastIndexOf",
+      "api": "FxLastIndexOf\\lastIndexOf",
+      "source": "coreStandardText",
+      "arguments": "text; part; start=length(text); same=0",
+      "scope": "Last literal byte-substring index at or before clamped start; overlapping candidates are tested, -1 absent.",
+      "definition": "FxLastIndexOf",
+      "characters": 158,
+      "sha256": "539f135f9b19073c2b72b9d5614b4e3370c5b7c2e0932fb22e6545563c22a759",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxLastIndexOf\\lastIndexOf",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\lastIndexOf",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [
+          "@: text",
+          "@: part",
+          "start :int length(text)",
+          "same :@ 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "int",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxLastIndexOf:\n    @: text part\n    start :int length(text)\n    same :@ 0\n    return: int"
+      }
+    },
+    {
+      "name": "compare",
+      "api": "FxCompare\\compare",
+      "source": "coreStandardText",
+      "arguments": "first; second; order=0",
+      "scope": "Unsigned-octet lexicographic order -1/0/1; exact case-sensitive content, length breaks an equal-prefix tie.",
+      "definition": "FxCompare",
+      "characters": 464,
+      "sha256": "2f9e0a9c6b80502ebf4a253a6ed879c14838c274f23e0a1773ac37144d2e28aa",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxCompare\\compare",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\compare",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: order := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "int",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxCompare:\n    @: first second order := 0\n    return: int"
+      }
+    },
+    {
+      "name": "trim",
+      "api": "FxTrim\\trim",
+      "source": "coreStandardText",
+      "arguments": "text; chars; predicate=0; same=0",
+      "scope": "Fresh byte slice after removing any chosen boundary characters on both sides; default is six ASCII whitespace characters.",
+      "definition": "FxTrim",
+      "characters": 133,
+      "sha256": "c9a37be17f1ffd6eac4592cda7daf0619e4a43aedf691a34a64eb05dcd1b4b4f",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxTrim\\trim",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\trim_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [],
+        "computed_type_inputs": [],
+        "declaration_copies": [
+          "copy: FxTrimInputs"
+        ],
+        "required": [],
+        "result_declaration": "inherited via declaration_copies",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxTrim:\n    copy: FxTrimInputs"
+      }
+    },
+    {
+      "name": "trimStart",
+      "api": "FxTrimStart\\trim",
+      "source": "coreStandardText",
+      "arguments": "text; chars; predicate=0; same=0",
+      "scope": "The same shared trim algorithm at the start only.",
+      "definition": "FxTrimStart",
+      "characters": 138,
+      "sha256": "41e6617b2a7d9f74aa9b7bac3b0beccfaf7d8f6f59361799ef3ca5a81e32cd5b",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxTrimStart\\trim",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\trimStart_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [],
+        "computed_type_inputs": [],
+        "declaration_copies": [
+          "copy: FxTrimInputs"
+        ],
+        "required": [],
+        "result_declaration": "inherited via declaration_copies",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxTrimStart:\n    copy: FxTrimInputs"
+      }
+    },
+    {
+      "name": "trimEnd",
+      "api": "FxTrimEnd\\trim",
+      "source": "coreStandardText",
+      "arguments": "text; chars; predicate=0; same=0",
+      "scope": "The same shared trim algorithm at the end only.",
+      "definition": "FxTrimEnd",
+      "characters": 136,
+      "sha256": "89f642874802f95256cdc1b00e4fc099fc15d7f576c2b6b1b5938423e05e51f0",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxTrimEnd\\trim",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\trimEnd_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [],
+        "computed_type_inputs": [],
+        "declaration_copies": [
+          "copy: FxTrimInputs"
+        ],
+        "required": [],
+        "result_declaration": "inherited via declaration_copies",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxTrimEnd:\n    copy: FxTrimInputs"
+      }
+    },
+    {
+      "name": "cycle",
+      "api": "FxTextCycle\\cycle",
+      "source": "sequence_profiles",
+      "arguments": "items; count; rejectNegative=0",
+      "scope": "Required finite repetition count; nonpositive count gives empty; preflight result size.",
+      "definition": "FxTextCycle",
+      "characters": 154,
+      "sha256": "a64fa3c9ec1daf3d5485106898017eab259c4f33a55604d3c143c999e400cf21",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/sequence_profiles.lmx",
+      "family": "text",
+      "call": {
+        "target": "FxTextCycle\\cycle",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\cycle_text",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/sequence_profiles.lmx",
+        "declared_inputs": [
+          "items :[]char",
+          "int: count",
+          "int: rejectNegative := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "[]char",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxTextCycle:\n    items :[]char\n    int: count rejectNegative := 0\n    return: []char"
+      }
+    },
+    {
+      "name": "padLeft",
+      "api": "FxPadLeft\\pad",
+      "source": "coreStandardText",
+      "arguments": "text; width; fill",
+      "scope": "Fresh byte string of at least width units; repeat then truncate fill at the left, preserve text when already long enough.",
+      "definition": "FxPadLeft",
+      "characters": 103,
+      "sha256": "f08c7d478a81dc4690758923e1bc44205b5b330de553f2d476fac1e7cb67458a",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxPadLeft\\pad",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\padLeft_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [],
+        "computed_type_inputs": [],
+        "declaration_copies": [
+          "copy: FxPadInputs"
+        ],
+        "required": [],
+        "result_declaration": "inherited via declaration_copies",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxPadLeft:\n    copy: FxPadInputs"
+      }
+    },
+    {
+      "name": "padRight",
+      "api": "FxPadRight\\pad",
+      "source": "coreStandardText",
+      "arguments": "text; width; fill",
+      "scope": "The same shared padding algorithm with padding on the right.",
+      "definition": "FxPadRight",
+      "characters": 104,
+      "sha256": "8aaac5e4f1c628da44933fd3e6afd97709d376fe2fbea123de57f57f282899be",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxPadRight\\pad",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\padRight_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [],
+        "computed_type_inputs": [],
+        "declaration_copies": [
+          "copy: FxPadInputs"
+        ],
+        "required": [],
+        "result_declaration": "inherited via declaration_copies",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxPadRight:\n    copy: FxPadInputs"
+      }
+    },
+    {
+      "name": "translate",
+      "api": "FxTranslate\\translate",
+      "source": "coreStandardText",
+      "arguments": "text; from; to; same=0",
+      "scope": "Simultaneous literal byte substitution, equal-size alphabets, first duplicate source entry wins, unknown bytes retained.",
+      "definition": "FxTranslate",
+      "characters": 416,
+      "sha256": "43160f860bb455c99c1615c7d8d29397fdd3b5bbded0996b5ef7bed769edab0f",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxTranslate\\translate",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\translate",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [
+          "@: text",
+          "@: from",
+          "@: to",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxTranslate:\n    @: text from to same := 0\n    return: @"
+      }
+    },
+    {
+      "name": "join",
+      "api": "FxTextJoin\\join",
+      "source": "sequence_profiles",
+      "arguments": "parts; separator",
+      "scope": "Separate sequence parts and concatenate; empty parts returns a fresh empty sequence of separator profile.",
+      "definition": "FxTextJoin",
+      "characters": 127,
+      "sha256": "1b1010f0d3553c33661f7635d0828878b61b13f571c8b625b56c118cef98e810",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/sequence_profiles.lmx",
+      "family": "text",
+      "call": {
+        "target": "FxTextJoin\\join",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\join_text",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/sequence_profiles.lmx",
+        "declared_inputs": [
+          "parts :@",
+          "separator :[]char \"\""
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "[]char",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxTextJoin:\n    parts :@\n    separator :[]char \"\"\n    return: []char"
+      }
+    },
+    {
+      "name": "format",
+      "api": "FxFormat\\format",
+      "source": "coreStandardText",
+      "arguments": "value; base=10) / format(value; profile; arguments=()",
+      "scope": "Exact signed bigint to lowercase digits in radix 2..36; shared with the internal nonnegative decimal name builder.",
+      "definition": "FxFormat",
+      "characters": 573,
+      "sha256": "e0a4ab627ca24c7fb56154f2209844efaec1ce1bbf3f850eb90ca24192e76d13",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxFormat\\format",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\format_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [
+          "value :bigint",
+          "base :int 10"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "[]char",
+        "declared_throws": [
+          "FxIndex",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxFormat:\n    value :bigint\n    base :int 10\n    return: []char"
+      }
+    },
+    {
+      "name": "parse",
+      "api": "FxParse\\parse",
+      "source": "coreStandardText",
+      "arguments": "text; base=10) / parse(source; profile; arguments=()",
+      "scope": "Strict whole-input signed bigint parse in radix 2..36; optional sign, ASCII digits case-insensitive, no whitespace/prefix/trailing text.",
+      "definition": "FxParse",
+      "characters": 613,
+      "sha256": "6f670ca92554a9a1fd29201e19ec67ea30bebb6016a8294bf493b5592c820056",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxParse\\parse",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\parse_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [
+          "text :[]char",
+          "base :int 10"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "bigint",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "NumericDomain",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxParse:\n    text :[]char\n    base :int 10\n    return: bigint"
+      }
+    },
+    {
+      "name": "removePrefix",
+      "api": "FxRemovePrefix\\remove",
+      "source": "coreStandardText",
+      "arguments": "text; affix; same=0",
+      "scope": "Remove one exact leading affix when present; fresh slice either way.",
+      "definition": "FxRemovePrefix",
+      "characters": 129,
+      "sha256": "93b998c9a1461fbdafddc8acdd9e59492b585d6e688a38f12886111c8beaf900",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxRemovePrefix\\remove",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\removePrefix",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [],
+        "computed_type_inputs": [],
+        "declaration_copies": [
+          "copy: FxAffixInputs"
+        ],
+        "required": [],
+        "result_declaration": "inherited via declaration_copies",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxRemovePrefix:\n    copy: FxAffixInputs"
+      }
+    },
+    {
+      "name": "removeSuffix",
+      "api": "FxRemoveSuffix\\remove",
+      "source": "coreStandardText",
+      "arguments": "text; affix; same=0",
+      "scope": "The same affix-removal algorithm at the end.",
+      "definition": "FxRemoveSuffix",
+      "characters": 129,
+      "sha256": "7c6132d8e908f47b80b01f973f3f00de478059e7ca486c8c352d2825082007a2",
+      "source_urls": [
+        "https://docs.julialang.org/en/v1/base/strings/",
+        "https://perldoc.perl.org/perlfunc",
+        "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+      ],
+      "runtime_status": "NOT_RUN",
+      "source_file": "src/coreStandardText.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxRemoveSuffix\\remove",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\removeSuffix",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardText.lmx",
+        "declared_inputs": [],
+        "computed_type_inputs": [],
+        "declaration_copies": [
+          "copy: FxAffixInputs"
+        ],
+        "required": [],
+        "result_declaration": "inherited via declaration_copies",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxRemoveSuffix:\n    copy: FxAffixInputs"
+      }
+    }
+  ],
+  "new_kernel_primitives": [],
+  "lmx_executed": false,
+  "source_sha256": "f8eac439f96970b0fdd413bbad415b5635e598d818d432abf1cc47afb1c18d4a",
+  "canonical_inventory": "catalog.json",
+  "canonical_migration": "CANONICAL_MIGRATION.json",
+  "runtime_executed": false
+}

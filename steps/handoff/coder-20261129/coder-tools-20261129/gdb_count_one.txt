@@ -1,0 +1,35 @@
+set pagination off
+set confirm off
+break lm_p0_count_line_breaks
+commands
+silent
+continue
+end
+break lm_p0_single_line_from
+commands
+silent
+continue
+end
+break lm_p0_body_spans_lines
+commands
+silent
+continue
+end
+break lm_p0_find_matching_paren
+commands
+silent
+continue
+end
+break lm_p0_find_matching_bracket
+commands
+silent
+continue
+end
+break lm_p0_probe_body
+commands
+silent
+continue
+end
+run
+info breakpoints
+quit

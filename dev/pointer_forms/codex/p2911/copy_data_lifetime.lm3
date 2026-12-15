@@ -1,0 +1,49 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Original:
+    int: x 3
+Empty:
+Factory:
+    return: @
+    original:
+        Observed\calls := Observed\calls + 1
+        return: @Original
+    end: original
+FromCopy:
+    copy(Factory\original())
+    measure:
+        Observed\seen := Observed\seen * 10 + x
+    end: measure
+Mixed:
+    int: first 5
+    copy(Factory\original())
+    int: last 7
+    measure:
+        Observed\seen := first * 100 + x * 10 + last
+    end: measure
+FromEmpty:
+    copy(@Empty)
+    int: tail 7
+    measure:
+        Observed\seen := tail
+    end: measure
+Case:
+    twice:
+        FromCopy\measure()
+        FromCopy\measure(8)
+    skipped:
+        if: 0
+            FromCopy\measure()
+        ---
+        Observed\seen := 1
+    inspect:
+        Observed\seen := length(FromCopy) + 10
+    empty:
+        FromEmpty\measure()
+    mixed_defaults:
+        Mixed\measure()
+    mixed_position:
+        Mixed\measure(1 2 3)
+    mixed_names:
+        Mixed\measure(last := 9; x := 8; first := 7)

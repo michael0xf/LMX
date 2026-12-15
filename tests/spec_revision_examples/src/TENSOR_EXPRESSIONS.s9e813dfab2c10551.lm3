@@ -1,0 +1,13 @@
+DepthProbe:
+    T :lmx
+    T: left right
+    depth :int
+    required: left right depth
+    return: int
+    apply:
+        return: depth
+
+int:
+    x := 10
+    both := x .(1 + 1)DepthProbe\apply 20
+    direct := DepthProbe\apply(x, 20, depth := 2)

@@ -1,0 +1,22 @@
+Audio:
+    level :int
+    output :lmx
+    return: int
+    radio:
+        return: level * 2
+    speaker:
+        return: level * 3
+    basic:
+        return: output(level)
+    boost:
+        level += 1
+        return: output(level)
+    demo:
+        lmx: control := @basic, selected := @radio
+        total :int control(2 selected)
+        selected := @speaker
+        total += control(2 selected)
+        control := @boost
+        total += control(2 selected)
+        selected := @radio
+        return: total + control(2 selected)

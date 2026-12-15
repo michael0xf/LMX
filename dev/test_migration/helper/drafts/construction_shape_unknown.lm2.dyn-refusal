@@ -1,0 +1,23 @@
+# Именованный фактический неизвестному формалу (unknown) — предмет отказа; счётчик — через Observed (правило 25).
+@: Observed (
+    int: effects 0
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 1
+    )
+)
+@: TakeArea (
+    int: value
+    int: other 2
+    return: int
+    take(
+        return: value + other
+    )
+)
+
+if: 0
+    TakeArea\take(unknown := TouchArea\touch())
+int: done 1

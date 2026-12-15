@@ -1,0 +1,5 @@
+        {
+          "line": 4,
+          "closer": "---",
+          "reason": "physical blank line closes the same forms"
+        }

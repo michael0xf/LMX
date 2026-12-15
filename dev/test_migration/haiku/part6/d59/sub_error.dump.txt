@@ -1,0 +1,14 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/sub_error.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+fails_case:
+    int: count 0
+    fails:
+        finally: (:= count (count + 10))
+        :=: count 2
+        :=: count (1 / 0)
+    end: fails
+end: fails_case
+int: seen 0
+finally: (:= seen ((fails \ data) \ count))
+fails_case\fails()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2166

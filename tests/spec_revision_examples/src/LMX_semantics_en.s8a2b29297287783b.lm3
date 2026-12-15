@@ -1,0 +1,2 @@
+[]int: short := [1 2], longer := [1 2 3]
+lmx: shortType := type(short), longerType := type(longer)

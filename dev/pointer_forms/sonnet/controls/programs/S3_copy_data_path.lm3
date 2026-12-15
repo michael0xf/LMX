@@ -1,0 +1,10 @@
+# S3_copy_data_path: a path `S\a := b` into a DATA field: the same operation
+# Form: data\arr := b
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    [3]int: arr [1 2 3]
+    int: seen 0
+    run:
+        [3]int: b [4 5 6]
+        data\arr := b
+        data\seen := arr[0] + 38

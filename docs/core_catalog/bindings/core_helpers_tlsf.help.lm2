@@ -1,0 +1,87 @@
+C99Help_core_helpers_tlsf:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "core_helpers:tlsf"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "os.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/core_helpers_tlsf.lmx"
+    methodGuide :[]char "help/core_helpers_tlsf.md#method-capi_3fc7eeb5bb58776d"
+    Brief:
+        title :[]char "TLSF memory pools"
+        summary :[]char "Two-level segregated-fit allocation within caller-provided pools. Pool memory outlives the allocator and every outstanding block."
+        operation :[]char "Query the pool alignment selected by the target word size."
+        nativeSymbol :[]char "tlsf_align_size"
+        cDeclaration :[]char "size_t tlsf_align_size ( void )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "3.1 header API; pinned snapshot 2020-03-29"
+        license :[]char "BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "TLSF — пулы памяти"
+            summary :[]char "Распределение памяти по двухуровневым спискам подходящих блоков внутри пулов вызывающего. Память пула должна существовать дольше аллокатора и всех выданных блоков."
+            operation :[]char "Чтение выравнивания пула для размера машинного слова целевой платформы."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        condition00 :[]char "The retained implementation uses alignment 4 for its 32-bit profile and 8 for its 64-bit profile. This portable check accepts exactly those two values; an ABI-specific harness may additionally require the one selected by its target."
+    ---
+    Fixture:
+        entry :[]char "capi_3fc7eeb5bb58776d"
+        adapter :[]char "os\\memory\\tlsf_align_size"
+        call :[]char "os\\memory\\tlsf_align_size"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: size_t
+            run:
+                return: os\memory\tlsf_align_size()
+    ---
+    Tests:
+        file :[]char "core_helpers_tlsf.help.lm2"
+        entry :[]char "C99Help_core_helpers_tlsf\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_core_helpers_tlsf\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Query the pool alignment selected by the target word size."
+        behavior:
+            return: int
+            check:
+                actual00 :size_t C99Help_core_helpers_tlsf\Examples\usage\run()
+                if: (actual00 != (4)) && (actual00 != (8))
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.c"
+            line :int 217
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "ALIGN_SIZE_LOG2 is 3 on TLSF_64BIT and 2 otherwise, so the valid alignment is 8 or 4."
+            sha256 :[]char "1fced456e605054cacf1ec073d3b656d434efce3e6f9205de64f6d3453fd06b9"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.c"
+            line :int 950
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "tlsf_align_size returns ALIGN_SIZE."
+            sha256 :[]char "1fced456e605054cacf1ec073d3b656d434efce3e6f9205de64f6d3453fd06b9"
+        upstream000:
+            url :[]char "https://github.com/mattconte/tlsf"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/mattconte/tlsf/tar.gz/deff9ab509341f264addbd3c8ada533678591905"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.c"
+            line :int 950
+            kind :[]char "c_source"
+            symbol :[]char "tlsf_align_size"
+            sha256 :[]char "1fced456e605054cacf1ec073d3b656d434efce3e6f9205de64f6d3453fd06b9"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-950"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-950"

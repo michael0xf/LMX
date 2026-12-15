@@ -1,0 +1,83 @@
+# Bare read/write, @ and a free lookup share one activation-local Graph reference.
+# The pointer is used only while its owning call is live. Source objects keep their fields.
+@: Point (
+    int: y 0
+)
+@: First (
+    int: y 2
+)
+@: Second (
+    int: y 9
+)
+@: Third (
+    int: y 13
+)
+@: FreeReadArea (
+    return: int
+    free_read(
+        @: seen Point chosen
+        return: seen\y
+    )
+)
+@: AliasReadArea (
+    return: int
+    alias_read(
+        @: seen Point, \alias
+        return: seen\y
+    )
+)
+@: GivingArea (
+    int@: count
+    Point: value
+    return: Point
+    giving(
+        \count := \count + 1
+        return: value
+    )
+)
+@: RunArea (
+    Point: input
+    return: int
+    run(
+        @: chosen Point input
+        @@: alias Point 0
+        alias := @ chosen
+        \alias := Second
+        if: chosen\y != 9 || FreeReadArea\free_read() != 9 || AliasReadArea\alias_read() != 9
+            return: 81
+        int: calls 0
+        chosen := GivingArea\giving(@ calls; Third)
+        if: calls != 1 || chosen\y != 13 || FreeReadArea\free_read() != 13 || AliasReadArea\alias_read() != 13
+            return: 82
+        chosen := chosen
+        if: chosen\y != 13 || FreeReadArea\free_read() != 13 || AliasReadArea\alias_read() != 13
+            return: 83
+        if: First\y != 2 || Second\y != 9 || Third\y != 13
+            return: 84
+        return: 7
+    )
+)
+@: UninitializedArea (
+    return: int
+    uninitialized(
+        @: chosen Point
+        @@: alias Point 0
+        alias := @ chosen
+        \alias := Second
+        if: chosen\y != 9 || FreeReadArea\free_read() != 9 || AliasReadArea\alias_read() != 9
+            return: 85
+        return: 7
+    )
+)
+@: AllArea (
+    return: int
+    all(
+        int: result RunArea\run(First)
+        if: result != 7
+            return: result
+        return: UninitializedArea\uninitialized()
+    )
+)
+
+send: exit(exit_code: AllArea\all(); stdout: ""; stderr: "")
+return

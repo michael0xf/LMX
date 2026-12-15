@@ -1,0 +1,2 @@
+observed :size_t crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+matches :int (observed = expected)

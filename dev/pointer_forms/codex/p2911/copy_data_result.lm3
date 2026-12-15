@@ -1,0 +1,34 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Signature:
+    int: x 3
+    return: int
+Factory:
+    return: @
+    signature:
+        Observed\calls := Observed\calls + 1
+        return: @Signature
+    end: signature
+WithResult:
+    copy(Factory\signature())
+    get:
+        return: x
+    end: get
+Conflict:
+    int: x 7
+    copy(Factory\signature())
+    read:
+        Observed\seen := x
+    end: read
+Case:
+    inspect_result:
+        Observed\seen := length(WithResult) + 10
+    returned:
+        Observed\seen := WithResult\get()
+    supplied:
+        Observed\seen := WithResult\get(8)
+    inspect_conflict:
+        Observed\seen := length(Conflict) + 10
+    duplicate:
+        Conflict\read()

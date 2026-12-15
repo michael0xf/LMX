@@ -1,0 +1,2524 @@
+C99Native_archives_cmp:
+    component :[]char "archives:cmp"
+    Types:
+        lmx_archives_cmp_readonly_char_0e6c96ce46:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_archives_cmp_readonly_char_aa99056cad:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_archives_cmp_readonly_cmp_object_t_915827c87a:
+            source :[]char "const cmp_object_t *"
+            role :[]char "parameter"
+        lmx_archives_cmp_readonly_void_363916af90:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_3fede6602bf80f33:
+            symbol :[]char "cmp_init"
+            header :[]char "cmp.h"
+            signature :[]char "void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 137
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_08f8746b69de6589:
+            symbol :[]char "cmp_mp_version"
+            header :[]char "cmp.h"
+            signature :[]char "uint32_t cmp_mp_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 145
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_a349d6df85ff3434:
+            symbol :[]char "cmp_object_as_array"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 546
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3f4e9f8a777e8c8f:
+            symbol :[]char "cmp_object_as_bin"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 545
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_20e4b5ec0be71f3b:
+            symbol :[]char "cmp_object_as_bool"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 543
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b55fc75e15ec4e10:
+            symbol :[]char "cmp_object_as_char"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 531
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_f663c09d77551222:
+            symbol :[]char "cmp_object_as_double"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_double ( const cmp_object_t * obj , double * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 542
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_099616cade140962:
+            symbol :[]char "cmp_object_as_ext"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 548
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_6b360e7e2776082f:
+            symbol :[]char "cmp_object_as_float"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_float ( const cmp_object_t * obj , float * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 541
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d80f076aa2057ba9:
+            symbol :[]char "cmp_object_as_int"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 533
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_0fc31368ad0faa54:
+            symbol :[]char "cmp_object_as_long"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 534
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1b573a2e8fa7660f:
+            symbol :[]char "cmp_object_as_map"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 547
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d654b1afb8f02b91:
+            symbol :[]char "cmp_object_as_short"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 532
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_442eb744dfa1c7d2:
+            symbol :[]char "cmp_object_as_sinteger"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 535
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_fa39518565586329:
+            symbol :[]char "cmp_object_as_str"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 544
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3007fc834a02c3ff:
+            symbol :[]char "cmp_object_as_uchar"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 536
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_883053314cf11aa8:
+            symbol :[]char "cmp_object_as_uint"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 538
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_fdcd079d931ab1d3:
+            symbol :[]char "cmp_object_as_uinteger"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 540
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_6d6babbc95cdf40b:
+            symbol :[]char "cmp_object_as_ulong"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 539
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_6a6599d19c1ae86e:
+            symbol :[]char "cmp_object_as_ushort"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 537
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_91b77528e98c2eed:
+            symbol :[]char "cmp_object_is_array"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_array ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 527
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_f72b4aa6c9a1cfce:
+            symbol :[]char "cmp_object_is_bin"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_bin ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 526
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_00fbcc382aa185d3:
+            symbol :[]char "cmp_object_is_bool"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_bool ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 524
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_ad8d08967e7cc141:
+            symbol :[]char "cmp_object_is_char"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_char ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 511
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_56eefb40807336ef:
+            symbol :[]char "cmp_object_is_double"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_double ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 522
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_01aefe347850432f:
+            symbol :[]char "cmp_object_is_ext"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_ext ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 529
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_92faedb4bd201a55:
+            symbol :[]char "cmp_object_is_float"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_float ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 521
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_17b1de9630b7c7c5:
+            symbol :[]char "cmp_object_is_int"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_int ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 513
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_46221a274e9be8e1:
+            symbol :[]char "cmp_object_is_long"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_long ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 514
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_21d879cc75dcaa27:
+            symbol :[]char "cmp_object_is_map"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_map ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 528
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_6a53fb22002fd686:
+            symbol :[]char "cmp_object_is_nil"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_nil ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 523
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b1f5869b26b1c635:
+            symbol :[]char "cmp_object_is_short"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_short ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 512
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_41246de74ca34323:
+            symbol :[]char "cmp_object_is_sinteger"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_sinteger ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 515
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1ac5dff37f26a81e:
+            symbol :[]char "cmp_object_is_str"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_str ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 525
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_7bba487c44e95017:
+            symbol :[]char "cmp_object_is_uchar"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_uchar ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 516
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b0b69161659ae720:
+            symbol :[]char "cmp_object_is_uint"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_uint ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 518
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_a63029ee591e75fe:
+            symbol :[]char "cmp_object_is_uinteger"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_uinteger ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 520
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_ff0157105cb8d1d3:
+            symbol :[]char "cmp_object_is_ulong"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_ulong ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 519
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d1e4a15e0b84f446:
+            symbol :[]char "cmp_object_is_ushort"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_is_ushort ( const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 517
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_e546ee344773b4e7:
+            symbol :[]char "cmp_object_to_bin"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * data , uint32_t buf_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 551
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_052002edec359ef7:
+            symbol :[]char "cmp_object_to_str"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * data , uint32_t buf_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 550
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_22f8817c61e3d3ba:
+            symbol :[]char "cmp_read_array"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 312
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_7220f2a38690864d:
+            symbol :[]char "cmp_read_bin"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 309
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_84ad69c964891e61:
+            symbol :[]char "cmp_read_bin_size"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 306
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_84d40b2abdd0f6e5:
+            symbol :[]char "cmp_read_bool"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 288
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_83de7996539440de:
+            symbol :[]char "cmp_read_bool_as_u8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 294
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_10dc3be6cc15a17a:
+            symbol :[]char "cmp_read_char"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 247
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_cd203e526f8457d0:
+            symbol :[]char "cmp_read_decimal"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 281
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+                item1 :[]char "ifndef CMP_NO_FLOAT"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3d74fceccddab0d3:
+            symbol :[]char "cmp_read_double"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_double ( cmp_ctx_t * ctx , double * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 484
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+                item1 :[]char "ifndef CMP_NO_FLOAT"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_8a0537806914a32c:
+            symbol :[]char "cmp_read_ext"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 321
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2bb7e4a7d205b27a:
+            symbol :[]char "cmp_read_ext16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 501
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b59c60a9923f76a9:
+            symbol :[]char "cmp_read_ext16_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 500
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_129ac3d148b97f9c:
+            symbol :[]char "cmp_read_ext32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 503
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3cee855ee91387f2:
+            symbol :[]char "cmp_read_ext32_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 502
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_60f435cd58d7a79c:
+            symbol :[]char "cmp_read_ext8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 499
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_54b7c40f758854bd:
+            symbol :[]char "cmp_read_ext8_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 498
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_fef7bf9cb72772a6:
+            symbol :[]char "cmp_read_ext_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 318
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2926223a009f50f0:
+            symbol :[]char "cmp_read_fixext1"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 488
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_8f2b5e983bb08fc5:
+            symbol :[]char "cmp_read_fixext16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 496
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_a90b7bcad1e71f92:
+            symbol :[]char "cmp_read_fixext16_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 495
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d079766e66ff1e7e:
+            symbol :[]char "cmp_read_fixext1_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 487
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_7ba8c85e586a504e:
+            symbol :[]char "cmp_read_fixext2"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 490
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_849012147dd26c29:
+            symbol :[]char "cmp_read_fixext2_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 489
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_6b913f724dc83d07:
+            symbol :[]char "cmp_read_fixext4"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 492
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2e2daa0b1e32d56f:
+            symbol :[]char "cmp_read_fixext4_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 491
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_a53d847888eb325b:
+            symbol :[]char "cmp_read_fixext8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 494
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2e4ec09e597106dd:
+            symbol :[]char "cmp_read_fixext8_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 493
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_91e58b5bb6d7beff:
+            symbol :[]char "cmp_read_float"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_float ( cmp_ctx_t * ctx , float * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 483
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+                item1 :[]char "ifndef CMP_NO_FLOAT"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3514fd0c28e1008c:
+            symbol :[]char "cmp_read_int"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 253
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1b54c8c3fd10a8d6:
+            symbol :[]char "cmp_read_integer"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 259
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_66826444ede93677:
+            symbol :[]char "cmp_read_long"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 256
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2240241f04c0eaf3:
+            symbol :[]char "cmp_read_map"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 315
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_8f813f73ae5de48f:
+            symbol :[]char "cmp_read_nfix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 468
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3a911def11096667:
+            symbol :[]char "cmp_read_nil"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_nil ( cmp_ctx_t * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 285
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_a9b0ed096c10b257:
+            symbol :[]char "cmp_read_object"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 324
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_cec189b9f883e14b:
+            symbol :[]char "cmp_read_pfix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 467
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_27a175e70d4ebdf1:
+            symbol :[]char "cmp_read_s16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 472
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_cbc8f9742152c0c4:
+            symbol :[]char "cmp_read_s32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 473
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_0d3ffc3d55f93dea:
+            symbol :[]char "cmp_read_s64"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 474
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_0b04e0e93a8b6347:
+            symbol :[]char "cmp_read_s8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 471
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_9f5da3766fb9eceb:
+            symbol :[]char "cmp_read_sfix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 470
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d523b9e2044b9340:
+            symbol :[]char "cmp_read_short"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 250
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_504de11b9f9bc047:
+            symbol :[]char "cmp_read_str"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 303
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_9bb4d90b6f6703fd:
+            symbol :[]char "cmp_read_str_size"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 297
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1b61211407a14d2e:
+            symbol :[]char "cmp_read_u16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 478
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1445d21b573fe3c2:
+            symbol :[]char "cmp_read_u32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 479
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_f8486ef0446b8ffb:
+            symbol :[]char "cmp_read_u64"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 480
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_40373d7d56baa04c:
+            symbol :[]char "cmp_read_u8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 477
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_92e1efb8f0fc47e9:
+            symbol :[]char "cmp_read_uchar"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 262
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c857101430b93cef:
+            symbol :[]char "cmp_read_ufix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 476
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c2464ea62f5b12dc:
+            symbol :[]char "cmp_read_uint"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 268
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2392dc9b597689fa:
+            symbol :[]char "cmp_read_uinteger"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 274
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_ce937626b4f2408a:
+            symbol :[]char "cmp_read_ulong"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 271
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3565f87b8344c943:
+            symbol :[]char "cmp_read_ushort"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 265
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_5b63fc542c28038f:
+            symbol :[]char "cmp_skip_object"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 336
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_493d9dc6212d2306:
+            symbol :[]char "cmp_skip_object_flat"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 353
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_9526864fafb9fcc2:
+            symbol :[]char "cmp_skip_object_limit"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t limit ) __attribute__ ( ( deprecated ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 386
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_0db799b62e5aa7c1:
+            symbol :[]char "cmp_skip_object_no_limit"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 363
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_09dcba533d2ecf6b:
+            symbol :[]char "cmp_strerror"
+            header :[]char "cmp.h"
+            signature :[]char "const char * cmp_strerror ( cmp_ctx_t * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 148
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_char_aa99056cad"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_481dd9eb7c705fb6:
+            symbol :[]char "cmp_version"
+            header :[]char "cmp.h"
+            signature :[]char "uint32_t cmp_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 142
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_798f82f9d92ebb39:
+            symbol :[]char "cmp_write_array"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 221
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_aa08e38259e058c3:
+            symbol :[]char "cmp_write_array16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 439
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c7c04a6f37dcd583:
+            symbol :[]char "cmp_write_array32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 440
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_f7319ee4b9eb8076:
+            symbol :[]char "cmp_write_bin"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 212
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_cd257871b9acd186:
+            symbol :[]char "cmp_write_bin16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 434
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d69dafc0201525dd:
+            symbol :[]char "cmp_write_bin16_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 433
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_cab43d4d75b94f6b:
+            symbol :[]char "cmp_write_bin32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 436
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_529e6dbe75ce9b71:
+            symbol :[]char "cmp_write_bin32_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 435
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_ddb1239a2dd62fc1:
+            symbol :[]char "cmp_write_bin8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 432
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c450b79a4cd29f78:
+            symbol :[]char "cmp_write_bin8_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 431
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_47d19190a37e840b:
+            symbol :[]char "cmp_write_bin_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 218
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b784a2e284b05fc3:
+            symbol :[]char "cmp_write_bool"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 174
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_28824b8a4487b1d1:
+            symbol :[]char "cmp_write_decimal"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 161
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+                item1 :[]char "ifndef CMP_NO_FLOAT"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_bcd5e61b1a8445df:
+            symbol :[]char "cmp_write_double"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_double ( cmp_ctx_t * ctx , double d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 419
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+                item1 :[]char "ifndef CMP_NO_FLOAT"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3831e1bf4c984107:
+            symbol :[]char "cmp_write_ext"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 227
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_7e9e698e49a5f143:
+            symbol :[]char "cmp_write_ext16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 461
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c06d5d9cbbb366bf:
+            symbol :[]char "cmp_write_ext16_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 460
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_616527daebee7c3d:
+            symbol :[]char "cmp_write_ext32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 464
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b0ab43f7200f8dfb:
+            symbol :[]char "cmp_write_ext32_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 463
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_6bae142263d72eed:
+            symbol :[]char "cmp_write_ext8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 458
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2e618ed425a6381b:
+            symbol :[]char "cmp_write_ext8_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 457
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_abf4f14fe8d5eb9b:
+            symbol :[]char "cmp_write_ext_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 234
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_a983a6e7bdc377da:
+            symbol :[]char "cmp_write_false"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_false ( cmp_ctx_t * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 171
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_5591b46df7cfe23f:
+            symbol :[]char "cmp_write_fixarray"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 438
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_8a2bfaef832b60d8:
+            symbol :[]char "cmp_write_fixext1"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 447
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b1b62887f7b19663:
+            symbol :[]char "cmp_write_fixext16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 455
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b4e503628c013b0a:
+            symbol :[]char "cmp_write_fixext16_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 454
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_ba41197947096747:
+            symbol :[]char "cmp_write_fixext1_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 446
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2a800ce247d9cbdc:
+            symbol :[]char "cmp_write_fixext2"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 449
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_7af59ec3d236ee05:
+            symbol :[]char "cmp_write_fixext2_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 448
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_bbaa73d8af176a04:
+            symbol :[]char "cmp_write_fixext4"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 451
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_f799e18d25c89f2f:
+            symbol :[]char "cmp_write_fixext4_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 450
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d4609ac2e34c47af:
+            symbol :[]char "cmp_write_fixext8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 453
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_void_363916af90"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1a28b87a4ad856e7:
+            symbol :[]char "cmp_write_fixext8_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 452
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_36a44cbd4e0e9502:
+            symbol :[]char "cmp_write_fixmap"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 442
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_4d65966295a18e77:
+            symbol :[]char "cmp_write_fixstr"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 423
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_char_0e6c96ce46"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_cee901a9b04e0b15:
+            symbol :[]char "cmp_write_fixstr_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 422
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_03a5dad719bd7c3b:
+            symbol :[]char "cmp_write_float"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_float ( cmp_ctx_t * ctx , float f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 418
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+                item1 :[]char "ifndef CMP_NO_FLOAT"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c92bc0c0b3b53402:
+            symbol :[]char "cmp_write_integer"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_587d1535266d2638:
+            symbol :[]char "cmp_write_map"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 224
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_24493c349a6ed228:
+            symbol :[]char "cmp_write_map16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 443
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_dd7be8ae41042fa6:
+            symbol :[]char "cmp_write_map32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 444
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d96adb997b6fc456:
+            symbol :[]char "cmp_write_nfix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 403
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_8a6b8dfd0594c33f:
+            symbol :[]char "cmp_write_nil"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_nil ( cmp_ctx_t * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 165
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d9ddecef8467c90d:
+            symbol :[]char "cmp_write_object"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 237
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_48b11c380099c404:
+            symbol :[]char "cmp_write_object_v4"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 244
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_cmp_object_t_915827c87a"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_eedd40dad7a83583:
+            symbol :[]char "cmp_write_pfix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 402
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1fbec8cea52790c4:
+            symbol :[]char "cmp_write_s16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 407
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_25953c1b0b0d750b:
+            symbol :[]char "cmp_write_s32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 408
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3d24718fc35f3030:
+            symbol :[]char "cmp_write_s64"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 409
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_50867ca57f36e0f1:
+            symbol :[]char "cmp_write_s8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 406
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c8ff0112bfdd724f:
+            symbol :[]char "cmp_write_sfix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 405
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_d98cbbd83f8b4c6f:
+            symbol :[]char "cmp_write_str"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 186
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_char_0e6c96ce46"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_82f40d3ba4b38e2a:
+            symbol :[]char "cmp_write_str16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 427
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_char_0e6c96ce46"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_9345929c8d49aee0:
+            symbol :[]char "cmp_write_str16_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 426
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_3313000eb1c39f14:
+            symbol :[]char "cmp_write_str32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 429
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_char_0e6c96ce46"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_9b05a96305eddb4b:
+            symbol :[]char "cmp_write_str32_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 428
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_c63e11c28651fd46:
+            symbol :[]char "cmp_write_str8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 425
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_char_0e6c96ce46"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_8096cbc1ca38e988:
+            symbol :[]char "cmp_write_str8_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 424
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_43010949c1792447:
+            symbol :[]char "cmp_write_str_marker"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 200
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_1eeba44b5b193d99:
+            symbol :[]char "cmp_write_str_marker_v4"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 209
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_49aca786596f7d3c:
+            symbol :[]char "cmp_write_str_v4"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 194
+            Aliases:
+                item0 :[]char "lmx_archives_cmp_readonly_char_0e6c96ce46"
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_b8a09e70b3398efd:
+            symbol :[]char "cmp_write_true"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_true ( cmp_ctx_t * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 168
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_58d3858325613e12:
+            symbol :[]char "cmp_write_u16"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 413
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_21fdd4ba2f3b4552:
+            symbol :[]char "cmp_write_u32"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 414
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_043abc8fada47c4b:
+            symbol :[]char "cmp_write_u64"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 415
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_cb8543a1759378ee:
+            symbol :[]char "cmp_write_u8"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 412
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_ddda511c45fb181c:
+            symbol :[]char "cmp_write_u8_as_bool"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 180
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_2ac5310d4e9e3df0:
+            symbol :[]char "cmp_write_ufix"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 411
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"
+        capi_5ad8b72c153de5cf:
+            symbol :[]char "cmp_write_uinteger"
+            header :[]char "cmp.h"
+            signature :[]char "bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmp/cmp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 154
+            Conditions:
+                item0 :[]char "ifndef CMP_H_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::cmp"

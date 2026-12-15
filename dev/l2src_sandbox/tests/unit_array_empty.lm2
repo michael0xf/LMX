@@ -1,0 +1,27 @@
+independent:
+    const:
+        immutable:
+            (): E
+                []: int fixed 0
+            end: E
+        end: immutable
+    end: const
+end: independent
+
+Holder:
+    []: int xs 0
+    []: char bytes 0
+end: Holder
+
+fn: local () int
+    []: int values 0
+    []: char chars 0
+    return: 0
+end: local
+
+R: merge: E Holder
+if: local() != 0
+    sendMessage: exit(exit_code: 81; stdout: ""; stderr: "")
+    return
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

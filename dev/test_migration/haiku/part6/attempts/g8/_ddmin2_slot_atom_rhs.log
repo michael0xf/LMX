@@ -1,0 +1,8 @@
+base: run answered 3
+phase1 delete 20 'shared\\Observed\\seen := seen' -> run answered 3
+phase1 delete 19 'shared\\Observed\\calls := node\\calls' -> run answered 3
+phase1 delete 15 'seen := Holder\\Slots[0]\\value' -> run answered 3
+phase1 delete 14 'Holder\\Slots[0] := merge(Holder\\Choices[rhs()])' -> PASS
+phase1 delete 12 'node\\calls := node\\calls + 1' -> run answered 3
+phase1 delete 11 'node\\Holder[0] := node\\Holder\\C' -> run answered 3
+phase1 DONE

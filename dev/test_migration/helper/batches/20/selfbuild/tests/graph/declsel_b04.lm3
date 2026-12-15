@@ -1,0 +1,23 @@
+# Witness: two formals under one modifier in a signature are two formals (оба формала под одним const —
+# прежняя сигнатура g((const (int a 1) (int b 2))); дерево .expected: const с двумя строками).
+# Исправлено по -62: int: b 2 внутри const:.
+@: Observed (
+    int: seen 0
+)
+@: GArea (
+    const:
+        int: a 1
+        int: b 2
+    end: const
+    return: int
+    g(
+        return: a * 10 + b
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := GArea\g(3; 4)
+    )
+)
+MainArea\main()

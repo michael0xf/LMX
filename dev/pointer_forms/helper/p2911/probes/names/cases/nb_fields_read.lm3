@@ -1,0 +1,24 @@
+# NB (names-keys B), reads only: S\x and S\`x` over the two built fields (one key after the collapse).
+# Which statement refuses first -- the graph shows the order; the run's answer pins the first refusal.
+(
+    Observed:
+        int: bare 0
+        int: exact 0
+)
+sub: main () (
+    S:
+        int: x 11
+        int: `x` 22
+    int: bare 0
+    int: exact 0
+)
+    data\bare := S\x
+    data\exact := S\`x`
+main()
+int: bare main\data\bare
+int: exact main\data\exact
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\bare := bare
+    shared\Observed\exact := exact
+observe()

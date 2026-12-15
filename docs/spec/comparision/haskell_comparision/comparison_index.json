@@ -1,0 +1,2377 @@
+{
+  "edition": "2026-12-13",
+  "source_module": "haskell_comparision/Analogies.hs",
+  "source_module_sha256": "000fefaf6e094eb4901fbad0180e53f4dfd904dca339b86670f935bbfdcb958b",
+  "scope": "24 independently published Haskell modules, two complete LMX forms, explicit shared GraphCopy dependency and external fixtures. Analogies.hs remains a legacy guide runner.",
+  "coverage_unit": "One complete observable contract or an explicitly bounded graph-mechanism analogy. Source coverage is not runtime verification.",
+  "status_definitions": {
+    "complete_pair": "Both complete listings cover the bounded common contract; execution status remains separate.",
+    "related_analogy": "A real Haskell implementation is supplied, but a documented graph/representation/runtime mechanism is modeled explicitly. No size winner is inferred.",
+    "lmx_only": "No Haskell code; no current rows have this status."
+  },
+  "extraction_policy": "Each foreign_code is the exact complete independent source/haskell/<ID>.hs module. Custom GraphCopy dependency is explicit for both callers; validation/Main.hs is external harness.",
+  "measurement_policy": "Full-source metrics were refreshed from the current LMX sources on 2026-12-13; all declarations and Throws are included. Historical execution receipts remain unchanged.",
+  "summary": {
+    "complete_pair": 9,
+    "related_analogy": 15
+  },
+  "runtime_execution": {
+    "haskell": "NOT_RUN",
+    "lmx": "NOT_RUN",
+    "reason": "No GHC or LMX runtime is available in the preparation environment. Static source consistency has its own receipt."
+  },
+  "full_module": {
+    "source": "haskell_comparision/Analogies.hs",
+    "sha256": "000fefaf6e094eb4901fbad0180e53f4dfd904dca339b86670f935bbfdcb958b",
+    "metrics": {
+      "bytes_utf8": 10521,
+      "characters": 10521,
+      "non_whitespace_characters": 8465,
+      "nonempty_lines": 247,
+      "physical_lines": 281
+    },
+    "dependencies": [
+      "base >=4.18 && <5",
+      "array",
+      "monad-loops ==0.4.3"
+    ],
+    "build_descriptor": "haskell_comparision/lmx-examples.cabal",
+    "scope": "Preserved legacy guide runner, including extra examples outside the 24 current comparison modules. Its historical metric is not the current group sum."
+  },
+  "entries": [
+    {
+      "id": "H01",
+      "title": "Replace and invoke a first-class callable",
+      "status": "complete_pair",
+      "foreign_code": "module H01 where\n\nimport Data.IORef (newIORef, readIORef, writeIORef)\n\nexample :: IO Int\nexample = do\n  chosen <- newIORef ((*2) :: Int -> Int)\n  firstOperation <- readIORef chosen\n  let first = firstOperation 7\n  writeIORef chosen (+1)\n  secondOperation <- readIORef chosen\n  pure (first * 100 + secondOperation 7)\n",
+      "source_symbols": [
+        "H01 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Обе записи содержат настоящую изменяемую ячейку с функцией. В Haskell это IORef из base; первая функция удваивает, вторая прибавляет единицу. Конкретный ABI callable LMX в предмет сравнения не входит.",
+      "lmx_source": "haskell_comparision/source/lmx/H01.lm3",
+      "lmx_source_sha256": "ccd2c2738b9c1eeb6a9197d7f9a28b14993d6062ca0df49687a7f8c6512154bb",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "foreign_entry": "example",
+      "foreign_expected": 1408,
+      "output_normalization": null,
+      "imports": [
+        "import Data.IORef (newIORef, readIORef, writeIORef)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "foreign_listing_metrics": {
+        "bytes_utf8": 316,
+        "characters": 316,
+        "non_whitespace_characters": 256,
+        "nonempty_lines": 10,
+        "physical_lines": 12
+      },
+      "foreign_listing_sha256": "7e1874922576fdd675f8c89d3e34db03cb4fc680043f3a7ac38ccf5ffcb466c2",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Arithmetic:\n    value :int\n    return: int\n    twice:\n        return: value * 2\n    plusOne:\n        return: value + 1\n\nApplyProbe:\n    return: int\n    run:\n        chosen :@ @(Arithmetic\\twice)\n        first :int chosen(7)\n        chosen := @(Arithmetic\\plusOne)\n        return: first * 100 + chosen(7)\n",
+          "source_file": "haskell_comparision/source/lmx/H01.lm3",
+          "contract_id": "root/H01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 197,
+            "characters_with_whitespace": 304,
+            "nonblank_lines": 14,
+            "utf8_bytes": 304,
+            "sha256": "ccd2c2738b9c1eeb6a9197d7f9a28b14993d6062ca0df49687a7f8c6512154bb"
+          },
+          "source_sha256": "5bfd5f78fb4c97a3ce421f32a2cd008572b3d9012ac752cbdbaf0e16d46dc290",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Arithmetic:\n    value :int\n    return: int\n    twice:\n        return: value * 2\n    plusOne:\n        return: value + 1\n\nApplyProbe:\n    return: int\n    run:\n        chosen :@ @(Arithmetic\\twice)\n        first :int chosen(7)\n        chosen := @(Arithmetic\\plusOne)\n        return: first * 100 + chosen(7)\n",
+          "source_file": "haskell_comparision/source/lmx/H01.lm3",
+          "contract_id": "root/H01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 197,
+            "characters_with_whitespace": 304,
+            "nonblank_lines": 14,
+            "utf8_bytes": 304,
+            "sha256": "ccd2c2738b9c1eeb6a9197d7f9a28b14993d6062ca0df49687a7f8c6512154bb"
+          },
+          "source_sha256": "5bfd5f78fb4c97a3ce421f32a2cd008572b3d9012ac752cbdbaf0e16d46dc290",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/H01.lm3",
+        "functional": "haskell_comparision/source/lmx/H01.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Сценарий наблюдает две записи и два чтения одной callable-ячейки. Эти эффекты обязательны в обоих стилях; прямой вызов выбранной функции уже является минимальной композицией.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/H01_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Сохранить callable, вызвать его с 7, заменить в той же ячейке и снова вызвать с 7. Наблюдение: 1408.",
+      "foreign_source": "haskell_comparision/source/haskell/H01.hs",
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H01.hs"
+      ],
+      "foreign_measurement_code": "module H01 where\n\nimport Data.IORef (newIORef, readIORef, writeIORef)\n\nexample :: IO Int\nexample = do\n  chosen <- newIORef ((*2) :: Int -> Int)\n  firstOperation <- readIORef chosen\n  let first = firstOperation 7\n  writeIORef chosen (+1)\n  secondOperation <- readIORef chosen\n  pure (first * 100 + secondOperation 7)\n",
+      "foreign_full_metrics": {
+        "characters": 256,
+        "characters_with_whitespace": 316,
+        "nonblank_lines": 10,
+        "utf8_bytes": 316,
+        "sha256": "7e1874922576fdd675f8c89d3e34db03cb4fc680043f3a7ac38ccf5ffcb466c2"
+      }
+    },
+    {
+      "id": "H02",
+      "title": "Named signature positions versus candidate names",
+      "status": "related_analogy",
+      "foreign_code": "module H02 where\n\ndata Arguments = Arguments { a :: Int, b :: Int }\n\nencode :: Int -> Int -> Int\nencode bValue aValue = bValue * 10 + aValue\n\nbySignatureNames, byCandidateNames :: Arguments -> Int\nbySignatureNames args = encode (a args) (b args)\nbyCandidateNames args = encode (b args) (a args)\n\nexample :: Int\nexample = let args = Arguments { a = 2, b = 7 }\n          in bySignatureNames args * 100 + byCandidateNames args\n",
+      "source_symbols": [
+        "H02 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Haskell-код действительно вычисляет 27 и 72: два адаптера берут поля Arguments в разном порядке. Именованное связывание и проверка допуска LMX здесь представлены явно написанными адаптерами; это не встроенный Haskell-механизм именованных фактических аргументов. Поэтому числового рейтинга этой строки нет.",
+      "lmx_source": "haskell_comparision/source/lmx/H02.lm3",
+      "lmx_source_sha256": "77975625003951daff4cd27c22a9d410deb04922b51a1f9f349670450b056459",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "uploaded_lmx_source_sha256": "0fada75d76e77e680f44a2210628c5a6c6830901f1499ebc6609de5e719e2d1d",
+      "lmx_runtime_execution": "NOT_RUN",
+      "source_revision": "Canonical operation integration; source fingerprint only, no new parser/runtime receipt.",
+      "lmx_variants": {
+        "procedural": {
+          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        int:\n            first := selected(a := 2, b := 7)\n            second := Candidate\\encode(a := 2, b := 7)\n        return: first * 100 + second\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/H02.lm3",
+          "contract_id": "root/H02",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 239,
+            "characters_with_whitespace": 367,
+            "nonblank_lines": 14,
+            "utf8_bytes": 367,
+            "sha256": "d96994e5f8bff0b2835aec86629ecb8d86c5487c816c7865f66c161423279ebd"
+          },
+          "source_sha256": "50f12bb6286f01b8340cf4dfd1b14a345be15a1a9eb01e5f210fe2087ec93c3e",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "PairOperation :: (int: a b; return: int)\n\nCandidate:\n    int: b a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        selected :@PairOperation @(Candidate\\encode)\n        return: selected(a := 2, b := 7) * 100 + Candidate\\encode(a := 2, b := 7)\n",
+          "source_file": "haskell_comparision/source/lmx/H02.lm3",
+          "contract_id": "root/H02",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 209,
+            "characters_with_whitespace": 298,
+            "nonblank_lines": 11,
+            "utf8_bytes": 298,
+            "sha256": "77975625003951daff4cd27c22a9d410deb04922b51a1f9f349670450b056459"
+          },
+          "source_sha256": "3e8c182b7833552e26e01b894e2e408f5a4744bde3f411c10502d73a1ad8049d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/H02.lm3",
+        "functional": "haskell_comparision/source/lmx/H02.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант сохраняет результаты двух вызовов явно; функциональный объединяет их арифметическим выражением. Позиционное принятие сигнатуры и именованные аргументы проверяются одинаково.",
+      "lmx_style_comparison": "haskell_comparision/H02_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Различить порядок позиций сигнатуры a,b и собственные имена кандидата b,a. Упаковка двух вызовов: 2772.",
+      "foreign_source": "haskell_comparision/source/haskell/H02.hs",
+      "foreign_entry": "example",
+      "foreign_expected": 2772,
+      "foreign_listing_sha256": "4ea9ead4b5afbcdc86961a4fab5966f3de3fdbaaeb416c33305654cfd9634f4c",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 424,
+        "characters": 424,
+        "non_whitespace_characters": 332,
+        "nonempty_lines": 10,
+        "physical_lines": 14
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H02.hs"
+      ],
+      "foreign_measurement_code": "module H02 where\n\ndata Arguments = Arguments { a :: Int, b :: Int }\n\nencode :: Int -> Int -> Int\nencode bValue aValue = bValue * 10 + aValue\n\nbySignatureNames, byCandidateNames :: Arguments -> Int\nbySignatureNames args = encode (a args) (b args)\nbyCandidateNames args = encode (b args) (a args)\n\nexample :: Int\nexample = let args = Arguments { a = 2, b = 7 }\n          in bySignatureNames args * 100 + byCandidateNames args\n",
+      "foreign_full_metrics": {
+        "characters": 332,
+        "characters_with_whitespace": 424,
+        "nonblank_lines": 10,
+        "utf8_bytes": 424,
+        "sha256": "4ea9ead4b5afbcdc86961a4fab5966f3de3fdbaaeb416c33305654cfd9634f4c"
+      }
+    },
+    {
+      "id": "H03",
+      "title": "Independent bound prefixes and residual callable admission",
+      "status": "complete_pair",
+      "foreign_code": "module H03 where\n\nadd :: Int -> Int -> Int\nadd first second = first + second\n\nexample :: (Int, Int, Int)\nexample = let add5 = add 5\n              add100 = add 100\n          in (add5 1, add100 1, add5 1)\n",
+      "source_symbols": [
+        "H03 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Haskell использует обычное частичное применение. Для сравнения результата тройка (a,b,c) упаковывается как a*1000000+b*1000+c, то есть 6101006. В LMX сохранённый actual не становится свободным остаточным параметром; Haskell не предоставляет одноимённого фактического аргумента для его переопределения. Отдельная диагностика допуска не объявлена одинаковой.",
+      "lmx_source": "haskell_comparision/source/lmx/H03.lm3",
+      "lmx_source_sha256": "ce8259c6524ebf043c9a92f01c20131d2e1a6d1bddebd562ee25d3df5c91820e",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        6,
+        101,
+        6
+      ],
+      "output_normalization": {
+        "from": "Haskell triple (first,second,again)",
+        "to": "LMX packed int",
+        "expression": "first * 1000000 + second * 1000 + again",
+        "normalized_expected": 6101006,
+        "changes_effects": false
+      },
+      "imports": [],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "foreign_listing_metrics": {
+        "bytes_utf8": 203,
+        "characters": 203,
+        "non_whitespace_characters": 137,
+        "nonempty_lines": 7,
+        "physical_lines": 9
+      },
+      "foreign_listing_sha256": "aa35945a80c0442c4a8234e553a6258e21ac9da9a259fd76efee4656065797a4",
+      "lmx_variants": {
+        "procedural": {
+          "code": "CapturePrototype:\n    saved :int 0\n    operation :@ 0\n    inputs:\n        second :int\n        return: int\n        apply:\n            owner :@ parent()\n            return: owner\\operation(owner\\saved second)\n\nCurry:\n    binary :@\n    first :int\n    return: @\n    capture:\n        instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))\n        return: @(instance\\inputs\\apply)\n\nAddition:\n    int: first second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        @:\n            add5 := Curry\\capture(@(Addition\\add), 5)\n            add100 := Curry\\capture(@(Addition\\add), 100)\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/H03.lm3",
+          "contract_id": "root/H03",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 493,
+            "characters_with_whitespace": 739,
+            "nonblank_lines": 29,
+            "utf8_bytes": 739,
+            "sha256": "c032f1e884985a56a8073b9a3b8ddfb04b5c30639f4c5c5f330a2f20dcca652e"
+          },
+          "source_sha256": "90395e1f1772f03d0a911f24539b525b82ebf7bf214ea66b0884aa13611d866b",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Addition:\n    int: first second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        @:\n            add5 := partial(@(Addition\\add), (5))\n            add100 := partial(@(Addition\\add), (100))\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "source_file": "haskell_comparision/source/lmx/H03.lm3",
+          "contract_id": "root/H03",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 246,
+            "characters_with_whitespace": 370,
+            "nonblank_lines": 14,
+            "utf8_bytes": 370,
+            "sha256": "ce8259c6524ebf043c9a92f01c20131d2e1a6d1bddebd562ee25d3df5c91820e"
+          },
+          "source_sha256": "1c468807cf8965e318d252245e51856e7c2fb876b650488e78bf9ec5c71d7952",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/H03.lm3",
+        "functional": "haskell_comparision/source/lmx/H03.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант целиком показывает отдельные копии окружения и прямой вызов. Функциональный использует общий partial; сохранённый вход не становится доступным именованным аргументом остаточной функции.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/H03_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Независимые частичные применения 5 и 100; последовательность результатов 6,101,6.",
+      "foreign_source": "haskell_comparision/source/haskell/H03.hs",
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H03.hs"
+      ],
+      "foreign_measurement_code": "module H03 where\n\nadd :: Int -> Int -> Int\nadd first second = first + second\n\nexample :: (Int, Int, Int)\nexample = let add5 = add 5\n              add100 = add 100\n          in (add5 1, add100 1, add5 1)\n",
+      "foreign_full_metrics": {
+        "characters": 137,
+        "characters_with_whitespace": 203,
+        "nonblank_lines": 7,
+        "utf8_bytes": 203,
+        "sha256": "aa35945a80c0442c4a8234e553a6258e21ac9da9a259fd76efee4656065797a4"
+      }
+    },
+    {
+      "id": "H04",
+      "title": "Overrideable copied default",
+      "status": "complete_pair",
+      "foreign_code": "module H04 where\n\naddWithDefault :: Int -> Maybe Int -> Int\naddWithDefault x supplied = x + maybe 5 id supplied\n\nexample :: [Int]\nexample = map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing]\n",
+      "source_symbols": [
+        "H04 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Maybe отличает отсутствие переопределения от значения 0. Четыре вызова включены в обе реализации. Список упаковывается как a*1000000+b*10000+c*100+d, результат 6260106. В отличие от прежнего обрывка после объявления функции, показанный Haskell-модуль самодостаточен.",
+      "lmx_source": "haskell_comparision/source/lmx/H04.lm3",
+      "lmx_source_sha256": "3d0e8533a842572dde9af5ea072f0e9e55ce582fc7641c915599140e4f030820",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        6,
+        26,
+        1,
+        6
+      ],
+      "output_normalization": {
+        "from": "Haskell list [a,b,c,d]",
+        "to": "LMX packed int",
+        "expression": "a * 1000000 + b * 10000 + c * 100 + d",
+        "normalized_expected": 6260106,
+        "changes_effects": false
+      },
+      "imports": [],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "foreign_listing_metrics": {
+        "bytes_utf8": 199,
+        "characters": 199,
+        "non_whitespace_characters": 162,
+        "nonempty_lines": 5,
+        "physical_lines": 7
+      },
+      "foreign_listing_sha256": "d8f5833a04aede8126694a83a9c9ac71b46baf031080fdb3605d828da804c447",
+      "fixture_expression_source": {
+        "first_line": 242,
+        "last_line": 242,
+        "text": "    (map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing])"
+      },
+      "listing_kind": "exact declaration plus expression fragment; run in the existing full module",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Addition:\n    int: x y\n    return: int\n    add:\n        return: x + y\n\nDefaultProbe:\n    return: int\n    run:\n        y :int 100\n        @:\n            fiveContext := (merge(@Addition, (y :int 5)))\n            add5 := fiveContext\\add\n        int:\n            first := add5(1)\n            second := add5(1, y := 25)\n            third := add5(1, y := 0)\n            fourth := add5(1)\n        return: first * 1000000 + second * 10000 + third * 100 + fourth\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/H04.lm3",
+          "contract_id": "root/H04",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 260,
+            "characters_with_whitespace": 454,
+            "nonblank_lines": 18,
+            "utf8_bytes": 454,
+            "sha256": "f9e618570f50b3588c1949c323a7047345dd77d900aeaae722dae53a23705407"
+          },
+          "source_sha256": "c5ac9be9552250383c216115575aa54a3f893bb04747c2fdbf936f3489e1c484",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Addition:\n    int: x y\n    return: int\n    add:\n        return: x + y\n\nDefaultProbe:\n    return: int\n    run:\n        y :int 100\n        @:\n            fiveContext := (merge(@Addition, (y :int 5)))\n            add5 := fiveContext\\add\n        return: add5(1) * 1000000 + add5(1, y := 25) * 10000 + add5(1, y := 0) * 100 + add5(1)\n",
+          "source_file": "haskell_comparision/source/lmx/H04.lm3",
+          "contract_id": "root/H04",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 204,
+            "characters_with_whitespace": 329,
+            "nonblank_lines": 13,
+            "utf8_bytes": 329,
+            "sha256": "3d0e8533a842572dde9af5ea072f0e9e55ce582fc7641c915599140e4f030820"
+          },
+          "source_sha256": "7162a5812d3caacde38cd347f01516d227da2fdf2dc762fc19d37f1ef00e1f5b",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/H04.lm3",
+        "functional": "haskell_comparision/source/lmx/H04.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант сохраняет четыре наблюдения по шагам; функциональный непосредственно компонует их. Оба проверяют отсутствующий аргумент, явные 25 и 0 и повторное значение по умолчанию.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/H04_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Отсутствующий default, явные 25 и 0, затем снова отсутствующий default: 6,26,1,6.",
+      "foreign_source": "haskell_comparision/source/haskell/H04.hs",
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H04.hs"
+      ],
+      "foreign_measurement_code": "module H04 where\n\naddWithDefault :: Int -> Maybe Int -> Int\naddWithDefault x supplied = x + maybe 5 id supplied\n\nexample :: [Int]\nexample = map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing]\n",
+      "foreign_full_metrics": {
+        "characters": 162,
+        "characters_with_whitespace": 199,
+        "nonblank_lines": 5,
+        "utf8_bytes": 199,
+        "sha256": "d8f5833a04aede8126694a83a9c9ac71b46baf031080fdb3605d828da804c447"
+      }
+    },
+    {
+      "id": "H05",
+      "title": "Dynamic and lexical binding after a graph copy",
+      "status": "related_analogy",
+      "foreign_code": "module H05 where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef)\n\naddIn :: IORef Int -> Int -> IO Int\naddIn environment x = (+x) <$> readIORef environment\n\nexample :: IO (Int, Int, Int)\nexample = do\n  source <- newIORef 5\n  copied <- readIORef source >>= newIORef\n  writeIORef source 8\n  caller <- newIORef 25\n  dynamic <- addIn caller 1\n  lexical <- addIn copied 1\n  sourceAfter <- readIORef source\n  pure (dynamic, lexical, sourceAfter)\n",
+      "source_symbols": [
+        "H05 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь context\\int\\y читает поле именно выбранной копии. Модификатор dynamic сохраняется в пути графа.",
+      "lmx_source": "haskell_comparision/source/lmx/H05.lm3",
+      "lmx_source_sha256": "b65cdbafe66993dac03c6979baf88aa488821ecaf7b7894fe84ca3ae0708178b",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Source:\n    context: y :int 5\n    methods:\n        x :int\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            owner :@ parent()\n            return: x + owner\\context\\y\n\nBindingProbe:\n    return: int\n    run:\n        copied :@ (merge(@Source, ()))\n        Source\\context\\y := 8\n        int:\n            y := 25\n            a := copied\\methods\\contextual(1)\n            b := copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/H05.lm3",
+          "contract_id": "root/H05",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 267,
+            "characters_with_whitespace": 470,
+            "nonblank_lines": 20,
+            "utf8_bytes": 470,
+            "sha256": "b41d532253ca418bc7f45347d6934676996e033fc03d5099ff4815a948f20f34"
+          },
+          "source_sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Source:\n    context: y :int 5\n    methods:\n        x :int\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            owner :@ parent()\n            return: x + owner\\context\\y\n\nBindingProbe:\n    return: int\n    run:\n        copied :@ (merge(@Source, ()))\n        Source\\context\\y := 8\n        y :int 25\n        return: copied\\methods\\contextual(1) * 100 + copied\\methods\\lexical(1)\n",
+          "source_file": "haskell_comparision/source/lmx/H05.lm3",
+          "contract_id": "root/H05",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 257,
+            "characters_with_whitespace": 417,
+            "nonblank_lines": 17,
+            "utf8_bytes": 417,
+            "sha256": "b65cdbafe66993dac03c6979baf88aa488821ecaf7b7894fe84ca3ae0708178b"
+          },
+          "source_sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/H05.lm3",
+        "functional": "haskell_comparision/source/lmx/H05.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Копирование графа и последующая запись в источник обязательны. Процедурный вариант сохраняет два чтения; функциональный объединяет их выражением, сохраняя динамический и лексический пути.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/H05_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Скопировать исходное значение 5, изменить источник на 8, затем прочитать динамическое окружение 25 и лексическую копию 5 с аргументом 1: 26 и 6.",
+      "foreign_source": "haskell_comparision/source/haskell/H05.hs",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        26,
+        6,
+        8
+      ],
+      "foreign_listing_sha256": "efa2740820fbeb935035a890ec140926fa074523856bd7ba536e9a4a5c821071",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 451,
+        "characters": 451,
+        "non_whitespace_characters": 362,
+        "nonempty_lines": 14,
+        "physical_lines": 17
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (IORef, newIORef, readIORef, writeIORef)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H05.hs"
+      ],
+      "foreign_measurement_code": "module H05 where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef)\n\naddIn :: IORef Int -> Int -> IO Int\naddIn environment x = (+x) <$> readIORef environment\n\nexample :: IO (Int, Int, Int)\nexample = do\n  source <- newIORef 5\n  copied <- readIORef source >>= newIORef\n  writeIORef source 8\n  caller <- newIORef 25\n  dynamic <- addIn caller 1\n  lexical <- addIn copied 1\n  sourceAfter <- readIORef source\n  pure (dynamic, lexical, sourceAfter)\n",
+      "foreign_full_metrics": {
+        "characters": 362,
+        "characters_with_whitespace": 451,
+        "nonblank_lines": 14,
+        "utf8_bytes": 451,
+        "sha256": "efa2740820fbeb935035a890ec140926fa074523856bd7ba536e9a4a5c821071"
+      }
+    },
+    {
+      "id": "H06",
+      "title": "Order of two composed computations",
+      "status": "complete_pair",
+      "foreign_code": "module H06 where\n\nexample :: (Int, Int)\nexample = (((+1) . (*2)) 4, ((*2) . (+1)) 4)\n",
+      "source_symbols": [
+        "H06 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Оператор композиции Haskell задаёт те же две арифметические цепочки. Пара (a,b) нормализуется в LMX-упаковку a*100+b=910. Отдельный эффектный сценарий со счётчиками из старого Analogies.hs не подставляется вместо этого чистого договора.",
+      "lmx_source": "haskell_comparision/source/lmx/H06.lm3",
+      "lmx_source_sha256": "191586e92f6909db62a1847bda15c6395968f7de6a62259ccfb3f171abed23af",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        9,
+        10
+      ],
+      "output_normalization": {
+        "from": "Haskell pair (a,b)",
+        "to": "LMX packed int",
+        "expression": "a * 100 + b",
+        "normalized_expected": 910,
+        "changes_effects": false
+      },
+      "imports": [],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "foreign_listing_metrics": {
+        "bytes_utf8": 85,
+        "characters": 85,
+        "non_whitespace_characters": 67,
+        "nonempty_lines": 3,
+        "physical_lines": 4
+      },
+      "foreign_listing_sha256": "24187ef17c41a921992df8942a69366ab01560b913589b47c346788216d047d5",
+      "uploaded_lmx_source_sha256": "058b479732dbe1a717eb97eb2542d2cd5a27f81eb4b745896749f516ffef9945",
+      "lmx_runtime_execution": "NOT_RUN",
+      "source_revision": "Canonical operation integration; source fingerprint only, no new parser/runtime receipt.",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Functions:\n    x :int\n    return: int\n    twice:\n        return: x * 2\n    next:\n        return: x + 1\n\nCompositionProbe:\n    return: int\n    run:\n        first :int Functions\\twice(4)\n        first := Functions\\next(first)\n        second :int Functions\\next(4)\n        second := Functions\\twice(second)\n        return: first * 100 + second\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/H06.lm3",
+          "contract_id": "root/H06",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 223,
+            "characters_with_whitespace": 341,
+            "nonblank_lines": 15,
+            "utf8_bytes": 341,
+            "sha256": "b637ae4c6faf8dadb3294e52f3601ad69f171446df4abc73662d4afed1596d0f"
+          },
+          "source_sha256": "c1b99cbd51de7d86ec6aeded30797c80a98c0040ee230aee78e1007a88f00b4a",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Functions:\n    x :int\n    return: int\n    twice:\n        return: x * 2\n    next:\n        return: x + 1\n\nCompositionProbe:\n    return: int\n    run:\n        return: Functions\\next(Functions\\twice(4)) * 100 + Functions\\twice(Functions\\next(4))\n",
+          "source_file": "haskell_comparision/source/lmx/H06.lm3",
+          "contract_id": "root/H06",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 167,
+            "characters_with_whitespace": 241,
+            "nonblank_lines": 11,
+            "utf8_bytes": 241,
+            "sha256": "191586e92f6909db62a1847bda15c6395968f7de6a62259ccfb3f171abed23af"
+          },
+          "source_sha256": "087e663312eef267106bea154c2762a5facf5e88e7e45b98eb1bbe460a16fe2d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/H06.lm3",
+        "functional": "haskell_comparision/source/lmx/H06.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант явно хранит промежуточные стадии; функциональный использует краткие вложенные вызовы. Обе последовательности наблюдаются: next(twice(4))=9 и twice(next(4))=10.",
+      "lmx_style_comparison": "haskell_comparision/H06_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "next(twice(4))=9; twice(next(4))=10. Оба порядка обязательны.",
+      "foreign_source": "haskell_comparision/source/haskell/H06.hs",
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H06.hs"
+      ],
+      "foreign_measurement_code": "module H06 where\n\nexample :: (Int, Int)\nexample = (((+1) . (*2)) 4, ((*2) . (+1)) 4)\n",
+      "foreign_full_metrics": {
+        "characters": 67,
+        "characters_with_whitespace": 85,
+        "nonblank_lines": 3,
+        "utf8_bytes": 85,
+        "sha256": "24187ef17c41a921992df8942a69366ab01560b913589b47c346788216d047d5"
+      }
+    },
+    {
+      "id": "H07",
+      "title": "Prepared value versus raw source occurrence",
+      "status": "related_analogy",
+      "foreign_code": "module H07 where\n\nimport Control.Monad (replicateM)\nimport Data.IORef (newIORef, modifyIORef', readIORef)\n\nexample :: IO ((Int, Int, Int), (Int, Int, Int))\nexample = do\n  preparedCount <- newIORef 0\n  let preparedNext = modifyIORef' preparedCount (+1) >> readIORef preparedCount\n  first <- (\\value -> value + value) <$> preparedNext\n  second <- (\\value -> value + value) <$> preparedNext\n  preparedCalls <- readIORef preparedCount\n  rawCount <- newIORef 0\n  let rawNext = modifyIORef' rawCount (+1) >> readIORef rawCount\n  third <- sum <$> replicateM 2 rawNext\n  fourth <- sum <$> replicateM 2 rawNext\n  rawCalls <- readIORef rawCount\n  pure ((first, second, preparedCalls), (third, fourth, rawCalls))\n",
+      "source_symbols": [
+        "H07 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Реальная Haskell-реализация отдельно разделяет полученное значение и повторяет IO-действие. Она не принимает произвольное исходное вхождение программы и не исполняет сохранённый граф через sys\\eval. Ленивость Haskell сама по себе не объявляется заменой PASS_ARGS_AS_IS.",
+      "lmx_source": "haskell_comparision/source/lmx/H07.lm3",
+      "lmx_source_sha256": "83d8eedf28c3286d9cb3b29eeec181ee66a554b9eb8a703e3bf2ccab65a83913",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "PreparedOps:\n    T :lmx\n    @: left right\n    required: left right\n    return: int\n    twice:\n        return: left@ + left@\n\nRawOps:\n    T :lmx\n    @: left right\n    required: left right\n    return: int\n    twice:\n        return: sys.eval(left) + sys.eval(left)\n\nMeter:\n    calls :int 0\n    return: int\n    next:\n        \\calls += 1\n        return: \\calls\n\nEvaluation:\n    return: int\n    prepared:\n        return: (Meter\\next() PreparedOps\\twice 0)\n    raw:\n        return: (Meter\\next() RawOps\\twice 0)\n",
+          "source_file": "haskell_comparision/source/lmx/H07.lm3",
+          "contract_id": "root/H07",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 333,
+            "characters_with_whitespace": 505,
+            "nonblank_lines": 26,
+            "utf8_bytes": 505,
+            "sha256": "83d8eedf28c3286d9cb3b29eeec181ee66a554b9eb8a703e3bf2ccab65a83913"
+          },
+          "source_sha256": "34725c6287bf2b8e7660821a93101c1ef0ebce8f86e942aa94c89f71a3651c30",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "PreparedOps:\n    T :lmx\n    @: left right\n    required: left right\n    return: int\n    twice:\n        return: left@ + left@\n\nRawOps:\n    T :lmx\n    @: left right\n    required: left right\n    return: int\n    twice:\n        return: sys.eval(left) + sys.eval(left)\n\nMeter:\n    calls :int 0\n    return: int\n    next:\n        \\calls += 1\n        return: \\calls\n\nEvaluation:\n    return: int\n    prepared:\n        return: (Meter\\next() PreparedOps\\twice 0)\n    raw:\n        return: (Meter\\next() RawOps\\twice 0)\n",
+          "source_file": "haskell_comparision/source/lmx/H07.lm3",
+          "contract_id": "root/H07",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 333,
+            "characters_with_whitespace": 505,
+            "nonblank_lines": 26,
+            "utf8_bytes": 505,
+            "sha256": "83d8eedf28c3286d9cb3b29eeec181ee66a554b9eb8a703e3bf2ccab65a83913"
+          },
+          "source_sha256": "34725c6287bf2b8e7660821a93101c1ef0ebce8f86e942aa94c89f71a3651c30",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/H07.lm3",
+        "functional": "haskell_comparision/source/lmx/H07.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "У обоих операторов одинаковая шапка. В prepared два чтения используют однажды полученное значение. В raw первый операнд сохраняется как исходное выражение в контексте вызова. Два вызова `sys.eval` дважды выполняют это выражение. Перед каждой серией нужно обнулить `Meter\\int\\calls`.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/H07_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Два prepared-вызова дают 2 и 4 при двух вычислениях источника; два raw-вызова дают 3 и 7 при четырёх вычислениях.",
+      "foreign_source": "haskell_comparision/source/haskell/H07.hs",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          3,
+          7,
+          4
+        ]
+      ],
+      "foreign_listing_sha256": "6fb23930abc8194707c3c9041f4531f92fef0c27583986117289bb0a46dbc8b3",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 702,
+        "characters": 702,
+        "non_whitespace_characters": 582,
+        "nonempty_lines": 16,
+        "physical_lines": 18
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Control.Monad (replicateM)",
+        "import Data.IORef (newIORef, modifyIORef', readIORef)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H07.hs"
+      ],
+      "foreign_measurement_code": "module H07 where\n\nimport Control.Monad (replicateM)\nimport Data.IORef (newIORef, modifyIORef', readIORef)\n\nexample :: IO ((Int, Int, Int), (Int, Int, Int))\nexample = do\n  preparedCount <- newIORef 0\n  let preparedNext = modifyIORef' preparedCount (+1) >> readIORef preparedCount\n  first <- (\\value -> value + value) <$> preparedNext\n  second <- (\\value -> value + value) <$> preparedNext\n  preparedCalls <- readIORef preparedCount\n  rawCount <- newIORef 0\n  let rawNext = modifyIORef' rawCount (+1) >> readIORef rawCount\n  third <- sum <$> replicateM 2 rawNext\n  fourth <- sum <$> replicateM 2 rawNext\n  rawCalls <- readIORef rawCount\n  pure ((first, second, preparedCalls), (third, fourth, rawCalls))\n",
+      "foreign_full_metrics": {
+        "characters": 582,
+        "characters_with_whitespace": 702,
+        "nonblank_lines": 16,
+        "utf8_bytes": 702,
+        "sha256": "6fb23930abc8194707c3c9041f4531f92fef0c27583986117289bb0a46dbc8b3"
+      }
+    },
+    {
+      "id": "H08",
+      "title": "Owned formal copy versus caller place",
+      "status": "related_analogy",
+      "foreign_code": "module H08 where\n\nimport Data.IORef (IORef, newIORef, readIORef, modifyIORef')\n\nfreeStep, ownStep :: IORef Int -> IO ()\nfreeStep place = modifyIORef' place (+3)\nownStep caller = readIORef caller >>= newIORef >>= freeStep\n\nstateProbe :: (IORef Int -> IO ()) -> IO Int\nstateProbe action = do\n  caller <- newIORef 0\n  action caller\n  readIORef caller\n",
+      "source_symbols": [
+        "H08 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "В Haskell `freeStep` изменяет переданную ячейку `IORef`. `ownStep` сначала создаёт отдельную ячейку и применяет к ней то же действие. Поэтому один путь меняет общий объект, а другой — собственную копию. Ссылка здесь передаётся явно.\n\nВ LMX `Own` объявляет свой вход `y`, а `Free` обращается к месту вызывающего через внешнее объявление с `context`. Поле `y` в `StateProbe\\run` также помечено `context`, чтобы разрешить запись. Так пример показывает разницу между заполнением собственного аргумента и прямым изменением чужого места.",
+      "lmx_source": "haskell_comparision/source/lmx/H08.lm3",
+      "lmx_source_sha256": "3a7e518c69155f241318b75c21794afb453d561a7965590d7053b4fd33ca51d2",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Context:\n    context: y :int\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        context: y :int\n        step:\n            Free\\step()\n\nStateProbe:\n    action :@\n    return: int\n    run:\n        context: y :int 0\n        action()\n        return: y\n",
+          "source_file": "haskell_comparision/source/lmx/H08.lm3",
+          "contract_id": "root/H08",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "3a7e518c69155f241318b75c21794afb453d561a7965590d7053b4fd33ca51d2"
+          },
+          "source_sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Context:\n    context: y :int\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        context: y :int\n        step:\n            Free\\step()\n\nStateProbe:\n    action :@\n    return: int\n    run:\n        context: y :int 0\n        action()\n        return: y\n",
+          "source_file": "haskell_comparision/source/lmx/H08.lm3",
+          "contract_id": "root/H08",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "3a7e518c69155f241318b75c21794afb453d561a7965590d7053b4fd33ca51d2"
+          },
+          "source_sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/H08.lm3",
+        "functional": "haskell_comparision/source/lmx/H08.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Проверяемый эффект — изменение собственной ячейки формального параметра либо живого места вызывающего. Одно тело операции и runner необходимы в обоих стилях; дополнительная обвязка не меняет стиль наблюдаемой операции.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/H08_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Один шаг +3; через собственную копию формального поля вызывающая ячейка остаётся 0, через общее место становится 3.",
+      "foreign_source": "haskell_comparision/source/haskell/H08.hs",
+      "foreign_entry": "stateProbe ownStep; stateProbe freeStep",
+      "foreign_expected": [
+        0,
+        3
+      ],
+      "foreign_listing_sha256": "a2bd9158799751db24beb8c2a8ea968f7ecfc74cb597c326fb8f557ab41b2e8e",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 348,
+        "characters": 348,
+        "non_whitespace_characters": 285,
+        "nonempty_lines": 10,
+        "physical_lines": 13
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (IORef, newIORef, readIORef, modifyIORef')"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H08.hs"
+      ],
+      "foreign_measurement_code": "module H08 where\n\nimport Data.IORef (IORef, newIORef, readIORef, modifyIORef')\n\nfreeStep, ownStep :: IORef Int -> IO ()\nfreeStep place = modifyIORef' place (+3)\nownStep caller = readIORef caller >>= newIORef >>= freeStep\n\nstateProbe :: (IORef Int -> IO ()) -> IO Int\nstateProbe action = do\n  caller <- newIORef 0\n  action caller\n  readIORef caller\n",
+      "foreign_full_metrics": {
+        "characters": 285,
+        "characters_with_whitespace": 348,
+        "nonblank_lines": 10,
+        "utf8_bytes": 348,
+        "sha256": "a2bd9158799751db24beb8c2a8ea968f7ecfc74cb597c326fb8f557ab41b2e8e"
+      }
+    },
+    {
+      "id": "H09",
+      "title": "Finite iterator with a live declaration and body",
+      "status": "related_analogy",
+      "foreign_code": "module H09 where\n\nimport Control.Exception (Exception, catch, throwIO)\nimport Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')\n\ndata Stop = Stop deriving Show\ninstance Exception Stop\n\niterateUntil :: IO a -> (a -> IO ()) -> IO ()\niterateUntil next body = do\n  item <- (Just <$> next) `catch` (\\Stop -> pure Nothing)\n  case item of\n    Nothing -> pure ()\n    Just value -> body value >> iterateUntil next body\n\nexample :: IO Int\nexample = do\n  position <- newIORef 0\n  total <- newIORef 0\n  let next = do\n        value <- readIORef position\n        if value >= 3 then throwIO Stop else do\n          writeIORef position (value + 1)\n          pure (value + 1)\n  iterateUntil next (\\item -> modifyIORef' total (+ (item * 2)))\n  readIORef total\n",
+      "source_symbols": [
+        "H09 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Общий iterateUntil ловит Stop только при получении следующего элемента; Stop из тела и другие исключения проходят наружу. Объявление item и живое присоединённое тело LMX представлены callback-функцией. Счётчики находятся во внешней фикстуре, а не искусственно утяжеляют сравниваемый алгоритм. Графовый механизм declaration-as-DATA остаётся различием.",
+      "lmx_source": "haskell_comparision/source/lmx/H09.lm3",
+      "lmx_source_sha256": "c7e444a1d5a58571bbabce6c388748e340cea47863168fda882ebe9b3b2d0241",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "observed_fixture_coverage": "complete for 12/4/3; source-count boundary is not comparable",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Cycles:\n    @: iteration body\n    iterate:\n        while: 1\n            iteration()\n            catch:\n                Stop:\n                    break\n            ---\n            body()\n\nNumbers:\n    position :int 0\n    return: int\n    next:\n        throws: Stop\n        if: \\position >= 3\n            throw: Stop()\n        \\position += 1\n        return: \\position\n    demo:\n        \\position := 0\n        total :int 0\n        Cycles\\iterate: item :int Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
+          "source_file": "haskell_comparision/source/lmx/H09.lm3",
+          "contract_id": "root/H09",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 269,
+            "characters_with_whitespace": 538,
+            "nonblank_lines": 26,
+            "utf8_bytes": 538,
+            "sha256": "c7e444a1d5a58571bbabce6c388748e340cea47863168fda882ebe9b3b2d0241"
+          },
+          "source_sha256": "90eb4f78adab1e9a24560702b8277cb4ba65989e8a8f1133e74bdbc12ca7160e",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Cycles:\n    @: iteration body\n    iterate:\n        while: 1\n            iteration()\n            catch:\n                Stop:\n                    break\n            ---\n            body()\n\nNumbers:\n    position :int 0\n    return: int\n    next:\n        throws: Stop\n        if: \\position >= 3\n            throw: Stop()\n        \\position += 1\n        return: \\position\n    demo:\n        \\position := 0\n        total :int 0\n        Cycles\\iterate: item :int Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
+          "source_file": "haskell_comparision/source/lmx/H09.lm3",
+          "contract_id": "root/H09",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 269,
+            "characters_with_whitespace": 538,
+            "nonblank_lines": 26,
+            "utf8_bytes": 538,
+            "sha256": "c7e444a1d5a58571bbabce6c388748e340cea47863168fda882ebe9b3b2d0241"
+          },
+          "source_sha256": "90eb4f78adab1e9a24560702b8277cb4ba65989e8a8f1133e74bdbc12ca7160e",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/H09.lm3",
+        "functional": "haskell_comparision/source/lmx/H09.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Принятая декларация и тело работают в живом контексте. Stop источника поглощается, Stop тела распространяется под исходным именем. Существующий общий адаптер имеет иной failure-envelope API, поэтому корректная минимальная форма здесь общая.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/H09_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Конечный источник 1,2,3, удвоение в теле, сумма 12, четыре обращения к источнику и три исполнения тела.",
+      "foreign_source": "haskell_comparision/source/haskell/H09.hs",
+      "foreign_entry": "example; validation.iteratorFixture",
+      "foreign_expected": {
+        "total": 12,
+        "next_calls": 4,
+        "body_calls": 3
+      },
+      "foreign_listing_sha256": "e62f260a4e6c59a5f68f7bcb2a06d9bf980e1f09429204a104d6f76617b89cb2",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 750,
+        "characters": 750,
+        "non_whitespace_characters": 569,
+        "nonempty_lines": 22,
+        "physical_lines": 26
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Control.Exception (Exception, catch, throwIO)",
+        "import Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/H09.hs"
+      ],
+      "foreign_measurement_code": "module H09 where\n\nimport Control.Exception (Exception, catch, throwIO)\nimport Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')\n\ndata Stop = Stop deriving Show\ninstance Exception Stop\n\niterateUntil :: IO a -> (a -> IO ()) -> IO ()\niterateUntil next body = do\n  item <- (Just <$> next) `catch` (\\Stop -> pure Nothing)\n  case item of\n    Nothing -> pure ()\n    Just value -> body value >> iterateUntil next body\n\nexample :: IO Int\nexample = do\n  position <- newIORef 0\n  total <- newIORef 0\n  let next = do\n        value <- readIORef position\n        if value >= 3 then throwIO Stop else do\n          writeIORef position (value + 1)\n          pure (value + 1)\n  iterateUntil next (\\item -> modifyIORef' total (+ (item * 2)))\n  readIORef total\n",
+      "foreign_full_metrics": {
+        "characters": 569,
+        "characters_with_whitespace": 750,
+        "nonblank_lines": 22,
+        "utf8_bytes": 750,
+        "sha256": "e62f260a4e6c59a5f68f7bcb2a06d9bf980e1f09429204a104d6f76617b89cb2"
+      }
+    },
+    {
+      "id": "R01",
+      "title": "Merge an existing record and add a field",
+      "status": "related_analogy",
+      "foreign_code": "module R01 where\n\nimport qualified Data.Map.Strict as Map\n\nmodel, patch, extended :: Map.Map String Int\nmodel = Map.fromList [(\"width\",2),(\"height\",3)]\npatch = Map.fromList [(\"height\",5),(\"depth\",7)]\nextended = Map.union patch model\n\nexample :: Int\nexample = extended Map.! \"width\" * 100\n        + extended Map.! \"height\" * 10 + extended Map.! \"depth\"\n",
+      "source_symbols": [
+        "R01 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Использован Map, а не запись с заранее объявленным depth. Map.union patch model сохраняет значение patch при совпадении ключа, добавляет новый ключ и не меняет исходные карты. Карта однородных значений не реализует типизированный исполняемый граф, DATA и parent структуры LMX; этот предел отмечен явно.",
+      "lmx_source": "haskell_comparision/source/lmx/R01.lm3",
+      "lmx_source_sha256": "d2364487f88ddca70277f6d84ab039d16b387101175d048adea9bb8d10b6e636",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "RecordModel:\n    width :int 2\n    height :int 3\n\nRecordPatch:\n    height :int 5\n    depth :int 7\n\nMergeProbe:\n    return: int\n    run:\n        result :@ (merge(@RecordModel, @RecordPatch))\n        return: result\\width * 100 + result\\height * 10 + result\\depth\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/R01.lm3",
+          "contract_id": "root/R01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 186,
+            "characters_with_whitespace": 260,
+            "nonblank_lines": 11,
+            "utf8_bytes": 260,
+            "sha256": "78edbc8dca53db12514df249475dc1ad88e301a1cc9b57a552748be68d7614d9"
+          },
+          "source_sha256": "b60f0e917e4d0938dea94ec91259e90ccfb594f48e375bb31ef2d82d6d3c1a35",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "RecordModel:\n    width :int 2\n    height :int 3\n\nRecordPatch:\n    height :int 5\n    depth :int 7\n\nMergeProbe:\n    return: int\n    run:\n        result :@ derive(@RecordModel, @RecordPatch)\n        return: result\\width * 100 + result\\height * 10 + result\\depth\n",
+          "source_file": "haskell_comparision/source/lmx/R01.lm3",
+          "contract_id": "root/R01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 185,
+            "characters_with_whitespace": 259,
+            "nonblank_lines": 11,
+            "utf8_bytes": 259,
+            "sha256": "d2364487f88ddca70277f6d84ab039d16b387101175d048adea9bb8d10b6e636"
+          },
+          "source_sha256": "5470ad1024fc9b1015668e6bff56b6b0e551cce0a85960353af7996806280564",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/R01.lm3",
+        "functional": "haskell_comparision/source/lmx/R01.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант использует прямой merge полей, функциональный — канонический derive. Оба добавляют отсутствовавшее поле depth и сохраняют исходные структуры.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R01_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Объединить width=2,height=3 с height=5,depth=7: получить 257; depth действительно отсутствует в исходной модели.",
+      "foreign_source": "haskell_comparision/source/haskell/R01.hs",
+      "foreign_entry": "example",
+      "foreign_expected": 257,
+      "foreign_listing_sha256": "0eb6653e88f16b830f9e5fd0d4c573f4e6cf3dbaaa61954e80a9efeb3e303e85",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 352,
+        "characters": 352,
+        "non_whitespace_characters": 293,
+        "nonempty_lines": 9,
+        "physical_lines": 12
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import qualified Data.Map.Strict as Map"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5",
+        "containers >=0.5 && <0.9"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R01.hs"
+      ],
+      "foreign_measurement_code": "module R01 where\n\nimport qualified Data.Map.Strict as Map\n\nmodel, patch, extended :: Map.Map String Int\nmodel = Map.fromList [(\"width\",2),(\"height\",3)]\npatch = Map.fromList [(\"height\",5),(\"depth\",7)]\nextended = Map.union patch model\n\nexample :: Int\nexample = extended Map.! \"width\" * 100\n        + extended Map.! \"height\" * 10 + extended Map.! \"depth\"\n",
+      "foreign_full_metrics": {
+        "characters": 293,
+        "characters_with_whitespace": 352,
+        "nonblank_lines": 9,
+        "utf8_bytes": 352,
+        "sha256": "0eb6653e88f16b830f9e5fd0d4c573f4e6cf3dbaaa61954e80a9efeb3e303e85"
+      }
+    },
+    {
+      "id": "R02",
+      "title": "Copy a field stream into group assignment",
+      "status": "related_analogy",
+      "foreign_code": "module R02 where\n\ndata Pair = Pair { first :: Int, second :: Int }\n\nfieldStream :: Pair -> [Int]\nfieldStream pair = [first pair, second pair]\n\nexample :: Maybe Int\nexample = case fieldStream (Pair 2 7) of\n  [a,b] -> Just (a * 10 + b)\n  _ -> Nothing\n",
+      "source_symbols": [
+        "R02 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "fieldStream действительно извлекает поля, а pattern match распределяет их по двум переменным. В Haskell это специально определённое представление потока и проверка длины, не общий copy структур LMX и не группировщик Expression. Just 27 нормализуется в успешный результат 27; Nothing обозначает неподходящую длину.",
+      "lmx_source": "haskell_comparision/source/lmx/R02.lm3",
+      "lmx_source_sha256": "7ecf231bbe4b8d03eb5877199e4adfd7c7a89e8bccafe9a83ef83bfb5c789a62",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Pair:\n    first :int 2\n    second :int 7\n\nStreamProbe:\n    return: int\n    run:\n        int:\n            a := 0\n            b := 0\n        (a b) := (copy(@Pair))\n        return: a * 10 + b\n",
+          "source_file": "haskell_comparision/source/lmx/R02.lm3",
+          "contract_id": "root/R02",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 96,
+            "characters_with_whitespace": 189,
+            "nonblank_lines": 11,
+            "utf8_bytes": 189,
+            "sha256": "7ecf231bbe4b8d03eb5877199e4adfd7c7a89e8bccafe9a83ef83bfb5c789a62"
+          },
+          "source_sha256": "6e464c5ba4bc0c125fb23698c15b027632ced8d840918aa0990b2b9dae025b0d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Pair:\n    first :int 2\n    second :int 7\n\nStreamProbe:\n    return: int\n    run:\n        int:\n            a := 0\n            b := 0\n        (a b) := (copy(@Pair))\n        return: a * 10 + b\n",
+          "source_file": "haskell_comparision/source/lmx/R02.lm3",
+          "contract_id": "root/R02",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 96,
+            "characters_with_whitespace": 189,
+            "nonblank_lines": 11,
+            "utf8_bytes": 189,
+            "sha256": "7ecf231bbe4b8d03eb5877199e4adfd7c7a89e8bccafe9a83ef83bfb5c789a62"
+          },
+          "source_sha256": "6e464c5ba4bc0c125fb23698c15b027632ced8d840918aa0990b2b9dae025b0d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/R02.lm3",
+        "functional": "haskell_comparision/source/lmx/R02.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Два опубликованных поля находятся непосредственно в структуре Pair. Выражение `copy(@Pair\\int)` передаёт их адреса по порядку. Групповое присваивание сначала получает оба значения, затем записывает 2 в a и 7 в b. Обе формы дают 27.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R02_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Получить из двух полей Pair упорядоченный поток 2,7 и разложить его на a,b; результат 27.",
+      "foreign_source": "haskell_comparision/source/haskell/R02.hs",
+      "foreign_entry": "example",
+      "foreign_expected": {
+        "Just": 27
+      },
+      "foreign_listing_sha256": "468a55faef67ebc2a2b221cdfbb6af0a060aaf8c4c9a5c0154a526c0b3c50f04",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 249,
+        "characters": 249,
+        "non_whitespace_characters": 192,
+        "nonempty_lines": 8,
+        "physical_lines": 11
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R02.hs"
+      ],
+      "foreign_measurement_code": "module R02 where\n\ndata Pair = Pair { first :: Int, second :: Int }\n\nfieldStream :: Pair -> [Int]\nfieldStream pair = [first pair, second pair]\n\nexample :: Maybe Int\nexample = case fieldStream (Pair 2 7) of\n  [a,b] -> Just (a * 10 + b)\n  _ -> Nothing\n",
+      "foreign_full_metrics": {
+        "characters": 192,
+        "characters_with_whitespace": 249,
+        "nonblank_lines": 8,
+        "utf8_bytes": 249,
+        "sha256": "468a55faef67ebc2a2b221cdfbb6af0a060aaf8c4c9a5c0154a526c0b3c50f04"
+      }
+    },
+    {
+      "id": "R03",
+      "title": "Imported parent identity versus copied parent identity",
+      "status": "related_analogy",
+      "foreign_code": "module R03 where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef)\n\ndata Provider = Provider { owner :: IORef Int, readValue :: IO Int }\n\nmakeProvider :: Int -> IO Provider\nmakeProvider value = do\n  cell <- newIORef value\n  pure (Provider cell (readIORef cell))\n\ncopyProvider :: Provider -> IO Provider\ncopyProvider provider = readValue provider >>= makeProvider\n\nexample :: IO (Int, Int, Int)\nexample = do\n  provider <- makeProvider 7\n  let imported = readValue provider\n  original <- imported\n  copied <- copyProvider provider\n  writeIORef (owner copied) 12\n  result <- readValue copied\n  originalAfter <- readValue provider\n  pure (original * 100 + result, originalAfter, result)\n",
+      "source_symbols": [
+        "R03 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Provider хранит реальную ячейку владельца и closure для чтения. Импорт моделируется сохранением этого closure, copyProvider создаёт новую ячейку и новый closure; исходная ячейка остаётся 7. Это явно написанная модель owner/copy, а не реализация общего import, parent или группирующего контейнера LMX.",
+      "lmx_source": "haskell_comparision/source/lmx/R03.lm3",
+      "lmx_source_sha256": "b29d49114d97d16c9a66572cea8af69c044a290fe88cc354d4c9aebc92311a77",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "source_file": "haskell_comparision/source/lmx/R03.lm3",
+          "contract_id": "root/R03",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 236,
+            "characters_with_whitespace": 392,
+            "nonblank_lines": 17,
+            "utf8_bytes": 392,
+            "sha256": "b29d49114d97d16c9a66572cea8af69c044a290fe88cc354d4c9aebc92311a77"
+          },
+          "source_sha256": "be194d0836aaf159ea9494ca28b0bd761298ba12a78565da72e7bb8d77f4944d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Provider:\n    value :int 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int:\n            value := 99\n            original := read()\n        @:\n            copied := (merge(@Provider, ()))\n            copiedOwner := parent(@(copied\\read))\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "source_file": "haskell_comparision/source/lmx/R03.lm3",
+          "contract_id": "root/R03",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 236,
+            "characters_with_whitespace": 392,
+            "nonblank_lines": 17,
+            "utf8_bytes": 392,
+            "sha256": "b29d49114d97d16c9a66572cea8af69c044a290fe88cc354d4c9aebc92311a77"
+          },
+          "source_sha256": "be194d0836aaf159ea9494ca28b0bd761298ba12a78565da72e7bb8d77f4944d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/R03.lm3",
+        "functional": "haskell_comparision/source/lmx/R03.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Обязательны import исходного владельца, copy графа и запись в владельца копии. Эти наблюдаемые операции одинаковы; искусственная функциональная обвязка не вводится.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R03_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Импортированный read сохраняет владельца со значением 7; копия получает собственного владельца, запись в него даёт 12, результат 712.",
+      "foreign_source": "haskell_comparision/source/haskell/R03.hs",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        712,
+        7,
+        12
+      ],
+      "foreign_listing_sha256": "0454c46c2fb6a3586b90f3650aa9a600825d81ef35cbf6a048749f29a82f38f7",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 693,
+        "characters": 693,
+        "non_whitespace_characters": 568,
+        "nonempty_lines": 19,
+        "physical_lines": 24
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (IORef, newIORef, readIORef, writeIORef)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R03.hs"
+      ],
+      "foreign_measurement_code": "module R03 where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef)\n\ndata Provider = Provider { owner :: IORef Int, readValue :: IO Int }\n\nmakeProvider :: Int -> IO Provider\nmakeProvider value = do\n  cell <- newIORef value\n  pure (Provider cell (readIORef cell))\n\ncopyProvider :: Provider -> IO Provider\ncopyProvider provider = readValue provider >>= makeProvider\n\nexample :: IO (Int, Int, Int)\nexample = do\n  provider <- makeProvider 7\n  let imported = readValue provider\n  original <- imported\n  copied <- copyProvider provider\n  writeIORef (owner copied) 12\n  result <- readValue copied\n  originalAfter <- readValue provider\n  pure (original * 100 + result, originalAfter, result)\n",
+      "foreign_full_metrics": {
+        "characters": 568,
+        "characters_with_whitespace": 693,
+        "nonblank_lines": 19,
+        "utf8_bytes": 693,
+        "sha256": "0454c46c2fb6a3586b90f3650aa9a600825d81ef35cbf6a048749f29a82f38f7"
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Computed initializer, local write and repeated activation",
+      "status": "related_analogy",
+      "foreign_code": "module R04 where\n\nimport Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')\n\nchangeLocal :: IO Int -> IO Int\nchangeLocal initializer = do\n  local <- initializer >>= newIORef\n  seen <- readIORef local\n  writeIORef local 99\n  pure seen\n\nexample :: IO ((Int, Int), (Int, Int))\nexample = do\n  calls <- newIORef 0\n  let next = modifyIORef' calls (+1) >> ((40+) <$> readIORef calls)\n  first <- changeLocal next\n  second <- changeLocal next\n  twice <- readIORef calls\n  writeIORef calls 0\n  i <- next >>= newIORef\n  modifyIORef' i (+3)\n  explicit <- readIORef i\n  once <- readIORef calls\n  pure ((first * 100 + second, twice), (explicit, once))\n",
+      "source_symbols": [
+        "R04 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "initializer здесь настоящий IO action; каждая активация вызывает его заново и меняет только отдельный local IORef. Счётчик источника общий. Haskell-модель не хранит само вычисляемое объявление в исходном графе программы, поэтому сравнение остаётся семантической аналогией.",
+      "lmx_source": "haskell_comparision/source/lmx/R04.lm3",
+      "lmx_source_sha256": "5fd96dd94acacd801a22991b1a7e1db207f1837b44b21104392241510d128704",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "ReadSource:\n    calls :int 0\n    return: int\n    next:\n        \\calls += 1\n        return: 40 + \\calls\n\nComputedInput:\n    value :int ReadSource\\next()\n    return: int\n    changeLocal:\n        seen :int value\n        value := 99\n        return: seen\n\nLocalProbe:\n    return: int\n    run:\n        ReadSource\\calls := 0\n        int:\n            first := ComputedInput\\changeLocal()\n            second := ComputedInput\\changeLocal()\n        return: first * 100 + second\n    explicitInitialization:\n        ReadSource\\calls := 0\n        i :int\n        i := ReadSource\\next()\n        i += 3\n        return: i\n",
+          "source_file": "haskell_comparision/source/lmx/R04.lm3",
+          "contract_id": "root/R04",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 375,
+            "characters_with_whitespace": 604,
+            "nonblank_lines": 27,
+            "utf8_bytes": 604,
+            "sha256": "5fd96dd94acacd801a22991b1a7e1db207f1837b44b21104392241510d128704"
+          },
+          "source_sha256": "34291c65b17378dfe4a7dc50ac30088780e6a35fc6e564c90aef1c8bab41adc7",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "ReadSource:\n    calls :int 0\n    return: int\n    next:\n        \\calls += 1\n        return: 40 + \\calls\n\nComputedInput:\n    value :int ReadSource\\next()\n    return: int\n    changeLocal:\n        seen :int value\n        value := 99\n        return: seen\n\nLocalProbe:\n    return: int\n    run:\n        ReadSource\\calls := 0\n        int:\n            first := ComputedInput\\changeLocal()\n            second := ComputedInput\\changeLocal()\n        return: first * 100 + second\n    explicitInitialization:\n        ReadSource\\calls := 0\n        i :int\n        i := ReadSource\\next()\n        i += 3\n        return: i\n",
+          "source_file": "haskell_comparision/source/lmx/R04.lm3",
+          "contract_id": "root/R04",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 375,
+            "characters_with_whitespace": 604,
+            "nonblank_lines": 27,
+            "utf8_bytes": 604,
+            "sha256": "5fd96dd94acacd801a22991b1a7e1db207f1837b44b21104392241510d128704"
+          },
+          "source_sha256": "34291c65b17378dfe4a7dc50ac30088780e6a35fc6e564c90aef1c8bab41adc7",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/R04.lm3",
+        "functional": "haskell_comparision/source/lmx/R04.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Инициализатор с побочным эффектом и различие локальной/графовой записи являются предметом проверки. Их порядок, число вызовов и два отдельных entry сохраняются одинаково.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R04_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Повторные активации вычисляемого initializer дают 41 и 42, несмотря на локальную запись 99: 4142 и два вызова. Отдельная явная инициализация даёт 44 и один вызов.",
+      "foreign_source": "haskell_comparision/source/haskell/R04.hs",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        [
+          4142,
+          2
+        ],
+        [
+          44,
+          1
+        ]
+      ],
+      "foreign_listing_sha256": "e9365cdb28f2ba715f2131eb6f26b59d05c6173d3da0179689fcf924f0cd5f28",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 646,
+        "characters": 646,
+        "non_whitespace_characters": 514,
+        "nonempty_lines": 21,
+        "physical_lines": 24
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R04.hs"
+      ],
+      "foreign_measurement_code": "module R04 where\n\nimport Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')\n\nchangeLocal :: IO Int -> IO Int\nchangeLocal initializer = do\n  local <- initializer >>= newIORef\n  seen <- readIORef local\n  writeIORef local 99\n  pure seen\n\nexample :: IO ((Int, Int), (Int, Int))\nexample = do\n  calls <- newIORef 0\n  let next = modifyIORef' calls (+1) >> ((40+) <$> readIORef calls)\n  first <- changeLocal next\n  second <- changeLocal next\n  twice <- readIORef calls\n  writeIORef calls 0\n  i <- next >>= newIORef\n  modifyIORef' i (+3)\n  explicit <- readIORef i\n  once <- readIORef calls\n  pure ((first * 100 + second, twice), (explicit, once))\n",
+      "foreign_full_metrics": {
+        "characters": 514,
+        "characters_with_whitespace": 646,
+        "nonblank_lines": 21,
+        "utf8_bytes": 646,
+        "sha256": "e9365cdb28f2ba715f2131eb6f26b59d05c6173d3da0179689fcf924f0cd5f28"
+      }
+    },
+    {
+      "id": "R06a",
+      "title": "Graph copy preserving shared targets",
+      "status": "related_analogy",
+      "foreign_code": "module R06a where\n\nimport Data.IORef (newIORef, readIORef, modifyIORef')\nimport GraphCopy (Node(..), copyGraph)\n\nexample :: IO (Int, Bool, Bool)\nexample = do\n  shared <- newIORef (Node 7 [])\n  pair <- newIORef (Node 0 [shared,shared])\n  copied <- copyGraph pair\n  Node _ [left,right] <- readIORef copied\n  modifyIORef' left (\\(Node _ links) -> Node 21 links)\n  Node rightValue _ <- readIORef right\n  Node originalValue _ <- readIORef shared\n  pure (rightValue * 100 + originalValue, left == right, left /= shared)\n",
+      "source_symbols": [
+        "R06a (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Используется общий алгоритм GraphCopy с таблицей посещённых IORef, а не заранее изготовленная правильная пара. Фикстура проверяет равенство copied left/right и отличие от оригинала. Модель копирует узлы и рёбра явно заданного графа; правила DATA, parent и исполняемых узлов LMX в неё не включены.",
+      "lmx_source": "haskell_comparision/source/lmx/R06a.lm3",
+      "lmx_source_sha256": "422d7b865cccc200472faea5a63cc91a7636910456ab198ebf5f82517d390626",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "SharedValue:\n    value :int 7\n\nSharedPair:\n    left :@ @SharedValue\n    right :@ @SharedValue\nSharingProbe:\n    return: int\n    run:\n        copied :@ (merge(@SharedPair, ()))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n",
+          "source_file": "haskell_comparision/source/lmx/R06a.lm3",
+          "contract_id": "root/R06a",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 196,
+            "characters_with_whitespace": 269,
+            "nonblank_lines": 11,
+            "utf8_bytes": 269,
+            "sha256": "422d7b865cccc200472faea5a63cc91a7636910456ab198ebf5f82517d390626"
+          },
+          "source_sha256": "eab7fa510f598fb2802e531d34492245436aec0ea3f69f9190958a62f26c2bd9",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "SharedValue:\n    value :int 7\n\nSharedPair:\n    left :@ @SharedValue\n    right :@ @SharedValue\nSharingProbe:\n    return: int\n    run:\n        copied :@ (merge(@SharedPair, ()))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n",
+          "source_file": "haskell_comparision/source/lmx/R06a.lm3",
+          "contract_id": "root/R06a",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 196,
+            "characters_with_whitespace": 269,
+            "nonblank_lines": 11,
+            "utf8_bytes": 269,
+            "sha256": "422d7b865cccc200472faea5a63cc91a7636910456ab198ebf5f82517d390626"
+          },
+          "source_sha256": "eab7fa510f598fb2802e531d34492245436aec0ea3f69f9190958a62f26c2bd9",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/R06a.lm3",
+        "functional": "haskell_comparision/source/lmx/R06a.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Оба стиля должны выполнить настоящий graph copy и проверить сохранённую общую цель после записи. Числовая имитация или сборка новой записи не эквивалентна этому договору.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R06a_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "При копировании два ребра на общий узел должны остаться двумя ребрами на один новый узел. Изменение копии на 21 видно через второе ребро; оригинал остаётся 7: 2107.",
+      "foreign_source": "haskell_comparision/source/haskell/R06a.hs",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        2107,
+        true,
+        true
+      ],
+      "foreign_listing_sha256": "a6b6c6a9c24f64156b4e46f188aa6490fe1c72e8c18da55fe081503663524414",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 514,
+        "characters": 514,
+        "non_whitespace_characters": 420,
+        "nonempty_lines": 13,
+        "physical_lines": 15
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (newIORef, readIORef, modifyIORef')",
+        "import GraphCopy (Node(..), copyGraph)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [
+        "haskell_comparision/source/haskell/GraphCopy.hs"
+      ],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R06a.hs",
+        "haskell_comparision/source/haskell/GraphCopy.hs"
+      ],
+      "foreign_measurement_code": "module R06a where\n\nimport Data.IORef (newIORef, readIORef, modifyIORef')\nimport GraphCopy (Node(..), copyGraph)\n\nexample :: IO (Int, Bool, Bool)\nexample = do\n  shared <- newIORef (Node 7 [])\n  pair <- newIORef (Node 0 [shared,shared])\n  copied <- copyGraph pair\n  Node _ [left,right] <- readIORef copied\n  modifyIORef' left (\\(Node _ links) -> Node 21 links)\n  Node rightValue _ <- readIORef right\n  Node originalValue _ <- readIORef shared\n  pure (rightValue * 100 + originalValue, left == right, left /= shared)\n\nmodule GraphCopy (Node(..), copyGraph) where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef, modifyIORef')\n\ndata Node a = Node a [IORef (Node a)]\n\ncopyGraph :: IORef (Node a) -> IO (IORef (Node a))\ncopyGraph root = do\n  memo <- newIORef []\n  let visit source = do\n        seen <- readIORef memo\n        case lookup source seen of\n          Just target -> pure target\n          Nothing -> do\n            Node value children <- readIORef source\n            target <- newIORef (Node value [])\n            modifyIORef' memo ((source,target):)\n            copiedChildren <- mapM visit children\n            writeIORef target (Node value copiedChildren)\n            pure target\n  visit root\n",
+      "foreign_full_metrics": {
+        "characters": 909,
+        "characters_with_whitespace": 1211,
+        "nonblank_lines": 31,
+        "utf8_bytes": 1211,
+        "sha256": "d9d88f5bf4b0249fce0c44b58a45a512d9804298f5098cf20d9a5aaacbbb8d70"
+      }
+    },
+    {
+      "id": "R06b",
+      "title": "Graph copy preserving a cycle",
+      "status": "related_analogy",
+      "foreign_code": "module R06b where\n\nimport Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')\nimport GraphCopy (Node(..), copyGraph)\n\nexample :: IO (Int, Bool, Bool, Int)\nexample = do\n  ring <- newIORef (Node 3 [])\n  writeIORef ring (Node 3 [ring])\n  copied <- copyGraph ring\n  Node snapshotValue [self] <- readIORef copied\n  modifyIORef' self (\\(Node _ links) -> Node 8 links)\n  Node value _ <- readIORef copied\n  Node original _ <- readIORef ring\n  pure (value * 10 + original, self == copied, copied /= ring, snapshotValue)\n",
+      "source_symbols": [
+        "R06b (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Тот же GraphCopy заносит новый узел в memo до обхода его рёбер, поэтому цикл завершается и сохраняется. Проверяются self==copy, copy/=original и прежнее значение отдельного снимка 3. Снимок не объявляется реализацией LMX-группирующей структуры с собственными ячейками; этот графовый аспект остаётся за пределом модели.",
+      "lmx_source": "haskell_comparision/source/lmx/R06b.lm3",
+      "lmx_source_sha256": "80aea5cfc47d3d284d896ce3a7a5445d1acbb9c450efe3c78b17486087a6d68f",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Ring:\n    value :int 3\n    self :@ 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := @Ring\n        copied :@ (merge(@Ring, ()))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "source_file": "haskell_comparision/source/lmx/R06b.lm3",
+          "contract_id": "root/R06b",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 146,
+            "characters_with_whitespace": 222,
+            "nonblank_lines": 10,
+            "utf8_bytes": 222,
+            "sha256": "80aea5cfc47d3d284d896ce3a7a5445d1acbb9c450efe3c78b17486087a6d68f"
+          },
+          "source_sha256": "5a8d1f00689ba723d85c25263d56bb39bbe6ff90131482dc8b10448fb9dd52e1",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Ring:\n    value :int 3\n    self :@ 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := @Ring\n        copied :@ (merge(@Ring, ()))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "source_file": "haskell_comparision/source/lmx/R06b.lm3",
+          "contract_id": "root/R06b",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 146,
+            "characters_with_whitespace": 222,
+            "nonblank_lines": 10,
+            "utf8_bytes": 222,
+            "sha256": "80aea5cfc47d3d284d896ce3a7a5445d1acbb9c450efe3c78b17486087a6d68f"
+          },
+          "source_sha256": "5a8d1f00689ba723d85c25263d56bb39bbe6ff90131482dc8b10448fb9dd52e1",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/R06b.lm3",
+        "functional": "haskell_comparision/source/lmx/R06b.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Оба стиля обязаны сохранить и проверить цикл графа. copy, запись через self и чтение исходника — минимальные необходимые операции.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R06b_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Копия self-cycle должна замыкаться на себя, а не на исходный Ring. После записи 8 исходный Ring остаётся 3: 83.",
+      "foreign_source": "haskell_comparision/source/haskell/R06b.hs",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        83,
+        true,
+        true,
+        3
+      ],
+      "foreign_listing_sha256": "b5b190261d619b62370fbb531126cfe9f4b0a9cd17fde517aa07122bf94c0d65",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 518,
+        "characters": 518,
+        "non_whitespace_characters": 422,
+        "nonempty_lines": 13,
+        "physical_lines": 15
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')",
+        "import GraphCopy (Node(..), copyGraph)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [
+        "haskell_comparision/source/haskell/GraphCopy.hs"
+      ],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R06b.hs",
+        "haskell_comparision/source/haskell/GraphCopy.hs"
+      ],
+      "foreign_measurement_code": "module R06b where\n\nimport Data.IORef (newIORef, readIORef, writeIORef, modifyIORef')\nimport GraphCopy (Node(..), copyGraph)\n\nexample :: IO (Int, Bool, Bool, Int)\nexample = do\n  ring <- newIORef (Node 3 [])\n  writeIORef ring (Node 3 [ring])\n  copied <- copyGraph ring\n  Node snapshotValue [self] <- readIORef copied\n  modifyIORef' self (\\(Node _ links) -> Node 8 links)\n  Node value _ <- readIORef copied\n  Node original _ <- readIORef ring\n  pure (value * 10 + original, self == copied, copied /= ring, snapshotValue)\n\nmodule GraphCopy (Node(..), copyGraph) where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef, modifyIORef')\n\ndata Node a = Node a [IORef (Node a)]\n\ncopyGraph :: IORef (Node a) -> IO (IORef (Node a))\ncopyGraph root = do\n  memo <- newIORef []\n  let visit source = do\n        seen <- readIORef memo\n        case lookup source seen of\n          Just target -> pure target\n          Nothing -> do\n            Node value children <- readIORef source\n            target <- newIORef (Node value [])\n            modifyIORef' memo ((source,target):)\n            copiedChildren <- mapM visit children\n            writeIORef target (Node value copiedChildren)\n            pure target\n  visit root\n",
+      "foreign_full_metrics": {
+        "characters": 911,
+        "characters_with_whitespace": 1215,
+        "nonblank_lines": 31,
+        "utf8_bytes": 1215,
+        "sha256": "ceba4a607075b2cdfbbf5183620e5bc374e641f43c096993c375547a52e69935"
+      }
+    },
+    {
+      "id": "R07",
+      "title": "User operand and preserved computation",
+      "status": "related_analogy",
+      "foreign_code": "module R07 where\n\ndata Expr = Number Int | Variable | Add Expr Expr\n\neval :: Int -> Expr -> Int\neval _ (Number n) = n\neval x Variable = x\neval x (Add a b) = eval x a + eval x b\n\ntree :: Expr\ntree = Add (Add Variable (Number 3)) Variable\n\nexample :: Int\nexample = eval 2 tree + eval 5 tree\n",
+      "source_symbols": [
+        "R07 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Haskell строит один явный AST и исполняет его общим eval с разными значениями переменной. Это не пользовательский операнд, встроенный в обычный парсер Haskell, и не гомоиконный граф LMX. Арифметика и повторное использование формы воспроизводятся, синтаксическая инфраструктура различается.",
+      "lmx_source": "haskell_comparision/source/lmx/R07.lm3",
+      "lmx_source_sha256": "406612ed8d23d43232e3903a6d8abe8cba1243429d61796b8bfb6f094eff3be8",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Operands:\n    T :lmx\n    @: left right\n    required: left right\n    return: int\n    add:\n        return: left@ + right@\n    Example:\n        n :int\n        return: int\n        calculate:\n            return: add(add(n 3) n)\n        demo:\n            return: calculate(2) + calculate(5)\n",
+          "source_file": "haskell_comparision/source/lmx/R07.lm3",
+          "contract_id": "root/R07",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 166,
+            "characters_with_whitespace": 285,
+            "nonblank_lines": 14,
+            "utf8_bytes": 285,
+            "sha256": "406612ed8d23d43232e3903a6d8abe8cba1243429d61796b8bfb6f094eff3be8"
+          },
+          "source_sha256": "8d7c6d9b542efa1543823dc8460bcefe81d35098060621fa6e1d68e4844672e5",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Operands:\n    T :lmx\n    @: left right\n    required: left right\n    return: int\n    add:\n        return: left@ + right@\n    Example:\n        n :int\n        return: int\n        calculate:\n            return: add(add(n 3) n)\n        demo:\n            return: calculate(2) + calculate(5)\n",
+          "source_file": "haskell_comparision/source/lmx/R07.lm3",
+          "contract_id": "root/R07",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 166,
+            "characters_with_whitespace": 285,
+            "nonblank_lines": 14,
+            "utf8_bytes": 285,
+            "sha256": "406612ed8d23d43232e3903a6d8abe8cba1243429d61796b8bfb6f094eff3be8"
+          },
+          "source_sha256": "8d7c6d9b542efa1543823dc8460bcefe81d35098060621fa6e1d68e4844672e5",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/R07.lm3",
+        "functional": "haskell_comparision/source/lmx/R07.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Тип операции подставляется автоматически. Обычный метод add получает два обязательных значения и вызывается с разными значениями n; для этого примера отдельная операторная регистрация не нужна.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R07_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Одна сохранённая вычислительная форма (n+3)+n выполняется для 2 и 5; сумма 20.",
+      "foreign_source": "haskell_comparision/source/haskell/R07.hs",
+      "foreign_entry": "example",
+      "foreign_expected": 20,
+      "foreign_listing_sha256": "da9a60bce4f372b7d11b316f3d51c497f89aa7f572c4421f43ba61c435db319d",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 289,
+        "characters": 289,
+        "non_whitespace_characters": 217,
+        "nonempty_lines": 10,
+        "physical_lines": 14
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R07.hs"
+      ],
+      "foreign_measurement_code": "module R07 where\n\ndata Expr = Number Int | Variable | Add Expr Expr\n\neval :: Int -> Expr -> Int\neval _ (Number n) = n\neval x Variable = x\neval x (Add a b) = eval x a + eval x b\n\ntree :: Expr\ntree = Add (Add Variable (Number 3)) Variable\n\nexample :: Int\nexample = eval 2 tree + eval 5 tree\n",
+      "foreign_full_metrics": {
+        "characters": 217,
+        "characters_with_whitespace": 289,
+        "nonblank_lines": 10,
+        "utf8_bytes": 289,
+        "sha256": "da9a60bce4f372b7d11b316f3d51c497f89aa7f572c4421f43ba61c435db319d"
+      }
+    },
+    {
+      "id": "R09",
+      "title": "Uninitialized payload and local versus graph write",
+      "status": "related_analogy",
+      "foreign_code": "module R09 where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef)\n\ndata Payload a = Uninitialized | Ready a deriving (Eq, Show)\n\nlocalWrite, graphWrite :: IORef (Payload Int) -> IO Int\nlocalWrite source = do\n  local <- readIORef source >>= newIORef\n  writeIORef local (Ready 5)\n  Ready value <- readIORef local\n  pure value\ngraphWrite source = do\n  writeIORef source (Ready 5)\n  Ready value <- readIORef source\n  pure value\n\nreadyNumber :: Payload Int\nreadyNumber = Ready 0\n\nreadyReference :: Payload (Maybe Int)\nreadyReference = Ready Nothing\n",
+      "source_symbols": [
+        "R09 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Payload моделирует тег состояния: Uninitialized отличается от Ready 0 и Ready Nothing. Копия IORef используется для локальной записи, исходный IORef — для graphWrite. Конструктор Uninitialized не означает физический нулевой payload LMX; ни размер памяти, ни адресная идентичность представлены этим сравнением не полностью.",
+      "lmx_source": "haskell_comparision/source/lmx/R09.lm3",
+      "lmx_source_sha256": "1241072aa3f00bf54e7c5d62a25e0cf3ed97cd27b083efe51e795c0bd230c651",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "UninitializedGraph:\n    number :int\n    reference :@\n    return: int\n    localWrite:\n        number := 5\n        return: number\n    graphWrite:\n        UninitializedGraph\\number := 5\n        return: UninitializedGraph\\number\n\nReadyValues:\n    number :int 0\n    reference :@ 0\n",
+          "source_file": "haskell_comparision/source/lmx/R09.lm3",
+          "contract_id": "root/R09",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 189,
+            "characters_with_whitespace": 276,
+            "nonblank_lines": 13,
+            "utf8_bytes": 276,
+            "sha256": "1241072aa3f00bf54e7c5d62a25e0cf3ed97cd27b083efe51e795c0bd230c651"
+          },
+          "source_sha256": "b1c824f16bac54874d68077bd22183b336d71f9eb98c2af9ca076c13035c9415",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "UninitializedGraph:\n    number :int\n    reference :@\n    return: int\n    localWrite:\n        number := 5\n        return: number\n    graphWrite:\n        UninitializedGraph\\number := 5\n        return: UninitializedGraph\\number\n\nReadyValues:\n    number :int 0\n    reference :@ 0\n",
+          "source_file": "haskell_comparision/source/lmx/R09.lm3",
+          "contract_id": "root/R09",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 189,
+            "characters_with_whitespace": 276,
+            "nonblank_lines": 13,
+            "utf8_bytes": 276,
+            "sha256": "1241072aa3f00bf54e7c5d62a25e0cf3ed97cd27b083efe51e795c0bd230c651"
+          },
+          "source_sha256": "b1c824f16bac54874d68077bd22183b336d71f9eb98c2af9ca076c13035c9415",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/R09.lm3",
+        "functional": "haskell_comparision/source/lmx/R09.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Неинициализированные поля и отдельные пути локальной/графовой записи нельзя заменить значениями-константами. Минимальная форма одинакова.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/R09_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Различить отсутствие инициализации и готовый ноль; локальная запись даёт 5 без изменения источника, графовая запись заменяет исходное состояние на Ready 5.",
+      "foreign_source": "haskell_comparision/source/haskell/R09.hs",
+      "foreign_entry": "localWrite; graphWrite",
+      "foreign_expected": {
+        "local": 5,
+        "source_after_local": "Uninitialized",
+        "graph": 5,
+        "source_after_graph": "Ready 5"
+      },
+      "foreign_listing_sha256": "5747789bdc0734447646131e843c56d2e811073c22d7caf7a611ead5d634c074",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 555,
+        "characters": 555,
+        "non_whitespace_characters": 454,
+        "nonempty_lines": 17,
+        "physical_lines": 22
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (IORef, newIORef, readIORef, writeIORef)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/R09.hs"
+      ],
+      "foreign_measurement_code": "module R09 where\n\nimport Data.IORef (IORef, newIORef, readIORef, writeIORef)\n\ndata Payload a = Uninitialized | Ready a deriving (Eq, Show)\n\nlocalWrite, graphWrite :: IORef (Payload Int) -> IO Int\nlocalWrite source = do\n  local <- readIORef source >>= newIORef\n  writeIORef local (Ready 5)\n  Ready value <- readIORef local\n  pure value\ngraphWrite source = do\n  writeIORef source (Ready 5)\n  Ready value <- readIORef source\n  pure value\n\nreadyNumber :: Payload Int\nreadyNumber = Ready 0\n\nreadyReference :: Payload (Maybe Int)\nreadyReference = Ready Nothing\n",
+      "foreign_full_metrics": {
+        "characters": 454,
+        "characters_with_whitespace": 555,
+        "nonblank_lines": 17,
+        "utf8_bytes": 555,
+        "sha256": "5747789bdc0734447646131e843c56d2e811073c22d7caf7a611ead5d634c074"
+      }
+    },
+    {
+      "id": "A01",
+      "title": "Shared structural slots and replacement field identity",
+      "status": "related_analogy",
+      "foreign_code": "module A01 where\n\nimport Data.IORef (newIORef, readIORef, modifyIORef')\n\ndata Field = Field { name :: String, value :: Int } deriving (Eq, Show)\n\nreplaceAt :: Int -> a -> [a] -> [a]\nreplaceAt index replacement xs = take index xs ++ [replacement] ++ drop (index+1) xs\n\nexample :: IO (Int, [String])\nexample = do\n  slots <- newIORef [Field \"x\" 1, Field \"y\" 2]\n  let same = slots\n      replacement = [Field \"z\" 9]\n  modifyIORef' same (replaceAt 1 (head replacement))\n  fields <- readIORef slots\n  let Just z = lookup \"z\" [(name field,value field) | field <- fields]\n  pure (length fields * 100 + z, map name fields)\n",
+      "source_symbols": [
+        "A01 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Общий IORef списка Field передаёт изменение через обе ссылки. Заменяется целый Field, включая имя, а не только число. Это явная модель дескриптора с именами; она не приписывает обычным Haskell-record полям возможность менять их имена и не моделирует все правила идентичности примитивов LMX.",
+      "lmx_source": "haskell_comparision/source/lmx/A01.lm3",
+      "lmx_source_sha256": "2a8943b28414ddb552ceb111af5b374aab5930dbaa6fbc9d751dbf386571ba59",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Slots:\n    x :int 1\n    y :int 2\n\nReplacement:\n    z :int 9\n\nSlotProbe:\n    return: int\n    run:\n        same :@ @Slots\n        same[1] := Replacement[0]\n        return: length(@Slots) * 100 + Slots\\z\n",
+          "source_file": "haskell_comparision/source/lmx/A01.lm3",
+          "contract_id": "root/A01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 128,
+            "characters_with_whitespace": 201,
+            "nonblank_lines": 11,
+            "utf8_bytes": 201,
+            "sha256": "2a8943b28414ddb552ceb111af5b374aab5930dbaa6fbc9d751dbf386571ba59"
+          },
+          "source_sha256": "790e25942105f79a68066c6e58b2158fe07c49749eabb72ea041dc7c88cfa375",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Slots:\n    x :int 1\n    y :int 2\n\nReplacement:\n    z :int 9\n\nSlotProbe:\n    return: int\n    run:\n        same :@ @Slots\n        same[1] := Replacement[0]\n        return: length(@Slots) * 100 + Slots\\z\n",
+          "source_file": "haskell_comparision/source/lmx/A01.lm3",
+          "contract_id": "root/A01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 128,
+            "characters_with_whitespace": 201,
+            "nonblank_lines": 11,
+            "utf8_bytes": 201,
+            "sha256": "2a8943b28414ddb552ceb111af5b374aab5930dbaa6fbc9d751dbf386571ba59"
+          },
+          "source_sha256": "790e25942105f79a68066c6e58b2158fe07c49749eabb72ea041dc7c88cfa375",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/A01.lm3",
+        "functional": "haskell_comparision/source/lmx/A01.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Проверяется замена структурной позиции с изменением видимого имени поля и сохранением общего descriptor. Нужна настоящая запись в слот; обе формы минимально совпадают.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/A01_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Две ссылки выбирают одну структуру слотов; замена второго поля y на z сохраняет длину 2 и делает z=9 видимым через исходную ссылку: 209.",
+      "foreign_source": "haskell_comparision/source/haskell/A01.hs",
+      "foreign_entry": "example",
+      "foreign_expected": [
+        209,
+        [
+          "x",
+          "z"
+        ]
+      ],
+      "foreign_listing_sha256": "25aefd134be0a8636fa14cf049070a1a07b66c8bb220be344d838b213da2334f",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 613,
+        "characters": 613,
+        "non_whitespace_characters": 486,
+        "nonempty_lines": 14,
+        "physical_lines": 18
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (newIORef, readIORef, modifyIORef')"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/A01.hs"
+      ],
+      "foreign_measurement_code": "module A01 where\n\nimport Data.IORef (newIORef, readIORef, modifyIORef')\n\ndata Field = Field { name :: String, value :: Int } deriving (Eq, Show)\n\nreplaceAt :: Int -> a -> [a] -> [a]\nreplaceAt index replacement xs = take index xs ++ [replacement] ++ drop (index+1) xs\n\nexample :: IO (Int, [String])\nexample = do\n  slots <- newIORef [Field \"x\" 1, Field \"y\" 2]\n  let same = slots\n      replacement = [Field \"z\" 9]\n  modifyIORef' same (replaceAt 1 (head replacement))\n  fields <- readIORef slots\n  let Just z = lookup \"z\" [(name field,value field) | field <- fields]\n  pure (length fields * 100 + z, map name fields)\n",
+      "foreign_full_metrics": {
+        "characters": 486,
+        "characters_with_whitespace": 613,
+        "nonblank_lines": 14,
+        "utf8_bytes": 613,
+        "sha256": "25aefd134be0a8636fa14cf049070a1a07b66c8bb220be344d838b213da2334f"
+      }
+    },
+    {
+      "id": "V02",
+      "title": "Whole ASCII ticket-code predicate",
+      "status": "complete_pair",
+      "foreign_code": "module V02 where\n\nimport Data.Ix (inRange)\n\naccepts :: String -> Bool\naccepts [a,b,'-',c,d] =\n  all (inRange ('A','Z')) [a,b]\n    && all (inRange ('0','9')) [c,d]\naccepts _ = False\n",
+      "source_symbols": [
+        "V02 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Пятиэлементный pattern match задаёт точную длину; inRange проверяет ASCII-границы. Нет поиска подстроки, locale-зависимых классов или предварительной очистки входа. Bool нормализуется как False→0, True→1. Исходный процедурный LMX с проверенным разделителем --- сохранён без изменения.",
+      "lmx_source": "haskell_comparision/source/lmx/V02.lm3",
+      "lmx_source_sha256": "7d3acb2031e48358c60567af99d4fd0505d6dde779a2e868ce5a91f7c45c8c6d",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "foreign_entry": "accepts",
+      "foreign_expected": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "output_normalization": {
+        "from": "Haskell Bool",
+        "to": "LMX int truth",
+        "expression": "False -> 0; True -> 1",
+        "changes_effects": false
+      },
+      "imports": [
+        "import Data.Ix (inRange)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "foreign_listing_metrics": {
+        "bytes_utf8": 181,
+        "characters": 181,
+        "non_whitespace_characters": 146,
+        "nonempty_lines": 7,
+        "physical_lines": 9
+      },
+      "foreign_listing_sha256": "8451352597c287b2c644b2c7c5e4679b6976d1a9b819cc66fb92ff0156da5aea",
+      "uploaded_lmx_source_sha256": "3c1179924ff6c1e51573e2574318f9cbabf5bc3b03a115e1e9d14892025bf0e9",
+      "lmx_runtime_execution": "NOT_RUN",
+      "source_revision": "Canonical operation integration; source fingerprint only, no new parser/runtime receipt.",
+      "lmx_variants": {
+        "procedural": {
+          "code": "TicketCode:\n    candidate :[]char\n    return: int\n    accepts:\n        if: length(candidate) != 5\n            return: 0\n        i :int 0\n        while: i < 5\n            if: i != 2\n                char:\n                    first := '0'\n                    last := '9'\n                if: i < 2\n                    first := 'A'\n                    last := 'Z'\n                if: candidate[i] < first || candidate[i] > last\n                    return: 0\n                ---\n            i += 1\n        return: candidate[2] = '-'\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/V02.lm3",
+          "contract_id": "root/V02",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 225,
+            "characters_with_whitespace": 527,
+            "nonblank_lines": 20,
+            "utf8_bytes": 527,
+            "sha256": "2cd3a816a3a492b68c84c5c61221ed3177b87d62899b95af473d5bf4dbc10a38"
+          },
+          "source_sha256": "d717db7c7d79c43c9f39017fa7783fcdef979f8c9e31131f3008468898644b4a",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": false
+        },
+        "functional": {
+          "code": "TicketCode:\n    candidate :[]char\n    return: int\n    accepts:\n        throws: copy(@(matches\\throws))\n        return: matches(byteText(candidate), (within(\"A\" \"Z\") times 2) then \"-\" then (asciiDigit times 2))\n",
+          "source_file": "haskell_comparision/source/lmx/V02.lm3",
+          "contract_id": "root/V02",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 162,
+            "characters_with_whitespace": 210,
+            "nonblank_lines": 6,
+            "utf8_bytes": 210,
+            "sha256": "7d3acb2031e48358c60567af99d4fd0505d6dde779a2e868ce5a91f7c45c8c6d"
+          },
+          "source_sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/V02.lm3",
+        "functional": "haskell_comparision/source/lmx/V02.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант перебирает позиции и проверяет ASCII-границы явно. Функциональный строит общий Pattern и применяет matches к полному byteText. Договор — ровно две ASCII-буквы, дефис и две ASCII-цифры.",
+      "lmx_style_comparison": "haskell_comparision/V02_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Принять всю строку ровно из двух ASCII A–Z, дефиса и двух ASCII 0–9. Проверяются одиннадцать входов, включая NUL и не-ASCII символы.",
+      "foreign_source": "haskell_comparision/source/haskell/V02.hs",
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/V02.hs"
+      ],
+      "foreign_measurement_code": "module V02 where\n\nimport Data.Ix (inRange)\n\naccepts :: String -> Bool\naccepts [a,b,'-',c,d] =\n  all (inRange ('A','Z')) [a,b]\n    && all (inRange ('0','9')) [c,d]\naccepts _ = False\n",
+      "foreign_full_metrics": {
+        "characters": 146,
+        "characters_with_whitespace": 181,
+        "nonblank_lines": 7,
+        "utf8_bytes": 181,
+        "sha256": "8451352597c287b2c644b2c7c5e4679b6976d1a9b819cc66fb92ff0156da5aea"
+      }
+    },
+    {
+      "id": "V03",
+      "title": "Inject a read dependency and check interaction counts",
+      "status": "complete_pair",
+      "foreign_code": "module V03 where\n\nimport Data.IORef (newIORef, readIORef, modifyIORef')\n\ntype Candidate = Int -> IO Int -> IO Int\n\nsample, biased, readsTwice :: Candidate\nsample gain readSample = (*gain) <$> readSample\nbiased gain readSample = (+1) <$> sample gain readSample\nreadsTwice gain readSample = readSample >> sample gain readSample\n\ncheck :: Candidate -> IO (Bool, Int)\ncheck candidate = do\n  calls <- newIORef 0\n  let fixedRead = modifyIORef' calls (+1) >> pure 7\n  result <- candidate 4 fixedRead\n  count <- readIORef calls\n  pure (result == 28 && count == 1, count)\n",
+      "source_symbols": [
+        "V03 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Checker явно задаёт gain и read при вызове candidate. В LMX biased/readsTwice вызывают sample без повторной передачи: им доступны те же значения активного DATA Measurement. В Haskell helper получает эти аргументы явно. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
+      "lmx_source": "haskell_comparision/source/lmx/V03.lm3",
+      "lmx_source_sha256": "5f72979004de8bc28eed7089b244f5db9fdf27e597abe93732370d26f510ace0",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Measurement:\n    gain :int\n    read :@\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        discarded :int read()\n        return: sample()\n\nSamplingCheck:\n    candidate :@\n    calls :int 0\n    return: int\n    fixedRead:\n        \\calls += 1\n        return: 7\n    check:\n        \\calls := 0\n        result :int candidate(gain := 4, read := fixedRead)\n        if: result != 28\n            return: 0\n        return: \\calls = 1\n",
+          "source_file": "haskell_comparision/source/lmx/procedural/V03.lm3",
+          "contract_id": "root/V03",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 297,
+            "characters_with_whitespace": 493,
+            "nonblank_lines": 24,
+            "utf8_bytes": 493,
+            "sha256": "b911b26dd8fcf7e94acfbc3db62730dcc73c34cfec77314db1a752f428206301"
+          },
+          "source_sha256": "7f7fe33ce570ccbf6e6c2b091b05081269c7881ac290fcefa8261fc4ff208494",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Measurement:\n    gain :int\n    read :@\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        discarded :int read()\n        return: sample()\n\nSamplingCheck:\n    candidate :@\n    calls :int 0\n    return: int\n    fixedRead:\n        \\calls += 1\n        return: 7\n    check:\n        \\calls := 0\n        result :int candidate(gain := 4, read := fixedRead)\n        return: result = 28 && \\calls = 1\n",
+          "source_file": "haskell_comparision/source/lmx/V03.lm3",
+          "contract_id": "root/V03",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 287,
+            "characters_with_whitespace": 461,
+            "nonblank_lines": 22,
+            "utf8_bytes": 461,
+            "sha256": "5f72979004de8bc28eed7089b244f5db9fdf27e597abe93732370d26f510ace0"
+          },
+          "source_sha256": "fbd48a64dbd04e63f508a6363b2c92f7cfd92485aea828050d10a6c6393bdc4d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/procedural/V03.lm3",
+        "functional": "haskell_comparision/source/lmx/V03.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант ветвится по результату; функциональный соединяет проверки выражением. Сам candidate вызывается ровно один раз, счётчик чтений сохраняется.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/V03_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Checker принимает произвольный кандидат, внедряет read, проверяет результат 28 и ровно одно чтение. Good: True/1, biased: False/1, readsTwice: False/2.",
+      "foreign_source": "haskell_comparision/source/haskell/V03.hs",
+      "foreign_entry": "check sample; check biased; check readsTwice",
+      "foreign_expected": [
+        [
+          true,
+          1
+        ],
+        [
+          false,
+          1
+        ],
+        [
+          false,
+          2
+        ]
+      ],
+      "foreign_listing_sha256": "e8e480a131cf14d9503735aa24fb790ec4f2af21054ee0253ccd8ce410714f4a",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 563,
+        "characters": 563,
+        "non_whitespace_characters": 459,
+        "nonempty_lines": 14,
+        "physical_lines": 18
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Data.IORef (newIORef, readIORef, modifyIORef')"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/V03.hs"
+      ],
+      "foreign_measurement_code": "module V03 where\n\nimport Data.IORef (newIORef, readIORef, modifyIORef')\n\ntype Candidate = Int -> IO Int -> IO Int\n\nsample, biased, readsTwice :: Candidate\nsample gain readSample = (*gain) <$> readSample\nbiased gain readSample = (+1) <$> sample gain readSample\nreadsTwice gain readSample = readSample >> sample gain readSample\n\ncheck :: Candidate -> IO (Bool, Int)\ncheck candidate = do\n  calls <- newIORef 0\n  let fixedRead = modifyIORef' calls (+1) >> pure 7\n  result <- candidate 4 fixedRead\n  count <- readIORef calls\n  pure (result == 28 && count == 1, count)\n",
+      "foreign_full_metrics": {
+        "characters": 459,
+        "characters_with_whitespace": 563,
+        "nonblank_lines": 14,
+        "utf8_bytes": 563,
+        "sha256": "e8e480a131cf14d9503735aa24fb790ec4f2af21054ee0253ccd8ce410714f4a"
+      }
+    },
+    {
+      "id": "V04",
+      "title": "Distinguish a named failure from a numeric result",
+      "status": "complete_pair",
+      "foreign_code": "module V04 where\n\nimport Control.Exception (Exception, catch, throwIO)\n\ndata NoSample = NoSample deriving Show\ninstance Exception NoSample\n\nunavailable, zero :: IO Int\nunavailable = throwIO NoSample\nzero = pure 0\n\ncheck :: IO Int -> IO Int\ncheck candidate = (candidate >> pure 0) `catch` (\\NoSample -> pure 1)\n",
+      "source_symbols": [
+        "V04 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "NoSample — отдельный тип Exception. catch обрабатывает только этот тип; zero успешно возвращает 0 и checker возвращает 0. Другая ошибка не поглощается. В сравнении показаны объявления исключения, throwIO и весь обработчик, без ручного сравнения строк имени ошибки.",
+      "lmx_source": "haskell_comparision/source/lmx/V04.lm3",
+      "lmx_source_sha256": "6c4e195127a07c71e5636e67aee95f1e6522ca770da4380226682d433e7a1af6",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    candidate :@\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch:\n            NoSample:\n                return: 1\n",
+          "source_file": "haskell_comparision/source/lmx/V04.lm3",
+          "contract_id": "root/V04",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "6c4e195127a07c71e5636e67aee95f1e6522ca770da4380226682d433e7a1af6"
+          },
+          "source_sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    candidate :@\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch:\n            NoSample:\n                return: 1\n",
+          "source_file": "haskell_comparision/source/lmx/V04.lm3",
+          "contract_id": "root/V04",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "6c4e195127a07c71e5636e67aee95f1e6522ca770da4380226682d433e7a1af6"
+          },
+          "source_sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/V04.lm3",
+        "functional": "haskell_comparision/source/lmx/V04.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Именованный catch отличает NoSample от нормального нулевого результата. Его минимальная прямая форма общая; универсальное recover изменило бы границу типов/ошибок.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/V04_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Распознать именно именованную ошибку NoSample; обычный числовой ноль ошибкой не считается.",
+      "foreign_source": "haskell_comparision/source/haskell/V04.hs",
+      "foreign_entry": "check unavailable; check zero",
+      "foreign_expected": [
+        1,
+        0
+      ],
+      "foreign_listing_sha256": "a2237d6d6a1b45271cca556d3d495ec78d5400280c68ea30d1e327d9f1a3bd73",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 310,
+        "characters": 310,
+        "non_whitespace_characters": 257,
+        "nonempty_lines": 9,
+        "physical_lines": 13
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Control.Exception (Exception, catch, throwIO)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/V04.hs"
+      ],
+      "foreign_measurement_code": "module V04 where\n\nimport Control.Exception (Exception, catch, throwIO)\n\ndata NoSample = NoSample deriving Show\ninstance Exception NoSample\n\nunavailable, zero :: IO Int\nunavailable = throwIO NoSample\nzero = pure 0\n\ncheck :: IO Int -> IO Int\ncheck candidate = (candidate >> pure 0) `catch` (\\NoSample -> pure 1)\n",
+      "foreign_full_metrics": {
+        "characters": 257,
+        "characters_with_whitespace": 310,
+        "nonblank_lines": 9,
+        "utf8_bytes": 310,
+        "sha256": "a2237d6d6a1b45271cca556d3d495ec78d5400280c68ea30d1e327d9f1a3bd73"
+      }
+    },
+    {
+      "id": "V05",
+      "title": "Command/read integration check and fault modes",
+      "status": "complete_pair",
+      "foreign_code": "module V05 where\n\nimport Prelude hiding (reads)\nimport Data.IORef (IORef, newIORef, readIORef, modifyIORef')\n\ndata State = State\n  { commanded :: Int, sensed :: Int, writes :: Int, reads :: Int, trace :: Int }\n  deriving (Eq, Show)\ndata Device = Device { set :: Int -> IO Int, observe :: IO Int }\n\nmakeDevice :: Int -> IO (Device, IORef State)\nmakeDevice fault = do\n  state <- newIORef (State 0 0 0 0 0)\n  let mark event = modifyIORef' state (\\s -> s { trace = trace s * 10 + event })\n      setCommand command = do\n        modifyIORef' state (\\s -> s { commanded = command, writes = writes s + 1,\n          sensed = case fault of { 0 -> command; 1 -> 0; 2 -> 1; _ -> sensed s } })\n        mark command\n        pure 1\n      readSensor = do\n        modifyIORef' state (\\s -> s { reads = reads s + 1 })\n        mark 2\n        sensed <$> readIORef state\n  pure (Device setCommand readSensor, state)\n\ncycleDevice :: Device -> Int -> IO Bool\ncycleDevice candidate command = do\n  ack <- set candidate command\n  seen <- observe candidate\n  pure (ack == 1 && seen == command)\n\ncheck :: Device -> IO Bool\ncheck candidate = do\n  on <- cycleDevice candidate 1\n  off <- cycleDevice candidate 0\n  pure (on && off)\n",
+      "source_symbols": [
+        "V05 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Device хранит две произвольные операции. Общая cycleDevice выполняет set и observe; check сначала исполняет оба IO-цикла, затем применяет && к полученным Bool. Поэтому ошибка первого сравнения не отменяет выключение. State позволяет проверить commanded=0 и sensed=0/0/1. Сравнивается этот локальный контракт устройства; внутренние parent-адреса LMX не объявлены Haskell-адресами.",
+      "lmx_source": "haskell_comparision/source/lmx/V05.lm3",
+      "lmx_source_sha256": "ea1298235a6eeddb95a44d4e239aa933e328180f1b870d7e34806746a307b6c3",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Indicator:\n    command :int\n    fault :int 0\n    commanded :int 0\n    sensed :int 0\n    writes :int 0\n    reads :int 0\n    trace :int 0\n    return: int\n    mark:\n        \\trace := \\trace * 10 + command\n        return: 1\n    set:\n        \\commanded := command\n        \\writes += 1\n        mark(command)\n        if: \\fault = 0\n            \\sensed := command\n        if: \\fault = 1\n            \\sensed := 0\n        if: \\fault = 2\n            \\sensed := 1\n        return: 1\n    observe:\n        \\reads += 1\n        mark(2)\n        return: \\sensed\n\nCommissioning:\n    candidate :@\n    command :int\n    return: int\n    cycle:\n        int:\n            ack := candidate\\set(command := command)\n            seen := candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int:\n            on := cycle(candidate := candidate, command := 1)\n            off := cycle(candidate := candidate, command := 0)\n        return: on && off\n",
+          "source_file": "haskell_comparision/source/lmx/V05.lm3",
+          "contract_id": "root/V05",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 548,
+            "characters_with_whitespace": 943,
+            "nonblank_lines": 41,
+            "utf8_bytes": 943,
+            "sha256": "ea1298235a6eeddb95a44d4e239aa933e328180f1b870d7e34806746a307b6c3"
+          },
+          "source_sha256": "d1062dbde17bef3ee4f138321becd7563fde3ddfe5fd91f5112b3d6684c23dd9",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Indicator:\n    command :int\n    fault :int 0\n    commanded :int 0\n    sensed :int 0\n    writes :int 0\n    reads :int 0\n    trace :int 0\n    return: int\n    mark:\n        \\trace := \\trace * 10 + command\n        return: 1\n    set:\n        \\commanded := command\n        \\writes += 1\n        mark(command)\n        if: \\fault = 0\n            \\sensed := command\n        if: \\fault = 1\n            \\sensed := 0\n        if: \\fault = 2\n            \\sensed := 1\n        return: 1\n    observe:\n        \\reads += 1\n        mark(2)\n        return: \\sensed\n\nCommissioning:\n    candidate :@\n    command :int\n    return: int\n    cycle:\n        int:\n            ack := candidate\\set(command := command)\n            seen := candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int:\n            on := cycle(candidate := candidate, command := 1)\n            off := cycle(candidate := candidate, command := 0)\n        return: on && off\n",
+          "source_file": "haskell_comparision/source/lmx/V05.lm3",
+          "contract_id": "root/V05",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 548,
+            "characters_with_whitespace": 943,
+            "nonblank_lines": 41,
+            "utf8_bytes": 943,
+            "sha256": "ea1298235a6eeddb95a44d4e239aa933e328180f1b870d7e34806746a307b6c3"
+          },
+          "source_sha256": "d1062dbde17bef3ee4f138321becd7563fde3ddfe5fd91f5112b3d6684c23dd9",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/V05.lm3",
+        "functional": "haskell_comparision/source/lmx/V05.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Оба цикла set/observe должны выполняться безусловно, в том числе после неуспешного первого. Замена на короткое замыкание пропустила бы off. Общие mark/cycle и обязательные эффекты сохраняются.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/V05_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Два обязательных цикла set(1),observe,set(0),observe; при fault=0/1/2 ответы True/False/False. Всегда две записи, два чтения, trace=1202.",
+      "foreign_source": "haskell_comparision/source/haskell/V05.hs",
+      "foreign_entry": "check =<< fst <$> makeDevice fault",
+      "foreign_expected": {
+        "results": [
+          true,
+          false,
+          false
+        ],
+        "writes": 2,
+        "reads": 2,
+        "trace": 1202,
+        "commanded": 0,
+        "sensed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "foreign_listing_sha256": "48b8949186ca57d98fdc0618d4a9947186da675f50fb660800f093384224282f",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 1200,
+        "characters": 1200,
+        "non_whitespace_characters": 885,
+        "nonempty_lines": 31,
+        "physical_lines": 36
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Prelude hiding (reads)",
+        "import Data.IORef (IORef, newIORef, readIORef, modifyIORef')"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/V05.hs"
+      ],
+      "foreign_measurement_code": "module V05 where\n\nimport Prelude hiding (reads)\nimport Data.IORef (IORef, newIORef, readIORef, modifyIORef')\n\ndata State = State\n  { commanded :: Int, sensed :: Int, writes :: Int, reads :: Int, trace :: Int }\n  deriving (Eq, Show)\ndata Device = Device { set :: Int -> IO Int, observe :: IO Int }\n\nmakeDevice :: Int -> IO (Device, IORef State)\nmakeDevice fault = do\n  state <- newIORef (State 0 0 0 0 0)\n  let mark event = modifyIORef' state (\\s -> s { trace = trace s * 10 + event })\n      setCommand command = do\n        modifyIORef' state (\\s -> s { commanded = command, writes = writes s + 1,\n          sensed = case fault of { 0 -> command; 1 -> 0; 2 -> 1; _ -> sensed s } })\n        mark command\n        pure 1\n      readSensor = do\n        modifyIORef' state (\\s -> s { reads = reads s + 1 })\n        mark 2\n        sensed <$> readIORef state\n  pure (Device setCommand readSensor, state)\n\ncycleDevice :: Device -> Int -> IO Bool\ncycleDevice candidate command = do\n  ack <- set candidate command\n  seen <- observe candidate\n  pure (ack == 1 && seen == command)\n\ncheck :: Device -> IO Bool\ncheck candidate = do\n  on <- cycleDevice candidate 1\n  off <- cycleDevice candidate 0\n  pure (on && off)\n",
+      "foreign_full_metrics": {
+        "characters": 885,
+        "characters_with_whitespace": 1200,
+        "nonblank_lines": 31,
+        "utf8_bytes": 1200,
+        "sha256": "48b8949186ca57d98fdc0618d4a9947186da675f50fb660800f093384224282f"
+      }
+    },
+    {
+      "id": "M01",
+      "title": "Serial state updates at one Message owner",
+      "status": "complete_pair",
+      "foreign_code": "module M01 where\n\nimport Control.Concurrent (MVar, putMVar)\nimport Control.Concurrent.Chan (Chan, readChan)\n\ndata CounterRequest = AddBy Int (MVar Int) | ReadValue (MVar Int) | Stop (MVar ())\n\ncounterLoop :: Chan CounterRequest -> Int -> IO ()\ncounterLoop inbox value = do\n  request <- readChan inbox\n  case request of\n    AddBy delta reply -> do\n      let next = value + delta\n      next `seq` putMVar reply next\n      counterLoop inbox next\n    ReadValue reply -> putMVar reply value >> counterLoop inbox value\n    Stop ack -> putMVar ack ()\n",
+      "source_symbols": [
+        "M01 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "Chan и MVar — реальные средства base. В сравниваемом модуле целиком показан service loop, включая завершение; запуск потоков и проверка ответов находятся в одинаково исключённом из размера внешнем harness. Проверяются оба допустимых набора промежуточных ответов. HTTP и распределённая доставка не входят в эту локальную пару.",
+      "lmx_source": "haskell_comparision/source/lmx/M01.lm3",
+      "lmx_source_sha256": "87b1733af60c796b558ad55faf997c06520db3da66fe2fd419414fe2c59e0aaa",
+      "pair_ratio_eligible": true,
+      "execution_status": "NOT_RUN",
+      "foreign_entry": "validation.counterFixture",
+      "foreign_expected": 13,
+      "output_normalization": null,
+      "imports": [
+        "import Control.Concurrent (MVar, putMVar)",
+        "import Control.Concurrent.Chan (Chan, readChan)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "foreign_listing_metrics": {
+        "bytes_utf8": 544,
+        "characters": 544,
+        "non_whitespace_characters": 425,
+        "nonempty_lines": 14,
+        "physical_lines": 17
+      },
+      "foreign_listing_sha256": "115e23bdb255a1ce07d13c07cdcbd7a23175bce91c852c9f571425ab21f7ddcd",
+      "verification_symbols": [
+        "counterExample"
+      ],
+      "counting_boundary": "CounterRequest and counterLoop service only; counterExample sender/launch/assertion harness is excluded.",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Counter:\n    value :int 0\n    delta :int\n    return: int\n    add:\n        \\value += delta\n        return: read()\n    read:\n        return: \\value\n",
+          "source_file": "haskell_comparision/source/lmx/M01.lm3",
+          "contract_id": "root/M01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 85,
+            "characters_with_whitespace": 146,
+            "nonblank_lines": 9,
+            "utf8_bytes": 146,
+            "sha256": "87b1733af60c796b558ad55faf997c06520db3da66fe2fd419414fe2c59e0aaa"
+          },
+          "source_sha256": "d5530e2f38b7108e9cf03408c78812418a19394ca5101ced989a3e4c721d1f30",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Counter:\n    value :int 0\n    delta :int\n    return: int\n    add:\n        \\value += delta\n        return: read()\n    read:\n        return: \\value\n",
+          "source_file": "haskell_comparision/source/lmx/M01.lm3",
+          "contract_id": "root/M01",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 85,
+            "characters_with_whitespace": 146,
+            "nonblank_lines": 9,
+            "utf8_bytes": 146,
+            "sha256": "87b1733af60c796b558ad55faf997c06520db3da66fe2fd419414fe2c59e0aaa"
+          },
+          "source_sha256": "d5530e2f38b7108e9cf03408c78812418a19394ca5101ced989a3e4c721d1f30",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/M01.lm3",
+        "functional": "haskell_comparision/source/lmx/M01.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Сериализованное изменение состояния одного Message-owner — сам договор. Одна запись и вызов общего read являются минимальной формой в обоих стилях.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/M01_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Один владелец последовательно принимает два запроса +4 и +9 от разных отправителей. После обоих ответов чтение даёт 13 при любом порядке поступления.",
+      "foreign_source": "haskell_comparision/source/haskell/M01.hs",
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/M01.hs"
+      ],
+      "foreign_measurement_code": "module M01 where\n\nimport Control.Concurrent (MVar, putMVar)\nimport Control.Concurrent.Chan (Chan, readChan)\n\ndata CounterRequest = AddBy Int (MVar Int) | ReadValue (MVar Int) | Stop (MVar ())\n\ncounterLoop :: Chan CounterRequest -> Int -> IO ()\ncounterLoop inbox value = do\n  request <- readChan inbox\n  case request of\n    AddBy delta reply -> do\n      let next = value + delta\n      next `seq` putMVar reply next\n      counterLoop inbox next\n    ReadValue reply -> putMVar reply value >> counterLoop inbox value\n    Stop ack -> putMVar ack ()\n",
+      "foreign_full_metrics": {
+        "characters": 425,
+        "characters_with_whitespace": 544,
+        "nonblank_lines": 14,
+        "utf8_bytes": 544,
+        "sha256": "115e23bdb255a1ce07d13c07cdcbd7a23175bce91c852c9f571425ab21f7ddcd"
+      }
+    },
+    {
+      "id": "M05",
+      "title": "Void Message procedure without a fabricated reply",
+      "status": "related_analogy",
+      "foreign_code": "module M05 where\n\nimport Control.Concurrent.Chan (Chan, readChan)\nimport Data.IORef (IORef, writeIORef)\n\nset :: IORef Int -> Int -> IO ()\nset = writeIORef\n\nlampLoop :: Chan (Maybe Int) -> IORef Int -> IO ()\nlampLoop inbox state = do\n  request <- readChan inbox\n  case request of\n    Just command -> set state command >> lampLoop inbox state\n    Nothing -> pure ()\n",
+      "source_symbols": [
+        "M05 (complete module)"
+      ],
+      "source_ranges": [],
+      "contract_notes": "lampLoop читает команды без поля для reply и вызывает IO () setter. Nothing завершает внешний тестовый worker. Harness ожидает завершение потока отдельно; эта синхронизация не является ответом на set. Фикстура действительно наблюдает state=1. Отсутствие прикладного reply выражено типом и телом worker; HTTP/Message-доставку LMX и её счётчики этот локальный Haskell-код не исполняет.",
+      "lmx_source": "haskell_comparision/source/lmx/M05.lm3",
+      "lmx_source_sha256": "bbfcc16204e8eeb7e07cdfb6a7c33ecb5c137ba74259f2059f43a5c98433e767",
+      "pair_ratio_eligible": false,
+      "execution_status": "NOT_RUN",
+      "lmx_variants": {
+        "procedural": {
+          "code": "Lamp:\n    state :int 0\n    command :int\n    set:\n        \\state := command\n",
+          "source_file": "haskell_comparision/source/lmx/M05.lm3",
+          "contract_id": "root/M05",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 45,
+            "characters_with_whitespace": 75,
+            "nonblank_lines": 5,
+            "utf8_bytes": 75,
+            "sha256": "bbfcc16204e8eeb7e07cdfb6a7c33ecb5c137ba74259f2059f43a5c98433e767"
+          },
+          "source_sha256": "e574e459007a310cf09813d3293318566ae773fbb464f947cb7a16fcbb2cc152",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        },
+        "functional": {
+          "code": "Lamp:\n    state :int 0\n    command :int\n    set:\n        \\state := command\n",
+          "source_file": "haskell_comparision/source/lmx/M05.lm3",
+          "contract_id": "root/M05",
+          "runtime_execution": "NOT_RUN",
+          "metrics": {
+            "characters": 45,
+            "characters_with_whitespace": 75,
+            "nonblank_lines": 5,
+            "utf8_bytes": 75,
+            "sha256": "bbfcc16204e8eeb7e07cdfb6a7c33ecb5c137ba74259f2059f43a5c98433e767"
+          },
+          "source_sha256": "e574e459007a310cf09813d3293318566ae773fbb464f947cb7a16fcbb2cc152",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
+        }
+      },
+      "lmx_comparison_variants": {
+        "procedural": "haskell_comparision/source/lmx/M05.lm3",
+        "functional": "haskell_comparision/source/lmx/M05.lm3"
+      },
+      "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
+      "style_relation": "same_minimal_form",
+      "style_note": "Единственная операция — void-процедура Message с записью состояния и без выдуманного reply. Обе формы совпадают; возвращаемое значение не добавляется.",
+      "lmx_runtime_execution": "NOT_RUN",
+      "lmx_style_comparison": "haskell_comparision/M05_comparision.md",
+      "lmx_operation_phase": "after_root_startup",
+      "common_contract": "Процедура set сохраняет состояние 1 и не имеет контракта прикладного ответа. Отсутствие результата не должно порождать фиктивный ACK.",
+      "foreign_source": "haskell_comparision/source/haskell/M05.hs",
+      "foreign_entry": "validation.lampFixture",
+      "foreign_expected": 1,
+      "foreign_listing_sha256": "c5fcc43cc7967f60be720bbc6858a1dbcd9a423c847952a3a3b75e4a71cd05c1",
+      "foreign_listing_metrics": {
+        "bytes_utf8": 364,
+        "characters": 364,
+        "non_whitespace_characters": 289,
+        "nonempty_lines": 11,
+        "physical_lines": 14
+      },
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "imports": [
+        "import Control.Concurrent.Chan (Chan, readChan)",
+        "import Data.IORef (IORef, writeIORef)"
+      ],
+      "dependencies": [
+        "base >=4.9 && <5"
+      ],
+      "custom_dependencies": [],
+      "foreign_measurement_sources": [
+        "haskell_comparision/source/haskell/M05.hs"
+      ],
+      "foreign_measurement_code": "module M05 where\n\nimport Control.Concurrent.Chan (Chan, readChan)\nimport Data.IORef (IORef, writeIORef)\n\nset :: IORef Int -> Int -> IO ()\nset = writeIORef\n\nlampLoop :: Chan (Maybe Int) -> IORef Int -> IO ()\nlampLoop inbox state = do\n  request <- readChan inbox\n  case request of\n    Just command -> set state command >> lampLoop inbox state\n    Nothing -> pure ()\n",
+      "foreign_full_metrics": {
+        "characters": 289,
+        "characters_with_whitespace": 364,
+        "nonblank_lines": 11,
+        "utf8_bytes": 364,
+        "sha256": "c5fcc43cc7967f60be720bbc6858a1dbcd9a423c847952a3a3b75e4a71cd05c1"
+      }
+    }
+  ],
+  "lmx_comparison_policy": "Both complete LMX style sources are measured separately. A shared source is counted once within a style. Historical execution results are separate from these measurements.",
+  "lmx_execution_contract": {
+    "startup_target": "root",
+    "startup_level": "L3 Thread",
+    "root_has_data": false,
+    "root_accepts_user_arguments": false,
+    "local_declarations_and_calls": "The ordinary common language mechanism applies at the root and at later calls.",
+    "case_operation_phase": "after_root_startup",
+    "named_operation_is_startup": false,
+    "case_actuals": "invoke/inputs/args describe ordinary later case operations, not startup arguments for the root.",
+    "argument_fixture": "A parent stub may have its own arguments and send a message to the root; this does not give DATA or user arguments to the root.",
+    "source_dependencies": "Required source definitions and load_before dependencies belong to the fixture. They do not introduce a DATA-load startup or a named alternative entry."
+  },
+  "lmx_runner_contract": "Always start the root as an L3 Thread without DATA or user arguments. Local declarations and calls use the ordinary common language mechanism. An invoke path or named case operation is performed by the root or an ordinary handler after startup; Main and Example\\run are not alternative program entries. A parent stub with its own arguments may send a message to the root. load_before lists required fixture definitions; import exposes existing names, not a new file loader. These records specify acceptance observations and do not claim an executed LMX runner."
+}

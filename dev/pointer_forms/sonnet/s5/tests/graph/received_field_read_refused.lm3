@@ -1,0 +1,21 @@
+# A path read does not execute the selected declaration record (#path-reads-no-execution, LMX_semantics.en.md:2033; the author, 17 Nov): `Holder\p` is the RECORD of `int: p touch()`, a Structure, so `length` takes it, and
+# `touch()` never runs: the run completes and `calls` stays 0. (The 15 Nov rule, #call-frame-20261115, executed it and `length` refused the number 7: withdrawn.)
+# The reads run in the root's sub main, which names the root by `node[0]`; `before` and `Holder` are the root's
+# places, denoted transparently (#binding-caller-place).
+(
+    Observed:
+        int: before 0
+)
+int: calls 0
+fn: touch () int
+    node\calls := node\calls + 1
+    return: 7
+@: Holder (int: p touch())
+int: before 0
+before := 1
+sub: main ()
+    @: shared node[0]
+    shared\Observed\before := before
+    int: observed length(Holder\p)
+    before := 2
+main()

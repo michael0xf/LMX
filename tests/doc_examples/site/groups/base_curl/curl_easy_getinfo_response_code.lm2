@@ -1,0 +1,3 @@
+response :long 0
+status :net\curl\CURLcode net\curl\curl_easy_getinfo_response_code(easy, @response)
+notFound :int (status = 0 && response = 404)

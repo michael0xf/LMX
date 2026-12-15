@@ -1,0 +1,15 @@
+CacheMessage:
+    store :@
+    value :int
+    ready :int 0
+    cached :int 0
+    return: int
+    get:
+        if: \ready = 0
+            \cached := store\read()
+            \ready := 1
+        return: \cached
+    put:
+        store\write(value)
+        \ready := 0
+        return: value

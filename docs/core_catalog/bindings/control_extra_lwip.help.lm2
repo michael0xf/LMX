@@ -1,0 +1,91 @@
+C99Help_control_extra_lwip:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "control_extra:lwip"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/control_extra_lwip.lmx"
+    methodGuide :[]char "help/control_extra_lwip.md#method-capi_d07e10ad3700a329"
+    Brief:
+        title :[]char "lwIP IP networking"
+        summary :[]char "Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. Pure address utilities do not require a running network interface."
+        operation :[]char "Check the full-width IPv4 subnet mask 255.255.255.255."
+        nativeSymbol :[]char "ip4_addr_netmask_valid"
+        cDeclaration :[]char "u8_t ip4_addr_netmask_valid ( u32_t netmask )"
+        nativeResult :[]char "u8_t"
+        resultModel :[]char "u8_t"
+        adapterResult :[]char "u8_t"
+        version :[]char "2.2.2 development snapshot (header 2.2.2, exact commit below)"
+        license :[]char "BSD-3-Clause; required ppp_impl.h also retains permissive MBSI/Global Election Systems notice"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "lwIP — IP-сеть"
+            summary :[]char "Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. Операции над адресами не требуют работающего сетевого интерфейса."
+            operation :[]char "Проверка полной IPv4-маски подсети 255.255.255.255."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_d07e10ad3700a329"
+        adapter :[]char "net\\ip4_addr_netmask_valid"
+        call :[]char "net\\ip4_addr_netmask_valid"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "netmask"
+            meaning :[]char "The all-ones 32-bit mask; its bytes are identical in host and network order."
+            valueNotation :[]char "4294967295"
+    ---
+    Examples:
+        usage:
+            netmask :net\lwip\u32_t
+            return: net\lwip\u8_t
+            run:
+                return: net\ip4_addr_netmask_valid(netmask)
+    ---
+    Tests:
+        file :[]char "control_extra_lwip.help.lm2"
+        entry :[]char "C99Help_control_extra_lwip\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_control_extra_lwip\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Check the full-width IPv4 subnet mask 255.255.255.255."
+        behavior:
+            netmask :net\lwip\u32_t
+            return: int
+            check:
+                input00_00 :net\lwip\u32_t netmask
+                actual00 :net\lwip\u8_t C99Help_control_extra_lwip\Examples\usage\run(input00_00)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4_addr.c"
+            line :int 93
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Accepts a contiguous sequence of leading ones followed by zeros; the all-ones mask is valid."
+            sha256 :[]char "b440b85c9e49e60510cfa61d40e24b0e2ad480e23a821a94017e42df09dcf8be"
+        upstream000:
+            url :[]char "https://github.com/lwip-tcpip/lwip"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/lwip-tcpip/lwip/commit/3aa95579e578b97b42d7871fe480f2601313066e"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://codeload.github.com/lwip-tcpip/lwip/tar.gz/3aa95579e578b97b42d7871fe480f2601313066e"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4_addr.c"
+            line :int 93
+            kind :[]char "c_source"
+            symbol :[]char "ip4_addr_netmask_valid"
+            sha256 :[]char "b440b85c9e49e60510cfa61d40e24b0e2ad480e23a821a94017e42df09dcf8be"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-93"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-93"

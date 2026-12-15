@@ -1,0 +1,18 @@
+First:
+    marker :int 4
+
+Second:
+    marker :int 9
+
+Actions:
+    context: selected :@
+    Methods:
+        replace:
+            selected := @Second
+
+Checks:
+    return: int
+    demo:
+        context: selected :@ @First
+        Actions\Methods\replace()
+        return: selected\marker

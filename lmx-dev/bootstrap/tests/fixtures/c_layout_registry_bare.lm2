@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+layout:
+    BootstrapHeader:
+        parent :@BootstrapHeader
+        length :size_t
+        storage :@
+    BootstrapHeaderAlignment:
+        prefix :char
+        value :BootstrapHeader
+    BootstrapLink:
+        next :@BootstrapLink
+        value :double
+end: layout
+sys.c\layout:

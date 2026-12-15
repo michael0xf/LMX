@@ -1,0 +1,1 @@
+int: order := net\lwip\lwip_stricmp(host canonical), sameHost := order = 0

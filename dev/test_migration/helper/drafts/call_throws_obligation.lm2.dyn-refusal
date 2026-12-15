@@ -1,0 +1,56 @@
+# Slice 418, the road of the signature: the obligation of the throws of a selected code is checked where a `call` is run, in a walked root as in the native one
+# (the book, #exceptions: the caller must provide a `catch` for each name or include it in its own `throws`; a call without either treatment is rejected).
+# bad declares `throws: Bad`; the first call has `catch: satisfies ()` only, so it is refused before the body (entered stays 0); the second has `catch: Bad ()`
+# and enters; the third receives the payload 5 once arm() has set the graph field `raising`.
+@: BadArea (
+    return: int
+    bad(
+        throws: Bad
+        node\entered := node\entered + 1
+        if: node\[0]raising != 0
+            throw: Bad(5)
+        return: 7
+    )
+)
+@: target BadArea\bad
+@: GetEnteredArea (
+    return: int
+    get_entered(
+        return: node\entered
+    )
+)
+@: ArmArea (
+    return: int
+    arm(
+        node\[0]raising := 1
+        return: 0
+    )
+)
+
+int: entered 0
+int: raising 0
+int: refused 0
+---
+    call: target
+    catch: satisfies ()
+        refused := 1
+---
+int: after_refusal GetEnteredArea\get_entered()
+---
+    call: target
+    catch: Bad ()
+        refused := 2
+---
+int: after_success GetEnteredArea\get_entered()
+int: armed ArmArea\arm()
+int: payload 0
+---
+    call: target
+    catch: Bad (int: value)
+        payload := value
+---
+int: answer 81
+if: refused = 1 && after_refusal = 0 && after_success = 1 && payload = 5
+    answer := 7
+send: exit(exit_code: answer; stdout: ""; stderr: "")
+return

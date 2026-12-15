@@ -1,0 +1,4 @@
+refresh at: 2026-12-05 16:28:42 -0300
+source: /mnt/c/Nyasha_Planet/LMX/tests/parser/current (the current worktree; the bats517 copy was stale in dynamic_binding/)
+files: repo 858, windows 858
+VERIFY: byte-identical (858 files)

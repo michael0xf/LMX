@@ -1,0 +1,18 @@
+# Ordinary own char array + sizeof: bytes (was c.array + c.sizeof).
+fn: activation (@: char text) size_t
+    []: char buffer 32
+    size_t: used 0U
+    buffer[0]: text[0]
+    used: sizeof: buffer
+    while: used > 0U
+        break
+    return: used
+end: activation
+
+@: char text
+text: "x"
+if: activation(text) != 32U
+    sendMessage: exit(exit_code: 5; stdout: ""; stderr: "")
+    return
+sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
+return

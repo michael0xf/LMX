@@ -1,0 +1,17 @@
+# h05_call_a_c: Counter\steps is 2 by the norm.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+call((2) Step\add)
+int: code 7
+if: Counter\steps != 2
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

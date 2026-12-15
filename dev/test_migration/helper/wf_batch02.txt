@@ -1,0 +1,31 @@
+Read ONE test file and classify it for the LMX test-corpus migration. Read-only.
+
+File (absolute path): FILEPATH
+
+Context: the corpus migrates old executable fn/sub declarations to the new structural-call semantics. Migration rules (short):
+- fn: name (formals) RET [ (data block) ] with body -> an area Structure: formals first, then former DATA fields, then return, then `name:` with the old body. `end: name` lines are removed (blocks close by indentation).
+- sub: same, no return field.
+- Old DATA blocks on fn/sub (e.g. `fn: f () int (int: x 0)`) and reads `name\data\x` involve activation places: accumulation tests need separate addressable state via explicit path `area\x` (rule 16).
+- `call(A C)` two-operand call: A is now actuals (rule 18: old data-substitution forms data := / return := / fncall are NOT added to the corpus).
+- `length(name\data)` -> formals by names/positions (rule 19).
+- `private:` receiver is REMOVED (rule 20: wrapper off, contents to normal level; tests whose purpose is private itself stay class B).
+- `node` inside a moved body = the area (rule 21): every node use recomputed; undeterminable path -> class B.
+- R0 programs (no named entry): areas declared under `const:` (rule 9); a former `Main:` record with actions must be REACHED by an ordinary call `Area\main()` (rule 22); root declaring Structures (D:, Library, Observed) go under `const:`; `@: Name (...)` reference records kept unless they served as declarations.
+- Rule 25: a check observing a ROOT slot (e.g. root `r`) -> const: Observed area with the field, root code writes `Observed\r := ...`; observation place change named.
+- Rule 26: no-local-publication checks read the written declaration via an explicit structural path from an accessible area, no `code` link, no body call.
+- Rule 27: bare `a: ...` in R0 code does NOT declare a name (it calls the head); real declarations go under const:; merge results received by explicit reference `@: a (qualifiers merge(...))`, qualifiers stay on the same operands.
+- Class A = mechanically migratable, finished text possible. Class B = a rule does not determine the result (question needed). Class C = negative test whose refusal cause persists. Class D = parser-tree control of an old form (do not rewrite). Classes are per-file.
+
+Return STRICT JSON with fields:
+- path (the file path given)
+- purpose (one sentence: what the header comment / file says the test checks)
+- forms: array of {line, text, kind} for EVERY occurrence of fn:, sub:, fncall, private:, bare `a:` head-writes in R0 code, `X\data\` reads, two-operand or named-arg call records, sendMessage/receiveMessage — with exact line numbers
+- class: A|B|C|D with one-sentence reason citing the rule number
+- rules: rule numbers applied
+- area_names: proposed area names (by data owner, must differ from body names)
+- node_lines: line numbers of `node` uses inside fn/sub bodies that would move into areas
+- entry_column: "empty" if the file runs as R0 code, or the named entry if the header/list says so
+- question: the grouped question this file belongs to (B1 data-block accumulation, B2 DATA substitution, B4 call/fncall forms, B5 name\data reads, B6 dynamic-vs-argument, B9 const:-over-Structure support, or "" if none)
+- notes: anything else material (pinned values, exit codes, negative expectations)
+
+Your final output must be ONLY the JSON object, no prose around it.

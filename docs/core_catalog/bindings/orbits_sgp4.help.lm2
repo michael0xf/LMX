@@ -1,0 +1,92 @@
+C99Help_orbits_sgp4:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "orbits:sgp4"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "orbit.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/orbits_sgp4.lmx"
+    methodGuide :[]char "help/orbits_sgp4.md#method-capi_321d925afa0ec545"
+    Brief:
+        title :[]char "SGP4: Greenwich sidereal angle"
+        summary :[]char "Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date."
+        operation :[]char "Evaluate the Greenwich sidereal angle at Julian date 2451545.0, in radians."
+        nativeSymbol :[]char "gstime"
+        cDeclaration :[]char "double gstime ( double jdut1 )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "pinned upstream snapshot 2025-10-03"
+        license :[]char "Unlicense"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "SGP4 — гринвичский звёздный угол"
+            summary :[]char "Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1."
+            operation :[]char "Вычисление гринвичского звёздного угла в радианах для юлианской даты 2451545.0."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        condition00 :[]char "The input is a UT1 Julian date, not a Unix timestamp or UTC date string."
+    ---
+    Fixture:
+        entry :[]char "capi_321d925afa0ec545"
+        adapter :[]char "orbit\\gstime"
+        call :[]char "orbit\\gstime"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            jdut1 :double 2451545.0
+            return: double
+            run:
+                return: orbit\gstime(jdut1)
+    ---
+    Tests:
+        file :[]char "orbits_sgp4.help.lm2"
+        entry :[]char "C99Help_orbits_sgp4\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_orbits_sgp4\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Evaluate the Greenwich sidereal angle at Julian date 2451545.0, in radians."
+        behavior:
+            return: int
+            check:
+                double:
+                    input00_00 := 2451545.0
+                    actual00 := C99Help_orbits_sgp4\Examples\usage\run(input00_00)
+                if: actual00 < (4.894961212823059) - (0.000000000001)
+                    return: 0
+                if: (actual00 <= (4.894961212823059) + (0.000000000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            line :int 275
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for gstime."
+            sha256 :[]char "d12bf2f20a88aaa92fffc64f5292a93c84333d1b9ec2f8f8ada2ffae3dfd6762"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c"
+            line :int 1928
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "At the J2000 epoch the century offset is zero, leaving 67310.54841 seconds converted to radians and reduced modulo 2*pi."
+            sha256 :[]char "461c5c70e16c1de6b2e7850c0a45745288cdb3ab5c42b74bf24dbed3c2b4d027"
+        upstream000:
+            url :[]char "https://github.com/aholinch/sgp4"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/aholinch/sgp4/tar.gz/552cb1489a52c3023ae70cb6c7e239e84c5950fe"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c"
+            line :int 1928
+            kind :[]char "c_source"
+            symbol :[]char "gstime"
+            sha256 :[]char "461c5c70e16c1de6b2e7850c0a45745288cdb3ab5c42b74bf24dbed3c2b4d027"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1928"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1928"

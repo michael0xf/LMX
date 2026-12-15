@@ -1,0 +1,2 @@
+measured :uint32_t image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,2 @@
+c.puts: "a" "b"
+return: 0

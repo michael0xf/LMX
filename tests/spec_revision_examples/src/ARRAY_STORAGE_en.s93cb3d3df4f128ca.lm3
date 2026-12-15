@@ -1,0 +1,4 @@
+destination :[]int [1 2 3]
+source :[3]int [8 13 21]
+savedType :lmx type(destination)
+destination := source

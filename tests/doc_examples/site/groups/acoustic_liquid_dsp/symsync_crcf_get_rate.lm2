@@ -1,0 +1,3 @@
+float:
+    observed := audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q)
+    difference := observed - reference

@@ -1,0 +1,3 @@
+probe:
+    run:
+        @: p parent(probe)

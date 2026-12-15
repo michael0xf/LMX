@@ -1,0 +1,19 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g2pc/path_context_rhs_call_once.v71.lm3 l2_eternal_driver: exit 5, expected 0 | graph: run answered 5
+Counter:
+    int: n 0
+end: Counter
+Observed:
+    int: seen 0
+end: Observed
+bump_case:
+    bump:
+        :=: (Counter \ n) ((Counter \ n) + 1)
+        return: ((Counter \ n) + 14)
+    end: bump
+end: bump_case
+main_case:
+    main: (:= (Observed \ seen) bump_case\bump())
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3022

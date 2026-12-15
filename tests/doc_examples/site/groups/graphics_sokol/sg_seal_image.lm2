@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sokol\sg_seal_image(img)
+    calls += 1

@@ -1,0 +1,1257 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+
+# The expression printer of phase P2 of stage 3 (L1_spec 22; design/stage-3-translator/P2-C-BODIES.md, section 7l). It writes
+# the C text of one stream of the clean graph of L1 text in the stream's own order. C's relative priorities are kept, since
+# LMX keeps them for C's operations, so a stream is written flat: a name as it is spelt, a system TYPE by its C spelling
+# (L1Text ctype); an operator as its C operator, an expression's spacing around the binary ones (a step is " -> ", an equality
+# " == "); a group, a call, a square and a cast with the brackets the graph writes, a cast as ((T)operand); a decimal integer
+# with the suffix of its TYPE. The value of a cast is the second actual, by the contract cast: (T) value: a primary or a unary
+# expression is written as ((T)value); a compound value waits for the tree of P4. The grouping that is P4's decision is not made here: a form whose C text would need a bracket
+# or an extent that the graph does not write is refused with its rule, and so is each form that this slice does not write.
+# The walk is iterative: a stack of the streams open, one job each, as in the printer, so no depth of the graph takes depth
+# of the C stack.
+L1EmitExpr:
+    @KernelArena: arena
+    @lmx: body
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    # the text being written, its bytes used and its room
+    @char: out 0
+    # the record of a typed local's literal, given by the caller of literal_text (section 7n)
+    @lmx: literal_value 0
+    size_t: used 0U
+    size_t: room 0U
+    # the jobs: one for each stream open, the one on top last
+    @L1ExprJob: jobs 0
+    size_t: count 0U
+    size_t: capacity 0U
+    # the kind of the last token: 0 an operand, otherwise an operator, a prefix, an open or a comma, after which an operand comes
+    int: last_kind 1
+    # 1 right after a prefix dereference, 2 when the last operand is the one it dereferences
+    int: deref_state 0
+    # 1 when the last token is the name sys, whose operations are refused here
+    int: sys_name 0
+    int: failed 0
+    # the index that the written cells stop before, counted from the first cell of the stream; 0 writes to its end (a
+    # condition written before the body cells of its frame uses this limit)
+    size_t: take 0U
+    # the index of the first cell written: a statement printed from its place in a list starts there (0 for a stream)
+    size_t: from 0U
+    # the finished walk of the binding of the unit, and the root of the unit: a call bound to a method of the unit is written
+    # by the C name of its full path (section 7q); 0 where no binding is given, and then every call is written as before
+    @BindingWalk: calls 0
+    # the declarations of the unit, given by the statement printer: a pointer to a record they declare is spelled with its name (H3)
+    @lmx: unit_declarations 0
+    @lmx: tls_registry 0
+    @L1CUses: c_uses 0
+    @lmx: callee_root 0
+    return: @char
+    # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
+    rule:
+        return: @char
+        literal:
+            return: "a character, string, hexadecimal, octal or floating literal is not written in this slice"
+        ---
+        literal_type:
+            return: "a number of this TYPE is not written in this slice: only decimal integers of the C integer TYPEs"
+        ---
+        deref_step:
+            return: "a dereference followed by a step, an index, a call or ++ needs the grouping of P4 (section 7l)"
+        ---
+        deref_call:
+            return: "a call of a dereferenced callee needs the grouping of P4 (section 7l)"
+        ---
+        call_place:
+            return: "a call through a C place needs a function pointer type"
+        ---
+        assign:
+            return: "an assignment is written only as the first operator of its stream, with one operand before it (section 7l)"
+        ---
+        sys_path:
+            return: "the sys operations are not written in this slice (section 7l)"
+        ---
+        cast_type:
+            return: "a cast TYPE that is not one system TYPE name is not written in this slice"
+        ---
+        cast_value:
+            return: "a cast value that is a compound expression needs its tree from P4 (section 7l.2)"
+        ---
+        reserved:
+            return: "an identifier is a reserved word of C99"
+        ---
+        operator_missing:
+            return: "an operator stands where its operand is missing, or where no operand may stand"
+        ---
+        empty:
+            return: "an empty cell or an empty stream"
+        ---
+        memory:
+            return: "out of memory for an expression text"
+        ---
+        type_class:
+            return: "a TYPE argument of sizeof is read by binding: with no binding log its class is not known, so an @ argument is refused"
+        ---
+        native_callback:
+            return: "sys\\c\\callback needs the callback runtime of the bootstrap, which has no LMX description (section 7r)"
+        ---
+        zero_type:
+            return: "sys\\c\\zero takes one foreign object TYPE c.T (L2 section 21)"
+        ---
+        not_type:
+            return: "the first actual of sys\\alignof and sys\\c\\zero is a TYPE in binding's log; this word is bound to another kind (section 7s)"
+        ---
+    ---
+    # a refusal: the rule and the graph name of the node it refuses are written into the caller's records while they are
+    # empty; the stream stops, and the result is 1
+    refusal:
+        @char: message
+        @lmx: named
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            failed := 1
+            return: 1
+    ---
+    # the empty buffer of the text: 0 when it cannot be made
+    begin:
+        used := 0U
+        room := 256U
+        out := (cast: (@char) Memory\count_size\allocate(room 1U))
+        if: out = 0
+            refusal\refuse(rule\memory(), 0)
+            return: 0
+        out[0] := 0
+        return: out
+    ---
+    # room for extra bytes and the closing zero, the buffer grown by doubling
+    grow:
+        size_t: extra
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            size_t: wider (used + extra + 1U) * 2U
+            @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: refusal\refuse(rule\memory(), 0)
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    bytes:
+        @char: text
+        size_t: size
+        return: int
+        add:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    word:
+        @char: text
+        return: int
+        add:
+            return: bytes\add(text Memory\text\measure(text))
+    ---
+    # the words of the operators that are written with a space on each side, by their C spelling in the graph
+    operator_list:
+        @char: chars
+        size_t: n
+        return: int
+        binary:
+            []@char: spellings ["+" "*" "/" "%" "<" ">" "&" "|" "^" "!=" "<=" ">=" "==" "&&" "||" "<<" ">>"]
+            size_t: k 0U
+            while: k < length(spellings)
+                if: L1Text\words\equals\text(chars n spellings[k]) != 0
+                    return: 1
+                k := k + 1U
+            return: 0
+    ---
+    # the job stack: a job for a stream, group, square, call, actual or cast body, pushed on top
+    push:
+        int: kind
+        @lmx: list
+        int: wait
+        return: int
+        body:
+            if: count = capacity
+                size_t: wider 2U * capacity + 16U
+                @L1ExprJob: grown (cast: (@L1ExprJob) Memory\count_size\allocate(wider sizeof(L1ExprJob)))
+                if: grown = 0
+                    return: refusal\refuse(rule\memory(), 0)
+                if: count != 0U
+                    Memory\destination_source_count\copy(grown jobs count * sizeof(L1ExprJob))
+                if: jobs != 0
+                    Memory\address\free(jobs)
+                jobs := grown
+                capacity := wider
+            @L1ExprJob: job jobs + count
+            job\kind := kind
+            job\list := list
+            job\at := 0U
+            job\operands := 0U
+            job\ops := 0U
+            job\deref_wait := wait
+            count := count + 1U
+            last_kind := 1
+            return: 0
+    ---
+    # the stream on top ends: its closing bracket is written, and what it made is an operand of the job below it
+    close:
+        size_t: top count - 1U
+        @L1ExprJob: job jobs + top
+        int: kind job\kind
+        int: wait job\deref_wait
+        count := top
+        if: kind = 1 || kind = 3 || kind = 5
+            word\add(")")
+        if: kind = 2
+            word\add("]")
+        last_kind := 0
+        deref_state := 0
+        if: kind = 1 && wait != 0
+            deref_state := 2
+        return: 0
+    ---
+    # an operand is written: it counts in the job on top, and it is the last token
+    operand_done:
+        int: was_deref
+        return: int
+        mark:
+            @L1ExprJob: job jobs + (count - 1U)
+            job\operands := job\operands + 1U
+            last_kind := 0
+            deref_state := 0
+            if: was_deref = 1
+                deref_state := 2
+            return: 0
+    ---
+    # an operand begins here: after another operand, a comma goes between two actuals of a call (the children of a job of kind
+    # 3); any other operand after an operand is refused, since an operator stands between two operands
+    operand_begin:
+        @lmx: named
+        return: int
+        check:
+            @L1ExprJob: begin_job jobs + (count - 1U)
+            if: last_kind = 0 && begin_job\kind = 3
+                word\add(", ")
+                last_kind := 1
+            if: last_kind = 0
+                return: refusal\refuse(rule\operator_missing(), named)
+            return: 0
+    ---
+    # a name written as it is, which must be an identifier of C99 (a system TYPE is written by its C spelling)
+    ident_operand:
+        @char: chars
+        size_t: n
+        int: was_deref
+        return: int
+        write:
+            # an operand after an operand: a comma between two actuals of a call, otherwise refused
+            if: operand_begin\check(0) != 0
+                return: 1
+            # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it, so the printer does too
+            if: n > 0U && ((cast: (int) chars[0]) = 34 || (cast: (int) chars[0]) = 39)
+                return: refusal\refuse(rule\literal(), 0)
+            # c.name is the foreign C symbol (L1_spec section 21): the symbol is written without its door
+            @char: word_text chars
+            size_t: word_size n
+            if: n > 2U && chars[0] = 'c' && chars[1] = '.'
+                word_text := chars + 2U
+                word_size := n - 2U
+                if: L1Headers\arena_registry_word_count\tls_field(arena tls_registry word_text word_size) != 0
+                    if: tls_place\write(word_text word_size) != 0
+                        return: 1
+                    return: operand_done\mark(was_deref)
+            @char: spelled L1Text\ctype\of(word_text word_size)
+            if: spelled != 0
+                word\add(spelled)
+            else:
+                if: L1Text\words\reserved\name(word_text word_size) != 0
+                    return: refusal\refuse(rule\reserved(), 0)
+                bytes\add(word_text word_size)
+            if: L1Text\words\equals\text(word_text word_size "sys") != 0
+                sys_name := 1
+            return: operand_done\mark(was_deref)
+    ---
+    # A TLS read, address operand or callee evaluates the same C lvalue.
+    tls_place:
+        @char: symbol
+        size_t: count
+        return: int
+        write:
+            if: c_uses != 0
+                c_uses\tls := 1
+            return: word\add("LMX_TLS_PLACE(") != 0 || bytes\add(symbol count) != 0 || word\add(")") != 0
+    ---
+    # The call head can be a TLS place or a direct C symbol.
+    call_name:
+        @char: chars
+        size_t: n
+        @lmx: name
+        return: int
+        write:
+            if: n > 2U && chars[0] = 'c' && chars[1] = '.'
+                @char: symbol chars + 2U
+                size_t: count n - 2U
+                @@: field L1Headers\arena_registry_word_count\tls_field(arena tls_registry symbol count)
+                if: field != 0
+                    @lmx: type_name L1Graph\cell_name\lookup(arena field)
+                    if: type_name = 0 || L1Headers\declared\named(arena unit_declarations (cast: (@char) type_name\storage) length(type_name) 1) = 0
+                        return: refusal\refuse(rule\call_place(), name)
+                    return: tls_place\write(symbol count)
+                if: c_uses != 0
+                    if: L1Text\words\equals\text(symbol count "LMX_ATOMIC_LOAD") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_STORE") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_EXCHANGE") != 0
+                        c_uses\atomics := 1
+                return: bytes\add(symbol count)
+            return: bytes\add(chars n)
+    ---
+    # a text or a character constant as a C literal of the same bytes (L1_spec section 22): a value of the characters type is a
+    # text, of its Array of bytes; a value of the quoted type is a character constant, of its one char (its value 1)
+    quoted_literal:
+        @lmx: value
+        int: character
+        int: was_deref
+        return: int
+        write:
+            if: operand_begin\check(0) != 0
+                return: 1
+            if: quoted_text\write(value character) != 0
+                return: 1
+            return: operand_done\mark(was_deref)
+    ---
+    # the delimiter, the spelling of each byte, the delimiter. 1 where the memory is out or the output is refused
+    quoted_text:
+        @lmx: value
+        int: character
+        return: int
+        write:
+            @char: piece (cast: (@char) Memory\count_size\allocate(4U 1U))
+            if: piece = 0
+                return: 1
+            char: delimiter 34
+            if: character != 0
+                delimiter := 39
+            size_t: total 1U
+            if: character = 0
+                total := length(value)
+            piece[0] := delimiter
+            if: bytes\add(piece 1U) != 0
+                Memory\address\free(piece)
+                return: 1
+            # the bytes of a text are its Array's; a character constant keeps its one byte in its record, where digits reads too
+            @byte: data (cast: (@byte) value\storage)
+            if: character != 0
+                data := (cast: (@byte) value)
+            size_t: i 0U
+            while: i < total
+                int: code (cast: (int) data[i])
+                size_t: spelled_n byte_spelled\write(piece code)
+                if: bytes\add(piece spelled_n) != 0
+                    Memory\address\free(piece)
+                    return: 1
+                i := i + 1U
+            piece[0] := delimiter
+            if: bytes\add(piece 1U) != 0
+                Memory\address\free(piece)
+                return: 1
+            Memory\address\free(piece)
+            return: 0
+    ---
+    # the spelling of one byte into piece (four bytes at least), returning its length: a printable ASCII byte as it is, the characters
+    # " ' and \ with a backslash before, every other byte as a fixed three-digit octal escape (the rule of compiler.py quote)
+    byte_spelled:
+        @char: piece
+        int: code
+        return: size_t
+        write:
+            if: code = 34 || code = 39 || code = 92
+                piece[0] := 92
+                piece[1] := (cast: (char) code)
+                return: 2U
+            if: code >= 32 && code < 127
+                piece[0] := (cast: (char) code)
+                return: 1U
+            piece[0] := 92
+            piece[1] := (cast: (char) (48 + code / 64))
+            piece[2] := (cast: (char) (48 + (code / 8) % 8))
+            piece[3] := (cast: (char) (48 + code % 8))
+            return: 4U
+    ---
+    # a number of an integer TYPE of the decimal family, written as its digits and the suffix of its C TYPE, in an operand
+    literal_number:
+        @lmx: value
+        int: was_deref
+        return: int
+        write:
+            # an operand after an operand: a comma between two actuals of a call, otherwise refused
+            if: operand_begin\check(0) != 0
+                return: 1
+            if: digits\write(value) != 0
+                return: 1
+            return: operand_done\mark(was_deref)
+    ---
+    # a number of a floating TYPE of the decimal family (2.5, 0.0f, 0.1, 18446744073709551616.0), written at the end of the text: the fewest digits that read the value
+    # back in its own TYPE (as the printer of toLmx writes a floating value: 1, 2, 3 significant digits on, until the C reading of the text is the value, which 17 do
+    # for a double, 9 for a float and 21 for a long double), the point the digits lack (an integer constant would divide as an integer), and the suffix of its C TYPE
+    # (f, none, L). 1 when the form is refused or the memory is out
+    floating_number:
+        @lmx: value
+        return: int
+        write:
+            @lmx: kind_type Records\value\type_of((cast: (@byte) value))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
+            # a decimal number has its target TYPE; a typed value of a floating TYPE is a number of its own TYPE
+            @lmx: target kind_type
+            if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+                target := (cast: (@lmx) \fields\target)
+            size_t: width Types\item\bytes(target)
+            ldouble: number (cast: (ldouble) 0)
+            int: limit 21
+            @char: suffix ""
+            if: width = sizeof(float)
+                @float: single (cast: (@float) value)
+                number := (cast: (ldouble) \single)
+                limit := 9
+                suffix := "f"
+            else:
+                if: width = sizeof(double)
+                    @double: twice (cast: (@double) value)
+                    number := (cast: (ldouble) \twice)
+                    limit := 17
+                else:
+                    @ldouble: longest (cast: (@ldouble) value)
+                    number := \longest
+                    suffix := "L"
+            @char: buffer (cast: (@char) Memory\count_size\allocate(64U 1U))
+            if: buffer = 0
+                return: refusal\refuse(rule\memory(), 0)
+            int: precision 1
+            int: exact 0
+            int: written 0
+            while: exact = 0 && precision <= limit
+                written := Memory\buffer_count_precision_value\digits(buffer 63U precision number)
+                if: written < 0 || written >= 63
+                    Memory\address\free(buffer)
+                    return: refusal\refuse(rule\literal(), 0)
+                if: width = sizeof(float)
+                    exact := Memory\text_end_to_float\parse(buffer 0) = (cast: (float) number)
+                else:
+                    if: width = sizeof(double)
+                        exact := Memory\text_end_to_double\parse(buffer 0) = (cast: (double) number)
+                    else:
+                        exact := Memory\text_end_to_ldouble\parse(buffer 0) = number
+                precision := precision + 1
+            # a point or an exponent marks a floating constant; digits of an integer value get a point
+            int: marked 0
+            size_t: at 0U
+            while: buffer[at] != 0
+                if: buffer[at] = '.' || buffer[at] = 'e' || buffer[at] = 'E'
+                    marked := 1
+                at := at + 1U
+            if: word\add(buffer) != 0
+                Memory\address\free(buffer)
+                return: 1
+            Memory\address\free(buffer)
+            if: marked = 0 && word\add(".0") != 0
+                return: 1
+            return: word\add(suffix)
+    ---
+    # the digits of a number of the decimal family and the suffix of its C TYPE, written at the end of the text (section 7n); a
+    # typed local's literal is written so with no operand before it. 1 when the form is refused or the memory is out
+    digits:
+        @lmx: value
+        return: int
+        write:
+            @lmx: kind_type Records\value\type_of((cast: (@byte) value))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
+            # a decimal literal has its target TYPE; a typed value of an integer TYPE is a number of its own TYPE; a size value is
+            # written with U, which a C99 decimal constant takes as the first unsigned type that fits it (section 7n)
+            @lmx: target kind_type
+            int: sized 0
+            # a number of a TYPE narrower than int, a char, a short, a bool, is written with no suffix (H12): the constant is an int and the declaration converts it
+            int: plain 0
+            size_t: radix 10U
+            if: fields\family = Types\arena_to_ref_lmx\hex(arena)
+                radix := 16U
+            if: fields\family = Types\arena_to_ref_lmx\octal(arena)
+                radix := 8U
+            if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena) || fields\family = Types\arena_to_ref_lmx\octal(arena)
+                target := (cast: (@lmx) \fields\target)
+            else:
+                if: fields\family = Types\arena_to_ref_lmx\size(arena)
+                    sized := 1
+                else:
+                    # a typed value of a floating TYPE is a number of its own TYPE, whatever the family its description has (double shares the root real; float and
+                    # long double are primary descriptions)
+                    if: Types\item_to_ref_lmx\numeric(kind_type) = Types\arena_to_ref_lmx\floating_class(arena)
+                        return: floating_number\write(value)
+                    # the null pointer of a typed local, @T: p 0, is the number 0 and no suffix (H11): a pointer TYPE holds no other literal
+                    if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                        @byte: pointer_bytes (cast: (@byte) value)
+                        size_t: pointer_at 0U
+                        while: pointer_at < sizeof(@)
+                            if: pointer_bytes[pointer_at] != 0
+                                return: refusal\refuse(rule\literal(), 0)
+                            pointer_at := pointer_at + 1U
+                        return: word\add("0")
+                    # the TYPEs that have a description of their own (short, unsigned char, bool) hold numbers by their numeric class
+                    @lmx: numeric_class Types\item_to_ref_lmx\numeric(kind_type)
+                    int: numbered 0
+                    if: numeric_class != 0 && (numeric_class = Types\arena_to_ref_lmx\signed_class(arena) || numeric_class = Types\arena_to_ref_lmx\unsigned_class(arena) || numeric_class = Types\arena_to_ref_lmx\logical_class(arena))
+                        numbered := 1
+                    if: numbered = 0 && fields\family != Types\arena_to_ref_lmx\character(arena) && fields\family != Types\arena_to_ref_lmx\integer(arena) && fields\family != Types\arena_to_ref_lmx\unsigned_integer(arena) && fields\family != Types\arena_to_ref_lmx\long_integer(arena)
+                        return: refusal\refuse(rule\literal(), 0)
+            if: target = 0
+                return: refusal\refuse(rule\literal(), 0)
+            # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
+            if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: floating_number\write(value)
+            if: Types\item\bytes(target) < sizeof(int)
+                plain := 1
+            []@char: c_names ["int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long"]
+            []@char: suffixes ["" "U" "L" "UL" "LL" "ULL"]
+            size_t: k 0U
+            if: sized = 0 && plain = 0
+                @lmx: target_name Types\arena_type_to_ref_lmx\system_name(arena target)
+                if: target_name = 0
+                    return: refusal\refuse(rule\literal_type(), 0)
+                @char: spelled L1Text\ctype\of((cast: (@char) target_name\storage) length(target_name))
+                if: spelled = 0
+                    return: refusal\refuse(rule\literal_type(), 0)
+                size_t: spelled_n Memory\text\measure(spelled)
+                int: found 0
+                while: found = 0 && k < length(c_names)
+                    if: L1Text\words\equals\text(spelled spelled_n c_names[k]) != 0
+                        found := 1
+                    else:
+                        k := k + 1U
+                if: found = 0
+                    return: refusal\refuse(rule\literal_type(), 0)
+            # the bytes of the record, least significant first
+            ulonglong: number 0ULL
+            ulonglong: place 1ULL
+            size_t: width Types\item\bytes(target)
+            @byte: data (cast: (@byte) value)
+            size_t: at 0U
+            while: at < width
+                number := number + (cast: (ulonglong) data[at]) * place
+                place := place * 256ULL
+                at := at + 1U
+            # the digits in the radix of the literal, least significant first; a hexadecimal one has the prefix 0x, an octal one the
+            # prefix 0 unless its value is 0 (section 7r)
+            size_t: prefix 0U
+            if: radix = 16U
+                prefix := 2U
+            if: radix = 8U && number != 0ULL
+                prefix := 1U
+            ulonglong: base 10ULL
+            if: radix = 16U
+                base := 16ULL
+            if: radix = 8U
+                base := 8ULL
+            size_t: digits_count 1U
+            ulonglong: rest number / base
+            while: rest != 0ULL
+                digits_count := digits_count + 1U
+                rest := rest / base
+            if: grow\ensure(prefix + digits_count) != 0
+                return: 1
+            if: prefix = 2U
+                out[used] := '0'
+                out[used + 1U] := 'x'
+            if: prefix = 1U
+                out[used] := '0'
+            @char: digit_chars "0123456789abcdef"
+            ulonglong: left number
+            at := 0U
+            while: at < digits_count
+                out[used + prefix + digits_count - 1U - at] := digit_chars[(cast: (size_t) (left % base))]
+                left := left / base
+                at := at + 1U
+            used := used + prefix + digits_count
+            out[used] := 0
+            if: sized != 0
+                word\add("U")
+            else:
+                if: plain = 0
+                    word\add(suffixes[k])
+            return: 0
+    ---
+    # the literal of a typed record's number, as a new text (section 7n): literal_value is the record, given by the caller
+    literal_text:
+        if: begin() = 0 || digits\write(literal_value) != 0
+            return: 0
+        return: out
+    ---
+    # whether the job on top is the value of a cast: a binary operator or an assignment in that value makes it compound
+    cast_value_here:
+        return: int
+        is:
+            @L1ExprJob: job jobs + (count - 1U)
+            return: job\kind = 5
+    ---
+    # an atom: a name with its operator or its identifier, with the operand it is; the spelling of each operator is its C one
+    atom:
+        @lmx: name
+        int: was_deref
+        int: was_sys
+        return: int
+        classify:
+            @char: chars (cast: (@char) name\storage)
+            size_t: n length(name)
+            if: n = 0U
+                return: refusal\refuse(rule\empty(), 0)
+            # an assignment is the first operator of its stream, with exactly one operand before it
+            if: n = 2U && chars[0] = ':' && chars[1] = '='
+                if: cast_value_here\is() != 0
+                    return: refusal\refuse(rule\cast_value(), name)
+                @L1ExprJob: job jobs + (count - 1U)
+                if: job\operands != 1U || job\ops != 0U || last_kind != 0
+                    return: refusal\refuse(rule\assign(), name)
+                job\ops := 1U
+                word\add(" = ")
+                last_kind := 1
+                deref_state := 0
+                return: 0
+            # a step after an operand; a dereference before one
+            if: n = 1U && chars[0] = '\\'
+                if: last_kind = 0
+                    if: was_sys != 0
+                        return: refusal\refuse(rule\sys_path(), name)
+                    if: was_deref = 2
+                        return: refusal\refuse(rule\deref_step(), name)
+                    # inside a call (its children, kind 3, or one of its actuals, kind 4) the step is unspaced
+                    @L1ExprJob: step_job jobs + (count - 1U)
+                    if: step_job\kind = 3 || step_job\kind = 4
+                        word\add("->")
+                    else:
+                        word\add(" -> ")
+                    last_kind := 1
+                    deref_state := 0
+                    return: 0
+                word\add("*")
+                last_kind := 1
+                deref_state := 1
+                return: 0
+            # the address of a name, written as one word or as @ and the name
+            if: n = 1U && chars[0] = '@'
+                if: last_kind = 0
+                    return: refusal\refuse(rule\operator_missing(), name)
+                word\add("&")
+                last_kind := 1
+                return: 0
+            # @b is one word, an operand, never a sign: after an operand it is an actual of a call, which takes its comma (operand_begin)
+            if: n > 1U && chars[0] = '@'
+                if: operand_begin\check(name) != 0
+                    return: 1
+                word\add("&")
+                return: ident_operand\write(chars + 1U n - 1U was_deref)
+            if: n = 1U && chars[0] = '='
+                if: last_kind = 0
+                    if: cast_value_here\is() != 0
+                        return: refusal\refuse(rule\cast_value(), name)
+                    word\add(" == ")
+                    job_ops_up()
+                    last_kind := 1
+                    return: 0
+                return: refusal\refuse(rule\operator_missing(), name)
+            if: n = 1U && chars[0] = '-'
+                if: last_kind = 0
+                    if: cast_value_here\is() != 0
+                        return: refusal\refuse(rule\cast_value(), name)
+                    word\add(" - ")
+                    job_ops_up()
+                    last_kind := 1
+                    return: 0
+                word\add("-")
+                job_ops_up()
+                last_kind := 1
+                return: 0
+            if: n = 1U && (chars[0] = '!' || chars[0] = '~')
+                if: last_kind = 0
+                    return: refusal\refuse(rule\operator_missing(), name)
+                bytes\add(chars 1U)
+                job_ops_up()
+                last_kind := 1
+                return: 0
+            if: n = 2U && ((chars[0] = '+' && chars[1] = '+') || (chars[0] = '-' && chars[1] = '-'))
+                bytes\add(chars 2U)
+                if: last_kind = 0
+                    if: was_deref = 2
+                        return: refusal\refuse(rule\deref_step(), name)
+                    deref_state := 0
+                    return: 0
+                job_ops_up()
+                last_kind := 1
+                return: 0
+            if: operator_list\binary(chars n) != 0
+                if: last_kind = 0
+                    if: cast_value_here\is() != 0
+                        return: refusal\refuse(rule\cast_value(), name)
+                    word\add(" ")
+                    bytes\add(chars n)
+                    word\add(" ")
+                    job_ops_up()
+                    last_kind := 1
+                    return: 0
+                return: refusal\refuse(rule\operator_missing(), name)
+            return: ident_operand\write(chars n was_deref)
+    ---
+    # the operator on top counts one more operator: an assignment needs none before it
+    job_ops_up:
+        @L1ExprJob: job jobs + (count - 1U)
+        job\ops := job\ops + 1U
+        return: 0
+    ---
+    # the text of one cell of the job on top
+    one:
+        @@: cell
+        return: int
+        step:
+            size_t: top count - 1U
+            @L1ExprJob: job jobs + top
+            int: kind job\kind
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            @lmx: value \cell
+            int: was_deref deref_state
+            int: was_sys sys_name
+            deref_state := 0
+            sys_name := 0
+            # the children of a call are its actuals: a comma goes between two actuals, so before a group that follows an operand
+            if: kind = 3
+                if: name = 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                    if: last_kind = 0 && job\operands != 0U
+                        word\add(", ")
+                        last_kind := 1
+                    job\operands := job\operands + 1U
+                    return: push\body(4 value 0)
+            if: name = 0 && value = 0
+                return: refusal\refuse(rule\empty(), 0)
+            # a group, opened by (; a dereference before it applies to the whole group
+            if: name = 0
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                    if: operand_begin\check(name) != 0
+                        return: 1
+                    job\operands := job\operands + 1U
+                    word\add("(")
+                    return: push\body(1 value (was_deref = 1))
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                    return: quoted_literal\write(value 0 was_deref)
+                # a character constant is a quoted TYPE over char: its one byte (L1_spec section 22)
+                @lmx: kind_type Records\value\type_of((cast: (@byte) value))
+                if: kind_type != 0
+                    @KernelTypeFields: kind_fields (cast: (@KernelTypeFields) kind_type\storage)
+                    # a narrow character constant holds one byte; a wide one holds wchar_t, which is never one byte
+                    if: kind_fields\family = Types\arena_to_ref_lmx\quoted(arena) && Types\item\bytes(kind_type) = 1U
+                        return: quoted_literal\write(value 1 was_deref)
+                return: literal_number\write(value was_deref)
+            # a square, a cast or a call: the name with its structure
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                @char: chars (cast: (@char) name\storage)
+                size_t: n length(name)
+                if: n >= 1U && chars[n - 1U] = '['
+                    if: was_deref != 0
+                        return: refusal\refuse(rule\deref_step(), name)
+                    if: n > 1U
+                        if: operand_begin\check(name) != 0
+                            return: 1
+                        job\operands := job\operands + 1U
+                        # the address of an element, @names[i], is &names[i] (H13): the & binds looser than the subscript, so it is the address of the element
+                        if: n > 2U && chars[0] = '@' && chars[1] != '@'
+                            word\add("&")
+                            bytes\add(chars + 1U n - 2U)
+                        else:
+                            bytes\add(chars n - 1U)
+                    word\add("[")
+                    return: push\body(2 value 0)
+                # sizeof of a TYPE is written as its C spelling (section 7r); a value argument is written as any call
+                if: n = 6U && L1Text\words\equals\text(chars n "sizeof") != 0
+                    int: sized_class sizeof_form\class(value)
+                    if: sized_class = 2
+                        return: 1
+                    if: sized_class = 1
+                        return: sizeof_form\write(value was_deref)
+                if: n = 4U && chars[0] = 'c' && chars[1] = 'a' && chars[2] = 's' && chars[3] = 't'
+                    if: was_deref != 0
+                        return: refusal\refuse(rule\deref_step(), name)
+                    if: L1Graph\slots\count(value) = 0U
+                        return: refusal\refuse(rule\cast_type(), name)
+                    @@: type_cell L1Graph\slot_at\address(value 0U)
+                    @lmx: type_value \type_cell
+                    if: type_value = 0 || Records\value\type_of((cast: (@byte) type_value)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(type_value) != 1U
+                        return: refusal\refuse(rule\cast_type(), name)
+                    @@: inner L1Graph\slot_at\address(type_value 0U)
+                    @lmx: inner_name L1Graph\cell_name\lookup(arena inner)
+                    @lmx: inner_value \inner
+                    if: inner_name = 0 || (inner_value != 0 && Records\value\type_of((cast: (@byte) inner_value)) != Types\arena_to_ref_lmx\name(arena))
+                        return: refusal\refuse(rule\cast_type(), name)
+                    # a pointer type is its base name with one star for each leading @ (L1_spec section 19): (T *), (T **)
+                    size_t: stars L1Graph\pointer_depth\leading(arena inner_name)
+                    @char: base_text 0
+                    base_text := (cast: (@char) inner_name\storage) + stars
+                    size_t: base_size 0U
+                    base_size := length(inner_name) - stars
+                    @char: spelled L1Text\ctype\of(base_text base_size)
+                    # the bare @ is the pointer of no TYPE: (@) is void *, (@@) is void ** (L1_spec section 19), a base of no bytes after the stars (H9)
+                    if: spelled = 0 && base_size = 0U && stars > 0U
+                        spelled := "void"
+                    # a pointer to a record the unit declares is spelled with the record's own name (its typedef in the header); it is
+                    # written by its bytes, since the storage of a name has no terminator (H3)
+                    int: declared_record 0
+                    if: spelled = 0 && stars > 0U && L1Headers\declared\named(arena unit_declarations base_text base_size) != 0
+                        declared_record := 1
+                    # a function pointer type the unit declares is cast to by value, by its name: the cast of a raw address to a callable (H10)
+                    if: spelled = 0 && stars = 0U && L1Headers\declared\named(arena unit_declarations base_text base_size 1) != 0
+                        declared_record := 1
+                    if: spelled = 0 && declared_record = 0
+                        return: refusal\refuse(rule\cast_type(), name)
+                    if: operand_begin\check(name) != 0
+                        return: 1
+                    job\operands := job\operands + 1U
+                    word\add("((")
+                    if: declared_record != 0
+                        bytes\add(base_text base_size)
+                    else:
+                        word\add(spelled)
+                    if: stars > 0U
+                        word\add(" ")
+                        size_t: star 0U
+                        while: star < stars
+                            word\add("*")
+                            star := star + 1U
+                    word\add(")")
+                    if: push\body(5 value 0) != 0
+                        return: 1
+                    @L1ExprJob: body_job jobs + (count - 1U)
+                    body_job\at := 1U
+                    return: 0
+                if: was_deref != 0
+                    return: refusal\refuse(rule\deref_call(), name)
+                if: operand_begin\check(name) != 0
+                    return: 1
+                job\operands := job\operands + 1U
+                @BindingResult: bound 0
+                if: calls != 0
+                    bound := Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    @char: callee L1Callee\text(arena := arena, unit_body := callee_root, result := bound, refused_rule := refused_rule, refused_node := refused_node)
+                    if: callee = 0
+                        return: 1
+                    word\add(callee)
+                    Memory\address\free(callee)
+                else:
+                    if: call_name\write(chars n name) != 0
+                        return: 1
+                word\add("(")
+                return: push\body(3 value 0)
+            # a name with a value that is no stream and no literal is no form of an expression
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
+                return: atom\classify(name was_deref was_sys)
+            return: refusal\refuse(rule\operator_missing(), name)
+    ---
+    # the text of a TYPE as C spells it (section 7r; L1_spec section 19): each leading @ is a star, a bare @ is void, a system TYPE
+    # is its C spelling, a door c.T is its foreign name (struct for the tags the platform gives), and any other name is written as it is
+    type_text:
+        @lmx: name
+        return: int
+        write:
+            size_t: stars L1Graph\pointer_depth\leading(arena name)
+            @char: text 0
+            text := (cast: (@char) name\storage) + stars
+            size_t: count 0U
+            count := length(name) - stars
+            if: count = 0U
+                if: word\add("void") != 0
+                    return: 1
+            else:
+                if: count > 2U && text[0] = 'c' && text[1] = '.'
+                    text := text + 2U
+                    count := count - 2U
+                    if: L1Text\struct_tag\is(text count) != 0 && word\add("struct ") != 0
+                        return: 1
+                    if: bytes\add(text count) != 0
+                        return: 1
+                else:
+                    @char: spelled L1Text\ctype\of(text count)
+                    if: spelled != 0
+                        if: word\add(spelled) != 0
+                            return: 1
+                    else:
+                        if: bytes\add(text count) != 0
+                            return: 1
+            size_t: star 0U
+            if: stars > 0U && word\add(" ") != 0
+                return: 1
+            while: star < stars
+                if: word\add("*") != 0
+                    return: 1
+                star := star + 1U
+            return: 0
+    ---
+    # whether the cell at index of list is named expected, compared by length and bytes; 0 past the end and for a cell with no name
+    named_cell:
+        @lmx: list
+        size_t: index
+        @char: expected
+        return: int
+        is:
+            if: index >= L1Graph\slots\count(list)
+                return: 0
+            @@: cell L1Graph\slot_at\address(list index)
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0
+                return: 0
+            return: L1Text\words\equals\text((cast: (@char) name\storage) length(name) expected) != 0
+    ---
+    # the index of a call that ends a path, a cell whose value is a Structure with at least one actual; 0 where it is none
+    sys_call:
+        @lmx: list
+        size_t: index
+        return: size_t
+        at:
+            if: index >= L1Graph\slots\count(list)
+                return: 0U
+            @@: cell L1Graph\slot_at\address(list index)
+            @lmx: value \cell
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(value) = 0U
+                return: 0U
+            return: index
+    ---
+    # the call of a sys form that starts at start in list (section 7r; L2 section 21): sys\alignof(T), sys\c\zero(c.T) and
+    # sys\c\callback(...), each one call that ends the path. 0 where the cells are no such form
+    sys_form:
+        @lmx: list
+        size_t: start
+        return: size_t
+        of:
+            size_t: second 0U
+            second := start + 1U
+            if: named_cell\is(list start "sys") = 0 || named_cell\is(list second "\\") = 0
+                return: 0U
+            size_t: third 0U
+            third := start + 2U
+            if: named_cell\is(list third "alignof") != 0
+                return: sys_call\at(list third)
+            if: named_cell\is(list third "c") = 0
+                return: 0U
+            size_t: fourth 0U
+            size_t: fifth 0U
+            fourth := start + 3U
+            fifth := start + 4U
+            if: named_cell\is(list fourth "\\") = 0
+                return: 0U
+            if: named_cell\is(list fifth "zero") != 0 || named_cell\is(list fifth "callback") != 0
+                return: sys_call\at(list fifth)
+            return: 0U
+    ---
+    # whether the cell of a TYPE argument is a TYPE in binding's log (section 7s): the class is read by the word, as sizeof reads it.
+    # 1 where it is a TYPE; 0 where it is refused with its rule, which is type_class without a log and not_type where the log binds another kind
+    type_argument:
+        @@: slot
+        return: int
+        is:
+            if: calls = 0
+                refusal\refuse(rule\type_class(), 0)
+                return: 0
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, slot)
+            if: bound != 0 && bound\kind = Binding\denotes\type
+                return: 1
+            refusal\refuse(rule\not_type(), 0)
+            return: 0
+    ---
+    # the text of a sys form whose call is at call (section 7r): sys\alignof(T) is offsetof(struct { char c; T v; }, v); sys\c\zero(c.T)
+    # is the C99 compound literal (T){0}; sys\c\callback needs the runtime of the bootstrap and is refused. 1 where refused
+    sys_write:
+        @lmx: list
+        size_t: start
+        size_t: call
+        return: int
+        write:
+            @@: call_cell L1Graph\slot_at\address(list call)
+            @lmx: call_value \call_cell
+            @@: child_slot L1Graph\slot_at\address(call_value 0U)
+            @lmx: child_name L1Graph\cell_name\lookup(arena child_slot)
+            if: child_name = 0
+                refusal\refuse(rule\operator_missing(), 0)
+                return: 1
+            size_t: third 0U
+            size_t: fifth 0U
+            third := start + 2U
+            fifth := start + 4U
+            if: named_cell\is(list third "alignof") != 0
+                if: type_argument\is(child_slot) = 0
+                    return: 1
+                if: operand_begin\check(0) != 0
+                    return: 1
+                if: word\add("offsetof(struct { char c; ") != 0 || type_text\write(child_name) != 0 || word\add(" v; }, v)") != 0
+                    return: 1
+                return: operand_done\mark(0)
+            if: named_cell\is(list fifth "callback") != 0
+                refusal\refuse(rule\native_callback(), 0)
+                return: 1
+            if: length(child_name) < 3U || (cast: (int) ((cast: (@byte) child_name\storage)[0])) != 99 || (cast: (int) ((cast: (@byte) child_name\storage)[1])) != 46
+                refusal\refuse(rule\zero_type(), child_name)
+                return: 1
+            if: type_argument\is(child_slot) = 0
+                return: 1
+            if: operand_begin\check(0) != 0
+                return: 1
+            if: word\add("(") != 0 || type_text\write(child_name) != 0 || word\add("){0}") != 0
+                return: 1
+            return: operand_done\mark(0)
+    ---
+    # the class of the first actual of sizeof (section 7r): 1 where binding reads it as a TYPE, 0 where it is a value, and 2 where it is an
+    # @ TYPE with no binding log to read its class (refused with its rule). The class comes from binding, not from the @ alone
+    sizeof_form:
+        @lmx: value
+        int: was_deref
+        return: int
+        class:
+            if: value = 0 || L1Graph\slots\count(value) != 1U
+                return: 0
+            @@: child_slot L1Graph\slot_at\address(value 0U)
+            @lmx: child_name L1Graph\cell_name\lookup(arena child_slot)
+            if: child_name = 0 || length(child_name) = 0U
+                return: 0
+            if: calls = 0
+                if: (cast: (int) ((cast: (@byte) child_name\storage)[0])) = 64
+                    refusal\refuse(rule\type_class(), child_name)
+                    return: 2
+                return: 0
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, child_slot)
+            if: bound != 0 && bound\kind = Binding\denotes\type
+                return: 1
+            return: 0
+        ---
+        write:
+            if: operand_begin\check(0) != 0
+                return: 1
+            if: word\add("sizeof(") != 0
+                return: 1
+            @@: child_slot L1Graph\slot_at\address(value 0U)
+            @lmx: child_name L1Graph\cell_name\lookup(arena child_slot)
+            if: type_text\write(child_name) != 0
+                return: 1
+            if: word\add(")") != 0
+                return: 1
+            return: operand_done\mark(was_deref)
+    ---
+    # the walk: the job on top takes its next cell, until the stack is empty or a form is refused
+    run:
+        while: count != 0U && failed = 0
+            size_t: top count - 1U
+            @L1ExprJob: job jobs + top
+            if: job\at >= L1Graph\slots\count(job\list) || (top = 0U && take != 0U && job\at >= take)
+                close()
+            else:
+                @@: cell L1Graph\slot_at\address(job\list job\at)
+                job\at := job\at + 1U
+                if: L1Graph\disabled\named(arena cell) = 0
+                    size_t: start job\at - 1U
+                    # a sys form (section 7r) is written at its call, and the cells before the call are skipped
+                    size_t: form_at sys_form\of(job\list start)
+                    if: form_at != 0U
+                        job\at := form_at + 1U
+                        if: sys_write\write(job\list start form_at) != 0
+                            failed := 1
+                    else:
+                        # a path of the unit that ends in a call of a method is written at that call, its cells are skipped (section 7q)
+                        size_t: call_at path_call\of(list := job\list, start := start)
+                        if: call_at != 0U
+                            job\at := call_at + 1U
+                            @@: call_cell L1Graph\slot_at\address(job\list call_at)
+                            one\step(call_cell)
+                        else:
+                            # an @ path of the unit that ends in a method that is not called is the address of its function (H10)
+                            size_t: address_at path_address\of(list := job\list, start := start)
+                            if: address_at != 0U
+                                job\at := address_at + 1U
+                                @@: address_cell L1Graph\slot_at\address(job\list address_at)
+                                if: path_address\write(last := address_cell) != 0
+                                    failed := 1
+                            else:
+                                one\step(cell)
+        ---
+        return: 0
+    ---
+    # the index of the call bound to a method at the end of the path that starts at start in list, or 0 where there is none. The path
+    # is a plain word, then steps and plain words, then the call (section 7q); a Structure cell that is no bound method ends the scan
+    path_call:
+        @lmx: list
+        size_t: start
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            size_t: count L1Graph\slots\count(list)
+            if: start >= count || count - start < 3U
+                return: 0U
+            @@: first L1Graph\slot_at\address(list start)
+            if: plain_word\check(first) = 0
+                return: 0U
+            size_t: k start + 1U
+            while: k + 1U < count
+                @@: step L1Graph\slot_at\address(list k)
+                @lmx: step_name L1Graph\cell_name\lookup(arena step)
+                if: step_name = 0 || length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                @@: cell L1Graph\slot_at\address(list k + 1U)
+                @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    return: k + 1U
+                if: plain_word\check(cell) = 0
+                    return: 0U
+                k := k + 2U
+            return: 0U
+        ---
+    ---
+    # the index of the last word of the @ path that starts at start in list when the path is the address of a method of the unit: a word that
+    # starts with @, then steps and plain words, the last one bound as a Structure by name (not called). 0 where the cells are no such path (H10)
+    path_address:
+        @lmx: list
+        size_t: start
+        @@: last
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            size_t: count L1Graph\slots\count(list)
+            if: start + 2U >= count
+                return: 0U
+            @@: first L1Graph\slot_at\address(list start)
+            @lmx: first_name L1Graph\cell_name\lookup(arena first)
+            if: first_name = 0 || length(first_name) < 2U || (cast: (@char) first_name\storage)[0] != '@' || plain_word\check(first) = 0
+                return: 0U
+            size_t: k start + 1U
+            size_t: end_at 0U
+            while: k + 1U < count
+                @@: step L1Graph\slot_at\address(list k)
+                @@: word L1Graph\slot_at\address(list k + 1U)
+                if: path_part\check(step) = 0 || path_part\check(word) = 0 || plain_word\check(word) = 0
+                    return: 0U
+                @lmx: step_name L1Graph\cell_name\lookup(arena step)
+                if: length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                end_at := k + 1U
+                k := k + 2U
+            if: end_at = 0U
+                return: 0U
+            @@: end_cell L1Graph\slot_at\address(list end_at)
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, end_cell)
+            if: bound != 0 && bound\noun = Binding\nouns\name && bound\kind = Binding\denotes\structure
+                return: end_at
+            return: 0U
+        ---
+        # the C name of the function whose address the path ending at last holds, as an operand; 1 where refused
+        write:
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, last)
+            if: operand_begin\check(0) != 0
+                return: 1
+            @char: callee L1Callee\reference(arena := arena, unit_body := callee_root, result := bound, refused_rule := refused_rule, refused_node := refused_node)
+            if: callee = 0
+                return: 1
+            word\add(callee)
+            Memory\address\free(callee)
+            return: operand_done\mark(0)
+    ---
+    # a name cell with no Structure value and no step: the first word of a path
+    plain_word:
+        @@: cell
+        return: int
+        check:
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            if: length(name) = 1U && (cast: (int) ((cast: (@byte) name\storage)[0])) = 92
+                return: 0
+            @lmx: value \cell
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: 1
+    ---
+    # a cell that may stand inside a path: a step, or a plain word
+    path_part:
+        @@: cell
+        return: int
+        check:
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            if: length(name) = 1U && (cast: (int) ((cast: (@byte) name\storage)[0])) = 92
+                return: 1
+            return: plain_word\check(cell)
+    ---
+    # the text of the stream of body, without brackets around it: 0 when a form is refused or the memory is out
+    expr_text:
+        if: body = 0
+            refusal\refuse(rule\empty(), 0)
+            return: 0
+        if: begin() = 0
+            return: 0
+        count := 0U
+        capacity := 0U
+        jobs := 0
+        last_kind := 1
+        deref_state := 0
+        sys_name := 0
+        failed := 0
+        if: push\body(0 body 0) = 0
+            @L1ExprJob: root jobs
+            root\at := from
+            run()
+        if: jobs != 0
+            Memory\address\free(jobs)
+        jobs := 0
+        count := 0U
+        capacity := 0U
+        take := 0U
+        from := 0U
+        if: failed != 0
+            Memory\address\free(out)
+            out := 0
+            return: 0
+        return: out
+    ---
+    # the actuals of a call written in brackets, (a, b): the children of body are written the way a call writes them, a comma
+    # between two actuals; 0 when a form is refused or the memory is out
+    actuals_text:
+        if: body = 0
+            refusal\refuse(rule\empty(), 0)
+            return: 0
+        if: begin() = 0
+            return: 0
+        count := 0U
+        capacity := 0U
+        jobs := 0
+        last_kind := 1
+        deref_state := 0
+        sys_name := 0
+        failed := 0
+        word\add("(")
+        if: push\body(3 body 0) = 0
+            run()
+        if: jobs != 0
+            Memory\address\free(jobs)
+        jobs := 0
+        count := 0U
+        capacity := 0U
+        take := 0U
+        from := 0U
+        if: failed != 0
+            Memory\address\free(out)
+            out := 0
+            return: 0
+        return: out
+    ---
+---

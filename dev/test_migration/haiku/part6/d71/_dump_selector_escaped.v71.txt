@@ -1,0 +1,18 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/selector_escaped.v71.lm3 
+Observed:
+    int: result 7
+end: Observed
+S_case:
+    int: x
+    return: int
+    a`b\c[0]+d:
+        return: (x + 3)
+    end: a`b\c[0]+d
+end: S_case
+int: result S_case\`a``b\c[0]+d`(4)
+main_case:
+    main: (:= (Observed \ result) result)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2950

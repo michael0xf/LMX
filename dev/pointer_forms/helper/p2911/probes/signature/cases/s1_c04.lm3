@@ -1,0 +1,14 @@
+# s1_c04 — consumer guard C04 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): S :: int -> int int
+# Adaptation: the case precondition is "ordinary name resolution selects a DIFFERENT receiver named ->
+# with a compatible ready operand header". This stand cannot declare a user receiver named -> without a
+# user-operator declaration, so the precondition is UNMET here: resolution sees the constructor spelling
+# of G02. The run therefore shows only the resolution-less behaviour of the bare spelling.
+# Norm: ordinary resolution selects the actual receiver; its prepared result must be admitted as a DATA
+# signature description; no built-in forcing by spelling.
+Case:
+    int: seen 0
+    run:
+        S :: int -> int int
+        data\seen := 42

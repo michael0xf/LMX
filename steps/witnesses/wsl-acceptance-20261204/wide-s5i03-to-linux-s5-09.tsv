@@ -1,0 +1,510 @@
+WORSENED	same	c6_call_result_type	tests/graph/c6_call_result_type.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:f10b11628e0ca682 native:f10b11628e0ca682 forced:f10b11628e0ca682
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:86642e3395383e9e native:86642e3395383e9e forced:86642e3395383e9e
+
+WORSENED	same	c6_expr_type_selects	tests/graph/c6_expr_type_selects.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:8ac7633c8474c5ab native:8ac7633c8474c5ab forced:8ac7633c8474c5ab
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:875d7fa047801789 native:875d7fa047801789 forced:875d7fa047801789
+
+RED-CHANGED	same	computed_body_ordinary	tests/graph/computed_body_ordinary.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:97636b59c2dc0b69 native:97636b59c2dc0b69 forced:97636b59c2dc0b69
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:a5bee80a36eea7bc native:a5bee80a36eea7bc forced:a5bee80a36eea7bc
+
+RED-CHANGED	same	copy_declaration_refused	tests/graph/copy_declaration_refused.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:b4554baf3a2abc30 native:b4554baf3a2abc30 forced:b4554baf3a2abc30
+
+RED-CHANGED	same	declaration_site_formal_self	tests/graph/declaration_site_formal_self.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:604c687cac8a520d native:604c687cac8a520d forced:604c687cac8a520d
+
+RED-CHANGED	same	declaration_site_reference	tests/graph/declaration_site_reference.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:1786adb0e034fb40 native:1786adb0e034fb40 forced:1786adb0e034fb40
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:1786adb0e034fb40 native:- forced:-
+
+WORSENED	same	declarg_a16_ordinary_call_stays_call	tests/graph/declarg_a16_ordinary_call_stays_call.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:7b73cab328d3db66 native:7b73cab328d3db66 forced:7b73cab328d3db66
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:c48af394f78e8764 native:c48af394f78e8764 forced:c48af394f78e8764
+
+RED-CHANGED	same	declsel_b10	tests/graph/declsel_b10.lm3
+	OLD exit 1 | interp=PASS native=FAIL forced=PASS | interp:ok native:stop forced:ok | interp:5fd96361fdb6c6b5 native:4e10a61e7cbe7617 forced:5fd96361fdb6c6b5
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:stop forced:ok | interp:45f3eeb7660693ac native:52343687603b6d3f forced:45f3eeb7660693ac
+
+WORSENED	same	declsel_g01	tests/graph/declsel_g01.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:bc84f3ced7275b7d native:bc84f3ced7275b7d forced:bc84f3ced7275b7d
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:5fdf84ede5098d61 native:5fdf84ede5098d61 forced:5fdf84ede5098d61
+
+RED-CHANGED	same	declsel_t05	tests/graph/declsel_t05.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:16bbd27b1a2a8cff native:16bbd27b1a2a8cff forced:16bbd27b1a2a8cff
+
+RED-CHANGED	same	declsel_t09	tests/graph/declsel_t09.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:c24130c1eb8b37de native:c24130c1eb8b37de forced:c24130c1eb8b37de
+
+RED-CHANGED	same	defined_call_actuals	tests/graph/defined_call_actuals.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:927fcb491aa57175 native:927fcb491aa57175 forced:927fcb491aa57175
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:b16d579c12214efa native:b16d579c12214efa forced:b16d579c12214efa
+
+RED-CHANGED	same	discarded_values	tests/graph/discarded_values.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:58455f29bcff0881 native:58455f29bcff0881 forced:58455f29bcff0881
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:04372f9732db7d57 native:04372f9732db7d57 forced:04372f9732db7d57
+
+RED-CHANGED	same	fn_return_forms	tests/graph/fn_return_forms.lm2
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:218df14ea0bbd87c native:218df14ea0bbd87c forced:218df14ea0bbd87c
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:dbef69c2988d886f native:dbef69c2988d886f forced:dbef69c2988d886f
+
+RED-CHANGED	same	known_data_ambiguous	tests/graph/known_data_ambiguous.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:8623d8ea5275335c native:8623d8ea5275335c forced:8623d8ea5275335c
+
+RED-CHANGED	same	merge_code_descriptions	tests/graph/merge_code_descriptions.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:f39c2d46d4a00304 native:f39c2d46d4a00304 forced:f39c2d46d4a00304
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:a1cdfa400a863fd0 native:a1cdfa400a863fd0 forced:a1cdfa400a863fd0
+
+RED-CHANGED	same	reference_model_refused	tests/graph/reference_model_refused.lm3
+	OLD exit 1 | interp=FAIL native=PASS forced=PASS | interp:ans5 native:stop forced:stop | interp:2b52b41fa61a217d native:2b52b41fa61a217d forced:2b52b41fa61a217d
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:02151d4dd8ce95a9 native:02151d4dd8ce95a9 forced:02151d4dd8ce95a9
+
+RED-CHANGED	same	root_repeat_refused	tests/graph/root_repeat_refused.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:8f1b5c893b0d434a native:- forced:-
+
+RED-CHANGED	same	select_both_one_field	tests/graph/select_both_one_field.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:fa134dde120603cb native:fa134dde120603cb forced:fa134dde120603cb
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:08c07b1956c21212 native:08c07b1956c21212 forced:08c07b1956c21212
+
+RED-CHANGED	same	select_opened_name_field	tests/graph/select_opened_name_field.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:ffba84025326106b native:ffba84025326106b forced:ffba84025326106b
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:70d2f0f080f5ae79 native:70d2f0f080f5ae79 forced:70d2f0f080f5ae79
+
+RED-CHANGED	same	selector_ambiguous	tests/graph/selector_ambiguous.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:359062fde0d08ddc native:359062fde0d08ddc forced:359062fde0d08ddc
+
+WORSENED	same	whole_empty	tests/graph/whole_empty.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:5c1ad23f8837572b native:5c1ad23f8837572b forced:5c1ad23f8837572b
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:? forced:? | interp:5fa6dcc039a28644 native:- forced:-
+
+RED-CHANGED	same	bind_place_code_autofill_repeat	tests/graph/bind_place_code_autofill_repeat.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:stop forced:stop | interp:f2dbcaa1d3262e7c native:f2dbcaa1d3262e7c forced:f2dbcaa1d3262e7c
+
+WORSENED	same	c6_decl_folded	tests/graph/c6_decl_folded.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans4 native:stop forced:stop | interp:6ce487e6863e9334 native:6ce487e6863e9334 forced:6ce487e6863e9334
+
+	NEW exit 1 | interp=FAIL native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:6ce487e6863e9334 native:6ce487e6863e9334 forced:6ce487e6863e9334
+
+RED-CHANGED	same	c6_fncall_result	tests/graph/c6_fncall_result.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:944d6fd196dab566 native:944d6fd196dab566 forced:944d6fd196dab566
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:0d86e903df217694 native:0d86e903df217694 forced:0d86e903df217694
+
+RED-CHANGED	same	call_frame_local	tests/graph/call_frame_local.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:b5fad2ec6a56a01f native:b5fad2ec6a56a01f forced:b5fad2ec6a56a01f
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:846a83a9efba5cf9 native:846a83a9efba5cf9 forced:846a83a9efba5cf9
+
+WORSENED	same	declsel_b10direct	tests/graph/declsel_b10direct.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:4a2071efedb942e9 native:4a2071efedb942e9 forced:4a2071efedb942e9
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:stop forced:ok | interp:98363dcbf1db76b3 native:2319b98e06823fbc forced:98363dcbf1db76b3
+
+RED-CHANGED	same	declsel_c11	tests/graph/declsel_c11.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:4a4eb1313231dabb native:4a4eb1313231dabb forced:4a4eb1313231dabb
+
+WORSENED	same	declsel_g02	tests/graph/declsel_g02.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:7e0cf025bb5641e6 native:7e0cf025bb5641e6 forced:7e0cf025bb5641e6
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:8e0ca5c2482ecc89 native:8e0ca5c2482ecc89 forced:8e0ca5c2482ecc89
+
+RED-CHANGED	same	declsel_t06	tests/graph/declsel_t06.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:857a80bea35dc40c native:857a80bea35dc40c forced:857a80bea35dc40c
+
+RED-CHANGED	same	declsel_t10	tests/graph/declsel_t10.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:c085a8de0d27c13d native:c085a8de0d27c13d forced:c085a8de0d27c13d
+
+WORSENED	same	fn_named_supply	tests/graph/fn_named_supply.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:2b870e74602a4efa native:2b870e74602a4efa forced:2b870e74602a4efa
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:9dfded1e92e089ae native:9dfded1e92e089ae forced:9dfded1e92e089ae
+
+WORSENED	same	k1_data_producer	tests/graph/k1_data_producer.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:f54ec19e2195877e native:f54ec19e2195877e forced:f54ec19e2195877e
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:1185838f805c2531 native:1185838f805c2531 forced:1185838f805c2531
+
+RED-CHANGED	same	known_data_construction	tests/graph/known_data_construction.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:16bc7a9154c7c91c native:16bc7a9154c7c91c forced:16bc7a9154c7c91c
+
+RED-CHANGED	same	merge_held	tests/graph/merge_held.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:2ab30e4143e1b45d native:2ab30e4143e1b45d forced:2ab30e4143e1b45d
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:22088c506c9f4ce2 native:22088c506c9f4ce2 forced:22088c506c9f4ce2
+
+RED-CHANGED	same	merge_repeat	tests/graph/merge_repeat.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:23d582e0383890bf native:23d582e0383890bf forced:23d582e0383890bf
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:30728e31b822dd51 native:30728e31b822dd51 forced:30728e31b822dd51
+
+WORSENED	same	reference_number_refused	tests/graph/reference_number_refused.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans2 native:stop forced:stop | interp:40e628039c649691 native:40e628039c649691 forced:40e628039c649691
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:stop forced:stop | interp:92a8b9c7dc13e297 native:92a8b9c7dc13e297 forced:92a8b9c7dc13e297
+
+RED-CHANGED	same	select_computed_opened	tests/graph/select_computed_opened.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:7397dfa6536afa2d native:7397dfa6536afa2d forced:7397dfa6536afa2d
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:b8e90f5b523bfb7e native:b8e90f5b523bfb7e forced:b8e90f5b523bfb7e
+
+RED-CHANGED	same	select_named_whole	tests/graph/select_named_whole.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:27eafa3189ba059d native:27eafa3189ba059d forced:27eafa3189ba059d
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:4b38ce4148ac3f7d native:4b38ce4148ac3f7d forced:4b38ce4148ac3f7d
+
+WORSENED	same	select_opened_one	tests/graph/select_opened_one.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:f5f740c5ca00b5de native:f5f740c5ca00b5de forced:f5f740c5ca00b5de
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:6aab9611a3f70c18 native:6aab9611a3f70c18 forced:6aab9611a3f70c18
+
+WORSENED	same	select_required_hidden	tests/graph/select_required_hidden.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:f0a04fc1de521465 native:f0a04fc1de521465 forced:f0a04fc1de521465
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:97cb216abef22f85 native:97cb216abef22f85 forced:97cb216abef22f85
+
+RED-CHANGED	same	self_record_dispatch	tests/graph/self_record_dispatch.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:747750e82bf7b057 native:747750e82bf7b057 forced:747750e82bf7b057
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:5f8b21c11504888e native:5f8b21c11504888e forced:5f8b21c11504888e
+
+RED-CHANGED	same	anonymous_code_value	tests/graph/anonymous_code_value.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:bfe9b9071c479862 native:bfe9b9071c479862 forced:bfe9b9071c479862
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:57d66f45421a5dd6 native:57d66f45421a5dd6 forced:57d66f45421a5dd6
+
+RED-CHANGED	same	bind_same_level_repeat	tests/graph/bind_same_level_repeat.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:stop forced:stop | interp:7b957c301351be20 native:7b957c301351be20 forced:7b957c301351be20
+
+WORSENED	same	c6_effect_after_selection	tests/graph/c6_effect_after_selection.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:66503a0cddeda6b5 native:66503a0cddeda6b5 forced:66503a0cddeda6b5
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:30b0359433712f12 native:30b0359433712f12 forced:30b0359433712f12
+
+RED-CHANGED	same	call_named	tests/graph/call_named.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:826ad5bfa10c84ad native:826ad5bfa10c84ad forced:826ad5bfa10c84ad
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:eb555b164f6b521d native:eb555b164f6b521d forced:eb555b164f6b521d
+
+RED-CHANGED	same	computed_data_named	tests/graph/computed_data_named.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:7215ca69fad47751 native:7215ca69fad47751 forced:7215ca69fad47751
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:17626d581725f4d3 native:17626d581725f4d3 forced:17626d581725f4d3
+
+WORSENED	same	declaration_site_overlap	tests/graph/declaration_site_overlap.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:a9f99a29181ce225 native:a9f99a29181ce225 forced:a9f99a29181ce225
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:a9f99a29181ce225 native:- forced:-
+
+WORSENED	same	declsel_b01	tests/graph/declsel_b01.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:da09820443132d12 native:da09820443132d12 forced:da09820443132d12
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:d13c62c0f78dc4fb native:d13c62c0f78dc4fb forced:d13c62c0f78dc4fb
+
+WORSENED	same	declsel_b04	tests/graph/declsel_b04.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:7c4c34e6fb8c58fa native:7c4c34e6fb8c58fa forced:7c4c34e6fb8c58fa
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:0d68cf76742543f6 native:0d68cf76742543f6 forced:0d68cf76742543f6
+
+WORSENED	same	declsel_b11	tests/graph/declsel_b11.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:70e9fc900edb3355 native:70e9fc900edb3355 forced:70e9fc900edb3355
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:bd684bfd560614c1 native:bd684bfd560614c1 forced:bd684bfd560614c1
+
+RED-CHANGED	same	declsel_c02	tests/graph/declsel_c02.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:6f0fde417a94bd5b native:6f0fde417a94bd5b forced:6f0fde417a94bd5b
+
+RED-CHANGED	same	declsel_c09_by_name	tests/graph/declsel_c09_by_name.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:f946ed07d7ff522f native:f946ed07d7ff522f forced:f946ed07d7ff522f
+
+RED-CHANGED	same	declsel_c12	tests/graph/declsel_c12.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:9773f9e1c873952d native:9773f9e1c873952d forced:9773f9e1c873952d
+
+WORSENED	same	declsel_g03	tests/graph/declsel_g03.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:73e718bc1f02cf17 native:73e718bc1f02cf17 forced:73e718bc1f02cf17
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:e391ae0fa80c67ba native:e391ae0fa80c67ba forced:e391ae0fa80c67ba
+
+RED-CHANGED	same	declsel_t02	tests/graph/declsel_t02.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:615f1d6321c15d8c native:615f1d6321c15d8c forced:615f1d6321c15d8c
+
+WORSENED	same	declsel_t03	tests/graph/declsel_t03.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:00782fc22ad2298e native:00782fc22ad2298e forced:00782fc22ad2298e
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:c7cbce4de48a05c4 native:c7cbce4de48a05c4 forced:c7cbce4de48a05c4
+
+WORSENED	same	declsel_t11	tests/graph/declsel_t11.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:195aa21afede8a6c native:195aa21afede8a6c forced:195aa21afede8a6c
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:3c1462c72e4f4a99 native:3c1462c72e4f4a99 forced:3c1462c72e4f4a99
+
+RED-CHANGED	same	deferred_binding_priority	tests/graph/deferred_binding_priority.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:4b24c1b7f09e6086 native:4b24c1b7f09e6086 forced:4b24c1b7f09e6086
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:683eb2e42e51c5f5 native:683eb2e42e51c5f5 forced:683eb2e42e51c5f5
+
+RED-CHANGED	same	descriptor	tests/graph/descriptor.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:0b8c58f42f6ee0d7 native:0b8c58f42f6ee0d7 forced:0b8c58f42f6ee0d7
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:8b21da13fcd240f8 native:8b21da13fcd240f8 forced:8b21da13fcd240f8
+
+RED-CHANGED	same	fn_new_name	tests/graph/fn_new_name.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:1c1a099a122530c5 native:1c1a099a122530c5 forced:1c1a099a122530c5
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:543d797d3d9bed51 native:543d797d3d9bed51 forced:543d797d3d9bed51
+
+RED-CHANGED	same	merge_arguments	tests/graph/merge_arguments.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:f7a791a657c2fd45 native:f7a791a657c2fd45 forced:f7a791a657c2fd45
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:39d81c24e2003340 native:39d81c24e2003340 forced:39d81c24e2003340
+
+RED-CHANGED	same	merge_nested_part	tests/graph/merge_nested_part.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:9d11bacb25b720ff native:9d11bacb25b720ff forced:9d11bacb25b720ff
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:148d1df616b6f7fa native:148d1df616b6f7fa forced:148d1df616b6f7fa
+
+WORSENED	same	named_arguments	tests/graph/named_arguments.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:c9f1971c5d660249 native:c9f1971c5d660249 forced:c9f1971c5d660249
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:d740dafd1dd817ec native:d740dafd1dd817ec forced:d740dafd1dd817ec
+
+WORSENED	same	node_structure_given	tests/graph/node_structure_given.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:f3844b3f442faba7 native:f3844b3f442faba7 forced:f3844b3f442faba7
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:2718ffb365d539ee native:2718ffb365d539ee forced:2718ffb365d539ee
+
+WORSENED	same	own_publication	tests/graph/own_publication.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:ee40875c965d5ba0 native:ee40875c965d5ba0 forced:ee40875c965d5ba0
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:fa3d5a562ff41da1 native:fa3d5a562ff41da1 forced:fa3d5a562ff41da1
+
+RED-CHANGED	same	reference_work	tests/graph/reference_work.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:4d6c4e378c243c41 native:4d6c4e378c243c41 forced:4d6c4e378c243c41
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:21953425065b68cd native:21953425065b68cd forced:21953425065b68cd
+
+RED-CHANGED	same	root_occurrence_index	tests/graph/root_occurrence_index.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:693032d6aca5b93a native:- forced:-
+
+WORSENED	same	select_form_before_effect	tests/graph/select_form_before_effect.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans5 native:stop forced:stop | interp:b5aebea4b8d16863 native:b5aebea4b8d16863 forced:b5aebea4b8d16863
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:c80f26ea1f195c95 native:c80f26ea1f195c95 forced:c80f26ea1f195c95
+
+WORSENED	same	select_opened_two	tests/graph/select_opened_two.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:7a573003d1c920ea native:7a573003d1c920ea forced:7a573003d1c920ea
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:3f4e4350a2f55396 native:3f4e4350a2f55396 forced:3f4e4350a2f55396
+
+RED-CHANGED	same	select_receiver_sole_ref	tests/graph/select_receiver_sole_ref.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:4e5efa2374cf5bd8 native:4e5efa2374cf5bd8 forced:4e5efa2374cf5bd8
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:ba5ba396cba5d06d native:ba5ba396cba5d06d forced:ba5ba396cba5d06d
+
+RED-CHANGED	same	selector_admission	tests/graph/selector_admission.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:903669254bbcf2b0 native:903669254bbcf2b0 forced:903669254bbcf2b0
+
+RED-CHANGED	same	selector_collision	tests/graph/selector_collision.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:96caf2a399c89e69 native:96caf2a399c89e69 forced:96caf2a399c89e69
+
+WORSENED	same	c6_call_argument	tests/graph/c6_call_argument.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans5 native:stop forced:stop | interp:1a5eef410531549c native:1a5eef410531549c forced:1a5eef410531549c
+
+	NEW exit 1 | interp=FAIL native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:1a5eef410531549c native:1a5eef410531549c forced:1a5eef410531549c
+
+WORSENED	same	c6_effect_in_expression	tests/graph/c6_effect_in_expression.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:07dc0094f6ecef19 native:07dc0094f6ecef19 forced:07dc0094f6ecef19
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:1db946489cf9ac21 native:1db946489cf9ac21 forced:1db946489cf9ac21
+
+WORSENED	same	c6_sub_argument	tests/graph/c6_sub_argument.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans5 native:stop forced:stop | interp:d40228023fb8747a native:d40228023fb8747a forced:d40228023fb8747a
+
+	NEW exit 1 | interp=FAIL native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:d40228023fb8747a native:d40228023fb8747a forced:d40228023fb8747a
+
+RED-CHANGED	same	computed_data_reentry	tests/graph/computed_data_reentry.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:? forced:stop | interp:381a2a49a44dbe6b native:- forced:381a2a49a44dbe6b
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:? forced:stop | interp:af37f36f512b0323 native:- forced:af37f36f512b0323
+
+RED-CHANGED	same	construction_paths	tests/graph/construction_paths.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:e856c47f82e00e52 native:e856c47f82e00e52 forced:e856c47f82e00e52
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:a2f6e103d79ef513 native:a2f6e103d79ef513 forced:a2f6e103d79ef513
+
+WORSENED	same	construction_shape_controls	tests/graph/construction_shape_controls.lm2
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:5ed52013ff7bc543 native:5ed52013ff7bc543 forced:5ed52013ff7bc543
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:2a5829e66d5ce636 native:2a5829e66d5ce636 forced:2a5829e66d5ce636
+
+RED-CHANGED	same	data_declared_method	tests/graph/data_declared_method.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:3cf45f8654aab86f native:3cf45f8654aab86f forced:3cf45f8654aab86f
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:5df63528af4e2aef native:5df63528af4e2aef forced:5df63528af4e2aef
+
+RED-CHANGED	same	declaration_site_projection	tests/graph/declaration_site_projection.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:edd0931344f29a78 native:edd0931344f29a78 forced:edd0931344f29a78
+
+RED-CHANGED	same	declare_merge	tests/graph/declare_merge.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans2 native:? forced:? | interp:af275f9e505f498d native:- forced:-
+
+WORSENED	same	declared_model_missing	tests/graph/declared_model_missing.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:? forced:? | interp:15930cb7e64ec826 native:- forced:-
+
+WORSENED	same	declsel_b12	tests/graph/declsel_b12.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:f01072479c567b20 native:f01072479c567b20 forced:f01072479c567b20
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:1bdca20b3ab5aeb2 native:1bdca20b3ab5aeb2 forced:1bdca20b3ab5aeb2
+
+RED-CHANGED	same	declsel_c03	tests/graph/declsel_c03.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:ead91522b6c469af native:ead91522b6c469af forced:ead91522b6c469af
+
+RED-CHANGED	same	declsel_c09_data	tests/graph/declsel_c09_data.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:d31dd3ec10c1f95c native:d31dd3ec10c1f95c forced:d31dd3ec10c1f95c
+
+RED-CHANGED	same	declsel_fncall_self_measure	tests/graph/declsel_fncall_self_measure.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:2e3396ff4bce04d6 native:2e3396ff4bce04d6 forced:2e3396ff4bce04d6
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:stop forced:? | interp:6c4454b8f7d8e6a0 native:c5ec18bb77ff6cdd forced:6c4454b8f7d8e6a0
+
+RED-CHANGED	same	declsel_g04	tests/graph/declsel_g04.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:baf37f1db3098ce9 native:baf37f1db3098ce9 forced:baf37f1db3098ce9
+
+WORSENED	same	declsel_t02b	tests/graph/declsel_t02b.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a13732f3c716e31e native:a13732f3c716e31e forced:a13732f3c716e31e
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:4a9728bfd34a0ac9 native:4a9728bfd34a0ac9 forced:4a9728bfd34a0ac9
+
+RED-CHANGED	same	declsel_t04	tests/graph/declsel_t04.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:bfb7625dc7639e1d native:bfb7625dc7639e1d forced:bfb7625dc7639e1d
+
+RED-CHANGED	same	declsel_t08	tests/graph/declsel_t08.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:stop forced:stop | interp:8b3c6ba887ed6bea native:8b3c6ba887ed6bea forced:8b3c6ba887ed6bea
+
+WORSENED	same	declsel_t12	tests/graph/declsel_t12.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:5d72aa7e3d04a0c7 native:5d72aa7e3d04a0c7 forced:5d72aa7e3d04a0c7
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:b644a13ed621f95b native:b644a13ed621f95b forced:b644a13ed621f95b
+
+RED-CHANGED	same	descriptor_merge	tests/graph/descriptor_merge.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:b9e98a8acab5d5a0 native:b9e98a8acab5d5a0 forced:b9e98a8acab5d5a0
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:c4827faf93284a60 native:c4827faf93284a60 forced:c4827faf93284a60
+
+WORSENED	same	nested_expressions	tests/graph/nested_expressions.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:3ec62ea6af039d11 native:3ec62ea6af039d11 forced:3ec62ea6af039d11
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:ee160cbbb4fd17b4 native:ee160cbbb4fd17b4 forced:ee160cbbb4fd17b4
+
+RED-CHANGED	same	ordinary_nested_methods	tests/graph/ordinary_nested_methods.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:1d8d4cb1f491d307 native:1d8d4cb1f491d307 forced:1d8d4cb1f491d307
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:88ee6f39d75903ef native:88ee6f39d75903ef forced:88ee6f39d75903ef
+
+RED-CHANGED	same	receiving_bare_read	tests/graph/receiving_bare_read.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:eb27aa771ea09568 native:eb27aa771ea09568 forced:eb27aa771ea09568
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:1747894938901f82 native:1747894938901f82 forced:1747894938901f82
+
+RED-CHANGED	same	select_both_one_decl	tests/graph/select_both_one_decl.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:cfe6730a9e4d9632 native:cfe6730a9e4d9632 forced:cfe6730a9e4d9632
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:7a9facd592d71fa4 native:7a9facd592d71fa4 forced:7a9facd592d71fa4
+
+RED-CHANGED	same	select_opened_value_field	tests/graph/select_opened_value_field.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:7718f06375a5a9db native:7718f06375a5a9db forced:7718f06375a5a9db
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:7c38e1f5b1308d56 native:7c38e1f5b1308d56 forced:7c38e1f5b1308d56
+
+RED-CHANGED	same	select_receiver_two_ref	tests/graph/select_receiver_two_ref.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans4 native:stop forced:stop | interp:6673f5b0717247aa native:6673f5b0717247aa forced:6673f5b0717247aa
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ok native:ok forced:ok | interp:cb2e9675cfb91ad1 native:cb2e9675cfb91ad1 forced:cb2e9675cfb91ad1
+
+WORSENED	same	select_sub_two_decls	tests/graph/select_sub_two_decls.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans5 native:stop forced:stop | interp:2568ecb30c29adb4 native:2568ecb30c29adb4 forced:2568ecb30c29adb4
+
+	NEW exit 1 | interp=FAIL native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:2568ecb30c29adb4 native:2568ecb30c29adb4 forced:2568ecb30c29adb4
+
+WORSENED	same	struct_root_declares	tests/graph/struct_root_declares.lm3
+	OLD exit 0 | interp=PASS native=PASS forced=PASS | interp:ans3 native:stop forced:stop | interp:b62cf3da993c38be native:b62cf3da993c38be forced:b62cf3da993c38be
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans3 native:stop forced:stop | interp:530c424e12bd63f8 native:530c424e12bd63f8 forced:530c424e12bd63f8
+
+RED-CHANGED	same	whole_arguments	tests/graph/whole_arguments.lm3
+	OLD exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:? native:? forced:? | interp:- native:- forced:-
+
+	NEW exit 1 | interp=FAIL native=FAIL forced=FAIL | interp:ans5 native:? forced:? | interp:ea23f43a0d275e2b native:- forced:-
+

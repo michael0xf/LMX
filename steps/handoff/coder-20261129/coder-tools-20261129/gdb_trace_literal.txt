@@ -1,0 +1,46 @@
+set pagination off
+set confirm off
+python
+import gdb
+
+
+def w(text):
+    gdb.write(text + "\n")
+
+
+class Entry(gdb.Breakpoint):
+    def __init__(self, name, fmt):
+        super(Entry, self).__init__(name)
+        self.fmt = fmt
+        self.silent = True
+
+    def stop(self):
+        w(self.fmt.format(rcx=gdb.parse_and_eval("$rcx"), rdx=gdb.parse_and_eval("$rdx"),
+                          r8=gdb.parse_and_eval("$r8"), r9=gdb.parse_and_eval("$r9"), r9d=gdb.parse_and_eval("$r9d")))
+        return False
+
+
+class Fin(gdb.Breakpoint):
+    # the entry of a function whose return value is wanted: the return address is read from the frame gdb unwound
+    def __init__(self, name, fmt):
+        super(Fin, self).__init__(name)
+        self.fmt = fmt
+        self.silent = True
+
+    def stop(self):
+        rsp = int(gdb.parse_and_eval("$rsp"))
+        w(self.fmt.format(r8=gdb.parse_and_eval("$r8"), r9=gdb.parse_and_eval("$r9")))
+        return False
+
+
+Entry("lmx_graph_reach_array_place", "REACH owner={rdx} slot={r8}")
+Entry("lmx_graph_array_place", "ARRAY_PLACE declaration={r8}")
+Entry("lmx_graph_use_type_entry", "TYPE_ENTRY field={r8} run={r9d}")
+Entry("lmx_graph_array_literal", "ARRAY_LITERAL reference={r8} init={r9}")
+Entry("lmx_graph_literal_cells", "CELLS region={rcx} level={r9}")
+Entry("lmx_graph_flat_array_extent", "EXTENT axes={rcx} rank={rdx} count={r8}")
+Entry("lmx_graph_eval_value", "EVAL_VALUE raw={rdx}")
+Entry("lmx_graph_length", "LENGTH value={rdx}")
+end
+run
+quit

@@ -1,0 +1,131 @@
+# The platform part of the L1 translator (P2-C-BODIES, group PLAT): the replacement of a written file, the current directory as a
+# text that the caller frees, the test of an absolute path, and the text of an os: conditional around two texts (the former
+# l1_replace_file, l1_getcwd_owned, l1_path_is_absolute and l1_emit_os). The branches win (Win32) and default (POSIX) are chosen by
+# the target, as in platform.lm2: the unchosen branch is neither bound nor emitted. A path is a C text, NUL-terminated. The doors
+# c.* are written only here and in platform.lm2.
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<limits.h>"
+include: "<errno.h>"
+os:
+    win:
+        include: "<windows.h>"
+        include: "<direct.h>"
+    default:
+        include: "<unistd.h>"
+
+L1Platform:
+    # the byte of a text at index, as an int, so that a byte is compared with an int literal
+    byte_at:
+        @char: text
+        size_t: index
+        return: int
+        value:
+            return: (cast: (int) ((cast: (@byte) text)[index]))
+        ---
+    ---
+    os:
+        win:
+            # the file written as tmp takes the place of out_path (MoveFileEx with the replace flag); 1 when that fails
+            replace_file:
+                @char: tmp
+                @char: out_path
+                return: int
+                run:
+                    if: (cast: (int) c.MoveFileExA(tmp out_path 1U)) = 0
+                        return: 1
+                    return: 0
+                ---
+            ---
+            # a path is absolute when it starts with two slashes, or with a drive letter, a colon and a slash (the Win32 rule of the
+            # former translator; a single slash is not absolute there)
+            path_is_absolute:
+                @char: path
+                return: int
+                run:
+                    if: path = 0 || L1Platform\byte_at\value(path 0U) = 0
+                        return: 0
+                    if: (L1Platform\byte_at\value(path 0U) = 47 || L1Platform\byte_at\value(path 0U) = 92) && (L1Platform\byte_at\value(path 1U) = 47 || L1Platform\byte_at\value(path 1U) = 92)
+                        return: 1
+                    if: L1Platform\byte_at\value(path 1U) = 58 && (L1Platform\byte_at\value(path 2U) = 47 || L1Platform\byte_at\value(path 2U) = 92)
+                        return: 1
+                    return: 0
+                ---
+            ---
+        default:
+            # the file written as tmp takes the place of out_path (rename); 1 when that fails
+            replace_file:
+                @char: tmp
+                @char: out_path
+                return: int
+                run:
+                    if: c.rename(tmp out_path) != 0
+                        return: 1
+                    return: 0
+                ---
+            ---
+            # a path is absolute when it starts with a slash (the POSIX rule of the former translator)
+            path_is_absolute:
+                @char: path
+                return: int
+                run:
+                    if: path = 0 || L1Platform\byte_at\value(path 0U) = 0
+                        return: 0
+                    if: L1Platform\byte_at\value(path 0U) = 47
+                        return: 1
+                    return: 0
+                ---
+            ---
+    # the current directory as a new text that the caller frees, grown until it fits (the former l1_getcwd_owned); 0 when the
+    # directory cannot be read
+    getcwd_owned:
+        return: @char
+        run:
+            @char: buffer 0
+            size_t: capacity 64U
+            while: 1
+                @char: grown (cast: (@char) Memory\count_size\allocate(capacity 1U))
+                if: grown = 0
+                    Memory\address\free(buffer)
+                    return: 0
+                Memory\address\free(buffer)
+                buffer := grown
+                if: Platform\buffer_size\current(buffer capacity) != 0
+                    return: buffer
+                if: c.errno != c.ERANGE || capacity > (cast: (size_t) c.INT_MAX) / 2U
+                    Memory\address\free(buffer)
+                    return: 0
+                capacity := capacity * 2U
+            return: 0
+        ---
+    ---
+    # the text of an os: conditional around two texts: #ifdef _WIN32, the text of win_text, #else, the text of default_text, #endif
+    # (the former l1_emit_os; the unit assembly gives the two texts); 0 when the memory is out
+    conditional:
+        @char: win_text
+        @char: default_text
+        return: @char
+        join:
+            @char: open_text "#ifdef _WIN32\n"
+            @char: else_text "#else\n"
+            @char: close_text "#endif\n"
+            size_t: total Memory\text\measure(open_text) + Memory\text\measure(win_text) + Memory\text\measure(else_text) + Memory\text\measure(default_text) + Memory\text\measure(close_text)
+            @char: joined (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+            if: joined = 0
+                return: 0
+            size_t: at 0U
+            Memory\destination_source_count\copy(joined + at open_text Memory\text\measure(open_text))
+            at := at + Memory\text\measure(open_text)
+            Memory\destination_source_count\copy(joined + at win_text Memory\text\measure(win_text))
+            at := at + Memory\text\measure(win_text)
+            Memory\destination_source_count\copy(joined + at else_text Memory\text\measure(else_text))
+            at := at + Memory\text\measure(else_text)
+            Memory\destination_source_count\copy(joined + at default_text Memory\text\measure(default_text))
+            at := at + Memory\text\measure(default_text)
+            Memory\destination_source_count\copy(joined + at close_text Memory\text\measure(close_text))
+            at := at + Memory\text\measure(close_text)
+            joined[at] := 0
+            return: joined
+        ---
+    ---
+---

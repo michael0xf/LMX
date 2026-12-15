@@ -1,0 +1,22 @@
+---
+    Observed:
+        int: stage 2
+    end: Observed
+---
+int: stage 0
+int: j 41
+State:
+    Typed: 41
+    B:
+        int: value 7
+    end: B
+end: State
+:=: ((State \ Typed) [] 0) (State \ B)
+:=: stage 1
+:=: ((State \ Typed) [] 0) (@ j)
+:=: stage 2
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ stage) stage
+end: main
+main:

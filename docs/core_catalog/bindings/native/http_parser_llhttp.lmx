@@ -1,0 +1,612 @@
+C99Native_http_parser_llhttp:
+    component :[]char "http_parser:llhttp"
+    Types:
+        lmx_http_parser_llhttp_readonly_char_47ed466043:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_http_parser_llhttp_readonly_char_6891e6b920:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_http_parser_llhttp_readonly_llhttp_settings_t_a8913d50b1:
+            source :[]char "const llhttp_settings_t *"
+            role :[]char "parameter"
+        lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2:
+            source :[]char "const llhttp_t *"
+            role :[]char "parameter"
+    Entries:
+        capi_f5f553635dd4a66a:
+            symbol :[]char "llhttp__internal_execute"
+            header :[]char "llhttp.h"
+            signature :[]char "int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const char * endp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 43
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_char_47ed466043"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_ITSELF_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_93d29046a33fa353:
+            symbol :[]char "llhttp__internal_init"
+            header :[]char "llhttp.h"
+            signature :[]char "int llhttp__internal_init ( llhttp__internal_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 42
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_ITSELF_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_9dd697bdc2b0af17:
+            symbol :[]char "llhttp_alloc"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "llhttp_t *"
+            line :size_t 629
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_e06e464571eb92f6:
+            symbol :[]char "llhttp_errno_name"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 759
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_char_6891e6b920"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_44faeddefb6da093:
+            symbol :[]char "llhttp_execute"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "llhttp_errno_t"
+            line :size_t 679
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_char_47ed466043"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_9dded0483d0a4c93:
+            symbol :[]char "llhttp_finish"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "llhttp_errno_t"
+            line :size_t 690
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_1a45d9420e948f62:
+            symbol :[]char "llhttp_free"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 632
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_8c3ca10bcbee7957:
+            symbol :[]char "llhttp_get_errno"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "llhttp_errno_t"
+            line :size_t 731
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_2652da1b85bbb3c2:
+            symbol :[]char "llhttp_get_error_pos"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 755
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2"
+                item1 :[]char "lmx_http_parser_llhttp_readonly_char_6891e6b920"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_33af83e51fa6f6e4:
+            symbol :[]char "llhttp_get_error_reason"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 739
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2"
+                item1 :[]char "lmx_http_parser_llhttp_readonly_char_6891e6b920"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_1a66d89f3f5099e5:
+            symbol :[]char "llhttp_get_http_major"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 638
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_661b494a129065eb:
+            symbol :[]char "llhttp_get_http_minor"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 641
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_1dc35ecb7ae23818:
+            symbol :[]char "llhttp_get_method"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 644
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_64ca20ce939906db:
+            symbol :[]char "llhttp_get_status_code"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 647
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_a7b3dc8ff7a08572:
+            symbol :[]char "llhttp_get_type"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 635
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_1ba55d8ab6952440:
+            symbol :[]char "llhttp_get_upgrade"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 650
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_81f11b0f8196b67b:
+            symbol :[]char "llhttp_init"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const llhttp_settings_t * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 625
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_llhttp_settings_t_a8913d50b1"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_f7713a0b53f9415e:
+            symbol :[]char "llhttp_message_needs_eof"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 696
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_ce7f75bb3e5c46ef:
+            symbol :[]char "llhttp_method_name"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 763
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_char_6891e6b920"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_9244f9399ac426ee:
+            symbol :[]char "llhttp_pause"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 711
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_131c4ec415023bfc:
+            symbol :[]char "llhttp_reset"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 656
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_e73446591ec4684b:
+            symbol :[]char "llhttp_resume"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 719
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_da432670d3a41cd0:
+            symbol :[]char "llhttp_resume_after_upgrade"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 727
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_0bae8ba3bb81dc31:
+            symbol :[]char "llhttp_set_error_reason"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * reason )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 747
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_char_47ed466043"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_cc46b76c10d86535:
+            symbol :[]char "llhttp_set_lenient_chunked_length"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 795
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_ee52d82ef39b5ba7:
+            symbol :[]char "llhttp_set_lenient_data_after_close"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 851
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_2f65aff226b70296:
+            symbol :[]char "llhttp_set_lenient_header_value_relaxed"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 917
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_a16a82699c0d314d:
+            symbol :[]char "llhttp_set_lenient_headers"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 780
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_20ccef48c479b0ae:
+            symbol :[]char "llhttp_set_lenient_keep_alive"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 811
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_e62e46677a3b5632:
+            symbol :[]char "llhttp_set_lenient_optional_cr_before_lf"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 876
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_90ba1eeeada926c5:
+            symbol :[]char "llhttp_set_lenient_optional_crlf_after_chunk"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 888
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_511bdfd169943041:
+            symbol :[]char "llhttp_set_lenient_optional_lf_after_cr"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 863
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_f59ed200d23fba79:
+            symbol :[]char "llhttp_set_lenient_spaces_after_chunk_size"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 900
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_fcf723fd88c9d9c8:
+            symbol :[]char "llhttp_set_lenient_transfer_encoding"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 826
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_7b71ad9fa2ab275f:
+            symbol :[]char "llhttp_set_lenient_version"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 838
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_0d0f1e482e7441f8:
+            symbol :[]char "llhttp_settings_init"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 660
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_340745d72b699f0f:
+            symbol :[]char "llhttp_should_keep_alive"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 702
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"
+        capi_5d02424bac4b456d:
+            symbol :[]char "llhttp_status_name"
+            header :[]char "llhttp.h"
+            signature :[]char "LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 767
+            Aliases:
+                item0 :[]char "lmx_http_parser_llhttp_readonly_char_6891e6b920"
+            Conditions:
+                item0 :[]char "ifndef INCLUDE_LLHTTP_H_"
+                item1 :[]char "ifndef INCLUDE_LLHTTP_API_H_"
+            Targets:
+                item0 :[]char "LMX::llhttp"

@@ -1,0 +1,39 @@
+# Witness: фактические читаются первыми (как написано); запуск Host\add над Host с полями Args: made 1, seen 7, after 1.
+# Перевод (правило 48): попытка с сохранённой формой call(args := …; code := …).
+@: Log (
+    int: made 0
+    int: seen 0
+    int: after 0
+)
+@: Host (
+    int: a 1
+    return: int
+    add(
+        Log\seen := a
+        return: a
+    )
+)
+@: Pick (
+    return: @
+    @: Args (
+        int: a 7
+    )
+    return: int
+    PickCode(
+        Log\made := Log\made + 1
+        return: Host\add
+    )
+    return: @
+    PickArgs(
+        Log\made := Log\made + 1
+        return: node\Args
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        call(args := Pick\Args; code := Pick\PickCode())
+        Log\after := 1
+    end: main
+)
+main_case\main()

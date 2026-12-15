@@ -1,0 +1,2 @@
+address :@document\xpath\libxml2\xmlChar document\xpath\libxml2\xmlXPathPopString(ctxt)
+hasAddress :int (address != 0)

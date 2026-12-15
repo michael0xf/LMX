@@ -1,0 +1,5 @@
+fn: run () int
+    return: py.math.factorial(6)
+end: run
+send: exit(exit_code: run(); stdout: ""; stderr: "")
+return

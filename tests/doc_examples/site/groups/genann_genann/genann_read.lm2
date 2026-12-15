@@ -1,0 +1,2 @@
+address :@ml\genann\genann ml\genann\genann_read(in)
+hasAddress :int (address != 0)

@@ -1,0 +1,21 @@
+---
+    Observed:
+        int: source 7
+        int: copied 7
+    end: Observed
+---
+Scope:
+    fn: ((name name) (args ()) (return int) (code ((return 7))))
+end: Scope
+int: source Scope\name()
+@:
+    duplicate
+    merge: Scope
+end: @
+int: copied duplicate\name()
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ source) source
+    :=: ((shared \ Observed) \ copied) copied
+end: main
+main:

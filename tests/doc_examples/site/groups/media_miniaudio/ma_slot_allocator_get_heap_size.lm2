@@ -1,0 +1,9 @@
+VoiceSlots:
+    const: slots :@audio\miniaudio\ma_slot_allocator_config
+    return: int
+    run:
+        bytes :size_t 0
+        status :audio\miniaudio\ma_result audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 1024

@@ -1,0 +1,17 @@
+@: sink_case (
+    int: value
+    int: calls 0
+    sink:
+        calls := calls + 1
+    end: sink
+)
+@: effect_case (
+    int: calls 0
+    return: int
+    effect:
+        calls := calls + 1
+        return: 5
+    end: effect
+)
+int: wrong sink_case\sink(effect_case\effect())
+

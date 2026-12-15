@@ -1,0 +1,2 @@
+const: address :@char document\config\libyaml\yaml_get_version_string()
+hasAddress :int (address != 0)

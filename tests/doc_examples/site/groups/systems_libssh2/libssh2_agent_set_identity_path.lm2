@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\ssh\libssh2\agent_set_identity_path(agent path)
+    settingsChanged := 0

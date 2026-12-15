@@ -1,0 +1,18 @@
+Neighborhood:
+    x :int
+    return: @
+    expand:
+        return: (x - 1; x; x + 1)
+
+Nonnegative:
+    value :int
+    return: int
+    accepts:
+        return: value >= 0
+
+Example:
+    xs :[]int
+    return: @
+    run:
+        throws: copy(@(FxListBind\bind\throws)) copy(@(filter\throws)) copy(@(unique\throws))
+        return: unique(filter(bind(xs, @(Neighborhood\expand)), @(Nonnegative\accepts)))

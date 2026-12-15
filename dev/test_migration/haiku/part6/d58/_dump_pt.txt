@@ -1,0 +1,27 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d58/point_take.v58.lm3 
+Observed:
+    int: r 1
+end: Observed
+main_case:
+    Point:
+        int: y 0
+        int: x 0
+    end: Point
+    take_case:
+        @: p Point
+        int: q
+        return: int
+        take:
+            return: (((p \ y) * 10) + q)
+        end: take
+    end: take_case
+    main: (:= (Observed \ r) take_case\take(Point; 1))
+end: main_case
+main_case\main()
+int: r (Observed \ r)
+observe_case:
+    observe: (:= (Observed \ r) r)
+end: observe_case
+observe_case\observe()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2052

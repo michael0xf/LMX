@@ -1,0 +1,105 @@
+C99Help_numeric_extra_cminpack:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "numeric_extra:cminpack"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/numeric_extra_cminpack.lmx"
+    methodGuide :[]char "help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584"
+    Brief:
+        title :[]char "CMINPACK: Euclidean residual norm"
+        summary :[]char "MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow."
+        operation :[]char "Measure the Euclidean norm of the double-precision residual vector [3,4]."
+        nativeSymbol :[]char "enorm"
+        cDeclaration :[]char "double enorm ( int n , const double * x )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "1.3.15 / 49a7ea4e6edf"
+        license :[]char "MINPACK permissive (University of Chicago acknowledgment required)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "CMINPACK — евклидова норма невязки"
+            summary :[]char "Нелинейный метод наименьших квадратов и поиск корней из MINPACK. Расчёт нормы с масштабированием предотвращает промежуточное переполнение и потерю слишком малых значений."
+            operation :[]char "Вычисление евклидовой нормы вектора невязки [3,4] с двойной точностью."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use the double-precision CMINPACK profile matching the catalog declaration."
+        condition01 :[]char "The input vector is borrowed read-only for the duration of the call."
+    ---
+    Fixture:
+        entry :[]char "capi_a3b86c2a6774e584"
+        adapter :[]char "math\\fit\\enorm"
+        call :[]char "math\\fit\\enorm"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "n"
+            meaning :[]char "Number of vector elements."
+            valueNotation :[]char "2"
+        argument01:
+            name :[]char "x"
+            meaning :[]char "An admitted contiguous array of two native doubles, 3.0 and 4.0."
+    ---
+    Examples:
+        usage:
+            n :int
+            const: x :@double
+            return: double
+            run:
+                return: math\fit\enorm(n x)
+    ---
+    Tests:
+        file :[]char "numeric_extra_cminpack.help.lm2"
+        entry :[]char "C99Help_numeric_extra_cminpack\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_numeric_extra_cminpack\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Measure the Euclidean norm of the double-precision residual vector [3,4]."
+        behavior:
+            n :int
+            const: x :@double
+            return: int
+            check:
+                input00_00 :int n
+                const: input00_01 :@double x
+                actual00 :double C99Help_numeric_extra_cminpack\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (5.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            line :int 319
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for enorm."
+            sha256 :[]char "fadc504ef46d7f5793aab2d2818eab6e2ef2083adc6bc202deb0c9ec0536ae97"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cminpack/src/enorm.c"
+            line :int 98
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The implementation accumulates scaled sums of squares and returns their Euclidean norm."
+            sha256 :[]char "cdb2b6e13201225fc315bf6274e7fb69355cb45a319d4cc65988a241cc59c3ae"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cminpack/src/enorm.c"
+            line :int 187
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "These moderate inputs use the ordinary sum-of-squares branch, giving sqrt(25)."
+            sha256 :[]char "cdb2b6e13201225fc315bf6274e7fb69355cb45a319d4cc65988a241cc59c3ae"
+        upstream000:
+            url :[]char "https://codeload.github.com/devernay/cminpack/tar.gz/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cminpack/src/enorm.c"
+            line :int 98
+            kind :[]char "c_source"
+            symbol :[]char "enorm"
+            sha256 :[]char "cdb2b6e13201225fc315bf6274e7fb69355cb45a319d4cc65988a241cc59c3ae"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=en#line-98"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=ru#line-98"

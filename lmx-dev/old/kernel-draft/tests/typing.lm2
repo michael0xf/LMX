@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# The typing of expressions (design/stage-3-translator/P4-EXPRESSIONS.md, 7.1): each case of typing-reference.txt
+# (lmx-dev/redesign/sonnet/typing/typing_samples.py) is a source whose group probe has its method run bound by Binding, the lists the
+# walk read grouped by Expression and every node typed by Typing. The expected text is that of the grouping (tests/expression.lm2), with
+# the TYPE of each node after its text, between < and >.
+TypingCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/typing-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        size_t: at 0U
+        size_t: found 0U
+        size_t: failed 0U
+        while: at < count
+            # == name source-bytes expected-bytes
+            size_t: space at + 3U
+            while: reference[space] != ' '
+                space := space + 1U
+            size_t: next space + 1U
+            size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
+            size_t: expected_bytes BindingCheck\reference_cursor\number(reference @next)
+            if: ExpressionCheck\source_count_expected_bytes_typed\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, 1) = 0
+                reference[space] := 0
+                Platform\text\line("failed case:")
+                Platform\text\line(reference + at + 3U)
+                failed := failed + 1U
+            at := next + source_bytes + expected_bytes
+            found := found + 1U
+        Memory\address\free(reference)
+        if: failed != 0U
+            Platform\text_code\line("failed cases:" (cast: (int) failed))
+            return: 3
+        if: found < 8U
+            return: 4
+        Platform\text\line("kernel typing: PASS")
+        return: 0
+end: TypingCheck

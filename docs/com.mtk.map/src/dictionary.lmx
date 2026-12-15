@@ -1,0 +1,258 @@
+# DRAFT. One name index for Tag/Var/attribute/value queries. Native address
+# hashes are not persistent keys. Current coordinates are read from Cursor.
+
+MapValueSame:
+    left :@
+    right :@
+    return: int
+    same:
+        throws: copy(@MapThrows)
+        if: left = right
+            return: 1
+        if: left = MapNil || right = MapNil || type@(left) != type@(right)
+            return: 0
+        text :[]char ""
+        if: type@(left) = type(text)
+            return: MapText\equal(left, right)
+        number :int 0
+        if: type@(left) = type(number)
+            return: left@ = right@
+        # An ordinary reference object has identity equality unless the caller
+        # explicitly supplies its own admitted equality method.
+        return: 0
+
+MapDictionaryValueQuery:
+    dictionary :@
+    tag :@
+    value :@
+    equal :@ @(MapValueSame\same)
+    followLinks :int 1
+    return: @
+    select:
+        throws: copy(@MapThrows)
+        result :@ MapVector\create()
+        candidates :@ MapQuery\range(tag\document, dictionary\key, MapCursor\position(tag\cursor), MapCursor\position(tag\tail))
+        i :int 0
+        while: i < MapVector\size(candidates)
+            item :@ MapVector\get(candidates, i)
+            actual :@ item\value
+            if: followLinks != 0
+                actual := MapItem\value(item)
+            if: equal(actual, value) != 0
+                MapVector\push(result, item)
+            i += 1
+        return: result
+
+MapDictionarySetIndex:
+    dictionary :@
+    enabled :int
+    return: @
+    set:
+        throws: copy(@MapThrows)
+        dictionary\indexed := enabled != 0
+        MapVector\clear(dictionary\values)
+        if: enabled != 0
+            i :int 0
+            while: i < MapVector\size(dictionary\mentions)
+                item :@ MapVector\get(dictionary\mentions, i)
+                if: item\deleted = 0 && item\valueKind = 0 && item\value != MapNil
+                    MapVector\push(dictionary\values, item)
+                i += 1
+        ---
+        return: dictionary
+
+MapDictionaryRefresh:
+    item :@
+    before :int 0
+    return: @
+    refresh:
+        throws: copy(@MapThrows)
+        dictionary :@ item\key\dictionary
+        index :int MapVector\indexOf(dictionary\values, item)
+        if: index >= 0
+            MapVector\remove(dictionary\values, index)
+        if: before = 0 && dictionary\indexed != 0 && item\deleted = 0 && item\valueKind = 0 && item\value != MapNil
+            MapVector\push(dictionary\values, item)
+        return: item
+
+MapDictionarySuffix:
+    dictionary :@
+    tag :@
+    remove :int 0
+    create :int 1
+    return: int
+    suffix:
+        throws: copy(@MapThrows)
+        index :int MapVector\indexOf(dictionary\suffixes, tag)
+        if: remove != 0
+            if: index >= 0
+                dictionary\suffixes[index] := MapNil
+            return: index
+        if: index < 0 && create != 0
+            # Tombstones preserve previously issued suffixes; size-reuse in
+            # Java could collide after removal.
+            index := MapVector\push(dictionary\suffixes, tag)
+        return: index
+
+MapDictionaryBoundary:
+    dictionary :@
+    document :@
+    position :int
+    direction :int 0
+    exact :int 0
+    return: @
+    find:
+        throws: copy(@MapThrows)
+        candidates :@ MapQuery\range(document, dictionary\key, 0, MapTree\length(document))
+        result :@ MapNil
+        i :int 0
+        while: i < MapVector\size(candidates)
+            item :@ MapVector\get(candidates, i)
+            current :int MapCursor\position(item\cursor)
+            if: exact != 0 && current = position
+                return: item
+            if: exact = 0
+                if: direction >= 0 && current >= position
+                    return: item
+                if: direction < 0 && current < position
+                    result := item
+            ---
+            i += 1
+        return: result
+
+MapDictionarySetFactory:
+    dictionary :@
+    factory :@
+    return: @
+    set:
+        throws: copy(@MapThrows)
+        dictionary\constructor := factory
+        dictionary\calculator := MapNil
+        return: dictionary
+
+MapDictionaryCalculator:
+    dictionary :@
+    replacement :@ MapNil
+    replace :int 0
+    return: @
+    get:
+        throws: copy(@MapThrows)
+        if: replace != 0
+            dictionary\calculator := replacement
+        if: dictionary\calculator = MapNil && dictionary\constructor != MapNil
+            dictionary\calculator := dictionary\constructor(dictionary\key)
+        return: dictionary\calculator
+
+MapSelectVisit:
+    values :@
+    selector :@
+    return: int
+    visit:
+        throws: copy(@MapThrows)
+        selector\init(count := MapVector\size(values))
+        i :int 0
+        while: i < MapVector\size(values)
+            if: selector\addElement(item := MapVector\get(values, i)) = 0
+                selector\end()
+                return: i
+            i += 1
+        selector\end()
+        return: i
+
+MapSelectBufferModel:
+    items :@ 0
+    count :int
+    item :@
+    return: int
+    init:
+        throws: copy(@MapThrows)
+        \items := MapVector\create()
+        return: 1
+    clear:
+        throws: copy(@MapThrows)
+        MapVector\clear(\items)
+        return: 1
+    addElement:
+        throws: copy(@MapThrows)
+        MapVector\push(\items, item)
+        return: 1
+    end:
+        throws: copy(@MapThrows)
+        return: MapVector\size(\items)
+
+MapDictionaryCode:
+    dictionary :@
+    value :@
+    return: int
+    code:
+        throws: copy(@MapThrows)
+        number :int 0
+        if: type@(value) = type(number)
+            return: value@
+        text :[]char ""
+        if: type@(value) = type(text)
+            return: MapBytes\hash(MapBytes\fromText(value))
+        # Stable owner-local identity code, not a truncated native address.
+        if: dictionary\codes = MapNil
+            dictionary\codes := MapTable\create()
+        known :@ MapTable\get(dictionary\codes, value)
+        if: known != MapNil
+            return: known@
+        code :int MapTree\allocateId(dictionary\key\document)
+        MapTable\put(dictionary\codes, value, MapIntegerRecord\make(code))
+        return: code
+
+MapCodeItem:
+    code :int 0
+    item :@ 0
+
+MapDictionaryCodeRange:
+    dictionary :@
+    firstCode :int
+    lastCode :int
+    tag :@ MapNil
+    return: @
+    select:
+        throws: copy(@MapThrows)
+        document :@ dictionary\key\document
+        begin :int 0
+        end :int MapTree\length(document)
+        if: tag != MapNil
+            begin := MapCursor\position(tag\cursor)
+            end := MapCursor\position(tag\tail)
+        candidates :@ MapQuery\range(document, dictionary\key, begin, end)
+        ordered :@ MapVector\create()
+        i :int 0
+        while: i < MapVector\size(candidates)
+            item :@ MapVector\get(candidates, i)
+            i += 1
+            if: item\valueKind != 0 || item\value = MapNil
+                continue
+            code :int MapDictionaryCode\code(dictionary, item\value)
+            if: code < firstCode || code > lastCode
+                continue
+            entry :@ (merge(@MapCodeItem, ()))
+            entry\code := code
+            entry\item := item
+            at :int 0
+            while: at < MapVector\size(ordered) && ordered[at]\code <= code
+                at += 1
+            MapVector\insert(ordered, at, entry)
+        result :@ MapVector\create()
+        i := 0
+        while: i < MapVector\size(ordered)
+            MapVector\push(result, ordered[i]\item)
+            i += 1
+        return: result
+
+MapDictionary:
+    values :@ @(MapDictionaryValueQuery\select)
+    setIndexed :@ @(MapDictionarySetIndex\set)
+    refresh :@ @(MapDictionaryRefresh\refresh)
+    suffix :@ @(MapDictionarySuffix\suffix)
+    boundary :@ @(MapDictionaryBoundary\find)
+    setFactory :@ @(MapDictionarySetFactory\set)
+    calculator :@ @(MapDictionaryCalculator\get)
+    visit :@ @(MapSelectVisit\visit)
+    code :@ @(MapDictionaryCode\code)
+    codeRange :@ @(MapDictionaryCodeRange\select)

@@ -1,0 +1,30 @@
+{
+  "scope": "Exact current producer functions reviewed for the four-declaration one-hop data prefix",
+  "functions": [
+    {
+      "path": "selfbuild/src/l2src/l2_frontend_emit.lm2",
+      "name": "lm_compiler_profile_c_size",
+      "sha256": "c57d4239bf90bef5507415f1566ec236b084821502583f3981aac7dee4a554ba"
+    },
+    {
+      "path": "selfbuild/src/l2src/l2_frontend_emit.lm2",
+      "name": "lm_compiler_emit_primitive_profile",
+      "sha256": "e607016894278fb6ec86d0c219be3b8d26ff6af43f8e13b7310428dcb807154d"
+    },
+    {
+      "path": "selfbuild/src/l2src/l2_frontend_values.lm2",
+      "name": "lm_compiler_emit_cstr",
+      "sha256": "048a2b676c78de8abe8eb9e8f6ecc2a64f7633f8f09712f328ef33c7a4cc06da"
+    },
+    {
+      "path": "selfbuild/src/l2src/l2_frontend_lower.lm2",
+      "name": "lm_compiler_prim_load",
+      "sha256": "47453179751d231fba1e3186dcb55ded7f41988702dfe541d065bdbed07715c8"
+    },
+    {
+      "path": "selfbuild/src/l2src/l2_frontend_helpers.lm2",
+      "name": "lm_compiler_prim_code_name",
+      "sha256": "5f7df05a3db7cb3a887b77314115414ad907cb0bd246b7390b83bb5b450d6106"
+    }
+  ]
+}

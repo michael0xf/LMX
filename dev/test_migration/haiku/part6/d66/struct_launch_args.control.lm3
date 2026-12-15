@@ -1,0 +1,23 @@
+# The record that launches a Structure by name has no argument args (R21, item 4: the formals of a launch are given by
+# the receiver call; R22, item 3; plan M11 5b): an argument of another name gives no form -- answer 5.
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call
+# main().
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    Bump(n := n + 1)
+    A(int: n 0)
+    @: f_case (
+        return: int
+        f:
+            Bump(n := A\n)
+            return: A\n
+        end: f
+    )
+    main:
+        Observed\seen := f_case\f()
+    end: main
+)
+main_case\main()
+int: seen Observed\seen

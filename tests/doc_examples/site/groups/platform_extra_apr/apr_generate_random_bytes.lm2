@@ -1,0 +1,2 @@
+observed :os\apr\apr_status_t os\apr\generate_random_bytes(buf length)
+matched :int (observed = expectedStatus)

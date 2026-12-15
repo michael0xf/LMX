@@ -1,0 +1,56 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_orbits_sgp4:
+    Facades:
+        dpper :: orbit\sgp4\case\mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
+        dscom :: orbit\sgp4\case\mixed_double_double_double_double_double_double_double_ref_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
+        dsinit :: orbit\sgp4\case\mixed_double_double_ref_ElsetRec\tc_xpidot_rec_to_void
+        dspace :: orbit\sgp4\case\mixed_double_ref_ElsetRec\tc_rec_to_void
+        getRV :: orbit\sgp4\case\mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter\tle_minutesAfterEpoch_r_v_to_void
+        getRVForDate :: orbit\sgp4\case\mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter\tle_millisSince1970_r_v_to_void
+        getgravconst :: orbit\sgp4\case\mixed_int_ref_ElsetRec\whichconst_rec_to_void
+        gstime :: orbit\sgp4\case\double\jdut1
+        initl :: orbit\sgp4\case\mixed_double_ref_ElsetRec\epoch_rec_to_void
+        jday :: orbit\sgp4\case\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void
+        parseEpoch :: orbit\sgp4\case\mixed_ref_ElsetRec_ref_char\rec_str_to_long
+        parseLines :: orbit\sgp4\case\mixed_ref_TLE_ref_char_ref_char\tle_line1_line2_to_void
+        sgp4 :: orbit\sgp4\case\mixed_ref_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_native_bool
+        sgp4init :: orbit\sgp4\case\mixed_char_ref_ElsetRec\opsmode_satrec_to_native_bool
+    Native:
+        dpper :: orbit\sgp4\case\mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
+        dscom :: orbit\sgp4\case\mixed_double_double_double_double_double_double_double_ref_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
+        dsinit :: orbit\sgp4\case\mixed_double_double_ref_ElsetRec\tc_xpidot_rec_to_void
+        dspace :: orbit\sgp4\case\mixed_double_ref_ElsetRec\tc_rec_to_void
+        getRV :: orbit\sgp4\case\mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter\tle_minutesAfterEpoch_r_v_to_void
+        getRVForDate :: orbit\sgp4\case\mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter\tle_millisSince1970_r_v_to_void
+        getgravconst :: orbit\sgp4\case\mixed_int_ref_ElsetRec\whichconst_rec_to_void
+        gstime :: orbit\sgp4\case\double\jdut1
+        initl :: orbit\sgp4\case\mixed_double_ref_ElsetRec\epoch_rec_to_void
+        jday :: orbit\sgp4\case\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void
+        parseEpoch :: orbit\sgp4\case\mixed_ref_ElsetRec_ref_char\rec_str_to_long
+        parseLines :: orbit\sgp4\case\mixed_ref_TLE_ref_char_ref_char\tle_line1_line2_to_void
+        sgp4 :: orbit\sgp4\case\mixed_ref_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_native_bool
+        sgp4init :: orbit\sgp4\case\mixed_char_ref_ElsetRec\opsmode_satrec_to_native_bool
+
+C99SignatureIndex_orbits_sgp4:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "orbits:sgp4"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_0a7762e8915ff483 :@ ("parseEpoch";"function";"C99Signatures_orbits_sgp4\\Facades\\parseEpoch";"C99Signatures_orbits_sgp4\\Native\\parseEpoch";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_0a7762e8915ff483";"")
+        capi_11f80119cd8d76ac :@ ("getRVForDate";"function";"C99Signatures_orbits_sgp4\\Facades\\getRVForDate";"C99Signatures_orbits_sgp4\\Native\\getRVForDate";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_11f80119cd8d76ac";"")
+        capi_140d403250088d3c :@ ("getRV";"function";"C99Signatures_orbits_sgp4\\Facades\\getRV";"C99Signatures_orbits_sgp4\\Native\\getRV";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_140d403250088d3c";"")
+        capi_321d925afa0ec545 :@ ("gstime";"function";"C99Signatures_orbits_sgp4\\Facades\\gstime";"C99Signatures_orbits_sgp4\\Native\\gstime";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_321d925afa0ec545";"")
+        capi_335838512bf0a658 :@ ("getgravconst";"function";"C99Signatures_orbits_sgp4\\Facades\\getgravconst";"C99Signatures_orbits_sgp4\\Native\\getgravconst";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_335838512bf0a658";"")
+        capi_3ed810363f5a1837 :@ ("dspace";"function";"C99Signatures_orbits_sgp4\\Facades\\dspace";"C99Signatures_orbits_sgp4\\Native\\dspace";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_3ed810363f5a1837";"")
+        capi_66143cc0ee8ca1e7 :@ ("jday";"function";"C99Signatures_orbits_sgp4\\Facades\\jday";"C99Signatures_orbits_sgp4\\Native\\jday";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_66143cc0ee8ca1e7";"")
+        capi_8d2e944f9c998fbb :@ ("sgp4";"function";"C99Signatures_orbits_sgp4\\Facades\\sgp4";"C99Signatures_orbits_sgp4\\Native\\sgp4";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_8d2e944f9c998fbb";"")
+        capi_9b9904d9db6a9cfc :@ ("dscom";"function";"C99Signatures_orbits_sgp4\\Facades\\dscom";"C99Signatures_orbits_sgp4\\Native\\dscom";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_9b9904d9db6a9cfc";"")
+        capi_c8c3fa1d86f6a2b3 :@ ("initl";"function";"C99Signatures_orbits_sgp4\\Facades\\initl";"C99Signatures_orbits_sgp4\\Native\\initl";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_c8c3fa1d86f6a2b3";"")
+        capi_d70ec05929b7d3cb :@ ("parseLines";"function";"C99Signatures_orbits_sgp4\\Facades\\parseLines";"C99Signatures_orbits_sgp4\\Native\\parseLines";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_d70ec05929b7d3cb";"")
+        capi_e57a6d2055f8f964 :@ ("sgp4init";"function";"C99Signatures_orbits_sgp4\\Facades\\sgp4init";"C99Signatures_orbits_sgp4\\Native\\sgp4init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_e57a6d2055f8f964";"")
+        capi_e5b083b5177ef7f8 :@ ("dpper";"function";"C99Signatures_orbits_sgp4\\Facades\\dpper";"C99Signatures_orbits_sgp4\\Native\\dpper";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_e5b083b5177ef7f8";"")
+        capi_fb4d76cc4ddbd5fc :@ ("dsinit";"function";"C99Signatures_orbits_sgp4\\Facades\\dsinit";"C99Signatures_orbits_sgp4\\Native\\dsinit";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_orbits_sgp4\\Entries\\capi_fb4d76cc4ddbd5fc";"")

@@ -1,0 +1,105 @@
+{
+  "revision": "2026-12-13",
+  "scope": "pending normative acceptance targets; no LMX execution",
+  "runtime_executed": false,
+  "architecture": {
+    "grouper": "Select one occurrence on each supplied side without execution; preserve groups and original context.",
+    "application_adapter": "The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.",
+    "consumer": "The selected operation consumes value/place/unevaluated source and may inspect one whole group under its own contract.",
+    "lmx": "Any obtained nonoperator lmx expands at the current position, including computed results; resume first inserted element, with no replay. Anonymous groups are not lmx.",
+    "target": "Choose same-named structures explicitly by index; never choose a target by alternative actual readings.",
+    "runtime_status": "NOT_RUN"
+  },
+  "cases": [
+    {
+      "source": "(a b) op (c d)",
+      "left": "whole group (a b)",
+      "right": "whole group (c d)",
+      "right_actual_count": 1
+    },
+    {
+      "source": "(a b) op ((c d))",
+      "left": "whole group (a b)",
+      "right": "nested group ((c d)), preserved",
+      "right_actual_count": 1
+    },
+    {
+      "source": "a op [c d]",
+      "left": "a",
+      "right": "one typed Array",
+      "right_actual_count": 1
+    },
+    {
+      "source": "prefixOp (a b)",
+      "left": "nil when declared, unsupplied",
+      "right": "whole group (a b)",
+      "right_actual_count": 1
+    },
+    {
+      "source": "(a b) suffixOp",
+      "left": "whole group (a b)",
+      "right": "nil when declared, unsupplied",
+      "right_actual_count": 0
+    },
+    {
+      "source": "() op ()",
+      "left": "present empty group",
+      "right": "present empty group",
+      "right_actual_count": 1
+    },
+    {
+      "source": "a op @S",
+      "left": "a",
+      "right": "one explicit pointer; no lmx spreading",
+      "right_actual_count": 1
+    },
+    {
+      "source": "f(S)",
+      "fixture": "S is nonoperator lmx -> 2 7",
+      "actual_array": [
+        2,
+        7
+      ]
+    },
+    {
+      "source": "f(produce())",
+      "fixture": "produce returns lmx -> 2 7",
+      "actual_array": [
+        2,
+        7
+      ],
+      "producer_executions": 1
+    },
+    {
+      "source": "(a b c) := (a c b)",
+      "left": "one place group",
+      "right": "one value group",
+      "right_actual_count": 1,
+      "consumer": "snapshot selected values before writes"
+    },
+    {
+      "sequence": [
+        "acceleration 8",
+        "8 acceleration",
+        "8 acceleration 3",
+        "0 acceleration 8",
+        "acceleration 8"
+      ],
+      "expected": [
+        4,
+        16,
+        16,
+        0,
+        4
+      ],
+      "expectation": "One two-sided method. Each omitted side receives fresh nil and stays unsupplied. Zero remains present."
+    }
+  ],
+  "required_controls": [
+    "No sole-group or sole-structure exception",
+    "No eager execution of unselected branches",
+    "No automatic @ raw-pointer expansion",
+    "Computed lmx analysis continues after demand",
+    "Distinct empty group versus absent operator side"
+  ]
+}

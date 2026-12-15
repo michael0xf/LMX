@@ -1,0 +1,2 @@
+address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberZero(inputDecNumber1)
+hasAddress :int (address != 0)

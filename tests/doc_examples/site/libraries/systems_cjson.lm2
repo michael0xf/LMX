@@ -1,0 +1,6 @@
+LastItemIndex:
+    const: items :@document\json\cjson\cJSON
+    return: int
+    run:
+        length :int document\json\cjson\GetArraySize(items)
+        return: length - 1

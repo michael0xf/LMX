@@ -1,0 +1,674 @@
+section	source	destination	class	files	bytes	reason
+test_migration	dev/test_migration/haiku/bak-28-cards-part3.tsv	build2/test_migration-runs/haiku/bak-28-cards-part3.tsv	b	1	2876	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/bak-28-cards.tsv	build2/test_migration-runs/haiku/bak-28-cards.tsv	b	1	31068	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/batches/r1/tests/l2/cdoor/define_struct_tm.lm2	build2/test_migration-runs/haiku/batches/r1/tests/l2/cdoor/define_struct_tm.lm2	b	1	947	identical to tracked dev/test_migration/haiku/batches/02/tests/l2/cdoor/define_struct_tm.lm2 (duplicate, no new work)
+test_migration	dev/test_migration/haiku/batches/r1/tests/l2/suite/entry_large.lm2	build2/test_migration-runs/haiku/batches/r1/tests/l2/suite/entry_large.lm2	b	1	371	identical to tracked dev/test_migration/haiku/batches/02/tests/l2/suite/entry_large.lm2 (duplicate, no new work)
+test_migration	dev/test_migration/haiku/batches/r1/tests/l2/suite/entry_negative.lm2	build2/test_migration-runs/haiku/batches/r1/tests/l2/suite/entry_negative.lm2	b	1	388	identical to tracked dev/test_migration/haiku/batches/02/tests/l2/suite/entry_negative.lm2 (duplicate, no new work)
+test_migration	dev/test_migration/haiku/batches/s2/selfbuild/tests/os_twins/method_above_unit.lm2	build2/test_migration-runs/haiku/batches/s2/selfbuild/tests/os_twins/method_above_unit.lm2	b	1	403	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/haiku/part2/bak-25/build_part2.py	build2/test_migration-runs/haiku/part2/bak-25/build_part2.py	b	1	6369	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-25/build_part2_cards.py	build2/test_migration-runs/haiku/part2/bak-25/build_part2_cards.py	b	1	5902	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-25/cards-part2.tsv	build2/test_migration-runs/haiku/part2/bak-25/cards-part2.tsv	b	1	42638	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-25/evidence-parser.tsv	build2/test_migration-runs/haiku/part2/bak-25/evidence-parser.tsv	b	1	28826	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-25/evidence-summary.txt	build2/test_migration-runs/haiku/part2/bak-25/evidence-summary.txt	b	1	320	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-26-open-questions.md	build2/test_migration-runs/haiku/part2/bak-26-open-questions.md	b	1	14977	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-26/build_part2_cards.py	build2/test_migration-runs/haiku/part2/bak-26/build_part2_cards.py	b	1	6216	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-26/build_rule41.py	build2/test_migration-runs/haiku/part2/bak-26/build_rule41.py	b	1	7535	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-26/cards-part2.tsv	build2/test_migration-runs/haiku/part2/bak-26/cards-part2.tsv	b	1	43865	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part2/bak-27-build_part2_cards.py	build2/test_migration-runs/haiku/part2/bak-27-build_part2_cards.py	b	1	7861	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part4/RULES-509351e06.md	dev/test_migration/haiku/part4/RULES-509351e06.md	a	1	32256	note: track in place
+test_migration	dev/test_migration/haiku/part4/bak-25/build_part4.py	build2/test_migration-runs/haiku/part4/bak-25/build_part4.py	b	1	4426	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part4/bak-25/cards-part4.tsv	build2/test_migration-runs/haiku/part4/bak-25/cards-part4.tsv	b	1	135450	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part4/bak-25/forms-counts.tsv	build2/test_migration-runs/haiku/part4/bak-25/forms-counts.tsv	b	1	45923	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part4/bak-25/questions-part4.md	build2/test_migration-runs/haiku/part4/bak-25/questions-part4.md	b	1	4987	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part4/bak-26/build_part4.py	build2/test_migration-runs/haiku/part4/bak-26/build_part4.py	b	1	4504	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part4/bak-26/cards-part4.tsv	build2/test_migration-runs/haiku/part4/bak-26/cards-part4.tsv	b	1	135444	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/part6/d53/_tmp53.lm3	build2/test_migration-runs/haiku/part6/d53/_tmp53.lm3	b	1	173	identical to tracked dev/test_migration/haiku/part6/d53/trailer_return_fn_structure_type.old.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/haiku/rework/RULES-a48921a72.md	dev/test_migration/haiku/rework/RULES-a48921a72.md	a	1	35552	note: track in place
+test_migration	dev/test_migration/haiku/rework/att/bak/cards-before-23.tsv	build2/test_migration-runs/haiku/rework/att/bak/cards-before-23.tsv	b	1	29407	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/rework/att/bak/make_batch01_run23.log	build2/test_migration-runs/haiku/rework/att/bak/make_batch01_run23.log	b	1	75	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/rework/att/bak/make_batch01_run23b.log	build2/test_migration-runs/haiku/rework/att/bak/make_batch01_run23b.log	b	1	75	backup copy (bak-*)
+test_migration	dev/test_migration/haiku/rework/att/bis/c_call_one_actual_root_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/c_call_one_actual_root_k1.lm2	b	1	369	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/c_call_one_actual_root_k14.lm2	build2/test_migration-runs/haiku/rework/att/bis/c_call_one_actual_root_k14.lm2	b	1	690	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/c_call_one_actual_root_k2.lm2	build2/test_migration-runs/haiku/rework/att/bis/c_call_one_actual_root_k2.lm2	b	1	384	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/c_call_one_actual_root_k3.lm2	build2/test_migration-runs/haiku/rework/att/bis/c_call_one_actual_root_k3.lm2	b	1	395	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/c_call_one_actual_root_k7.lm2	build2/test_migration-runs/haiku/rework/att/bis/c_call_one_actual_root_k7.lm2	b	1	445	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/define_struct_tm_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/define_struct_tm_k1.lm2	b	1	550	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/define_struct_tm_k2.lm2	build2/test_migration-runs/haiku/rework/att/bis/define_struct_tm_k2.lm2	b	1	573	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/define_struct_tm_k3.lm2	build2/test_migration-runs/haiku/rework/att/bis/define_struct_tm_k3.lm2	b	1	935	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/hidden_input_os_k0.lm2	build2/test_migration-runs/haiku/rework/att/bis/hidden_input_os_k0.lm2	b	1	321	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/hidden_input_os_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/hidden_input_os_k1.lm2	b	1	663	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_implements_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_implements_k1.lm2	b	1	472	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_implements_k2.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_implements_k2.lm2	b	1	810	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_signatures_differ_k0.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_signatures_differ_k0.lm2	b	1	1682	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_signatures_differ_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_signatures_differ_k1.lm2	b	1	1710	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_signatures_differ_k3.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_signatures_differ_k3.lm2	b	1	1762	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_throws_k0.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_throws_k0.lm2	b	1	774	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_throws_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_throws_k1.lm2	b	1	999	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_walk_values_k0.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_walk_values_k0.lm2	b	1	596	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_walk_values_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_walk_values_k1.lm2	b	1	1728	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/os_walk_values_k2.lm2	build2/test_migration-runs/haiku/rework/att/bis/os_walk_values_k2.lm2	b	1	2055	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/recursion_os_k0.lm2	build2/test_migration-runs/haiku/rework/att/bis/recursion_os_k0.lm2	b	1	802	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/root_path_read_os_k0.lm2	build2/test_migration-runs/haiku/rework/att/bis/root_path_read_os_k0.lm2	b	1	554	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/root_path_read_os_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/root_path_read_os_k1.lm2	b	1	1126	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/root_path_read_os_k3.lm2	build2/test_migration-runs/haiku/rework/att/bis/root_path_read_os_k3.lm2	b	1	1177	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/root_path_read_unit_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/root_path_read_unit_k1.lm2	b	1	702	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/root_path_read_unit_k2.lm2	build2/test_migration-runs/haiku/rework/att/bis/root_path_read_unit_k2.lm2	b	1	735	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/root_path_read_unit_k3.lm2	build2/test_migration-runs/haiku/rework/att/bis/root_path_read_unit_k3.lm2	b	1	753	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/sub_call_os_k0.lm2	build2/test_migration-runs/haiku/rework/att/bis/sub_call_os_k0.lm2	b	1	353	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/sub_call_os_k1.lm2	build2/test_migration-runs/haiku/rework/att/bis/sub_call_os_k1.lm2	b	1	671	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/sub_call_os_k2.lm2	build2/test_migration-runs/haiku/rework/att/bis/sub_call_os_k2.lm2	b	1	767	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bis/sub_call_os_k4.lm2	build2/test_migration-runs/haiku/rework/att/bis/sub_call_os_k4.lm2	b	1	807	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/att/bisect.py	dev/test_migration/haiku/rework/att/bisect.py	a	1	3371	script: track in place
+test_migration	dev/test_migration/haiku/rework/att/croot_firstref.lm2	dev/test_migration/haiku/rework/att/croot_firstref.lm2	a	1	383	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/def/d_a_struct_tm.lm2	dev/test_migration/haiku/rework/att/def/d_a_struct_tm.lm2	a	1	121	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/def/d_b_int.lm2	dev/test_migration/haiku/rework/att/def/d_b_int.lm2	a	1	95	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/def/d_c_includes_only.lm2	dev/test_migration/haiku/rework/att/def/d_c_includes_only.lm2	a	1	98	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/def/d_d_int_no_include.lm2	dev/test_migration/haiku/rework/att/def/d_d_int_no_include.lm2	a	1	73	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/dst_firstref.lm2	dev/test_migration/haiku/rework/att/dst_firstref.lm2	a	1	687	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/hidden_input_os_osprefix.lm2	dev/test_migration/haiku/rework/att/hidden_input_os_osprefix.lm2	a	1	662	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/os_implements_osprefix.lm2	dev/test_migration/haiku/rework/att/os_implements_osprefix.lm2	a	1	809	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/os_signatures_differ_osprefix.lm2	dev/test_migration/haiku/rework/att/os_signatures_differ_osprefix.lm2	a	1	1681	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/os_throws_osprefix.lm2	dev/test_migration/haiku/rework/att/os_throws_osprefix.lm2	a	1	773	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/os_walk_values_osprefix.lm2	dev/test_migration/haiku/rework/att/os_walk_values_osprefix.lm2	a	1	1727	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/r4/r4_v0_call_only.lm2	dev/test_migration/haiku/rework/att/r4/r4_v0_call_only.lm2	a	1	297	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/r4/r4_v1_int_formal_bare_actual.lm2	dev/test_migration/haiku/rework/att/r4/r4_v1_int_formal_bare_actual.lm2	a	1	294	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/r4/r4_v3_body_without_state.lm2	dev/test_migration/haiku/rework/att/r4/r4_v3_body_without_state.lm2	a	1	249	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/recursion_os_osprefix.lm2	dev/test_migration/haiku/rework/att/recursion_os_osprefix.lm2	a	1	801	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/root_path_read_os_osprefix.lm2	dev/test_migration/haiku/rework/att/root_path_read_os_osprefix.lm2	a	1	1125	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/rpru_decls_only.lm2	dev/test_migration/haiku/rework/att/rpru_decls_only.lm2	a	1	701	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/att/sub_call_os_osprefix.lm2	dev/test_migration/haiku/rework/att/sub_call_os_osprefix.lm2	a	1	670	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/exp/e10_end_after_plain.lm2	dev/test_migration/haiku/rework/exp/e10_end_after_plain.lm2	a	1	1169	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/exp/e9_end_after_paren.lm2	dev/test_migration/haiku/rework/exp/e9_end_after_paren.lm2	a	1	1180	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/rpr_at_state.lm2	build2/test_migration-runs/haiku/rework/run/rpr_at_state.lm2	b	1	756	identical to tracked dev/test_migration/haiku/batches/02/tests/l2/os_twins/root_path_read_unit.lm2 (duplicate, no new work)
+test_migration	dev/test_migration/haiku/rework/run/rpr_current.lm2	dev/test_migration/haiku/rework/run/rpr_current.lm2	a	1	755	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/t1_int_int.lm2	dev/test_migration/haiku/rework/run/t1_int_int.lm2	a	1	218	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/t3_field_arg.lm2	dev/test_migration/haiku/rework/run/t3_field_arg.lm2	a	1	227	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/t4_state_arg_plus.lm2	dev/test_migration/haiku/rework/run/t4_state_arg_plus.lm2	a	1	229	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/t5_state_arg_formal_unnamed.lm2	dev/test_migration/haiku/rework/run/t5_state_arg_formal_unnamed.lm2	a	1	228	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/va_init.lm2	dev/test_migration/haiku/rework/run/va_init.lm2	a	1	103	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vb1_return_a.lm2	dev/test_migration/haiku/rework/run/vb1_return_a.lm2	a	1	171	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vb2_return_a2.lm2	dev/test_migration/haiku/rework/run/vb2_return_a2.lm2	a	1	175	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vb3_local_init.lm2	dev/test_migration/haiku/rework/run/vb3_local_init.lm2	a	1	198	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vb4_assign_const.lm2	dev/test_migration/haiku/rework/run/vb4_assign_const.lm2	a	1	212	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vb5_assign_a2.lm2	dev/test_migration/haiku/rework/run/vb5_assign_a2.lm2	a	1	216	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vb_call_ret.lm2	dev/test_migration/haiku/rework/run/vb_call_ret.lm2	a	1	297	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vc_call_state.lm2	dev/test_migration/haiku/rework/run/vc_call_state.lm2	a	1	315	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vd_direct.lm2	dev/test_migration/haiku/rework/run/vd_direct.lm2	a	1	119	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vs1_state_return_a.lm2	dev/test_migration/haiku/rework/run/vs1_state_return_a.lm2	a	1	196	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vs2_state_return_a2.lm2	dev/test_migration/haiku/rework/run/vs2_state_return_a2.lm2	a	1	200	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vs3_state_write_const.lm2	dev/test_migration/haiku/rework/run/vs3_state_write_const.lm2	a	1	242	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run/vs4_local_last_state_arg.lm2	dev/test_migration/haiku/rework/run/vs4_local_last_state_arg.lm2	a	1	241	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/a2_char_null.lm2	dev/test_migration/haiku/rework/run2/a2_char_null.lm2	a	1	192	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/a3_root_char_literal.lm2	dev/test_migration/haiku/rework/run2/a3_root_char_literal.lm2	a	1	71	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/b1_old_form.lm2	dev/test_migration/haiku/rework/run2/b1_old_form.lm2	a	1	72	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/b2_typed_int_ref.lm2	dev/test_migration/haiku/rework/run2/b2_typed_int_ref.lm2	a	1	66	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/b3_untyped_ref.lm2	dev/test_migration/haiku/rework/run2/b3_untyped_ref.lm2	a	1	63	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/bit_k0.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k0.lm2	b	1	411	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k1.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k1.lm2	b	1	463	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k2.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k2.lm2	b	1	521	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k3.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k3.lm2	b	1	579	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k4.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k4.lm2	b	1	631	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k5.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k5.lm2	b	1	683	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k6.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k6.lm2	b	1	744	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k7.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k7.lm2	b	1	801	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/bit_k8.lm2	build2/test_migration-runs/haiku/rework/run2/bit_k8.lm2	b	1	851	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k0.lm2	build2/test_migration-runs/haiku/rework/run2/c_k0.lm2	b	1	195	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k1.lm2	build2/test_migration-runs/haiku/rework/run2/c_k1.lm2	b	1	218	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k10.lm2	build2/test_migration-runs/haiku/rework/run2/c_k10.lm2	b	1	502	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k11.lm2	build2/test_migration-runs/haiku/rework/run2/c_k11.lm2	b	1	559	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k12.lm2	build2/test_migration-runs/haiku/rework/run2/c_k12.lm2	b	1	577	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k13.lm2	build2/test_migration-runs/haiku/rework/run2/c_k13.lm2	b	1	595	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k2.lm2	build2/test_migration-runs/haiku/rework/run2/c_k2.lm2	b	1	237	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k3.lm2	build2/test_migration-runs/haiku/rework/run2/c_k3.lm2	b	1	256	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k4.lm2	build2/test_migration-runs/haiku/rework/run2/c_k4.lm2	b	1	281	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k5.lm2	build2/test_migration-runs/haiku/rework/run2/c_k5.lm2	b	1	322	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k6.lm2	build2/test_migration-runs/haiku/rework/run2/c_k6.lm2	b	1	381	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k7.lm2	build2/test_migration-runs/haiku/rework/run2/c_k7.lm2	b	1	407	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k8.lm2	build2/test_migration-runs/haiku/rework/run2/c_k8.lm2	b	1	448	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/c_k9.lm2	build2/test_migration-runs/haiku/rework/run2/c_k9.lm2	b	1	469	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/o1_no_default_include.lm2	dev/test_migration/haiku/rework/run2/o1_no_default_include.lm2	a	1	1394	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/o2_win_only.lm2	dev/test_migration/haiku/rework/run2/o2_win_only.lm2	a	1	1243	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/o3_no_os_block.lm2	dev/test_migration/haiku/rework/run2/o3_no_os_block.lm2	a	1	1174	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/o4_no_comments.lm2	dev/test_migration/haiku/rework/run2/o4_no_comments.lm2	a	1	355	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/p1_one_call.lm2	dev/test_migration/haiku/rework/run2/p1_one_call.lm2	a	1	278	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/p2_literal_sum.lm2	dev/test_migration/haiku/rework/run2/p2_literal_sum.lm2	a	1	258	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/p3_call_plus_literal.lm2	dev/test_migration/haiku/rework/run2/p3_call_plus_literal.lm2	a	1	282	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/p4_two_decls.lm2	dev/test_migration/haiku/rework/run2/p4_two_decls.lm2	a	1	325	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/p5_same_call_twice.lm2	dev/test_migration/haiku/rework/run2/p5_same_call_twice.lm2	a	1	216	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/p7_reversed_order.lm2	dev/test_migration/haiku/rework/run2/p7_reversed_order.lm2	a	1	307	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/p8_same_as_o3_order.lm2	dev/test_migration/haiku/rework/run2/p8_same_as_o3_order.lm2	a	1	307	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/q1_win_one_decl.lm2	dev/test_migration/haiku/rework/run2/q1_win_one_decl.lm2	a	1	257	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/q3_win_branch_common.lm2	dev/test_migration/haiku/rework/run2/q3_win_branch_common.lm2	a	1	257	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/q5_win_value9.lm2	dev/test_migration/haiku/rework/run2/q5_win_value9.lm2	a	1	257	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/q7_no_end_os.lm2	dev/test_migration/haiku/rework/run2/q7_no_end_os.lm2	a	1	249	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/q8_block_no_call.lm2	dev/test_migration/haiku/rework/run2/q8_block_no_call.lm2	a	1	231	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/s1_plain_decl.lm2	dev/test_migration/haiku/rework/run2/s1_plain_decl.lm2	a	1	407	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/s2_plus_decl.lm2	dev/test_migration/haiku/rework/run2/s2_plus_decl.lm2	a	1	411	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/s3_no_decl.lm2	dev/test_migration/haiku/rework/run2/s3_no_decl.lm2	a	1	385	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/u1_int_formals.lm2	dev/test_migration/haiku/rework/run2/u1_int_formals.lm2	a	1	355	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/u2_unsigned_formals.lm2	dev/test_migration/haiku/rework/run2/u2_unsigned_formals.lm2	a	1	367	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/u3_int_formals_unsigned_arg.lm2	dev/test_migration/haiku/rework/run2/u3_int_formals_unsigned_arg.lm2	a	1	357	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/u4_unsigned_formals_int_arg.lm2	dev/test_migration/haiku/rework/run2/u4_unsigned_formals_int_arg.lm2	a	1	365	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w0_only_return.lm2	dev/test_migration/haiku/rework/run2/w0_only_return.lm2	a	1	384	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w0b_decl_only_nocall.lm2	dev/test_migration/haiku/rework/run2/w0b_decl_only_nocall.lm2	a	1	360	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w1_child_body.lm2	dev/test_migration/haiku/rework/run2/w1_child_body.lm2	a	1	385	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w2_local_unsigned_literal.lm2	dev/test_migration/haiku/rework/run2/w2_local_unsigned_literal.lm2	a	1	407	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w3_local_int_from_field.lm2	dev/test_migration/haiku/rework/run2/w3_local_int_from_field.lm2	a	1	401	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w4_int_from_unsigned_field.lm2	dev/test_migration/haiku/rework/run2/w4_int_from_unsigned_field.lm2	a	1	401	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w5_unsigned_from_int_field.lm2	dev/test_migration/haiku/rework/run2/w5_unsigned_from_int_field.lm2	a	1	406	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w6_unsigned_cast_from_int.lm2	dev/test_migration/haiku/rework/run2/w6_unsigned_cast_from_int.lm2	a	1	425	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/w7_int_cast_from_unsigned.lm2	dev/test_migration/haiku/rework/run2/w7_int_cast_from_unsigned.lm2	a	1	415	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/x1_unsigned_decl.lm2	dev/test_migration/haiku/rework/run2/x1_unsigned_decl.lm2	a	1	71	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/x2_int_decl.lm2	dev/test_migration/haiku/rework/run2/x2_int_decl.lm2	a	1	65	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/x3_root_cast.lm2	dev/test_migration/haiku/rework/run2/x3_root_cast.lm2	a	1	98	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/x4_root_unsigned_from_field_of_structure.lm2	dev/test_migration/haiku/rework/run2/x4_root_unsigned_from_field_of_structure.lm2	a	1	112	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/y1_unsigned_one_formal.lm2	dev/test_migration/haiku/rework/run2/y1_unsigned_one_formal.lm2	a	1	148	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/y2_int_one_formal.lm2	dev/test_migration/haiku/rework/run2/y2_int_one_formal.lm2	a	1	142	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/y4_unsigned_field.lm2	dev/test_migration/haiku/rework/run2/y4_unsigned_field.lm2	a	1	149	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/z0a_decl_plain.lm2	dev/test_migration/haiku/rework/run2/z0a_decl_plain.lm2	a	1	406	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/z0b_decl_and.lm2	dev/test_migration/haiku/rework/run2/z0b_decl_and.lm2	a	1	410	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/z1_fields_all.lm2	dev/test_migration/haiku/rework/run2/z1_fields_all.lm2	a	1	850	migrated test source or probe: track in place
+test_migration	dev/test_migration/haiku/rework/run2/z_k0.lm2	build2/test_migration-runs/haiku/rework/run2/z_k0.lm2	b	1	410	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k1.lm2	build2/test_migration-runs/haiku/rework/run2/z_k1.lm2	b	1	462	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k2.lm2	build2/test_migration-runs/haiku/rework/run2/z_k2.lm2	b	1	520	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k3.lm2	build2/test_migration-runs/haiku/rework/run2/z_k3.lm2	b	1	578	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k4.lm2	build2/test_migration-runs/haiku/rework/run2/z_k4.lm2	b	1	630	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k5.lm2	build2/test_migration-runs/haiku/rework/run2/z_k5.lm2	b	1	682	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k6.lm2	build2/test_migration-runs/haiku/rework/run2/z_k6.lm2	b	1	743	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k7.lm2	build2/test_migration-runs/haiku/rework/run2/z_k7.lm2	b	1	800	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/haiku/rework/run2/z_k8.lm2	build2/test_migration-runs/haiku/rework/run2/z_k8.lm2	b	1	850	bisect variant (name_k<N>) written by rework/att/bisect.py
+test_migration	dev/test_migration/helper/append_cards_b06.py	dev/test_migration/helper/append_cards_b06.py	a	1	17995	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b07.py	dev/test_migration/helper/append_cards_b07.py	a	1	14814	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b08.py	dev/test_migration/helper/append_cards_b08.py	a	1	14621	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b09.py	dev/test_migration/helper/append_cards_b09.py	a	1	14306	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b10.py	dev/test_migration/helper/append_cards_b10.py	a	1	16575	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b11.py	dev/test_migration/helper/append_cards_b11.py	a	1	13025	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b12.py	dev/test_migration/helper/append_cards_b12.py	a	1	14395	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b13.py	dev/test_migration/helper/append_cards_b13.py	a	1	12523	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b14.py	dev/test_migration/helper/append_cards_b14.py	a	1	12886	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b15.py	dev/test_migration/helper/append_cards_b15.py	a	1	13213	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b16.py	dev/test_migration/helper/append_cards_b16.py	a	1	11549	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b17.py	dev/test_migration/helper/append_cards_b17.py	a	1	8460	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b18.py	dev/test_migration/helper/append_cards_b18.py	a	1	3783	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b19.py	dev/test_migration/helper/append_cards_b19.py	a	1	8093	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b19b.py	dev/test_migration/helper/append_cards_b19b.py	a	1	6591	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b19c.py	dev/test_migration/helper/append_cards_b19c.py	a	1	10562	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b19d.py	dev/test_migration/helper/append_cards_b19d.py	a	1	8718	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20.py	dev/test_migration/helper/append_cards_b20.py	a	1	3816	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20b.py	dev/test_migration/helper/append_cards_b20b.py	a	1	4882	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20c.py	dev/test_migration/helper/append_cards_b20c.py	a	1	2743	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20d.py	dev/test_migration/helper/append_cards_b20d.py	a	1	4314	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20e.py	dev/test_migration/helper/append_cards_b20e.py	a	1	4630	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20f.py	dev/test_migration/helper/append_cards_b20f.py	a	1	11946	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20g.py	dev/test_migration/helper/append_cards_b20g.py	a	1	3793	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20h.py	dev/test_migration/helper/append_cards_b20h.py	a	1	8932	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20i.py	dev/test_migration/helper/append_cards_b20i.py	a	1	10904	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20j.py	dev/test_migration/helper/append_cards_b20j.py	a	1	6409	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20k.py	dev/test_migration/helper/append_cards_b20k.py	a	1	6371	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20l.py	dev/test_migration/helper/append_cards_b20l.py	a	1	7504	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20m.py	dev/test_migration/helper/append_cards_b20m.py	a	1	5064	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20n.py	dev/test_migration/helper/append_cards_b20n.py	a	1	7345	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20o.py	dev/test_migration/helper/append_cards_b20o.py	a	1	5645	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20p.py	dev/test_migration/helper/append_cards_b20p.py	a	1	7457	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20q.py	dev/test_migration/helper/append_cards_b20q.py	a	1	3104	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20r.py	dev/test_migration/helper/append_cards_b20r.py	a	1	2767	script: track in place
+test_migration	dev/test_migration/helper/append_cards_b20s.py	dev/test_migration/helper/append_cards_b20s.py	a	1	5823	script: track in place
+test_migration	dev/test_migration/helper/batch02_classify.json	build2/test_migration-runs/helper/batch02_classify.json	b	1	92231	json input of a workflow run (generated)
+test_migration	dev/test_migration/helper/batch02_plan.txt	DECIDE	c	1	1763	text: note or output (decide)
+test_migration	dev/test_migration/helper/batch03_hashes.json	build2/test_migration-runs/helper/batch03_hashes.json	b	1	1968	json input of a workflow run (generated)
+test_migration	dev/test_migration/helper/batches/06/selfbuild/tests/graph/bind_private_outer_not_barrier.lm3	build2/test_migration-runs/helper/batches/06/selfbuild/tests/graph/bind_private_outer_not_barrier.lm3	b	1	695	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/06/selfbuild/tests/graph/bind_private_receiver_write.lm3	build2/test_migration-runs/helper/batches/06/selfbuild/tests/graph/bind_private_receiver_write.lm3	b	1	818	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/06/selfbuild/tests/graph/bind_private_skip_continue.lm3	build2/test_migration-runs/helper/batches/06/selfbuild/tests/graph/bind_private_skip_continue.lm3	b	1	993	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/06/selfbuild/tests/graph/bind_private_write_own_copy.lm3	build2/test_migration-runs/helper/batches/06/selfbuild/tests/graph/bind_private_write_own_copy.lm3	b	1	1024	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/06/selfbuild/tests/graph/c6_call_result_type.lm3	build2/test_migration-runs/helper/batches/06/selfbuild/tests/graph/c6_call_result_type.lm3	b	1	686	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/06/selfbuild/tests/graph/c6_effect_in_expression.lm3	build2/test_migration-runs/helper/batches/06/selfbuild/tests/graph/c6_effect_in_expression.lm3	b	1	1026	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/06/selfbuild/tests/graph/c6_expr_type_selects.lm3	build2/test_migration-runs/helper/batches/06/selfbuild/tests/graph/c6_expr_type_selects.lm3	b	1	1190	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/20/selfbuild/tests/graph/closed_data_missing.lm3	build2/test_migration-runs/helper/batches/20/selfbuild/tests/graph/closed_data_missing.lm3	b	1	859	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/20/selfbuild/tests/graph/closed_names.lm3	build2/test_migration-runs/helper/batches/20/selfbuild/tests/graph/closed_names.lm3	b	1	769	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/20/selfbuild/tests/graph/closed_names_path.lm3	build2/test_migration-runs/helper/batches/20/selfbuild/tests/graph/closed_names_path.lm3	b	1	718	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/20/selfbuild/tests/graph/codebody_boundaries.lm3	build2/test_migration-runs/helper/batches/20/selfbuild/tests/graph/codebody_boundaries.lm3	b	1	1076	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/20/selfbuild/tests/graph/codebody_error.lm3	build2/test_migration-runs/helper/batches/20/selfbuild/tests/graph/codebody_error.lm3	b	1	1152	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/batches/20/selfbuild/tests/graph/codebody_unwind.lm3	build2/test_migration-runs/helper/batches/20/selfbuild/tests/graph/codebody_unwind.lm3	b	1	1542	batch output (written by make_*.py); 415 batch files are already tracked
+test_migration	dev/test_migration/helper/cards_git_head.tsv	build2/test_migration-runs/helper/cards_git_head.tsv	b	1	284297	snapshot of cards from git HEAD (regenerable)
+test_migration	dev/test_migration/helper/cards_v2.py	dev/test_migration/helper/cards_v2.py	a	1	12386	script: track in place
+test_migration	dev/test_migration/helper/cards_v3.py	dev/test_migration/helper/cards_v3.py	a	1	3606	script: track in place
+test_migration	dev/test_migration/helper/cards_v4.py	dev/test_migration/helper/cards_v4.py	a	1	2750	script: track in place
+test_migration	dev/test_migration/helper/check_hashes_66.py	dev/test_migration/helper/check_hashes_66.py	a	1	828	script: track in place
+test_migration	dev/test_migration/helper/compare_b05.py	dev/test_migration/helper/compare_b05.py	a	1	1574	script: track in place
+test_migration	dev/test_migration/helper/controls_b05.py	dev/test_migration/helper/controls_b05.py	a	1	1000	script: track in place
+test_migration	dev/test_migration/helper/drafts/bind_autofill_written_uninit_source.lm3.rule48	build2/test_migration-runs/helper/drafts/bind_autofill_written_uninit_source.lm3.rule48	b	1	642	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/bind_autofill_written_uninit_source.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/caller_place_write_stays_local.lm3.rule48	build2/test_migration-runs/helper/drafts/caller_place_write_stays_local.lm3.rule48	b	1	898	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/caller_place_write_stays_local.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_data_pointer_null_read.lm3.rule48	build2/test_migration-runs/helper/drafts/checks_data_pointer_null_read.lm3.rule48	b	1	423	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_data_pointer_null_read.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_data_pointer_null_read.lm3.rule48.control	build2/test_migration-runs/helper/drafts/checks_data_pointer_null_read.lm3.rule48.control	b	1	342	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_data_pointer_null_read.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_data_pointer_nulled.lm3.rule48	build2/test_migration-runs/helper/drafts/checks_data_pointer_nulled.lm3.rule48	b	1	300	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_data_pointer_nulled.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_data_read.lm3.rule48	build2/test_migration-runs/helper/drafts/checks_data_read.lm3.rule48	b	1	399	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_data_read.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_index_read_negative.lm3.rule48	build2/test_migration-runs/helper/drafts/checks_index_read_negative.lm3.rule48	b	1	416	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_index_read_negative.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_index_read_negative.lm3.rule48.control	build2/test_migration-runs/helper/drafts/checks_index_read_negative.lm3.rule48.control	b	1	334	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_index_read_negative.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_index_read_past.lm3.rule48	build2/test_migration-runs/helper/drafts/checks_index_read_past.lm3.rule48	b	1	381	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_index_read_past.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_index_read_past.lm3.rule48.control	build2/test_migration-runs/helper/drafts/checks_index_read_past.lm3.rule48.control	b	1	330	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_index_read_past.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_index_write_any_address.lm3.rule48	build2/test_migration-runs/helper/drafts/checks_index_write_any_address.lm3.rule48	b	1	438	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_index_write_any_address.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_index_write_past.lm3.rule48	build2/test_migration-runs/helper/drafts/checks_index_write_past.lm3.rule48	b	1	365	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_index_write_past.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/checks_index_write_past.lm3.rule48.control	build2/test_migration-runs/helper/drafts/checks_index_write_past.lm3.rule48.control	b	1	315	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/checks_index_write_past.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/declsel_c01.lm3.rule48	build2/test_migration-runs/helper/drafts/declsel_c01.lm3.rule48	b	1	380	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/declsel_c01.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/declsel_c04.lm3.rule48	build2/test_migration-runs/helper/drafts/declsel_c04.lm3.rule48	b	1	623	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/declsel_c04.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/declsel_c05.lm3.rule48	build2/test_migration-runs/helper/drafts/declsel_c05.lm3.rule48	b	1	568	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/declsel_c05.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/declsel_c06.lm3.rule48	build2/test_migration-runs/helper/drafts/declsel_c06.lm3.rule48	b	1	494	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/declsel_c06.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/declsel_c07.lm3.rule48	build2/test_migration-runs/helper/drafts/declsel_c07.lm3.rule48	b	1	622	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/declsel_c07.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/declsel_c08.lm3.rule48	build2/test_migration-runs/helper/drafts/declsel_c08.lm3.rule48	b	1	488	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/declsel_c08.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c01.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c01.lm3.rule48	b	1	440	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c01.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c03.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c03.lm3.rule48	b	1	447	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c03.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c04.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c04.lm3.rule48	b	1	434	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c04.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c09.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c09.lm3.rule48	b	1	394	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c09.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c10.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c10.lm3.rule48	b	1	394	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c10.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c17.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c17.lm3.rule48	b	1	422	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c17.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c18.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c18.lm3.rule48	b	1	400	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c18.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c19.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c19.lm3.rule48	b	1	388	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c19.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c20.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c20.lm3.rule48	b	1	441	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c20.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c21.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c21.lm3.rule48	b	1	397	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c21.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c23.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c23.lm3.rule48	b	1	394	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c23.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c24.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c24.lm3.rule48	b	1	394	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c24.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/expr_c29.lm3.rule48	build2/test_migration-runs/helper/drafts/expr_c29.lm3.rule48	b	1	404	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/expr_c29.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/fn_alias_call.lm3.rule48	build2/test_migration-runs/helper/drafts/fn_alias_call.lm3.rule48	b	1	705	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/fn_alias_call.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/known_assignment_method.lm3.rule48	build2/test_migration-runs/helper/drafts/known_assignment_method.lm3.rule48	b	1	379	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/known_assignment_method.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/known_assignment_method.lm3.rule48.control	build2/test_migration-runs/helper/drafts/known_assignment_method.lm3.rule48.control	b	1	279	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/known_assignment_method.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/known_assignment_path_missing.lm3.rule48	build2/test_migration-runs/helper/drafts/known_assignment_path_missing.lm3.rule48	b	1	457	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/known_assignment_path_missing.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/known_assignment_path_missing.lm3.rule48.control	build2/test_migration-runs/helper/drafts/known_assignment_path_missing.lm3.rule48.control	b	1	404	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/known_assignment_path_missing.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/known_assignment_unknown.lm3.rule48	build2/test_migration-runs/helper/drafts/known_assignment_unknown.lm3.rule48	b	1	322	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/known_assignment_unknown.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/known_assignment_unknown.lm3.rule48.control	build2/test_migration-runs/helper/drafts/known_assignment_unknown.lm3.rule48.control	b	1	269	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/known_assignment_unknown.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/level2_record_body.lm3.rule48	build2/test_migration-runs/helper/drafts/level2_record_body.lm3.rule48	b	1	681	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/level2_record_body.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/level2_record_method.lm3.rule48	dev/test_migration/helper/drafts/level2_record_method.lm3.rule48	a	1	759	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/level2_record_method.lm3.rule48b	DECIDE	c	1	884	other extension .rule48b
+test_migration	dev/test_migration/helper/drafts/marks_chain_code.lm3.rule48	dev/test_migration/helper/drafts/marks_chain_code.lm3.rule48	a	1	535	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/marks_chain_data.lm3.rule48	dev/test_migration/helper/drafts/marks_chain_data.lm3.rule48	a	1	535	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/marks_code_dynamic_public.lm3.rule48	dev/test_migration/helper/drafts/marks_code_dynamic_public.lm3.rule48	a	1	528	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/marks_code_dynamic_read.lm3.rule48	dev/test_migration/helper/drafts/marks_code_dynamic_read.lm3.rule48	a	1	725	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/marks_const_code.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_const_code.lm3.rule48	b	1	638	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_const_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_const_data.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_const_data.lm3.rule48	b	1	638	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_const_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_const_supplied.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_const_supplied.lm3.rule48	b	1	689	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_const_supplied.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_const_write_code.lm3.rule48	dev/test_migration/helper/drafts/marks_const_write_code.lm3.rule48	a	1	394	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/marks_const_write_code.lm3.rule48.control	dev/test_migration/helper/drafts/marks_const_write_code.lm3.rule48.control	a	1	255	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/marks_const_write_data.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_const_write_data.lm3.rule48	b	1	394	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_const_write_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_const_write_data.lm3.rule48.control	build2/test_migration-runs/helper/drafts/marks_const_write_data.lm3.rule48.control	b	1	255	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_const_write_data.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_data_dynamic_public.lm3.rule48	dev/test_migration/helper/drafts/marks_data_dynamic_public.lm3.rule48	a	1	508	migration witness/control file: track in place
+test_migration	dev/test_migration/helper/drafts/marks_data_dynamic_read.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_data_dynamic_read.lm3.rule48	b	1	744	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_data_dynamic_read.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_immutable_code.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_immutable_code.lm3.rule48	b	1	658	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_immutable_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_immutable_data.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_immutable_data.lm3.rule48	b	1	658	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_immutable_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_immutable_supplied.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_immutable_supplied.lm3.rule48	b	1	709	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_immutable_supplied.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_independent_code.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_independent_code.lm3.rule48	b	1	668	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_independent_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_independent_data.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_independent_data.lm3.rule48	b	1	668	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_independent_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_independent_supplied.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_independent_supplied.lm3.rule48	b	1	719	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_independent_supplied.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/marks_many_data.lm3.rule48	build2/test_migration-runs/helper/drafts/marks_many_data.lm3.rule48	b	1	817	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/marks_many_data.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/node_declare.lm3.rule48	build2/test_migration-runs/helper/drafts/node_declare.lm3.rule48	b	1	382	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/node_declare.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/node_declare.lm3.rule48.control	build2/test_migration-runs/helper/drafts/node_declare.lm3.rule48.control	b	1	255	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/node_declare.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/node_quoted.lm3.rule48	build2/test_migration-runs/helper/drafts/node_quoted.lm3.rule48	b	1	358	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/node_quoted.lm3 (duplicate, no new work)
+test_migration	dev/test_migration/helper/drafts/node_quoted.lm3.rule48.control	build2/test_migration-runs/helper/drafts/node_quoted.lm3.rule48.control	b	1	234	identical to tracked dev/test_migration/helper/batches/20/selfbuild/tests/graph/node_quoted.lm3.control (duplicate, no new work)
+test_migration	dev/test_migration/helper/edit_seq_vis.py	dev/test_migration/helper/edit_seq_vis.py	a	1	5356	script: track in place
+test_migration	dev/test_migration/helper/files.tsv	DECIDE	c	1	285485	tsv file list (decide: listing or authored)
+test_migration	dev/test_migration/helper/fix_bel_merge.py	dev/test_migration/helper/fix_bel_merge.py	a	1	1016	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_49b.py	dev/test_migration/helper/fix_cards_49b.py	a	1	1379	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_49c.py	dev/test_migration/helper/fix_cards_49c.py	a	1	1070	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_57.py	dev/test_migration/helper/fix_cards_57.py	a	1	2311	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_61.py	dev/test_migration/helper/fix_cards_61.py	a	1	2166	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_62.py	dev/test_migration/helper/fix_cards_62.py	a	1	1212	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_65_66.py	dev/test_migration/helper/fix_cards_65_66.py	a	1	6381	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_69.py	dev/test_migration/helper/fix_cards_69.py	a	1	2837	script: track in place
+test_migration	dev/test_migration/helper/fix_cards_74.py	dev/test_migration/helper/fix_cards_74.py	a	1	2676	script: track in place
+test_migration	dev/test_migration/helper/fix_overlap_card.py	dev/test_migration/helper/fix_overlap_card.py	a	1	1901	script: track in place
+test_migration	dev/test_migration/helper/fix_vt_ff.py	dev/test_migration/helper/fix_vt_ff.py	a	1	1048	script: track in place
+test_migration	dev/test_migration/helper/gen_call_attempts.py	dev/test_migration/helper/gen_call_attempts.py	a	1	7346	script: track in place
+test_migration	dev/test_migration/helper/gen_call_c.py	dev/test_migration/helper/gen_call_c.py	a	1	5777	script: track in place
+test_migration	dev/test_migration/helper/gen_checks.py	dev/test_migration/helper/gen_checks.py	a	1	7307	script: track in place
+test_migration	dev/test_migration/helper/gen_checks_ptr.py	dev/test_migration/helper/gen_checks_ptr.py	a	1	7533	script: track in place
+test_migration	dev/test_migration/helper/gen_close.py	dev/test_migration/helper/gen_close.py	a	1	8115	script: track in place
+test_migration	dev/test_migration/helper/gen_declarg.py	dev/test_migration/helper/gen_declarg.py	a	1	4057	script: track in place
+test_migration	dev/test_migration/helper/gen_declarg2.py	dev/test_migration/helper/gen_declarg2.py	a	1	3621	script: track in place
+test_migration	dev/test_migration/helper/gen_expr.py	dev/test_migration/helper/gen_expr.py	a	1	1714	script: track in place
+test_migration	dev/test_migration/helper/gen_head_neg.py	dev/test_migration/helper/gen_head_neg.py	a	1	7094	script: track in place
+test_migration	dev/test_migration/helper/gen_head_neg2.py	dev/test_migration/helper/gen_head_neg2.py	a	1	4520	script: track in place
+test_migration	dev/test_migration/helper/update_cards_39.py	dev/test_migration/helper/update_cards_39.py	a	1	2410	script: track in place
+test_migration	dev/test_migration/helper/update_cards_41.py	dev/test_migration/helper/update_cards_41.py	a	1	4722	script: track in place
+test_migration	dev/test_migration/helper/update_cards_45.py	dev/test_migration/helper/update_cards_45.py	a	1	4483	script: track in place
+test_migration	dev/test_migration/helper/update_cards_49.py	dev/test_migration/helper/update_cards_49.py	a	1	2231	script: track in place
+test_migration	dev/test_migration/helper/update_cards_b06v2.py	dev/test_migration/helper/update_cards_b06v2.py	a	1	3598	script: track in place
+test_migration	dev/test_migration/helper/update_cards_b13.py	dev/test_migration/helper/update_cards_b13.py	a	1	1234	script: track in place
+test_migration	dev/test_migration/helper/update_cards_b13b.py	dev/test_migration/helper/update_cards_b13b.py	a	1	3691	script: track in place
+test_migration	dev/test_migration/helper/update_cards_rev37.py	dev/test_migration/helper/update_cards_rev37.py	a	1	5250	script: track in place
+test_migration	dev/test_migration/helper/update_cards_sprint40.py	dev/test_migration/helper/update_cards_sprint40.py	a	1	6435	script: track in place
+test_migration	dev/test_migration/helper/update_cards_sprint40b.py	dev/test_migration/helper/update_cards_sprint40b.py	a	1	3201	script: track in place
+test_migration	dev/test_migration/helper/update_cards_sprint_final.py	dev/test_migration/helper/update_cards_sprint_final.py	a	1	8803	script: track in place
+test_migration	dev/test_migration/helper/wf_batch02.js	DECIDE	c	1	1197	workflow script (not clear whether authored)
+test_migration	dev/test_migration/helper/wf_batch02.txt	DECIDE	c	1	3389	text: note or output (decide)
+test_migration	dev/test_migration/helper/wf_batch02_input.json	build2/test_migration-runs/helper/wf_batch02_input.json	b	1	4494	json input of a workflow run (generated)
+test_migration	dev/test_migration/helper/write_whole_arguments.py	dev/test_migration/helper/write_whole_arguments.py	a	1	6570	script: track in place
+structural_call_opus	dev/structural_call/opus/s1-kernel/dry-k01/inputs.sha256	build2/structural_call-opus-run/s1-kernel/dry-k01/inputs.sha256	b	1	202252	hash list written by a run (inputs.sha256)
+structural_call_opus	dev/structural_call/opus/s1-kernel/dry-k01/lmx_graph_run.lm2	build2/structural_call-opus-run/s1-kernel/dry-k01/lmx_graph_run.lm2	b	1	558933	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s1-kernel/dry-k01/s1-kernel.patch	dev/structural_call/opus/s1-kernel/dry-k01/s1-kernel.patch	a	1	14642	authored patch (s1 kernel): track in place; three copies differ in size, decide which one
+structural_call_opus	dev/structural_call/opus/s1-kernel/dry-k04/lmx_graph_run.lm2	build2/structural_call-opus-run/s1-kernel/dry-k04/lmx_graph_run.lm2	b	1	560265	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s1-kernel/dry-k04/s1-kernel.patch	dev/structural_call/opus/s1-kernel/dry-k04/s1-kernel.patch	a	1	15991	authored patch (s1 kernel): track in place; three copies differ in size, decide which one
+structural_call_opus	dev/structural_call/opus/s1-kernel/dry/lmx_graph_run.lm2	build2/structural_call-opus-run/s1-kernel/dry/lmx_graph_run.lm2	b	1	560265	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s1-kernel/dry/s1-kernel.patch	dev/structural_call/opus/s1-kernel/dry/s1-kernel.patch	a	1	15991	authored patch (s1 kernel): track in place; three copies differ in size, decide which one
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree-k01/inputs.sha256	build2/structural_call-opus-run/s1-kernel/tree-k01/inputs.sha256	b	1	202252	hash list written by a run (inputs.sha256)
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree-k01/src/l2src/lmx_graph_run.lm2	build2/structural_call-opus-run/s1-kernel/tree-k01/src/l2src/lmx_graph_run.lm2	b	1	558933	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree2-k02/inputs.sha256	build2/structural_call-opus-run/s1-kernel/tree2-k02/inputs.sha256	b	1	202252	hash list written by a run (inputs.sha256)
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree2-k02/src/l2src/l2_graph_build.lm2	build2/structural_call-opus-run/s1-kernel/tree2-k02/src/l2src/l2_graph_build.lm2	b	1	79277	identical to tracked dev/path_step/opus/counter5/tree/src/l2src/l2_graph_build.lm2
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree2-k02/src/l2src/lmx_graph_run.lm2	build2/structural_call-opus-run/s1-kernel/tree2-k02/src/l2src/lmx_graph_run.lm2	b	1	558933	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree3/inputs.sha256	build2/structural_call-opus-run/s1-kernel/tree3/inputs.sha256	b	1	202252	hash list written by a run (inputs.sha256)
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree3/src/l2src/l2_graph_build.lm2	build2/structural_call-opus-run/s1-kernel/tree3/src/l2src/l2_graph_build.lm2	b	1	79277	identical to tracked dev/path_step/opus/counter5/tree/src/l2src/l2_graph_build.lm2
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree3/src/l2src/lmx_graph_run.lm2	build2/structural_call-opus-run/s1-kernel/tree3/src/l2src/lmx_graph_run.lm2	b	1	559434	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree4/inputs.sha256	build2/structural_call-opus-run/s1-kernel/tree4/inputs.sha256	b	1	202252	hash list written by a run (inputs.sha256)
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree4/src/l2src/l2_graph_build.lm2	build2/structural_call-opus-run/s1-kernel/tree4/src/l2src/l2_graph_build.lm2	b	1	79277	identical to tracked dev/path_step/opus/counter5/tree/src/l2src/l2_graph_build.lm2
+structural_call_opus	dev/structural_call/opus/s1-kernel/tree4/src/l2src/lmx_graph_run.lm2	build2/structural_call-opus-run/s1-kernel/tree4/src/l2src/lmx_graph_run.lm2	b	1	560265	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s1-set/graph-full-1.tsv	build2/structural_call-opus-run/s1-set/graph-full-1.tsv	b	1	12010	graph run output table (graph-full-*.tsv)
+structural_call_opus	dev/structural_call/opus/s1-set/graph-full-2.tsv	build2/structural_call-opus-run/s1-set/graph-full-2.tsv	b	1	11964	graph run output table (graph-full-*.tsv)
+structural_call_opus	dev/structural_call/opus/s1-set/graph-full-3.tsv	build2/structural_call-opus-run/s1-set/graph-full-3.tsv	b	1	11937	identical to tracked dev/physical_write/opus/candidate/lists/graph-full-3.tsv
+structural_call_opus	dev/structural_call/opus/s1-set/graph-full-4.tsv	build2/structural_call-opus-run/s1-set/graph-full-4.tsv	b	1	11907	identical to tracked dev/acceptance/a4-wide/graph-full-4.tsv
+structural_call_opus	dev/structural_call/opus/s2-kernel/dry/l2_graph_tool.lm2	build2/structural_call-opus-run/s2-kernel/dry/l2_graph_tool.lm2	b	1	267836	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s2-kernel/dry/lmx_graph_run.lm2	build2/structural_call-opus-run/s2-kernel/dry/lmx_graph_run.lm2	b	1	566105	copy of a kernel source inside a dry/tree run folder (variant of the patched file)
+structural_call_opus	dev/structural_call/opus/s2-kernel/dry2/l2_graph_tool.lm2	build2/structural_call-opus-run/s2-kernel/dry2/l2_graph_tool.lm2	b	1	268115	identical to tracked dev/leaf_writer/opus/counter6/tree/src/l2src/l2_graph_tool.lm2
+structural_call_opus	dev/structural_call/opus/s2-kernel/dry2/lmx_graph_run.lm2	build2/structural_call-opus-run/s2-kernel/dry2/lmx_graph_run.lm2	b	1	565455	identical to tracked dev/structural_call/opus/s2-kernel/tree1/src/l2src/lmx_graph_run.lm2
+small_items	dev/physical_write/opus/receipt/machine-declarations-s2k04-pwk01.diff	dev/physical_write/opus/receipt/machine-declarations-s2k04-pwk01.diff	a	1	905	receipt diff: track in place (tracked sibling dev/structural_call/opus/s2-set/receipts/machine-declarations-s1k04-s2k01.diff exists)
+small_items	dev/physical_write/opus/receipt/machine-declarations-s2k04-pwk02.diff	dev/physical_write/opus/receipt/machine-declarations-s2k04-pwk02.diff	a	1	905	receipt diff: track in place (same reason)
+small_items	dev/dynamic_object/haiku/work/satisfies_map.tsv	build2/dynamic_object-runs/haiku/work/satisfies_map.tsv	b	1	6326	grep output (file:line of lm_compiler_check_implements); generated, not a design
+small_items	phys_int.lm3	DELETE-ROOT-COPY	dup	1	546	byte-identical to tracked dev/test_migration/haiku/part6/d55/phys_int.lm3; moving would duplicate it
+small_items	dev/docs_short/helper/SEARCH-20261130-02.md	dev/docs_short/helper/SEARCH-20261130-02.md	done	1	25238	already tracked by commit 0dc84d4a3 (2026-12-04 04:39)
+small_items	dev/acceptance/a4-wide/a4_wide_run.sh	dev/acceptance/a4-wide/a4_wide_run.sh	done	1	2974	already tracked by commit 0dc84d4a3 (11 scripts of a4-wide)
+buold_temp	buold_temp/codex_address148_foreign_frame_06.lm2	build2/buold_temp-runs/codex_address148_foreign_frame_06.lm2/	b	1	410	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_address148_mapped_drop_01.lm2	build2/buold_temp-runs/codex_address148_mapped_drop_01.lm2/	b	1	558	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_address148_mapped_frame_01.lm2	build2/buold_temp-runs/codex_address148_mapped_frame_01.lm2/	b	1	558	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_address148_mixed_drop_01.lm2	build2/buold_temp-runs/codex_address148_mixed_drop_01.lm2/	b	1	1565	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_address148_mixed_frame_01.lm2	build2/buold_temp-runs/codex_address148_mixed_frame_01.lm2/	b	1	1565	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_array144_walk_observe_02	build2/buold_temp-runs/codex_array144_walk_observe_02/	b	1	2590224	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_consumer66_scope_test_02.c	dev/structural_call/codex/codex_consumer66_scope_test_02.c/	a	1	8165	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_copy109_token_test_02.c	build2/buold_temp-runs/codex_copy109_token_test_02.c/	b	1	3524	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_dispatch143_build_05	dev/s5_build/codex/codex_dispatch143_build_05/	a	1	793677	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_dispatch143_count_test_04.c	build2/buold_temp-runs/codex_dispatch143_count_test_04.c/	b	1	6680	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_dispatch143_final_values_01	build2/buold_temp-runs/codex_dispatch143_final_values_01/	b	1	2589736	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_effect104_scan_test_02.c	build2/buold_temp-runs/codex_effect104_scan_test_02.c/	b	1	3915	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_header98_source_control_06	build2/buold_temp-runs/codex_header98_source_control_06/	b	2	5432	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_hidden77_declared_01.lm2	build2/buold_temp-runs/codex_hidden77_declared_01.lm2/	b	1	637	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_hidden77_identity_01.lm2	build2/buold_temp-runs/codex_hidden77_identity_01.lm2/	b	1	450	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_hidden79_indexed_01.lm2	build2/buold_temp-runs/codex_hidden79_indexed_01.lm2/	b	1	768	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_mixed_path_deep_values_01.lm2	build2/buold_temp-runs/codex_mixed_path_deep_values_01.lm2/	b	1	1561	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_mixed_path_nested_values_01.lm2	build2/buold_temp-runs/codex_mixed_path_nested_values_01.lm2/	b	1	1066	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_native122_values_03	build2/buold_temp-runs/codex_native122_values_03/	b	1	779878	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_operand_places_152	build2/buold_temp-runs/codex_operand_places_152/	b	281	5336603	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_operand_records_151	build2/buold_temp-runs/codex_operand_records_151/	b	282	5335974	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_operands151_build_06	dev/expressions/codex/codex_operands151_build_06/	a	1	2412085	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_operands151_build_06	build2/buold_temp-runs/codex_operands151_build_06/	b	1	2375380	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_pair74_test_01.c	dev/misc/codex/codex_pair74_test_01.c/	a	1	16792	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_path142_common_test_01.c	build2/buold_temp-runs/codex_path142_common_test_01.c/	b	1	5567	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_paths149_offsets_01.lm2	build2/buold_temp-runs/codex_paths149_offsets_01.lm2/	b	1	560	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_paths149_offsets_drop_01.lm2	build2/buold_temp-runs/codex_paths149_offsets_drop_01.lm2/	b	1	560	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_artifact_hash_05.ps1	dev/pointer_forms/codex/codex_places152_artifact_hash_05.ps1/	a	1	3231	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_build_01.ps1	dev/pointer_forms/codex/codex_places152_build_01.ps1/	a	1	3084	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_build_02	dev/pointer_forms/codex/codex_places152_build_02/	a	1	2413086	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_build_02	build2/buold_temp-runs/codex_places152_build_02/	b	8	5466879	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_build_02.ps1	dev/pointer_forms/codex/codex_places152_build_02.ps1/	a	1	3084	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_build_03	dev/pointer_forms/codex/codex_places152_build_03/	a	1	2413196	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_build_03	build2/buold_temp-runs/codex_places152_build_03/	b	8	5467308	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_build_03.ps1	dev/pointer_forms/codex/codex_places152_build_03.ps1/	a	1	3084	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_controls_05.ps1	dev/pointer_forms/codex/codex_places152_controls_05.ps1/	a	1	3584	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_foreign_06.ps1	dev/pointer_forms/codex/codex_places152_foreign_06.ps1/	a	1	10302	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_full_values_06.ps1	dev/pointer_forms/codex/codex_places152_full_values_06.ps1/	a	1	9540	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_metadata_05.ps1	dev/pointer_forms/codex/codex_places152_metadata_05.ps1/	a	1	4717	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_method_address_07.lm2	dev/pointer_forms/codex/codex_places152_method_address_07.lm2/	a	1	249	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_method_address_09.lm2	build2/buold_temp-runs/codex_places152_method_address_09.lm2/	b	1	421	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_method_diagnosis_10	dev/pointer_forms/codex/codex_places152_method_diagnosis_10/	a	5	976150	authored probes/tests (5 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_method_diagnosis_10	build2/buold_temp-runs/codex_places152_method_diagnosis_10/	b	30	2732307	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_method_values_09	dev/pointer_forms/codex/codex_places152_method_values_09/	a	2	175964	authored probes/tests (2 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_method_values_09	build2/buold_temp-runs/codex_places152_method_values_09/	b	25	2127784	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_method_values_09.ps1	dev/pointer_forms/codex/codex_places152_method_values_09.ps1/	a	1	10296	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_mutants_06.ps1	dev/pointer_forms/codex/codex_places152_mutants_06.ps1/	a	1	10570	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_01.ps1	dev/pointer_forms/codex/codex_places152_owned_01.ps1/	a	1	1859	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_02.ps1	dev/pointer_forms/codex/codex_places152_owned_02.ps1/	a	1	1857	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_03.ps1	dev/pointer_forms/codex/codex_places152_owned_03.ps1/	a	1	1910	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_04.ps1	dev/pointer_forms/codex/codex_places152_owned_04.ps1/	a	1	1910	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_05.ps1	dev/pointer_forms/codex/codex_places152_owned_05.ps1/	a	1	1910	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_06.ps1	dev/pointer_forms/codex/codex_places152_owned_06.ps1/	a	1	1910	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_test_02.c	dev/pointer_forms/codex/codex_places152_owned_test_02.c/	a	1	10728	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_test_03.c	dev/pointer_forms/codex/codex_places152_owned_test_03.c/	a	1	11237	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_test_04.c	dev/pointer_forms/codex/codex_places152_owned_test_04.c/	a	1	11185	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_test_05.c	dev/pointer_forms/codex/codex_places152_owned_test_05.c/	a	1	14129	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_owned_test_06.c	build2/buold_temp-runs/codex_places152_owned_test_06.c/	b	1	14403	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_receiving_05.ps1	dev/pointer_forms/codex/codex_places152_receiving_05.ps1/	a	1	1962	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_root_replay_06.ps1	dev/pointer_forms/codex/codex_places152_root_replay_06.ps1/	a	1	2969	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_snapshot_01.json	build2/buold_temp-runs/codex_places152_snapshot_01.json/	b	1	116403	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_places152_snapshot_01.ps1	dev/pointer_forms/codex/codex_places152_snapshot_01.ps1/	a	1	2537	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_source_matrix_01.ps1	dev/pointer_forms/codex/codex_places152_source_matrix_01.ps1/	a	1	4680	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_source_matrix_02.ps1	dev/pointer_forms/codex/codex_places152_source_matrix_02.ps1/	a	1	4680	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_storage_05.ps1	dev/pointer_forms/codex/codex_places152_storage_05.ps1/	a	1	4399	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_places152_values_02.ps1	dev/pointer_forms/codex/codex_places152_values_02.ps1/	a	1	10547	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_reference_after_index_refusal_01.lm2	build2/buold_temp-runs/codex_reference_after_index_refusal_01.lm2/	b	1	929	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_reference_after_index_write_01.lm2	build2/buold_temp-runs/codex_reference_after_index_write_01.lm2/	b	1	1238	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_root110_model_test_02.c	build2/buold_temp-runs/codex_root110_model_test_02.c/	b	1	10904	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_source100_verdict_test_01.c	build2/buold_temp-runs/codex_source100_verdict_test_01.c/	b	1	4351	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_source101_status_test_01.c	build2/buold_temp-runs/codex_source101_status_test_01.c/	b	1	3873	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_source103_query_test_02.c	build2/buold_temp-runs/codex_source103_query_test_02.c/	b	1	5409	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/codex_source96_projection_test_01.c	dev/misc/codex/codex_source96_projection_test_01.c/	a	1	2998	authored probes/tests (1 files, lm2/lm3/ps1/c); topic from folder name
+buold_temp	buold_temp/codex_source99_retained_path_test_01.c	build2/buold_temp-runs/codex_source99_retained_path_test_01.c/	b	1	4823	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+buold_temp	buold_temp/l2_harness	build2/buold_temp-runs/l2_harness/	b	1463	1324837	identical-to-tracked, generated, or harness output (see plan-rows-files.tsv reasons)
+build2_agent_folder	build2/sol-scope-audit-6mQIUJ7R	dev/structural_call/codex/sol-scope-audit-6mQIUJ7R/	a	2388	122310033	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix FLAG>2000 files
+build2_agent_folder	build2/sol-scope-audit-6mQIUJ7R	stays in build2	b	121039	8942273810	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-scope-audit-6mQIUJ7R	DECIDE (stays in build2 by default)	c	20425	312536880	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-grammar-base-taj2874w	dev/p0_grammar/codex/sol-grammar-base-taj2874w/	a	509	22536085	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-grammar-base-taj2874w	stays in build2	b	20166	364372000	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-grammar-base-taj2874w	DECIDE (stays in build2 by default)	c	7512	5836796	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/astra-tensor-20261127	dev/misc/astra/astra-tensor-20261127/	a	1950	40825833	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/astra-tensor-20261127	stays in build2	b	2890	59735947	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/astra-tensor-20261127	DECIDE (stays in build2 by default)	c	224	20930663	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/opus-lw	stays in build2	b	1557801	125781214294	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/opus-lw	DECIDE (stays in build2 by default)	c	12	21291	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/coder-grammar-20261127	dev/p0_grammar/coder/coder-grammar-20261127/	a	173	8638203	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/coder-grammar-20261127	stays in build2	b	99836	5703097574	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/coder-grammar-20261127	DECIDE (stays in build2 by default)	c	16445	478357878	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-callable-20261129	dev/structural_call/sonnet/sonnet-callable-20261129/	a	151	10834987	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-callable-20261129	stays in build2	b	5072	347981066	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-callable-20261129	DECIDE (stays in build2 by default)	c	131	4912620	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-address-array-type-20261127	dev/pointer_forms/codex/sol-address-array-type-20261127/	a	170	6916093	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-address-array-type-20261127	stays in build2	b	6114	119752965	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-address-array-type-20261127	DECIDE (stays in build2 by default)	c	288	102246175	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-double-20261129	stays in build2	b	2091	65379478	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-double-20261129	DECIDE (stays in build2 by default)	c	4	54614	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/opus-s2	stays in build2	b	178850	14483871053	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/opus-s2	DECIDE (stays in build2 by default)	c	1659	2841369	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-s1base	dev/misc/sonnet/sonnet-s1base/	a	182	157398	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-s1base	stays in build2	b	592	31323715	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-s1base	DECIDE (stays in build2 by default)	c	180	1785173	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-opened-admission-haiku	dev/structural_call/haiku/sol-opened-admission-haiku/	a	41	1259565	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-opened-admission-haiku	stays in build2	b	210	130225	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-opened-admission-haiku	DECIDE (stays in build2 by default)	c	4	12554	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/opus-s1	dev/misc/opus/opus-s1/	a	20	5142	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/opus-s1	stays in build2	b	53016	4384113319	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/opus-s1	DECIDE (stays in build2 by default)	c	2175	1695347	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-physw	dev/misc/sonnet/sonnet-physw/	a	147	40911	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-physw	stays in build2	b	902	1625288	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-physw	DECIDE (stays in build2 by default)	c	10	45384	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-expression-update-sonnet	dev/expressions/sonnet/sol-expression-update-sonnet/	a	45	135741	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-expression-update-sonnet	stays in build2	b	214	91428	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-expression-update-sonnet	DECIDE (stays in build2 by default)	c	4	8301	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-call-segments-20261203-191835	dev/structural_call/codex/sol-call-segments-20261203-191835/	a	1	788590	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-call-segments-20261203-191835	stays in build2	b	153	9243417	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-typed-updates-sonnet	dev/expressions/sonnet/sol-typed-updates-sonnet/	a	56	854145	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-typed-updates-sonnet	stays in build2	b	104	60870	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-typed-updates-sonnet	DECIDE (stays in build2 by default)	c	5	2015	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-s2	dev/misc/sonnet/sonnet-s2/	a	42	129478	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-s2	stays in build2	b	34	274490	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-s2	DECIDE (stays in build2 by default)	c	46	169843	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-machine-call-assign-20261129	dev/structural_call/codex/sol-machine-call-assign-20261129/	a	12	2646580	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-machine-call-assign-20261129	stays in build2	b	328	31307159	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-machine-call-assign-20261129	DECIDE (stays in build2 by default)	c	8	6005	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/test_migration	stays in build2	b	6806	9930776	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/test_migration	DECIDE (stays in build2 by default)	c	83	160442	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-static-admission-haiku	dev/structural_call/haiku/sol-static-admission-haiku/	a	16	18676	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-static-admission-haiku	stays in build2	b	96	61445	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-static-admission-haiku	DECIDE (stays in build2 by default)	c	2	7423	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/astra-eight-inputs-deogh5sp	dev/misc/astra/astra-eight-inputs-deogh5sp/	a	78	54300	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/astra-eight-inputs-deogh5sp	stays in build2	b	54	78177	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/astra-eight-inputs-deogh5sp	DECIDE (stays in build2 by default)	c	1	2868	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-cdouble-20261129	dev/misc/sonnet/sonnet-cdouble-20261129/	a	8	2643319	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-cdouble-20261129	stays in build2	b	292	31172657	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-cdouble-20261129	DECIDE (stays in build2 by default)	c	5	5845	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-comma-probes-sonnet	dev/expressions/sonnet/sol-comma-probes-sonnet/	a	3	15884	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-comma-probes-sonnet	stays in build2	b	441	63178934	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-comma-probes-sonnet	DECIDE (stays in build2 by default)	c	102	3885336	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-c-operators-sonnet	dev/expressions/sonnet/sol-c-operators-sonnet/	a	12	1554013	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-c-operators-sonnet	stays in build2	b	71	108841	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-c-operators-sonnet	DECIDE (stays in build2 by default)	c	34	13111	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-s0	dev/misc/sonnet/sonnet-s0/	a	36	6758	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-s0	stays in build2	b	441	22271508	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-s0	DECIDE (stays in build2 by default)	c	47	456165	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-sys-operand-sonnet	dev/structural_call/sonnet/sol-sys-operand-sonnet/	a	6	14389	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-sys-operand-sonnet	stays in build2	b	70	504278	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-signature-sonnet	dev/structural_call/sonnet/sol-signature-sonnet/	a	12	19294	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-signature-sonnet	stays in build2	b	46	40234	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-declaration-controls-haiku	dev/structural_call/haiku/sol-declaration-controls-haiku/	a	8	10456	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-declaration-controls-haiku	stays in build2	b	33	16965	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-declaration-controls-haiku	DECIDE (stays in build2 by default)	c	2	3272	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-required-actual-sonnet	dev/structural_call/sonnet/sol-required-actual-sonnet/	a	7	861691	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-required-actual-sonnet	stays in build2	b	34	52944	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-required-actual-sonnet	DECIDE (stays in build2 by default)	c	3	1483	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-expression-compact-update-haiku	dev/expressions/haiku/sol-expression-compact-update-haiku/	a	11	11567	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-expression-compact-update-haiku	stays in build2	b	24	455819	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-expression-compact-update-haiku	DECIDE (stays in build2 by default)	c	1	1175	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-compile-diagnostics-haiku	dev/misc/haiku/sol-compile-diagnostics-haiku/	a	4	13571	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-compile-diagnostics-haiku	stays in build2	b	31	23566	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-compile-diagnostics-haiku	DECIDE (stays in build2 by default)	c	3	2646	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-compiled-compound-haiku	dev/structural_call/haiku/sol-compiled-compound-haiku/	a	6	9806	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-compiled-compound-haiku	stays in build2	b	30	19340	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-typed-expression-tree-sonnet	dev/expressions/sonnet/sol-typed-expression-tree-sonnet/	a	23	869138	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-typed-expression-tree-sonnet	stays in build2	b	36	38104	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-typed-expression-tree-sonnet	DECIDE (stays in build2 by default)	c	2	1486	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-dense-literal-haiku	dev/expressions/haiku/sol-dense-literal-haiku/	a	1	6466	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-dense-literal-haiku	stays in build2	b	21	5494	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-dense-literal-haiku	DECIDE (stays in build2 by default)	c	1	1247	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-sys-compile-haiku	dev/structural_call/haiku/sol-sys-compile-haiku/	a	2	10104	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-sys-compile-haiku	stays in build2	b	29	77266	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-sys-compile-haiku	DECIDE (stays in build2 by default)	c	2	3152	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-scope-inert-sonnet	dev/structural_call/sonnet/sol-scope-inert-sonnet/	a	19	5584842	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-scope-inert-sonnet	DECIDE (stays in build2 by default)	c	1	477	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-opened-admission-sonnet	dev/structural_call/sonnet/sol-opened-admission-sonnet/	a	17	1783893	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-opened-admission-sonnet	DECIDE (stays in build2 by default)	c	3	1573	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-s5-expression-20261203-191432-acceptance	dev/expressions/codex/sol-s5-expression-20261203-191432-acceptance/	a	8	4782	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-s5-expression-20261203-191432-acceptance	stays in build2	b	1896	74164	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-s5-expression-20261203-191432-acceptance	DECIDE (stays in build2 by default)	c	1970	480547	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-assignment-result-sonnet	dev/expressions/sonnet/sol-assignment-result-sonnet/	a	7	16097	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-assignment-result-sonnet	stays in build2	b	15	17056	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/codex-s2k01-final-trace-i4q42zko	dev/misc/codex/codex-s2k01-final-trace-i4q42zko/	a	6	1290	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/codex-s2k01-final-trace-i4q42zko	DECIDE (stays in build2 by default)	c	6	29959	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-call-argument-three-modes	dev/structural_call/codex/sol-call-argument-three-modes/	a	4	1048	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-call-argument-three-modes	stays in build2	b	108	14244951	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-call-argument-three-modes	DECIDE (stays in build2 by default)	c	25	284591	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/codex-s2k01-verify-otclk1pm	dev/s5_build/codex/codex-s2k01-verify-otclk1pm/	a	6	18992	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/codex-s2k01-verify-otclk1pm	stays in build2	b	12	10244	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/codex-s2k01-verify-otclk1pm	DECIDE (stays in build2 by default)	c	5	22818	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/codex-s1k04-verify-uqq1go01	dev/s5_build/codex/codex-s1k04-verify-uqq1go01/	a	6	12156	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/codex-s1k04-verify-uqq1go01	DECIDE (stays in build2 by default)	c	5	33146	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-structural-writes-haiku	dev/structural_call/haiku/sol-structural-writes-haiku/	a	3	5711	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-structural-writes-haiku	stays in build2	b	9	4376	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-structural-writes-haiku	DECIDE (stays in build2 by default)	c	1	887	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/codex-s1-caller-lookup-xd2f3unb	dev/structural_call/codex/codex-s1-caller-lookup-xd2f3unb/	a	5	890	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/codex-s1-caller-lookup-xd2f3unb	DECIDE (stays in build2 by default)	c	5	4694	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-expression-update-haiku	dev/expressions/haiku/sol-expression-update-haiku/	a	9	7995	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-expression-update-haiku	stays in build2	b	7	3579	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-call-segments-fixed-numeric	dev/structural_call/codex/sol-call-segments-fixed-numeric/	a	8	4782	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-call-segments-fixed-numeric	stays in build2	b	8	12156	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-call-segments-fixed-numeric	DECIDE (stays in build2 by default)	c	1	406	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-diag-20261129	dev/misc/sonnet/sonnet-diag-20261129/	a	5	5373764	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-diag-20261129	stays in build2	b	3	2828270	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-p0-selfbuild-haiku	dev/p0_grammar/haiku/sol-p0-selfbuild-haiku/	a	8	813976	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-compiled-signature-haiku	dev/structural_call/haiku/sol-compiled-signature-haiku/	a	4	29113	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-compiled-signature-haiku	stays in build2	b	6	2399	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-arrow-haiku	dev/misc/haiku/sol-arrow-haiku/	a	7	34792	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-arrow-haiku	stays in build2	b	1	22	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-arrow-haiku	DECIDE (stays in build2 by default)	c	1	1535	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-ptr	dev/misc/sonnet/sonnet-ptr/	a	7	775	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-ptr	stays in build2	b	2	3244	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sonnet-p12	dev/misc/sonnet/sonnet-p12/	a	7	2863147	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sol-typed-updates-haiku	dev/expressions/haiku/sol-typed-updates-haiku/	a	6	9012	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-typed-updates-haiku	DECIDE (stays in build2 by default)	c	1	1278	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-sys-lexical-sonnet	dev/structural_call/sonnet/sol-sys-lexical-sonnet/	a	6	893761	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-sys-lexical-sonnet	DECIDE (stays in build2 by default)	c	1	591	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-sys-compile-sonnet	dev/structural_call/sonnet/sol-sys-compile-sonnet/	a	6	1174393	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-sys-compile-sonnet	DECIDE (stays in build2 by default)	c	1	276	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-s3-20261129	dev/misc/sonnet/sonnet-s3-20261129/	a	2	96374	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-s3-20261129	stays in build2	b	6	2091344	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-typed-operand-paths-sonnet	dev/expressions/sonnet/sol-typed-operand-paths-sonnet/	a	5	876356	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-typed-operand-paths-sonnet	DECIDE (stays in build2 by default)	c	1	542	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-static-admission-sonnet	dev/structural_call/sonnet/sol-static-admission-sonnet/	a	5	906612	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-static-admission-sonnet	DECIDE (stays in build2 by default)	c	1	551	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-dense-literal-sonnet	dev/expressions/sonnet/sol-dense-literal-sonnet/	a	5	307937	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-dense-literal-sonnet	DECIDE (stays in build2 by default)	c	1	256	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/astra-explicit-refs-20261203-04	dev/misc/astra/astra-explicit-refs-20261203-04/	a	1	6387	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/astra-explicit-refs-20261203-04	DECIDE (stays in build2 by default)	c	6	10935606	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sonnet-traces-20261129	dev/misc/sonnet/sonnet-traces-20261129/	a	1	36	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/sonnet-traces-20261129	DECIDE (stays in build2 by default)	c	4	45081	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-joined-actual-review-sonnet	dev/structural_call/sonnet/sol-joined-actual-review-sonnet/	a	4	57046	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-joined-actual-review-sonnet	DECIDE (stays in build2 by default)	c	1	367	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-declaration-scope-sonnet	dev/structural_call/sonnet/sol-declaration-scope-sonnet/	a	4	874602	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-declaration-scope-sonnet	DECIDE (stays in build2 by default)	c	1	531	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-compiled-carry-haiku	dev/structural_call/haiku/sol-compiled-carry-haiku/	a	5	8516	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-sys-operand-haiku	dev/structural_call/haiku/sol-sys-operand-haiku/	a	4	8298	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/sol-p0-goldens-RrnVHcxk	stays in build2	b	8	3494	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-p0-goldens-RrnVHcxk	DECIDE (stays in build2 by default)	c	6	334059	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-declaration-native-sonnet	dev/structural_call/sonnet/sol-declaration-native-sonnet/	a	4	305594	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-assignment-plan-haiku	dev/expressions/haiku/sol-assignment-plan-haiku/	a	4	6154	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/p12-baseline-355ez89v	dev/misc/DECIDE/p12-baseline-355ez89v/	a	4	542	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/p12-baseline-355ez89v	stays in build2	b	8	2200	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/p12-baseline-355ez89v	DECIDE (stays in build2 by default)	c	1	2491	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-compiled-carry-sonnet	dev/structural_call/sonnet/sol-compiled-carry-sonnet/	a	2	5761	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-compiled-carry-sonnet	DECIDE (stays in build2 by default)	c	1	1629	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-compiled-args-haiku	dev/structural_call/haiku/sol-compiled-args-haiku/	a	2	3694	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=haiku
+build2_agent_folder	build2/opus-s3	stays in build2	b	2270	47911675	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/opus-s3	DECIDE (stays in build2 by default)	c	4	26000	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/codex-s2-null-parent-actual-lmqe93un	dev/structural_call/codex/codex-s2-null-parent-actual-lmqe93un/	a	2	612	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+build2_agent_folder	build2/codex-s2-null-parent-actual-lmqe93un	stays in build2	b	3	1953	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-scope-existing-l1-recheck	stays in build2	b	11	71376	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-docmerge-20261129	DECIDE (stays in build2 by default)	c	4	249730	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-compiled-compound-sonnet	dev/structural_call/sonnet/sol-compiled-compound-sonnet/	a	1	12818	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-compiled-args-sonnet	dev/structural_call/sonnet/sol-compiled-args-sonnet/	a	1	8981	authored files of this folder (extension rule; no run/copy segment); agent conflict: prefix=codex suffix=sonnet
+build2_agent_folder	build2/sol-comma-check-sol-comma-20261203-185208	stays in build2	b	8	21336	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-comma-check-sol-comma-20261203-185208	DECIDE (stays in build2 by default)	c	1	338	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-call-segments-fixed	stays in build2	b	2	1470	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-call-segments-fixed	DECIDE (stays in build2 by default)	c	1	81	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/sol-call-segments-baseline	stays in build2	b	2	1618	run/copy/generated files (segments stage-, tree*, logs, runs, identical-to-tracked, .o/.exe...)
+build2_agent_folder	build2/sol-call-segments-baseline	DECIDE (stays in build2 by default)	c	1	84	other extensions (.tsv .txt .json .js .c ...); decide per file type
+build2_agent_folder	build2/helper-28nov2-audit-20261128	dev/misc/helper/helper-28nov2-audit-20261128/	a	1	12511	authored files of this folder (extension rule; no run/copy segment); agent from folder suffix/prefix
+copy_run_folder	build2/sonnet-ports-20261129	stays in build2 (no move)	copy	376743	0	sample n=200: same_as_HEAD=95, lost-type=4 (est. 8005 of 400264 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/helper-ports-20261129	stays in build2 (no move)	copy	313409	0	sample n=200: same_as_HEAD=24, lost-type=16 (est. 27416 of 342698 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/codex_fix250generationchain01	stays in build2 (no move)	copy	186770	0	sample n=200: same_as_HEAD=132, lost-type=0 (est. 0 of 180016 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/opus-followup-20261203	stays in build2 (no move)	copy	103729	0	sample n=200: same_as_HEAD=119, lost-type=2 (est. 945 of 94515 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/haiku-ports-20261129	stays in build2 (no move)	copy	39794	0	sample n=200: same_as_HEAD=65, lost-type=3 (est. 751 of 50071 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/opus-docreview-20261126	stays in build2 (no move)	copy	7074	0	sample n=200: same_as_HEAD=43, lost-type=1 (est. 42 of 8462 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/opus-followup-20261202	stays in build2 (no move)	copy	6837	0	sample n=200: same_as_HEAD=0, lost-type=6 (est. 145 of 4846 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/opus-pf-dry	stays in build2 (no move)	copy	2531	0	sample n=200: same_as_HEAD=158, lost-type=30 (est. 380 of 2531 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/haiku-pf-novalue-dry	stays in build2 (no move)	copy	2531	0	sample n=200: same_as_HEAD=162, lost-type=31 (est. 392 of 2531 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/haiku-pf-dry	stays in build2 (no move)	copy	2531	0	sample n=200: same_as_HEAD=146, lost-type=47 (est. 595 of 2531 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/docs-unified-20261203-codex	stays in build2 (no move)	copy	2351	0	sample n=200: same_as_HEAD=142, lost-type=1 (est. 13 of 2697 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/astra-doc-review-20261126	stays in build2 (no move)	copy	2262	0	sample n=200: same_as_HEAD=10, lost-type=0 (est. 0 of 2625 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/application-script-sandbox	stays in build2 (no move)	copy	978	0	sample n=200: same_as_HEAD=0, lost-type=0 (est. 0 of 1086 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/sol-integration-preflight-djRJAE1t	stays in build2 (no move)	copy	394	0	sample n=200: same_as_HEAD=100, lost-type=0 (est. 0 of 293 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/sol-published-scope-TJScd7	stays in build2 (no move)	copy	360	0	sample n=200: same_as_HEAD=117, lost-type=0 (est. 0 of 260 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc	stays in build2 (no move)	copy	242	0	sample n=192: same_as_HEAD=149, lost-type=0 (est. 0 of 192 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/scope-replay-r9l7CY	stays in build2 (no move)	copy	157	0	sample n=107: same_as_HEAD=0, lost-type=10 (est. 10 of 107 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/scope-replay-ouZ1QI	stays in build2 (no move)	copy	157	0	sample n=107: same_as_HEAD=0, lost-type=10 (est. 10 of 107 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/scope-replay-VqXhzx	stays in build2 (no move)	copy	157	0	sample n=107: same_as_HEAD=0, lost-type=10 (est. 10 of 107 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/sol-published-admission-L3HWMO	stays in build2 (no move)	copy	156	0	sample n=106: same_as_HEAD=0, lost-type=0 (est. 0 of 106 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/scope-replay-pU9OQm	stays in build2 (no move)	copy	156	0	sample n=106: same_as_HEAD=0, lost-type=10 (est. 10 of 106 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/sol-published-model-head-rfgpDJ	stays in build2 (no move)	copy	153	0	sample n=103: same_as_HEAD=0, lost-type=0 (est. 0 of 103 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/opus-2912-replay-wYLYth	stays in build2 (no move)	copy	151	0	sample n=103: same_as_HEAD=0, lost-type=9 (est. 9 of 103 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/opus-2912-replay-AaI839	stays in build2 (no move)	copy	151	0	sample n=103: same_as_HEAD=0, lost-type=9 (est. 9 of 103 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/sol-ternary-builder-sonnet	stays in build2 (no move)	copy	96	0	sample n=95: same_as_HEAD=0, lost-type=1 (est. 1 of 95 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/static-check-build	stays in build2 (no move)	copy	76	0	sample n=76: same_as_HEAD=0, lost-type=0 (est. 0 of 76 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/reg-slices-build2	stays in build2 (no move)	copy	76	0	sample n=76: same_as_HEAD=0, lost-type=0 (est. 0 of 76 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/reg-slices-build	stays in build2 (no move)	copy	76	0	sample n=76: same_as_HEAD=0, lost-type=0 (est. 0 of 76 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/p0-oracle-build	stays in build2 (no move)	copy	76	0	sample n=76: same_as_HEAD=0, lost-type=0 (est. 0 of 76 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/check-lmx-build	stays in build2 (no move)	copy	76	0	sample n=76: same_as_HEAD=0, lost-type=0 (est. 0 of 76 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/check-coverage-build	stays in build2 (no move)	copy	76	0	sample n=76: same_as_HEAD=0, lost-type=0 (est. 0 of 76 text files) — see copy-verdicts.tsv
+copy_run_folder	build2/opus-pw	stays in build2 (no move)	copy	29	0	sample n=200: same_as_HEAD=0, lost-type=0 (est. 0 of 4407 text files) — see copy-verdicts.tsv
+build2_unclear	build2/test_migration	stays in build2 (no move)	b	0	0	check-*/ run outputs (81 check.tsv, ~6800 logs, run*/ dirs); 3 txt (crlf-tracked.txt, eol-bad.txt, forward-sibling.txt) are DECIDE
+build2_unclear	build2/p12-baseline-355ez89v	dev/pointer_forms/DECIDE-AGENT/p12-baseline-355ez89v/	a	4	0	4 authored probes (.lm3: flat/matrix length and formal); .stdout/.stderr stay in build2 (9 files)
+build2_loose_files	build2/sol-native-aot-haiku.md	DECIDE (haiku note; no matching topic folder)	a	1	7537	authored note written by haiku (guess: move to dev/<topic>/haiku)
+build2_loose_files	build2/sol-scope-haiku-compile.md	DECIDE (haiku note; no matching topic folder)	a	1	11286	authored note written by haiku (guess: move to dev/<topic>/haiku)
+build2_loose_files	build2/haiku-pf-novalue-lines.tsv	stays in build2 (no move)	c	1	7010142	tsv line list (generated or hand-made; decide)
+build2_loose_files	build2/haiku-pf-lines.tsv	stays in build2 (no move)	c	1	7004005	tsv line list (generated or hand-made; decide)
+build2_loose_files	build2/opus-pf-lines.tsv	stays in build2 (no move)	c	1	7004005	tsv line list (generated or hand-made; decide)

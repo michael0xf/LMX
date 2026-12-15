@@ -1,0 +1,25 @@
+# Значение места передано явным фактическим аргументом — передача разрешена: seen 5.
+# Норма: книга, лексическая привязка и явное чтение (наблюдение B13); снятая обёртка private удалена
+# (правила 13 и 20), имя и комментарий приведены к лексической привязке и явному чтению (правило 20).
+@: Observed (int: seen 0)
+@: CalleeArea (
+    int: v
+    return: int
+    callee(
+        return: v
+    )
+)
+@: FArea (
+    return: int
+    f(
+        int: x 5
+        return: CalleeArea\callee(x)
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f()
+    )
+)
+MainArea\main()

@@ -1,0 +1,85 @@
+include: "<stdio.h>"
+
+DraftChecks:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(512U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            Arena\arena\release(arena)
+            return: 2
+        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        if: length(arena\root) != sizeof(KernelRootFields) / sizeof(@) || Types\arena_to_ref_KernelArena\canonical(arena) != arena
+            return: 5
+        if: (roots\owner)@ != 0 || (roots\thread)@ != 0 || (roots\opened)@ != 0
+            return: 6
+        if: Records\value\type_of((cast: (@byte) roots\canonical)) != roots\pointer
+            return: 7
+        int_type :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+        expected :int 81
+        value :@int (cast: (@int) Records\arena_description_source\write(arena int_type @expected))
+        if: value = 0 || value@ != 81 || Records\value\type_of((cast: (@byte) value)) != int_type
+            return: 3
+        @KernelLmx:
+            a := Names\arena_bytes_count\intern(arena "alpha" 5U)
+            b := Names\arena_bytes_count\intern(arena "alpha" 5U)
+        if: a = 0 || a != b || length(a) != 5U || parent(a) != arena\root
+            return: 4
+        if: DraftChecks\arena_namespace\check(arena roots\types) != 0
+            Arena\arena\release(arena)
+            return: 8
+        Platform\text\line("kernel base: PASS")
+        Arena\arena\release(arena)
+        return: 0
+    ---
+    arena_namespace:
+        arena :@KernelArena
+        namespace :@KernelLmx
+        return: int
+        check:
+            if: DraftChecks\arena_namespace_names_offsets\alias(arena namespace "uchar" "byte" 4U 29U) != 0
+                return: 1
+            if: DraftChecks\arena_namespace_names_offsets\alias(arena namespace "schar" "sbyte" 3U 30U) != 0
+                return: 1
+            if: DraftChecks\arena_namespace_names_offsets\alias(arena namespace "ptrdiff_t" "ssize_t" 17U 31U) != 0
+                return: 1
+            child :@KernelArena Arena\chunk_size\create(512U)
+            if: child = 0
+                return: 1
+            failed :int Types\arena_canonical\start(child arena)
+            if: failed = 0
+                own :@KernelLmx Names\arena_bytes_count\intern(child "byte" 4U)
+                canonical :@KernelLmx Names\arena_bytes_count\intern(arena "byte" 4U)
+                type :@KernelLmx Types\system_types_offset\description(namespace 4U)
+                pointer_name :@KernelLmx Names\arena_bytes_count\intern(child "@byte" 5U)
+                if: own = 0 || canonical = 0 || own = canonical || pointer_name = 0
+                    failed := 1
+                else:
+                    if: Types\arena_spelling\system(child canonical) != type || Types\arena_spelling\system(child own) != type
+                        failed := 1
+                    if: Types\arena_bytes_description\get(child (cast: (@char) own\storage) length(own)) != type
+                        failed := 1
+                    if: Builder\arena_word\base(child own) != type || Builder\arena_word\base(child pointer_name) != Types\arena_item\pointer(child type)
+                        failed := 1
+                    if: Types\arena_spelling\system(child namespace) != 0
+                        failed := 1
+            Arena\arena\release(child)
+            return: failed
+    ---
+    arena_namespace_names_offsets:
+        arena :@KernelArena
+        namespace :@KernelLmx
+        @char: primary alternate
+        size_t: primary_offset alias_offset
+        return: int
+        alias:
+            first :@@ Types\arena_spelled\slot(arena primary)
+            second :@@ Types\arena_spelled\slot(arena alternate)
+            if: first = 0 || second = 0 || first = second || first@ = 0 || first@ != second@
+                return: 1
+            descriptor :@KernelLmx (cast: (@KernelLmx) first@)
+            if: Types\system_types_offset\description(namespace primary_offset) != descriptor || Types\system_types_offset\description(namespace alias_offset) != descriptor
+                return: 1
+            spelling :@KernelLmx Names\arena_bytes_count\intern(arena primary Memory\text\measure(primary))
+            return: spelling = 0 || Types\arena_type_to_ref_lmx\system_name(arena descriptor) != spelling

@@ -1,0 +1,12 @@
+math:
+    case:
+        double:
+            x :double
+            return: double
+            sqrt:
+                return: c.sqrt(x)
+        float:
+            x :float
+            return: float
+            sqrt:
+                return: c.sqrtf(x)

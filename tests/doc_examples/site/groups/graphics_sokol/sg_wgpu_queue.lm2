@@ -1,0 +1,2 @@
+const: address :@ image\gpu\sokol\sg_wgpu_queue()
+hasAddress :int (address != 0)

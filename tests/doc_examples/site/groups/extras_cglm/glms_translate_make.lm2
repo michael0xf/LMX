@@ -1,0 +1,5 @@
+ReadGlmsTranslateMake:
+    v :math\linear\cglm\vec3s
+    return: math\linear\cglm\mat4s
+    run:
+        return: math\linear\cglm\glms_translate_make(v)

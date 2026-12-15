@@ -1,0 +1,2 @@
+determinant :float math\linear\cglm\mat4_det(transform)
+singular :int (determinant = 0.0)

@@ -1,0 +1,12 @@
+# u8_from_c_uint8_write: a u8 place receives the value 1 of c.uint8_t.
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    u8: v 0
+)
+c.uint8_t: y 1
+S\v := y
+int: a 41
+if: S\v = 1
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

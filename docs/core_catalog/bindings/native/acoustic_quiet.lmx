@@ -1,0 +1,1209 @@
+C99Native_acoustic_quiet:
+    component :[]char "acoustic:quiet"
+    Types:
+        lmx_acoustic_quiet_float_complex_d9cda165d8:
+            source :[]char "float complex *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_char_d044f57fea:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e:
+            source :[]char "const decoder_options *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_demodulator_95ab3fea88:
+            source :[]char "const demodulator *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_demodulator_options_7040995030:
+            source :[]char "const demodulator_options *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a:
+            source :[]char "const encoder_options *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_float_complex_4b3e84d33a:
+            source :[]char "const float complex *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae:
+            source :[]char "const modulator *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_modulator_options_60667fe389:
+            source :[]char "const modulator_options *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_ofdm_options_37ee9958f0:
+            source :[]char "const ofdm_options *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_quiet_decoder_9e86214692:
+            source :[]char "const quiet_decoder *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_quiet_decoder_frame_stats_5ddb0325c9:
+            source :[]char "const quiet_decoder_frame_stats *"
+            role :[]char "result"
+        lmx_acoustic_quiet_readonly_quiet_decoder_options_6e0043b654:
+            source :[]char "const quiet_decoder_options *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a:
+            source :[]char "const quiet_encoder *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_quiet_encoder_options_0fd2d46adb:
+            source :[]char "const quiet_encoder_options *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_quiet_sample_t_2fa9d0cbc3:
+            source :[]char "const quiet_sample_t *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_ring_19a8838d1d:
+            source :[]char "const ring *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_sample_t_17e818e938:
+            source :[]char "const sample_t *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_readonly_void_70226c5b75:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_acoustic_quiet_unsigned_char_7ca38e559e:
+            source :[]char "unsigned char *"
+            role :[]char "result"
+        lmx_acoustic_quiet_unsigned_char_f4a82e5a1c:
+            source :[]char "unsigned char *"
+            role :[]char "parameter"
+    Entries:
+        capi_9a2d321a9ed965e3:
+            symbol :[]char "constrained_write"
+            header :[]char "quiet/common.h"
+            signature :[]char "size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , size_t dest_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/common.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 39
+            Conditions:
+                item0 :[]char "ifndef QUIET_COMMON_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_ad517e877569b058:
+            symbol :[]char "decoder_max_len"
+            header :[]char "quiet/decoder.h"
+            signature :[]char "static size_t decoder_max_len ( decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/decoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 62
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_52fa8c626a83b4a8:
+            symbol :[]char "decoder_modem_create"
+            header :[]char "quiet/decoder.h"
+            signature :[]char "static void decoder_modem_create ( const decoder_options * opt , decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/decoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 61
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_b20186b8f100856a:
+            symbol :[]char "decoder_ofdm_create"
+            header :[]char "quiet/decoder.h"
+            signature :[]char "static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/decoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 60
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_8389ebb082ab214c:
+            symbol :[]char "decoder_on_decode"
+            header :[]char "quiet/decoder.h"
+            signature :[]char "static int decoder_on_decode ( unsigned char * header , int header_valid , unsigned char * payload , unsigned int payload_len , int payload_valid , framesyncstats_s stats , void * dvoid )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/decoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 57
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_unsigned_char_f4a82e5a1c"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_fd889c1c40dec4e1:
+            symbol :[]char "demodulator_create"
+            header :[]char "quiet/demodulator.h"
+            signature :[]char "demodulator * demodulator_create ( const demodulator_options * opt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/demodulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "demodulator *"
+            line :size_t 5
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_demodulator_options_7040995030"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_3c31c1e8402d1976:
+            symbol :[]char "demodulator_destroy"
+            header :[]char "quiet/demodulator.h"
+            signature :[]char "void demodulator_destroy ( demodulator * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/demodulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 9
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_3c19bf963eba24b6:
+            symbol :[]char "demodulator_flush"
+            header :[]char "quiet/demodulator.h"
+            signature :[]char "size_t demodulator_flush ( demodulator * d , float complex * symbols )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/demodulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 8
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_float_complex_d9cda165d8"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_dacde40c894fc75f:
+            symbol :[]char "demodulator_flush_symbol_len"
+            header :[]char "quiet/demodulator.h"
+            signature :[]char "size_t demodulator_flush_symbol_len ( const demodulator * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/demodulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 10
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_demodulator_95ab3fea88"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_9eef1bfd920a1ec3:
+            symbol :[]char "demodulator_recv"
+            header :[]char "quiet/demodulator.h"
+            signature :[]char "size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sample_len , float complex * symbols )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/demodulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 6
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_sample_t_17e818e938"
+                item1 :[]char "lmx_acoustic_quiet_float_complex_d9cda165d8"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_315b95c4a19a7db9:
+            symbol :[]char "encoder_fillsymbols"
+            header :[]char "quiet/encoder.h"
+            signature :[]char "static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/encoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 56
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_c67cceae77bb1d7a:
+            symbol :[]char "encoder_is_assembled"
+            header :[]char "quiet/encoder.h"
+            signature :[]char "static int encoder_is_assembled ( encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/encoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 55
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_4e27ed8befbe9208:
+            symbol :[]char "encoder_modem_create"
+            header :[]char "quiet/encoder.h"
+            signature :[]char "static void encoder_modem_create ( const encoder_options * opt , encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/encoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 54
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_d1ba5239c587908a:
+            symbol :[]char "encoder_ofdm_create"
+            header :[]char "quiet/encoder.h"
+            signature :[]char "static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/encoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 53
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_7048fe1bb98890e1:
+            symbol :[]char "modulator_create"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "modulator * modulator_create ( const modulator_options * opt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "modulator *"
+            line :size_t 3
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_modulator_options_60667fe389"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_1ff71332100634c9:
+            symbol :[]char "modulator_destroy"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "void modulator_destroy ( modulator * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 14
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_45da342ff200580f:
+            symbol :[]char "modulator_emit"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "size_t modulator_emit ( modulator * m , const float complex * symbols , size_t symbol_len , sample_t * samples )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 9
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_float_complex_4b3e84d33a"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_18ca618c9d3453c1:
+            symbol :[]char "modulator_flush"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "size_t modulator_flush ( modulator * m , sample_t * samples )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 12
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_9c69919fed5f4ddd:
+            symbol :[]char "modulator_flush_sample_len"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "size_t modulator_flush_sample_len ( modulator * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 11
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_0785965b2c132645:
+            symbol :[]char "modulator_reset"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "void modulator_reset ( modulator * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 13
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_c31771ff710cb99b:
+            symbol :[]char "modulator_sample_len"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "size_t modulator_sample_len ( const modulator * m , size_t symbol_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 4
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_22afed423bac5b92:
+            symbol :[]char "modulator_symbol_len"
+            header :[]char "quiet/modulator.h"
+            signature :[]char "size_t modulator_symbol_len ( const modulator * m , size_t sample_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 5
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_f4085ccd11cfc023:
+            symbol :[]char "ofdm_subcarriers_create"
+            header :[]char "quiet/common.h"
+            signature :[]char "unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/common.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char *"
+            line :size_t 38
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_ofdm_options_37ee9958f0"
+                item1 :[]char "lmx_acoustic_quiet_unsigned_char_7ca38e559e"
+            Conditions:
+                item0 :[]char "ifndef QUIET_COMMON_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_bdecd1db82e8fb92:
+            symbol :[]char "quiet_decoder_checksum_fails"
+            header :[]char "quiet.h"
+            signature :[]char "unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned int"
+            line :size_t 1083
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_quiet_decoder_9e86214692"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_fe5577b0148ecc62:
+            symbol :[]char "quiet_decoder_close"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_close ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1072
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_c6f5cf553f50c19e:
+            symbol :[]char "quiet_decoder_consume"
+            header :[]char "quiet.h"
+            signature :[]char "ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * samplebuf , size_t sample_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 1025
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_quiet_sample_t_2fa9d0cbc3"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_db2a165a7edcd4a0:
+            symbol :[]char "quiet_decoder_consume_stats"
+            header :[]char "quiet.h"
+            signature :[]char "const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * d , size_t * num_frames )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const quiet_decoder_frame_stats *"
+            line :size_t 1106
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_quiet_decoder_frame_stats_5ddb0325c9"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_ba4d7f20467a9a84:
+            symbol :[]char "quiet_decoder_create"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float sample_rate )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_decoder *"
+            line :size_t 937
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_quiet_decoder_options_6e0043b654"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_f1c752e91ae89f36:
+            symbol :[]char "quiet_decoder_destroy"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_destroy ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1145
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_c980e43f2e54ca8b:
+            symbol :[]char "quiet_decoder_disable_stats"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_disable_stats ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1131
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_6fab40cb7b8d23ca:
+            symbol :[]char "quiet_decoder_enable_stats"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_enable_stats ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1122
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_cc7c34e4bb9b11a3:
+            symbol :[]char "quiet_decoder_flush"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_flush ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1058
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_e38f27c7853fe360:
+            symbol :[]char "quiet_decoder_frame_in_progress"
+            header :[]char "quiet.h"
+            signature :[]char "bool quiet_decoder_frame_in_progress ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 1045
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_116906d8215329f8:
+            symbol :[]char "quiet_decoder_profile_file"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * profilename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_decoder_options *"
+            line :size_t 578
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_fce922f326d371fb:
+            symbol :[]char "quiet_decoder_profile_filename"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , const char * profilename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_decoder_options *"
+            line :size_t 594
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_cb9d5f4e8999fd09:
+            symbol :[]char "quiet_decoder_profile_str"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const char * profilename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_decoder_options *"
+            line :size_t 608
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_25304eb5bd013e0e:
+            symbol :[]char "quiet_decoder_recv"
+            header :[]char "quiet.h"
+            signature :[]char "ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 974
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_209876bbc360b3d2:
+            symbol :[]char "quiet_decoder_recv_stats"
+            header :[]char "quiet.h"
+            signature :[]char "const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const quiet_decoder_frame_stats *"
+            line :size_t 1108
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_quiet_decoder_frame_stats_5ddb0325c9"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_a069770c8eb9942b:
+            symbol :[]char "quiet_decoder_set_blocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 994
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_cc0dd1c4e0d9d505:
+            symbol :[]char "quiet_decoder_set_nonblocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_set_nonblocking ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1006
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_0ba3cb5deca45c8a:
+            symbol :[]char "quiet_decoder_set_stats_blocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long nano )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1133
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_c7b5de3b0577df43:
+            symbol :[]char "quiet_decoder_set_stats_nonblocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1135
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_bf1513a5b19bd7f6:
+            symbol :[]char "quiet_encoder_clamp_frame_len"
+            header :[]char "quiet.h"
+            signature :[]char "size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 842
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_04c6aa9866c0aebf:
+            symbol :[]char "quiet_encoder_close"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_encoder_close ( quiet_encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 905
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_0cf4aaedea334428:
+            symbol :[]char "quiet_encoder_create"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float sample_rate )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_encoder *"
+            line :size_t 720
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_quiet_encoder_options_0fd2d46adb"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_fd0caecb7e4273ca:
+            symbol :[]char "quiet_encoder_destroy"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_encoder_destroy ( quiet_encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 915
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_9cccdb2085f8c4f3:
+            symbol :[]char "quiet_encoder_emit"
+            header :[]char "quiet.h"
+            signature :[]char "ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , size_t samplebuf_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 893
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_c3ffab0581b752ae:
+            symbol :[]char "quiet_encoder_get_frame_len"
+            header :[]char "quiet.h"
+            signature :[]char "size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 851
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_96c829dc57bc8c24:
+            symbol :[]char "quiet_encoder_profile_file"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * profilename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_encoder_options *"
+            line :size_t 622
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_7b5d017764978fc6:
+            symbol :[]char "quiet_encoder_profile_filename"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , const char * profilename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_encoder_options *"
+            line :size_t 638
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_024e421095b591bb:
+            symbol :[]char "quiet_encoder_profile_str"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const char * profilename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_encoder_options *"
+            line :size_t 652
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_0e21f3df7db26238:
+            symbol :[]char "quiet_encoder_sample_len"
+            header :[]char "quiet/encoder.h"
+            signature :[]char "static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/encoder.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 57
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_f89c64e4ade5c11f:
+            symbol :[]char "quiet_encoder_send"
+            header :[]char "quiet.h"
+            signature :[]char "ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 754
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_void_70226c5b75"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_d0957d499448584d:
+            symbol :[]char "quiet_encoder_set_blocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 774
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_92bd1a36c7925ba7:
+            symbol :[]char "quiet_encoder_set_emit_blocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nano )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_unimplemented"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 809
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+            Requirements:
+                item0 :[]char "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_f012e4e3e11e5ee1:
+            symbol :[]char "quiet_encoder_set_emit_nonblocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_unimplemented"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 820
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+            Requirements:
+                item0 :[]char "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_8810d6f56293753f:
+            symbol :[]char "quiet_encoder_set_nonblocking"
+            header :[]char "quiet.h"
+            signature :[]char "void quiet_encoder_set_nonblocking ( quiet_encoder * e )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 786
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_f56657d99d0acccc:
+            symbol :[]char "quiet_get_last_error"
+            header :[]char "quiet.h"
+            signature :[]char "quiet_error quiet_get_last_error ( )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quiet_error"
+            line :size_t 39
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+            Requirements:
+                item0 :[]char "C99 f() does not establish the argument contract"
+        capi_46a44a880fe38e18:
+            symbol :[]char "quiet_profile_keys_file"
+            header :[]char "quiet.h"
+            signature :[]char "char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char * *"
+            line :size_t 668
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_8a4f9dcad6189c63:
+            symbol :[]char "quiet_profile_keys_filename"
+            header :[]char "quiet.h"
+            signature :[]char "char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char * *"
+            line :size_t 684
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_69f4f83cb92fc607:
+            symbol :[]char "quiet_profile_keys_str"
+            header :[]char "quiet.h"
+            signature :[]char "char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char * *"
+            line :size_t 699
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_char_d044f57fea"
+            Conditions:
+                item0 :[]char "ifndef QUIET_H"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_d204261396b003a6:
+            symbol :[]char "quiet_set_last_error"
+            header :[]char "quiet/error.h"
+            signature :[]char "void quiet_set_last_error ( quiet_error err )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/error.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 7
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_6a1831984dcd9879:
+            symbol :[]char "ring_advance_reader"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_advance_reader ( ring * r , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 22
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_3fc302e92b57ec10:
+            symbol :[]char "ring_calculate_advance"
+            header :[]char "quiet/ring.h"
+            signature :[]char "uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t *"
+            line :size_t 17
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_ring_19a8838d1d"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_d19f3a99be573f06:
+            symbol :[]char "ring_calculate_distance"
+            header :[]char "quiet/ring.h"
+            signature :[]char "size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const uint8_t * dst )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 16
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_ring_19a8838d1d"
+                item1 :[]char "lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_82672a658ef653fe:
+            symbol :[]char "ring_close"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_close ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 20
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_4b09f9d6e2f37df2:
+            symbol :[]char "ring_create"
+            header :[]char "quiet/ring.h"
+            signature :[]char "ring * ring_create ( size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ring *"
+            line :size_t 14
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_7b4316fe0baabaf9:
+            symbol :[]char "ring_destroy"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_destroy ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 15
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_3cd48b2be2d8226b:
+            symbol :[]char "ring_is_closed"
+            header :[]char "quiet/ring.h"
+            signature :[]char "bool ring_is_closed ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 21
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_5ad96b39223401c1:
+            symbol :[]char "ring_read"
+            header :[]char "quiet/ring.h"
+            signature :[]char "ssize_t ring_read ( ring * r , void * dst , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 19
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_8ba6a8b3130faf4f:
+            symbol :[]char "ring_reader_lock"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_reader_lock ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 37
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_e2d472afd3dc9949:
+            symbol :[]char "ring_reader_unlock"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_reader_unlock ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 38
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_c834c70651edaae6:
+            symbol :[]char "ring_set_reader_blocking"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_set_reader_blocking ( ring * r , time_t sec , long nano )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 29
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_aed6be02968ea959:
+            symbol :[]char "ring_set_reader_nonblocking"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_set_reader_nonblocking ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 30
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_bbfd7803707643d4:
+            symbol :[]char "ring_set_writer_blocking"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_set_writer_blocking ( ring * r , time_t sec , long nano )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 31
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_9723e856999ee46c:
+            symbol :[]char "ring_set_writer_nonblocking"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_set_writer_nonblocking ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 32
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_ce916305adad7817:
+            symbol :[]char "ring_write"
+            header :[]char "quiet/ring.h"
+            signature :[]char "ssize_t ring_write ( ring * r , const void * buf , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 18
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_void_70226c5b75"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_4d3da08581ea7e5a:
+            symbol :[]char "ring_write_partial"
+            header :[]char "quiet/ring.h"
+            signature :[]char "ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 25
+            Aliases:
+                item0 :[]char "lmx_acoustic_quiet_readonly_void_70226c5b75"
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_399beb87027a9a63:
+            symbol :[]char "ring_write_partial_commit"
+            header :[]char "quiet/ring.h"
+            signature :[]char "ssize_t ring_write_partial_commit ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 26
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_3389c9d9dc929d62:
+            symbol :[]char "ring_write_partial_init"
+            header :[]char "quiet/ring.h"
+            signature :[]char "ssize_t ring_write_partial_init ( ring * r , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 24
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_ac1e1fa6bd4b09d2:
+            symbol :[]char "ring_writer_lock"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_writer_lock ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 35
+            Targets:
+                item0 :[]char "LMX::quiet"
+        capi_24c942741dff2696:
+            symbol :[]char "ring_writer_unlock"
+            header :[]char "quiet/ring.h"
+            signature :[]char "void ring_writer_unlock ( ring * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 36
+            Targets:
+                item0 :[]char "LMX::quiet"

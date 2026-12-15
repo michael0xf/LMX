@@ -1,0 +1,45 @@
+include: "lmx_native/control_extra_pid.h"
+
+control:
+    pid:
+        PIDController:
+            lmxType :[]char "PIDController"
+            cType :[]char "PIDController"
+            cRole :[]char "any"
+            header :[]char "PID.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:pid"
+            target :[]char "LMX::pid"
+            source :[]char "third_party/lmx_c99_compact/vendor/pid/PID.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        case:
+            mixed_ref_PIDController_float_float:
+                pid_setpoint_measurement_to_float:
+                    pid :@PIDController
+                    float: setpoint measurement
+                    return: float
+                    # Arguments:
+                    #   pid (PIDController *): PID controller with proportional/integral/derivative gains, filter and sampling
+                    #   settings, limits and previous-error/integrator state.
+                    #   setpoint (float): Desired value of the controlled quantity used to form the control error.
+                    #   measurement (float): Current measured value of the controlled quantity, subtracted from the setpoint.
+                    # Usage and sources: help/control_extra_pid.md#method-capi_939f3e869425716a
+                    PIDController_Update:
+                        return: c.PIDController_Update(pid setpoint measurement)
+            ---
+            ref_PIDController:
+                pid_to_void:
+                    pid :@PIDController
+                    # Arguments:
+                    #   pid (PIDController *): PID controller with proportional/integral/derivative gains, filter and sampling
+                    #   settings, limits and previous-error/integrator state.
+                    # Usage and sources: help/control_extra_pid.md#method-capi_3b81ddd5a532c191
+                    PIDController_Init:
+                        c.PIDController_Init(pid)
+        ---
+        pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float :: control\pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
+        pid_ref_PIDController_pid_to_void :: control\pid\case\ref_PIDController\pid_to_void
+        PIDController_Init :@pid_ref_PIDController_pid_to_void @(control\pid\case\ref_PIDController\pid_to_void\PIDController_Init)
+        PIDController_Update :@pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float @(control\pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update)
+    PIDController_Init :@control\pid\pid_ref_PIDController_pid_to_void @(control\pid\case\ref_PIDController\pid_to_void\PIDController_Init)
+    PIDController_Update :@control\pid\pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float @(control\pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update)

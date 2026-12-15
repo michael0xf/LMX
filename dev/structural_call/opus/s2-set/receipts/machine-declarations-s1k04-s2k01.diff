@@ -1,0 +1,12 @@
+# opus, 2026-11-29: the machine declarations of lmx_graph_run (headers/l2src/lmx_graph_run.lm1.h), s1k04 -> s2k01,
+# with the generated parameter numbers and type tags normalized; 98 declarations on both.
+68c68
+< int lmx_graph_application_head(LmxGraph * g, Lmx * scope, char * head_name, void * head_expr, void ** out);
+---
+> int lmx_graph_application_head(LmxGraph * g, Lmx * scope, char * head_name, void * head_expr, void ** out, int * bound);
+71,72c71,72
+< int lmx_graph_eval_structural(LmxGraph * g, Lmx * scope, Lmx * given_code, Lmx * expression, int want_result, LmxWalkValue * out);
+< int lmx_graph_structural_diagnosis(LmxGraph * g, Lmx * scope, Lmx * code, Lmx * expression);
+---
+> int lmx_graph_eval_structural(LmxGraph * g, Lmx * scope, Lmx * given_code, Lmx * expression, int want_result, LmxWalkValue * out, int by_name);
+> int lmx_graph_structural_diagnosis(LmxGraph * g, Lmx * scope, Lmx * code, Lmx * expression, char * head_name, void * resolved);

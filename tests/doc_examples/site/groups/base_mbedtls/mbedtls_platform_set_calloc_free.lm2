@@ -1,0 +1,3 @@
+int:
+    observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+    matches := observed = expected

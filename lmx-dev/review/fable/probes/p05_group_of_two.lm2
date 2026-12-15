@@ -1,0 +1,7 @@
+# expect: 3
+# A group of two locals with initializers.
+Demo:
+    return: int
+    run:
+        int: a := 1, b := 2
+        return: a + b

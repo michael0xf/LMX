@@ -1,0 +1,2 @@
+observed :int32_t number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+matches :int (observed = expected)

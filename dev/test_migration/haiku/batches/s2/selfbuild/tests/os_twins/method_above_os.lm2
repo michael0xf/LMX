@@ -1,0 +1,30 @@
+# CODEX-AUTHOR-OS-COMMON-PIPELINE-20261023T013324Z: a method above the os block calls the selected branch's
+# method below it, as method_above_unit.lm2's method calls the unit's. early(3) = os_twice(3) + 1: 7 for win,
+# 8 for default.
+@: early_case (
+    int: v
+    return: int
+    early:
+        return: os_twice_case\os_twice(v) + 1
+    end: early
+)
+os:
+    win:
+        @: os_twice_case (
+            int: x
+            return: int
+            os_twice:
+                return: x + x
+            end: os_twice
+        )
+    default:
+        @: os_twice_case (
+            int: x
+            return: int
+            os_twice:
+                return: 2 * x + 1
+            end: os_twice
+        )
+end: os
+send: exit(exit_code: early_case\early(3); stdout: ""; stderr: "")
+return

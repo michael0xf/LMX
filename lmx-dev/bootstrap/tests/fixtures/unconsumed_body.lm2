@@ -1,0 +1,16 @@
+probe:
+    Seen:
+        calls :int 0
+        result :int 0
+    Unconsumed:
+        return: int
+        read:
+            value :int Later\make()
+            return: value
+    Later:
+        return: int
+        make:
+            probe\Seen\calls += 1
+            return: 17
+    run:
+        probe\Seen\result := 23

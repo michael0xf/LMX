@@ -1,0 +1,32 @@
+[coder] Reclassify reference_model_refused as an outdated witness; add the paired control of the requirement at the point of use (d3)
+
+Plan 29.3 recorded the row reference_model_refused (pin 1 1 4) as a kernel
+defect: the interpreter answers 5 instead of 4. The trace shows the refusal
+comes before the first statement of the body: lmx_graph_launch_value passes F
+as code and as body, so the sub Frame itself is executed (its data cell as an
+application with one actual; lmx_graph_call_data answers 5). That is the
+author's decision of 2026-11-16 for the former call(D s): the receiver executes
+the supplied Structure itself and selects no part inside it. The native and
+forced images of the old form build and stop at execution with exit 1, not 4,
+with no effect.
+
+The row is reclassified as an erroneous historical witness: its source, pin
+and expectation stay as history; the digit is not changed. The automatic
+selection of the code part is rejected (Sol and Astra); only the misleading
+comment of lmx_graph_launch_value is corrected. The runtime objects are byte
+for byte the same.
+
+The normative paired control without K2: the requirement written at the point
+of use. C is an ordinary Structure nested in D and launched as D\C(); its body
+writes the marker data\entered := 1, then `int: x tick()` (tick increments a
+counter and returns 7). requirement_at_use_ok (D declares int: x 0; pin 0 1 0):
+entered 1, tick 1, x 7. requirement_at_use_refused (D declares @: x 0; pin
+1 1 4): entered 1, tick 0 -- the kind check stands before the right side.
+Both pass in interp, native and forced; 20 neighbouring rows answer as in the
+wide check.
+
+inputs.sha256: one line, 1788 inputs (the kernel comment). Decisions of Sol:
+CODER-D3-TRACE-20261125-01-EXACT-C, CODER-D3-TRACE-20261125-01-ASTRA-ANSWER.
+Records: a witness, plan 29.3, checklist, current.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

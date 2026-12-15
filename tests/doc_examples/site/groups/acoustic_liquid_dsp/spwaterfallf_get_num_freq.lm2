@@ -1,0 +1,2 @@
+measured :uint audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
+atLeast16 :int (measured >= 16)

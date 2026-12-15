@@ -1,0 +1,17 @@
+# Slice 346: хвост формы не важен — i: f() отказывает (8) до вычисления хвоста: f не вызывается.
+# Правило 48: одна Observed; счётчик вызовов f — через Observed (правило 25).
+@: Observed (
+    int: calls 0
+    int: after 0
+)
+@: FArea (
+    return: int
+    f(
+        Observed\calls := Observed\calls + 1
+        return: 7
+    )
+)
+
+int: i 1
+i: FArea\f()
+Observed\after := FArea\f\data\calls

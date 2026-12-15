@@ -1,0 +1,10 @@
+# c2_detached_actual (Fable, 22.4 and section 25): C under independent: has parent 0, so its DATA are 0 and hold no
+# input x. The record C(x := 1) is refused by its form (answer 5) before C is entered: no exit 12.
+@: D (
+    independent:
+        C(send: exit(exit_code: 12; stdout: ""; stderr: ""))
+    end: independent
+    Run(C(x := 1))
+)
+D\Run()
+return

@@ -1,0 +1,66 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "../../examples/more_data_css_url.h"
+
+CssNative:
+    Parameters:
+        lmxType :[]char "Parameters"
+        cType :[]char "css_stylesheet_params"
+        cRole :[]char "any"
+        header :[]char "libcss/stylesheet.h"
+        binding :[]char "native_alias"
+        component :[]char "netsurf_extra:libcss"
+        target :[]char "LMX::css"
+        source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    UrlResolver:
+        lmxType :[]char "UrlResolver"
+        cType :[]char "css_url_resolution_fn"
+        cRole :[]char "any"
+        header :[]char "libcss/stylesheet.h"
+        binding :[]char "native_alias"
+        component :[]char "netsurf_extra:libcss"
+        target :[]char "LMX::css"
+        source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    ResolveUrlCallbackCall:
+        return: CssNative\UrlResolver
+        run:
+            return: c.more_data_css_url
+    ---
+    ResolveUrlCallbackCallSignature :: ResolveUrlCallbackCall
+    resolveUrlCallback :@ResolveUrlCallbackCallSignature @(ResolveUrlCallbackCall\run)
+    CSS_LEVEL_21Call:
+        return: int
+        run:
+            return: c.CSS_LEVEL_21
+    ---
+    CSS_LEVEL_21CallSignature :: CSS_LEVEL_21Call
+    CSS_LEVEL_21 :@CSS_LEVEL_21CallSignature @(CSS_LEVEL_21Call\run)
+    CSS_NEEDDATACall:
+        return: document\css\libcss\css_error
+        run:
+            return: c.CSS_NEEDDATA
+    ---
+    CSS_NEEDDATACallSignature :: CSS_NEEDDATACall
+    CSS_NEEDDATA :@CSS_NEEDDATACallSignature @(CSS_NEEDDATACall\run)
+    CSS_OKCall:
+        return: document\css\libcss\css_error
+        run:
+            return: c.CSS_OK
+    ---
+    CSS_OKCallSignature :: CSS_OKCall
+    CSS_OK :@CSS_OKCallSignature @(CSS_OKCall\run)
+    CSS_ORIGIN_AUTHORCall:
+        return: document\css\libcss\css_origin
+        run:
+            return: c.CSS_ORIGIN_AUTHOR
+    ---
+    CSS_ORIGIN_AUTHORCallSignature :: CSS_ORIGIN_AUTHORCall
+    CSS_ORIGIN_AUTHOR :@CSS_ORIGIN_AUTHORCallSignature @(CSS_ORIGIN_AUTHORCall\run)
+    CSS_STYLESHEET_PARAMS_VERSION_1Call:
+        return: int
+        run:
+            return: c.CSS_STYLESHEET_PARAMS_VERSION_1
+    ---
+    CSS_STYLESHEET_PARAMS_VERSION_1CallSignature :: CSS_STYLESHEET_PARAMS_VERSION_1Call
+    CSS_STYLESHEET_PARAMS_VERSION_1 :@CSS_STYLESHEET_PARAMS_VERSION_1CallSignature @(CSS_STYLESHEET_PARAMS_VERSION_1Call\run)

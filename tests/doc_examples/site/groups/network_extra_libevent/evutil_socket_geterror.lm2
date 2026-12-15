@@ -1,0 +1,3 @@
+int:
+    observed := net\event\libevent\evutil_socket_geterror(sock)
+    matches := observed = expected

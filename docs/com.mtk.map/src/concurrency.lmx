@@ -1,0 +1,271 @@
+# DRAFT. Java monitors are replaced by the normative Message single-writer
+# profile, not by unsynchronised shared access. Whole requests run on the owner.
+# Independent documents may run concurrently; one document never has two turns.
+# No locks, waits, callbacks or cross-arena Cursor reads occur in a commit.
+
+MapEditRequest:
+    baseRevision :int
+    begin :int
+    end :int
+    values :@
+
+MapEditReceipt:
+    documentId :int 0
+    revision :int 0
+    affected :int 0
+
+MapNoticeRange:
+    sequence :int 0
+    kind :int 0
+    begin :int 0
+    oldEnd :int 0
+    newEnd :int 0
+    itemId :int 0
+
+MapNotice:
+    subscriberId :int 0
+    documentId :int 0
+    beforeRevision :int 0
+    revision :int 0
+    origin :int 0
+    edits :@ 0
+
+MapNoticeAck:
+    subscriberId :int 0
+    revision :int 0
+
+MapSubscription:
+    id :int 0
+    target :@ 0
+    accepted :int 0
+    sent :int 0
+
+MapNoticeBuild:
+    change :@
+    subscriberId :int
+    return: @
+    build:
+        throws: copy(@MapThrows)
+        notice :@ (merge(@MapNotice, ()))
+        notice\subscriberId := subscriberId
+        notice\documentId := change\documentId
+        notice\beforeRevision := change\beforeRevision
+        notice\revision := change\revision
+        notice\origin := change\origin
+        notice\edits := MapVector\create()
+        i :int 0
+        while: i < MapVector\size(change\edits)
+            edit :@ MapVector\get(change\edits, i)
+            range :@ (merge(@MapNoticeRange, ()))
+            range\sequence := edit\sequence
+            range\kind := edit\kind
+            range\begin := edit\begin
+            range\oldEnd := edit\oldEnd
+            range\newEnd := edit\newEnd
+            range\itemId := edit\itemId
+            MapVector\push(notice\edits, range)
+            i += 1
+        return: notice
+
+MapOwnerPublish:
+    owner :@
+    return: @
+    publish:
+        throws: copy(@MapThrows)
+        if: owner\document\txDepth != 0 || owner\healthy = 0
+            throw: MapFailure("uncommitted owner state")
+        events :@ MapTree\takeChanges(owner\document)
+        i :int 0
+        while: i < MapVector\size(owner\subscribers)
+            subscriber :@ MapVector\get(owner\subscribers, i)
+            j :int 0
+            while: j < MapVector\size(events)
+                change :@ MapVector\get(events, j)
+                if: change\revision > subscriber\sent
+                    notice :@ MapNoticeBuild\build(change, subscriber\id)
+                    text :[]char sys.toLmx(notice)
+                    # This is a real asynchronous ordinary LMX call. The notice
+                    # contains IDs/ranges only; live payloads stay on the owner.
+                    post:
+                        ask:
+                            subscriber\target\changed(text := text)
+                        answer:
+                            owner\acknowledge
+                    ---
+                    subscriber\sent := change\revision
+                j += 1
+            i += 1
+        return: events
+
+MapOwnerApply:
+    owner :@
+    request :@
+    return: @
+    apply:
+        throws: copy(@MapThrows)
+        document :@ owner\document
+        if: owner\healthy = 0 || document\txDepth != 0
+            throw: MapFailure("owner recovery required")
+        if: request\baseRevision != document\revision
+            throw: MapFailure("stale edit revision")
+        if: request\begin < 0 || request\end < request\begin || request\end > MapTree\length(document)
+            throw: MapFailure("edit range")
+        values :@ MapStorage\admitValues(document, request\values)
+        MapSize\sum(MapTree\length(document) - (request\end - request\begin), MapVector\size(values), document\scope\limit)
+        receipt :@ (merge(@MapEditReceipt, ()))
+        # Failure after mutation is NOT rollback. A failed owner remains marked
+        # unhealthy and retains its pending/event state for explicit recovery.
+        owner\healthy := 0
+        MapTree\begin(document, 1)
+        MapTree\erase(document, request\begin, request\end)
+        MapTag\normalize(document)
+        i :int 0
+        while: i < MapVector\size(values)
+            MapTree\insert(document, request\begin + i, MapVector\get(values, i))
+            i += 1
+        MapTree\commit(document)
+        receipt\documentId := document\id
+        receipt\revision := document\revision
+        receipt\affected := i
+        owner\healthy := 1
+        MapOwnerPublish\publish(owner)
+        return: receipt
+
+MapOwnerSubscribe:
+    owner :@
+    target :@
+    since :int
+    return: @
+    subscribe:
+        throws: copy(@MapThrows)
+        if: since < 0 || since > owner\document\revision
+            throw: MapFailure("subscription revision")
+        events :@ MapTree\takeChanges(owner\document)
+        earliest :int owner\document\revision
+        if: MapVector\size(events) > 0
+            earliest := events[0]\beforeRevision
+        if: since < earliest
+            throw: MapFailure("subscription needs a new snapshot baseline")
+        subscriber :@ (merge(@MapSubscription, ()))
+        subscriber\id := MapTree\allocateId(owner\document)
+        subscriber\target := target
+        subscriber\accepted := since
+        subscriber\sent := since
+        MapVector\push(owner\subscribers, subscriber)
+        return: subscriber
+
+MapOwnerAcknowledge:
+    owner :@
+    receipt :@
+    return: @
+    acknowledge:
+        throws: copy(@MapThrows)
+        i :int 0
+        accepted :int owner\document\revision
+        known :int 0
+        while: i < MapVector\size(owner\subscribers)
+            subscriber :@ MapVector\get(owner\subscribers, i)
+            if: subscriber\id = receipt\subscriberId
+                if: receipt\revision > subscriber\sent || receipt\revision < 0
+                    throw: MapFailure("invalid subscriber acknowledgement")
+                if: receipt\revision > subscriber\accepted
+                    subscriber\accepted := receipt\revision
+                known := 1
+            if: subscriber\accepted < accepted
+                accepted := subscriber\accepted
+            i += 1
+        if: known = 0
+            throw: MapFailure("unknown subscriber")
+        MapTree\acknowledge(owner\document, accepted)
+        return: receipt
+
+MapOwnerReplay:
+    owner :@
+    subscriberId :int
+    return: @
+    replay:
+        throws: copy(@MapThrows)
+        i :int 0
+        while: i < MapVector\size(owner\subscribers)
+            subscriber :@ MapVector\get(owner\subscribers, i)
+            if: subscriber\id = subscriberId
+                subscriber\sent := subscriber\accepted
+                return: MapOwnerPublish\publish(owner)
+            i += 1
+        throw: MapFailure("unknown subscriber")
+
+# This template is launched by the existing LMX Message runtime. Naming a
+# Structure "...Message" does not by itself create a Thread or another scheduler.
+MapDocumentMessage:
+    document :@ 0
+    subscribers :@ 0
+    pendingTransfers :@ 0
+    envelope :@
+    requestId :int
+    tagId :int
+    healthy :int 1
+    request :@
+    receipt :@
+    target :@
+    since :int
+    subscriberId :int
+    return: @
+    apply:
+        throws: copy(@MapThrows)
+        return: MapOwnerApply\apply(node, request)
+    acknowledge:
+        throws: copy(@MapThrows)
+        return: MapOwnerAcknowledge\acknowledge(node, receipt)
+    subscribe:
+        throws: copy(@MapThrows)
+        return: MapOwnerSubscribe\subscribe(node, target, since)
+    replay:
+        throws: copy(@MapThrows)
+        return: MapOwnerReplay\replay(node, subscriberId)
+    loaded:
+        throws: copy(@MapThrows)
+        return: MapTransfer\accept(node, envelope)
+    exportTag:
+        throws: copy(@MapThrows)
+        return: MapTransfer\export(node, tagId, requestId)
+    cancelLoad:
+        throws: copy(@MapThrows)
+        removed :int MapTransfer\cancel(node, requestId)
+        return: MapIntegerRecord\make(removed)
+    snapshot:
+        throws: copy(@MapThrows)
+        if: \healthy = 0 || \document\txDepth != 0
+            throw: MapFailure("owner recovery required")
+        return: MapSnapshot\export(\document, end := MapTree\length(\document))
+
+MapDocumentMessageCreate:
+    document :@
+    return: @
+    create:
+        throws: copy(@MapThrows)
+        owner :@ (merge(@MapDocumentMessage, ()))
+        owner\document := document
+        owner\subscribers := MapVector\create()
+        owner\pendingTransfers := MapTable\create()
+        return: owner
+
+# The reader is a separate serial owner. A missing revision is reported; it
+# never silently applies a patch to a different basis or reruns an edit.
+MapNoticeConsumer:
+    documentId :int 0
+    revision :int 0
+    text :[]char
+    return: @
+    changed:
+        throws: copy(@MapThrows)
+        notice :@ sys.fromLmx(text)
+        if: notice\documentId != \documentId
+            throw: MapFailure("notice document")
+        if: notice\revision > \revision
+            if: notice\beforeRevision != \revision
+                throw: MapFailure("notice gap; request owner snapshot")
+            \revision := notice\revision
+        receipt :@ (merge(@MapNoticeAck, ()))
+        receipt\subscriberId := notice\subscriberId
+        receipt\revision := notice\revision
+        return: receipt

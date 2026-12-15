@@ -1,0 +1,10 @@
+entry	expected_seen	expected_order	expected_calls	phase	seen	order	calls
+plain	1274	0	0	ok	1274	0	0
+middle	1274	0	0	run-4	0	0	0
+computed	1274	2	1	run-4	0	2	1
+ordered	1274	123	1	run-4	0	12	1
+nested	1274	0	0	run-4	0	0	0
+empty	1274	0	0	run-5	0	0	0
+twice	2727	22	2	run-4	0	2	1
+named	1274	0	0	run-4	0	0	0
+skipped	1	0	0	ok	1	0	0

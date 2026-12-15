@@ -1,0 +1,4 @@
+# The part's method has a free Counter\n input, supplied by the caller's
+# physical Counter when the call is made, not by cross-file lexical visibility.
+fn: peekN () size_t
+return: Counter\n

@@ -1,0 +1,7 @@
+ReadNmbsReceiveRawPduResponse:
+    nmbs :@net\modbus\nanomodbus\nmbs_t
+    data_out :@uint8_t
+    data_out_len :uint8_t
+    return: net\modbus\nanomodbus\nmbs_error
+    run:
+        return: net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)

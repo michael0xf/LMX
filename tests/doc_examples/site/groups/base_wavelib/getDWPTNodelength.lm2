@@ -1,0 +1,3 @@
+int:
+    measured := math\transform\wavelib\getDWPTNodelength(wt X)
+    atLeast16 := measured >= 16

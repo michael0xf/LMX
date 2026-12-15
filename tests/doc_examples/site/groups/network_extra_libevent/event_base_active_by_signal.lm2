@@ -1,0 +1,3 @@
+if: hasItem
+    net\event\libevent\base_active_by_signal(base sig)
+    calls += 1

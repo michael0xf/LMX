@@ -1,0 +1,76 @@
+# The library that lowered code calls (P5, design/stage-3-translator/P5-LOWERING.md section 7.2): what the lowering of a form of the language needs
+# of the kernel and writes as an ordinary call, in the arena of the current Thread, as sys\fromLmx takes its arena. Each member is a kernel method
+# like any other, bound, grouped and lowered into the unit; the lowering finds it by its path and adds it to the work of the unit where a form
+# needs it. A program that holds none of the forms does not call it.
+Lowered:
+    # The translator has resolved the element. The same offset addresses the
+    # process system types in every instance. The offset just past them denotes
+    # the bare pointer root. No spelling crosses the native call boundary.
+    offset_levels_count_to_ref_lmx:
+        size_t: offset levels count
+        return: @KernelLmx
+        array:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+            element :@KernelLmx roots\pointer
+            if: offset != length(roots\types)
+                element := Types\system_types_offset\description(roots\types offset)
+                if: element = 0
+                    return: 0
+            depth :size_t 0U
+            while: depth < levels
+                element := Types\arena_item\pointer(arena element)
+                if: element = 0
+                    return: 0
+                depth += 1U
+            # []@ already owns the canonical axes of one open dimension.
+            prototype :@KernelTypeFields (cast: (@KernelTypeFields) roots\pointer_array\storage)
+            description :@KernelLmx Types\arena_element_axes\intern(arena element (cast: (@KernelLmx) (prototype\axes)@))
+            if: description = 0
+                return: 0
+            return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
+        ---
+    # the stand-in of a method a program refers to by @M, until the graph of the program stands in the binary (P5-LOWERING section 7.1): a Structure of no fields, made in the
+    # canonical arena of arena, which every arena that shares it sees, which the collection never sweeps and which is released last; 0 where memory is short or the arena
+    # has no canonical one
+    arena_to_ref_lmx:
+        arena :@KernelArena
+        return: @KernelLmx
+        record:
+            root :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            if: root = 0
+                return: 0
+            return: Graph\arena_parent_count\create(root 0 0U)
+        ---
+    # the native row of a method: the code that a reference to the method stands for (the address of its bridge) in the table of the arena, as the row of a graph
+    # holds the body that runs it (Calls arena_graph_body install); 0 where the row is put
+    arena_key_pointer_to_int:
+        arena :@KernelArena
+        key :@KernelLmx
+        pointer :@
+        return: int
+        row:
+            if: arena = 0 || key = 0 || pointer = 0
+                return: 1
+            entry :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, key, sizeof(NativeEntryFields) / sizeof(@))
+            if: entry = 0
+                return: 1
+            fields :@NativeEntryFields (cast: (@NativeEntryFields) entry\storage)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena pointer)
+            if: fields\body = 0
+                return: 1
+            return: Tables\arena_key_value\native(arena key entry)
+        ---
+    # the code that a reference stands for, by its row in the table of the arena of the current Thread; 0 where the Thread has no arena or no row holds the reference
+    reference_to_ref:
+        reference :@
+        return: @
+        bridge:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            body :@ 0
+            if: arena = 0 || reference = 0 || Tables\arena_key_body\read(arena reference @body) != 0
+                return: 0
+            return: body

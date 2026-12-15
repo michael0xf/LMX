@@ -1,0 +1,105 @@
+C99Help_xlsxio_xlsxio:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "xlsxio:xlsxio"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/xlsxio_xlsxio.lmx"
+    methodGuide :[]char "help/xlsxio_xlsxio.md#method-capi_85ce5360743d7f46"
+    Brief:
+        title :[]char "XLSX I/O: current cell column"
+        summary :[]char "Streaming spreadsheet readers traverse sheets, rows and cells while exposing one-based cell positions."
+        operation :[]char "Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2."
+        nativeSymbol :[]char "xlsxioread_sheet_last_column_index"
+        cDeclaration :[]char "DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )"
+        nativeResult :[]char "DLL_EXPORT_XLSXIO size_t"
+        resultModel :[]char "DLL_EXPORT_XLSXIO_size_t"
+        adapterResult :[]char "DLL_EXPORT_XLSXIO_size_t"
+        version :[]char "0.2.37"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "XLSX I/O — текущий столбец"
+            summary :[]char "Потоковое чтение листов, строк и ячеек с позициями, нумеруемыми от 1."
+            operation :[]char "Чтение присутствующих ячеек A1 и B1 первой строки небольшой книги и получение текущего столбца 2."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The fixture checks the reader, sheet and cell-read results before this accessor. Both cells are present, so no padding or skip-extra-cell behavior is involved."
+        condition01 :[]char "Use the retained MiniZip/Expat stack and matching XLSXIO character profile."
+        condition02 :[]char "The fixture frees returned cell strings with xlsxioread_free, keeps the sheet and reader open through the query, then closes the sheet before its reader."
+    ---
+    Fixture:
+        entry :[]char "capi_85ce5360743d7f46"
+        adapter :[]char "document\\sheet\\xlsxioread_sheet_last_column_index"
+        call :[]char "document\\sheet\\xlsxioread_sheet_last_column_index"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "sheethandle"
+            meaning :[]char "A live xlsxioreadersheet opened with flags=0 on a fixture workbook whose first row contains A1=7 and B1=LMX, after a successful next-row operation and two successful next-cell reads."
+    ---
+    Examples:
+        usage:
+            sheethandle :document\sheet\xlsxio\xlsxioreadersheet
+            return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
+            run:
+                return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
+    ---
+    Tests:
+        file :[]char "xlsxio_xlsxio.help.lm2"
+        entry :[]char "C99Help_xlsxio_xlsxio\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_xlsxio_xlsxio\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2."
+        behavior:
+            sheethandle :document\sheet\xlsxio\xlsxioreadersheet
+            return: int
+            check:
+                input00_00 :document\sheet\xlsxio\xlsxioreadersheet sheethandle
+                actual00 :document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t C99Help_xlsxio_xlsxio\Examples\usage\run(input00_00)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            line :int 239
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for xlsxioread_sheet_last_column_index."
+            sha256 :[]char "1d773326874558a55cd798fa4f9deb741756442df3cd7852b2cfc7bf2ecf71c6"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c"
+            line :int 1311
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns the sheet's lastcolnr."
+            sha256 :[]char "bfb823f12babaed559629fe6aef439c31963d35d7a9d370f8925b4383f2d2a4d"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c"
+            line :int 1591
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Successful cell reads advance the last-column field to the parsed cell column."
+            sha256 :[]char "bfb823f12babaed559629fe6aef439c31963d35d7a9d370f8925b4383f2d2a4d"
+        upstream000:
+            url :[]char "https://codeload.github.com/brechtsanders/xlsxio/tar.gz/refs/tags/0.2.37"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/brechtsanders/xlsxio"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/brechtsanders/xlsxio/releases/tag/0.2.37"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c"
+            line :int 1311
+            kind :[]char "c_source"
+            symbol :[]char "xlsxioread_sheet_last_column_index"
+            sha256 :[]char "bfb823f12babaed559629fe6aef439c31963d35d7a9d370f8925b4383f2d2a4d"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1311"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1311"

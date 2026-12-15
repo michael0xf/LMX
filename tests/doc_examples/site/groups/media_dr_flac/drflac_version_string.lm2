@@ -1,0 +1,2 @@
+const: address :@char audio\dr_flac\drflac_version_string()
+hasAddress :int (address != 0)

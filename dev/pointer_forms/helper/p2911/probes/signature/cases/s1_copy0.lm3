@@ -1,0 +1,8 @@
+# s1_copy0, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the system receiver `copy` with ZERO operands (a bare `copy:` statement).
+# Norm: copy takes the source (and the merge contract); zero actuals are short.
+Case:
+    int: seen 0
+    run:
+        copy:
+        data\seen := 42

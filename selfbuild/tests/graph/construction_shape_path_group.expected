@@ -1,0 +1,22 @@
+---
+    Observed:
+        int: result 7
+    end: Observed
+---
+Empty:
+end: Empty
+fn: bad (int: value) int
+    return: value
+end: bad
+Holder:
+    fn: keep (@: value Empty) int
+        return: 7
+    end: keep
+end: Holder
+call: Holder
+int: result Holder\keep(((bad (:= unknown 1))))
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ result) result
+end: main
+main:

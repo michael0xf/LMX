@@ -1,0 +1,8 @@
+# Z01_instance: the declaration creates its instance: length 0
+# Form: [0]int: z
+# Norm: plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an initializer is still required for a ready empty value); ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
+Case:
+    int: seen 0
+    run:
+        [0]int: z
+        data\seen := length(z) + 42

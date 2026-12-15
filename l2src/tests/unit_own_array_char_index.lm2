@@ -1,0 +1,7 @@
+fn: m (char: z) int
+    []: char letters 003
+    letters[000]: 65
+    letters[02]: z
+    return: letters[0] + letters[1] + letters[2]
+end: m
+return: m(62)

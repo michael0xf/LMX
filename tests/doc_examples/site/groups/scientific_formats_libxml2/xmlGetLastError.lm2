@@ -1,0 +1,2 @@
+const: address :@document\xml\libxml2\xmlError document\xml\libxml2\xmlGetLastError()
+hasAddress :int (address != 0)

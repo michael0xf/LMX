@@ -1,0 +1,4 @@
+fn: probe () int
+    int@: p 0
+    int: q (cast: @int p)
+    return: q

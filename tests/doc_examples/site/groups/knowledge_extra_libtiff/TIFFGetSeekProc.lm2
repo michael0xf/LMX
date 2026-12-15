@@ -1,0 +1,5 @@
+ReadTIFFGetSeekProc:
+    inputTIFF1 :@image\tiff\libtiff\TIFF
+    return: image\tiff\libtiff\TIFFSeekProc
+    run:
+        return: image\tiff\libtiff\TIFFGetSeekProc(inputTIFF1)

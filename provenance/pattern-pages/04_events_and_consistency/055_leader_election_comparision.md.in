@@ -1,0 +1,48 @@
+# 055. Leader Election
+
+Из нескольких участников выбирают одного, которому на определённое время поручают общую работу.
+
+## Пример
+
+A получает lease/token=10, B временно не получает. После потери lease B получает 11. Задержавшаяся работа A с 10 пытается записать в ресурс.
+
+**Результат** — текущий B может записать с 11; запись A с 10 отвергается ресурсом. acquire возвращает 0 при отсутствии лидерства, тогда работа не запускается.
+
+Внутренняя election/lease библиотека не входит в метрику кода. acquire должен возвращать монотонный fencing token, release — освобождать только свой lease. Исключения write не отменяют требования TTL/renewal; менеджер lease обеспечивает их. Сниппет обслуживает одну рабочую попытку.
+
+## LMX
+
+{{listing:LMX}}
+
+CandidateMessage — участник. coordinator.acquire(id) и resource.writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.
+
+[Отдельный листинг](examples/lmx/055_leader_election.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/055_leader_election.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/055_leader_election.go)
+
+## Сопоставление
+
+Листинги сравнивают клиентский протокол использования избранного лидера, а не реализации Raft/Paxos. Java и Go получают те же контракты. etcd Election/Lease — пример возможной инфраструктуры, не неявная зависимость LMX.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Microsoft Azure Architecture Center — Leader Election](https://learn.microsoft.com/en-us/azure/architecture/patterns/leader-election) — Определение, механизм и границы гарантий.
+- [etcd Go concurrency package — Election and Session](https://pkg.go.dev/go.etcd.io/etcd/client/v3/concurrency) — Пример реального API координации; fencing ресурса остаётся явным требованием.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

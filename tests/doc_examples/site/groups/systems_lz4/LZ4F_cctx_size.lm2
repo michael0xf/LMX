@@ -1,0 +1,2 @@
+measured :size_t archive\lz4\LZ4F_cctx_size(cctx)
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,22 @@
+# Step 21.9 (a), declaration arguments (book #declaration-arguments); перевод правил 47/48: одна Observed, области по порядку оригинала.
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: ProducerArea (
+    return: int
+    producer(
+        Observed\calls := Observed\calls + 1
+        return: 7
+    )
+)
+@: HArea (
+    @: it
+    int: y 6
+    return: int
+    h(
+        return: y
+    )
+)
+
+Observed\seen := HArea\h(int: item ProducerArea\producer())

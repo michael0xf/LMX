@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glDrawBuffer(mode)
+    calls += 1

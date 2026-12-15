@@ -1,0 +1,9 @@
+Caller:
+    run:
+        x :int 5
+        Callee\work()
+
+Callee:
+    context: x :int
+    work:
+        x := 9

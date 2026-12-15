@@ -1,0 +1,29 @@
+# П1.2 control C1a (DESIGN-P1-2-rev2.md §3): pick(Sizes\sizes) -- 1.
+(
+    Observed:
+        int: seen 0
+        int: calls 0
+)
+@: Sizes ([]int: sizes [2 2 3])
+@: Fixed ([3]int: a [1 2 3])
+@: K ([]char: k ['a' '+' 'b'])
+@: Two ([]int: two [5 6])
+@: Pair ([2]int: p [5 6])
+@: Four ([]int: four [1 2 3 4])
+@: Six ([]int: six [1 2 3 4 5 6])
+@: E ([]int: e [])
+@: M ([2][3]int: m [1 2 3; 4 5 6])
+@: Q ([][]int: q [1 2 3 4 5 6])
+@: W6 ([][3]int: w [1 2 3 4 5 6])
+@: W9 ([][3]int: w [1 2 3 4 5 6 7 8 9])
+@: T3 ([2][3][4]int: t [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24])
+fn: pick ([]int: a) int
+    return: 1
+end: pick
+fn: pick ([]char: k) int
+    return: 2
+end: pick
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := pick(Sizes\sizes)
+main()

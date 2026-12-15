@@ -1,0 +1,17 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/trailer_return_fn_data.lm3 l2_eternal_driver: exit 5, expected 0 | graph: run answered 5
+Observed:
+    int: seen 0
+end: Observed
+counter_case:
+    int: value 7
+    return: int
+    counter: (:= (data \ value) ((data \ value) + 1))
+end: counter_case
+return: (data \ value)
+int: seen counter_case\counter()
+main_case:
+    main: (:= (Observed \ seen) seen)
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2167

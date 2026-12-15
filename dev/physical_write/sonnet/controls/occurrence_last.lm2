@@ -1,0 +1,19 @@
+# occurrence_last: a write by occurrence as the last step, S\[1]x := 7, changes the element of the second declaration of x and leaves the first (design sections 1 and 5).
+# Expected after the change: slot 0 holds 1, slot 1 holds 7; the exit is 40 + 10 * 1 + 7 = 57.
+# Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
+(
+    @: S (
+        int: x 1
+        int: x 2
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\S\[1]x := 7
+    @: p int shared[0][0]
+    @: q int shared[0][1]
+    return: 40 + \p * 10 + \q
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

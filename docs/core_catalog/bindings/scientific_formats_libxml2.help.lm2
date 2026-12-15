@@ -1,0 +1,94 @@
+C99Help_scientific_formats_libxml2:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "scientific_formats:libxml2"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/scientific_formats_libxml2.lmx"
+    methodGuide :[]char "help/scientific_formats_libxml2.md#method-capi_de52a96810e94fae"
+    Brief:
+        title :[]char "libxml2: UTF-8 byte length"
+        summary :[]char "XML parsing and tree manipulation use xmlChar strings, normally UTF-8 bytes."
+        operation :[]char "Count bytes in the NUL-terminated UTF-8 string cafe with e-acute: 63 61 66 C3 A9."
+        nativeSymbol :[]char "xmlStrlen"
+        cDeclaration :[]char "XMLPUBFUN int xmlStrlen ( const xmlChar * str )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "2.15.4"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "libxml2 — байтовая длина UTF-8"
+            summary :[]char "Разбор XML и изменение деревьев используют строки xmlChar, обычно с байтами UTF-8."
+            operation :[]char "Подсчёт байтов NUL-терминированной строки café в UTF-8: 63 61 66 C3 A9."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The input is borrowed and remains unchanged. This API counts bytes; it does not count Unicode scalar values."
+    ---
+    Fixture:
+        entry :[]char "capi_de52a96810e94fae"
+        adapter :[]char "document\\xml\\xmlStrlen"
+        call :[]char "document\\xml\\xmlStrlen"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "str"
+            meaning :[]char "A readable xmlChar array containing 0x63,0x61,0x66,0xc3,0xa9,0x00."
+    ---
+    Examples:
+        usage:
+            const: str :@document\xml\libxml2\xmlChar
+            return: int
+            run:
+                return: document\xml\xmlStrlen(str)
+    ---
+    Tests:
+        file :[]char "scientific_formats_libxml2.help.lm2"
+        entry :[]char "C99Help_scientific_formats_libxml2\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_scientific_formats_libxml2\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Count bytes in the NUL-terminated UTF-8 string cafe with e-acute: 63 61 66 C3 A9."
+        behavior:
+            const: str :@document\xml\libxml2\xmlChar
+            return: int
+            check:
+                const: input00_00 :@document\xml\libxml2\xmlChar str
+                actual00 :int C99Help_scientific_formats_libxml2\Examples\usage\run(input00_00)
+                if: actual00 != (5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h"
+            line :int 84
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for xmlStrlen."
+            sha256 :[]char "479db08576ff1a61dee723ca0285893e19d806a23c1c287f75be5242f22e8aaa"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c"
+            line :int 405
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Uses strlen on the xmlChar byte array and bounds the result by INT_MAX."
+            sha256 :[]char "ce4ad70f28c61c61dc64a513ff909e2d614368f552dc285f256a3fc05d5be135"
+        upstream000:
+            url :[]char "https://gitlab.gnome.org/GNOME/libxml2/-/tree/v2.15.4"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://download.gnome.org/sources/libxml2/2.15/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c"
+            line :int 405
+            kind :[]char "c_source"
+            symbol :[]char "xmlStrlen"
+            sha256 :[]char "ce4ad70f28c61c61dc64a513ff909e2d614368f552dc285f256a3fc05d5be135"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-405"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-405"

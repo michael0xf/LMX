@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
+    succeeded := status = 0

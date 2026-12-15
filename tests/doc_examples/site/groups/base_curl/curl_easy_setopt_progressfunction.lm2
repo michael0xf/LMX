@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_progressfunction(easy onProgress)
+progressReady :int (status = 0)

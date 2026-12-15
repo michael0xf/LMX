@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "Resolution of local Markdown paths and anchors in patterns and comparision. Source checks only.",
+  "checks_count": 6682,
+  "documents": 576,
+  "links": 6682,
+  "anchors": 967,
+  "unresolved": 0,
+  "lmx_parser_execution": "NOT_RUN",
+  "lmx_runtime_execution": "NOT_RUN"
+}

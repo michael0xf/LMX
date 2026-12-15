@@ -1,0 +1,22 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_graph_block_body
+commands
+  silent
+  printf "BLOCK_BODY code '%s' (%p) body '%s' (%p) same: %d from %lu to %lu count %lu\n", lmx_graph_name_of(l2_p175_0_g, l2_p175_1_code), l2_p175_1_code, lmx_graph_name_of(l2_p175_0_g, l2_p175_2_body), l2_p175_2_body, l2_p175_1_code == l2_p175_2_body, l2_p175_3_from, l2_p175_4_to, l2_p175_2_body->array.size
+  set $cells = (void **) l2_p175_2_body->array.data
+  set $i = 0
+  while $i < l2_p175_2_body->array.size && $i < 8
+    set $k = lmx_graph_kind(l2_p175_0_g, $cells[$i])
+    printf "    cell %d %p kind %d name '%s' word '%s'", $i, $cells[$i], $k, lmx_graph_name_of(l2_p175_0_g, $cells[$i]), lmx_graph_word_text(l2_p175_0_g, $cells[$i])
+    if $k == 4
+      printf " count %lu first name '%s'", ((Lmx *) $cells[$i])->array.size, ((Lmx *) $cells[$i])->array.size > 0 ? lmx_graph_name_of(l2_p175_0_g, ((void **) ((Lmx *) $cells[$i])->array.data)[0]) : 0
+    end
+    printf "\n"
+    set $i = $i + 1
+  end
+  continue
+end
+run
+quit

@@ -1,0 +1,26 @@
+diff --git a/a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 b/b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+index 90f96f7a1..dc95aa882 100644
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -3979,7 +3979,7 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
+     # expression stays a record (a path executes nothing and publishes nothing: #path-reads-no-execution; the bare-name read of a call is the frame row's, lmx_graph_work_open_declaration). D-114: the copy
+     # receiver's call is the exception -- it composes ONCE at the opening, it is not a deferred computation (L1 copy-merge: copy transfers the source slots' addresses and clones nothing; a copied method keeps
+     # its original parent/DATA). The merge head is not wired at this opening yet and stays a record as before. 0, nothing opened.
+-    if: presence != 0 && candidate != 0 && lmx_graph_computed_value(g, candidate) != 0 && lmx_graph_composition_field(g, candidate) != 1
++    if: presence != 0 && candidate != 0 && lmx_graph_computed_value(g, candidate) != 0 && lmx_graph_composition_field(g, candidate) = 0
+         return: 0
+     if: presence = 0 || candidate = 0
+         status := c.lmx_graph_leaf_write(g, model, 0, @ fresh)
+@@ -3990,6 +3990,12 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
+         if: lmx_graph_composition_field(g, candidate) = 1
+             status := lmx_graph_copy_group(g, owner, (cast: (c.Lmx@) candidate), 1, @ value)
+         ---
++        # D-114 open item: the merge head composes at the opening the same way -- deep
++        # graph copying to a zero parent by the received-data route's own executor
++        # (L1 copy-merge: a copied method uses its mapped copied DATA/lexical owner).
++        if: lmx_graph_composition_field(g, candidate) = 2
++            status := lmx_graph_eval_merge(g, owner, (cast: (c.Lmx@) candidate), @ value)
++        ---
+         if: status = 0 && value = 0
+             status := lmx_graph_holder_value(g, owner, slot, candidate, @ value)
+         ---

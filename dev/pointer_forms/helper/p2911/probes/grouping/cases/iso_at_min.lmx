@@ -1,0 +1,6 @@
+# iso1
+Case:
+    []int: values [3 1 2]
+    int: seen 0
+    run:
+        data\seen := @min

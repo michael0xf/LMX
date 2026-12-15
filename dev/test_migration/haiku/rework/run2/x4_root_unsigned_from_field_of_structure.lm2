@@ -1,0 +1,7 @@
+@: F (
+    int: n 5
+)
+unsigned: x (cast: (unsigned) F
+)
+send: exit(exit_code: 5; stdout: ""; stderr: "")
+return

@@ -1,0 +1,14 @@
+# L2 primitive double in the DATA.
+Half:
+    double: v
+    return: int
+    run:
+        return: (cast: (int) (v / 2))
+    end: run
+end: Half
+fn: main () int
+    if: Half\run((cast: (c.double) 8)) != 4
+        return: 1
+    ---
+    return: 0
+end: main

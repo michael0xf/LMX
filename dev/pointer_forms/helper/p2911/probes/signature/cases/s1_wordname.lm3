@@ -1,0 +1,10 @@
+# s1_wordname, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# `int: data 0` -- the kernel language word `data` as the declared name (by the norm an ordinary
+# user name; `data` is a removed builtin), one level, with an observed assignment in the run body.
+# Norm: docs/spec (the norm calls `data` an ordinary user name after the builtin was removed);
+# the kernel keeps `data` and `code` as language words.
+Case:
+    int: data 0
+    int: seen 0
+    run:
+        data\seen := 42

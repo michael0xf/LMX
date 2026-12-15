@@ -1,0 +1,3 @@
+probe:
+    run:
+        r :int c.puts("x")

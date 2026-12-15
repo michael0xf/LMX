@@ -1,0 +1,103 @@
+C99Help_extras_cglm:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "extras:cglm"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/extras_cglm.lmx"
+    methodGuide :[]char "help/extras_cglm.md#method-capi_849d06d403a165fa"
+    Brief:
+        title :[]char "Quadratic easing"
+        summary :[]char "cglm provides C vector, matrix, quaternion and interpolation routines; this sample uses a pure scalar easing entry."
+        operation :[]char "Evaluate quadratic ease-in at 0, 0.5 and 1."
+        nativeSymbol :[]char "glmc_ease_quad_in"
+        cDeclaration :[]char "CGLM_EXPORT float glmc_ease_quad_in ( float t )"
+        nativeResult :[]char "float"
+        resultModel :[]char "float"
+        adapterResult :[]char "float"
+        version :[]char "v0.9.7"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Квадратичное сглаживание"
+            summary :[]char "cglm содержит C-операции векторов, матриц, кватернионов и интерполяции. В примере используется чистая скалярная функция сглаживания."
+            operation :[]char "Вычисление квадратичной функции ease-in в точках 0, 0.5 и 1."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_849d06d403a165fa"
+        adapter :[]char "math\\linear\\glmc_ease_quad_in"
+        call :[]char "math\\linear\\glmc_ease_quad_in"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "t"
+            meaning :[]char "Interpolation input."
+            valueNotation :[]char "0.5"
+    ---
+    Examples:
+        usage:
+            t :float 0.5
+            return: float
+            run:
+                return: math\linear\glmc_ease_quad_in(t)
+    ---
+    Tests:
+        file :[]char "extras_cglm.help.lm2"
+        entry :[]char "C99Help_extras_cglm\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_extras_cglm\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Evaluate quadratic ease-in at 0, 0.5 and 1."
+        behavior:
+            return: int
+            check:
+                float:
+                    input00_00 := 0.0
+                    actual00 := C99Help_extras_cglm\Examples\usage\run(input00_00)
+                if: actual00 != (0.0)
+                    return: 0
+                float:
+                    input01_00 := 0.5
+                    actual01 := C99Help_extras_cglm\Examples\usage\run(input01_00)
+                if: actual01 != (0.25)
+                    return: 0
+                float:
+                    input02_00 := 1.0
+                    actual02 := C99Help_extras_cglm\Examples\usage\run(input02_00)
+                if: actual02 != (1.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cglm/src/ease.c"
+            line :int 37
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The exported glmc wrapper calls glm_ease_quad_in."
+            sha256 :[]char "3c90f54a5043b2b84c816aa8583bdad46e9cd34e27458a5d6dedc149641da948"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cglm/include/cglm/ease.h"
+            line :int 40
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The quadratic easing body returns t*t."
+            sha256 :[]char "b9c510cd26d068b5ae7cf78665fbe359a6f7cfff36893360ba84c7662668bc55"
+        upstream000:
+            url :[]char "https://codeload.github.com/recp/cglm/tar.gz/888aca08d5bdf38e873ec23d6cac42d7f23a669c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/recp/cglm"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cglm/src/ease.c"
+            line :int 37
+            kind :[]char "c_source"
+            symbol :[]char "glmc_ease_quad_in"
+            sha256 :[]char "3c90f54a5043b2b84c816aa8583bdad46e9cd34e27458a5d6dedc149641da948"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-37"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-37"

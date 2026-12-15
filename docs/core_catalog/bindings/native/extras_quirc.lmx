@@ -1,0 +1,203 @@
+C99Native_extras_quirc:
+    component :[]char "extras:quirc"
+    Types:
+        lmx_extras_quirc_readonly_char_4ab1ac7b53:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_extras_quirc_readonly_struct_quirc_155019fb75:
+            source :[]char "const struct quirc *"
+            role :[]char "parameter"
+        lmx_extras_quirc_readonly_struct_quirc_code_1a3baf9a62:
+            source :[]char "const struct quirc_code *"
+            role :[]char "parameter"
+        lmx_extras_quirc_struct_quirc_0e198730ec:
+            source :[]char "struct quirc *"
+            role :[]char "result"
+        lmx_extras_quirc_struct_quirc_4700b9a224:
+            source :[]char "struct quirc *"
+            role :[]char "parameter"
+        lmx_extras_quirc_struct_quirc_code_ef84a9df83:
+            source :[]char "struct quirc_code *"
+            role :[]char "parameter"
+        lmx_extras_quirc_struct_quirc_data_d1935a26ee:
+            source :[]char "struct quirc_data *"
+            role :[]char "parameter"
+    Entries:
+        capi_03f6ef7bc55621cb:
+            symbol :[]char "quirc_begin"
+            header :[]char "quirc.h"
+            signature :[]char "uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t *"
+            line :size_t 56
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_struct_quirc_4700b9a224"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_ec93b02db9ed6c17:
+            symbol :[]char "quirc_count"
+            header :[]char "quirc.h"
+            signature :[]char "int quirc_count ( const struct quirc * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 161
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_readonly_struct_quirc_155019fb75"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_e61edb7fe7deb593:
+            symbol :[]char "quirc_decode"
+            header :[]char "quirc.h"
+            signature :[]char "quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quirc_data * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "quirc_decode_error_t"
+            line :size_t 168
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_readonly_struct_quirc_code_1a3baf9a62"
+                item1 :[]char "lmx_extras_quirc_struct_quirc_data_d1935a26ee"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_4138438764bdc40f:
+            symbol :[]char "quirc_destroy"
+            header :[]char "quirc.h"
+            signature :[]char "void quirc_destroy ( struct quirc * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 37
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_struct_quirc_4700b9a224"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_8de134e55c0f39b8:
+            symbol :[]char "quirc_end"
+            header :[]char "quirc.h"
+            signature :[]char "void quirc_end ( struct quirc * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 57
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_struct_quirc_4700b9a224"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_924cbcce0b44151b:
+            symbol :[]char "quirc_extract"
+            header :[]char "quirc.h"
+            signature :[]char "void quirc_extract ( const struct quirc * q , int index , struct quirc_code * code )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 164
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_readonly_struct_quirc_155019fb75"
+                item1 :[]char "lmx_extras_quirc_struct_quirc_code_ef84a9df83"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_8965102ceee75c04:
+            symbol :[]char "quirc_flip"
+            header :[]char "quirc.h"
+            signature :[]char "void quirc_flip ( struct quirc_code * code )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 172
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_struct_quirc_code_ef84a9df83"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_10f25b8a0ab13248:
+            symbol :[]char "quirc_new"
+            header :[]char "quirc.h"
+            signature :[]char "struct quirc * quirc_new ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct quirc *"
+            line :size_t 34
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_struct_quirc_0e198730ec"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_b1a990fe277e9878:
+            symbol :[]char "quirc_resize"
+            header :[]char "quirc.h"
+            signature :[]char "int quirc_resize ( struct quirc * q , int w , int h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 45
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_struct_quirc_4700b9a224"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_b0acb2607813b0a1:
+            symbol :[]char "quirc_strerror"
+            header :[]char "quirc.h"
+            signature :[]char "const char * quirc_strerror ( quirc_decode_error_t err )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 78
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_readonly_char_4ab1ac7b53"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"
+        capi_8f7438bdf0f21bf5:
+            symbol :[]char "quirc_version"
+            header :[]char "quirc.h"
+            signature :[]char "const char * quirc_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 29
+            Aliases:
+                item0 :[]char "lmx_extras_quirc_readonly_char_4ab1ac7b53"
+            Conditions:
+                item0 :[]char "ifndef QUIRC_H_"
+            Targets:
+                item0 :[]char "LMX::quirc"

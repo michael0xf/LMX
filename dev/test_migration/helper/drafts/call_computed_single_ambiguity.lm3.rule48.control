@@ -1,0 +1,33 @@
+# Witness: call(D\Mk()) — значение P становится известно лишь при исполнении; по уточнению автора аргумент не исполняется,
+# чтобы узнать допуск: Structure из двух полей была бы и кодом, и (args, code) сразу — запись отказывает до запуска Mk
+# (пин: отказ 3; made 0, steps 0, after 0). Та же цена с именованным формалом (call(code := D\Mk())) читается однозначно.
+# CONTROL for call_computed_single_ambiguity: та же цена с именованным формалом — однозначное чтение, вызов проходит.
+@: Log (
+    int: made 0
+    int: after 0
+    int: steps 0
+)
+@: D (
+    @: P (
+        int: a 7
+        Log\steps := 1
+    )
+    return: @
+    Mk(
+        Log\made := Log\made + 1
+        return: node\P
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        call(code := D\Mk())
+        Observed\after := 1
+    end: main
+)
+@: Observed (
+    int: made 0
+    int: after 0
+    int: steps 0
+)
+main_case\main()

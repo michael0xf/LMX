@@ -1,0 +1,22 @@
+# The return type written as a Structure is the third field of fn, not its body: the terminal return of the grammar's own example (section 17,
+# `fn: square (int(x)) (int)` and `return: x * x`) is added as the body of that fn.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: seen 0
+)
+@: square_case (
+    int(x)
+    int
+    square:
+    end: square
+)
+return: x * x
+int: seen square_case\square(6)
+
+@: main_case (
+    main:
+        Observed\seen := seen
+    end: main
+)
+main_case\main()
+

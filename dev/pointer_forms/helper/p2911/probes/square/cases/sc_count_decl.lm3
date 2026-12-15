@@ -1,0 +1,7 @@
+# [helper S3] probe, form 6: `[](2)@(3): NAME` declares two axes of three-deep addresses
+# Norm: plan 29.9 (next_core_tasks_v3.md:1723): `[](2)@(3)` with `: NAME`; control D09_same_type.
+# Expected: both declarations build; the places keep one TypeRef, so seen records 1.
+[](2)@(3): arr
+[][]@@@: other
+@: Observed (int: seen 0)
+Observed\seen := typeof(arr) = typeof(other)

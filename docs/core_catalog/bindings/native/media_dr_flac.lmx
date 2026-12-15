@@ -1,0 +1,532 @@
+C99Native_media_dr_flac:
+    component :[]char "media:dr_flac"
+    Types:
+        lmx_media_dr_flac_readonly_char_53e4f8d975:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_media_dr_flac_readonly_char_fa8f365748:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6:
+            source :[]char "const drflac_allocation_callbacks *"
+            role :[]char "parameter"
+        lmx_media_dr_flac_readonly_void_83c71ecff1:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_media_dr_flac_readonly_wchar_t_178d570dfd:
+            source :[]char "const wchar_t *"
+            role :[]char "parameter"
+        lmx_media_dr_flac_unsigned_int_2b6ae8a5ec:
+            source :[]char "unsigned int *"
+            role :[]char "parameter"
+    Entries:
+        capi_fd74c21c47a41fe2:
+            symbol :[]char "drflac_close"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API void drflac_close ( drflac * pFlac )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 903
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_b8ac4e94f7c1f22e:
+            symbol :[]char "drflac_free"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1206
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_9a30ab5a82f773fb:
+            symbol :[]char "drflac_init_cuesheet_track_iterator"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1259
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_void_83c71ecff1"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_af1c823c0d985232:
+            symbol :[]char "drflac_init_vorbis_comment_iterator"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1220
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_void_83c71ecff1"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_a992fafae4402adf:
+            symbol :[]char "drflac_next_cuesheet_track"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iterator * pIter , drflac_cuesheet_track * pCuesheetTrack )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_bool32"
+            line :size_t 1262
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_f8b08c531ffee621:
+            symbol :[]char "drflac_next_vorbis_comment"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 * pCommentLengthOut )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 1226
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_char_fa8f365748"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_e55c01161d8af916:
+            symbol :[]char "drflac_open"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 761
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_89b4dc8f781f88b4:
+            symbol :[]char "drflac_open_and_read_pcm_frames_f32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float *"
+            line :size_t 1179
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_1100b14cd28755b1:
+            symbol :[]char "drflac_open_and_read_pcm_frames_s16"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_int16 *"
+            line :size_t 1176
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_d0eded0a34f584ee:
+            symbol :[]char "drflac_open_and_read_pcm_frames_s32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_int32 *"
+            line :size_t 1173
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_541b7bb70ab5f213:
+            symbol :[]char "drflac_open_file"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_file ( const char * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 1049
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_char_53e4f8d975"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+                item1 :[]char "ifndef DR_FLAC_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_7aaf991770aa51a3:
+            symbol :[]char "drflac_open_file_and_read_pcm_frames_f32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float *"
+            line :size_t 1189
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_char_53e4f8d975"
+                item1 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item2 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+                item1 :[]char "ifndef DR_FLAC_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_154eaa19d93be1fa:
+            symbol :[]char "drflac_open_file_and_read_pcm_frames_s16"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_int16 *"
+            line :size_t 1186
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_char_53e4f8d975"
+                item1 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item2 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+                item1 :[]char "ifndef DR_FLAC_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_494f31faa603ddb6:
+            symbol :[]char "drflac_open_file_and_read_pcm_frames_s32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_int32 *"
+            line :size_t 1183
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_char_53e4f8d975"
+                item1 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item2 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+                item1 :[]char "ifndef DR_FLAC_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_346e0280b5c335c6:
+            symbol :[]char "drflac_open_file_w"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_file_w ( const wchar_t * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 1050
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_wchar_t_178d570dfd"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+                item1 :[]char "ifndef DR_FLAC_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_c8ef8cb4e9b58217:
+            symbol :[]char "drflac_open_file_with_metadata"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_file_with_metadata ( const char * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 1085
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_char_53e4f8d975"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+                item1 :[]char "ifndef DR_FLAC_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_a1f14027539b1d43:
+            symbol :[]char "drflac_open_file_with_metadata_w"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_file_with_metadata_w ( const wchar_t * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 1086
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_wchar_t_178d570dfd"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+                item1 :[]char "ifndef DR_FLAC_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_69054cdaa7adc713:
+            symbol :[]char "drflac_open_memory"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_memory ( const void * pData , size_t dataSize , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 1120
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_void_83c71ecff1"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_0aaa806ba95cd1a4:
+            symbol :[]char "drflac_open_memory_and_read_pcm_frames_f32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float *"
+            line :size_t 1199
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_void_83c71ecff1"
+                item1 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item2 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_379b9e7fbd87a999:
+            symbol :[]char "drflac_open_memory_and_read_pcm_frames_s16"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_int16 *"
+            line :size_t 1196
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_void_83c71ecff1"
+                item1 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item2 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_4675971f7bda25b4:
+            symbol :[]char "drflac_open_memory_and_read_pcm_frames_s32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_int32 *"
+            line :size_t 1193
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_void_83c71ecff1"
+                item1 :[]char "lmx_media_dr_flac_unsigned_int_2b6ae8a5ec"
+                item2 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_5d7ff0d83c29226a:
+            symbol :[]char "drflac_open_memory_with_metadata"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_memory_with_metadata ( const void * pData , size_t dataSize , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 1155
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_void_83c71ecff1"
+                item1 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_c6d3b855e5f36436:
+            symbol :[]char "drflac_open_relaxed"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 805
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_9705b14678078375:
+            symbol :[]char "drflac_open_with_metadata"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_with_metadata ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 865
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_5c14b0e462217f26:
+            symbol :[]char "drflac_open_with_metadata_relaxed"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac *"
+            line :size_t 875
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_3be7058dbe806c2e:
+            symbol :[]char "drflac_read_pcm_frames_f32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_uint64 drflac_read_pcm_frames_f32 ( drflac * pFlac , drflac_uint64 framesToRead , float * pBufferOut )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_uint64"
+            line :size_t 990
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_155ab251e562252f:
+            symbol :[]char "drflac_read_pcm_frames_s16"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s16 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int16 * pBufferOut )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_uint64"
+            line :size_t 961
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_693467a90ba19824:
+            symbol :[]char "drflac_read_pcm_frames_s32"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s32 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int32 * pBufferOut )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_uint64"
+            line :size_t 931
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_f08afdc52770e901:
+            symbol :[]char "drflac_seek_to_pcm_frame"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint64 pcmFrameIndex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drflac_bool32"
+            line :size_t 1009
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_6c7fa1baa53efea3:
+            symbol :[]char "drflac_version"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor , drflac_uint32 * pRevision )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 215
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"
+        capi_c0e6c38a3e9ff2aa:
+            symbol :[]char "drflac_version_string"
+            header :[]char "dr_flac.h"
+            signature :[]char "DRFLAC_API const char * drflac_version_string ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 216
+            Aliases:
+                item0 :[]char "lmx_media_dr_flac_readonly_char_fa8f365748"
+            Conditions:
+                item0 :[]char "ifndef dr_flac_h"
+            Targets:
+                item0 :[]char "LMX::dr_flac"

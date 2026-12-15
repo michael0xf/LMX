@@ -1,0 +1,10 @@
+{
+  "schema": "lmx-catch-groups-endpoint-check-v1",
+  "scope": "Live source endpoint existence and SHA-256 only",
+  "status": "PASS",
+  "records": 265,
+  "endpoints": 271,
+  "errors": [],
+  "production_execution": "NOT_RUN",
+  "manifest_sha256": "446c06549b98ae8b6db0e4fbcd6e7261d24594959b1a6b07db719c7e9110a49b"
+}

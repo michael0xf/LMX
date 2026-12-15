@@ -1,0 +1,47 @@
+Seen:
+    size_t: before 0U
+    size_t: after 0U
+    int: entries 0
+    int: edited 0
+    int: ticks 0
+end: Seen
+Wide:
+    size_t: value 3000000000U
+    size_t: next 23U
+end: Wide
+fn: choose (size_t: x 11U) size_t
+    Seen\entries := Seen\entries + 1
+    return: x
+end: choose
+fn: changed (int: y 9) int
+    return: y
+end: changed
+fn: default_value () size_t
+    Seen\ticks := Seen\ticks + 1
+    return: Wide\next
+end: default_value
+fn: defaults (size_t: x default_value()) size_t
+    return: x
+end: defaults
+Named:
+    Seen\before := choose(x := Wide\value)
+    choose[0] := changed[0]
+    Seen\edited := 1
+    Seen\after := choose(x := Wide\value)
+end: Named
+fn: drive () int
+    choose[0] := changed[0]
+    Seen\edited := 1
+    Seen\after := choose(Wide\value)
+    return: 0
+end: drive
+Nested:
+    Seen\before := choose(Wide\value)
+    drive()
+end: Nested
+Default:
+    Seen\before := choose()
+    choose[0] := defaults[0]
+    Seen\edited := 1
+    Seen\after := choose()
+end: Default

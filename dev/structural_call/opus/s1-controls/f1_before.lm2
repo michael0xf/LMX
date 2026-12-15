@@ -1,0 +1,25 @@
+# f1_before: the reader Before above the first K, with no outer source of K: a refusal of the name, no value of
+# either K (Astra, B11). Built as f1_two_k with Before added at the top.
+@: D (
+    return: int
+    Before(
+        return: K\v
+    )
+    const:
+        K:
+            int: v 1
+        end: K
+    end: const
+    Mid(
+        return: K\v
+    )
+    const:
+        K:
+            int: v 2
+        end: K
+    end: const
+)
+int: a 0
+a := D\Before()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

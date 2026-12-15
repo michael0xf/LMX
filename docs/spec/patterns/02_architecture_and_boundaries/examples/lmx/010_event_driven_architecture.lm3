@@ -1,0 +1,12 @@
+Publisher:
+    @: audit stock sendEvent
+    quantity :int
+    publish:
+        sendEvent(destination := audit, quantity := quantity)
+        sendEvent(destination := stock, quantity := quantity)
+
+Consumer:
+    total :int 0
+    quantity :int
+    receiveEvent:
+        \total += quantity

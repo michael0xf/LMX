@@ -1,0 +1,3 @@
+if: hasItem
+    audio\dsp\liquid_dsp\scramble_data(_x _len)
+    calls += 1

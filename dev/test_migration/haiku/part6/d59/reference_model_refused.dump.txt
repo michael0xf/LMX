@@ -1,0 +1,21 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g4/reference_model_refused.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+F_case:
+    int: x 0
+    F: (:= x B)
+end: F_case
+main_case:
+    A:
+        int: v 1
+    end: A
+    B:
+        int: v 2
+    end: B
+    @A: x
+    main:
+        call: data F
+    end: main
+end: main_case
+main_case\main()
+int: seen (((main \ data) \ x) \ v)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2122

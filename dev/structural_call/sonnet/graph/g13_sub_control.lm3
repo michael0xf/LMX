@@ -1,0 +1,8 @@
+# Removed by the norm: the executable sub spelling.
+Observed:
+    int: seen 0
+end: Observed
+sub: put ()
+    Observed\seen := 3
+Main:
+    put()

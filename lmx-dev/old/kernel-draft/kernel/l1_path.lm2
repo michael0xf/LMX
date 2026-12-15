@@ -1,0 +1,93 @@
+# The full path of a Structure of a unit from the root of the unit (P2-C-BODIES section 7q): the names of the cells on the way up from
+# the Structure, joined by \ from the top. Each name is the name of the cell of its container whose value is the Structure below it.
+# The way up is iterative, so a method nested at any depth has its full path. The leaf, when given, is the last part of the path
+# and comes after the Structure (a call names its target this way). A Structure that is not under the root is refused. The text is
+# a new buffer that the caller frees; 0 where refused.
+L1Path:
+    @KernelArena: arena
+    @lmx: unit_body 0
+    @lmx: structure 0
+    @lmx: leaf 0
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    return: @char
+    # the walk up: of one Structure, the name of its cell in its container, and the container
+    holding:
+        @lmx: container
+        @lmx: holder
+        return: @lmx
+        name:
+            size_t: i 0U
+            size_t: count L1Graph\slots\count(container)
+            while: i < count
+                @@: cell L1Graph\slot_at\address(container i)
+                @lmx: value \cell
+                if: value != 0 && (cast: (@byte) value) = (cast: (@byte) holder)
+                    return: L1Graph\cell_name\lookup(arena cell)
+                i := i + 1U
+            return: 0
+    ---
+    # a refusal: the rule and the graph name of the node it refuses, written into the caller's records while they are empty
+    refusal:
+        @char: message
+        @lmx: named
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            return: 1
+    ---
+    # the full path, as a new text; 0 where a Structure is not under the root or memory is out
+    of:
+        size_t: total 0U
+        size_t: names 0U
+        @lmx: holder structure
+        if: holder = 0
+            refusal\refuse("a method is not under the root of its unit", 0)
+            return: 0
+        if: leaf != 0
+            total := length(leaf)
+            names := 1U
+        # pass one: the length of the path, and the names of the way up that it has
+        while: (cast: (@byte) holder) != (cast: (@byte) unit_body)
+            @lmx: up holder\parent
+            if: up = 0
+                refusal\refuse("a method is not under the root of its unit", holder)
+                return: 0
+            @lmx: step holding\name(up holder)
+            if: step = 0
+                refusal\refuse("a method is not under the root of its unit", holder)
+                return: 0
+            total := total + length(step)
+            names := names + 1U
+            holder := up
+        if: names > 1U
+            total := total + (names - 1U)
+        @char: text (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+        if: text = 0
+            refusal\refuse("out of memory for the path of a method", 0)
+            return: 0
+        # pass two: the names are written from the end, the leaf first, then each name of the way up with its \ before it
+        size_t: at total
+        size_t: written 0U
+        text[total] := 0
+        if: leaf != 0
+            at := at - length(leaf)
+            Memory\destination_source_count\copy(text + at (cast: (@char) leaf\storage) length(leaf))
+            written := 1U
+        holder := structure
+        while: (cast: (@byte) holder) != (cast: (@byte) unit_body)
+            @lmx: up holder\parent
+            @lmx: step holding\name(up holder)
+            if: written != 0U
+                at := at - 1U
+                text[at] := 92
+            at := at - length(step)
+            Memory\destination_source_count\copy(text + at (cast: (@char) step\storage) length(step))
+            written := written + 1U
+            holder := up
+        return: text
+    ---
+---

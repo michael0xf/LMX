@@ -1,0 +1,3 @@
+float:
+    observed := math\linear\cglm\ivec4_distance(a b)
+    difference := observed - reference

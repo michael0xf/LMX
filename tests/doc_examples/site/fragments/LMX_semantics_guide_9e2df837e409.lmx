@@ -1,0 +1,7 @@
+D :@ (
+    return: int
+    v :int 1
+    v :int 2
+    Run(return: v)
+)
+result :int D\Run()

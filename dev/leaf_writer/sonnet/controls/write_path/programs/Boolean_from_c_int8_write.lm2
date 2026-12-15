@@ -1,0 +1,12 @@
+# Boolean_from_c_int8_write: a Boolean place receives the value 1 of c.int8_t.
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    Boolean: b 0
+)
+c.int8_t: y 1
+S\b := y
+int: a 41
+if: S\b = 1
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

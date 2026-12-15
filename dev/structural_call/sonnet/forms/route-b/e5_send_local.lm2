@@ -1,0 +1,4 @@
+# e5_send_local
+int: code 7
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

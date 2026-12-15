@@ -1,0 +1,6 @@
+CloseTrack:
+    filesystem :@audio\miniaudio\ma_vfs
+    file :audio\miniaudio\ma_vfs_file
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_vfs_close(filesystem file)

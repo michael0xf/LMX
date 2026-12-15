@@ -1,0 +1,9 @@
+# s1_g03 — case G03 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): f3 :: (int -> int int int)
+# Norm: one right group of three TYPEs; ordered inputs int,int,int, result int (the last TYPE).
+Case:
+    int: seen 0
+    run:
+        f3 :: (int -> int int int)
+        data\seen := 42

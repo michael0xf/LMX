@@ -1,0 +1,36 @@
+include: "<stdlib.h>"
+# length(S) and parent(S) read a Structure's header, sys\changeParent writes its parent, and a declaration of parent or
+# length shadows them.
+probe:
+    Seen:
+        queried :int 0
+        changed :int 0
+        shadowed :int 0
+        values :int 0
+    Model:
+        first :int 1
+        second :int 2
+    ---
+    names:
+        return: int
+        shadow:
+            parent :int 40
+            length :int 2
+            return: parent + length
+    ---
+    run:
+        top :@KernelLmx c.calloc(1U sizeof(KernelLmx))
+        child :@KernelLmx c.calloc(1U sizeof(KernelLmx))
+        if: top = 0 || child = 0
+            c.exit(30)
+        top\length := 3U
+        sys.changeParent(child top)
+        probe\Seen\queried := (cast: (int) (length(parent(child))))
+        sys.changeParent(child 0)
+        probe\Seen\changed := (cast: (int) (parent(child) = 0))
+        probe\Seen\shadowed := names\shadow()
+        four :[]int [1 2 3 4]
+        model :@Model copy(@Model)
+        probe\Seen\values := (cast: (int) (length(four) * 10U + length(model))) + (cast: (int) (parent(four) = 0))
+        c.free(child)
+        c.free(top)

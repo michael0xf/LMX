@@ -1,0 +1,13 @@
+ReadGlPathMemoryGlyphIndexArrayNV:
+    firstPathName :image\gpu\sdl\GLuint
+    fontTarget :image\gpu\sdl\GLenum
+    fontSize :image\gpu\sdl\GLsizeiptr
+    const: fontData :@
+    faceIndex :image\gpu\sdl\GLsizei
+    firstGlyphIndex :image\gpu\sdl\GLuint
+    numGlyphs :image\gpu\sdl\GLsizei
+    pathParameterTemplate :image\gpu\sdl\GLuint
+    emScale :image\gpu\sdl\GLfloat
+    return: image\gpu\sdl\GLAPI_GLenum_APIENTRY
+    run:
+        return: image\gpu\sdl\glPathMemoryGlyphIndexArrayNV(firstPathName fontTarget fontSize fontData faceIndex firstGlyphIndex numGlyphs pathParameterTemplate emScale)

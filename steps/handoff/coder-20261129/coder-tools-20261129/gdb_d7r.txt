@@ -1,0 +1,22 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_cover_native
+run
+next
+next
+next
+next
+next
+next
+next
+print *l2_q154_entries
+set $n = 0
+while $n < l2_q154_entries->len
+  printf "row %d code %p descriptor %p codeprofile %p\n", $n, l2_q154_entries->rows[$n].code, l2_q154_entries->rows[$n].descriptor, (l2_q154_entries->rows[$n].code ? lmx_range_profile(l2_p50_0_arena, l2_q154_entries->rows[$n].code) : 0)
+  set $n = $n + 1
+end
+print l2_p50_1_selected_profile
+echo \n=== finish the function and show its result\n
+finish
+kill

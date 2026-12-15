@@ -1,0 +1,1 @@
+int: status := net\ssh\libssh2\session_handshake(session sock), succeeded := status = 0

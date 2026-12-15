@@ -1,0 +1,3 @@
+if: settingsChanged
+    ui\sdl\SetTrayEntryChecked(entry checked)
+    settingsChanged := 0

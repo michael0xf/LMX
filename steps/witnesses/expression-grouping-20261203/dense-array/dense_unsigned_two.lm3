@@ -1,0 +1,9 @@
+# Two unsigned elements, one beyond int. Expected: first = 3, second = 4000000000. Entry Trial\read.
+[]unsigned: items [3U 4000000000U]
+Observed:
+    unsigned: first 0U
+    unsigned: second 0U
+Trial:
+    read:
+        Observed\first := items[0]
+        Observed\second := items[1]

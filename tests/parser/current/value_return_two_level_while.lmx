@@ -1,0 +1,6 @@
+use:
+    a :size_t 1U
+    while: a
+        if: a
+            v :size_t 2U
+    return: 1

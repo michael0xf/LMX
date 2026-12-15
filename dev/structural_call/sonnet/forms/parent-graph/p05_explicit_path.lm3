@@ -1,0 +1,12 @@
+# p05_explicit_path: Observed\seen is 3 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+Data:
+    int: k 3
+    read:
+        Observed\seen := Data\k
+    end: read
+end: Data
+Main:
+    call(Data\read)

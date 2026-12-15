@@ -1,0 +1,12 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d72/node_structure.v72.lm3 
+Observed:
+    int: seen 5
+end: Observed
+main_case:
+    int: hits 5
+    Bump: (:= (node \ hits) (hits + 1))
+    main: (Bump) (:= (Observed \ seen) (main_case \ hits))
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3058

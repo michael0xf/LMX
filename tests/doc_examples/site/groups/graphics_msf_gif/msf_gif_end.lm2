@@ -1,0 +1,5 @@
+ReadMsfGifEnd:
+    handle :@image\msf_gif\MsfGifState
+    return: image\msf_gif\MsfGifResult
+    run:
+        return: image\msf_gif\msf_gif_end(handle)

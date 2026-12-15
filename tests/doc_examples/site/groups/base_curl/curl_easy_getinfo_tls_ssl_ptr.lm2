@@ -1,0 +1,3 @@
+session :@net\curl\struct_curl_tlssessioninfo
+status :net\curl\CURLcode net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
+hasInfo :int (status = 0 && session != 0)

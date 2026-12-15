@@ -1,0 +1,98 @@
+C99Help_systems_dyad:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "systems:dyad"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/systems_dyad.lmx"
+    methodGuide :[]char "help/systems_dyad.md#method-capi_5d416440fd4f8901"
+    Brief:
+        title :[]char "dyad: offline stream counter"
+        summary :[]char "Asynchronous event-driven TCP streams maintain byte counters independently of user callbacks."
+        operation :[]char "Read the sent-byte counter from a newly allocated stream before any connection or write."
+        nativeSymbol :[]char "dyad_getBytesSent"
+        cDeclaration :[]char "int dyad_getBytesSent ( dyad_Stream * stream )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "dyad — счётчик потока"
+            summary :[]char "Асинхронные событийные TCP-потоки сохраняют счётчики байтов независимо от пользовательских обработчиков."
+            operation :[]char "Чтение счётчика отправленных байтов нового потока до соединения или записи."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Run this fixture in an isolated dyad lifecycle and check stream allocation."
+        condition01 :[]char "The fixture closes the stream and performs the library's normal cleanup; the counter accessor does not take ownership."
+    ---
+    Fixture:
+        entry :[]char "capi_5d416440fd4f8901"
+        adapter :[]char "net\\dyad_getBytesSent"
+        call :[]char "net\\dyad_getBytesSent"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "stream"
+            meaning :[]char "A nonnull stream returned by dyad_newStream in an initialized fixture, with no connect, listen or write operation performed."
+    ---
+    Examples:
+        usage:
+            stream :@net\dyad\dyad_Stream
+            return: int
+            run:
+                return: net\dyad_getBytesSent(stream)
+    ---
+    Tests:
+        file :[]char "systems_dyad.help.lm2"
+        entry :[]char "C99Help_systems_dyad\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_systems_dyad\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read the sent-byte counter from a newly allocated stream before any connection or write."
+        behavior:
+            stream :@net\dyad\dyad_Stream
+            return: int
+            check:
+                input00_00 :@net\dyad\dyad_Stream stream
+                actual00 :int C99Help_systems_dyad\Examples\usage\run(input00_00)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            line :int 98
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for dyad_getBytesSent."
+            sha256 :[]char "37963ca7de81adaddd6cf16d489dc2c13a1063f3b0aad822c9de0d39a15af9ba"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/dyad/src/dyad.c"
+            line :int 870
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The constructor zero-initializes the stream, including bytesSent."
+            sha256 :[]char "e18636c8c35016049137f8985edcea287daa67d151cb1c5b2771ad4086b06a24"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/dyad/src/dyad.c"
+            line :int 1144
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns the stream's bytesSent field without network I/O."
+            sha256 :[]char "e18636c8c35016049137f8985edcea287daa67d151cb1c5b2771ad4086b06a24"
+        upstream000:
+            url :[]char "https://codeload.github.com/rxi/dyad/tar.gz/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/dyad/src/dyad.c"
+            line :int 1144
+            kind :[]char "c_source"
+            symbol :[]char "dyad_getBytesSent"
+            sha256 :[]char "e18636c8c35016049137f8985edcea287daa67d151cb1c5b2771ad4086b06a24"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1144"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1144"

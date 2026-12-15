@@ -1,0 +1,10 @@
+ScalarPlace:
+    return: int
+    run:
+        throws: copy(@(`:=`\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
+        int:
+            price := 12
+            quantity := 3
+            total := price * quantity
+        total := total + 6
+        return: total

@@ -1,0 +1,88 @@
+# Constructors for the repaired graph contract. The reader/grouper supplies
+# already selected operands; it never flattens an LMX stream into one expression.
+SyntaxGraph:
+    arena_parent_name_left_right_count:
+        arena :@KernelArena
+        @KernelLmx: parent name
+        @: left right
+        count :size_t
+        return: @KernelLmx
+        operation:
+            if: count < 1U || count > 2U || left = 0 || (count = 2U && right = 0)
+                return: 0
+            node :@KernelLmx Graph\arena_parent_count\create(arena parent count)
+            if: node = 0
+                return: 0
+            slots :@@ (cast: (@@) node\storage)
+            slots[0] := left
+            if: count = 2U
+                slots[1] := right
+            if: Names\arena_address_record\bind(arena node name) != 0
+                return: 0
+            return: node
+    ---
+    arena_parent_items_count:
+        arena :@KernelArena
+        parent :@KernelLmx
+        items :@@
+        count :size_t
+        return: @KernelLmx
+        # A single path Structure, named backslash. Slots hold ready pointer
+        # records or expression Structures that will produce pointers in frame.
+        path:
+            if: count != 0U && items = 0
+                return: 0
+            node :@KernelLmx Graph\arena_parent_count\create(arena parent count)
+            if: node = 0
+                return: 0
+            slots :@@ (cast: (@@) node\storage)
+            i :size_t 0U
+            while: i < count
+                slots[i] := items[i]
+                i += 1U
+            head :@KernelLmx Names\arena_bytes_count\intern(arena "\\" 1U)
+            if: Names\arena_address_record\bind(arena node head) != 0
+                return: 0
+            return: node
+    ---
+    arena_type_name_source:
+        arena :@KernelArena
+        @KernelLmx: type name
+        source :@
+        return: @byte
+        # Call preparation has selected explicit actual OR default. Missing
+        # source is an error, never permission to execute another initializer.
+        single:
+            if: source = 0 || type = 0 || name = 0
+                return: 0
+            value :@byte Records\arena_description_source\write(arena type source)
+            if: value = 0 || Names\arena_address_record\bind(arena value name) != 0
+                return: 0
+            return: value
+    ---
+    arena_parent_type_name_names_count_source:
+        arena :@KernelArena
+        @KernelLmx: parent type name names
+        count :size_t
+        source :@
+        return: @KernelLmx
+        # type is the prepared [count]T descriptor. There are no private
+        # per-element slots/TYPE headers: values are consecutive in storage.
+        group:
+            if: names = 0 || length(names) != count || (count != 0U && source = 0)
+                return: 0
+            array :@KernelLmx Arrays\arena_description_parent_count_source\create(arena type parent count source)
+            if: array = 0
+                return: 0
+            element :@KernelLmx Arrays\arena_description\dense(arena type)
+            width :size_t Types\item\bytes(element)
+            labels :@@ (cast: (@@) names\storage)
+            values :@byte (cast: (@byte) array\storage)
+            i :size_t 0U
+            while: i < count
+                if: Names\arena_address_record\bind(arena values + i * width (cast: (@KernelLmx) labels[i])) != 0
+                    return: 0
+                i += 1U
+            if: Names\arena_address_record\bind(arena array name) != 0
+                return: 0
+            return: array

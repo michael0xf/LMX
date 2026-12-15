@@ -1,0 +1,6 @@
+@int: p
+@char: q
+[]char: s "abc"
+fn: g ([]char: k "abc") int
+    return: length(k)
+end: g

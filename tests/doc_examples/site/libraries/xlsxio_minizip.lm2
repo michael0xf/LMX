@@ -1,0 +1,9 @@
+SameEntryName:
+    const: first :@char
+    const: second :@char
+    return: int
+    run:
+        int:
+            mode := 2
+            order := archive\minizip\unzStringFileNameCompare(first second mode)
+        return: order = 0

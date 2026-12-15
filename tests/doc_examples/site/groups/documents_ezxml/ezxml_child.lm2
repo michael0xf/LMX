@@ -1,0 +1,6 @@
+ReadEzxmlChild:
+    xml :document\markup\ezxml\ezxml_t
+    const: name :@char
+    return: document\markup\ezxml\ezxml_t
+    run:
+        return: document\markup\ezxml\ezxml_child(xml name)

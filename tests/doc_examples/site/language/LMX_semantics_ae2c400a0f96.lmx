@@ -1,0 +1,5 @@
+SumData:
+    int: a b
+    return: int
+
+SumSignature :: @SumData

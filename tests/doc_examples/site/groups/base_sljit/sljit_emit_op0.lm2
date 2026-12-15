@@ -1,0 +1,6 @@
+ReadSljitEmitOp0:
+    compiler :@code\jit\sljit\struct_sljit_compiler
+    op :code\jit\sljit\sljit_s32
+    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    run:
+        return: code\jit\sljit\sljit_emit_op0(compiler op)

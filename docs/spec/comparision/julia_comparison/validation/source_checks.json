@@ -1,0 +1,581 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "J01",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J01.lm3",
+      "sha256": "71b602e7eb73c5f63c101753286d32c4a4413b758130e9db16fe97085ed9145e",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J01",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J01.lm3",
+      "sha256": "ba6219f93426d09685810cd2f94456d8749851b033930109e54050863dfb2714",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J02",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J02.lm3",
+      "sha256": "72c6b766dfa0695772dfdb6e7749cf1567e3443c04de5688fa15427f6623e90b",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J02",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J02.lm3",
+      "sha256": "e520f9f452e510bba7e037cb172a515fe5b0b7834e7ab2dc6543f731384f36c9",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J03",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J03.lm3",
+      "sha256": "688a6e0033e419f6e0e2b655538462628547bc69552630efe9850c435bf6723a",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J03",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J03.lm3",
+      "sha256": "23d54f2b4e07d7298488771c0b05adbbae5c3eefcfa3ffa8fd1bd377e7164c77",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J04",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J04.lm3",
+      "sha256": "f51f70d3b820f9f4584504067bcc7dccd1bd627bbc209f35af475750fd1cb4ae",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J04",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J04.lm3",
+      "sha256": "820e5e442f9a1e1676c5f489f4b9b6ded3dbd87adc7ad6597cbc8b91325f81a2",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J05",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J05.lm3",
+      "sha256": "19dc1475ffc44dfb7ff44a910ea90e6e5182651f4b8181baa030ac5bd1fc293c",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J05",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J05.lm3",
+      "sha256": "0d88f739eeb207217bf6f2980d0bff8fca00afeafb700e3f6a97fd44754d36d4",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J06",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J06.lm3",
+      "sha256": "6da0554caa4241a9735d507e053dfc8e9237bd3133919a2918bfe6d1358ec535",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J06",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J06.lm3",
+      "sha256": "d792b01fffa6b3a0cb9765086f6fc39da335619e50f108a78f1d5b182f060303",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J07",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J07.lm3",
+      "sha256": "e1c28b9633986ff36cc65653fc0872e410732aefcedf6ce91edf3d239c792188",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J07",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J07.lm3",
+      "sha256": "85667e4e02d0202b508ac23b3ba1c04a73fa0d91d49be954817094ce5a8b8aa8",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J08",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J08.lm3",
+      "sha256": "6545bac5a0ca7fac1f222ec539e5f9730e9d9278619ebf4217e7f781a84ea3d2",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J08",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J08.lm3",
+      "sha256": "46423a3a0708e0c586cea874443bd01acf7f9885bf3b0d1ec484c18bbd5e369c",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J09",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J09.lm3",
+      "sha256": "2615e8d7f50510075b491e4b95ece616e885b25ffed4b63e7e397564e301b0ac",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J09",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J09.lm3",
+      "sha256": "1956af300e801c3c018916b11270ec5d28300a1fd7f26ef8a67a4a6e737cfc13",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J10",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J10.lm3",
+      "sha256": "84439dc6efb9d23f0e6c411577fd2d0dd3cf7a9d6e7c69f9858f6369f0c62427",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J10",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J10.lm3",
+      "sha256": "d870c6bd8b07466fb74620b44204e78ce26b7188e2160bb126f6ccd32aa42154",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J11",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J11.lm3",
+      "sha256": "af9a8ad5cd568bd76cb18aecb18407c556de4f1c78dd88596e3e8f1a5fd6fcde",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J11",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J11.lm3",
+      "sha256": "4f2e88216bd41bb121a47010b448280ab644d999fb64e00f74f9426a7de387af",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J12",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J12.lm3",
+      "sha256": "8763c98c80313b913727b2f0dc2396279e5eb45014c78a2e7af4dafb9d2c7e72",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J12",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J12.lm3",
+      "sha256": "da75ab50964a4f95ac234ed41c2b6ac78f418e1fa736982fbeb187fca97e3e96",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J13",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J13.lm3",
+      "sha256": "8c98c7d5cb3bf96f367f9091f3dae70fe81a094a9c7acacb557a6734171f506b",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J13",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J13.lm3",
+      "sha256": "45ddf228e8f247872156269c2ee4a79d8db807572d7da79b9c86ba7b0f390af9",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J14",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J14.lm3",
+      "sha256": "0fa84546085d9da3679e68a9e2321b22ebf58d642be27810f461875d63cbf52c",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J14",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J14.lm3",
+      "sha256": "8bf97b976e3d2b72e3427d2778a2036e5735ad8f2300ae38a54e632a7b9f0cbc",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J15",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J15.lm3",
+      "sha256": "3adaf17d77fe5e20386ba96118808e133241e83e1bde07f8bea76481cad393f7",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J15",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J15.lm3",
+      "sha256": "5b4fb0458cf805e90aafbcba1d93c2a6f8f7ee5b48dde56d1f17beb537a4062b",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J16",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J16.lm3",
+      "sha256": "47d7e851807991dd63223bf65c18d8e7a665168607c756c5329f2c4180a9526d",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J16",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J16.lm3",
+      "sha256": "e6ee04aaa7ac75e803987d1c2e06c88be6d1852381a0b05441995bdcc85eadf9",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J17",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J17.lm3",
+      "sha256": "e79bbb1e8ceea3e3c3d858d395d8b48f09aff7c514b3460c0a1ca9fa3f785fca",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J17",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J17.lm3",
+      "sha256": "2da182f6640b12da9aed66e2f9c84a807a18afd2b57e3a001d3f4f5e23b657f2",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J18",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J18.lm3",
+      "sha256": "4d3c033c1bc37e729d77a3349ab410206529aea55d09590f4b1551d9eebdf74e",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J18",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J18.lm3",
+      "sha256": "743056e46201dc45283e84f9e6a156116eb464ff61e82a4c68ac63bf4fb1df3f",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J19",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J19.lm3",
+      "sha256": "e32095d25902450ce2023d0faa037a698711b903ebe0fbdfde797a006fe377e3",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J19",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J19.lm3",
+      "sha256": "427b3c0bfac8f34c54a0c2ff59fdb088ea363761198faa30b6fea471935a4d56",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J20",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J20.lm3",
+      "sha256": "83483431e30152268020985241fd9ffa4dc63f4f4e54fa2d3776f235fd353eec",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J20",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J20.lm3",
+      "sha256": "6eea8253023b478d91b439fbc0d4fe0ccbefd289859416a9890e0b38681b26fb",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J21",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J21.lm3",
+      "sha256": "ec8fc42da89e986b50b357e48842a36422bf4497f93914ae54dcb6101eb3cbb9",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J21",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J21.lm3",
+      "sha256": "e5b9446ce8080df6bb8ce157d69b5f9d0cf876f1beec8382a0143be8d6dda461",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J22",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J22.lm3",
+      "sha256": "751271db58113b79ac50c631acee4132fc19261dac66f50703ec11638824e02a",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J22",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J22.lm3",
+      "sha256": "feb8b64486075d189d7a3837184d019594a5a011efd730ac29f37e48a0db6c46",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J23",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J23.lm3",
+      "sha256": "865160bd178917115756d8af5a6b9bcc7afdb2d650399e65331d39bd60170c14",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J23",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J23.lm3",
+      "sha256": "2395455065e696344e9e0e459176f31bf91f6dc1e0b64ea649c3491010bbc69f",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J24",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J24.lm3",
+      "sha256": "3abdd483b45fdea96a1c213c32176894c7caa848dd9e15fd685172bbec4545b0",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J24",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J24.lm3",
+      "sha256": "f6ac8c2660d693623275e57b05a909820b52a43300b128f0a361189d1fec137f",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J25",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J25.lm3",
+      "sha256": "5bc41f1496eb290c1a7a27052338af31f4bc9a9a9ec69f06e84dca697706711a",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J25",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J25.lm3",
+      "sha256": "3515de4354b91222d551acd4f1d9f68e9fb07472c6295410aa5f6eaea400f111",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J26",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J26.lm3",
+      "sha256": "0b8e7d18cbc1edc312eb90223f13d0996c00d12f1c0cffa0c214bda3428e6141",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J26",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J26.lm3",
+      "sha256": "98ec515e35c25a2e6914a04fd8ed750c1ae870c408ff2e376a9cf56cdc731948",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J27",
+      "language": "LMX",
+      "style": "procedural",
+      "source": "source/lmx/procedural/J27.lm3",
+      "sha256": "dac97e26d4305645262a5211a963d4e32fe9d92172f994622b97ca8230379ba6",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "J27",
+      "language": "LMX",
+      "style": "functional",
+      "source": "source/lmx/J27.lm3",
+      "sha256": "237c9c41b4aabda6641d38a1a387b47f878d53706d6381c357712308abba849d",
+      "status": "PASS",
+      "check": "source_json_equal",
+      "runtime_execution": "NOT_RUN"
+    }
+  ],
+  "core_coverage": {
+    "map": "library_comparisons/JI01_comparision.md",
+    "filter": "library_comparisons/JI01_comparision.md",
+    "foldl": "library_comparisons/JI01_comparision.md",
+    "scanl": "library_comparisons/JI01_comparision.md",
+    "zip": "library_comparisons/JI01_comparision.md",
+    "zipWith": "library_comparisons/JI01_comparision.md",
+    "bind": "library_comparisons/JI01_comparision.md",
+    "any": "library_comparisons/JI01_comparision.md",
+    "all": "library_comparisons/JI01_comparision.md",
+    "index": "library_comparisons/JI01_comparision.md",
+    "count": "library_comparisons/JI01_comparision.md",
+    "record": "library_comparisons/JI01_comparision.md",
+    "range": "library_comparisons/JI02_comparision.md",
+    "slice": "library_comparisons/JI02_comparision.md",
+    "reverse": "library_comparisons/JI02_comparision.md",
+    "compress": "library_comparisons/JI02_comparision.md",
+    "concat": "library_comparisons/JI02_comparision.md",
+    "transpose": "library_comparisons/JI02_comparision.md",
+    "append": "library_comparisons/JI03_comparision.md",
+    "splice": "library_comparisons/JI03_comparision.md",
+    "replaceRange": "library_comparisons/JI03_comparision.md",
+    "sort": "library_comparisons/JI04_comparision.md",
+    "unique": "library_comparisons/JI04_comparision.md",
+    "groupBy": "library_comparisons/JI04_comparision.md"
+  },
+  "foreign_custom_helpers_imported": false,
+  "runtime": {
+    "julia": {
+      "status": "NOT_RUN",
+      "executable": null
+    },
+    "lmx": {
+      "status": "NOT_RUN"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+requests:
+    value :int
+    return: int
+    real:
+        return: value * 2
+    proxy:
+        if: value < 0
+            return: 0
+        return: real()
+    demo:
+        request :@ @proxy
+        total :int request(-3)
+        total += request(7)
+        request := @real
+        return: total + request(-3)

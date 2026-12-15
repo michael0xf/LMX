@@ -1,0 +1,5 @@
+UniformWeight:
+    return: double
+    run:
+        double: first := 1.0, second := 1.0
+        return: math\cephes\beta(first second)

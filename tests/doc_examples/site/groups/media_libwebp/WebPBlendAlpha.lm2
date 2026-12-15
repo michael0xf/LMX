@@ -1,0 +1,3 @@
+if: hasItem
+    image\libwebp\WebPBlendAlpha(picture background_rgb)
+    calls += 1

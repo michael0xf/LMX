@@ -1,0 +1,9 @@
+# sig_tree_d, 4 Dec 2026 (coder): a `::` record in the DATA of the root, the unary form without a left name, and what P0 does with a block after `::`.
+SumSignature :: (int: a; int: b; return: int)
+F :: SumSignature
+
+Case:
+    int: seen 0
+    run:
+        :: (int: a; return: int)
+        data\seen := 42

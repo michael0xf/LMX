@@ -1,0 +1,71 @@
+include: "../net.lm2"
+include: "../../examples/more_systems_can_callbacks.h"
+include: "canard.h"
+
+CanardNative:
+    Bus:
+        lmxType :[]char "Bus"
+        cType :[]char "more_systems_can_bus"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_systems_can_callbacks.h"
+        binding :[]char "native_alias"
+    Allocator:
+        lmxType :[]char "Allocator"
+        cType :[]char "canard_mem_vtable_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
+    Memory:
+        lmxType :[]char "Memory"
+        cType :[]char "canard_mem_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
+    Resources:
+        lmxType :[]char "Resources"
+        cType :[]char "canard_mem_set_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
+    Callbacks:
+        lmxType :[]char "Callbacks"
+        cType :[]char "canard_vtable_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
+    Node:
+        lmxType :[]char "Node"
+        cType :[]char "canard_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
+    Payload:
+        lmxType :[]char "Payload"
+        cType :[]char "canard_bytes_chain_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
+    configureAllocatorCall:
+        allocator :@Allocator
+        run:
+            allocator\free := c.more_systems_can_free
+            allocator\alloc := c.more_systems_can_alloc
+    ---
+    configureAllocatorCallSignature :: configureAllocatorCall
+    configureAllocator :@configureAllocatorCallSignature @(configureAllocatorCall\run)
+    configureCallbacksCall:
+        callbacks :@Callbacks
+        run:
+            callbacks\now := c.more_systems_can_now
+            callbacks\tx := c.more_systems_can_send
+            callbacks\filter := 0
+    ---
+    configureCallbacksCallSignature :: configureCallbacksCall
+    configureCallbacks :@configureCallbacksCallSignature @(configureCallbacksCall\run)
+    canard_prio_nominalCall:
+        return: c.canard_prio_t
+        run:
+            return: c.canard_prio_nominal
+    ---
+    canard_prio_nominalCallSignature :: canard_prio_nominalCall
+    canard_prio_nominal :@canard_prio_nominalCallSignature @(canard_prio_nominalCall\run)

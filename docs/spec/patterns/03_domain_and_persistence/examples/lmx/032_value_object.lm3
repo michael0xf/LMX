@@ -1,0 +1,19 @@
+immutable: Money:
+    cents :int 100
+    currency :int 840
+
+MoneyFields:
+    value :@
+    return: @
+    select:
+        return: (value\cents; value\currency)
+
+Demo:
+    return: int
+    run:
+        throws: copy(@(FxThrows\predicate)) FxRecordArity
+        @:
+            first := (copy(@Money))
+            second := (copy(@Money))
+            third := (immutable: (int: cents := 100, currency := 978))
+        return: equals(first, second, @(MoneyFields\select)) * 10 + equals(first, third, @(MoneyFields\select))

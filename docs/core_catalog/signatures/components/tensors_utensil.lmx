@@ -1,0 +1,471 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_tensors_utensil:
+    d_0308340c09fac4069df7:
+        @BridgeAbi\Pointer: arg_o arg_s arg_a
+        return: @BridgeAbi\Pointer
+    d_0a16fc467927ae539fcc:
+        @BridgeAbi\Pointer: arg_objs arg_keys
+        arg_n :int
+        return: @BridgeAbi\Pointer
+    d_1b15a67f9173f168902d:
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
+        arg_arg4 :int
+    d_1e47a92a825c573a44e1:
+        @BridgeAbi\Pointer: arg_ctx arg_graph arg_feed_keys arg_feed_bufs arg_feed_shapes
+        arg_nfeeds :int
+        @BridgeAbi\Pointer: arg_res_keys arg_res_bufs arg_res_shapes
+        arg_nres :int
+    d_36eefd88b6a1dedabad7:
+        @BridgeAbi\Pointer: arg_buf arg_shape
+        return: @BridgeAbi\Pointer
+    d_3e5797ab6689c93fd2a1:
+        @BridgeAbi\Pointer: arg_graph arg_shape
+        return: @BridgeAbi\Pointer
+    d_3e7eba019dd0e2fc2c66:
+        @BridgeAbi\Pointer: arg_o arg_s
+        return: @BridgeAbi\Pointer
+    d_454f9f7f09d5d2db21cf:
+        @BridgeAbi\Pointer: arg_o arg_s arg_a
+    d_4ca2836ee25cffc21b72:
+        @BridgeAbi\Pointer: arg_o arg_s
+        long: arg_a arg_b arg_c arg_d
+        return: @BridgeAbi\Pointer
+    d_626bd31c008fc6f377ee:
+        arg_ctx :@BridgeAbi\Pointer
+    d_86887bb5ebb6c9d0b691:
+        return: @BridgeAbi\Pointer
+    d_8978509aca97b084b0b7:
+        @BridgeAbi\Pointer: arg_o arg_s
+    d_8dd35f6e797693b1d35a:
+        arg_objs :@BridgeAbi\Pointer
+        arg_n :int
+        return: @BridgeAbi\Pointer
+    d_916c1b44666aac0efecd:
+        int: arg_a arg_b arg_c arg_d
+        return: @BridgeAbi\Pointer
+    d_a8188c8d35376e6f8c92:
+        arg_slot :@BridgeAbi\Pointer
+        int: arg_N arg_C arg_H arg_W arg_Cout arg_KH arg_KW arg_stride arg_pad
+        return: @BridgeAbi\Pointer
+    d_ab6e7017219f0ccdd601:
+        @BridgeAbi\Pointer: arg_o arg_s
+        long: arg_a arg_b
+        return: @BridgeAbi\Pointer
+    d_ac46213560ceaea88faa:
+        arg_g :@BridgeAbi\Pointer
+    d_b957610b78f2178e0595:
+        @BridgeAbi\Pointer: arg_c arg_name
+        return: @BridgeAbi\Pointer
+    d_bb5bb1b3a77487eecdeb: ()
+    d_bd47dbfd8e2d57fe5cdb:
+        int: arg_N arg_C arg_H arg_W arg_Cout arg_KH arg_KW arg_stride arg_pad
+        return: @BridgeAbi\Pointer
+    d_c0bc049367439afabb08:
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
+        arg_arg3 :int
+    d_cb75457edbef177963fa:
+        arg_c :@BridgeAbi\Pointer
+        return: @BridgeAbi\Pointer
+    d_cc08826d1cabf17f1f00:
+        arg_v :long
+        return: @BridgeAbi\Pointer
+    d_ea0f68529152a06f3754:
+        @BridgeAbi\Pointer: arg_o arg_s
+        return: ulong
+
+C99Signatures_tensors_utensil:
+    Facades:
+        ew_add :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_binary :: tensor\utensil\case\mixed_ref_ut_tensor_ref_ut_tensor_const_char_ptr_ew_binary_fn_callback\a_b_kern_fn
+        ew_div :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_exp :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_hardsigmoid :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_hardswish :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_mul :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_neg :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_relu :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_relu6 :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_sigmoid :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_sub :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_tanh :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_unary :: tensor\utensil\case\mixed_ref_ut_tensor_const_char_ptr_ew_unary_fn_callback\a_kern_fn
+        gemm :: tensor\utensil\case\mixed_const_float_ptr_const_float_ptr_ref_float_int_int_int_native_bool_native_bool\a_b_c_m_n_k_ta_tb_to_void
+        ut_adam_alloc :: tensor\utensil\case\mixed_ref_ref_ut_tensor_int_float_float_float_float_float\params_n_lr_beta1_beta2_eps_wd_to_ut_adam
+        ut_adam_free :: tensor\utensil\case\ref_ut_adam\o_to_void
+        ut_adam_step :: tensor\utensil\case\mixed_ref_ut_adam_float\o_clip_to_void
+        ut_add :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_alloc :: tensor\utensil\case\mixed_int_const_int_ptr_ut_dev\ndim_dim_dev_to_ref_ut_tensor
+        ut_avgpool2d :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int\x_kh_kw_stride_pad
+        ut_avgpool2d_backward :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int_int_int_int_int\grad_out_N_C_H_W_kh_kw_stride_pad
+        ut_batchnorm2d_alloc :: tensor\utensil\case\mixed_int_ut_dev\c_dev_to_ut_batchnorm2d
+        ut_batchnorm2d_backward :: tensor\utensil\case\mixed_ref_ut_batchnorm2d_ref_ut_batchnorm2d_cache_ref_ut_tensor_ref_88b29c6d6430\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_batchnorm2d_cache_free :: tensor\utensil\case\ref_ut_batchnorm2d_cache\c_to_void
+        ut_batchnorm2d_forward :: tensor\utensil\case\mixed_ref_ut_batchnorm2d_ref_ut_tensor_native_bool_ref_ut_batchnorm2d_cache\l_x_training_cache_to_ref_ut_tensor
+        ut_batchnorm2d_free :: tensor\utensil\case\ref_ut_batchnorm2d\l_to_void
+        ut_clone :: tensor\utensil\case\ref_ut_tensor\t
+        ut_col2im :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int_int_int_int_int\col_N_C_H_W_kh_kw_stride_pad
+        ut_conv1d_alloc :: tensor\utensil\case\mixed_int_int_int_int_int_native_bool_ut_dev\in_c_out_c_kw_stride_pad_bias_dev_to_ut_conv1d
+        ut_conv1d_backward :: tensor\utensil\case\mixed_ref_ut_conv1d_ref_ut_conv1d_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_conv1d_cache_free :: tensor\utensil\case\ref_ut_conv1d_cache\c_to_void
+        ut_conv1d_forward :: tensor\utensil\case\mixed_ref_ut_conv1d_ref_ut_tensor_ref_ut_conv1d_cache\l_x_cache_to_ref_ut_tensor
+        ut_conv1d_free :: tensor\utensil\case\ref_ut_conv1d\l_to_void
+        ut_conv2d_alloc :: tensor\utensil\case\mixed_int_int_int_int_int_int_native_bool_ut_dev\in_c_out_c_kh_kw_stride_pad_bias_dev_to_ut_conv2d
+        ut_conv2d_backward :: tensor\utensil\case\mixed_ref_ut_conv2d_ref_ut_conv2d_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_conv2d_cache_free :: tensor\utensil\case\ref_ut_conv2d_cache\c_to_void
+        ut_conv2d_forward :: tensor\utensil\case\mixed_ref_ut_conv2d_ref_ut_tensor_ref_ut_conv2d_cache\l_x_cache_to_ref_ut_tensor
+        ut_conv2d_free :: tensor\utensil\case\ref_ut_conv2d\l_to_void
+        ut_cross_entropy :: tensor\utensil\case\mixed_ref_ut_tensor_const_int_ptr_ref_ut_tensor\logits_labels_grad_in_to_float
+        ut_div :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_dwconv2d_alloc :: tensor\utensil\case\mixed_int_int_int_int_int_native_bool_ut_dev\c_kh_kw_stride_pad_bias_dev_to_ut_dwconv2d
+        ut_dwconv2d_backward :: tensor\utensil\case\mixed_ref_ut_dwconv2d_ref_ut_dwconv2d_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_dwconv2d_cache_free :: tensor\utensil\case\ref_ut_dwconv2d_cache\c_to_void
+        ut_dwconv2d_forward :: tensor\utensil\case\mixed_ref_ut_dwconv2d_ref_ut_tensor_ref_ut_dwconv2d_cache\l_x_cache_to_ref_ut_tensor
+        ut_dwconv2d_free :: tensor\utensil\case\ref_ut_dwconv2d\l_to_void
+        ut_exp :: tensor\utensil\case\ref_ut_tensor\a
+        ut_free :: tensor\utensil\case\ref_ut_tensor\t_to_void
+        ut_from_data :: tensor\utensil\case\mixed_int_const_int_ptr_const_float_ptr_ut_dev\ndim_dim_data_dev_to_ref_ut_tensor
+        ut_global_avgpool2d :: tensor\utensil\case\ref_ut_tensor\x
+        ut_global_avgpool2d_backward :: tensor\utensil\case\mixed_ref_ut_tensor_int_int\grad_out_H_W
+        ut_hardsigmoid :: tensor\utensil\case\ref_ut_tensor\a
+        ut_hardswish :: tensor\utensil\case\ref_ut_tensor\a
+        ut_im2col :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int\x_kh_kw_stride_pad
+        ut_index :: tensor\utensil\case\mixed_ut_shape_const_int_ptr\s_idx_to_int
+        ut_layernorm_alloc :: tensor\utensil\case\mixed_int_ut_dev\d_dev_to_ut_layernorm
+        ut_layernorm_backward :: tensor\utensil\case\mixed_ref_ut_layernorm_ref_ut_layernorm_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_layernorm_cache_free :: tensor\utensil\case\ref_ut_layernorm_cache\c_to_void
+        ut_layernorm_forward :: tensor\utensil\case\mixed_ref_ut_layernorm_ref_ut_tensor_ref_ut_layernorm_cache\l_x_cache_to_ref_ut_tensor
+        ut_layernorm_free :: tensor\utensil\case\ref_ut_layernorm\l_to_void
+        ut_linear_alloc :: tensor\utensil\case\mixed_int_int_native_bool_ut_dev\in_out_bias_dev_to_ut_linear
+        ut_linear_backward :: tensor\utensil\case\mixed_ref_ut_linear_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_x_grad_out_dW_db_to_ref_ut_tensor
+        ut_linear_forward :: tensor\utensil\case\mixed_ref_ut_linear_ref_ut_tensor\lx_to_ref_ut_tensor
+        ut_linear_free :: tensor\utensil\case\ref_ut_linear\l_to_void
+        ut_lstm_alloc :: tensor\utensil\case\mixed_int_int_ut_dev\in_hidden_dev_to_ut_lstm
+        ut_lstm_backward :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_lstm_cache_ref_ut_tensor_ref_ut_tensor_ref_efab121d15c4\l_c_dh_dc_dW_ih_dW_hh_db_dx_dh_prev_dc_prev_to_void
+        ut_lstm_backward_seq :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_lstm_seq_cache_ref_ut_tensor_ref_ut_tensor_7c146df3c5b8\l_cache_grad_h_seq_dW_ih_dW_hh_db_to_ref_ut_tensor
+        ut_lstm_cache_free :: tensor\utensil\case\ref_ut_lstm_cache\c_to_void
+        ut_lstm_forward_seq :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ut_l_55252f8e90c5\l_x_seq_h0_c0_cache_h_n_c_n_to_ref_ut_tensor
+        ut_lstm_free :: tensor\utensil\case\ref_ut_lstm\l_to_void
+        ut_lstm_seq_cache_free :: tensor\utensil\case\ref_ut_lstm_seq_cache\c_to_void
+        ut_lstm_step :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ref_2d889f85d72a\l_x_h_prev_c_prev_c_out_cache_to_ref_ut_tensor
+        ut_matmul :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_matmul_t :: tensor\utensil\case\mixed_ref_ut_tensor_ref_ut_tensor_native_bool_native_bool\a_b_ta_tb
+        ut_maxpool2d :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int_ref_ut_maxpool2d_cache\x_kh_kw_stride_pad_cache
+        ut_maxpool2d_backward :: tensor\utensil\case\mixed_ref_ut_maxpool2d_cache_ref_ut_tensor\cache_grad_out_to_ref_ut_tensor
+        ut_maxpool2d_cache_free :: tensor\utensil\case\ref_ut_maxpool2d_cache\c_to_void
+        ut_metal_ctx :: tensor\utensil\case\none\empty_to_ref_
+        ut_mse :: tensor\utensil\case\ref_ut_tensor\pred_target_grad_in_to_float
+        ut_mul :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_neg :: tensor\utensil\case\ref_ut_tensor\a
+        ut_randn :: tensor\utensil\case\mixed_int_ref_int_float_float_ut_dev\ndim_dim_mean_stddev_dev_to_ref_ut_tensor
+        ut_relu :: tensor\utensil\case\ref_ut_tensor\a
+        ut_relu6 :: tensor\utensil\case\ref_ut_tensor\a
+        ut_relu6_backward :: tensor\utensil\case\ref_ut_tensor\grad_out_fwd_input
+        ut_relu_backward :: tensor\utensil\case\ref_ut_tensor\grad_out_fwd_input
+        ut_reshape :: tensor\utensil\case\mixed_ref_ut_tensor_int_const_int_ptr\t_ndim_dims_to_void
+        ut_retain :: tensor\utensil\case\ref_ut_tensor\t
+        ut_scale :: tensor\utensil\case\mixed_ref_ut_tensor_float\as
+        ut_sgd_alloc :: tensor\utensil\case\mixed_ref_ref_ut_tensor_int_float_float\params_n_lr_mom_to_ut_sgd
+        ut_sgd_free :: tensor\utensil\case\ref_ut_sgd\o_to_void
+        ut_sgd_step :: tensor\utensil\case\mixed_ref_ut_sgd_float\o_clip_to_void
+        ut_sgd_zero :: tensor\utensil\case\ref_ut_sgd\o_to_void
+        ut_shape_new :: tensor\utensil\case\mixed_int_const_int_ptr\ndim_dim_to_ut_shape
+        ut_sigmoid :: tensor\utensil\case\ref_ut_tensor\a
+        ut_softmax :: tensor\utensil\case\mixed_ref_ut_tensor_int\t_dim
+        ut_sub :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_sync_cpu :: tensor\utensil\case\ref_ut_tensor\t_to_void
+        ut_sync_gpu :: tensor\utensil\case\ref_ut_tensor\t_to_void
+        ut_tanh :: tensor\utensil\case\ref_ut_tensor\a
+        ut_to_device :: tensor\utensil\case\mixed_ref_ut_tensor_ut_dev\t_dev_to_void
+        ut_transpose :: tensor\utensil\case\mixed_ref_ut_tensor_int_int\t_dim0_dim1
+        ut_view :: tensor\utensil\case\mixed_ref_ut_tensor_int_const_int_ptr\t_ndim_dim
+    Native:
+        _c0 :: C99SignatureData_tensors_utensil\d_3e7eba019dd0e2fc2c66
+        _l0 :: C99SignatureData_tensors_utensil\d_ea0f68529152a06f3754
+        _m0 :: C99SignatureData_tensors_utensil\d_3e7eba019dd0e2fc2c66
+        _m1 :: C99SignatureData_tensors_utensil\d_0308340c09fac4069df7
+        _m1s :: C99SignatureData_tensors_utensil\d_0308340c09fac4069df7
+        _m2ll :: C99SignatureData_tensors_utensil\d_ab6e7017219f0ccdd601
+        _m4l :: C99SignatureData_tensors_utensil\d_4ca2836ee25cffc21b72
+        _mns :: C99SignatureData_tensors_utensil\d_cc08826d1cabf17f1f00
+        _mps_ph :: C99SignatureData_tensors_utensil\d_3e5797ab6689c93fd2a1
+        _mps_run :: C99SignatureData_tensors_utensil\d_1e47a92a825c573a44e1
+        _mps_shape4 :: C99SignatureData_tensors_utensil\d_916c1b44666aac0efecd
+        _mps_tdata :: C99SignatureData_tensors_utensil\d_36eefd88b6a1dedabad7
+        _mtl_free :: C99SignatureData_tensors_utensil\d_626bd31c008fc6f377ee
+        _mtl_get_cmd :: C99SignatureData_tensors_utensil\d_cb75457edbef177963fa
+        _mtl_get_pl :: C99SignatureData_tensors_utensil\d_b957610b78f2178e0595
+        _mtl_init :: C99SignatureData_tensors_utensil\d_86887bb5ebb6c9d0b691
+        _nsarr :: C99SignatureData_tensors_utensil\d_8dd35f6e797693b1d35a
+        _nsdict :: C99SignatureData_tensors_utensil\d_0a16fc467927ae539fcc
+        _p0 :: C99SignatureData_tensors_utensil\d_3e7eba019dd0e2fc2c66
+        _ut_conv2d_graph_build :: C99SignatureData_tensors_utensil\d_bd47dbfd8e2d57fe5cdb
+        _ut_conv2d_graph_free :: C99SignatureData_tensors_utensil\d_ac46213560ceaea88faa
+        _ut_conv2d_graph_get :: C99SignatureData_tensors_utensil\d_a8188c8d35376e6f8c92
+        _ut_metal_cleanup :: C99SignatureData_tensors_utensil\d_bb5bb1b3a77487eecdeb
+        _v0 :: C99SignatureData_tensors_utensil\d_8978509aca97b084b0b7
+        _v1 :: C99SignatureData_tensors_utensil\d_454f9f7f09d5d2db21cf
+        ew_add :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_binary :: tensor\utensil\case\mixed_ref_ut_tensor_ref_ut_tensor_const_char_ptr_ew_binary_fn_callback\a_b_kern_fn
+        ew_div :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_exp :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_hardsigmoid :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_hardswish :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_mul :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_neg :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_relu :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_relu6 :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_sigmoid :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_sub :: tensor\utensil\case\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void
+        ew_tanh :: tensor\utensil\case\mixed_ref_float_const_float_ptr_int\out_a_n_to_void
+        ew_unary :: tensor\utensil\case\mixed_ref_ut_tensor_const_char_ptr_ew_unary_fn_callback\a_kern_fn
+        gemm :: tensor\utensil\case\mixed_const_float_ptr_const_float_ptr_ref_float_int_int_int_native_bool_native_bool\a_b_c_m_n_k_ta_tb_to_void
+        ut_adam_alloc :: tensor\utensil\case\mixed_ref_ref_ut_tensor_int_float_float_float_float_float\params_n_lr_beta1_beta2_eps_wd_to_ut_adam
+        ut_adam_free :: tensor\utensil\case\ref_ut_adam\o_to_void
+        ut_adam_step :: tensor\utensil\case\mixed_ref_ut_adam_float\o_clip_to_void
+        ut_add :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_alloc :: tensor\utensil\case\mixed_int_const_int_ptr_ut_dev\ndim_dim_dev_to_ref_ut_tensor
+        ut_avgpool2d :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int\x_kh_kw_stride_pad
+        ut_avgpool2d_backward :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int_int_int_int_int\grad_out_N_C_H_W_kh_kw_stride_pad
+        ut_batchnorm2d_alloc :: tensor\utensil\case\mixed_int_ut_dev\c_dev_to_ut_batchnorm2d
+        ut_batchnorm2d_backward :: tensor\utensil\case\mixed_ref_ut_batchnorm2d_ref_ut_batchnorm2d_cache_ref_ut_tensor_ref_88b29c6d6430\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_batchnorm2d_cache_free :: tensor\utensil\case\ref_ut_batchnorm2d_cache\c_to_void
+        ut_batchnorm2d_forward :: tensor\utensil\case\mixed_ref_ut_batchnorm2d_ref_ut_tensor_native_bool_ref_ut_batchnorm2d_cache\l_x_training_cache_to_ref_ut_tensor
+        ut_batchnorm2d_free :: tensor\utensil\case\ref_ut_batchnorm2d\l_to_void
+        ut_clone :: tensor\utensil\case\ref_ut_tensor\t
+        ut_col2im :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int_int_int_int_int\col_N_C_H_W_kh_kw_stride_pad
+        ut_conv1d_alloc :: tensor\utensil\case\mixed_int_int_int_int_int_native_bool_ut_dev\in_c_out_c_kw_stride_pad_bias_dev_to_ut_conv1d
+        ut_conv1d_backward :: tensor\utensil\case\mixed_ref_ut_conv1d_ref_ut_conv1d_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_conv1d_cache_free :: tensor\utensil\case\ref_ut_conv1d_cache\c_to_void
+        ut_conv1d_forward :: tensor\utensil\case\mixed_ref_ut_conv1d_ref_ut_tensor_ref_ut_conv1d_cache\l_x_cache_to_ref_ut_tensor
+        ut_conv1d_free :: tensor\utensil\case\ref_ut_conv1d\l_to_void
+        ut_conv2d_alloc :: tensor\utensil\case\mixed_int_int_int_int_int_int_native_bool_ut_dev\in_c_out_c_kh_kw_stride_pad_bias_dev_to_ut_conv2d
+        ut_conv2d_backward :: tensor\utensil\case\mixed_ref_ut_conv2d_ref_ut_conv2d_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_conv2d_cache_free :: tensor\utensil\case\ref_ut_conv2d_cache\c_to_void
+        ut_conv2d_forward :: tensor\utensil\case\mixed_ref_ut_conv2d_ref_ut_tensor_ref_ut_conv2d_cache\l_x_cache_to_ref_ut_tensor
+        ut_conv2d_free :: tensor\utensil\case\ref_ut_conv2d\l_to_void
+        ut_cross_entropy :: tensor\utensil\case\mixed_ref_ut_tensor_const_int_ptr_ref_ut_tensor\logits_labels_grad_in_to_float
+        ut_div :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_dwconv2d_alloc :: tensor\utensil\case\mixed_int_int_int_int_int_native_bool_ut_dev\c_kh_kw_stride_pad_bias_dev_to_ut_dwconv2d
+        ut_dwconv2d_backward :: tensor\utensil\case\mixed_ref_ut_dwconv2d_ref_ut_dwconv2d_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_dwconv2d_cache_free :: tensor\utensil\case\ref_ut_dwconv2d_cache\c_to_void
+        ut_dwconv2d_forward :: tensor\utensil\case\mixed_ref_ut_dwconv2d_ref_ut_tensor_ref_ut_dwconv2d_cache\l_x_cache_to_ref_ut_tensor
+        ut_dwconv2d_free :: tensor\utensil\case\ref_ut_dwconv2d\l_to_void
+        ut_exp :: tensor\utensil\case\ref_ut_tensor\a
+        ut_free :: tensor\utensil\case\ref_ut_tensor\t_to_void
+        ut_from_data :: tensor\utensil\case\mixed_int_const_int_ptr_const_float_ptr_ut_dev\ndim_dim_data_dev_to_ref_ut_tensor
+        ut_global_avgpool2d :: tensor\utensil\case\ref_ut_tensor\x
+        ut_global_avgpool2d_backward :: tensor\utensil\case\mixed_ref_ut_tensor_int_int\grad_out_H_W
+        ut_hardsigmoid :: tensor\utensil\case\ref_ut_tensor\a
+        ut_hardswish :: tensor\utensil\case\ref_ut_tensor\a
+        ut_im2col :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int\x_kh_kw_stride_pad
+        ut_index :: tensor\utensil\case\mixed_ut_shape_const_int_ptr\s_idx_to_int
+        ut_layernorm_alloc :: tensor\utensil\case\mixed_int_ut_dev\d_dev_to_ut_layernorm
+        ut_layernorm_backward :: tensor\utensil\case\mixed_ref_ut_layernorm_ref_ut_layernorm_cache_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_cache_grad_out_dW_db_to_ref_ut_tensor
+        ut_layernorm_cache_free :: tensor\utensil\case\ref_ut_layernorm_cache\c_to_void
+        ut_layernorm_forward :: tensor\utensil\case\mixed_ref_ut_layernorm_ref_ut_tensor_ref_ut_layernorm_cache\l_x_cache_to_ref_ut_tensor
+        ut_layernorm_free :: tensor\utensil\case\ref_ut_layernorm\l_to_void
+        ut_linear_alloc :: tensor\utensil\case\mixed_int_int_native_bool_ut_dev\in_out_bias_dev_to_ut_linear
+        ut_linear_backward :: tensor\utensil\case\mixed_ref_ut_linear_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor\l_x_grad_out_dW_db_to_ref_ut_tensor
+        ut_linear_forward :: tensor\utensil\case\mixed_ref_ut_linear_ref_ut_tensor\lx_to_ref_ut_tensor
+        ut_linear_free :: tensor\utensil\case\ref_ut_linear\l_to_void
+        ut_lstm_alloc :: tensor\utensil\case\mixed_int_int_ut_dev\in_hidden_dev_to_ut_lstm
+        ut_lstm_backward :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_lstm_cache_ref_ut_tensor_ref_ut_tensor_ref_efab121d15c4\l_c_dh_dc_dW_ih_dW_hh_db_dx_dh_prev_dc_prev_to_void
+        ut_lstm_backward_seq :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_lstm_seq_cache_ref_ut_tensor_ref_ut_tensor_7c146df3c5b8\l_cache_grad_h_seq_dW_ih_dW_hh_db_to_ref_ut_tensor
+        ut_lstm_cache_free :: tensor\utensil\case\ref_ut_lstm_cache\c_to_void
+        ut_lstm_forward_seq :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ut_l_55252f8e90c5\l_x_seq_h0_c0_cache_h_n_c_n_to_ref_ut_tensor
+        ut_lstm_free :: tensor\utensil\case\ref_ut_lstm\l_to_void
+        ut_lstm_seq_cache_free :: tensor\utensil\case\ref_ut_lstm_seq_cache\c_to_void
+        ut_lstm_step :: tensor\utensil\case\mixed_ref_ut_lstm_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ref_2d889f85d72a\l_x_h_prev_c_prev_c_out_cache_to_ref_ut_tensor
+        ut_matmul :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_matmul_t :: tensor\utensil\case\mixed_ref_ut_tensor_ref_ut_tensor_native_bool_native_bool\a_b_ta_tb
+        ut_maxpool2d :: tensor\utensil\case\mixed_ref_ut_tensor_int_int_int_int_ref_ut_maxpool2d_cache\x_kh_kw_stride_pad_cache
+        ut_maxpool2d_backward :: tensor\utensil\case\mixed_ref_ut_maxpool2d_cache_ref_ut_tensor\cache_grad_out_to_ref_ut_tensor
+        ut_maxpool2d_cache_free :: tensor\utensil\case\ref_ut_maxpool2d_cache\c_to_void
+        ut_metal_ctx :: tensor\utensil\case\none\empty_to_ref_
+        ut_mse :: tensor\utensil\case\ref_ut_tensor\pred_target_grad_in_to_float
+        ut_mul :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_neg :: tensor\utensil\case\ref_ut_tensor\a
+        ut_randn :: tensor\utensil\case\mixed_int_ref_int_float_float_ut_dev\ndim_dim_mean_stddev_dev_to_ref_ut_tensor
+        ut_relu :: tensor\utensil\case\ref_ut_tensor\a
+        ut_relu6 :: tensor\utensil\case\ref_ut_tensor\a
+        ut_relu6_backward :: tensor\utensil\case\ref_ut_tensor\grad_out_fwd_input
+        ut_relu_backward :: tensor\utensil\case\ref_ut_tensor\grad_out_fwd_input
+        ut_reshape :: tensor\utensil\case\mixed_ref_ut_tensor_int_const_int_ptr\t_ndim_dims_to_void
+        ut_retain :: tensor\utensil\case\ref_ut_tensor\t
+        ut_scale :: tensor\utensil\case\mixed_ref_ut_tensor_float\as
+        ut_sgd_alloc :: tensor\utensil\case\mixed_ref_ref_ut_tensor_int_float_float\params_n_lr_mom_to_ut_sgd
+        ut_sgd_free :: tensor\utensil\case\ref_ut_sgd\o_to_void
+        ut_sgd_step :: tensor\utensil\case\mixed_ref_ut_sgd_float\o_clip_to_void
+        ut_sgd_zero :: tensor\utensil\case\ref_ut_sgd\o_to_void
+        ut_shape_new :: tensor\utensil\case\mixed_int_const_int_ptr\ndim_dim_to_ut_shape
+        ut_sigmoid :: tensor\utensil\case\ref_ut_tensor\a
+        ut_softmax :: tensor\utensil\case\mixed_ref_ut_tensor_int\t_dim
+        ut_sub :: tensor\utensil\case\ref_ut_tensor\ab
+        ut_sync_cpu :: tensor\utensil\case\ref_ut_tensor\t_to_void
+        ut_sync_gpu :: tensor\utensil\case\ref_ut_tensor\t_to_void
+        ut_tanh :: tensor\utensil\case\ref_ut_tensor\a
+        ut_to_device :: tensor\utensil\case\mixed_ref_ut_tensor_ut_dev\t_dev_to_void
+        ut_transpose :: tensor\utensil\case\mixed_ref_ut_tensor_int_int\t_dim0_dim1
+        ut_view :: tensor\utensil\case\mixed_ref_ut_tensor_int_const_int_ptr\t_ndim_dim
+    Callbacks:
+        ew_binary__arg_fn :: C99SignatureData_tensors_utensil\d_1b15a67f9173f168902d
+        ew_unary__arg_fn :: C99SignatureData_tensors_utensil\d_c0bc049367439afabb08
+
+C99SignatureIndex_tensors_utensil:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "tensors:utensil"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_02ce32afc8026286 :@ ("ew_mul";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_mul";"C99Signatures_tensors_utensil\\Native\\ew_mul";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_02ce32afc8026286";"")
+        capi_0311d7424c879691 :@ ("ut_relu";"function";"C99Signatures_tensors_utensil\\Facades\\ut_relu";"C99Signatures_tensors_utensil\\Native\\ut_relu";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0311d7424c879691";"")
+        capi_06d2377f504fb75f :@ ("_mps_shape4";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mps_shape4";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_06d2377f504fb75f";"")
+        capi_085c65e734954d94 :@ ("ew_binary";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_binary";"C99Signatures_tensors_utensil\\Native\\ew_binary";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_085c65e734954d94";"")
+        capi_09ef332fb7fb77ea :@ ("ut_neg";"function";"C99Signatures_tensors_utensil\\Facades\\ut_neg";"C99Signatures_tensors_utensil\\Native\\ut_neg";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_09ef332fb7fb77ea";"")
+        capi_0ad7f5b083f9a609 :@ ("ew_relu6";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_relu6";"C99Signatures_tensors_utensil\\Native\\ew_relu6";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0ad7f5b083f9a609";"")
+        capi_0b1078f3f8fc5b19 :@ ("_mtl_flush";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0b1078f3f8fc5b19";"")
+        capi_0b91f3608b77d01b :@ ("gemm";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\gemm";"C99Signatures_tensors_utensil\\Native\\gemm";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0b91f3608b77d01b";"")
+        capi_0c60b894c8c18922 :@ ("ew_sigmoid";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_sigmoid";"C99Signatures_tensors_utensil\\Native\\ew_sigmoid";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0c60b894c8c18922";"")
+        capi_0d8abb8b15a44573 :@ ("ut_conv1d_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv1d_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_conv1d_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0d8abb8b15a44573";"")
+        capi_0d9c1c52d46d3b34 :@ ("_mtl_buf_alloc";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0d9c1c52d46d3b34";"")
+        capi_0dddd5787d4a1cfb :@ ("_m1";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_m1";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_0dddd5787d4a1cfb";"")
+        capi_118ec78122f0629f :@ ("ut_dwconv2d_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_dwconv2d_alloc";"C99Signatures_tensors_utensil\\Native\\ut_dwconv2d_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_118ec78122f0629f";"")
+        capi_11f1a742d3eaf85c :@ ("ut_linear_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_linear_free";"C99Signatures_tensors_utensil\\Native\\ut_linear_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_11f1a742d3eaf85c";"")
+        capi_14388960473b2af6 :@ ("ut_index";"function";"C99Signatures_tensors_utensil\\Facades\\ut_index";"C99Signatures_tensors_utensil\\Native\\ut_index";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_14388960473b2af6";"")
+        capi_14e57780f153cdb9 :@ ("ut_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_free";"C99Signatures_tensors_utensil\\Native\\ut_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_14e57780f153cdb9";"")
+        capi_1513b1b7c8a581b3 :@ ("_mtl_get_pl";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mtl_get_pl";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_1513b1b7c8a581b3";"")
+        capi_16a0c5871a4194d9 :@ ("ut_sync_cpu";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sync_cpu";"C99Signatures_tensors_utensil\\Native\\ut_sync_cpu";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_16a0c5871a4194d9";"")
+        capi_1b06f42dcac6781d :@ ("ut_relu6";"function";"C99Signatures_tensors_utensil\\Facades\\ut_relu6";"C99Signatures_tensors_utensil\\Native\\ut_relu6";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_1b06f42dcac6781d";"")
+        capi_1b32303707fde3df :@ ("ut_batchnorm2d_forward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_batchnorm2d_forward";"C99Signatures_tensors_utensil\\Native\\ut_batchnorm2d_forward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_1b32303707fde3df";"")
+        capi_1c0837955ebb01c5 :@ ("_mtl_get_cmd";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mtl_get_cmd";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_1c0837955ebb01c5";"")
+        capi_267b0ee571ca14e8 :@ ("ew_neg";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_neg";"C99Signatures_tensors_utensil\\Native\\ew_neg";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_267b0ee571ca14e8";"")
+        capi_28e70ff3070ea79c :@ ("ut_view";"function";"C99Signatures_tensors_utensil\\Facades\\ut_view";"C99Signatures_tensors_utensil\\Native\\ut_view";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_28e70ff3070ea79c";"")
+        capi_2946826d7cece2a5 :@ ("_mns";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_mns";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_2946826d7cece2a5";"")
+        capi_29606e196d51c17a :@ ("_mps_ph";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mps_ph";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_29606e196d51c17a";"")
+        capi_2b46ff4a774d494d :@ ("ew_unary";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_unary";"C99Signatures_tensors_utensil\\Native\\ew_unary";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_2b46ff4a774d494d";"")
+        capi_2c490674af9c2e3a :@ ("ut_layernorm_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_layernorm_backward";"C99Signatures_tensors_utensil\\Native\\ut_layernorm_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_2c490674af9c2e3a";"")
+        capi_2d6ff3fb9a1a2678 :@ ("ew_hardswish";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_hardswish";"C99Signatures_tensors_utensil\\Native\\ew_hardswish";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_2d6ff3fb9a1a2678";"")
+        capi_2da7a865648580f4 :@ ("ut_maxpool2d_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_maxpool2d_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_maxpool2d_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_2da7a865648580f4";"")
+        capi_2fb3e217e8d528e9 :@ ("ut_layernorm_forward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_layernorm_forward";"C99Signatures_tensors_utensil\\Native\\ut_layernorm_forward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_2fb3e217e8d528e9";"")
+        capi_31d7f4a52c62739b :@ ("_mps_run";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mps_run";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_31d7f4a52c62739b";"")
+        capi_3272f0466d3f1099 :@ ("ut_sgd_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sgd_free";"C99Signatures_tensors_utensil\\Native\\ut_sgd_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_3272f0466d3f1099";"")
+        capi_34f7cef6fb928adb :@ ("ut_avgpool2d";"function";"C99Signatures_tensors_utensil\\Facades\\ut_avgpool2d";"C99Signatures_tensors_utensil\\Native\\ut_avgpool2d";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_34f7cef6fb928adb";"")
+        capi_35bfe4394e1f98c6 :@ ("_m2ll";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_m2ll";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_35bfe4394e1f98c6";"")
+        capi_37b2071d37fb5f49 :@ ("ut_reshape";"function";"C99Signatures_tensors_utensil\\Facades\\ut_reshape";"C99Signatures_tensors_utensil\\Native\\ut_reshape";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_37b2071d37fb5f49";"")
+        capi_39f1c95ba963d9cb :@ ("ut_mse";"function";"C99Signatures_tensors_utensil\\Facades\\ut_mse";"C99Signatures_tensors_utensil\\Native\\ut_mse";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_39f1c95ba963d9cb";"")
+        capi_3eddd40cbd8da0e2 :@ ("ut_conv1d_forward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv1d_forward";"C99Signatures_tensors_utensil\\Native\\ut_conv1d_forward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_3eddd40cbd8da0e2";"")
+        capi_420418002bd240ae :@ ("ut_conv2d_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv2d_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_conv2d_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_420418002bd240ae";"")
+        capi_458ae397d6beaa55 :@ ("ut_layernorm_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_layernorm_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_layernorm_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_458ae397d6beaa55";"")
+        capi_45efe6caa18951e8 :@ ("ut_div";"function";"C99Signatures_tensors_utensil\\Facades\\ut_div";"C99Signatures_tensors_utensil\\Native\\ut_div";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_45efe6caa18951e8";"")
+        capi_47ec9aefa7976e52 :@ ("ut_conv1d_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv1d_free";"C99Signatures_tensors_utensil\\Native\\ut_conv1d_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_47ec9aefa7976e52";"")
+        capi_4cfce06bd45b002d :@ ("_mtl_matmul";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_4cfce06bd45b002d";"")
+        capi_4d12bb84932477ec :@ ("_m1s";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_m1s";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_4d12bb84932477ec";"")
+        capi_4d4dbabf530717a9 :@ ("ut_dwconv2d_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_dwconv2d_backward";"C99Signatures_tensors_utensil\\Native\\ut_dwconv2d_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_4d4dbabf530717a9";"")
+        capi_4da17210055bc61b :@ ("ut_avgpool2d_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_avgpool2d_backward";"C99Signatures_tensors_utensil\\Native\\ut_avgpool2d_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_4da17210055bc61b";"")
+        capi_4fd522c4c1c363b1 :@ ("ew_div";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_div";"C99Signatures_tensors_utensil\\Native\\ew_div";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_4fd522c4c1c363b1";"")
+        capi_502e0fcc8455fd43 :@ ("ut_conv2d_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv2d_backward";"C99Signatures_tensors_utensil\\Native\\ut_conv2d_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_502e0fcc8455fd43";"")
+        capi_51d0679f6c6d75c1 :@ ("_mtl_init";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mtl_init";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_51d0679f6c6d75c1";"")
+        capi_52511cb7895b10ce :@ ("_mtl_free";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mtl_free";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_52511cb7895b10ce";"")
+        capi_52be36968b5e4ae4 :@ ("ut_add";"function";"C99Signatures_tensors_utensil\\Facades\\ut_add";"C99Signatures_tensors_utensil\\Native\\ut_add";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_52be36968b5e4ae4";"")
+        capi_5512d57b6417827d :@ ("ut_sgd_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sgd_alloc";"C99Signatures_tensors_utensil\\Native\\ut_sgd_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_5512d57b6417827d";"")
+        capi_557e3be547b1ed3f :@ ("ut_conv1d_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv1d_alloc";"C99Signatures_tensors_utensil\\Native\\ut_conv1d_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_557e3be547b1ed3f";"")
+        capi_57c2ad3a41a5a528 :@ ("ut_layernorm_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_layernorm_free";"C99Signatures_tensors_utensil\\Native\\ut_layernorm_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_57c2ad3a41a5a528";"")
+        capi_59216c3c357f44e1 :@ ("ut_lstm_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_alloc";"C99Signatures_tensors_utensil\\Native\\ut_lstm_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_59216c3c357f44e1";"")
+        capi_59c8723362d40f5e :@ ("ut_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_alloc";"C99Signatures_tensors_utensil\\Native\\ut_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_59c8723362d40f5e";"")
+        capi_5a7bd1e85cba9f65 :@ ("_mps_tdata";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_mps_tdata";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_5a7bd1e85cba9f65";"")
+        capi_5c1951294be48454 :@ ("ut_global_avgpool2d";"function";"C99Signatures_tensors_utensil\\Facades\\ut_global_avgpool2d";"C99Signatures_tensors_utensil\\Native\\ut_global_avgpool2d";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_5c1951294be48454";"")
+        capi_671ce4019116b561 :@ ("ut_im2col";"function";"C99Signatures_tensors_utensil\\Facades\\ut_im2col";"C99Signatures_tensors_utensil\\Native\\ut_im2col";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_671ce4019116b561";"")
+        capi_67a6f7bf3b9345ba :@ ("ut_to_device";"function";"C99Signatures_tensors_utensil\\Facades\\ut_to_device";"C99Signatures_tensors_utensil\\Native\\ut_to_device";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_67a6f7bf3b9345ba";"")
+        capi_699a77c686ee2f2d :@ ("_ut_conv2d_graph_free";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_ut_conv2d_graph_free";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_699a77c686ee2f2d";"")
+        capi_6b31a9e74566d319 :@ ("ut_softmax";"function";"C99Signatures_tensors_utensil\\Facades\\ut_softmax";"C99Signatures_tensors_utensil\\Native\\ut_softmax";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_6b31a9e74566d319";"")
+        capi_6dd67b0735212499 :@ ("ew_exp";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_exp";"C99Signatures_tensors_utensil\\Native\\ew_exp";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_6dd67b0735212499";"")
+        capi_6eb76c8d41b7d9f8 :@ ("ut_linear_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_linear_backward";"C99Signatures_tensors_utensil\\Native\\ut_linear_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_6eb76c8d41b7d9f8";"")
+        capi_6f1f2850407cd481 :@ ("ew_sub";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_sub";"C99Signatures_tensors_utensil\\Native\\ew_sub";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_6f1f2850407cd481";"")
+        capi_702e99d31a2cff30 :@ ("ut_tanh";"function";"C99Signatures_tensors_utensil\\Facades\\ut_tanh";"C99Signatures_tensors_utensil\\Native\\ut_tanh";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_702e99d31a2cff30";"")
+        capi_7361ca13a8483c1e :@ ("_v0";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_v0";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_7361ca13a8483c1e";"")
+        capi_73d9924a284ddb91 :@ ("_nsdict";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_nsdict";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_73d9924a284ddb91";"")
+        capi_7415e2194fd7b8de :@ ("ut_relu6_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_relu6_backward";"C99Signatures_tensors_utensil\\Native\\ut_relu6_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_7415e2194fd7b8de";"")
+        capi_74a3b06c4d4e24ca :@ ("_m4l";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_m4l";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_74a3b06c4d4e24ca";"")
+        capi_7bc12295fea6f554 :@ ("ut_lstm_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_lstm_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_7bc12295fea6f554";"")
+        capi_7d33bf730e0fe259 :@ ("_c0";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_c0";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_7d33bf730e0fe259";"")
+        capi_7ec4c9b337a87d2c :@ ("ut_conv2d_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv2d_free";"C99Signatures_tensors_utensil\\Native\\ut_conv2d_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_7ec4c9b337a87d2c";"")
+        capi_8122b140bc2822c5 :@ ("ut_lstm_step";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_step";"C99Signatures_tensors_utensil\\Native\\ut_lstm_step";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_8122b140bc2822c5";"")
+        capi_8149f5151d020171 :@ ("ut_layernorm_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_layernorm_alloc";"C99Signatures_tensors_utensil\\Native\\ut_layernorm_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_8149f5151d020171";"")
+        capi_856e80e7a2f7330e :@ ("ut_cross_entropy";"function";"C99Signatures_tensors_utensil\\Facades\\ut_cross_entropy";"C99Signatures_tensors_utensil\\Native\\ut_cross_entropy";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_856e80e7a2f7330e";"")
+        capi_865df414a4cd29bf :@ ("ew_hardsigmoid";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_hardsigmoid";"C99Signatures_tensors_utensil\\Native\\ew_hardsigmoid";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_865df414a4cd29bf";"")
+        capi_86807652916e09e0 :@ ("ut_lstm_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_backward";"C99Signatures_tensors_utensil\\Native\\ut_lstm_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_86807652916e09e0";"")
+        capi_8ae5464687045ba2 :@ ("_ut_metal_cleanup";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_ut_metal_cleanup";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_8ae5464687045ba2";"")
+        capi_8b44ac173c4d995f :@ ("ut_conv1d_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv1d_backward";"C99Signatures_tensors_utensil\\Native\\ut_conv1d_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_8b44ac173c4d995f";"")
+        capi_8b6ea801e77b2f2e :@ ("_l0";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_l0";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_8b6ea801e77b2f2e";"")
+        capi_8dbff3b9f9b59fd7 :@ ("ut_clone";"function";"C99Signatures_tensors_utensil\\Facades\\ut_clone";"C99Signatures_tensors_utensil\\Native\\ut_clone";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_8dbff3b9f9b59fd7";"")
+        capi_8f9847aea7bbb0c2 :@ ("ut_linear_forward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_linear_forward";"C99Signatures_tensors_utensil\\Native\\ut_linear_forward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_8f9847aea7bbb0c2";"")
+        capi_91e37f5c9f132766 :@ ("ut_metal_ctx";"function";"C99Signatures_tensors_utensil\\Facades\\ut_metal_ctx";"C99Signatures_tensors_utensil\\Native\\ut_metal_ctx";"";"";"DIRECT_NATIVE_CONTRACT";"outside_selected_tensor_profile";"C99AdapterPlans_tensors_utensil\\Entries\\capi_91e37f5c9f132766";"")
+        capi_92d0513e387a6138 :@ ("ut_batchnorm2d_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_batchnorm2d_free";"C99Signatures_tensors_utensil\\Native\\ut_batchnorm2d_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_92d0513e387a6138";"")
+        capi_92ec5eff87bb8ad3 :@ ("ut_lstm_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_free";"C99Signatures_tensors_utensil\\Native\\ut_lstm_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_92ec5eff87bb8ad3";"")
+        capi_932c228a480bd860 :@ ("ut_free_all";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_932c228a480bd860";"")
+        capi_9455cd4b18870b14 :@ ("ut_batchnorm2d_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_batchnorm2d_alloc";"C99Signatures_tensors_utensil\\Native\\ut_batchnorm2d_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_9455cd4b18870b14";"")
+        capi_94fd299e3c614f92 :@ ("_mtl_buf_write";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_94fd299e3c614f92";"")
+        capi_95cde23faa400adc :@ ("_p0";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_p0";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_95cde23faa400adc";"")
+        capi_95f7ded0bddf847a :@ ("ut_batchnorm2d_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_batchnorm2d_backward";"C99Signatures_tensors_utensil\\Native\\ut_batchnorm2d_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_95f7ded0bddf847a";"")
+        capi_971eb252d9239dbf :@ ("ut_relu_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_relu_backward";"C99Signatures_tensors_utensil\\Native\\ut_relu_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_971eb252d9239dbf";"")
+        capi_9825136145cf75b9 :@ ("ut_lstm_seq_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_seq_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_lstm_seq_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_9825136145cf75b9";"")
+        capi_9c242de238dfd36b :@ ("ut_global_avgpool2d_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_global_avgpool2d_backward";"C99Signatures_tensors_utensil\\Native\\ut_global_avgpool2d_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_9c242de238dfd36b";"")
+        capi_9c43ada477b4cb96 :@ ("ut_from_data";"function";"C99Signatures_tensors_utensil\\Facades\\ut_from_data";"C99Signatures_tensors_utensil\\Native\\ut_from_data";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_9c43ada477b4cb96";"")
+        capi_9e0f2c10238c9127 :@ ("ut_batchnorm2d_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_batchnorm2d_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_batchnorm2d_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_9e0f2c10238c9127";"")
+        capi_9e39a0f2c0dd62a4 :@ ("ut_adam_step";"function";"C99Signatures_tensors_utensil\\Facades\\ut_adam_step";"C99Signatures_tensors_utensil\\Native\\ut_adam_step";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_9e39a0f2c0dd62a4";"")
+        capi_9f400dfdb6cb70cf :@ ("ut_transpose";"function";"C99Signatures_tensors_utensil\\Facades\\ut_transpose";"C99Signatures_tensors_utensil\\Native\\ut_transpose";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_9f400dfdb6cb70cf";"")
+        capi_a4d096f293fd92fe :@ ("ut_lstm_forward_seq";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_forward_seq";"C99Signatures_tensors_utensil\\Native\\ut_lstm_forward_seq";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_a4d096f293fd92fe";"")
+        capi_a6c1bf189d0b1acc :@ ("ut_lstm_backward_seq";"function";"C99Signatures_tensors_utensil\\Facades\\ut_lstm_backward_seq";"C99Signatures_tensors_utensil\\Native\\ut_lstm_backward_seq";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_a6c1bf189d0b1acc";"")
+        capi_a709554e6f170754 :@ ("_m0";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_m0";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_a709554e6f170754";"")
+        capi_aa9ef598a469c5a3 :@ ("ut_adam_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_adam_free";"C99Signatures_tensors_utensil\\Native\\ut_adam_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_aa9ef598a469c5a3";"")
+        capi_ad1a17f643c5d5a1 :@ ("_mtl_dispatch";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_ad1a17f643c5d5a1";"")
+        capi_adbce6f8dc6ef61d :@ ("ut_matmul_t";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ut_matmul_t";"C99Signatures_tensors_utensil\\Native\\ut_matmul_t";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_adbce6f8dc6ef61d";"")
+        capi_afa40c232c3b0d3f :@ ("_ut_conv2d_graph_get";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_ut_conv2d_graph_get";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_afa40c232c3b0d3f";"")
+        capi_b580e2105e9d06af :@ ("_v1";"static_inline";"";"C99Signatures_tensors_utensil\\Native\\_v1";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_b580e2105e9d06af";"")
+        capi_b6beaacb0d6c64bb :@ ("ut_randn";"function";"C99Signatures_tensors_utensil\\Facades\\ut_randn";"C99Signatures_tensors_utensil\\Native\\ut_randn";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_b6beaacb0d6c64bb";"")
+        capi_b77568783e1ab562 :@ ("ut_conv2d_forward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv2d_forward";"C99Signatures_tensors_utensil\\Native\\ut_conv2d_forward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_b77568783e1ab562";"")
+        capi_ba29f2833046dda4 :@ ("ut_maxpool2d_backward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_maxpool2d_backward";"C99Signatures_tensors_utensil\\Native\\ut_maxpool2d_backward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_ba29f2833046dda4";"")
+        capi_ba790c753ff5b3f2 :@ ("ut_hardsigmoid";"function";"C99Signatures_tensors_utensil\\Facades\\ut_hardsigmoid";"C99Signatures_tensors_utensil\\Native\\ut_hardsigmoid";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_ba790c753ff5b3f2";"")
+        capi_baa56d9d476e3853 :@ ("ut_scale";"function";"C99Signatures_tensors_utensil\\Facades\\ut_scale";"C99Signatures_tensors_utensil\\Native\\ut_scale";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_baa56d9d476e3853";"")
+        capi_be8a52e429d93f80 :@ ("_mtl_buf_free";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_be8a52e429d93f80";"")
+        capi_c105a1a0a4fdc4f8 :@ ("ew_tanh";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_tanh";"C99Signatures_tensors_utensil\\Native\\ew_tanh";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_c105a1a0a4fdc4f8";"")
+        capi_c3b73b76ae911add :@ ("ut_linear_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_linear_alloc";"C99Signatures_tensors_utensil\\Native\\ut_linear_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_c3b73b76ae911add";"")
+        capi_c623ee54b426341b :@ ("ut_sgd_zero";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sgd_zero";"C99Signatures_tensors_utensil\\Native\\ut_sgd_zero";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_c623ee54b426341b";"")
+        capi_c74cadd544333d6f :@ ("ut_sgd_step";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sgd_step";"C99Signatures_tensors_utensil\\Native\\ut_sgd_step";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_c74cadd544333d6f";"")
+        capi_c7ddaab11bb2a9e5 :@ ("ut_mul";"function";"C99Signatures_tensors_utensil\\Facades\\ut_mul";"C99Signatures_tensors_utensil\\Native\\ut_mul";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_c7ddaab11bb2a9e5";"")
+        capi_c99b8972b240a1ab :@ ("_mtl_dispatch_rows";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_c99b8972b240a1ab";"")
+        capi_ca8baa0b3489ccb5 :@ ("ut_sigmoid";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sigmoid";"C99Signatures_tensors_utensil\\Native\\ut_sigmoid";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_ca8baa0b3489ccb5";"")
+        capi_cc64f09763cab961 :@ ("ut_sub";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sub";"C99Signatures_tensors_utensil\\Native\\ut_sub";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_cc64f09763cab961";"")
+        capi_cc68fae88512fecc :@ ("ew_relu";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_relu";"C99Signatures_tensors_utensil\\Native\\ew_relu";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_cc68fae88512fecc";"")
+        capi_cfc95059a5a34f0b :@ ("ut_dwconv2d_cache_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_dwconv2d_cache_free";"C99Signatures_tensors_utensil\\Native\\ut_dwconv2d_cache_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_cfc95059a5a34f0b";"")
+        capi_dcdb4f3d7d3283e1 :@ ("ut_shape_new";"function";"C99Signatures_tensors_utensil\\Facades\\ut_shape_new";"C99Signatures_tensors_utensil\\Native\\ut_shape_new";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_dcdb4f3d7d3283e1";"")
+        capi_df225e39485d8ff4 :@ ("_ut_conv2d_graph_build";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_ut_conv2d_graph_build";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_df225e39485d8ff4";"")
+        capi_e277d14a04d4b4e4 :@ ("ut_matmul";"function";"C99Signatures_tensors_utensil\\Facades\\ut_matmul";"C99Signatures_tensors_utensil\\Native\\ut_matmul";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e277d14a04d4b4e4";"")
+        capi_e2e4fad4f792339e :@ ("_nsarr";"static_header_function";"";"C99Signatures_tensors_utensil\\Native\\_nsarr";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e2e4fad4f792339e";"")
+        capi_e5c220c0c0d39744 :@ ("_mtl_buf_read";"static_header_function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"internal_header_surface";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e5c220c0c0d39744";"")
+        capi_e65bfe2bdcff6716 :@ ("ut_hardswish";"function";"C99Signatures_tensors_utensil\\Facades\\ut_hardswish";"C99Signatures_tensors_utensil\\Native\\ut_hardswish";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e65bfe2bdcff6716";"")
+        capi_e73600adbdf136ec :@ ("ut_adam_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_adam_alloc";"C99Signatures_tensors_utensil\\Native\\ut_adam_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e73600adbdf136ec";"")
+        capi_e856da260d74f016 :@ ("ut_retain";"function";"C99Signatures_tensors_utensil\\Facades\\ut_retain";"C99Signatures_tensors_utensil\\Native\\ut_retain";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e856da260d74f016";"")
+        capi_e871f22b6286960e :@ ("ew_add";"static_header_function";"C99Signatures_tensors_utensil\\Facades\\ew_add";"C99Signatures_tensors_utensil\\Native\\ew_add";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e871f22b6286960e";"")
+        capi_e8dccb2903cea976 :@ ("ut_maxpool2d";"function";"C99Signatures_tensors_utensil\\Facades\\ut_maxpool2d";"C99Signatures_tensors_utensil\\Native\\ut_maxpool2d";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e8dccb2903cea976";"")
+        capi_e9fd67eabb07f27e :@ ("ut_dwconv2d_free";"function";"C99Signatures_tensors_utensil\\Facades\\ut_dwconv2d_free";"C99Signatures_tensors_utensil\\Native\\ut_dwconv2d_free";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_e9fd67eabb07f27e";"")
+        capi_ee8ebacd9ad53d8f :@ ("ut_col2im";"function";"C99Signatures_tensors_utensil\\Facades\\ut_col2im";"C99Signatures_tensors_utensil\\Native\\ut_col2im";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_ee8ebacd9ad53d8f";"")
+        capi_f00218bf6cf6b71e :@ ("ut_exp";"function";"C99Signatures_tensors_utensil\\Facades\\ut_exp";"C99Signatures_tensors_utensil\\Native\\ut_exp";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_f00218bf6cf6b71e";"")
+        capi_f86d061c889c1f2e :@ ("ut_sync_gpu";"function";"C99Signatures_tensors_utensil\\Facades\\ut_sync_gpu";"C99Signatures_tensors_utensil\\Native\\ut_sync_gpu";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_f86d061c889c1f2e";"")
+        capi_fcf75e38df77fecc :@ ("ut_dwconv2d_forward";"function";"C99Signatures_tensors_utensil\\Facades\\ut_dwconv2d_forward";"C99Signatures_tensors_utensil\\Native\\ut_dwconv2d_forward";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_fcf75e38df77fecc";"")
+        capi_fe64cd1b5f868859 :@ ("ut_conv2d_alloc";"function";"C99Signatures_tensors_utensil\\Facades\\ut_conv2d_alloc";"C99Signatures_tensors_utensil\\Native\\ut_conv2d_alloc";"";"";"DIRECT_NATIVE_CONTRACT";"application_implementation_required";"C99AdapterPlans_tensors_utensil\\Entries\\capi_fe64cd1b5f868859";"")
+    CallbackSlots:
+        capi_085c65e734954d94_arg3 :@ ("capi_085c65e734954d94";3;"fn";"C99Signatures_tensors_utensil\\Callbacks\\ew_binary__arg_fn";"C99CallbackAdapters_tensors_utensil\\Callbacks\\ew_binary__arg_fn\\make";"COMPLETE";"C99SignatureEvidence_tensors_utensil\\capi_085c65e734954d94_arg3";"")
+        capi_2b46ff4a774d494d_arg2 :@ ("capi_2b46ff4a774d494d";2;"fn";"C99Signatures_tensors_utensil\\Callbacks\\ew_unary__arg_fn";"C99CallbackAdapters_tensors_utensil\\Callbacks\\ew_unary__arg_fn\\make";"COMPLETE";"C99SignatureEvidence_tensors_utensil\\capi_2b46ff4a774d494d_arg2";"")
+
+# Exact source/ABI evidence, not extra inputs in any signature DATA.
+C99SignatureEvidence_tensors_utensil:
+    capi_085c65e734954d94_arg3 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_tensors_utensil\\Entries\\capi_085c65e734954d94"));("c_name";("s";"fn"));("c_type";("s";"void ( * ) ( float * , const float * , const float * , int )"));("callback_type_refs";("l";()));("catalog_entry";("s";"C99Catalog_tensors_utensil\\Entries\\capi_085c65e734954d94"));("component";("s";"tensors:utensil"));("declaration";("s";"void ( * fn ) ( float * , const float * , const float * , int )"));("entry_id";("s";"capi_085c65e734954d94"));("factory_eligible";("b";1));("id";("s";"capi_085c65e734954d94_parameter_3"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_fn"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";3));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";1182));("path";("s";"third_party/lmx_c99_compact/vendor/utensil/utensil.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("n"));("targets";("l";(("d";(("array_suffix";("s";""));("c_signature";("s";"void ( * fn ) ( float * , const float * , const float * , int )"));("calling_convention_ref";("s";"C99SignatureShared_tensors_utensil\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_tensors_utensil\\Entries\\capi_085c65e734954d94"));("component";("s";"tensors:utensil"));("conditions";("l";(("s";"ifndef UTENSIL_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("id";("s";"capi_085c65e734954d94_parameter_3"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("owner_entry";("s";"capi_085c65e734954d94"));("parameter_position";("i";3));("parameters";("l";(("d";(("c_name";("s";"arg1"));("c_type";("s";"float *"));("declaration";("s";"float *"));("lmx_name";("s";"arg_arg1"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"arg2"));("c_type";("s";"const float *"));("declaration";("s";"const float *"));("lmx_name";("s";"arg_arg2"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";1))));("d";(("c_name";("s";"arg3"));("c_type";("s";"const float *"));("declaration";("s";"const float *"));("lmx_name";("s";"arg_arg3"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";2))));("d";(("c_name";("s";"arg4"));("c_type";("s";"int"));("declaration";("s";"int"));("lmx_name";("s";"arg_arg4"));("lmx_type";("s";"int"));("position";("i";3)))))));("pointer_depth";("i";1));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";1182));("path";("s";"third_party/lmx_c99_compact/vendor/utensil/utensil.h")))));("status";("s";"COMPLETE"));("symbol";("s";"fn")))))))))
+    capi_2b46ff4a774d494d_arg2 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_tensors_utensil\\Entries\\capi_2b46ff4a774d494d"));("c_name";("s";"fn"));("c_type";("s";"void ( * ) ( float * , const float * , int )"));("callback_type_refs";("l";()));("catalog_entry";("s";"C99Catalog_tensors_utensil\\Entries\\capi_2b46ff4a774d494d"));("component";("s";"tensors:utensil"));("declaration";("s";"void ( * fn ) ( float * , const float * , int )"));("entry_id";("s";"capi_2b46ff4a774d494d"));("factory_eligible";("b";1));("id";("s";"capi_2b46ff4a774d494d_parameter_2"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_fn"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";2));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";1167));("path";("s";"third_party/lmx_c99_compact/vendor/utensil/utensil.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("n"));("targets";("l";(("d";(("array_suffix";("s";""));("c_signature";("s";"void ( * fn ) ( float * , const float * , int )"));("calling_convention_ref";("s";"C99SignatureShared_tensors_utensil\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_tensors_utensil\\Entries\\capi_2b46ff4a774d494d"));("component";("s";"tensors:utensil"));("conditions";("l";(("s";"ifndef UTENSIL_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("id";("s";"capi_2b46ff4a774d494d_parameter_2"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("owner_entry";("s";"capi_2b46ff4a774d494d"));("parameter_position";("i";2));("parameters";("l";(("d";(("c_name";("s";"arg1"));("c_type";("s";"float *"));("declaration";("s";"float *"));("lmx_name";("s";"arg_arg1"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"arg2"));("c_type";("s";"const float *"));("declaration";("s";"const float *"));("lmx_name";("s";"arg_arg2"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";1))));("d";(("c_name";("s";"arg3"));("c_type";("s";"int"));("declaration";("s";"int"));("lmx_name";("s";"arg_arg3"));("lmx_type";("s";"int"));("position";("i";2)))))));("pointer_depth";("i";1));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";1167));("path";("s";"third_party/lmx_c99_compact/vendor/utensil/utensil.h")))));("status";("s";"COMPLETE"));("symbol";("s";"fn")))))))))
+
+# Lossless shared convention/macro source evidence; *_ref uses these paths.
+C99SignatureShared_tensors_utensil:
+    e_647be58804f3d543302e :@ ("d";(("macro_evidence";("l";()));("selected_abi";("s";"NOT_SELECTED"));("tokens";("l";()));("unresolved_macros";("l";()))))

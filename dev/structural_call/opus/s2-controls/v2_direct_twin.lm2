@@ -1,0 +1,11 @@
+# v2_direct_twin (opus): Inner launched by its path, no caller Call. The name Later after Inner is refused on S1 and S2
+# (answer 3); the base answered 7.
+@: D (
+    return: int
+    Inner(return: Later())
+    Later(return: 7)
+)
+int: a 0
+a := D\Inner()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

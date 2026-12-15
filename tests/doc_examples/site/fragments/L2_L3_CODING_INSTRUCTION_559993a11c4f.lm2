@@ -1,0 +1,15 @@
+Box:
+    x :int 1
+    set:
+        x := 10
+    nested:
+        change:
+            x := 10
+    run:
+        x := 5
+        set()
+        print: x
+        set(7)
+        print: x
+        nested\change()
+        print: x

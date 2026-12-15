@@ -1,0 +1,2 @@
+storage :@
+z :int (cast: (@) storage)

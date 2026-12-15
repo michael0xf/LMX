@@ -1,0 +1,59 @@
+# Prepared acceptance after canonical actor/translator publication.
+# These sources have not been executed by an LMX runtime in this archive.
+# Each probe uses the common core; implementations are not copied here.
+
+FxGenericEqualityProbe:
+    return: int
+    run:
+        throws: copy(@(FxThrows\sequencefixture))
+        xs :[]int [3 1 3 2 1]
+        selected :@ unique(xs)
+        sys.assert(equalFields(selected, (3; 1; 2)))
+        sys.assert(type(selected) = []int)
+        sys.assert(equalFields(xs, (3; 1; 3; 2; 1)))
+        text :[]char "abaca"
+        sys.assert(equalFields(unique(text), "abc"))
+        mixed :@ ((1; "a"); (2; "b"); (1; "a"))
+        sys.assert(length(unique(mixed)) = 2)
+        sys.assert(length(unique(([]int: []))) = 0)
+        return: 1
+
+FxGenericHalfProbe:
+    value :int
+    return: @FxMaybe
+    half:
+        throws: copy(@(FxThrows\sequencefixture))
+        if: value % 2 != 0
+            return: none()
+        return: some(value / 2)
+
+FxGenericBindProbe:
+    return: int
+    run:
+        throws: copy(@(FxThrows\sequencefixture))
+        @FxMaybe:
+            infix := some(8) bind @(FxGenericHalfProbe\half) FxGenericHalfProbe\half
+            ordinary := bind(bind(some(8), @(FxGenericHalfProbe\half)), @(FxGenericHalfProbe\half))
+        sys.assert(infix\present && ordinary\present)
+        sys.assert((infix\value)@ = 2 && (ordinary\value)@ = 2)
+        absent :@FxMaybe (some(3) bind @(FxGenericHalfProbe\half) FxGenericHalfProbe\half)
+        sys.assert(absent\present = 0)
+        failure :@FxResult err("reason")
+        sys.assert(failure\ok = 0)
+        sys.assert(equalFields((failure\reason)@, "reason"))
+        return: 1
+
+FxGenericPatternProbe:
+    return: int
+    run:
+        throws: copy(@(FxThrows\sequencefixture)) PatternArgument PatternEncoding PatternPosition
+        []int: xs := [1 2 3], prefix := [1 2]
+        sys.assert(matches(arrayView(xs), literal(prefix) then element(3)))
+        sys.assert(hasPrefix(arrayView(xs), prefix))
+        sys.assert(hasSuffix(arrayView(xs), element(3)))
+        found :@FxMaybe wholeMatch(arrayView(xs), start then literal(xs) then end)
+        sys.assert(found\present)
+        original :@ matchedValue((found\value)@)
+        sys.assert(equalFields(original xs))
+        sys.assert(type(original) = []int)
+        return: 1

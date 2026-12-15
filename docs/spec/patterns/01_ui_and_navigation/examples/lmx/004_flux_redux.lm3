@@ -1,0 +1,20 @@
+Reducer:
+    int: state delta
+    return: int
+    reduce:
+        return: state + delta
+
+Store:
+    state :int 0
+    delta :int
+    dispatch:
+        \state := Reducer\reduce(\state delta)
+
+Demo:
+    return: int
+    run:
+        Store\state := 0
+        Store\dispatch(delta := 2)
+        previous :int Store\state
+        Store\dispatch(delta := 3)
+        return: previous * 10 + Store\state

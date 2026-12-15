@@ -1,0 +1,56 @@
+Observed:
+    int: seen 0
+    int: caller 0
+    int: calls 0
+
+fn: one () int
+    Observed\calls := Observed\calls + 1
+    return: 1
+end: one
+
+fn: probe (int: x; int: v 100) int
+    return: x * 1000 + v
+end: probe
+
+fn: probe3 (int: x; int: k; int: v 100) int
+    return: x * 1000000 + k * 1000 + v
+end: probe3
+
+fn: two (int: a; int: b) int
+    return: a * 1000 + b
+end: two
+
+fn: wrapper (int: x; int: v 100) int
+    return: x + v
+end: wrapper
+
+Trial:
+    inc_with_other:
+        int: v 88
+        int: w 0
+        Observed\seen := probe(v++ + (w := 1))
+        Observed\caller := v
+    compound_all_pure:
+        int: v 88
+        Observed\seen := probe3(1 + (v += 2), 7)
+        Observed\caller := v
+    compound_beside_effect:
+        int: v 88
+        Observed\seen := probe3(1 + (v += 2), one())
+        Observed\caller := v
+    plain_beside_effect:
+        int: w 88
+        Observed\seen := two(1 + (w += 1), one())
+        Observed\caller := w
+    prefix_beside_effect:
+        int: v 88
+        Observed\seen := probe3(++v, one())
+        Observed\caller := v
+    postfix_beside_effect:
+        int: v 88
+        Observed\seen := probe3(v++, one())
+        Observed\caller := v
+    nested_selection:
+        int: v 88
+        Observed\seen := wrapper(v := 10; x := probe3(1 + (v += 2), one()) + (0 && (v := 99)))
+        Observed\caller := v

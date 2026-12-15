@@ -1,0 +1,10 @@
+# a full-line comment
+int: a 2   # a tail comment
+
+{color: red}
+int: b 3
+Case:
+    int: s 0
+    s := a + b
+    f(1; 2)
+end: Case

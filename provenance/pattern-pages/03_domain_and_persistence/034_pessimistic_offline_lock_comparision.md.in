@@ -1,0 +1,47 @@
+# 034. Pessimistic Offline Lock
+
+Перед редактированием участник закрепляет запись за собой до конца работы. Остальные участники должны дождаться освобождения записи.
+
+## Пример
+
+Сессия A получает для id=7 lease-токен 41. B получает отказ. После окончания A новая сессия получает токен 42; запоздалый save с 41 отвергается.
+
+**Результат** — В каждый момент только действующий владелец может сохранить запись. Старый токен не оживает после истечения lease.
+
+Показаны acquire/save/release; renewal выполняет менеджер сессии по тому же контракту. TTL, отказ сети, fencing и авторизация токена обязательны для адаптера.
+
+## LMX
+
+{{listing:LMX}}
+
+locks.reserve/renew/release и db.writeWithLease — явные инфраструктурные порты. writeWithLease атомарно проверяет действующий lease и fencing token при записи; one Message serial lane этого не заменяет.
+
+[Отдельный листинг](examples/lmx/034_pessimistic_offline_lock.lm3)
+
+## Python
+
+{{listing:Python}}
+
+[Отдельный листинг](examples/python/034_pessimistic_offline_lock.py)
+
+## C#
+
+{{listing:C#}}
+
+[Отдельный листинг](examples/csharp/034_pessimistic_offline_lock.cs)
+
+## Сопоставление
+
+Все варианты передают токен до места записи. Объект guard или процессный mutex без серверной проверки не защищает редактирование между HTTP-запросами.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Martin Fowler — Pessimistic Offline Lock](https://martinfowler.com/eaaCatalog/pessimisticOfflineLock.html) — Определение и границы паттерна.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

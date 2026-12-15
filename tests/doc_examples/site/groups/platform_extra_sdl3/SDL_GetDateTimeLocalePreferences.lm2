@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
+if: flag
+    matches += 1

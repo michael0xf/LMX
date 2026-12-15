@@ -1,0 +1,13 @@
+# Z7 probe (helper, 5 Dec 2026): the CRLF body -- inner breaks are value data (expect 12).
+(
+    Observed:
+        int: n 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n := length(===
+hello
+world
+===
+)
+main()

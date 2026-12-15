@@ -1,0 +1,2 @@
+brightness :float math\linear\cglm\luminance(rgb)
+bright :int (brightness > 0.5)

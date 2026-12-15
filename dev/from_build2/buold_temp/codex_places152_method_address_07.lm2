@@ -1,0 +1,12 @@
+fn: target () int
+    return: 7
+end: target
+fn: check () int
+    if: (@: target) = 0
+        return: 91
+    if: \ (@: target) != target
+        return: 92
+    return: 7
+end: check
+sendMessage: exit(exit_code: check(); stdout: ""; stderr: "")
+return

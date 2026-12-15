@@ -1,0 +1,32 @@
+C99Native_extras_whereami:
+    component :[]char "extras:whereami"
+    Types:
+    Entries:
+        capi_5f8b741ff264264e:
+            symbol :[]char "wai_getExecutablePath"
+            header :[]char "whereami.h"
+            signature :[]char "int wai_getExecutablePath ( char * out , int capacity , int * dirname_length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/whereami/src/whereami.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 41
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::whereami"
+        capi_41dbd56714810e95:
+            symbol :[]char "wai_getModulePath"
+            header :[]char "whereami.h"
+            signature :[]char "int wai_getModulePath ( char * out , int capacity , int * dirname_length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/whereami/src/whereami.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 63
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::whereami"

@@ -1,0 +1,41 @@
+# Repeated mixed-pointer writes and copied layouts, without per-slot fact state.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: sum 0
+    int: last 0
+    int: count 0
+)
+@: main_case (
+    @: A (
+        int: value 1
+    )
+    @: B (
+        int: value 7
+    )
+    @: C (
+        int: value 9
+        int: extra 2
+    )
+    Grid(A; A; A; A; A; A; A; A; A; A; A; A)
+    int: j 41
+    @int: p @j
+    int: i 0
+    main:
+        while: i < 12
+            Grid[i] := B
+            i := i + 1
+        i := 0
+        while: i < 12
+            Grid[i] := @j
+            p := Grid[i]
+            Observed\sum := Observed\sum + \p
+            i := i + 1
+        Grid[11] := C
+        Observed\last := length(Grid[11])
+        Observed\count := length(Grid)
+    end: main
+)
+main_case\main()
+int: sum Observed\sum
+int: last Observed\last
+int: count Observed\count

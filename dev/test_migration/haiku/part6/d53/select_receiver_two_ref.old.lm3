@@ -1,0 +1,14 @@
+(
+    Observed:
+        int: seen 0
+)
+@: Model ()
+fn: f (@: s Model; int: n) int
+    return: length(s) * 10 + n
+sub: main () (
+    A(int: a 1)
+    B(int: b 2)
+)
+    @: shared node[0]
+    shared\Observed\seen := f(merge(A; B); 3)
+main()

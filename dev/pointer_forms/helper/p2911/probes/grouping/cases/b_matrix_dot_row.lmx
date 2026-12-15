@@ -1,0 +1,8 @@
+# b_matrix_dot_row: `matrix[:][:] .: row` -- the norm's row broadcast (TERNARY_AND_SLICES 4; TENSOR 9.2).
+Case:
+    [2][3]int: matrix [0 0 0; 0 0 0]
+    [3]int: row [10 20 30]
+    int: seen 0
+    run:
+        matrix[:][:] .: row
+        data\seen := matrix[0][0]

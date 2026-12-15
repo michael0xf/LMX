@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+controlReady :int (status = 0)

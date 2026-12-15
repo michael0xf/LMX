@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool document\binary\nanopb\pb_skip_field(stream wire_type)
+if: flag
+    matches += 1

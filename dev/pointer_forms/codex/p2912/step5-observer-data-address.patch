@@ -1,0 +1,11 @@
+--- a/dev/pointer_forms/sonnet/s5/tests/dyn/graph_fn_data_typed.lm2
++++ b/dev/pointer_forms/sonnet/s5/tests/dyn/graph_fn_data_typed.lm2
+@@ -735,7 +735,7 @@
+     c.lmx_charptr_store_known(word_a, c.lmx_graph_intern("token", 5U))
+     c.lmx_charptr_store_known(word_b, c.lmx_graph_intern("token", 5U))
+     c.memset(empty, 165, abi\size)
+-    if: c.fputs("int: checked 0\nfn: Held () int (int: count 0)\n    data\\count := data\\count + 1\n    return: data\\count\nend: Held\nObserver:\n    @: target D\n    Before:\n    end: Before\n    Verify:\n    end: Verify\nend: Observer\nTransfer:\n    int: touched 7\n    data\\x := data\\y\n    data\\y := data\\z\n    data\\saved := data\\x\nend: Transfer\nMake:\n    sub: F () D Transfer\n    Observer\\Before(target := F\\data)\n    F()\n    fn: Again F\\data\\held\n    Again()\n    Observer\\Verify(target := F\\data)\nend: Make\n", file) < 0 || c.fclose(file) != 0
++    if: c.fputs("int: checked 0\nfn: Held () int (int: count 0)\n    data\\count := data\\count + 1\n    return: data\\count\nend: Held\nObserver:\n    @: target D\n    Before:\n    end: Before\n    Verify:\n    end: Verify\nend: Observer\nTransfer:\n    int: touched 7\n    data\\x := data\\y\n    data\\y := data\\z\n    data\\saved := data\\x\nend: Transfer\nMake:\n    sub: F () D Transfer\n    Observer\\Before(target := @(F\\data))\n    F()\n    fn: Again F\\data\\held\n    Again()\n    Observer\\Verify(target := @(F\\data))\nend: Make\n", file) < 0 || c.fclose(file) != 0
+         return: 82
+     status := c.lm_graph_build_file(g, "graph_fn_data_typed_code.lm3", @ root)
+     c.remove("graph_fn_data_typed_code.lm3")

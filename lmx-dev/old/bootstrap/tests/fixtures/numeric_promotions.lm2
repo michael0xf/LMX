@@ -1,0 +1,8 @@
+probe:
+    Seen:
+        int: unsigned_positive 0
+        int: char_promoted 0
+    run:
+        Seen\unsigned_positive := (0 + 4294967295U) > 0
+        char: value 127
+        Seen\char_promoted := value + 1

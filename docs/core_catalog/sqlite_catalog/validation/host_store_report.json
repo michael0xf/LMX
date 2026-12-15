@@ -1,0 +1,9 @@
+{
+  "status": "HOST_SQLITE_STORE_PASS",
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "sqlite_version": "3.53.1",
+  "lmx_execution": "NOT_RUN",
+  "schema_sha256": "e9c18b7d64533a66fc0df969c1666cf59b212d9116e5843e5ed1616d77970440"
+}

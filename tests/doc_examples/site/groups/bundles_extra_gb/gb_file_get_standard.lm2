@@ -1,0 +1,5 @@
+ReadFileGetStandard:
+    std :fs\gb\gbFileStandardType
+    return: const: @(fs\gb\gbFile)
+    run:
+        return: fs\gb\file_get_standard(std)

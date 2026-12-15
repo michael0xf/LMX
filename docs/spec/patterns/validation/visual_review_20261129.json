@@ -1,0 +1,1122 @@
+{
+  "edition": "2026-11-29",
+  "generated_utc": "2026-11-29T12:59:41.998634+00:00",
+  "status": "PASS",
+  "scope": "Complete visual inspection of all 16 newly rendered primary PDF pages and 14 complete primary XLSX sheets, plus serialized verification of all 21 PDF/XLSX pairs. Mirrors are byte-identical and are not counted as additional visual views. No language execution.",
+  "source": "PUBLICATION_DATA.json",
+  "source_sha256": "32451c29031696e5c5239e1819be2be12db2fce30d93a22f979dd6e536acb62a",
+  "automated_report": "validation/publication_checks.json",
+  "automated_report_sha256": "5ae11735072c71fc558557ec9f3abb8d6be8f44e5ef22c88cb52e3af8e130491",
+  "updated_pdf_files": 6,
+  "updated_xlsx_files": 6,
+  "visually_reviewed_pdf_pages": 16,
+  "visually_reviewed_xlsx_sheets": 14,
+  "renders_location": "External review output; each inspected PNG is identified by its filename and SHA256. Previews are not required source files.",
+  "files": [
+    {
+      "format": "PDF",
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+      "sha256": "c8b578eebb8af6739c8c50bee0840f3c4a5d6eadfe1aeee7cef5c4ee01eba0b9",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "page": 1
+        }
+      ]
+    },
+    {
+      "format": "PDF",
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "page": 1
+        },
+        {
+          "page": 2
+        },
+        {
+          "page": 3
+        },
+        {
+          "page": 4
+        },
+        {
+          "page": 5
+        },
+        {
+          "page": 6
+        }
+      ]
+    },
+    {
+      "format": "PDF",
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "sha256": "bca193d3ec5d51fdef5b57237620f8ee14379c4153374f695f0997e84227f504",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "page": 1
+        },
+        {
+          "page": 2
+        }
+      ]
+    },
+    {
+      "format": "PDF",
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "page": 1
+        },
+        {
+          "page": 2
+        },
+        {
+          "page": 3
+        },
+        {
+          "page": 4
+        },
+        {
+          "page": 5
+        },
+        {
+          "page": 6
+        }
+      ]
+    },
+    {
+      "format": "PDF",
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+      "sha256": "e3ab62d016e127575a92b0cf55eb36a1b90860f532a4fb1fa20b86b96af4e1cf",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "page": 1
+        }
+      ]
+    },
+    {
+      "format": "PDF",
+      "file": "examples/LMX_Examples_Statistics_2026-11-23.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [],
+      "byte_identical_to": "examples/STATISTICS.pdf"
+    },
+    {
+      "format": "XLSX",
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "sha256": "e710a7e89bb40824c1d6afb1ef3cb0b525f0f924f9dd667885dde7016a050e2c",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "sheet": "Сравнение",
+          "range": "A1:F41"
+        }
+      ]
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "sheet": "Обзор",
+          "range": "A1:F28"
+        },
+        {
+          "sheet": "Haskell",
+          "range": "A1:F49"
+        },
+        {
+          "sheet": "Julia",
+          "range": "A1:F52"
+        },
+        {
+          "sheet": "Perl",
+          "range": "A1:F49"
+        },
+        {
+          "sheet": "Реализации",
+          "range": "A1:D43"
+        },
+        {
+          "sheet": "SBCL",
+          "range": "A1:F49"
+        }
+      ]
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "sha256": "a8ebd8f42f6654dee7a23cd5df35160498c9d447fb6d2bd2cc8687502bafd8b0",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "sheet": "Примеры",
+          "range": "A1:F49"
+        },
+        {
+          "sheet": "Реализации",
+          "range": "A1:D26"
+        }
+      ]
+    },
+    {
+      "format": "XLSX",
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sha256": "142efe7dd6aa27693af9dd67e6891681fcb17f9e9f1ddfb45ac24e755df3d358",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "sheet": "Группы",
+          "range": "A1:J56"
+        },
+        {
+          "sheet": "Примеры",
+          "range": "A1:F49"
+        },
+        {
+          "sheet": "GoF",
+          "range": "A1:I17"
+        },
+        {
+          "sheet": "Варианты",
+          "range": "A1:E45"
+        }
+      ]
+    },
+    {
+      "format": "XLSX",
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+      "sha256": "e133521f6994a37bcd0b10e71effdd7087b77ead8de468a8be67b0dd6f475987",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [
+        {
+          "sheet": "Сравнение",
+          "range": "A1:F39"
+        }
+      ]
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "visually_inspected_views": [],
+      "byte_identical_to": "examples/STATISTICS.xlsx"
+    }
+  ],
+  "views": [
+    {
+      "format": "PDF",
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+      "sha256": "c8b578eebb8af6739c8c50bee0840f3c4a5d6eadfe1aeee7cef5c4ee01eba0b9",
+      "page": 1,
+      "render": "group09-1.png",
+      "render_sha256": "8f02883f169a3af9c47ecd944f4646ab2a1f1968844cb83c359f61d43751da11",
+      "reviewer": "adapter_inventory",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "page": 1,
+      "render": "examples-1.png",
+      "render_sha256": "c23c9147542f5d8fb022a1df6a4639a77fcf10fb7e7b026271c5a075f2236a05",
+      "reviewer": "c_types_system",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "page": 2,
+      "render": "examples-2.png",
+      "render_sha256": "71288a83a6f5c21af45451e7b3a558bc70602431a9d26fb988c08b0412baf811",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "page": 3,
+      "render": "examples-3.png",
+      "render_sha256": "3689c86bb95d4bde5552ab9b677443594cb8ad55b9b4b2d35a6daef1a0cde8de",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "page": 4,
+      "render": "examples-4.png",
+      "render_sha256": "32b1d41eb88fe367134740de21f3cd29469b87addc230738d23522bacd2a60fa",
+      "reviewer": "c_types_system",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "page": 5,
+      "render": "examples-5.png",
+      "render_sha256": "461885e8b0c91c8da2a566ce820c563b200765561b28142c8e77084c9f99dd63",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "page": 6,
+      "render": "examples-6.png",
+      "render_sha256": "c05f5ee49d46434ae308db6374916305c16e3010d276cedc320c0f537719938a",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "sha256": "bca193d3ec5d51fdef5b57237620f8ee14379c4153374f695f0997e84227f504",
+      "page": 1,
+      "render": "perl-1.png",
+      "render_sha256": "79d2e2296fec2f88ed361a1cd3a0bf68940b5ba2d2a12298b3ab2931c86e7c47",
+      "reviewer": "c_types_system",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "sha256": "bca193d3ec5d51fdef5b57237620f8ee14379c4153374f695f0997e84227f504",
+      "page": 2,
+      "render": "perl-2.png",
+      "render_sha256": "eb1a373ec885ce457d68d2aee264bd4851bc9ddca87fa23644d5913746167707",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "page": 1,
+      "render": "summary-1.png",
+      "render_sha256": "cf70e4d0a824172fa0d9f9e04d0c83ae8838e9d9fc4d9210bd30d5253aca43d4",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "page": 2,
+      "render": "summary-2.png",
+      "render_sha256": "7a2b590ea8fbcc032d0841f78f6ced71376eafba6c00ec4fc0beead537eb6001",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "page": 3,
+      "render": "summary-3.png",
+      "render_sha256": "20f3b77bd00136f3d7616ed639b12dc9a3cd7934e9c755758ad88f4c8c6e80a2",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "page": 4,
+      "render": "summary-4.png",
+      "render_sha256": "ac8b7d81af5b6f6ce04c5fdd4e4de52453ec1cbb5130e7795feda54a3c2380eb",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "page": 5,
+      "render": "summary-5.png",
+      "render_sha256": "efb842f97fcbaf8703fd3a488f18fbf7b9472531f7007ad87a53c128565dda2e",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "page": 6,
+      "render": "summary-6.png",
+      "render_sha256": "4bbeb63d9e98b963fb15d72ed181f90c382f00214102a13a28ed88d069d6a13a",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "PDF",
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+      "sha256": "e3ab62d016e127575a92b0cf55eb36a1b90860f532a4fb1fa20b86b96af4e1cf",
+      "page": 1,
+      "render": "group06-1.png",
+      "render_sha256": "0e31b9fe77886d1035cebdc4e473dba1757c1c4f108e3e659f7862177a823f1b",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the rendered page: current edition, readable tables and notes, correct visible counts and minimum underlines; no clipped text or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "sha256": "e710a7e89bb40824c1d6afb1ef3cb0b525f0f924f9dd667885dde7016a050e2c",
+      "sheet": "Сравнение",
+      "range": "A1:F41",
+      "render": "09_functional_computation__LMX_Comparison_09_functional_computation_Сравнение.png",
+      "render_sha256": "c82d6821cd7bfd6a12cac4a43d36081bfde15697bca021fedc6cdb21152834ed",
+      "reviewer": "adapter_inventory",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sheet": "Обзор",
+      "range": "A1:F28",
+      "render": "examples__STATISTICS_Обзор.png",
+      "render_sha256": "e4198aa026495abb8654160ad401e4c00f3e3bf3ef1a3e5fed1b6234ee36556c",
+      "reviewer": "c_types_system",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sheet": "Haskell",
+      "range": "A1:F49",
+      "render": "examples__STATISTICS_Haskell.png",
+      "render_sha256": "adc140339d23447937e9f3b67631c3713594aa72db0f4b60c0b18f5c92371c20",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sheet": "Julia",
+      "range": "A1:F52",
+      "render": "examples__STATISTICS_Julia.png",
+      "render_sha256": "f9d69c6a9835bf744019c2a34310c0892c8dbaf5daedd0c23f44e96c6d6827c2",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sheet": "Perl",
+      "range": "A1:F49",
+      "render": "examples__STATISTICS_Perl.png",
+      "render_sha256": "c74395528e410bb7365174f82117bab21cd242f859f32620437be69e0bfc5022",
+      "reviewer": "c_types_system",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sheet": "Реализации",
+      "range": "A1:D43",
+      "render": "examples__STATISTICS_Реализации.png",
+      "render_sha256": "945fba216bb8be01de3275d33d84c3bd121dc7603ffb1f84cae01336743f2b50",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sheet": "SBCL",
+      "range": "A1:F49",
+      "render": "examples__STATISTICS_SBCL.png",
+      "render_sha256": "a07c44873b4991382480b0cc6d560cc4d537c77c8e8a3059a936c5fe413c6896",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "sha256": "a8ebd8f42f6654dee7a23cd5df35160498c9d447fb6d2bd2cc8687502bafd8b0",
+      "sheet": "Примеры",
+      "range": "A1:F49",
+      "render": "examples__perl_comparison__LMX_Comparison_Perl_Примеры.png",
+      "render_sha256": "c74395528e410bb7365174f82117bab21cd242f859f32620437be69e0bfc5022",
+      "reviewer": "c_types_system",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "sha256": "a8ebd8f42f6654dee7a23cd5df35160498c9d447fb6d2bd2cc8687502bafd8b0",
+      "sheet": "Реализации",
+      "range": "A1:D26",
+      "render": "examples__perl_comparison__LMX_Comparison_Perl_Реализации.png",
+      "render_sha256": "e68cc7508fd96c2c3757c5c62f3650c8649e629a9023593a71963f96abed5a86",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sha256": "142efe7dd6aa27693af9dd67e6891681fcb17f9e9f1ddfb45ac24e755df3d358",
+      "sheet": "Группы",
+      "range": "A1:J56",
+      "render": "STATISTICS_2026-11-22_Группы.png",
+      "render_sha256": "2b93eb385e37d0eeb7a6e2a8c104fa769d6db1a9d41172e5562aa569212a13c6",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sha256": "142efe7dd6aa27693af9dd67e6891681fcb17f9e9f1ddfb45ac24e755df3d358",
+      "sheet": "Примеры",
+      "range": "A1:F49",
+      "render": "STATISTICS_2026-11-22_Примеры.png",
+      "render_sha256": "02ef84f4787bfb1a86fede6418ff09b1a5fdba4b617ce60a5a0ca1c18371189b",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sha256": "142efe7dd6aa27693af9dd67e6891681fcb17f9e9f1ddfb45ac24e755df3d358",
+      "sheet": "GoF",
+      "range": "A1:I17",
+      "render": "STATISTICS_2026-11-22_GoF.png",
+      "render_sha256": "e0da5d82e50475e271627c59e7401861368fd61fddcd0feb573a05dbaf4d9636",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sha256": "142efe7dd6aa27693af9dd67e6891681fcb17f9e9f1ddfb45ac24e755df3d358",
+      "sheet": "Варианты",
+      "range": "A1:E45",
+      "render": "STATISTICS_2026-11-22_Варианты.png",
+      "render_sha256": "3d9c8ce59c5e8f27c0c5e257629ed64cae09a11cf85fc1a9062542d6247d9fd5",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    },
+    {
+      "format": "XLSX",
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+      "sha256": "e133521f6994a37bcd0b10e71effdd7087b77ead8de468a8be67b0dd6f475987",
+      "sheet": "Сравнение",
+      "range": "A1:F39",
+      "render": "06_async_and_messages__LMX_Comparison_06_async_and_messages_Сравнение.png",
+      "render_sha256": "906ddb8b95a820c70f2ef5ee9ddeb3c4ec35fcb01f88132b3f82a48363c4fbb2",
+      "reviewer": "sqlite_lmx_catalog",
+      "visual_status": "PASS",
+      "observed": "Reviewed the complete rendered sheet: headings, values, totals, green minima and ties, and notes remain legible; no clipped numbers or overlapping content observed."
+    }
+  ],
+  "pdf_page_bounds": [
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 1401,
+          "outside_page": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "examples/STATISTICS.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 641,
+          "outside_page": 0
+        },
+        {
+          "page": 2,
+          "text_characters": 2235,
+          "outside_page": 0
+        },
+        {
+          "page": 3,
+          "text_characters": 2315,
+          "outside_page": 0
+        },
+        {
+          "page": 4,
+          "text_characters": 2219,
+          "outside_page": 0
+        },
+        {
+          "page": 5,
+          "text_characters": 1883,
+          "outside_page": 0
+        },
+        {
+          "page": 6,
+          "text_characters": 2124,
+          "outside_page": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 2219,
+          "outside_page": 0
+        },
+        {
+          "page": 2,
+          "text_characters": 856,
+          "outside_page": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 2105,
+          "outside_page": 0
+        },
+        {
+          "page": 2,
+          "text_characters": 395,
+          "outside_page": 0
+        },
+        {
+          "page": 3,
+          "text_characters": 2242,
+          "outside_page": 0
+        },
+        {
+          "page": 4,
+          "text_characters": 460,
+          "outside_page": 0
+        },
+        {
+          "page": 5,
+          "text_characters": 3045,
+          "outside_page": 0
+        },
+        {
+          "page": 6,
+          "text_characters": 2919,
+          "outside_page": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 1507,
+          "outside_page": 0
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "workbook_feature_preservation": [
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "sheet_names_order_ids_visibility_retained": true,
+      "native_part_hashes_retained": true,
+      "native_parts": 0,
+      "validation_protection_filter_and_drawing_nodes_retained": true,
+      "package_relationship_ids": "Regenerated by the exporter; sheet names, sheetId, order and visibility retained."
+    },
+    {
+      "file": "examples/STATISTICS.xlsx",
+      "sheet_names_order_ids_visibility_retained": true,
+      "native_part_hashes_retained": true,
+      "native_parts": 0,
+      "validation_protection_filter_and_drawing_nodes_retained": true,
+      "package_relationship_ids": "Regenerated by the exporter; sheet names, sheetId, order and visibility retained."
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "sheet_names_order_ids_visibility_retained": true,
+      "native_part_hashes_retained": true,
+      "native_parts": 0,
+      "validation_protection_filter_and_drawing_nodes_retained": true,
+      "package_relationship_ids": "Regenerated by the exporter; sheet names, sheetId, order and visibility retained."
+    },
+    {
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sheet_names_order_ids_visibility_retained": true,
+      "native_part_hashes_retained": true,
+      "native_parts": 0,
+      "validation_protection_filter_and_drawing_nodes_retained": true,
+      "package_relationship_ids": "Regenerated by the exporter; sheet names, sheetId, order and visibility retained."
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+      "sheet_names_order_ids_visibility_retained": true,
+      "native_part_hashes_retained": true,
+      "native_parts": 0,
+      "validation_protection_filter_and_drawing_nodes_retained": true,
+      "package_relationship_ids": "Regenerated by the exporter; sheet names, sheetId, order and visibility retained."
+    }
+  ],
+  "unchanged_publications": [
+    {
+      "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.pdf",
+      "sha256": "258818ade05da6dfe70f8bf680714f042234fd96fce02de96387030d4f39eaec"
+    },
+    {
+      "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
+      "sha256": "384ba606155e8cc591dd39db7c22dcf669e40925579b360f5ed75033005bc3b6"
+    },
+    {
+      "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.pdf",
+      "sha256": "469f6b84bd8baf1a5d22dbe68cf6a86cc0dc35dcfad38133f0a34c531006f294"
+    },
+    {
+      "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
+      "sha256": "b711fc9e751dde72e6a735bd8d17af771b282294b6c48cc4a6d1ab793bed11f4"
+    },
+    {
+      "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.pdf",
+      "sha256": "d2b8949e801aee10bf7a396c5698f1a3799185a5dfa943b4ee9b0284d032e9c3"
+    },
+    {
+      "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+      "sha256": "6bc48ba76b9e9a0eb57b5c5d40d0b5398c28eb4c3ba7953b5bb51429bc9d33c5"
+    },
+    {
+      "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.pdf",
+      "sha256": "56e3249c991882946ed06b1846f3c81220f1bf4b15fd8309ce76afa45aad6aa9"
+    },
+    {
+      "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+      "sha256": "775392c58dc42ec5cec96438c903d84c1e84c73e0ad3de11b245878ff0a786ae"
+    },
+    {
+      "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
+      "sha256": "1de833f6bdcee88d63795a86b11dcae47c0c08ee6ed8a8cbe3787aee363a1c35"
+    },
+    {
+      "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+      "sha256": "d740c87e70f0453d63121734687667c55a68142d60aa0864ccd6560e892ca250"
+    },
+    {
+      "file": "07_state_coordination/LMX_Comparison_07_state_coordination.pdf",
+      "sha256": "a576535d58305e5d834e7d9431390f8be8ab9f8a91ef448c48cf22094a66a34b"
+    },
+    {
+      "file": "07_state_coordination/LMX_Comparison_07_state_coordination.xlsx",
+      "sha256": "afcb9d95a817f0421ae7bfe0b2207f1ed82717c4c2b0d9ceb92259be806c03ea"
+    },
+    {
+      "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.pdf",
+      "sha256": "4a5af23ef5a7960842110787f1af99525ff6d7d9a99f8119c1d17caa0cd73b54"
+    },
+    {
+      "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.xlsx",
+      "sha256": "f06af51b9eb51ab96689bb0d08b9ff0157baeff93beb40bf529291f3e38889d9"
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
+      "sha256": "5da083fb934310a32b209fca0a25399ec2b91f1386448503071bfbe252a8dce2"
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+      "sha256": "22126ef83d4e709edb760641b03d45fb8f8d69d6a6141b56ec86d8f625247ea4"
+    },
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+      "sha256": "ab42dc0c57ce65f269b43eede8e16954106d1271a8dfbd25ef9bd08ef4f80e06"
+    },
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+      "sha256": "c23b466c1714aeb4f47b0898a076d0c24f69c40253f5196e83f5f28e8f9dd6fb"
+    },
+    {
+      "file": "LMX_Comparison_2026-11-20.pdf",
+      "sha256": "cb800613e630230ed1db7d6aef8ad6bbed82e40e554d6ca8eec86d8f34c678fa"
+    },
+    {
+      "file": "LMX_Comparison_2026-11-20.xlsx",
+      "sha256": "ef1a3298f52fb2d20317b724830286f3a562c38d85686c0c824e1c87d896159d"
+    },
+    {
+      "file": "LMX_Comparison_10-18.pdf",
+      "sha256": "12a0d0d9eddc0ce442be18a25c53bde88b496d95e52faa912f12fb7a3c8647e9"
+    },
+    {
+      "file": "LMX_Comparison_10-18.xlsx",
+      "sha256": "32d4528a1873cf5dec546e027cc93606828638a7c644db06a024f5c50578de2e"
+    },
+    {
+      "file": "LMX_Comparison_19-23.pdf",
+      "sha256": "4da305d772bd1b84e04f786eca3f23732651ec3fa0d807b4a88d6ad7476665ef"
+    },
+    {
+      "file": "LMX_Comparison_19-23.xlsx",
+      "sha256": "942b95b97842a25923963fe279f0bbe3de33e9520db4309ade2485a72c31de1b"
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "sha256": "25d5cbf882dab798c55dafd4636effffa0b84f38c251ce488e3aa3a91db16816"
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "sha256": "8ae01667afe03a863eb9a2278a6891b001fba28a98f892dfd92ea32c90c7e6be"
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
+      "sha256": "b4c4dc7af9ace4b89c1d548eb779ad531f18ba03e0c2ef0e3e379d373cd0ad09"
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+      "sha256": "b09c023bb5d19ff983771a12b7d8a6cd5f2739c01c073ff609dbcc9163f18113"
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "sha256": "f01a7aa6e13d6819008dd4e9cd8035211ebae126105edc5d8c739521400e66f9"
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "sha256": "98ce951f40aa81ae6cb01484569afadfe7c6db8914f079d8c72bf85a490a8050"
+    }
+  ],
+  "historical_receipts_preserved": [
+    {
+      "file": "validation/api_renaming_20261122.json",
+      "sha256": "32c0354ac79706ac25577cc3410fbf43cddb4fc6c311a92e10da77812a648227"
+    },
+    {
+      "file": "validation/api_revision_preservation_20261122.json",
+      "sha256": "7c50fc696a93818032a3c4a7ebf315511d7f9dbfe88b5a35933cf4be94cd2d80"
+    },
+    {
+      "file": "validation/api_revision_rename_20261122.json",
+      "sha256": "4a2dd2015defe4ef10e01e23bdd175f9b4889464759aa37c241886ab454435a4"
+    },
+    {
+      "file": "validation/api_syntax_revision_20261122.json",
+      "sha256": "26c9f3567cccaf7a053eef0c948ca98848d67cfd6808fd7c34879433f6f13cc7"
+    },
+    {
+      "file": "validation/artifact_review_20261123.json",
+      "sha256": "0a5fa4721281ae8a0046b87865d1ac4d379ac0b64fdbb043959d9c701024f17c"
+    },
+    {
+      "file": "validation/complete_084_20261122.json",
+      "sha256": "fb24a6135755e6acbf573c9bef24525b67d365ba1535f33b889934814adf4336"
+    },
+    {
+      "file": "validation/complete_084_preservation_20261122.json",
+      "sha256": "b0cce44fdca5a63fbb56a241b7e582f8ca720411982f67614cb9d18f020f2fdb"
+    },
+    {
+      "file": "validation/core_comparison_tail_cuts_20261123.json",
+      "sha256": "b5b0ce460462137228603ed798b4cce3aa3777a31205d63cc7d85a81747df8ea"
+    },
+    {
+      "file": "validation/current_packet_20261123.json",
+      "sha256": "adfec93ec412bd70d4515b05582fcc8e6a06e3b6861fd8df19719fc5f53cd844"
+    },
+    {
+      "file": "validation/current_packet_20261127.json",
+      "sha256": "16152587619407e992e5e8cdfbd952a7ed87f00a47aedb60e53b500086d76dd6"
+    },
+    {
+      "file": "validation/current_packet_expansion_20261124.json",
+      "sha256": "899783722f0e865ede15b657e48fd2ed6719b308f87f9210b0089fb2021e03dc"
+    },
+    {
+      "file": "validation/current_revision_checks_20261126.json",
+      "sha256": "a2fe4d98b19c8ac323925cc3b1e7179403102d826933583909e1c5fb867f09bb"
+    },
+    {
+      "file": "validation/current_tz_application_20261122.json",
+      "sha256": "d7ede0543a5d500b45e34d9bb640c39bc67df47e6c2d8df0ee64e5bae10f740a"
+    },
+    {
+      "file": "validation/declaration_rule_review_20261122.json",
+      "sha256": "1f9f6fab86d17b62ebcf5e0ba257725c893ac541ca8507f4c4256bee0e2fd780"
+    },
+    {
+      "file": "validation/doc_examples_expansion_20261124.json",
+      "sha256": "719219072317581343b3f4b2f1c6c7eda2ee8dcac838339e4aa1f2ca37172031"
+    },
+    {
+      "file": "validation/doc_links_20261122.json",
+      "sha256": "10f6a8206384d9a1d770a37d84ab00aa104ae361a6126af0f5907861f64fd8c1"
+    },
+    {
+      "file": "validation/doc_links_20261123.json",
+      "sha256": "bf69d24e9673aab83cddbef4fac2cd98227edb1b5f71e1d116c82593fac2ba84"
+    },
+    {
+      "file": "validation/doc_links_expansion_20261124.json",
+      "sha256": "10182b4cbd0f89af76faf20b6d9f759835617cbdfe51c198cb729fb4dcad12e8"
+    },
+    {
+      "file": "validation/effects_preservation_sources_20261122.json",
+      "sha256": "68d1b0cd51148fd408309d7d8f19e5468bac5faf88f4be952eab3d348df9e3b9"
+    },
+    {
+      "file": "validation/effects_revision_20261122.json",
+      "sha256": "2ec3b91c3c8b2f4d43b31f1d4d87322c1996ed3ec55bc7e6d69f9dd691730874"
+    },
+    {
+      "file": "validation/effects_revision_preservation_20261122.json",
+      "sha256": "bf7445d12d47e83f61cfa0834a02713171b6d24cdda05913c666e7bfadbd0378"
+    },
+    {
+      "file": "validation/example_library_revision_20261123.json",
+      "sha256": "b9246b67fa9b5fa94c94f8ebdfa6f46a731e0747104784cd80417ea48f11b58d"
+    },
+    {
+      "file": "validation/expansion_baseline_20261124.json",
+      "sha256": "bb01dd6a297ff12f794c5edab41c022fdf4f7b603633d7ef7cd1c4272ddd70e8"
+    },
+    {
+      "file": "validation/gof_statistics_20261122.json",
+      "sha256": "a22027c0b8217fdf21cc75b77eddd4d88bef311585a8604ead55af07dbe3c83e"
+    },
+    {
+      "file": "validation/gof_unified_review_20261122.json",
+      "sha256": "a5577e216f1097bdf4cd8a911e283c8cfbcba5b29f528e7a6eef4693be982fea"
+    },
+    {
+      "file": "validation/gof_workbook_validation_20261122.json",
+      "sha256": "2dd451a6e269941232b82759c2880d41d90cd902acd478001ef0f4b9227627dc"
+    },
+    {
+      "file": "validation/group_library_revision_20261123.json",
+      "sha256": "8df70d45ada7d067010f5666f19045dcc339e6824a6fa0a953ee0994707e472f"
+    },
+    {
+      "file": "validation/message_patterns_20261128.json",
+      "sha256": "8cc4445c7abe968ebb43887994ad61289c718ee788507bbcd29e67e5e2744b90"
+    },
+    {
+      "file": "validation/message_protocol_cases_20261128.json",
+      "sha256": "7483018eabe2270f60609ca52453b5666934cf83320d6bb4a15255d05b9bf455"
+    },
+    {
+      "file": "validation/original_preservation_20261122.json",
+      "sha256": "cdf407c76547ed1ec434cf5383552788775ad5bea76352eaee64fea7c2dfb0bc"
+    },
+    {
+      "file": "validation/pattern_pdf_review_20261123.json",
+      "sha256": "1768ed344fa1d460509d1980e798e9758cef2da55b7ffc8685db8a79cc4dea89"
+    },
+    {
+      "file": "validation/pdf_generation_20261122.json",
+      "sha256": "b7e62df02a343ef72ac5ff87345b6aaf5e1cccfab1a41fc4de2dac32f59f3297"
+    },
+    {
+      "file": "validation/pdf_generation_20261123.json",
+      "sha256": "11878a3340e495d5c586fc6b2c20d6e2148a025e5f031dc4cb139920100f5727"
+    },
+    {
+      "file": "validation/pdf_generation_20261126.json",
+      "sha256": "f976187d6325a7a54e4d4dca52094f7e4c87e396b46e8496222c57f12a1eb237"
+    },
+    {
+      "file": "validation/pdf_generation_20261127.json",
+      "sha256": "b7d75249fc2d1450c72f52d020b264ad5b8d86b0eb0d5be73632859c2de458d9"
+    },
+    {
+      "file": "validation/pdf_visual_review_20261122.json",
+      "sha256": "eca1c81658d0ad705994d2d77157603f03ddf254cb4278247d0444767b2f907f"
+    },
+    {
+      "file": "validation/perl_suite_revision_20261123.json",
+      "sha256": "a26250105ed3f016eb6055f66f0c6123337441deda3f4e43c38cb18072428593"
+    },
+    {
+      "file": "validation/restoration_baseline_20261123.json",
+      "sha256": "ced27a4072733a9eaebfc660216f1495a6922b7ae797a38c9adb3d0e34a47b8c"
+    },
+    {
+      "file": "validation/restoration_changes_20261123.json",
+      "sha256": "577299ff1f16a558218e30d91a2dcefa5a3b0c090bd6a183892023c2ad61dcf2"
+    },
+    {
+      "file": "validation/reuse_declaration_revision_20261122.json",
+      "sha256": "1f4ff798121e1c7b51995a294018005601dae8f36de77dcd947be265be31410e"
+    },
+    {
+      "file": "validation/reuse_plan_01_05_20261122.json",
+      "sha256": "4d8de8b47de3ec10de3d87b13a39c20a3641ac9e53f20807ed92a98a3266710f"
+    },
+    {
+      "file": "validation/reuse_preservation_sources_20261122.json",
+      "sha256": "6a9f1f5ae82a75c03f732e8ef144f99fed8301c3fdaea5d99aac62881abdac5d"
+    },
+    {
+      "file": "validation/reuse_review_01_05_20261122.json",
+      "sha256": "4a61db5fb4c0a84b9e9ab034fce1c31451601c5f9ffcf333e01aae0afe54a09f"
+    },
+    {
+      "file": "validation/reuse_review_06_09_20261122.json",
+      "sha256": "b14c1ef34b9246db753116a3efc9783faf59d28ef2a770293258e4fcfd193fb7"
+    },
+    {
+      "file": "validation/reuse_review_083_084_20261122.json",
+      "sha256": "38fd4ec8e78152b2f59cd82a7c39d6fe4b14bb70ea78a972ca98fbce75684a6d"
+    },
+    {
+      "file": "validation/reuse_review_gof_examples_20261122.json",
+      "sha256": "ef7adfd047b842b91c3b71b0f4f8627d12efa757160d4ed86c20e5af84bb7e73"
+    },
+    {
+      "file": "validation/reuse_revision_preservation_20261122.json",
+      "sha256": "599f25303716246348c911afafbd6c5b399243d54bd53fd1788265363763b33a"
+    },
+    {
+      "file": "validation/reviewed_source_changes_20261123.json",
+      "sha256": "fef634a4cb05fd9e79f880bb66598d3c24a3dab1cab0ab86d8ae735a6153a0e7"
+    },
+    {
+      "file": "validation/revision_checks_20261124.json",
+      "sha256": "1d6e96d6e28592138452a09e9b759e07819f205e811cb63e66b4f5153147ac5a"
+    },
+    {
+      "file": "validation/source_revision_20261124.json",
+      "sha256": "c6a3aa8f84d033438fd49bf30e8639713a4a3f0ca1c58afd992ab5a22c2b37a5"
+    },
+    {
+      "file": "validation/tensor_baseline_20261127.json",
+      "sha256": "b8af2f00387178fe8a5d80f5b6094c582b700e0c367ff50adccddd6920a8a0f8"
+    },
+    {
+      "file": "validation/tensor_source_revision_20261127.json",
+      "sha256": "6092f2d10ccddf27707b6f481bfc800a44722a5f47a99ef4072ac47c42cef8c0"
+    },
+    {
+      "file": "validation/throws_metrics_20261123.json",
+      "sha256": "bfc32a699399712472156fec295e240ebb164389f33aa4525def3927bfe4a68b"
+    },
+    {
+      "file": "validation/validation_overview_20261126.json",
+      "sha256": "8b61b8e0b0174f98c6d09c727a3ae9805b2a347f7ff8373205837e16728aff2a"
+    },
+    {
+      "file": "validation/validation_overview_expansion_20261124.json",
+      "sha256": "0b058b5be3cc60215c45db1f85e27fe3eb1d75132836d8cc30721d44fa726497"
+    },
+    {
+      "file": "validation/visual_review_20261124.json",
+      "sha256": "1a1107637ade63ecbdff596dbce0d213a9d03a6fd11b3926e88fa45aeb1d78ee"
+    },
+    {
+      "file": "validation/visual_review_20261126.json",
+      "sha256": "77debe7d2e9b109c0c0eb1d331e33bf28c4bae6d9de008834d424a0849dedfce"
+    },
+    {
+      "file": "validation/visual_review_expansion_20261124.json",
+      "sha256": "6c8d4fd4c04eecb26b017a173f2a7d928839f1f58884bd5104cc754c28194c4a"
+    },
+    {
+      "file": "validation/workbook_publication_20261123.json",
+      "sha256": "f4478c754393149991dcd35b9d6e0163c331ee18d68637e2360af1976efd1601"
+    },
+    {
+      "file": "validation/workbook_publication_20261126.json",
+      "sha256": "12cd967e98c622b1615083c8d2f8342ffb737769707a6d9d74a3189338ec5cc7"
+    },
+    {
+      "file": "validation/workbook_publication_20261127.json",
+      "sha256": "616ee0e0480a3a2f78ebc348144ea5edfe5b1309ddfdcad376f563276fc64a96"
+    },
+    {
+      "file": "validation/workbook_validation_20261122.json",
+      "sha256": "ca225c5842e9b40662383523a169f5dcdb8b461348a34976cd27ec1b6236c70d"
+    },
+    {
+      "file": "validation/xlsx_minima_review_20261123.json",
+      "sha256": "cc92bd54433242652ab407a9c59b5315eadeccae8e41e04e4dfa3033df51f61c"
+    },
+    {
+      "file": "validation/xlsx_visual_review_20261122.json",
+      "sha256": "2b103976220730234b3ec68df3a2ffb1fe10e5b3d8672acad274083241b71970"
+    }
+  ],
+  "current_metadata_refresh": {
+    "file": "validation/statistics_20261122.json",
+    "sha256": "675a59c11496f19b823a0101df030402ef55ad2aaa22af8e7d932755795d88ba",
+    "reason": "Root regenerated current source metrics with refresh_statistics --metadata-only before MODEL_FROZEN. Despite its stable filename, this is current metadata, not a repeated historical execution."
+  },
+  "stale_binary_repair": {
+    "stem": "06_async_and_messages/LMX_Comparison_06_async_and_messages",
+    "reason": "The existing frozen model already contained rows 109–112; the prior binary pair omitted them. Rebuilt only that PDF/XLSX pair without source or model changes."
+  },
+  "lmx_parser_execution": "NOT_RUN",
+  "lmx_runtime_execution": "NOT_RUN",
+  "native_excel_execution": "NOT_RUN",
+  "calculation_engine": "@oai/artifact-tool; affected formula totals were recalculated, changed and restored by the publisher."
+}

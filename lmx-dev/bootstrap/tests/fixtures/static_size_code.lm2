@@ -1,0 +1,10 @@
+probe:
+    Seen:
+        from_size :size_t 0
+        from_code :size_t 0
+        from_type :int 0
+    run:
+        a :[4294967295U + 2U]int
+        probe\Seen\from_size := length(a)
+        probe\Seen\from_code := 4294967295U + 2U
+        probe\Seen\from_type := sizeof(4294967295U + 2U) = sizeof(uint)

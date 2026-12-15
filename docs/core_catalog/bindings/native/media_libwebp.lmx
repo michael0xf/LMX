@@ -1,0 +1,2782 @@
+C99Native_media_libwebp:
+    component :[]char "media:libwebp"
+    Types:
+        lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPAnimDecoder_810aaf25ba:
+            source :[]char "WEBP_NODISCARD WEBP_INLINE WebPAnimDecoder *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer_1f0ae24794:
+            source :[]char "WEBP_NODISCARD WEBP_INLINE WebPDemuxer *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPMux_5ff7416331:
+            source :[]char "WEBP_NODISCARD WEBP_INLINE WebPMux *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08:
+            source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_uint8_t_a9a6829d02:
+            source :[]char "WEBP_NODISCARD WEBP_INLINE uint8_t *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WebPAnimDecoder_1a30680a1e:
+            source :[]char "WEBP_NODISCARD WebPAnimDecoder *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WebPDemuxer_4cb4ff9437:
+            source :[]char "WEBP_NODISCARD WebPDemuxer *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WebPIDecoder_292b6361a1:
+            source :[]char "WEBP_NODISCARD WebPIDecoder *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_WebPMux_8a85c59bc5:
+            source :[]char "WEBP_NODISCARD WebPMux *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722:
+            source :[]char "WEBP_NODISCARD int"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_readonly_WebPDecBuffer_1837308df2:
+            source :[]char "WEBP_NODISCARD const WebPDecBuffer *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_readonly_WebPDemuxer_c7f2ced588:
+            source :[]char "WEBP_NODISCARD const WebPDemuxer *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861:
+            source :[]char "WEBP_NODISCARD uint8_t *"
+            role :[]char "result"
+        lmx_media_libwebp_WEBP_NODISCARD_void_d44db853b9:
+            source :[]char "WEBP_NODISCARD void *"
+            role :[]char "result"
+        lmx_media_libwebp_float_5_000fb5d16c:
+            source :[]char "float [ 5 ]"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_SharpYuvColorSpace_75b0de7683:
+            source :[]char "const SharpYuvColorSpace *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e:
+            source :[]char "const SharpYuvConversionMatrix *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_SharpYuvConversionMatrix_ee67f0e292:
+            source :[]char "const SharpYuvConversionMatrix *"
+            role :[]char "result"
+        lmx_media_libwebp_readonly_SharpYuvOptions_535903a8fe:
+            source :[]char "const SharpYuvOptions *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234:
+            source :[]char "const WebPAnimDecoderOptions *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a:
+            source :[]char "const WebPAnimDecoder *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77:
+            source :[]char "const WebPAnimEncoderOptions *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPAnimEncoder_4449158e3a:
+            source :[]char "const WebPAnimEncoder *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPConfig_1341dba2ea:
+            source :[]char "const WebPConfig *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPData_08c3b9455a:
+            source :[]char "const WebPData *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPDecoderConfig_0a0b067eba:
+            source :[]char "const WebPDecoderConfig *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947:
+            source :[]char "const WebPDemuxer *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062:
+            source :[]char "const WebPIDecoder *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPMuxAnimParams_f327bb5bae:
+            source :[]char "const WebPMuxAnimParams *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPMuxFrameInfo_4b899cb3cd:
+            source :[]char "const WebPMuxFrameInfo *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPMux_f7549fd258:
+            source :[]char "const WebPMux *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_WebPPicture_2debb2ea37:
+            source :[]char "const WebPPicture *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_char_305aabdb7c:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_media_libwebp_readonly_char_4_510beeedd5:
+            source :[]char "const char [ 4 ]"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_struct_WebPConfig_b5ebbfbbf0:
+            source :[]char "const struct WebPConfig *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_uint8_t_f714b59134:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_media_libwebp_readonly_void_c5766db1d3:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_media_libwebp_struct_WebPPicture_7dd11eaedf:
+            source :[]char "struct WebPPicture *"
+            role :[]char "parameter"
+    Entries:
+        capi_17429466862cc877:
+            symbol :[]char "SharpYuvComputeConversionMatrix"
+            header :[]char "sharpyuv_csp.h"
+            signature :[]char "SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace * yuv_color_space , SharpYuvConversionMatrix * matrix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 38
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_SharpYuvColorSpace_75b0de7683"
+            Conditions:
+                item0 :[]char "ifndef WEBP_SHARPYUV_SHARPYUV_CSP_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_aa936809a761bd06:
+            symbol :[]char "SharpYuvConvert"
+            header :[]char "sharpyuv.h"
+            signature :[]char "SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvConversionMatrix * yuv_matrix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 141
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_void_c5766db1d3"
+                item1 :[]char "lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e"
+            Conditions:
+                item0 :[]char "ifndef WEBP_SHARPYUV_SHARPYUV_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_a3f16b6895972261:
+            symbol :[]char "SharpYuvConvertWithOptions"
+            header :[]char "sharpyuv.h"
+            signature :[]char "SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvOptions * options )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 168
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_void_c5766db1d3"
+                item1 :[]char "lmx_media_libwebp_readonly_SharpYuvOptions_535903a8fe"
+            Conditions:
+                item0 :[]char "ifndef WEBP_SHARPYUV_SHARPYUV_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_5306b2a0a522c21d:
+            symbol :[]char "SharpYuvGetConversionMatrix"
+            header :[]char "sharpyuv_csp.h"
+            signature :[]char "SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( SharpYuvMatrixType matrix_type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const SharpYuvConversionMatrix *"
+            line :size_t 58
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_SharpYuvConversionMatrix_ee67f0e292"
+            Conditions:
+                item0 :[]char "ifndef WEBP_SHARPYUV_SHARPYUV_CSP_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_923c374bd2f7b612:
+            symbol :[]char "SharpYuvGetVersion"
+            header :[]char "sharpyuv.h"
+            signature :[]char "SHARPYUV_EXTERN int SharpYuvGetVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 66
+            Conditions:
+                item0 :[]char "ifndef WEBP_SHARPYUV_SHARPYUV_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_59aa25eea6cdbcaa:
+            symbol :[]char "SharpYuvOptionsInit"
+            header :[]char "sharpyuv.h"
+            signature :[]char "static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix * yuv_matrix , SharpYuvOptions * options )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "SHARPYUV_INLINE int"
+            line :size_t 163
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e"
+            Conditions:
+                item0 :[]char "ifndef WEBP_SHARPYUV_SHARPYUV_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_ec3ae1364141ef06:
+            symbol :[]char "SharpYuvOptionsInitInternal"
+            header :[]char "sharpyuv.h"
+            signature :[]char "SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix * , SharpYuvOptions * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 157
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e"
+            Conditions:
+                item0 :[]char "ifndef WEBP_SHARPYUV_SHARPYUV_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_66075bf45dd6b172:
+            symbol :[]char "WebPAnimDecoderDelete"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 363
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_18d57f56c95fea96:
+            symbol :[]char "WebPAnimDecoderGetDemuxer"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const WebPAnimDecoder * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD const WebPDemuxer *"
+            line :size_t 357
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_readonly_WebPDemuxer_c7f2ced588"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_02dde58c9e069586:
+            symbol :[]char "WebPAnimDecoderGetInfo"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * dec , WebPAnimInfo * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 313
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_13a135dceeaaa027:
+            symbol :[]char "WebPAnimDecoderGetNext"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , uint8_t * * buf , int * timestamp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 328
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_dfcac8f66bb386c1:
+            symbol :[]char "WebPAnimDecoderHasMoreFrames"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDecoder * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 338
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_95db820e57ddacec:
+            symbol :[]char "WebPAnimDecoderNew"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const WebPData * webp_data , const WebPAnimDecoderOptions * dec_options )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE WebPAnimDecoder *"
+            line :size_t 291
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234"
+                item2 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPAnimDecoder_810aaf25ba"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_e22a86c2433a1f0e:
+            symbol :[]char "WebPAnimDecoderNewInternal"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const WebPData * , const WebPAnimDecoderOptions * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPAnimDecoder *"
+            line :size_t 278
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234"
+                item2 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPAnimDecoder_1a30680a1e"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_942e9c1c9740dc84:
+            symbol :[]char "WebPAnimDecoderOptionsInit"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecoderOptions * dec_options )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 271
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_30b8d87f1888b07c:
+            symbol :[]char "WebPAnimDecoderOptionsInitInternal"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDecoderOptions * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 264
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_98afffb434fd0f73:
+            symbol :[]char "WebPAnimDecoderReset"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 347
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_8ac153563341d092:
+            symbol :[]char "WebPAnimEncoderAdd"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , struct WebPPicture * frame , int timestamp_ms , const struct WebPConfig * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 503
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_struct_WebPPicture_7dd11eaedf"
+                item1 :[]char "lmx_media_libwebp_readonly_struct_WebPConfig_b5ebbfbbf0"
+                item2 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_331ec3ec049d6de6:
+            symbol :[]char "WebPAnimEncoderAssemble"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc , WebPData * webp_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 516
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_77e7f4934113d429:
+            symbol :[]char "WebPAnimEncoderDelete"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 532
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_dc7c09c5d15e6571:
+            symbol :[]char "WebPAnimEncoderDeleteChunk"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPAnimEncoderDeleteChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 582
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_char_4_510beeedd5"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_47df5d34aefabc8f:
+            symbol :[]char "WebPAnimEncoderGetChunk"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPAnimEncoderGetChunk ( const WebPAnimEncoder * enc , const char fourcc [ 4 ] , WebPData * chunk_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 570
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPAnimEncoder_4449158e3a"
+                item1 :[]char "lmx_media_libwebp_readonly_char_4_510beeedd5"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_32e7b163ed690ccb:
+            symbol :[]char "WebPAnimEncoderGetError"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 527
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_char_305aabdb7c"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_eddeea7843a4610a:
+            symbol :[]char "WebPAnimEncoderNew"
+            header :[]char "webp/mux.h"
+            signature :[]char "static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height , const WebPAnimEncoderOptions * enc_options )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_INLINE WebPAnimEncoder *"
+            line :size_t 479
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_d730e3cbc79234f2:
+            symbol :[]char "WebPAnimEncoderNewInternal"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const WebPAnimEncoderOptions * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPAnimEncoder *"
+            line :size_t 468
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_1f31a2390d092af0:
+            symbol :[]char "WebPAnimEncoderOptionsInit"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncoderOptions * enc_options )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 462
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_a11af4e57cb8981c:
+            symbol :[]char "WebPAnimEncoderOptionsInitInternal"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 455
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_19887ada13b0669f:
+            symbol :[]char "WebPAnimEncoderSetChunk"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPAnimEncoderSetChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 555
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_char_4_510beeedd5"
+                item1 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_9f8553d3d6c17151:
+            symbol :[]char "WebPBlendAlpha"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rgb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 536
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_0660ce97ef65a01f:
+            symbol :[]char "WebPCleanupTransparentArea"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 526
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_bcedf8aa6239e448:
+            symbol :[]char "WebPConfigInit"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 176
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_6ff3241037a0669c:
+            symbol :[]char "WebPConfigInitInternal"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPreset , float , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 169
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_282e1e9e6eda26bd:
+            symbol :[]char "WebPConfigLosslessPreset"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , int level )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 198
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_3645636bbc685ea3:
+            symbol :[]char "WebPConfigPreset"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , WebPPreset preset , float quality )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 185
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_33279b1754e93e04:
+            symbol :[]char "WebPDataClear"
+            header :[]char "webp/mux_types.h"
+            signature :[]char "static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_INLINE void"
+            line :size_t 74
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_TYPES_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7144bfcf73b1bf73:
+            symbol :[]char "WebPDataCopy"
+            header :[]char "webp/mux_types.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebPData * dst )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 83
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_TYPES_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_ed404817c844e0d8:
+            symbol :[]char "WebPDataInit"
+            header :[]char "webp/mux_types.h"
+            signature :[]char "static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_INLINE void"
+            line :size_t 66
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_TYPES_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_591f64bd91e96981:
+            symbol :[]char "WebPDecode"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VP8StatusCode"
+            line :size_t 508
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_cc476b7a228e3ee0:
+            symbol :[]char "WebPDecodeARGB"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , size_t data_size , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7050e504f2cc5009:
+            symbol :[]char "WebPDecodeARGBInto"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 106
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_acf44acd46b24af9:
+            symbol :[]char "WebPDecodeBGR"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size_t data_size , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 78
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_02837e3b1257497e:
+            symbol :[]char "WebPDecodeBGRA"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , size_t data_size , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 69
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c82e687311322e00:
+            symbol :[]char "WebPDecodeBGRAInto"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 109
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_dfc8b2d3fbe836af:
+            symbol :[]char "WebPDecodeBGRInto"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 118
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_4b9f63238488dda1:
+            symbol :[]char "WebPDecodeRGB"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size_t data_size , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 74
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_bc8d3e78c0477a13:
+            symbol :[]char "WebPDecodeRGBA"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , size_t data_size , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 61
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c1b65e9bbb83cc6d:
+            symbol :[]char "WebPDecodeRGBAInto"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 103
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_45e3764ce25cc545:
+            symbol :[]char "WebPDecodeRGBInto"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_fc1103b16018c4f2:
+            symbol :[]char "WebPDecodeYUV"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size_t data_size , int * width , int * height , uint8_t * * u , uint8_t * * v , int * stride , int * uv_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 91
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_2a8dbbe51df85a97:
+            symbol :[]char "WebPDecodeYUVInto"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , size_t data_size , uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 129
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_3204c87f4198c840:
+            symbol :[]char "WebPDemux"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE WebPDemuxer *"
+            line :size_t 97
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer_1f0ae24794"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_fdd599e080b05f82:
+            symbol :[]char "WebPDemuxDelete"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 115
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b6c544d4c0221619:
+            symbol :[]char "WebPDemuxGetChunk"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , const char fourcc [ 4 ] , int chunk_number , WebPChunkIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 208
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947"
+                item1 :[]char "lmx_media_libwebp_readonly_char_4_510beeedd5"
+                item2 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_91749a3286fe859c:
+            symbol :[]char "WebPDemuxGetFrame"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , int frame_number , WebPIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 170
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_299a4f1be02a42b0:
+            symbol :[]char "WebPDemuxGetI"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeature feature )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 140
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7d7641b573db065d:
+            symbol :[]char "WebPDemuxInternal"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , int , WebPDemuxState * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPDemuxer *"
+            line :size_t 91
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPDemuxer_4cb4ff9437"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_10a1fda2e3ec0ba4:
+            symbol :[]char "WebPDemuxNextChunk"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 216
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_5524db8ae23c92ae:
+            symbol :[]char "WebPDemuxNextFrame"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 176
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_8fd0075f38566ecf:
+            symbol :[]char "WebPDemuxPartial"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPData * data , WebPDemuxState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE WebPDemuxer *"
+            line :size_t 109
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer_1f0ae24794"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_698356ffdf68dc4a:
+            symbol :[]char "WebPDemuxPrevChunk"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 217
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_76f0738567f8ad79:
+            symbol :[]char "WebPDemuxPrevFrame"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 177
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_20a1b105fc736cfa:
+            symbol :[]char "WebPDemuxReleaseChunkIterator"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 222
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_ad8121c5f1924fc7:
+            symbol :[]char "WebPDemuxReleaseIterator"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 183
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_3a66edfca53c289c:
+            symbol :[]char "WebPEncode"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 551
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPConfig_1341dba2ea"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_11353bcd24426031:
+            symbol :[]char "WebPEncodeBGR"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height , int stride , float quality_factor , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 54
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_21425cae84b9447b:
+            symbol :[]char "WebPEncodeBGRA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int height , int stride , float quality_factor , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 60
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_a034e6bffe8912dd:
+            symbol :[]char "WebPEncodeLosslessBGR"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int height , int stride , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 74
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_e5a390aaaab8bf80:
+            symbol :[]char "WebPEncodeLosslessBGRA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , int height , int stride , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 80
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_8f3f71e28ae90bc4:
+            symbol :[]char "WebPEncodeLosslessRGB"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int height , int stride , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 71
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_9c0f880d78e94f4e:
+            symbol :[]char "WebPEncodeLosslessRGBA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , int height , int stride , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 77
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_4e3a9aecffd47348:
+            symbol :[]char "WebPEncodeRGB"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height , int stride , float quality_factor , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 51
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7a9b281277c1c9f6:
+            symbol :[]char "WebPEncodeRGBA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int height , int stride , float quality_factor , uint8_t * * output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 57
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_3cb9e938104f69fa:
+            symbol :[]char "WebPFree"
+            header :[]char "webp/types.h"
+            signature :[]char "WEBP_EXTERN void WebPFree ( void * ptr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 87
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_TYPES_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_d20537252f8d2b7d:
+            symbol :[]char "WebPFreeDecBuffer"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 230
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b4fa37c89c11a23d:
+            symbol :[]char "WebPGetDecoderVersion"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_EXTERN int WebPGetDecoderVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 41
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_63dd141c89e87558:
+            symbol :[]char "WebPGetDemuxVersion"
+            header :[]char "webp/demux.h"
+            signature :[]char "WEBP_EXTERN int WebPGetDemuxVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 77
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DEMUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c90284965b3412c7:
+            symbol :[]char "WebPGetEncoderVersion"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN int WebPGetEncoderVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 40
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c741ecf142d92c30:
+            symbol :[]char "WebPGetFeatures"
+            header :[]char "webp/decode.h"
+            signature :[]char "static WEBP_INLINE VP8StatusCode WebPGetFeatures ( const uint8_t * data , size_t data_size , WebPBitstreamFeatures * features )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_INLINE VP8StatusCode"
+            line :size_t 440
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_16104e47d61a86fa:
+            symbol :[]char "WebPGetFeaturesInternal"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , WebPBitstreamFeatures * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VP8StatusCode"
+            line :size_t 426
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7c1bbc2db18b2bae:
+            symbol :[]char "WebPGetInfo"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_size , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 53
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_876e6ad063c417b6:
+            symbol :[]char "WebPGetMuxVersion"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN int WebPGetMuxVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 102
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_bf53114ed94e0da4:
+            symbol :[]char "WebPIAppend"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VP8StatusCode"
+            line :size_t 333
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c2c085d0415ee669:
+            symbol :[]char "WebPIDecGetRGB"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec , int * last_y , int * width , int * height , int * stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 351
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b2d698f8b40eca13:
+            symbol :[]char "WebPIDecGetYUV"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , int * width , int * height , int * stride , int * uv_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE uint8_t *"
+            line :size_t 365
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_uint8_t_a9a6829d02"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_40d124326ab6c82f:
+            symbol :[]char "WebPIDecGetYUVA"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , uint8_t * * a , int * width , int * height , int * stride , int * uv_stride , int * a_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD uint8_t *"
+            line :size_t 358
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_uint8_t_19f90cd861"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b7074d203398c28e:
+            symbol :[]char "WebPIDecode"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPIDecoder *"
+            line :size_t 502
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPIDecoder_292b6361a1"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_3decc44ce71f3c18:
+            symbol :[]char "WebPIDecodedArea"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPIDecoder * idec , int * left , int * top , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD const WebPDecBuffer *"
+            line :size_t 378
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_readonly_WebPDecBuffer_1837308df2"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_bce7062b00b5902f:
+            symbol :[]char "WebPIDelete"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 328
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_0c211d5c4434c924:
+            symbol :[]char "WebPINewDecoder"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * output_buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPIDecoder *"
+            line :size_t 285
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPIDecoder_292b6361a1"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7ff7f15c485b24fd:
+            symbol :[]char "WebPINewRGB"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPIDecoder *"
+            line :size_t 298
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPIDecoder_292b6361a1"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_0059a7469d5b820e:
+            symbol :[]char "WebPINewYUV"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPIDecoder *"
+            line :size_t 321
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPIDecoder_292b6361a1"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_2cee5b557c32f941:
+            symbol :[]char "WebPINewYUVA"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride , uint8_t * a , size_t a_size , int a_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPIDecoder *"
+            line :size_t 313
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPIDecoder_292b6361a1"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_ef922be3d8759220:
+            symbol :[]char "WebPIUpdate"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VP8StatusCode"
+            line :size_t 341
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_1b850d7d394cb499:
+            symbol :[]char "WebPInitDecBuffer"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 224
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_75c532d2ee127464:
+            symbol :[]char "WebPInitDecBufferInternal"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 220
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_f5a5d54ac7373102:
+            symbol :[]char "WebPInitDecoderConfig"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 481
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_a70d581cb47c50cf:
+            symbol :[]char "WebPInitDecoderConfigInternal"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 475
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_f6024dfd2dc0da83:
+            symbol :[]char "WebPIsAlphaMode"
+            header :[]char "webp/decode.h"
+            signature :[]char "static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_INLINE int"
+            line :size_t 171
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_488d43f9ec949f60:
+            symbol :[]char "WebPIsPremultipliedMode"
+            header :[]char "webp/decode.h"
+            signature :[]char "static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_INLINE int"
+            line :size_t 166
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_2dee8587081f65cc:
+            symbol :[]char "WebPIsRGBMode"
+            header :[]char "webp/decode.h"
+            signature :[]char "static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_INLINE int"
+            line :size_t 177
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_07bd0548b060a900:
+            symbol :[]char "WebPMalloc"
+            header :[]char "webp/types.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN void * WebPMalloc ( size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD void *"
+            line :size_t 84
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_void_d44db853b9"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_TYPES_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_338aa5b20e2e9a84:
+            symbol :[]char "WebPMemoryWrite"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t data_size , const WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 264
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_readonly_WebPPicture_2debb2ea37"
+                item2 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_112432d11545be18:
+            symbol :[]char "WebPMemoryWriterClear"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 260
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_d1f8d903f7ae051a:
+            symbol :[]char "WebPMemoryWriterInit"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 256
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_92cd8b0256c94397:
+            symbol :[]char "WebPMuxAssemble"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxAssemble ( WebPMux * mux , WebPData * assembled_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 401
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_4e495e7a65bdb14b:
+            symbol :[]char "WebPMuxCreate"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxCreate ( const WebPData * bitstream , int copy_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE WebPMux *"
+            line :size_t 140
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPMux_5ff7416331"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c67f2c99f5ae8dc2:
+            symbol :[]char "WebPMuxCreateInternal"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , int , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPMux *"
+            line :size_t 127
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPMux_8a85c59bc5"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_4ae08005508cae8b:
+            symbol :[]char "WebPMuxDelete"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN void WebPMuxDelete ( WebPMux * mux )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 121
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7b617a39a3d0712a:
+            symbol :[]char "WebPMuxDeleteChunk"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxDeleteChunk ( WebPMux * mux , const char fourcc [ 4 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 198
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_char_4_510beeedd5"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b1f340c9d7d08b34:
+            symbol :[]char "WebPMuxDeleteFrame"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxDeleteFrame ( WebPMux * mux , uint32_t nth )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 285
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_0d295b5817b0c8a5:
+            symbol :[]char "WebPMuxGetAnimationParams"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxGetAnimationParams ( const WebPMux * mux , WebPMuxAnimParams * params )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 320
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMux_f7549fd258"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_2e8cb8d63b3f2d90:
+            symbol :[]char "WebPMuxGetCanvasSize"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxGetCanvasSize ( const WebPMux * mux , int * width , int * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 356
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMux_f7549fd258"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_52e3cd93051553c8:
+            symbol :[]char "WebPMuxGetChunk"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxGetChunk ( const WebPMux * mux , const char fourcc [ 4 ] , WebPData * chunk_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 185
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMux_f7549fd258"
+                item1 :[]char "lmx_media_libwebp_readonly_char_4_510beeedd5"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_8f8c59b620975263:
+            symbol :[]char "WebPMuxGetFeatures"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxGetFeatures ( const WebPMux * mux , uint32_t * flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 372
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMux_f7549fd258"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_546caf516e3a1cb7:
+            symbol :[]char "WebPMuxGetFrame"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxGetFrame ( const WebPMux * mux , uint32_t nth , WebPMuxFrameInfo * frame )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 272
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMux_f7549fd258"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_98e2050dd796478f:
+            symbol :[]char "WebPMuxNew"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxNew ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE WebPMux *"
+            line :size_t 114
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_WebPMux_5ff7416331"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_553417cff9b70485:
+            symbol :[]char "WebPMuxNumChunks"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxNumChunks ( const WebPMux * mux , WebPChunkId id , int * num_elements )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 383
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMux_f7549fd258"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b86c576fa2d14c62:
+            symbol :[]char "WebPMuxPushFrame"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxPushFrame ( WebPMux * mux , const WebPMuxFrameInfo * frame , int copy_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 254
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMuxFrameInfo_4b899cb3cd"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_e2f8107d9aa69ed5:
+            symbol :[]char "WebPMuxSetAnimationParams"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxSetAnimationParams ( WebPMux * mux , const WebPMuxAnimParams * params )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 309
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPMuxAnimParams_f327bb5bae"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_71108fe4dc023c97:
+            symbol :[]char "WebPMuxSetCanvasSize"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxSetCanvasSize ( WebPMux * mux , int width , int height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 341
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_55e09cd02e043d3a:
+            symbol :[]char "WebPMuxSetChunk"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxSetChunk ( WebPMux * mux , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 169
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_char_4_510beeedd5"
+                item1 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_7d7fc335f32bad84:
+            symbol :[]char "WebPMuxSetImage"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_EXTERN WebPMuxError WebPMuxSetImage ( WebPMux * mux , const WebPData * bitstream , int copy_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WebPMuxError"
+            line :size_t 233
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPData_08c3b9455a"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_5e113a2544a5e9d5:
+            symbol :[]char "WebPNewInternal"
+            header :[]char "webp/mux.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WebPMux *"
+            line :size_t 108
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WebPMux_8a85c59bc5"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_MUX_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_3855bbfb12460cb1:
+            symbol :[]char "WebPPictureARGBToYUVA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , WebPEncCSP )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 496
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_efc7ce8b34c5de44:
+            symbol :[]char "WebPPictureARGBToYUVADithered"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * picture , WebPEncCSP colorspace , float dithering )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 503
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c6293a0054d472f3:
+            symbol :[]char "WebPPictureAlloc"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 390
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b0af5fbd0891501e:
+            symbol :[]char "WebPPictureCopy"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPPicture * dst )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 403
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPPicture_2debb2ea37"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_554798a652cb77cd:
+            symbol :[]char "WebPPictureCrop"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int left , int top , int width , int height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 437
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_2e616f07a958eee0:
+            symbol :[]char "WebPPictureDistortion"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src , const WebPPicture * ref , int metric_type , float result [ 5 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 424
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPPicture_2debb2ea37"
+                item1 :[]char "lmx_media_libwebp_float_5_000fb5d16c"
+                item2 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_d68dbbff80857238:
+            symbol :[]char "WebPPictureFree"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 397
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_82525eb4e2140649:
+            symbol :[]char "WebPPictureHasTransparency"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 531
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPPicture_2debb2ea37"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_9b6600820a66fa70:
+            symbol :[]char "WebPPictureImportBGR"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , const uint8_t * bgr , int bgr_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 483
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_3fabaaadcf2b9009:
+            symbol :[]char "WebPPictureImportBGRA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , const uint8_t * bgra , int bgra_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 485
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_0b4ffb27024b6476:
+            symbol :[]char "WebPPictureImportBGRX"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , const uint8_t * bgrx , int bgrx_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 487
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_ef4ae24ae06a305d:
+            symbol :[]char "WebPPictureImportRGB"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , const uint8_t * rgb , int rgb_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 471
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_46fff7a4c70ddf21:
+            symbol :[]char "WebPPictureImportRGBA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , const uint8_t * rgba , int rgba_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 474
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_a920d631d26adc6b:
+            symbol :[]char "WebPPictureImportRGBX"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , const uint8_t * rgbx , int rgbx_stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 479
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_363ed8a9161e8e96:
+            symbol :[]char "WebPPictureInit"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD WEBP_INLINE int"
+            line :size_t 379
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_WEBP_INLINE_int_a1c8ed5d08"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_e5338d740ac471af:
+            symbol :[]char "WebPPictureInitInternal"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 373
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_b0d4e07f72c1625e:
+            symbol :[]char "WebPPictureIsView"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 457
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPPicture_2debb2ea37"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_26c23d0e50a69b94:
+            symbol :[]char "WebPPictureRescale"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int width , int height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 464
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_fadabf15267dc761:
+            symbol :[]char "WebPPictureSharpARGBToYUVA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 511
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_6dde8040c7426fc4:
+            symbol :[]char "WebPPictureSmartARGBToYUVA"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 513
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_21241bef99fb79c2:
+            symbol :[]char "WebPPictureView"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int left , int top , int width , int height , WebPPicture * dst )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 451
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPPicture_2debb2ea37"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_d49fe368a3e3a503:
+            symbol :[]char "WebPPictureYUVAToARGB"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 521
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_efc409fc96fe2be2:
+            symbol :[]char "WebPPlaneDistortion"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_t src_stride , const uint8_t * ref , size_t ref_stride , int width , int height , size_t x_step , int type , float * distortion , float * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 413
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_uint8_t_f714b59134"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_c415a924a107d3a6:
+            symbol :[]char "WebPValidateConfig"
+            header :[]char "webp/encode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 203
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPConfig_1341dba2ea"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_ENCODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"
+        capi_08225e06c96dde3f:
+            symbol :[]char "WebPValidateDecoderConfig"
+            header :[]char "webp/decode.h"
+            signature :[]char "WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConfig * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "WEBP_NODISCARD int"
+            line :size_t 488
+            Aliases:
+                item0 :[]char "lmx_media_libwebp_readonly_WebPDecoderConfig_0a0b067eba"
+                item1 :[]char "lmx_media_libwebp_WEBP_NODISCARD_int_9ab7706722"
+            Conditions:
+                item0 :[]char "ifndef WEBP_WEBP_DECODE_H_"
+            Targets:
+                item0 :[]char "LMX::webp"
+                item1 :[]char "LMX::webpmux"
+                item2 :[]char "LMX::webpdemux"

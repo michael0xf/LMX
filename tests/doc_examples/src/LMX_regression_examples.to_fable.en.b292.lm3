@@ -1,0 +1,7 @@
+Worker:
+    return: int
+    work:
+        x :int 5
+        if: x = 5
+            missing :int, seen :int missing
+        return: x

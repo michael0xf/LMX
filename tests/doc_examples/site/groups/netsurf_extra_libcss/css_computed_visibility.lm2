@@ -1,0 +1,2 @@
+observed :uint8_t document\css\libcss\css_computed_visibility(style)
+matches :int (observed = expected)

@@ -1,0 +1,38 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_base_xoshiro:
+    Facades:
+        c99_gsl_rng_uniform :: random\xoshiro\case\ref_lmx_rng\rng_to_double
+        lmx_rng_jump :: random\xoshiro\case\ref_lmx_rng\rng_to_void
+        lmx_rng_jump_ce :: random\xoshiro\case\mixed_ref_lmx_rng_uint64_t_uint32_t\rng_c_e_to_void
+        lmx_rng_jump_n :: random\xoshiro\case\mixed_ref_lmx_rng_const_uint64_t_array_4_parameter\rng_jump_to_void
+        lmx_rng_long_jump :: random\xoshiro\case\ref_lmx_rng\rng_to_void
+        lmx_rng_next :: random\xoshiro\case\ref_lmx_rng\rng_to_uint64_t
+        lmx_rng_seed :: random\xoshiro\case\mixed_ref_lmx_rng_uint64_t\rng_seed_to_void
+        lmx_rng_uniform :: random\xoshiro\case\ref_lmx_rng\rng_to_double
+    Native:
+        c99_gsl_rng_uniform :: random\xoshiro\case\ref_lmx_rng\rng_to_double
+        lmx_rng_jump :: random\xoshiro\case\ref_lmx_rng\rng_to_void
+        lmx_rng_jump_ce :: random\xoshiro\case\mixed_ref_lmx_rng_uint64_t_uint32_t\rng_c_e_to_void
+        lmx_rng_jump_n :: random\xoshiro\case\mixed_ref_lmx_rng_const_uint64_t_array_4_parameter\rng_jump_to_void
+        lmx_rng_long_jump :: random\xoshiro\case\ref_lmx_rng\rng_to_void
+        lmx_rng_next :: random\xoshiro\case\ref_lmx_rng\rng_to_uint64_t
+        lmx_rng_seed :: random\xoshiro\case\mixed_ref_lmx_rng_uint64_t\rng_seed_to_void
+        lmx_rng_uniform :: random\xoshiro\case\ref_lmx_rng\rng_to_double
+
+C99SignatureIndex_base_xoshiro:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "base:xoshiro"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_00e5ef6fcc01711f :@ ("lmx_rng_jump_ce";"function";"C99Signatures_base_xoshiro\\Facades\\lmx_rng_jump_ce";"C99Signatures_base_xoshiro\\Native\\lmx_rng_jump_ce";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_00e5ef6fcc01711f";"")
+        capi_134ad63c085e06c4 :@ ("lmx_rng_uniform";"function";"C99Signatures_base_xoshiro\\Facades\\lmx_rng_uniform";"C99Signatures_base_xoshiro\\Native\\lmx_rng_uniform";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_134ad63c085e06c4";"")
+        capi_57e95fda36331ea3 :@ ("lmx_rng_seed";"function";"C99Signatures_base_xoshiro\\Facades\\lmx_rng_seed";"C99Signatures_base_xoshiro\\Native\\lmx_rng_seed";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_57e95fda36331ea3";"")
+        capi_6c3cf423212f5210 :@ ("lmx_rng_jump_n";"function";"C99Signatures_base_xoshiro\\Facades\\lmx_rng_jump_n";"C99Signatures_base_xoshiro\\Native\\lmx_rng_jump_n";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_6c3cf423212f5210";"")
+        capi_7976a554554eb93e :@ ("lmx_rng_next";"function";"C99Signatures_base_xoshiro\\Facades\\lmx_rng_next";"C99Signatures_base_xoshiro\\Native\\lmx_rng_next";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_7976a554554eb93e";"")
+        capi_ad1bf3aec6be9f2e :@ ("lmx_rng_long_jump";"function";"C99Signatures_base_xoshiro\\Facades\\lmx_rng_long_jump";"C99Signatures_base_xoshiro\\Native\\lmx_rng_long_jump";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_ad1bf3aec6be9f2e";"")
+        capi_f2777f54811d33f3 :@ ("lmx_rng_jump";"function";"C99Signatures_base_xoshiro\\Facades\\lmx_rng_jump";"C99Signatures_base_xoshiro\\Native\\lmx_rng_jump";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_f2777f54811d33f3";"")
+        capi_f2f92e1e72142ad3 :@ ("c99_gsl_rng_uniform";"static_inline";"C99Signatures_base_xoshiro\\Facades\\c99_gsl_rng_uniform";"C99Signatures_base_xoshiro\\Native\\c99_gsl_rng_uniform";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_xoshiro\\Entries\\capi_f2f92e1e72142ad3";"")

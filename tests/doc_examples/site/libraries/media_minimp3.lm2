@@ -1,0 +1,6 @@
+DetectMp3:
+    const: bytes :@uint8_t
+    return: int
+    run:
+        length :size_t 16
+        return: audio\minimp3\mp3dec_detect_buf(bytes length)

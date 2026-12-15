@@ -1,0 +1,13 @@
+# p02_parent_path_from_root: Observed\seen is 3 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+Data:
+    int: k 3
+    read:
+        Observed\seen := parent()\k
+    end: read
+end: Data
+call(Data\read)
+send: exit(exit_code: Observed\seen + 20; stdout: ""; stderr: "")
+return

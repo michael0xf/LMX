@@ -1,0 +1,50 @@
+batch 06 receipt v2 - helper - 20 files: bind_private_* (9), bind_same_level_repeat, body_fields, bridge_* (4), c6_* (5)
+(v2 - поправка -35: снятый ресивер private убран из пяти действующих текстов, skip_continue переведён в B)
+
+CHECKER: parsed 15 of 15 prepared texts (check-51, повторно check-56 после -35). RUN (run_texts.py): 10 exit 0 PASS
+(run-300, повтор run-316) + c6_decl_folded PASS своим кодом 4 (run-302) + контролы: .control exit 0 (run-304),
+.control2 ответил 4 как ожидалось (run-305). Тексты с отказами вне ожидания записаны наблюдением B: c6_call_result_type — 3,
+c6_effect_in_expression — 4, c6_expr_type_selects — 4 (все seen 0, r 0: выбор/допуск до вычисления аргументов).
+
+A (8):
+- bind_private_formal_explicit: seen 20 = .expected. private: снят с формала (правила 13/20, -35); формал первым;
+  комментарий к лексической привязке и явному чтению. Повторный RUN run-316.
+- bind_private_inner_shadows: seen 3 = .expected. private: снят с поля Lib; локальное int: x 3 затеняет (правило 29).
+  Повторный RUN run-316.
+- bind_private_receiver: seen 7 = .expected. private: снят; поле x 7 читается лексически своим методом read.
+  Повторный RUN run-316.
+- bind_private_source_explicit: seen 5 = .expected. private: снят; явная передача значения фактическим.
+  Повторный RUN run-316.
+- bind_same_level_repeat: seen 57 = .expected (повтор объявления, правило 29).
+- bridge_reference_store: Observed r 7; ссылка из D\C() сохранена в W\selected, запись W\selected\v := 9 прошла сквозь
+  неё — Box v 9 в конечном графе (прежние r 7 и Box v 9 воспроизведены; место наблюдения r сменено, правило 25).
+- c6_decl_folded (негативный): answered 4, seen 0, r 0 = .expected; контроль .control exit 0 (r 5, seen 0, видима
+  int-пара); контроль 2 .control2: объявление-аргумент при видимой int-паре тоже 4 — причина в форме объявления
+  (Р157/Р158), не в u8-паре. Примечание: u8-пара отказывает и литерал 5 (допуск).
+- c6_effect_after_selection: seen 1, r 34 = .expected (видима последняя, двухарговая пара — затенение правила 29 даёт
+  тот же выбор, что прежний выбор по арности; tick один раз).
+
+B (12): body_fields, bridge_explicit_wide, bridge_head_once, bridge_local_head, c6_call_argument — тексты не готовились
+(маршруты: правило 9/B-список; правило 30; правила 38/32); bind_private_skip_continue — private: снят (-35), без обёртки
+ближний источник x = 2 находится: seen 2 вместо 1; назначение теста — сам пропуск защищённого ближнего источника,
+правило 20 (история), ожидание не подгонялось (run-317); bind_private_outer_not_barrier / bind_private_receiver_write /
+bind_private_write_own_copy — лексический private-источник после переноса недостижим (динамическая цепочка: 5 / 13123 /
+131237 против прежних 11 / 11079 / 110797); правило 20 (история дублей), вопрос questions.md п.1. ВНИМАНИЕ: в этих трёх
+исторических текстах private: оставлен как написано (их причина B — сама снятая обёртка) — если по приёмке «в текстах
+партии не должно остаться снятых форм» это недопустимо и для истории, сниму и перепрогоню по указанию.
+c6_call_result_type (3), c6_effect_in_expression (4), c6_expr_type_selects (4) — выбор перегрузки снят правилом 29.
+
+Самопроверка по файлам: fn:/sub: — 0, private: в действующих текстах — 0 (после -35; полные grep без усечения),
+двойной корневой вызов — 0, CR/TAB — 0, число вызовов каждого прежнего fn в карточках, объявление до использования,
+значения только из логов тех же файлов (run-300…305, 316, 317).
+
+CLASSES batch 06: A 8 / B 12.
+Хэши (по буквам, после последней записи):
+cards.tsv 9ada2e5a1957db652bee7d6b3fb027cd9edd831efb0ac1091fc7cc785cf09dfa
+receipt_batch06.txt (после записи отправлен письмом)
+questions.md d981fff94e190f20995a6737151b3fe6428440ffd092d805b4d4d0c02bea088e
+receipt_batch01.txt aca85f88d0187b350aa36a0fca514d146a13ffa2350a5697789bd7c27656004a
+receipt_batch02.txt e5de50773f0c679042a2fc220b45ab1c31b48456f3425d040cf31de2f5cb2612
+receipt_batch03.txt f1b6fb6c66e78f15d275642e33f62d9781b9912c36ff1681a045364060e35a4b
+receipt_batch04.txt 08e3b1b804fffe2c448a620d90ab510d64a2aad340671f0a946d5f05097b47aa
+receipt_batch05.txt bf298ff589517558d5eb20e9fb9f281be73da3d7701fdcfa2be06f411d3a2c55

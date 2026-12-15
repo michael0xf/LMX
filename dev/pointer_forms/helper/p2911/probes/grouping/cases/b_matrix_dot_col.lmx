@@ -1,0 +1,8 @@
+# b_matrix_dot_col: `matrix[:][:] .: column` -- the norm's column broadcast, [2][1] to (2,3).
+Case:
+    [2][3]int: matrix [0 0 0; 0 0 0]
+    [2][1]int: column [100; 200]
+    int: seen 0
+    run:
+        matrix[:][:] .: column
+        data\seen := matrix[1][2]

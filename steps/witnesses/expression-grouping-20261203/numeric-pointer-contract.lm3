@@ -1,0 +1,18 @@
+Observed:
+    int: value 0
+
+S:
+    int: v 3
+    @int: p @v
+
+Trial:
+    pointer_field:
+        Observed\value := S\p + 1
+    explicit_pointer_field:
+        Observed\value := \(S\p) + 1
+    structure_index:
+        Observed\value := S[1] + 1
+    short_deref:
+        short: v 3
+        @short: p @v
+        Observed\value := \p + 1

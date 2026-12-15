@@ -1,0 +1,49 @@
+# The caller supplies already running owner/source/subscriber Message addresses.
+# These examples use post. Creating a Structure is not a Message launch.
+
+MapMessageExample:
+    owner :@
+    source :@
+    request :@
+    receipt :@ 0
+    snapshotText :[]char ""
+    completed :int 0
+    submit:
+        throws: copy(@MapThrows)
+        post:
+            ask:
+                owner\apply(request := request)
+            answer:
+                accepted
+    ---
+    accepted:
+        throws: copy(@MapThrows)
+        \receipt := receipt
+        \completed := 1
+    readSnapshot:
+        throws: copy(@MapThrows)
+        post:
+            ask:
+                owner\snapshot()
+            answer:
+                snapshotReceived
+    ---
+    snapshotReceived:
+        throws: copy(@MapThrows)
+        text :[]char sys.toLmx(receipt)
+        sys.resize(\snapshotText, length(text))
+        \snapshotText := text
+
+# Execute this method inside the destination document's owner Message. Cursor
+# never appears in the outgoing file request; it remains in pendingTransfers.
+MapLoadExample:
+    owner :@
+    fileOwner :@
+    path :[]char
+    return: int
+    start:
+        throws: copy(@MapThrows)
+        cursor :@ MapCursor\create(owner\document, MapTree\length(owner\document))
+        requestId :int MapTransfer\start(owner, fileOwner, cursor, path := path)
+        MapCursor\release(cursor)
+        return: requestId

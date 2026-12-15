@@ -1,0 +1,10 @@
+/* Generated from vendor/quiet/quiet-profiles.json; do not edit the payload. */
+#ifndef LMX_QUIET_DEFAULT_PROFILES_H
+#define LMX_QUIET_DEFAULT_PROFILES_H
+
+static const char lmx_quiet_default_profiles_json[] = {
+@LMX_QUIET_DEFAULT_PROFILES_BYTES@
+0
+};
+
+#endif

@@ -1,0 +1,3 @@
+int:
+    measured := ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
+    atLeast16 := measured >= 16

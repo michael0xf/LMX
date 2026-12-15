@@ -1,0 +1,3 @@
+T :lmx type(sample)
+x :T
+y :type(sample)

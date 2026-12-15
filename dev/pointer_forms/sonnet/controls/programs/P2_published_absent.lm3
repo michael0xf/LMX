@@ -1,0 +1,12 @@
+# P2_published_absent: without a value the record is the absence of the composed TypeRef
+# Form: @Model: p
+# Norm: DESIGN-TYPE-CONSUMER 4.3; Fable 23.2; Opus 1 December (publish replaces the carrier)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    S:
+        @Model: p
+    run:
+        if: S\[0] = nil
+            data\seen := 42

@@ -1,0 +1,13 @@
+# v2t (Fable, section 20.6): as v2, Later written above the record const:. Expected 7.
+@: D (
+    return: int
+    Later(return: 7)
+    const:
+        Inner(return: Later())
+    end: const
+    Call(return: Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

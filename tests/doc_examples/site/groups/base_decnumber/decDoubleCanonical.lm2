@@ -1,0 +1,2 @@
+address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
+hasAddress :int (address != 0)

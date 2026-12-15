@@ -1,0 +1,40 @@
+[coder] Return the cursor from the body of a call on one line in the common P0
+
+A compact call whose text is one physical line from its opening parenthesis on
+no longer has its closing parenthesis looked for first (slice 1a of the grammar
+stage, section 8 of the design note; agreed with Sol, Request ID
+CODER-SOL-DESIGN-G1A-20261128-01). The body enters the stack of the loop of
+fields with the continuation LM_P0_FIELD_PARSE_LOOP_RETURNED_BODY, stops before
+its parenthesis and returns; the owner consumes it once
+(close = frame.i + 1 + child_index) and reports code 5 at the opening
+parenthesis when the body met none. A text with a line break after the
+parenthesis keeps the old path. The sign of a single-line text is found once
+per text (lm_p0_single_line_from) and carried by the frames. The ledger of the
+bounded forms opens a row at the entry and completes it by its index when the
+body returns (how = RETURNED); `p0 FILE boundaries` prints the label; an
+ordinary document allocates nothing for it.
+
+On a refused source the first defect met is reported: 33 at an unmatched
+closing bracket of the current level, 5 at the first opening bracket left
+without its pair. The rule was accepted by Sol and Astra over a sweep of 1705
+bracket-only bodies in five frames: 353 sources differ in the text of the
+refusal only; every source is accepted or refused by both producers alike.
+
+Checks on the candidate coder-g1a03, built from the coder-gen05 set: the
+component chain passes with the runtime by the new frontend equal to the
+objects of the base byte for byte; PARSER-SUITE 502 cases, 0 failed (25 new;
+the base fails exactly the four cases of the accepted rule); PARSER-BOUNDS
+438 cases, 471 rows, 0 failed; the corpus, the 1922 own sources of the project
+and the 2603 sources under docs give the same trees as the base; the full list
+the corpus, the 1922 own sources of the project and the 2603 sources under docs
+give the same trees as the base, the four refusals above being their only
+differences; the full list holds the 48 red rows of the accepted state and no
+other; the kernel self-tests
+pass 17 of 17; all 665 graph rows equal the verdicts of the base; `bootstrap quick`
+from the candidate set builds two whole generations with 0 failures that are a
+fixed point (5 files byte-equal, 3 images equal apart from the linker stamps,
+363 consumed inputs on both sides); lmx-dev check:syntax passed for the three
+changed files. The witness:
+steps/witnesses/p0-cursor-return-20261128/notes.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

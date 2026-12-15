@@ -1,0 +1,6 @@
+# D-97 pair row 7: cast: int (a + b)
+predef: "l2src/lmx.h.lm1"
+fn: probe () int
+    int: a 1
+    int: y (cast: int (a + b))
+    return: y

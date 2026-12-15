@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
+    succeeded := status = 0

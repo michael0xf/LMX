@@ -1,0 +1,26 @@
+Editor:
+    value :int
+    state :int 0
+    return: int
+    set:
+        \state := value
+    read:
+        return: \state
+    history:
+        snapshot :@
+        return: Editor
+        save:
+            return: (merge(@Editor, ()))
+        restore:
+            Editor\state := snapshot\state
+    ---
+    demo:
+        set(5)
+        first :@ history\save()
+        set(9)
+        second :@ history\save()
+        set(13)
+        history\restore(first)
+        low :int read()
+        history\restore(second)
+        return: low * 10 + read()

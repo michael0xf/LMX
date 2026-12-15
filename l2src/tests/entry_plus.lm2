@@ -1,0 +1,4 @@
+fn: plus (int: a; int: b) int
+    return: a + b
+end: plus
+return: plus(1, 2) != 3

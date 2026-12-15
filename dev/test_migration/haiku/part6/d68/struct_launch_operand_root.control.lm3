@@ -1,0 +1,14 @@
+@: Observed (
+    int: after 0
+)
+@: main_case (
+    S(int: k 1)
+    @: s S
+    int: r 0
+    int: unused 0
+    main:
+        r := s\k
+    end: main
+)
+main_case\main()
+int: after main_case\S\k

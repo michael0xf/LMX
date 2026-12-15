@@ -1,0 +1,361 @@
+{
+  "scope": [
+    "docs",
+    "design"
+  ],
+  "baseline_root": "/workspace/scratch/440a6671cc93/revision_20261202_v3/baseline/LMX",
+  "work_root": "/workspace/scratch/440a6671cc93/revision_20261202_v3/work/LMX",
+  "parser": {
+    "package": "marked",
+    "module": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/marked/lib/marked.esm.js",
+    "grammar": "GFM tokenization; code fences and inline code excluded",
+    "headings": "GitHub-style Unicode slugs, duplicate suffixes, explicit HTML id/name anchors; directory fragments resolve README.md when present",
+    "self_test": "PASS"
+  },
+  "limits": {
+    "max_source_bytes": 67108864,
+    "max_single_file_bytes": 8388608,
+    "source_tree_mutation": false
+  },
+  "baseline": {
+    "source_files": 800,
+    "source_bytes": 13357667,
+    "links": 13152,
+    "external_links": 897,
+    "local_links": 12255,
+    "existing_files": 12012,
+    "existing_directories": 22,
+    "anchors_checked": 3013,
+    "parsed_targets": 800,
+    "archival_source_files": 0,
+    "snapshot_sha256": "da4ea347ea712cd1ee0b9659789de4a6422be38643105f170381167b1007cbd3",
+    "broken_links": 221,
+    "reasons": {
+      "missing_target": 221
+    }
+  },
+  "work": {
+    "source_files": 805,
+    "source_bytes": 13695467,
+    "links": 13279,
+    "external_links": 897,
+    "local_links": 12382,
+    "existing_files": 12132,
+    "existing_directories": 31,
+    "anchors_checked": 3224,
+    "parsed_targets": 805,
+    "archival_source_files": 0,
+    "snapshot_sha256": "26ede0967a6b5686888482cae5f399c5425d482ae1f510a35c356e9566945e3b",
+    "broken_links": 219,
+    "reasons": {
+      "missing_target": 219
+    }
+  },
+  "new_broken_links": [],
+  "new_active_broken_links": [],
+  "resolved_baseline_broken_links": [
+    {
+      "source": "docs/spec/L2_spec_en.md",
+      "line": 1236,
+      "href": "../../projects/kernel-runtime.md#type-layout",
+      "target": "projects/kernel-runtime.md",
+      "fragment": "type-layout",
+      "syntax": "link",
+      "label": "TypeRef migration",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/spec/L2_spec_ru.md",
+      "line": 1263,
+      "href": "../../projects/kernel-runtime.md#type-layout",
+      "target": "projects/kernel-runtime.md",
+      "fragment": "type-layout",
+      "syntax": "link",
+      "label": "миграция TypeRef",
+      "source_class": "historical_notice",
+      "reason": "missing_target"
+    }
+  ],
+  "pending_links": [],
+  "unverified_summary": {},
+  "new_unverified_links": [],
+  "existing_broken_sample": [
+    {
+      "source": "docs/c99_archive/BUILD_AND_VERIFY.ru.md",
+      "line": 75,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_hdf5/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_hdf5/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "HDF5",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/BUILD_AND_VERIFY.ru.md",
+      "line": 76,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_pnetcdf/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "PnetCDF",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/BUILD_AND_VERIFY.ru.md",
+      "line": 111,
+      "href": "../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/VERIFICATION.json",
+      "target": "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/VERIFICATION.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "отчёт NNabla",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/CATALOG.ru.md",
+      "line": 4,
+      "href": "../../third_party/lmx_c99_compact/SOURCES.json",
+      "target": "third_party/lmx_c99_compact/SOURCES.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "SOURCES.json",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/CATALOG.ru.md",
+      "line": 15,
+      "href": "../../third_party/lmx_c99_compact/extensions/platform_extra/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/platform_extra/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "platform_extra",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/CATALOG.ru.md",
+      "line": 15,
+      "href": "../../third_party/lmx_c99_compact/extensions/bundles_extra/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/bundles_extra/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "bundles_extra",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/CATALOG.ru.md",
+      "line": 18,
+      "href": "../../third_party/lmx_c99_compact/extensions/netsurf_extra/README.md",
+      "target": "third_party/lmx_c99_compact/extensions/netsurf_extra/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "NetSurf",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/CATALOG.ru.md",
+      "line": 22,
+      "href": "../../third_party/lmx_c99_compact/extensions/storage_extra/README.md",
+      "target": "third_party/lmx_c99_compact/extensions/storage_extra/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "storage_extra",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/CATALOG.ru.md",
+      "line": 24,
+      "href": "../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "Профиль",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/DECISIONS.ru.md",
+      "line": 4,
+      "href": "../../third_party/lmx_c99_compact/SOURCES.json",
+      "target": "third_party/lmx_c99_compact/SOURCES.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "SOURCES.json",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/DECISIONS.ru.md",
+      "line": 81,
+      "href": "../../third_party/lmx_c99_compact/extensions/pdf_extra/KNOWN_LIMITATIONS.md",
+      "target": "third_party/lmx_c99_compact/extensions/pdf_extra/KNOWN_LIMITATIONS.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "KNOWN_LIMITATION",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/DECISIONS.ru.md",
+      "line": 92,
+      "href": "../../third_party/lmx_c99_compact/extensions/bundles_extra/PORTABILITY.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/bundles_extra/PORTABILITY.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "gb/cute/EA",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/DECISIONS.ru.md",
+      "line": 93,
+      "href": "../../third_party/lmx_c99_compact/extensions/platform_extra/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/platform_extra/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "platform",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/DECISIONS.ru.md",
+      "line": 94,
+      "href": "../../third_party/lmx_c99_compact/extensions/netsurf_extra/README.md",
+      "target": "third_party/lmx_c99_compact/extensions/netsurf_extra/README.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "NetSurf",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/DECISIONS.ru.md",
+      "line": 95,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_hdf5/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_hdf5/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "HDF5",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/DECISIONS.ru.md",
+      "line": 96,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_pnetcdf/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "PnetCDF",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/FORMAT_GUIDE.ru.md",
+      "line": 154,
+      "href": "../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "профилю",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/FORMAT_GUIDE.ru.md",
+      "line": 166,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_hdf5/VERIFICATION.json",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_hdf5/VERIFICATION.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "HDF5",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/FORMAT_GUIDE.ru.md",
+      "line": 167,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/VERIFICATION.json",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_pnetcdf/VERIFICATION.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "PnetCDF",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/FORMAT_GUIDE.ru.md",
+      "line": 168,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "netCDF/libxml2",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/FORMAT_GUIDE.ru.md",
+      "line": 169,
+      "href": "../../third_party/lmx_c99_compact/extensions/knowledge_extra/MAT73_INTEGRATION.json",
+      "target": "third_party/lmx_c99_compact/extensions/knowledge_extra/MAT73_INTEGRATION.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "MAT7.3",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/HEADLESS_AND_RETENTION.ru.md",
+      "line": 34,
+      "href": "../../third_party/lmx_c99_compact/SOURCES.json",
+      "target": "third_party/lmx_c99_compact/SOURCES.json",
+      "fragment": "",
+      "syntax": "link",
+      "label": "SOURCES.json",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/INTEGRATION.ru.md",
+      "line": 88,
+      "href": "../../third_party/lmx_c99_compact/examples/archive/suffix_zstd.c",
+      "target": "third_party/lmx_c99_compact/examples/archive/suffix_zstd.c",
+      "fragment": "",
+      "syntax": "link",
+      "label": "suffix_zstd.c",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/INTEGRATION.ru.md",
+      "line": 107,
+      "href": "../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "профиле адаптера",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    },
+    {
+      "source": "docs/c99_archive/PATCH_README.ru.md",
+      "line": 24,
+      "href": "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/README.ru.md",
+      "target": "third_party/lmx_c99_compact/extensions/scientific_netcdf/README.ru.md",
+      "fragment": "",
+      "syntax": "link",
+      "label": "научном адаптере",
+      "source_class": "active_or_unmarked",
+      "reason": "missing_target"
+    }
+  ],
+  "runtime_acceptance": "NOT_RUN; this script checks documents only"
+}

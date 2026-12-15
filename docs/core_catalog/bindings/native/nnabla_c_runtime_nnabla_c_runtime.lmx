@@ -1,0 +1,3024 @@
+C99Native_nnabla_c_runtime_nnabla_c_runtime:
+    component :[]char "nnabla_c_runtime:nnabla_c_runtime"
+    Types:
+        lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea:
+            source :[]char "const char * const"
+            role :[]char "result"
+        lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f:
+            source :[]char "const int"
+            role :[]char "result"
+        lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_void_8f837bc70a:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_nnabla_c_runtime_nnabla_c_runtime_rt_return_value_t_nn_network_t_net_void_function_d01f2028ae:
+            source :[]char "rt_return_value_t ( * ) ( nn_network_t * net , void * function_context )"
+            role :[]char "parameter"
+        lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94:
+            source :[]char "void * ( * ) ( size_t size )"
+            role :[]char "parameter"
+        lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4:
+            source :[]char "void ( * ) ( void * ptr )"
+            role :[]char "parameter"
+    Entries:
+        capi_5053ff09decb8782:
+            symbol :[]char "lmx_nnabla_allocate_abs_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_abs_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2221
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_9ec1a82c1083b50d:
+            symbol :[]char "lmx_nnabla_allocate_add2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_add2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1415
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_3d0e2bc3ff24ae3e:
+            symbol :[]char "lmx_nnabla_allocate_add_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1556
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_2c27f6f45e1ca536:
+            symbol :[]char "lmx_nnabla_allocate_affine_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_affine_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 107
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_94cb100905f18b80:
+            symbol :[]char "lmx_nnabla_allocate_average_pooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 417
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_2e6de29dee3316fc:
+            symbol :[]char "lmx_nnabla_allocate_batch_matmul_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2280
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_fa6fb2d6c48d434e:
+            symbol :[]char "lmx_nnabla_allocate_batch_normalization_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 926
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1ee0eaf67601c714:
+            symbol :[]char "lmx_nnabla_allocate_binary_connect_affine_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3968
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_e2e3bb43d74776db:
+            symbol :[]char "lmx_nnabla_allocate_binary_connect_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3993
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_19fb4dcc0e3a0dda:
+            symbol :[]char "lmx_nnabla_allocate_binary_sigmoid_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3934
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_c84735183e4303a9:
+            symbol :[]char "lmx_nnabla_allocate_binary_tanh_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3947
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_9b1aee2d1821ef7f:
+            symbol :[]char "lmx_nnabla_allocate_binary_weight_affine_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 4015
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_da2acd6ad9615584:
+            symbol :[]char "lmx_nnabla_allocate_binary_weight_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 4040
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_27736f5621e9abb5:
+            symbol :[]char "lmx_nnabla_allocate_celu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_celu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 709
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_93d71af56bc1c8e4:
+            symbol :[]char "lmx_nnabla_allocate_concatenate_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2513
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_c801c84e1c7dd0a9:
+            symbol :[]char "lmx_nnabla_allocate_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 205
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_776cd883c107ccb1:
+            symbol :[]char "lmx_nnabla_allocate_crelu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 689
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d3a6651e9f76a17c:
+            symbol :[]char "lmx_nnabla_allocate_deconvolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 304
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b6599fcf28bc6a07:
+            symbol :[]char "lmx_nnabla_allocate_depthwise_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 279
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_dd05833c327893a0:
+            symbol :[]char "lmx_nnabla_allocate_div2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_div2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1517
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_aa03fb2f4583d043:
+            symbol :[]char "lmx_nnabla_allocate_dropout_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3348
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6931f941e795126e:
+            symbol :[]char "lmx_nnabla_allocate_elu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_elu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 650
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_435073533d505420:
+            symbol :[]char "lmx_nnabla_allocate_exp_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_exp_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2234
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_36991db850eabe56:
+            symbol :[]char "lmx_nnabla_allocate_flip_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_flip_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2715
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_392539d46c2ad35a:
+            symbol :[]char "lmx_nnabla_allocate_identity_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_identity_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2260
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_9c57e20451a117c5:
+            symbol :[]char "lmx_nnabla_allocate_leaky_relu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 593
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_fc0494b0ecfa5eb2:
+            symbol :[]char "lmx_nnabla_allocate_log_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_log_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2247
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_acefa5d7f14cdfc5:
+            symbol :[]char "lmx_nnabla_allocate_matrix_diag_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2817
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_52265642c0302fbe:
+            symbol :[]char "lmx_nnabla_allocate_matrix_diag_part_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2830
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6219b501b40f60ee:
+            symbol :[]char "lmx_nnabla_allocate_max_pooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 393
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8b02b6363d60098f:
+            symbol :[]char "lmx_nnabla_allocate_maximum2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1704
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_5518bb03eb4b9013:
+            symbol :[]char "lmx_nnabla_allocate_maximum_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1742
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_83381025bcfbee43:
+            symbol :[]char "lmx_nnabla_allocate_mean_subtraction_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1158
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_09ed25762606e064:
+            symbol :[]char "lmx_nnabla_allocate_minimum2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1691
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d6f7942b84dfb584:
+            symbol :[]char "lmx_nnabla_allocate_minimum_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1723
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_a07566dda4c12aa2:
+            symbol :[]char "lmx_nnabla_allocate_mul2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1485
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_123240844b994c0c:
+            symbol :[]char "lmx_nnabla_allocate_mul_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1576
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_5494789656642022:
+            symbol :[]char "lmx_nnabla_allocate_pad_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_pad_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2601
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1023a08d5cc1ee44:
+            symbol :[]char "lmx_nnabla_allocate_pow2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1536
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_3198bc7f2fe9668a:
+            symbol :[]char "lmx_nnabla_allocate_pow_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1596
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ffb17441094d1876:
+            symbol :[]char "lmx_nnabla_allocate_prelu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 728
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d98103235d3fe925:
+            symbol :[]char "lmx_nnabla_allocate_r_div_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1634
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_00f287e4c6a37d88:
+            symbol :[]char "lmx_nnabla_allocate_r_pow_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1653
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_f6199dd4e96cd374:
+            symbol :[]char "lmx_nnabla_allocate_r_sub_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1615
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_59c8d73901f148d4:
+            symbol :[]char "lmx_nnabla_allocate_relu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_relu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 573
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_7a936bd22f3e9ffe:
+            symbol :[]char "lmx_nnabla_allocate_reshape_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2784
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d0aaf1cdda55847f:
+            symbol :[]char "lmx_nnabla_allocate_round_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_round_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2293
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_cf88b6116eb48b2e:
+            symbol :[]char "lmx_nnabla_allocate_selu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_selu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 670
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_65b0fe3483d46ad5:
+            symbol :[]char "lmx_nnabla_allocate_shift_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_shift_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2742
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_c73ba4d6c315c569:
+            symbol :[]char "lmx_nnabla_allocate_sigmoid_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 528
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b54a518fb8afdbd1:
+            symbol :[]char "lmx_nnabla_allocate_sign_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_sign_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1678
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6ed5d0d6d85158e6:
+            symbol :[]char "lmx_nnabla_allocate_slice_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_slice_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2572
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_dd58b140fae6efa8:
+            symbol :[]char "lmx_nnabla_allocate_softmax_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 612
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8d512ac152f0adff:
+            symbol :[]char "lmx_nnabla_allocate_split_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_split_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2532
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_161513a1a42f5ec1:
+            symbol :[]char "lmx_nnabla_allocate_stack_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_stack_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2551
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_99b20dbb724da28a:
+            symbol :[]char "lmx_nnabla_allocate_sub2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1466
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_bafb130cca2e6e0b:
+            symbol :[]char "lmx_nnabla_allocate_sum_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_sum_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1217
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_70a43997e00a24a6:
+            symbol :[]char "lmx_nnabla_allocate_sum_pooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 454
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_aaae92efb48a9079:
+            symbol :[]char "lmx_nnabla_allocate_swish_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_swish_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 541
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_43c5d4ac7645850c:
+            symbol :[]char "lmx_nnabla_allocate_tanh_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 554
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_840f13c0dc093370:
+            symbol :[]char "lmx_nnabla_allocate_transpose_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2620
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1fd3b66a0b72e0d0:
+            symbol :[]char "lmx_nnabla_allocate_unpooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 474
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_7086e769364ea4bd:
+            symbol :[]char "lmx_nnabla_exec_abs"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_abs ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2227
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_282e273706882684:
+            symbol :[]char "lmx_nnabla_exec_add2"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_add2 ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1421
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1def07b87fadd859:
+            symbol :[]char "lmx_nnabla_exec_add_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_add_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1562
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_0a5ae4b46a0a9063:
+            symbol :[]char "lmx_nnabla_exec_affine"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_affine ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 113
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1c74c741a4cf3ecb:
+            symbol :[]char "lmx_nnabla_exec_average_pooling"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_average_pooling ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 423
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1af3c3f7fbccb42f:
+            symbol :[]char "lmx_nnabla_exec_batch_matmul"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_batch_matmul ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2286
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1c38ae42c07e6d5a:
+            symbol :[]char "lmx_nnabla_exec_batch_normalization"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_batch_normalization ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 932
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_c7ea6674a7229b3b:
+            symbol :[]char "lmx_nnabla_exec_binary_connect_affine"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3974
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_db6daca4fa240ad8:
+            symbol :[]char "lmx_nnabla_exec_binary_connect_convolution"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 4000
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_c87603918a2192b3:
+            symbol :[]char "lmx_nnabla_exec_binary_sigmoid"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3940
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_80ac6c33a35b36e1:
+            symbol :[]char "lmx_nnabla_exec_binary_tanh"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_binary_tanh ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3953
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_e7e3a6fbbb715b27:
+            symbol :[]char "lmx_nnabla_exec_binary_weight_affine"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 4021
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_e9f270b5743180a7:
+            symbol :[]char "lmx_nnabla_exec_binary_weight_convolution"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 4047
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b3f07a8d2e83b1a3:
+            symbol :[]char "lmx_nnabla_exec_celu"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_celu ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 715
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_7cc570286eb08c33:
+            symbol :[]char "lmx_nnabla_exec_concatenate"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_concatenate ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2519
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_02ccca4aec0d4641:
+            symbol :[]char "lmx_nnabla_exec_convolution"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_convolution ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 211
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_aeb08e320766394f:
+            symbol :[]char "lmx_nnabla_exec_crelu"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_crelu ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 695
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_22428a19631acee5:
+            symbol :[]char "lmx_nnabla_exec_deconvolution"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_deconvolution ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 310
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_f4615defc46f9b8a:
+            symbol :[]char "lmx_nnabla_exec_depthwise_convolution"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 285
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_449b35d5af6a5bfa:
+            symbol :[]char "lmx_nnabla_exec_div2"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_div2 ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1523
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_f861907d1a7d3a43:
+            symbol :[]char "lmx_nnabla_exec_dropout"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_dropout ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3354
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_553420b88ae17257:
+            symbol :[]char "lmx_nnabla_exec_elu"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_elu ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 656
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ced020ad915caba8:
+            symbol :[]char "lmx_nnabla_exec_exp"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_exp ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2240
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_aef941bbf596908e:
+            symbol :[]char "lmx_nnabla_exec_flip"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_flip ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2721
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_3028934063a2c1c5:
+            symbol :[]char "lmx_nnabla_exec_identity"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_identity ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2266
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1f267960f1fa1ea8:
+            symbol :[]char "lmx_nnabla_exec_leaky_relu"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_leaky_relu ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 599
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_23fbc208d4c2274d:
+            symbol :[]char "lmx_nnabla_exec_log"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_log ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2253
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_5e1738fc705217f3:
+            symbol :[]char "lmx_nnabla_exec_matrix_diag"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_matrix_diag ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2823
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_426f22462c2d059c:
+            symbol :[]char "lmx_nnabla_exec_matrix_diag_part"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2836
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b530a8ad3d9cbf62:
+            symbol :[]char "lmx_nnabla_exec_max_pooling"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_max_pooling ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 399
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_83ed4eaf01ca6c88:
+            symbol :[]char "lmx_nnabla_exec_maximum2"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_maximum2 ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1710
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_734d8e4cf305d6a9:
+            symbol :[]char "lmx_nnabla_exec_maximum_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_maximum_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1748
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b63a70e5b2148838:
+            symbol :[]char "lmx_nnabla_exec_mean_subtraction"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_mean_subtraction ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1164
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_9bd220bceeb570ba:
+            symbol :[]char "lmx_nnabla_exec_minimum2"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_minimum2 ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1697
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_eb5e6aa8b44ec3c5:
+            symbol :[]char "lmx_nnabla_exec_minimum_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_minimum_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1729
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1d897cd503289f85:
+            symbol :[]char "lmx_nnabla_exec_mul2"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_mul2 ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1491
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_bdc2e9efd03a3ebf:
+            symbol :[]char "lmx_nnabla_exec_mul_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_mul_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1582
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_4d1bf3072e26bec3:
+            symbol :[]char "lmx_nnabla_exec_pad"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_pad ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2607
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_698f22ad4c64d7a4:
+            symbol :[]char "lmx_nnabla_exec_pow2"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_pow2 ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1542
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_9f37e5d84d429d91:
+            symbol :[]char "lmx_nnabla_exec_pow_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_pow_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1602
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_e270ea391425ce7e:
+            symbol :[]char "lmx_nnabla_exec_prelu"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_prelu ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 734
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_63a0453383b93ed3:
+            symbol :[]char "lmx_nnabla_exec_r_div_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_r_div_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1640
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6f7712bdf7003dea:
+            symbol :[]char "lmx_nnabla_exec_r_pow_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1659
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_f4ec30306c760845:
+            symbol :[]char "lmx_nnabla_exec_r_sub_scalar"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1621
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_042a9c4f38cc5ef9:
+            symbol :[]char "lmx_nnabla_exec_relu"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_relu ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 579
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8c37f9962ab6d4f4:
+            symbol :[]char "lmx_nnabla_exec_reshape"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_reshape ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2790
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_cddc7b815cbc124f:
+            symbol :[]char "lmx_nnabla_exec_round"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_round ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2299
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6ed9bef827618b00:
+            symbol :[]char "lmx_nnabla_exec_selu"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_selu ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 676
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_04792bd241baacfe:
+            symbol :[]char "lmx_nnabla_exec_shift"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_shift ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2748
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6930e6513f04ad28:
+            symbol :[]char "lmx_nnabla_exec_sigmoid"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_sigmoid ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 534
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6c991cfae0edf4e1:
+            symbol :[]char "lmx_nnabla_exec_sign"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_sign ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1684
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8b99bffc782babe6:
+            symbol :[]char "lmx_nnabla_exec_slice"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_slice ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2578
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_37a9350ce8f5a4e4:
+            symbol :[]char "lmx_nnabla_exec_softmax"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_softmax ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 618
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_24f46ad650854baa:
+            symbol :[]char "lmx_nnabla_exec_split"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_split ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2538
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_a684a1779518f0ae:
+            symbol :[]char "lmx_nnabla_exec_stack"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_stack ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2557
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_9feffe6a98ea6562:
+            symbol :[]char "lmx_nnabla_exec_sub2"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_sub2 ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1472
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_a05a946e247687a2:
+            symbol :[]char "lmx_nnabla_exec_sum"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_sum ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1223
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_db7231f3c9d87072:
+            symbol :[]char "lmx_nnabla_exec_sum_pooling"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_sum_pooling ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 460
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1604ca3d7fa0b3d0:
+            symbol :[]char "lmx_nnabla_exec_swish"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_swish ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 547
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_e39505f7d633c434:
+            symbol :[]char "lmx_nnabla_exec_tanh"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_tanh ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 560
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_0af84a6406c702bd:
+            symbol :[]char "lmx_nnabla_exec_transpose"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_transpose ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2626
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d9343089e08687dd:
+            symbol :[]char "lmx_nnabla_exec_unpooling"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t exec_unpooling ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 480
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_be7be342afc396bc:
+            symbol :[]char "lmx_nnabla_free_abs_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_abs_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2224
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ba21cadd59e5b13f:
+            symbol :[]char "lmx_nnabla_free_add2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_add2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1418
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_87fc70b9849dbe57:
+            symbol :[]char "lmx_nnabla_free_add_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1559
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_e08d11b10c30164e:
+            symbol :[]char "lmx_nnabla_free_affine_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_affine_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 110
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_2353530d2f62e9c9:
+            symbol :[]char "lmx_nnabla_free_average_pooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 420
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1bfcfd49b8dc2e26:
+            symbol :[]char "lmx_nnabla_free_batch_matmul_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2283
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d4d217e33bee609b:
+            symbol :[]char "lmx_nnabla_free_batch_normalization_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 929
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ab8a604b82a2efcc:
+            symbol :[]char "lmx_nnabla_free_binary_connect_affine_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3971
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_f026de18208aed2d:
+            symbol :[]char "lmx_nnabla_free_binary_connect_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3997
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1f2865b968cc3bee:
+            symbol :[]char "lmx_nnabla_free_binary_sigmoid_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3937
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_5ecad27a81a689f9:
+            symbol :[]char "lmx_nnabla_free_binary_tanh_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3950
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ed052ea6117ec483:
+            symbol :[]char "lmx_nnabla_free_binary_weight_affine_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 4018
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_4b3d2f16b774a84b:
+            symbol :[]char "lmx_nnabla_free_binary_weight_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 4044
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_aa7c9fe455e88bd6:
+            symbol :[]char "lmx_nnabla_free_celu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_celu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 712
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_540975d1520f0e66:
+            symbol :[]char "lmx_nnabla_free_concatenate_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_concatenate_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2516
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_9d2e1539bfc71796:
+            symbol :[]char "lmx_nnabla_free_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 208
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_0aea2e13a9fc07a1:
+            symbol :[]char "lmx_nnabla_free_crelu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_crelu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 692
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_82f07069f2a35148:
+            symbol :[]char "lmx_nnabla_free_deconvolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 307
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d8cd9e12b8403932:
+            symbol :[]char "lmx_nnabla_free_depthwise_convolution_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 282
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_5623847fdf52f4e7:
+            symbol :[]char "lmx_nnabla_free_div2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_div2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1520
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_68eb6829d1eec359:
+            symbol :[]char "lmx_nnabla_free_dropout_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_dropout_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 3351
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_870ffe1ed0e4599d:
+            symbol :[]char "lmx_nnabla_free_elu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_elu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 653
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d7291963c5aba664:
+            symbol :[]char "lmx_nnabla_free_exp_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_exp_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2237
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b4aaf2256969bab9:
+            symbol :[]char "lmx_nnabla_free_flip_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_flip_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2718
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_60ed00a04facc59f:
+            symbol :[]char "lmx_nnabla_free_identity_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_identity_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2263
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_5fdf4b1547ba3f2c:
+            symbol :[]char "lmx_nnabla_free_leaky_relu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 596
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1a15935e408397e4:
+            symbol :[]char "lmx_nnabla_free_log_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_log_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2250
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8b337257f9077ac3:
+            symbol :[]char "lmx_nnabla_free_matrix_diag_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2820
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ce4854e8aef1266e:
+            symbol :[]char "lmx_nnabla_free_matrix_diag_part_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2833
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_7a0cb2c764214d2d:
+            symbol :[]char "lmx_nnabla_free_max_pooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 396
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_cf18be5fa3d7e2b9:
+            symbol :[]char "lmx_nnabla_free_maximum2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_maximum2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1707
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_be41390369c3d5c2:
+            symbol :[]char "lmx_nnabla_free_maximum_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1745
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_700199c3db683cfc:
+            symbol :[]char "lmx_nnabla_free_mean_subtraction_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1161
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_1237832555f3b29c:
+            symbol :[]char "lmx_nnabla_free_minimum2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_minimum2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1694
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_839e38b1f7bf17a5:
+            symbol :[]char "lmx_nnabla_free_minimum_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1726
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_dd356a151a973a06:
+            symbol :[]char "lmx_nnabla_free_mul2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_mul2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1488
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_880b35d49d99e501:
+            symbol :[]char "lmx_nnabla_free_mul_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1579
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_94f3c3a568f8127f:
+            symbol :[]char "lmx_nnabla_free_pad_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_pad_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2604
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_319ff3bef1fe7167:
+            symbol :[]char "lmx_nnabla_free_pow2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_pow2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1539
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b216e78234a5273e:
+            symbol :[]char "lmx_nnabla_free_pow_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1599
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_af0b10a3866a2e3e:
+            symbol :[]char "lmx_nnabla_free_prelu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_prelu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 731
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_50a3385bcb5319c5:
+            symbol :[]char "lmx_nnabla_free_r_div_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1637
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_a859cc9c441bafff:
+            symbol :[]char "lmx_nnabla_free_r_pow_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1656
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_08fad4a89d68eb14:
+            symbol :[]char "lmx_nnabla_free_r_sub_scalar_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1618
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_4bfb250ef919b4d7:
+            symbol :[]char "lmx_nnabla_free_relu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_relu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 576
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_a23c07afc8727176:
+            symbol :[]char "lmx_nnabla_free_reshape_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_reshape_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2787
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_bc59c96fa6b796dc:
+            symbol :[]char "lmx_nnabla_free_round_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_round_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2296
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_28ed0a7a4c290114:
+            symbol :[]char "lmx_nnabla_free_selu_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_selu_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 673
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_2c523d04c5c03512:
+            symbol :[]char "lmx_nnabla_free_shift_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_shift_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2745
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d02eb93e3da8ffd8:
+            symbol :[]char "lmx_nnabla_free_sigmoid_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 531
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_bda6fc2c0b3374dd:
+            symbol :[]char "lmx_nnabla_free_sign_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_sign_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1681
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_2d48eaa9a8a26d7b:
+            symbol :[]char "lmx_nnabla_free_slice_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_slice_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2575
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_86062892295d5564:
+            symbol :[]char "lmx_nnabla_free_softmax_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_softmax_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 615
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_894a4b745a7b23c4:
+            symbol :[]char "lmx_nnabla_free_split_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_split_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2535
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b8f18d0f0f8e3606:
+            symbol :[]char "lmx_nnabla_free_stack_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_stack_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2554
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_e34038c0f71440c6:
+            symbol :[]char "lmx_nnabla_free_sub2_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_sub2_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1469
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_7ef1d0dfc98b3224:
+            symbol :[]char "lmx_nnabla_free_sum_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_sum_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 1220
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_7742a0cef16ba174:
+            symbol :[]char "lmx_nnabla_free_sum_pooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 457
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6b507c0e0df03c51:
+            symbol :[]char "lmx_nnabla_free_swish_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_swish_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 544
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_7da2eec1b6672d88:
+            symbol :[]char "lmx_nnabla_free_tanh_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_tanh_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 557
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_748c575bd0a6336b:
+            symbol :[]char "lmx_nnabla_free_transpose_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_transpose_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 2623
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_399f79d4e4e2fe49:
+            symbol :[]char "lmx_nnabla_free_unpooling_local_context"
+            header :[]char "nnablart/functions.h"
+            signature :[]char "rt_function_error_t free_unpooling_local_context ( rt_function_t * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/functions.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_function_error_t"
+            line :size_t 477
+            Conditions:
+                item0 :[]char "ifndef H_FUNCTIONS_H__"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8c3c01553218f5c2:
+            symbol :[]char "lmx_nnabla_initialize_nnb"
+            header :[]char "lmx_nnabla_nnb.h"
+            signature :[]char "int lmx_nnabla_initialize_nnb ( rt_context_pointer context , void * data , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 27
+            Conditions:
+                item0 :[]char "ifndef LMX_NNABLA_NNB_H"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_bf6ef0a2670a7b10:
+            symbol :[]char "lmx_nnabla_validate_nnb"
+            header :[]char "lmx_nnabla_nnb.h"
+            signature :[]char "int lmx_nnabla_validate_nnb ( const void * data , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 26
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_void_8f837bc70a"
+            Conditions:
+                item0 :[]char "ifndef LMX_NNABLA_NNB_H"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_0cbb6064365e6d3c:
+            symbol :[]char "lmx_nnabla_rt_add_callback"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_type_t type , rt_return_value_t ( * allocate_local_context ) ( nn_network_t * net , void * function_context ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_return_value_t"
+            line :size_t 164
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_rt_return_value_t_nn_network_t_net_void_function_d01f2028ae"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_a053ee6d3dfef8cb:
+            symbol :[]char "lmx_nnabla_rt_allocate_context"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "rt_return_value_t rt_allocate_context ( rt_context_pointer * context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_return_value_t"
+            line :size_t 157
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_32da5c15bfc12106:
+            symbol :[]char "lmx_nnabla_rt_c_runtime_version"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "const char * const rt_c_runtime_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char * const"
+            line :size_t 317
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_6fd75676788467ad:
+            symbol :[]char "lmx_nnabla_rt_forward"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "rt_return_value_t rt_forward ( rt_context_pointer context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_return_value_t"
+            line :size_t 295
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_abc7864c9fbe511f:
+            symbol :[]char "lmx_nnabla_rt_free_context"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "rt_return_value_t rt_free_context ( rt_context_pointer * context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_return_value_t"
+            line :size_t 208
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_995b1cfa76d1d63b:
+            symbol :[]char "lmx_nnabla_rt_initialize_context"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "rt_return_value_t rt_initialize_context ( rt_context_pointer context , nn_network_t * network )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "rt_return_value_t"
+            line :size_t 202
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_2808dfbd7aa994bd:
+            symbol :[]char "lmx_nnabla_rt_input_buffer"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "void * rt_input_buffer ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 240
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_04972c92424587f8:
+            symbol :[]char "lmx_nnabla_rt_input_dimension"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_input_dimension ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 225
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_f458dc82f69b2b94:
+            symbol :[]char "lmx_nnabla_rt_input_shape"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_input_shape ( rt_context_pointer context , size_t index , size_t shape_index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 232
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8687f6f531099ef7:
+            symbol :[]char "lmx_nnabla_rt_input_size"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_input_size ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 219
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_b5bcd6010ee364d7:
+            symbol :[]char "lmx_nnabla_rt_input_variable"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "nn_variable_t * rt_input_variable ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nn_variable_t *"
+            line :size_t 281
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_13c3614275336dfe:
+            symbol :[]char "lmx_nnabla_rt_nnabla_version"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "const char * const rt_nnabla_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char * const"
+            line :size_t 314
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_bc04d706a56fdb1a:
+            symbol :[]char "lmx_nnabla_rt_nnb_revision"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "const char * const rt_nnb_revision ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char * const"
+            line :size_t 323
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ba13fbc7a4db6d45:
+            symbol :[]char "lmx_nnabla_rt_nnb_version"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "const int rt_nnb_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const int"
+            line :size_t 320
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_94f0e8bd75b127bf:
+            symbol :[]char "lmx_nnabla_rt_num_of_input"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_num_of_input ( rt_context_pointer context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 213
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_26cec71d738841ee:
+            symbol :[]char "lmx_nnabla_rt_num_of_output"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_num_of_output ( rt_context_pointer context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 245
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_971e85d3d56dbe3c:
+            symbol :[]char "lmx_nnabla_rt_output_buffer"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "void * rt_output_buffer ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 272
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_a987b954dca43e9b:
+            symbol :[]char "lmx_nnabla_rt_output_dimension"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_output_dimension ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 257
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_833c153b1de6df78:
+            symbol :[]char "lmx_nnabla_rt_output_shape"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_output_shape ( rt_context_pointer context , size_t index , size_t shape_index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 264
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_28f5bf46de8a0dfb:
+            symbol :[]char "lmx_nnabla_rt_output_size"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "int rt_output_size ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 251
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_ca20214b674c778e:
+            symbol :[]char "lmx_nnabla_rt_output_variable"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "nn_variable_t * rt_output_variable ( rt_context_pointer context , size_t index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nn_variable_t *"
+            line :size_t 290
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_8553347ed4ad0f7f:
+            symbol :[]char "lmx_nnabla_rt_set_free"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "void rt_set_free ( void ( * user_free ) ( void * ptr ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 311
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_c43222506a7d1d2f:
+            symbol :[]char "lmx_nnabla_rt_set_malloc"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 307
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_d6bb4ddce729a7a3:
+            symbol :[]char "lmx_nnabla_rt_set_variable_free"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 303
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"
+        capi_dd8fe2de86e79c30:
+            symbol :[]char "lmx_nnabla_rt_set_variable_malloc"
+            header :[]char "nnablart/runtime.h"
+            signature :[]char "void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+            availability :[]char "selected_cpu_symbol_observed"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 299
+            Aliases:
+                item0 :[]char "lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94"
+            Conditions:
+                item0 :[]char "ifndef H_RUNTIME_H_"
+            Targets:
+                item0 :[]char "LMX::nnabla_c_runtime"

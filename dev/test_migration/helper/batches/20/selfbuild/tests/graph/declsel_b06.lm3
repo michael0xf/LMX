@@ -1,0 +1,19 @@
+# Witness: a named argument not on its own position, followed by a positional one: no formal is left for the positional value (негативный; предмет — отказ допуска).
+@: Observed (
+    int: seen 0
+)
+@: GArea (
+    int: a
+    int: b
+    return: int
+    g(
+        return: a * 10 + b
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := GArea\g(b := 2; 5)
+    )
+)
+MainArea\main()

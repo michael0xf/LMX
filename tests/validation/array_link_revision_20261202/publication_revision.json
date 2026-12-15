@@ -1,0 +1,227 @@
+{
+  "status": "PASS_WITH_BASELINE_FINDINGS",
+  "source_model_sha256": "19568c011ea9aa02fc9e576b142079773c1406a1293712a8c74debff78c8535f",
+  "updated_files": [
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+      "status": "PASS",
+      "sha256": "45723cd0c2bfb6316408ee37261ca475775a8ba2120918e5c1b4126e17ed2307",
+      "errors": [],
+      "checks": 8105
+    },
+    {
+      "file": "examples/STATISTICS.xlsx",
+      "status": "PASS",
+      "sha256": "5130f7606ad0facaf94356ed4b85eecc6e7c2d46da5b0829350f9f957f3e5538",
+      "errors": [],
+      "checks": 37440
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "status": "PASS",
+      "sha256": "9a0065442ebf4fc42fc06e31ad508dd1468fdc18a07dd6643b01142177ed8460",
+      "errors": [],
+      "checks": 10460
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+      "status": "PASS",
+      "sha256": "f9f9dab9e607fa577fdafd2cddee5ceb4e5d950fd89c2ec1a91f4b645baa9e52",
+      "errors": [],
+      "checks": 10929
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "status": "PASS",
+      "sha256": "a527de91747d03981ce9df09a165c3399f1beb8a274d1f704ccdf744ab9af2f9",
+      "errors": [],
+      "checks": 10935
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "status": "PASS",
+      "sha256": "a543c06c9d363d5ed34e53d3d76f5f4c80d0aa0c3ac71aafa4dc222764879210",
+      "errors": [],
+      "checks": 11054
+    },
+    {
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "status": "PASS",
+      "sha256": "cd6d2a5e0ee6c341008ee1793adf8fd7f6cd8f3980fa72e3b2899080fbf95967",
+      "errors": [],
+      "checks": 32142
+    },
+    {
+      "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+      "status": "PASS",
+      "sha256": "5130f7606ad0facaf94356ed4b85eecc6e7c2d46da5b0829350f9f957f3e5538",
+      "errors": [],
+      "checks": 37440
+    },
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+      "status": "PASS",
+      "sha256": "1a1013df0d97a21a0a93a8926747ec29a26eaa175279999323da1297b129562c",
+      "errors": [],
+      "checks": 23
+    },
+    {
+      "file": "examples/STATISTICS.pdf",
+      "status": "PASS",
+      "sha256": "c80f39ea2c462f0191173aec7e7367959338b5758b1d0491a07dad5863a9c4b8",
+      "errors": [],
+      "checks": 187
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "status": "PASS",
+      "sha256": "69a9626e9b2ae39128c6179a9033cb0885e2e5df154dfd5f7c833c1d6b1acaaa",
+      "errors": [],
+      "checks": 47
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
+      "status": "PASS",
+      "sha256": "e597d69dc5ba2bfbd4231b50294bbdb03ac01942e121c94630cb30ebde081859",
+      "errors": [],
+      "checks": 58
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "status": "PASS",
+      "sha256": "69eb6fa4d3353fa245f851c68a7c8a15e61d7daf78d1dece70bb2bda2c3b0199",
+      "errors": [],
+      "checks": 59
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "status": "PASS",
+      "sha256": "e96c4b719cba22033070c8113fc318219c4ce7bab1d01cc276a06d77ff35e9d0",
+      "errors": [],
+      "checks": 57
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "status": "PASS",
+      "sha256": "6248ae0c973dd785cb9c32579b4020516794811d9c30ecef858bc730a274c1bc",
+      "errors": [],
+      "checks": 155
+    },
+    {
+      "file": "examples/LMX_Examples_Statistics_2026-11-23.pdf",
+      "status": "PASS",
+      "sha256": "c80f39ea2c462f0191173aec7e7367959338b5758b1d0491a07dad5863a9c4b8",
+      "errors": [],
+      "checks": 186
+    }
+  ],
+  "updated_workbooks": 8,
+  "updated_pdfs": 8,
+  "all_current_data_summary": {
+    "expected_workbooks": 21,
+    "verified_workbooks": 21,
+    "passed_workbooks": 12,
+    "expected_pdfs": 21,
+    "verified_pdfs": 21,
+    "passed_pdfs": 21,
+    "data_cells": 3662,
+    "numeric_count_cells": 1921,
+    "formula_totals": 71,
+    "green_xlsx_winner_cells": 583,
+    "tied_xlsx_groups": 39,
+    "failed_files": [
+      "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
+      "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
+      "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+      "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+      "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+      "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+      "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.xlsx",
+      "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "10_algorithms/LMX_Comparison_10_algorithms.xlsx"
+    ]
+  },
+  "new_errors": [],
+  "inherited_receipt_findings": [
+    {
+      "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt",
+        "Generation comparison_groups differ from groups independently recovered from model and worksheet headers"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt",
+        "Generation comparison_groups differ from groups independently recovered from model and worksheet headers"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+      "errors": [
+        "Workbook SHA256 differs from generation receipt"
+      ],
+      "bytes_unchanged_from_input": true,
+      "findings_present_in_input": true
+    }
+  ],
+  "native_template_status": "PASS",
+  "formula_checker_status": "PASS_WITH_PRESERVED_TEMPLATE_EXCEPTIONS",
+  "style_checker_status": "PASS_WITH_PRESERVED_TEMPLATE_EXCEPTIONS",
+  "scope": "Every updated export passes model/native data checks. Remaining full-archive failures are unchanged historical workbook-generation receipt metadata; original files and original receipts are preserved. Style/formula helper exceptions are identical to the supplied template.",
+  "native_excel_execution": "NOT_RUN",
+  "lmx_runtime_execution": "NOT_RUN"
+}

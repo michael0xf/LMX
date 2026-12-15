@@ -1,0 +1,2 @@
+const: address :@char image\libspng\spng_strerror(err)
+hasAddress :int (address != 0)

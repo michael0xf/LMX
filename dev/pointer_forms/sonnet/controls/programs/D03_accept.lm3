@@ -1,0 +1,8 @@
+# D03_accept: the declaration is accepted
+# Form: [](1 + 2)int: volume
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        [](1 + 2)int: volume
+        data\seen := 42

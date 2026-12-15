@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool ui\terminal\isocline\ic_enable_color(enable)
+if: flag
+    matches += 1

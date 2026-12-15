@@ -1,0 +1,23 @@
+C99Native_media_jo_mp1:
+    component :[]char "media:jo_mp1"
+    Types:
+        lmx_media_jo_mp1_readonly_void_076ce333ff:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_dd7db9a5c2d6654c:
+            symbol :[]char "jo_read_mp1"
+            header :[]char "jo_mp1.h"
+            signature :[]char "extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output , int * outputSize , int * hz , int * channels )"
+            source :[]char "third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 18
+            Aliases:
+                item0 :[]char "lmx_media_jo_mp1_readonly_void_076ce333ff"
+            Conditions:
+                item0 :[]char "ifndef JO_INCLUDE_MP1_H"
+            Targets:
+                item0 :[]char "LMX::jo_mp1"

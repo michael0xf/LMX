@@ -1,0 +1,15 @@
+# The emitted_store program with an int field Inner: the base writes it.
+(
+    @: D (
+        int: Inner 1
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\D\Inner := 7
+    @: p int shared[0][0]
+    return: 40 + \p
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

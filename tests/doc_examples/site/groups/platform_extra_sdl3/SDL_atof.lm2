@@ -1,0 +1,1 @@
+double: kilos := text\sdl\atof(weight), grams := kilos * 1000.0

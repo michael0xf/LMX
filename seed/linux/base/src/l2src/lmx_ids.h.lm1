@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# Every identifier is the code of its spelling: one spelling has one code anywhere in the process, a new
+# spelling the next number (no hash). The two tables of LmxIds -- code -> name and name -> code -- are the only
+# places that hold spellings; both are informational (a unit's input boundary, toLmx, fromLmx, diagnostics).
+# An executor compares codes. Code 0 is no identifier. The words below get their codes first, in this order:
+# the implicit throws as the walker numbers them (LMX_WALK_NAME_MERGE .. LMX_WALK_NAME_CALL), then the
+# receiving and type words of a declaration and data.
+define: LMX_ID_NONE 0
+define: LMX_ID_MERGE 1
+define: LMX_ID_IMPLEMENTS 2
+define: LMX_ID_CONVERT 3
+define: LMX_ID_INTERPRETER 4
+define: LMX_ID_ADOPT 5
+define: LMX_ID_INDEPENDENT 6
+define: LMX_ID_CALL 7
+define: LMX_ID_CONST 8
+define: LMX_ID_IMMUTABLE 9
+define: LMX_ID_INT 10
+define: LMX_ID_CHAR 11
+define: LMX_ID_SIZE_T 12
+define: LMX_ID_UNSIGNED 13
+define: LMX_ID_ULONG 14
+define: LMX_ID_VOID 15
+define: LMX_ID_ARRAY 16
+define: LMX_ID_FN 17
+define: LMX_ID_FM 18
+define: LMX_ID_SUB 19
+define: LMX_ID_DATA 20
+define: LMX_ID_WORDS 20
+
+# The process's tables (one instance, lmx_ids_anchor): by code, the spelling's bytes, its length and whether
+# it is a reference head of any depth (marks); the codes in the order of their spellings; cap entries each.
+struct: LmxIds
+    size_t: count
+    size_t: cap
+    @@: char text
+    @: size_t size
+    @: size_t order
+    @: char marks
+end: LmxIds
+
+prototype:
+    # name -> code: a new spelling is numbered next; 0 for no spelling or without memory.
+    fn: lmx_ids_code (const: @(char text); size_t: length) size_t
+    # code -> name: the spelling of code (never moved or freed); 0, or 1 for no such code.
+    fn: lmx_ids_name (size_t: code; @@: char text; @: size_t length) int
+    fn: lmx_ids_count () size_t
+    # 1 when the spelling of code is a reference head of any depth, fixed when the code was given.
+    fn: lmx_ids_reference (size_t: code) int
+    # A unit's table of codes (its cell l2_ids): 1 once published, 0 before.
+    fn: lmx_ids_unit_loaded (@@: size_t cell) int
+    # Publish a unit's table of count codes in its cell once: 0, or 1 when a code is 0 (the table is freed). A table
+    # published by another load first wins; this one is freed.
+    fn: lmx_ids_unit_publish (@@: size_t cell; @: size_t table; size_t: count) int
+end: prototype

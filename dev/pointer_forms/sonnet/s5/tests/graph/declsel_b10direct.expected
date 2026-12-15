@@ -1,0 +1,13 @@
+---
+    Observed:
+        int: seen 7
+    end: Observed
+---
+fn: Self () int
+    return: 7
+end: Self
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) (Self)
+end: main
+main:

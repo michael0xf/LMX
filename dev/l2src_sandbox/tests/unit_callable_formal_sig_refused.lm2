@@ -1,0 +1,14 @@
+﻿fn: mytest () int
+    return: 1
+end: mytest
+
+fn: other (int: x) int
+    return: x
+end: other
+
+fn: test2 (mytest: f) int
+    return: f
+end: test2
+
+test2(other)
+return

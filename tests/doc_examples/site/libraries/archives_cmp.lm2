@@ -1,0 +1,4 @@
+MessagePackRevision:
+    return: uint32_t
+    run:
+        return: document\binary\cmp\cmp_mp_version()

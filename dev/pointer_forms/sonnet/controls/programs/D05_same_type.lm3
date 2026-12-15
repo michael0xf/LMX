@@ -1,0 +1,11 @@
+# D05_same_type: its type is the type of [2][2][3][3]int
+# Form: [](sizes)int: customTypeArray
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        []int: sizes [2 2 3 3]
+        [](sizes)int: customTypeArray
+        [2][2][3][3]int: other
+        if: typeof(customTypeArray) = typeof(other)
+            data\seen := 42

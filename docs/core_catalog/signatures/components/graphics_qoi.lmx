@@ -1,0 +1,42 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_graphics_qoi:
+    d_6c3417b6bef6215d169f:
+        @BridgeAbi\Pointer: arg_bytes arg_p
+        return: unsigned
+    d_e0181dfbaf472c6e7eb3:
+        @BridgeAbi\Pointer: arg_bytes arg_p
+        arg_v :unsigned
+
+C99Signatures_graphics_qoi:
+    Facades:
+        qoi_decode :: image\qoi\case\mixed_const_void_ptr_int_ref_qoi_desc_int\data_size_desc_channels_to_ref_
+        qoi_encode :: image\qoi\case\mixed_const_void_ptr_ref_const_qoi_desc_ref_int\data_desc_out_len_to_ref_
+        qoi_read :: image\qoi\case\mixed_const_char_ptr_ref_qoi_desc_int\filename_desc_channels_to_ref_
+        qoi_write :: image\qoi\case\mixed_const_char_ptr_const_void_ptr_ref_const_qoi_desc\filename_data_desc_to_int
+    Native:
+        qoi_decode :: image\qoi\case\mixed_const_void_ptr_int_ref_qoi_desc_int\data_size_desc_channels_to_ref_
+        qoi_encode :: image\qoi\case\mixed_const_void_ptr_ref_const_qoi_desc_ref_int\data_desc_out_len_to_ref_
+        qoi_read :: image\qoi\case\mixed_const_char_ptr_ref_qoi_desc_int\filename_desc_channels_to_ref_
+        qoi_read_32 :: C99SignatureData_graphics_qoi\d_6c3417b6bef6215d169f
+        qoi_write :: image\qoi\case\mixed_const_char_ptr_const_void_ptr_ref_const_qoi_desc\filename_data_desc_to_int
+        qoi_write_32 :: C99SignatureData_graphics_qoi\d_e0181dfbaf472c6e7eb3
+
+C99SignatureIndex_graphics_qoi:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "graphics:qoi"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_0979551b39920560 :@ ("QOI_ZEROARR";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_graphics_qoi\\Entries\\capi_0979551b39920560";"")
+        capi_0f9e4e5c78e5c435 :@ ("qoi_read";"function";"C99Signatures_graphics_qoi\\Facades\\qoi_read";"C99Signatures_graphics_qoi\\Native\\qoi_read";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_graphics_qoi\\Entries\\capi_0f9e4e5c78e5c435";"")
+        capi_3d56ff4bdb00c6eb :@ ("qoi_decode";"function";"C99Signatures_graphics_qoi\\Facades\\qoi_decode";"C99Signatures_graphics_qoi\\Native\\qoi_decode";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_graphics_qoi\\Entries\\capi_3d56ff4bdb00c6eb";"")
+        capi_4171d1081275c9c0 :@ ("QOI_COLOR_HASH";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_graphics_qoi\\Entries\\capi_4171d1081275c9c0";"")
+        capi_617f4ef2cde8d340 :@ ("QOI_FREE";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_graphics_qoi\\Entries\\capi_617f4ef2cde8d340";"")
+        capi_646bf5e83ffe3013 :@ ("qoi_read_32";"static_header_function";"";"C99Signatures_graphics_qoi\\Native\\qoi_read_32";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_graphics_qoi\\Entries\\capi_646bf5e83ffe3013";"")
+        capi_8ad4343d9990c79b :@ ("qoi_write_32";"static_header_function";"";"C99Signatures_graphics_qoi\\Native\\qoi_write_32";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_graphics_qoi\\Entries\\capi_8ad4343d9990c79b";"")
+        capi_be5d0cb78336bdd2 :@ ("QOI_MALLOC";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_graphics_qoi\\Entries\\capi_be5d0cb78336bdd2";"")
+        capi_de18374fa8b80584 :@ ("qoi_encode";"function";"C99Signatures_graphics_qoi\\Facades\\qoi_encode";"C99Signatures_graphics_qoi\\Native\\qoi_encode";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_graphics_qoi\\Entries\\capi_de18374fa8b80584";"")
+        capi_fcd773a6b86139d2 :@ ("qoi_write";"function";"C99Signatures_graphics_qoi\\Facades\\qoi_write";"C99Signatures_graphics_qoi\\Native\\qoi_write";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_graphics_qoi\\Entries\\capi_fcd773a6b86139d2";"")

@@ -1,0 +1,18 @@
+# Witness: end: Other на уровне Other закрывает через открытый Point — допускается.
+# Перевод: области формой слова (Other:/Point:). Позитив.
+@: Observed (
+    int: after 0
+    int: x 0
+)
+@: main_case (
+    Other:
+        Point:
+            int: x 4
+    end: Other
+    main:
+        int: k 0
+        Observed\after := 1
+        Observed\x := Other\Point\x
+    end: main
+)
+main_case\main()

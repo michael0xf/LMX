@@ -1,0 +1,18 @@
+predef: "l2src/l2_application.h.lm1"
+
+prototype:
+    fn: lm_compiler_source_save (@: L2SourceSite saved) int
+    fn: lm_compiler_bound_alloc (size_t: count; size_t: width) @: void
+    fn: lm_compiler_xfree (@: void memory) int
+    fn: lm_compiler_tx_cat (@: L2Tx out; const: @(char text)) int
+    fn: lm_compiler_source_plan_numbers (@: L2Tx out; const: @(char tag); int: a; int: b; int: d; int: e; int: f; int: g) int
+    fn: lm_compiler_use_scope_level_at (const: @(L2UseScope scope); int: level) int
+    fn: lm_compiler_tx_local (@: L2Tx out; @: char data; size_t: capacity) @: L2Tx
+    fn: lm_compiler_occ_expr (int: method; const: @(char unit); @: L2Tx out) int
+    fn: lm_compiler_emit_graph_holder (@: L2GraphPlace place; const: @(char cursor); const: @(char indent)) int
+    fn: lm_compiler_reception_formal (int: mi; int: k) int
+    fn: lm_compiler_reception_source (int: mi; int: k; @: L2ReferenceSource source) int
+    fn: lm_compiler_input_model (int: mi; int: k) int
+    fn: lm_compiler_admission_key (int: requirement; @: L2ReferenceSource source; int: mode; int: own; int: method; int: input; @: L2AdmissionPlan out) int
+    fn: lm_compiler_admission_site (int: kind; int: index; int: method; const: @(L2AdmissionPlan key)) @: L2ExpressionSite
+end: prototype

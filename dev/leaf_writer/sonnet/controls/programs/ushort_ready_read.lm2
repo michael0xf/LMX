@@ -1,0 +1,10 @@
+# ushort_ready_read: a path reads the value of a ready declaration (ushort).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    ushort: x 3U
+)
+int: a 41
+if: S\x = 3U
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

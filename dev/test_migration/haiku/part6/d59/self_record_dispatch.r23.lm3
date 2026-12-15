@@ -1,0 +1,35 @@
+# A record uses the same dispatch over self and over given data. The given
+# data's Step shadows the lexical callable; neither case needs a method wrapper.
+@: Observed (
+    int: seen 0
+)
+int: global_calls 0
+@: Step_case (
+    Step:
+        node\global_calls := node\global_calls + 100
+    end: Step
+)
+@: Worker_case (
+    Worker:
+        Step_case\Step()
+    end: Worker
+)
+@: main_case (
+    @: Self (
+        Empty()
+        int: x 1
+        x := x + 2
+    )
+    D:
+        Step_case\Step(int: n 0; n := n + 1)
+    main:
+        call(Self)
+        call(D; Worker)
+        Observed\seen := Self\x
+    end: main
+)
+main_case\main()
+int: seen Observed\seen
+int: shadowed main\data\D\Step\n
+int: global_after global_calls
+

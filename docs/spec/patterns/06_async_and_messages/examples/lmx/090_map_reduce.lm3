@@ -1,0 +1,21 @@
+MapperMessage:
+    value :int
+    @: even odd barrier
+    map:
+        reducer :@ even
+        if: value % 2 = 1
+            reducer := odd
+        post:
+            ask:
+                reducer\add()
+            answer:
+                barrier\accepted
+
+ReducerMessage:
+    count :int 0
+    return: int
+    add:
+        \count += 1
+        return: read()
+    read:
+        return: \count

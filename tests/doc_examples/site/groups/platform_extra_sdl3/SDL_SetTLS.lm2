@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool os\thread\sdl\SetTLS(id givenValue destructor)
+if: flag
+    matches += 1

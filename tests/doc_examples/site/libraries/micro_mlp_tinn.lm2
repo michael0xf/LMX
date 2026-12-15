@@ -1,0 +1,8 @@
+FixedPrediction:
+    network :ml\tinn\Tinn
+    const: inputValues :@float
+    const: target :@float
+    return: float
+    run:
+        rate :float 0.0
+        return: ml\tinn\xttrain(network inputValues target rate)

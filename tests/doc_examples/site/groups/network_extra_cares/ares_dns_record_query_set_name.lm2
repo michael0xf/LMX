@@ -1,0 +1,2 @@
+observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
+matched :int (observed = expectedStatus)

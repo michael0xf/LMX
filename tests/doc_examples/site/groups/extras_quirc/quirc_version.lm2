@@ -1,0 +1,2 @@
+const: address :@char image\code\quirc\quirc_version()
+hasAddress :int (address != 0)

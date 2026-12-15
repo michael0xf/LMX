@@ -1,0 +1,12 @@
+entry	expected_phase	expected_seen	expected_calls	expected_made	phase	seen	calls	made	hash
+explicit	ok	7	1	0	run-4	0	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+held	ok	7	1	0	run-4	0	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+computed	ok	7	1	1	run-4	0	0	1	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+zero	run-4	0	0	0	run-4	0	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+invalid	run-4	0	0	0	run-4	0	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+named	ok	7	1	0	run-4	0	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+ordinary	run-4	0	0	0	run-4	0	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+fallback	ok	7	0	0	ok	7	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+default_supplied	ok	7	0	0	ok	7	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+default_computed	ok	7	0	1	ok	7	0	1	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147
+default_replaced	ok	7	0	0	ok	7	0	0	f9d290242bbe3fd6fb4d87a6b826d0d9c3c66c1c4bb86ebb380b9f1c90d85147

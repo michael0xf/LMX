@@ -1,0 +1,60 @@
+@: Observed (
+    int: seen 0
+    int: r 0
+)
+@: tick_case (
+    return: int
+    tick:
+        Observed\seen := Observed\seen + 1
+        return: 3
+    end: tick
+)
+@: Model ()
+@: k_case (
+    int: c
+    return: int
+    k:
+        return: c + 1
+    end: k
+)
+@: k_case (
+    @Model: s
+    return: int
+    k:
+        return: 90
+    end: k
+)
+@: h_case (
+    int: a
+    return: int
+    h:
+        return: a * 10
+    end: h
+)
+@: h_case (
+    @Model: s
+    return: int
+    h:
+        return: 80
+    end: h
+)
+@: g_case (
+    int: x
+    return: int
+    g:
+        return: x + 1
+    end: g
+)
+@: g_case (
+    @Model: s
+    return: int
+    g:
+        return: 70
+    end: g
+)
+@: main_case (
+    main:
+        Observed\r := g_case\g(h_case\h(k_case\k(tick_case\tick())))
+    end: main
+)
+main_case\main()

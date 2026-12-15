@@ -1,0 +1,16 @@
+# CONTROL: та же запись с допустимым значением — проходит: seen 1.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: A (
+        int: v 1
+    )
+    @: p A
+    main:
+        int: kk 0
+        p := A
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

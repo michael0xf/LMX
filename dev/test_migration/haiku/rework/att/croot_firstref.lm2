@@ -1,0 +1,8 @@
+# c_call_one_actual.lm2 at the root: `p := c.strdup(s)` and `q := c.malloc(4U)` written in the unit's own body are the C
+# calls, their results received by the root's references p and q (ASSIGN-VOID-TO-TYPED-REF, slice 170's root
+# repro `s := c.malloc(4U)`). Exit 7.
+include: "<stdlib.h>"
+include: "<string.h>"
+@char: s "abc"
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

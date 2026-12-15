@@ -1,0 +1,12 @@
+# T01_assign: a later write of the existing Model gives its reference
+# Form: @Model: p
+# Norm: TYPE_DECLARATION_FORMS section 1; semantics :740 (a later address write)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        @Model: p
+        p := Model
+        p\x := 5
+        data\seen := Model\x + 37

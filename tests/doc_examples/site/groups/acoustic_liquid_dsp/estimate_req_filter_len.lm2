@@ -1,0 +1,2 @@
+float: transition := 0.1, attenuation := 60.0
+taps :uint audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)

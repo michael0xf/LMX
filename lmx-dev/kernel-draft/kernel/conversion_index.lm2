@@ -1,0 +1,178 @@
+include: "<stdint.h>"
+
+# Prepared primitive-conversion index. Never a name or slot-name table.
+ConversionIndex:
+    # a new row of a key record and its value, newest of its rows, into its bucket
+    arena_head_index_key_value:
+        arena :@KernelArena
+        @@: head index key
+        value :@
+        return: int
+        add:
+            @: older := head@, chained := 0
+            @byte:
+                next := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @older)
+                chain := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @chained)
+            row :@KernelLmx Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelIndexedAssociationFields) / sizeof(@))
+            if: next = 0 || chain = 0 || row = 0
+                return: 1
+            fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+            fields\key := key
+            fields\value := value
+            fields\next := (cast: (@@) next)
+            fields\chain := (cast: (@@) chain),
+            head@ := row
+            if: index@ = 0
+                ConversionIndex\arena_head_index_count\fill(arena head index 64U)
+            else:
+                buckets :@KernelLmx (cast: (@KernelLmx) index@)
+                if: ConversionIndex\buckets_row\put(buckets row) > 8U
+                    ConversionIndex\arena_head_index_count\fill(arena head index 2U * length(buckets))
+                ---
+            return: 0
+    ---
+    # the row of an address key among the rows of head, by the index of their buckets; without an index (there was no
+    # memory for one) the rows are walked
+    head_index_key:
+        @@: head index
+        key :@
+        return: @KernelLmx
+        find:
+            @KernelLmx: buckets := (cast: (@KernelLmx) index@), row := (cast: (@KernelLmx) head@)
+            if: buckets != 0
+                slots :@@ (cast: (@@) buckets\storage)
+                row := (cast: (@KernelLmx) slots[ConversionIndex\address_count\bucket(key, length(buckets))])
+            while: row != 0
+                Memory\observed\name_row()
+                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+                if: (fields\key)@ = key
+                    return: row
+                if: buckets != 0
+                    row := (cast: (@KernelLmx) (fields\chain)@)
+                else:
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                ---
+            return: 0
+    ---
+    text_count:
+        const: bytes :@char
+        count :size_t
+        return: size_t
+        # FNV-1a of the bytes, of 32 bits
+        hash:
+            size_t: found := 2166136261U, i := 0U
+            while: i < count
+                found := (found ^ (cast: (size_t) (cast: (uchar) bytes[i]))) * 16777619U
+                i := i + 1U
+            return: found
+    ---
+    row_count:
+        row :@KernelLmx
+        count :size_t
+        return: size_t
+        # the bucket of a row among count buckets: of its key's address, or, a spelling's row having none, of its bytes
+        bucket:
+            fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+            if: fields\key = 0
+                spelling :@KernelLmx (cast: (@KernelLmx) fields\value)
+                return: ConversionIndex\text_count\hash((cast: (@char) spelling\storage) length(spelling)) & (count - 1U)
+            return: ConversionIndex\address_count\bucket((fields\key)@ count)
+    ---
+    address_count:
+        address :@
+        count :size_t
+        return: size_t
+        # the bucket of an address among count buckets, a power of two
+        bucket:
+            word :size_t ((cast: (size_t) (cast: (uintptr_t) address)) / sizeof(@))
+            return: (word ^ (word >> 10U) ^ (word >> 20U)) & (count - 1U)
+    ---
+    buckets_row:
+        @KernelLmx: buckets row
+        return: size_t
+        # the row into the bucket of its key; the rows of that bucket, counted up to 9
+        put:
+            fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+            slots :@@ (cast: (@@) buckets\storage)
+            at :size_t ConversionIndex\row_count\bucket(row length(buckets))
+            (fields\chain)@ := slots[at]
+            slots[at] := row
+            held :size_t 0U
+            other :@KernelLmx row
+            while: other != 0 && held <= 8U
+                Memory\observed\name_row()
+                held := held + 1U
+                walked :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) other\storage)
+                other := (cast: (@KernelLmx) (walked\chain)@)
+            return: held
+    ---
+    arena_head_index_count:
+        arena :@KernelArena
+        @@: head index
+        count :size_t
+        # an index of count buckets over every row of head; the former index stays when there is no memory for it
+        fill:
+            buckets :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root count)
+            if: buckets = 0
+                return
+            # an arena's bytes are not zeroed
+            Memory\destination_value_count\fill(buckets\storage 0 count * sizeof(@))
+            row :@KernelLmx (cast: (@KernelLmx) head@)
+            while: row != 0
+                ConversionIndex\buckets_row\put(buckets row)
+                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+                row := (cast: (@KernelLmx) (fields\next)@)
+            index@ := buckets
+    ---
+    head_index:
+        @@: head index
+        # the buckets made again from the rows of head, after rows left it (a revert, a collection)
+        rechain:
+            buckets :@KernelLmx (cast: (@KernelLmx) index@)
+            if: buckets = 0
+                return
+            Memory\destination_value_count\fill(buckets\storage 0 length(buckets) * sizeof(@))
+            row :@KernelLmx (cast: (@KernelLmx) head@)
+            while: row != 0
+                ConversionIndex\buckets_row\put(buckets row)
+                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+                row := (cast: (@KernelLmx) (fields\next)@)
+            ---
+    ---
+    arena_head_index_row:
+        arena :@KernelArena
+        @@: head index
+        row :@KernelLmx
+        # rows that joined head from another arena (a merge), from row on, into the buckets of this one; the index is
+        # made large enough for all its rows if there was none or a bucket grew long
+        adopt:
+            buckets :@KernelLmx (cast: (@KernelLmx) index@)
+            crowded :int (cast: (int) (buckets = 0 && head@ != 0))
+            next :@KernelLmx row
+            while: buckets != 0 && next != 0
+                if: ConversionIndex\buckets_row\put(buckets next) > 8U
+                    crowded := 1
+                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) next\storage)
+                next := (cast: (@KernelLmx) (fields\next)@)
+            if: crowded = 0
+                return
+            size :size_t ConversionIndex\head_to_size_t\room(head)
+            if: buckets != 0 && size <= length(buckets)
+                size := 2U * length(buckets)
+            ConversionIndex\arena_head_index_count\fill(arena head index size)
+    ---
+    head_to_size_t:
+        head :@@
+        return: size_t
+        # the least power of two from 64 that is no less than the rows of head
+        room:
+            rows :size_t 0U
+            row :@KernelLmx (cast: (@KernelLmx) head@)
+            while: row != 0
+                rows := rows + 1U
+                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+                row := (cast: (@KernelLmx) (fields\next)@)
+            size :size_t 64U
+            while: size < rows
+                size := 2U * size
+            return: size

@@ -1,0 +1,7 @@
+# b_dot_colon: `a .:: int -> int`-shaped line is not the subject; here `a .:: 5` shows what `.::` makes in P0.
+Case:
+    int: a 1
+    int: seen 0
+    run:
+        a .:: 5
+        data\seen := a

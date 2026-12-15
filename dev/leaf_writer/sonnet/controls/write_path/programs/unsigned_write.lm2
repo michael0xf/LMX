@@ -1,0 +1,11 @@
+# unsigned_write: a write into the clean graph stores a second literal (unsigned).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    unsigned: x 3U
+)
+S\x := 4U
+int: a 41
+if: S\x = 4U
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

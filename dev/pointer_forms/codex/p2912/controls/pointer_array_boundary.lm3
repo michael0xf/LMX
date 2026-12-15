@@ -1,0 +1,54 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Store:
+    [3]int: first [7 3 5]
+    [3]int: other [9 8 6]
+    @[3]int: p 0
+    return: int
+    change:
+        Store\p := @(Store\other)
+        Observed\calls := Observed\calls + 1
+        return: 1
+    end: change
+Producer:
+    return: int
+    give:
+        Observed\calls := Observed\calls + 1
+        return: 8
+    end: give
+
+Case:
+    sequential:
+        Store\p := @(Store\first)
+        Observed\seen := Store\p[Store\change()]
+        Store\p := 0
+    rebind_control:
+        Store\p := @(Store\first)
+        int: index Store\change()
+        Observed\seen := index
+        Store\p := 0
+    direct_address:
+        [3]int: a [7 3 5]
+        @int: element @a[1]
+        Observed\seen := \element
+    direct_compound:
+        [3]int: a [7 3 5]
+        a[1] += 5
+        Observed\seen := a[1]
+        a[1] := 3
+    defended:
+        @[3]int: p 0
+        Observed\seen := 3
+        p[0] := Producer\give()
+    address:
+        [3]int: a [7 3 5]
+        @[3]int: p @a
+        @int: element @p[1]
+        Observed\seen := \element
+    compound:
+        [3]int: a [7 3 5]
+        @[3]int: p @a
+        p[1] += 5
+        Observed\seen := a[1]
+        a[1] := 3

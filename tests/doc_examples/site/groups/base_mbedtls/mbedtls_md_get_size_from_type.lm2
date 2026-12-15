@@ -1,0 +1,2 @@
+observed :uchar crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+matches :int (observed = expected)

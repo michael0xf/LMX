@@ -1,0 +1,11 @@
+SupervisorMessage:
+    failed :int, restarts :int 0
+    template :@, lifecycle :@, child :@ 0
+    stopped:
+        if: failed = 0
+            return
+        if: \restarts >= 1
+            lifecycle\reportExhausted()
+            return
+        \restarts += 1
+        \child := lifecycle\startChild(template)

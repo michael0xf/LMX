@@ -1,0 +1,16 @@
+# Required refuses an omitted current actual even when no caller or lexical binding exists.
+# It checks invocation provenance; it does not perform free-name lookup.
+(
+    Observed:
+        int: seen 0
+)
+fn: connected () int
+    required: value
+    return: 1
+fn: caller () int
+    int: other 5
+    return: connected()
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := caller()
+main()

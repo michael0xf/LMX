@@ -1,0 +1,283 @@
+{
+  "schema": "lmx-binding-example-source-sync-v1",
+  "revision": "2026-12-13",
+  "status": "SOURCE_MIRROR_SYNC",
+  "sources": [
+    {
+      "source": "docs/spec/examples/dynamic_binding/001_typed_own.lm3",
+      "source_sha256": "28631971565c6b04d03bc538011c7538ffaae1484a8a299e9e2b2f52adc51489",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__001_typed_own.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 1,
+      "line": 58,
+      "cases": [
+        {
+          "id": "dynamic_binding__001_typed_own",
+          "source": "001_typed_own.lm3",
+          "title": "Параметр `context: int: x` принадлежит вызову",
+          "entrypoint": "RunTypedOwn\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 95
+          },
+          "negative": false,
+          "note": "Вызов получает число 5 и меняет своё `x` на 9. У вызывающего остаётся 5. Первая цифра результата показывает значение после записи, вторая — исходное значение у вызывающего."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/002_computed_formal.lm3",
+      "source_sha256": "d40b4a694f66e332f6a95ec42f9dccf2f0539ab28e22fc84c4510356ca7e1e13",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__002_computed_formal.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 2,
+      "line": 79,
+      "cases": [
+        {
+          "id": "dynamic_binding__002_computed_formal_01",
+          "source": "002_computed_formal.lm3",
+          "title": "Параметр получает тип из `T`",
+          "entrypoint": "RunComputedActual\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 8
+          },
+          "negative": false,
+          "note": "Первый аргумент задаёт `T` равным `int`. Второй явно даёт `x` значение 7. Одноимённое поле вызывающего со значением 100 не используется."
+        },
+        {
+          "id": "dynamic_binding__002_computed_formal_02",
+          "source": "002_computed_formal.lm3",
+          "title": "Параметр получает тип из `T`",
+          "entrypoint": "RunComputedSource\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 13
+          },
+          "negative": false,
+          "note": "Первый аргумент задаёт `T` равным `int`. Второй опущен. По разрешению `context` метод получает в своё `x` значение 12 от вызывающего и прибавляет единицу."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/003_computed_local.lm3",
+      "source_sha256": "caa3a68c90f04b1ed38e7ce25b9acc0f6998d2c8bc3731d89b6dc911ce608d90",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__003_computed_local.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 3,
+      "line": 104,
+      "cases": [
+        {
+          "id": "dynamic_binding__003_computed_local",
+          "source": "003_computed_local.lm3",
+          "title": "Локальная переменная получает тип из `type(sample)`",
+          "entrypoint": "RunComputedLocal\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 95
+          },
+          "negative": false,
+          "note": "У `LocalReader` один вход `sample`. При достижении объявления в CODE тип локального `x` уже определён по `sample`. `context` разрешает взять значение 5 из вызывающего кадра. Прибавление 4 меняет только локальную переменную."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/004_external_place.lm3",
+      "source_sha256": "70d7b436d1effa6c277044e46238267fb3f417232e9b55c6ef7195cbf46b40e3",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__004_external_place.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 4,
+      "line": 124,
+      "cases": [
+        {
+          "id": "dynamic_binding__004_external_place",
+          "source": "004_external_place.lm3",
+          "title": "Запись в поле вызывающего через внешнее объявление",
+          "entrypoint": "RunExternalPlace\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 9
+          },
+          "negative": false,
+          "note": "У `write` нет собственного `x` в `Worker`. Принимающее объявление лежит в `ExternalContext` выше `Worker`. У источника тоже указан `context`. Запись меняет выбранное поле вызывающего сразу."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
+      "source_sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__005_lexical_and_default.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 5,
+      "line": 147,
+      "cases": [
+        {
+          "id": "dynamic_binding__005_lexical_and_default_01",
+          "source": "005_lexical_and_default.lm3",
+          "title": "Лексическая связь, собственное значение и явный аргумент",
+          "entrypoint": "RunLexical\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 10
+          },
+          "negative": false,
+          "note": "Обычное лексическое объявление даёт число 10. Одноимённое `x` вызывающего со значением 21 на результат не влияет."
+        },
+        {
+          "id": "dynamic_binding__005_lexical_and_default_02",
+          "source": "005_lexical_and_default.lm3",
+          "title": "Лексическая связь, собственное значение и явный аргумент",
+          "entrypoint": "RunDefault\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 7
+          },
+          "negative": false,
+          "note": "У параметра есть собственное начальное значение 7. Искать источник в вызывающем кадре не требуется."
+        },
+        {
+          "id": "dynamic_binding__005_lexical_and_default_03",
+          "source": "005_lexical_and_default.lm3",
+          "title": "Лексическая связь, собственное значение и явный аргумент",
+          "entrypoint": "RunDefaultActual\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 20
+          },
+          "negative": false,
+          "note": "Явное число 20 заменяет начальное значение параметра в этом вызове."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3",
+      "source_sha256": "0f83962781d067971130efed121377ee4684e506d8a6e0b345e2612292938043",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__006_unmarked_missing.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 6,
+      "line": 184,
+      "cases": [
+        {
+          "id": "dynamic_binding__006_unmarked_missing",
+          "source": "006_unmarked_missing.lm3",
+          "title": "Одного совпадения имён недостаточно",
+          "entrypoint": "RunUnmarkedMissing\\run()",
+          "inputs": [],
+          "expected": {
+            "diagnostic": "uninit:int is not admitted as int"
+          },
+          "negative": true,
+          "note": "У параметра нет значения, общей с вызывающим лексической связи и разрешения `context`. Возврат требует `int`. Отказ происходит при потреблении значения."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/007_source_write_permission.lm3",
+      "source_sha256": "d3f1fa7fa0879a7c4ab39ab7c6a655d3bda2f63ad495aa0ee52650759307ceac",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__007_source_write_permission.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 7,
+      "line": 204,
+      "cases": [
+        {
+          "id": "dynamic_binding__007_source_write_permission_01",
+          "source": "007_source_write_permission.lm3",
+          "title": "Чтение и запись в поле без `context`",
+          "entrypoint": "RunUnmarkedRead\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 5
+          },
+          "negative": false,
+          "note": "У вызывающего объявлено `int: x := 5`. Для чтения достаточно `context` у получателя."
+        },
+        {
+          "id": "dynamic_binding__007_source_write_permission_02",
+          "source": "007_source_write_permission.lm3",
+          "title": "Чтение и запись в поле без `context`",
+          "entrypoint": "RunUnmarkedWrite\\run()",
+          "inputs": [],
+          "expected": {
+            "diagnostic": "ordinary refusal of direct contextual write to a caller field without the context modifier"
+          },
+          "negative": true,
+          "note": "У выбранного поля вызывающего нет `context`. Прямая запись отклоняется. Поиск другого источника и запись при выходе из метода не производятся."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "source_sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__008_frame_value_binding.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 8,
+      "line": 236,
+      "cases": [
+        {
+          "id": "dynamic_binding__008_frame_value_binding_01",
+          "source": "008_frame_value_binding.lm3",
+          "title": "Значение активного кадра при неизменном графе",
+          "entrypoint": "FrameValueCaller\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 77
+          },
+          "negative": false,
+          "note": "После `value := 7` число находится в кадре. В одном вызове его передаёт `context`, в другом — явный аргумент. Исходный граф сохраняет неинициализированное объявление."
+        },
+        {
+          "id": "dynamic_binding__008_frame_value_binding_02",
+          "source": "008_frame_value_binding.lm3",
+          "title": "Значение активного кадра при неизменном графе",
+          "entrypoint": "LexicalFrameValue\\run()",
+          "inputs": [],
+          "expected": {
+            "value": 7
+          },
+          "negative": false,
+          "note": "У `read` и `run` свои места `value`. Вызов `read()` получает текущее число 7 из активного лексического кадра `run` без модификатора."
+        },
+        {
+          "id": "dynamic_binding__008_frame_value_binding_03",
+          "source": "008_frame_value_binding.lm3",
+          "title": "Значение активного кадра при неизменном графе",
+          "entrypoint": "BindingChecks\\check()",
+          "inputs": [],
+          "expected": {
+            "value": 1
+          },
+          "negative": false,
+          "note": "Проверка вызывает оба метода и возвращает 1, если получила 77 и 7."
+        }
+      ]
+    },
+    {
+      "source": "docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3",
+      "source_sha256": "85a9a831c80809980d3df01b73768bdf3cab7c46efa83a21aacb45525829f64c",
+      "mirror": "docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__009_uninit_graph_write_rejected.lm3",
+      "markdown": "docs/spec/examples/dynamic_binding/README.md",
+      "block": 9,
+      "line": 276,
+      "cases": [
+        {
+          "id": "dynamic_binding__009_uninit_graph_write_rejected",
+          "source": "009_uninit_graph_write_rejected.lm3",
+          "title": "У неинициализированного листа нет места для записи значения",
+          "entrypoint": "UninitializedGraphTarget\\refused()",
+          "inputs": [],
+          "expected": {
+            "diagnostic": "ordinary refusal: write to an uninitialized clean-graph field has no value payload"
+          },
+          "negative": true,
+          "note": "Запись `value := 7` меняет локальное место кадра. Явный путь к исходному неинициализированному листу не даёт места для записи полезных байтов. Проверяется именно отказ этой операции."
+        }
+      ]
+    }
+  ],
+  "source_count": 9,
+  "observation_count": 15,
+  "parser_execution": "NOT_RUN",
+  "translator_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "scope": "Exact LMX source/Markdown/local mirror synchronization, not execution or ABI proof."
+}

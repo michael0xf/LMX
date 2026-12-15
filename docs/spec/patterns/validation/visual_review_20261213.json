@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "First pages of the GoF, overall and cross-language tables. Worksheet previews for the GoF section, the first nine examples and the comparison overview.",
+  "source_sha256": "e5e2b1290b93a32923531a375b9bfc5f0bd6c3f3af125cbe1fd8abc44869bf5b",
+  "automated_report_sha256": "3fdb7d80d31f203de94cf04f4c3b06515b59704b907431d44f70b7d94f660989",
+  "visually_reviewed_pdf_pages": 3,
+  "visually_reviewed_xlsx_sheets": 3,
+  "files": [
+    {
+      "file": "LMX_Comparison_2026-11-20.pdf",
+      "sha256": "d04fd46822f4002a6686969f9f49c49762f2bc36b5c4447df843f06a0d81ac03",
+      "page": 1
+    },
+    {
+      "file": "LMX_Comparison_2026-11-20.xlsx",
+      "sha256": "ab48dff24d76d862f4ddcc079ee41effde5a03de4d25f6bc946ecf851b1b10e6",
+      "sheet": "Сравнение"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "01a3c036e82633718bf5dcd99ae51dab6b1fce193eadf7e28b8b0424c1367532",
+      "page": 1
+    },
+    {
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sha256": "495f04db4e516cea8ba8b722739a35ba8688b539a25d230c29358c069aa1734c",
+      "sheet": "GoF"
+    },
+    {
+      "file": "../comparision/STATISTICS.pdf",
+      "sha256": "9c68f436a8187e7b90a68c9903d12dd38fc5b448968d3dd5342caa5d9385a85b",
+      "page": 1
+    },
+    {
+      "file": "../comparision/STATISTICS.xlsx",
+      "sha256": "7f3a152981d8e81c28edcf7b6ce4d80eedc056d6132163adec39fbbe4cfb00fd",
+      "sheet": "Обзор"
+    }
+  ]
+}

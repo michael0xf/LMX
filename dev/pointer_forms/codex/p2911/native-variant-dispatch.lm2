@@ -1,0 +1,132 @@
+# Retaining a physical variant keeps its signature and machine entry together
+# when the binding for the same code changes before dispatch.
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_call.h.lm1"
+predef: "l2src/lmx_implements.h.lm1"
+predef: "l2src/lmx_walk_values.h.lm1"
+predef: "l2src/lmx_value_owned.h.lm1"
+predef: "l2src/lmx_gc.h.lm1"
+include: "<string.h>" "<stdint.h>" "<stdlib.h>"
+
+fn: nvd_wide (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
+    @: value size_t (cast: (@: size_t) dest)
+    \value := c.SIZE_MAX - 23U
+    out[0] := dest
+    return: 0
+
+fn: nvd_narrow (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
+    @: value int (cast: (@: int) dest)
+    \value := 41
+    out[0] := dest
+    return: 0
+
+fn: nvd_signature (@: graph c.LmxGraph; @: witness void) @: c.Lmx
+    @: signature c.Lmx c.lmx_graph_lmx(graph, 0, 2U)
+    @: inputs c.Lmx c.lmx_graph_lmx(graph, signature, 0U)
+    @: results c.Lmx c.lmx_graph_lmx(graph, signature, 1U)
+    @: result c.Lmx c.lmx_graph_lmx(graph, results, 2U)
+    if: witness = 0 || signature = 0 || inputs = 0 || results = 0 || result = 0
+        return: 0
+    if: c.lmx_graph_put_in(graph, signature, 0U, (cast: (@: void) inputs)) != 0 || c.lmx_graph_put_in(graph, signature, 1U, (cast: (@: void) results)) != 0
+        return: 0
+    if: c.lmx_graph_put_in(graph, results, 0U, (cast: (@: void) result)) != 0 || c.lmx_graph_put_in(graph, result, 1U, witness) != 0
+        return: 0
+    return: signature
+
+fn: nvd_witness (@: arena c.LmxArena; @: variant c.Lmx) @: void
+    @: signature c.Lmx (cast: (@: c.Lmx) c.lmx_graph_value_in(arena, variant, 0U))
+    @: inputs c.Lmx 0
+    @: results c.Lmx 0
+    int: answer 0
+    @: source void 0
+    @: witness void 0
+    if: c.lmx_callable_headers_at(arena, signature, 0U, 1U, @ inputs, @ results, @ answer) != c.LMX_WALK_OK || answer != c.LMX_IMPLEMENTS_YES
+        return: 0
+    if: c.lmx_callable_entry(arena, results, 0U, @ source, @ witness) != 0
+        return: 0
+    return: witness
+
+fn: nvd_borrowed_lookup (@: owner c.LmxArena; @: code c.Lmx; @: selected c.Lmx) int
+    @: range c.LmxRange c.lmx_range_entry_at(owner, (cast: (@: void) code))
+    if: range = 0
+        return: 113
+    c.LmxArena: view
+    c.memset((cast: (@: void) (@ view)), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open_source_view(@ view) != 0
+        return: 114
+    int: status 115
+    if: c.lmx_range_add_view(@ view, owner, range\array, range\lo, range\hi) = 0
+        if: c.lmx_range_classify(@ view, (cast: (@: void) selected)) = c.LMX_KIND_NONE && c.lmx_native_variant(@ view, code) = selected && c.lmx_native_entry(@ view, code) = (cast: (c.LmxPrimitiveEntry) c.nvd_wide)
+            status := 0
+        ---
+    if: c.lmx_arena_release(@ view) != 0
+        return: 116
+    return: status
+
+fn: nvd_replace (@: arena c.LmxArena; @: code c.Lmx; @: selected c.Lmx; @: narrow c.Lmx; @: wide_witness void; @: narrow_witness void) int
+    if: c.lmx_native_install(arena, code, (cast: (c.LmxPrimitiveEntry) c.nvd_narrow), narrow, 0, 0, 0, 0) != 0
+        return: 104
+    unsigned: generation c.lmx_arena_generation_next(arena)
+    if: c.lmx_gc_mark_value(arena, (cast: (@: void) code), generation, 0) != c.LMX_GC_OK || c.lmx_gc_sweep(arena, generation) != c.LMX_GC_OK
+        return: 105
+    @: current c.Lmx c.lmx_native_variant(arena, code)
+    if: current = 0 || current = selected || nvd_witness(arena, current) != narrow_witness || nvd_witness(arena, selected) != wide_witness
+        return: 106
+    c.LmxWalkValue: storage
+    int: result_type c.lmx_walk_witness_type(arena, nvd_witness(arena, selected))
+    @: dest void c.lmx_walk_result_storage(arena, result_type, 0, 0, 0, @ storage)
+    if: dest = 0 || c.lmx_type_base(result_type) != c.LMX_TYPE_SIZE_T
+        return: 107
+    @: out void 0
+    @: read_wide size_t (cast: (@: size_t) dest)
+    if: c.lmx_call_prim_values_variant(arena, code, code, 0, 0U, dest, @ out, 0, 0, 0, 0, 0U, selected) != 0 || out != dest || \read_wide != c.SIZE_MAX - 23U
+        return: 108
+    # Use an ordinary width-matched integer destination with neighboring bytes.
+    @: guarded int (cast: (@: int) c.calloc(2U, sizeof(int)))
+    if: guarded = 0
+        return: 109
+    guarded[1] := 19
+    dest := (cast: (@: void) guarded)
+    int: status c.lmx_call_prim_values(arena, code, code, 0, 0U, dest, @ out, 0, 0)
+    int: matched (cast: (int) (out = dest && guarded[0] = 41 && guarded[1] = 19))
+    c.free(dest)
+    if: status != 0 || matched = 0
+        return: 109
+    return: 0
+
+fn: nvd_run (@: arena c.LmxArena; @: graph c.LmxGraph) int
+    @: code_profile c.Lmx c.lmx_node_new_owned(arena)
+    @: code c.Lmx c.lmx_node_new_profiled(arena, code_profile)
+    @: wide_witness void c.lmx_size_new_profiled(arena, 0)
+    @: narrow_witness void c.lmx_graph_int(graph, 0)
+    @: wide c.Lmx nvd_signature(graph, wide_witness)
+    @: narrow c.Lmx nvd_signature(graph, narrow_witness)
+    if: code_profile = 0 || code = 0 || wide = 0 || narrow = 0
+        return: 101
+    if: c.lmx_native_install(arena, code, (cast: (c.LmxPrimitiveEntry) c.nvd_wide), wide, 0, 0, 0, 0) != 0
+        return: 102
+    @: selected c.Lmx c.lmx_native_variant(arena, code)
+    if: selected = 0 || nvd_witness(arena, selected) != wide_witness
+        return: 103
+    int: status nvd_borrowed_lookup(arena, code, selected)
+    if: status != 0
+        return: status
+    @: mark c.LmxExecutionRoots c.lmx_execution_roots_mark(arena)
+    c.LmxExecutionRoots: roots
+    c.lmx_execution_roots_push(arena, @ roots, 0, 0U, 0, 0U, (cast: (@: void) selected), 0)
+    status := nvd_replace(arena, code, selected, narrow, wide_witness, narrow_witness)
+    c.lmx_execution_roots_restore(arena, mark)
+    return: status
+
+fn: native_variant_dispatch () int
+    c.LmxArena: arena
+    c.memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 110
+    @: graph c.LmxGraph c.lmx_graph_open(@ arena)
+    int: status 111
+    if: graph != 0
+        status := nvd_run(@ arena, graph)
+    if: c.lmx_arena_release(@ arena) != 0
+        return: 112
+    return: status

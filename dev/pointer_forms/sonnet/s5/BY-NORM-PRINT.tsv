@@ -1,0 +1,81 @@
+# BY-NORM PRINT rows of the s5 switch (Opus ruling, 1 Dec 2026, design/pointer-forms/S5-SWITCH-CRITERION.md).
+# Rule: TYPE_DECLARATION_FORMS section 3 -- `@: name value` creates a void pointer whose value supplies its target; a group in
+# value position is a value, and a path through the name goes to the target (the guide's `D\Call()`). The s5 builder therefore
+# holds `@: Name (group)` as a declaration record and prints it inline, `@: Name ((...))`, where the L1.3 builder built the named
+# Structure and printed the block `Name:` ... `end: Name` (a deviation). A row whose AFTER dump differs from its .expected only by
+# that print is correct by the norm; its expected file is re-derived at the L1 publish, like L1.3's by-norm rows.
+# Measured on pf07g against lw13p (verdict files and interp.log AFTER dumps of the graph rows).
+# print_only = every differing hunk of the AFTER dump replaces a block by the inline line; same_answer = the interpreter
+# answered what the base answered. A row with print_only=no or same_answer=no is NOT yet a by-norm row: it must be checked
+# again on the next build (the answer 11 of pf07g was the declaration-record store, leaf_with_value).
+row	base_answer	cand_answer	print_only	same_answer
+admission_structure_missing	ans4	ans4	yes	yes
+admission_structure_type_refused	ans4	ans4	yes	yes
+bind_place_chain_reference_pass	ok	ans11	no	no
+computed_body_literal_refused	ans3	ans3	yes	yes
+construction_paths_fn_data	ok	ans11	no	no
+construction_paths_owned_data	ok	ans11	no	no
+construction_private_ref	ok	ans11	no	no
+construction_shape_path_group	ok	ans11	no	no
+copy_ambiguous_refused	ans3	ans3	yes	yes
+copy_named_parts	ok	ans11	no	no
+copy_pending_refused	ans3	ans3	yes	yes
+copy_scope_methods	ok	ans11	no	no
+copy_scope_unentered	ok	ans11	no	no
+declaration_site_reference	ans3	ans4	yes	no
+formal_qualified_structure_refused	ans5	ans5	yes	yes
+formal_quoted_node_refused	ans5	ans5	yes	yes
+head_arity_refused	ans5	ans5	yes	yes
+head_methods	ok	ans11	no	no
+head_primitive_refused	ans8	ans8	yes	yes
+head_result_refused	ans5	ans5	yes	yes
+head_signature_refused	ans5	ans5	yes	yes
+known_data_ambiguous	ans3	ans3	yes	yes
+known_data_identity_twice	ok	ans11	no	no
+launch_extra_field_refused	ans5	ans5	yes	yes
+launch_required_missing_refused	ans5	ans5	yes	yes
+ordinary_nested_duplicate_refused	ans3	ans3	yes	yes
+received_field_read_refused	ans4	ans11	no	no
+root_closed_names	ok	ans11	no	no
+root_computed_early_refused	ans3	ans3	yes	yes
+sc_tail_fields	ok	ok	yes	yes
+sc_tail_independent	ok	ok	yes	yes
+sc_tail_local_name	ok	ok	yes	yes
+sc_tail_order	ok	ok	yes	yes
+sc_tail_three	ok	ok	yes	yes
+select_named_whole	ok	ans11	no	no
+select_w_e_two_decls	ans3	ans3	yes	yes
+select_whole_w	ok	ans11	no	no
+selector_admission	ok	ans3	no	no
+selector_admission_missing	ans4	ans4	yes	yes
+selector_ambiguous	ans3	ans3	yes	yes
+selector_call_heads	ok	ans11	no	no
+selector_collision	ok	ans11	no	no
+selector_component	ok	ans11	no	no
+selector_lookahead	ok	ans11	no	no
+selector_overflow	ans3	ans3	yes	yes
+# ---- ADDED 1 Dec 2026, before the pf07i run (Opus ruling on the P3 family, DESIGN-LEAF-WRITER 11.5 / TYPE_DECLARATION_FORMS section 3) ----
+# The source of each of these three wrote the declaration `@: Name (...)` itself (`@: local ()`, `@: S (...)`, `@: held_args ()`): a void
+# pointer whose value is a group, the same rule as the rows above. The L1.3 builder printed the named Structure block; the s5 dump prints
+# the declaration inline. Entered with their answers as measured on pf07h (equal to lw13p's); each counts as by-norm only if its AFTER dump
+# differs from the .expected by that print alone.
+computed_body_groups	ok	ok	yes	yes
+selector_escaped	ok	ok	yes	yes
+receiver_name_refused	ans5	ans5	yes	yes
+# ---- ADDED 2 Dec 2026, before the pf07j run: a pointer declaration whose value is a call (Opus decision 1, S5-SWITCH-CRITERION) ----
+# The source of the row wrote `@: descriptor merge(leaf)`: the pointer declaration `@: name value` with a call as its value. The L1.3 builder
+# printed it as the block `@:` with the fields `descriptor` and `merge: leaf`; the s5 dump prints the declaration inline, `@: descriptor (merge leaf)`,
+# the same rule as `@: Name (group)` above. Measured on pf07i: the answer is the row's own (ans5), and the AFTER differs from the .expected by that hunk only.
+copy_descriptor_refused	ans5	ans5	yes	yes
+# ---- ADDED 2 Dec 2026, before the pf07m run: the same rule as copy_descriptor_refused (a pointer declaration whose value is a call) ----
+# copy_callable_current writes `@: descriptor merge(leaf)` (line 20). Measured on pf07k: the answer is lw13p's (ok) and the AFTER differs from the .expected by the one
+# hunk `@:` + `descriptor` + `merge: leaf` -> `@: descriptor (merge leaf)`.
+copy_callable_current	ok	ok	yes	yes
+# ---- ADDED 2 Dec 2026, before the pf07o run (Opus ruling on pf07n: decision 1 of S5-SWITCH-CRITERION, the source writes `@: Model ()`) ----
+# The source of each of these five wrote the declaration `@: Model ()` itself (line 10, 12, 7, 7, 7 of the programs); the L1.3 builder printed the named Structure block `Model:` / `end: Model`,
+# the s5 dump prints the declaration inline. Measured on pf07n: the answer is lw13p's and the AFTER differs from the .expected by that one hunk.
+receiving_bare_read	ans3	ans3	yes	yes
+select_nested_carried	ok	ok	yes	yes
+select_nested_inner_ambiguous	ans3	ans3	yes	yes
+select_opened_name_field	ans3	ans3	yes	yes
+select_receiver_two_ref	ok	ok	yes	yes

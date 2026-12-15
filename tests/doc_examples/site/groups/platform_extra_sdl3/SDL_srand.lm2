@@ -1,0 +1,3 @@
+if: hasItem
+    random\sdl\srand(seed)
+    calls += 1

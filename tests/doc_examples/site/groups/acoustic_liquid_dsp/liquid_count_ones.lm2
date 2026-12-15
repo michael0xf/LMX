@@ -1,0 +1,1 @@
+uint: mask := 0x35, active := audio\dsp\liquid_dsp\liquid_count_ones(mask)

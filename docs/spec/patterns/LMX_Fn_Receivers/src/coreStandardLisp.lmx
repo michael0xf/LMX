@@ -1,0 +1,298 @@
+# ASSOCIATION / PROPERTY LISTS OVER ORDINARY LMX ARRAYS.
+# One search visits keys; assoc, get/set/removeProperty and getProperties reuse
+# it. Complete typed records and referenced objects retain their identity.
+# Equality defaults to the shared ordinary/deep Array policy. An explicit
+# comparator must be an equivalence relation and must not mutate traversed input. These are Array contracts, not emulated Lisp cons cells.
+
+FxKeyShape:
+    source :@
+    stride :int 1
+    return: int
+    count:
+        throws: FxKernelFailure FxShape FxTypeToken
+        FxSeqInfo\get(source)
+        if: stride < 1
+            throw: FxShape()
+        size :int length(source)
+        if: size % stride != 0
+            throw: FxShape()
+        return: size
+
+# field=-1 selects a flat key; field>=0 selects that field of a row.
+# Empty rows are skipped. A nonempty short row gets ordinary ReceiverIndex.
+FxKeyIndex:
+    @: source key same := 0
+    int: stride := 1, field := -1
+    return: int
+    find:
+        throws: copy(@(FxThrows\predicate)) FxShape
+        heldSource :@ source
+        int: heldStride := stride, size := FxKeyShape\count(heldSource heldStride)
+        if: size = 0
+            return: -1
+        @: heldKey := key, heldSame := same
+        int: heldField := field, i := 0
+        while: i < size
+            candidate :@ FxSeqRead\read(heldSource i)
+            usable :int 1
+            if: heldField >= 0
+                FxSeqInfo\get(candidate)
+                if: length(candidate) = 0
+                    usable := 0
+                else:
+                    candidate := FxSeqRead\read(candidate heldField)
+            ---
+            if: usable != 0
+                if: FxValueSame\test(heldKey candidate heldSame) != 0
+                    return: i
+            ---
+            i += heldStride
+        return: -1
+
+FxAssoc:
+    @: rows key same := 0
+    keyIndex :int 0
+    return: @
+    assoc:
+        throws: copy(@(FxThrows\predicate)) FxShape
+        if: keyIndex < 0
+            throw: ReceiverIndex()
+        i :int FxKeyIndex\find(rows, key, same, field := keyIndex)
+        if: i < 0
+            return: FxNone\none()
+        return: FxSome\some(value := FxSeqRead\read(rows i))
+
+FxPairlis:
+    @: keys values tail := ()
+    return: @
+    pairlis:
+        throws: copy(@(FxThrows\sequence)) FxShape
+        count :int FxKeyShape\count(keys)
+        if: FxKeyShape\count(values) != count
+            throw: FxShape()
+        pairs :@ FxZip\zip(keys values)
+        return: FxSeqConcat\concat(parts := (pairs; tail))
+
+FxGetProperty:
+    @: properties key same := 0
+    return: @
+    getProperty:
+        throws: copy(@(FxThrows\predicate)) FxShape
+        i :int FxKeyIndex\find(properties, key, same, stride := 2)
+        if: i < 0
+            return: FxNone\none()
+        return: FxSome\some(value := FxSeqRead\read(properties, i + 1))
+
+FxSetProperty:
+    @: properties key value same := 0
+    return: @
+    setProperty:
+        throws: copy(@(FxThrows\predicate)) FxShape SequenceElement SequenceSize
+        i :int FxKeyIndex\find(properties, key, same, stride := 2)
+        if: i < 0
+            end :int length(properties)
+            return: FxSeqReplaceRange\replaceRange(properties, end, end, FxTwo\make(key value))
+        return: FxSeqReplaceRange\replaceRange(properties, i + 1, i + 2, FxOne\make(value))
+
+FxRemoveProperty:
+    @: properties key same := 0
+    return: int
+    removeProperty:
+        throws: copy(@(FxThrows\predicate)) FxShape SequenceElement SequenceSize
+        i :int FxKeyIndex\find(properties, key, same, stride := 2)
+        if: i < 0
+            return: 0
+        FxSeqReplaceRange\replaceRange(properties, i, i + 2, ())
+        return: 1
+
+FxPropertyMatch:
+    key :@ 0
+    value :@ 0
+    index :int 0
+
+FxGetProperties:
+    @: properties indicators same := 0
+    return: @
+    getProperties:
+        throws: copy(@(FxThrows\predicate)) FxShape
+        size :int FxKeyShape\count(properties 2)
+        FxSeqInfo\get(indicators)
+        i :int 0
+        while: i < size
+            key :@ FxSeqRead\read(properties i)
+            if: FxKeyIndex\find(indicators key same) >= 0
+                match :@ (merge(@FxPropertyMatch, ()))
+                match\key := key
+                match\value := FxSeqRead\read(properties, i + 1)
+                match\index := i
+                return: FxSome\some(value := match)
+            i += 2
+        return: FxNone\none()
+
+# The public callers validate source profiles and select a common valid span.
+# The only element comparison loop also serves every search candidate.
+FxSequenceDifference:
+    @: first second same := 0
+    int:
+        firstStart := 0
+        count
+        secondStart := 0
+    return: int
+    find:
+        throws: copy(@(FxThrows\predicate))
+        @: heldFirst := first, heldSecond := second
+        int:
+            heldFirstStart := firstStart
+            heldCount := count
+            heldSecondStart := secondStart
+        FxSeqInfo\get(heldFirst)
+        FxSeqInfo\get(heldSecond)
+        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0
+            throw: ReceiverIndex()
+        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)
+            throw: ReceiverIndex()
+        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart
+            throw: ReceiverIndex()
+        if: heldCount = 0
+            return: -1
+        heldSame :@ same
+        i :int 0
+        while: i < heldCount
+            if: FxValueSame\test(
+                FxSeqRead\read(heldFirst, heldFirstStart + i),
+                FxSeqRead\read(heldSecond, heldSecondStart + i),
+                heldSame
+            ) = 0
+                return: i
+            i += 1
+        return: -1
+
+FxMismatch:
+    @: first second same := 0
+    return: @
+    mismatch:
+        throws: copy(@(FxThrows\predicate)) FxRecordArity
+        FxSeqInfo\get(first)
+        FxSeqInfo\get(second)
+        count :int length(first)
+        if: length(second) < count
+            count := length(second)
+        i :int FxSequenceDifference\find(first second same 0 count)
+        if: i < 0 && length(first) != length(second)
+            i := count
+        if: i < 0
+            return: FxNone\none()
+        return: FxSome\some(value := (FxRecordOperands\record(i)))
+
+FxSearchSequence:
+    @: items pattern same := 0
+    start :int 0
+    return: @
+    searchSequence:
+        throws: copy(@(FxThrows\predicate)) FxRecordArity
+        FxSeqInfo\get(items)
+        size :int length(items)
+        if: start < 0 || start > size
+            throw: ReceiverIndex()
+        i :int FxSequenceSearch\search(items pattern start 0 same)
+        if: i < 0
+            return: FxNone\none()
+        return: FxSome\some(value := (FxRecordOperands\record(i)))
+
+FxSubstitute:
+    @: items oldValue newValue same := 0
+    return: @
+    substitute:
+        throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
+        @: heldItems := items, info := FxSeqInfo\get(heldItems)
+        count :int length(heldItems)
+        result :@ FxSeqAllocate\make(info\arrayType count)
+        if: count = 0
+            return: result
+        @:
+            heldOldValue := oldValue
+            heldNewValue := newValue
+            heldSame := same
+        i :int 0
+        while: i < count
+            value :@ FxSeqRead\read(heldItems i)
+            if: FxValueSame\test(heldOldValue value heldSame)
+                value := heldNewValue
+            FxSeqStore\write(result i value)
+            i += 1
+        return: result
+
+# asOperand preserves the ordinary target and explicitly adapts its arguments.
+# A unary form consumes one whole operand; >1 target inputs require an explicit
+# group. A nullary source still consumes an explicit empty group, never 0/0.
+# A binary form consumes one left and one right operand; only the adapter opens
+# a right group for targets with more than two explicit ordinary inputs.
+# The common Array Map depth profile is additional work, not a second algorithm.
+# This wrapper has no generic type input. A generic target obtains its own
+# type argument through the ordinary call performed by FxApply.
+FxOperandState:
+    target :@ nil
+    count :int 0
+    sides :int 0
+
+FxOperandValueEngine:
+    @: state frame
+    return: @
+    run:
+        throws: copy(@(FxThrows\sequencefixture))
+        @: heldState := state, heldFrame := frame
+        depthIndex :int heldState\sides
+        first :@ (FxFrameRead\read(heldFrame 0))@
+        args :@
+        if: heldState\sides = 1
+            if: heldState\count = 0
+                if: length(first@) != 0
+                    throw: FxArity()
+                args := (copy(()))
+            else:
+                if: heldState\count = 1
+                    args := FxOne\make(first)
+                else:
+                    args := first@
+        else:
+            second :@ (FxFrameRead\read(heldFrame 1))@
+            if: heldState\count = 2
+                args := FxTwo\make(first second)
+            else:
+                args := FxAppend\append(FxOne\make(first) second@)
+        ---
+        depthSlot :@ FxKernel\frameSlot(heldFrame, depthIndex, demand := 0)
+        if: depthSlot\supplied = 0
+            return: FxApply\apply(heldState\target args)
+        depth :int (FxFrameRead\read(heldFrame depthIndex))@
+        context :@ FxKernel\operandDepthContext(heldFrame args)
+        return: FxArrayDepth\apply(context depth args)
+
+FxAsOperand:
+    operation :@
+    template :lmx
+    required: operation template
+    return: @
+    asOperand:
+        throws: FxArity copy(@(FxThrows\selection))
+        source :@ FxKernel\signature(operation)
+        int: count := source\explicitArity, sides := template\left + template\right
+        if: template\left < 0 || template\left > 1 || template\right < 0 || template\right > 1 || sides = 0
+            throw: FxArity()
+        if: sides = 2 && count < 2
+            throw: FxArity()
+        inputs :@ (copy(()))
+        if: template\left != 0
+            inputs := (copy(inputs); left :@; required: left)
+        if: template\right != 0
+            inputs := (copy(inputs); right :@; required: right)
+        output :@ FxKernel\signatureData((), source\resultType, ())
+        data :@ (copy(inputs); depth :int; copy(output))
+        Operand :: data
+        state :@ (merge(@FxOperandState, ()))
+        state\target := operation
+        state\count := count
+        state\sides := sides
+        policy :@ merge(FxOwnPolicy\make(@Operand), (operandDepthSource :@ operation))
+        operand :@ FxWrap\make(@Operand, @(FxOperandValueEngine\run), state, source\throws, policy)
+        return: FxRegisterOperator\register(operand template)

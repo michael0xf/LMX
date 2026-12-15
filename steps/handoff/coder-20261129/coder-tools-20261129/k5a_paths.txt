@@ -1,0 +1,11 @@
+selfbuild/src/l2src/lmx_arena.lm2
+selfbuild/src/l2src/lmx_root.lm2
+selfbuild/tools/build.lm2
+selfbuild/tests/full-suite.tsv
+selfbuild/tests/dyn/arena_hot_subsequence.lm2
+selfbuild/inputs.list
+selfbuild/inputs.sha256
+steps/witnesses/arena-hot-subsequence-20261125/notes.md
+next_core_tasks_v3.md
+next_core_tasks_v3_checklist.md
+steps/current.md

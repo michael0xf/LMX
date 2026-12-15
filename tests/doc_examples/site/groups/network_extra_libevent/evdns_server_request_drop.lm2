@@ -1,0 +1,3 @@
+int:
+    observed := net\event\libevent\evdns_server_request_drop(req)
+    matches := observed = expected

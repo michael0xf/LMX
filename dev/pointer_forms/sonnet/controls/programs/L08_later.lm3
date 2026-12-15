@@ -1,0 +1,13 @@
+# L08_later: a later write gives a target
+# Form: @: p
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (a later address write imposes no model)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    myModel:
+        int: x 40
+    run:
+        @: p
+        p := myModel
+        data\seen := p\x + 2

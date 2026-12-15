@@ -1,0 +1,104 @@
+C99Help_systems_microtar:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "systems:microtar"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "archive.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/systems_microtar.lmx"
+    methodGuide :[]char "help/systems_microtar.md#method-capi_77ed8f2eca2347c3"
+    Brief:
+        title :[]char "microtar: end-of-archive record"
+        summary :[]char "A small TAR reader/writer with explicit read, write, seek and close callbacks."
+        operation :[]char "Read an all-zero TAR header block and distinguish normal end-of-archive from a data header."
+        nativeSymbol :[]char "mtar_read_header"
+        cDeclaration :[]char "int mtar_read_header ( mtar_t * tar , mtar_header_t * h )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "v0.1.0"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "microtar — конец архива"
+            summary :[]char "Компактное чтение и запись TAR с явно заданными функциями read, write, seek и close."
+            operation :[]char "Распознавание полностью нулевого заголовка TAR как штатного конца архива."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The read callback supplies the entire requested header and returns MTAR_ESUCCESS; the seek callback accepts rewind to offset zero."
+        condition01 :[]char "The fixture owns both the memory-backed archive and output structure; no filesystem or network access is necessary."
+    ---
+    Fixture:
+        entry :[]char "capi_77ed8f2eca2347c3"
+        adapter :[]char "archive\\mtar_read_header"
+        call :[]char "archive\\mtar_read_header"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "tar"
+            meaning :[]char "A valid mtar_t with position zero and synchronous in-memory read/seek callbacks over at least 512 zero bytes."
+        argument01:
+            name :[]char "h"
+            meaning :[]char "An admitted writable mtar_header_t output object whose contents are ignored for MTAR_ENULLRECORD."
+    ---
+    Examples:
+        usage:
+            tar :@archive\microtar\mtar_t
+            h :@archive\microtar\mtar_header_t
+            return: int
+            run:
+                return: archive\mtar_read_header(tar h)
+    ---
+    Tests:
+        file :[]char "systems_microtar.help.lm2"
+        entry :[]char "C99Help_systems_microtar\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_systems_microtar\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read an all-zero TAR header block and distinguish normal end-of-archive from a data header."
+        behavior:
+            tar :@archive\microtar\mtar_t
+            h :@archive\microtar\mtar_header_t
+            return: int
+            check:
+                input00_00 :@archive\microtar\mtar_t tar
+                input00_01 :@archive\microtar\mtar_header_t h
+                actual00 :int C99Help_systems_microtar\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (-7)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            line :int 72
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for mtar_read_header."
+            sha256 :[]char "a23e7b78a0b7f5e757e13f8a0242dad7632e046f5852f8b200e9152da604d9d4"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/microtar/src/microtar.c"
+            line :int 90
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "A NUL first checksum byte identifies a null/end record."
+            sha256 :[]char "3bb3ab9bbbf2a3a5720fcbf391f7214ee2ee76ebcd9fe0e6380d1f0b744b0a5b"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            line :int 24
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The exact native end-record status is -7."
+            sha256 :[]char "a23e7b78a0b7f5e757e13f8a0242dad7632e046f5852f8b200e9152da604d9d4"
+        upstream000:
+            url :[]char "https://codeload.github.com/rxi/microtar/tar.gz/v0.1.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/microtar/src/microtar.c"
+            line :int 270
+            kind :[]char "c_source"
+            symbol :[]char "mtar_read_header"
+            sha256 :[]char "3bb3ab9bbbf2a3a5720fcbf391f7214ee2ee76ebcd9fe0e6380d1f0b744b0a5b"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-270"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-270"

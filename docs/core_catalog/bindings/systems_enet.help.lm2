@@ -1,0 +1,98 @@
+C99Help_systems_enet:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "systems:enet"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/systems_enet.lmx"
+    methodGuide :[]char "help/systems_enet.md#method-capi_7c035c48814806b1"
+    Brief:
+        title :[]char "ENet: intrusive queue length"
+        summary :[]char "Reliable UDP networking uses intrusive native lists for its internal queues; these collection helpers need no network host."
+        operation :[]char "Count three nodes in an initialized ENet list."
+        nativeSymbol :[]char "enet_list_size"
+        cDeclaration :[]char "extern size_t enet_list_size ( ENetList * )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "v1.3.18"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "ENet — длина встроенной очереди"
+            summary :[]char "Надёжная передача по UDP использует встроенные в узлы C-списки для внутренних очередей. Эти операции коллекций доступны без сетевого узла."
+            operation :[]char "Подсчёт трёх узлов в инициализированном списке ENet."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Each node is inserted only once and belongs to this list. The fixture does not modify the list during counting."
+        condition01 :[]char "The list borrows node storage and does not free nodes. Keep the sentinel and every linked node alive until removal or fixture cleanup."
+    ---
+    Fixture:
+        entry :[]char "capi_7c035c48814806b1"
+        adapter :[]char "net\\enet_list_size"
+        call :[]char "net\\enet_list_size"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "arg1"
+            meaning :[]char "A live ENetList initialized by enet_list_clear, with three distinct live ENetListNode objects inserted before the sentinel."
+    ---
+    Examples:
+        usage:
+            arg1 :@net\enet\ENetList
+            return: size_t
+            run:
+                return: net\enet_list_size(arg1)
+    ---
+    Tests:
+        file :[]char "systems_enet.help.lm2"
+        entry :[]char "C99Help_systems_enet\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_systems_enet\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Count three nodes in an initialized ENet list."
+        behavior:
+            arg1 :@net\enet\ENetList
+            return: int
+            check:
+                input00_00 :@net\enet\ENetList arg1
+                actual00 :size_t C99Help_systems_enet\Examples\usage\run(input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/enet/include/enet/list.h"
+            line :int 29
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for enet_list_size."
+            sha256 :[]char "845120efb4ad1633eb2f61c8d8f5529b33de2170152779bc6046ac0453cab46b"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/enet/list.c"
+            line :int 14
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The sentinel links to itself for an empty list."
+            sha256 :[]char "c5350bfa7b7d3cc49fa4b2ebab92e359995e4b1ca47c2c17b0fa338dad87e5a4"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/enet/list.c"
+            line :int 62
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Counts nodes by walking to the sentinel."
+            sha256 :[]char "c5350bfa7b7d3cc49fa4b2ebab92e359995e4b1ca47c2c17b0fa338dad87e5a4"
+        upstream000:
+            url :[]char "https://codeload.github.com/lsalzman/enet/tar.gz/v1.3.18"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/enet/list.c"
+            line :int 62
+            kind :[]char "c_source"
+            symbol :[]char "enet_list_size"
+            sha256 :[]char "c5350bfa7b7d3cc49fa4b2ebab92e359995e4b1ca47c2c17b0fa338dad87e5a4"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-62"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=ru#line-62"

@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_postfields(easy body)
+bodySet :int (status = 0)

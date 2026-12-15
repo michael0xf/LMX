@@ -1,0 +1,36 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d64/slot_fact_growth.v64.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: sum 0
+    int: last 0
+    int: count 0
+end: Observed
+main_case:
+    A:
+        int: value 1
+    end: A
+    B:
+        int: value 7
+    end: B
+    C:
+        int: value 9
+        int: extra 2
+    end: C
+    Grid: 41 ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7)) ((int value 7))
+    int: j 41
+    @int: p (@ j)
+    int: i 0
+    main:
+        while: (i < 12) ((:= (Grid [] i) B) (:= i (i + 1)))
+        :=: i 0
+        while: (i < 12) ((:= (Grid [] i) (@ j)) (:= p (Grid [] i)) (:= (Observed \ sum) ((Observed \ sum) + (\ p))) (:= i (i + 1)))
+        :=: (Grid [] 11) C
+        :=: (Observed \ last) (length (Grid [] 11))
+        :=: (Observed \ count) (length Grid)
+    end: main
+end: main_case
+main_case\main()
+int: sum (Observed \ sum)
+int: last (Observed \ last)
+int: count (Observed \ count)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2212

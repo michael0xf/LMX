@@ -1,0 +1,10 @@
+entry	expected_seen	expected_calls	expected_made	phase	seen	calls	made	source_sha256
+explicit	5	1	0	ok	5	1	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+literal	5	1	0	run-11	0	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+computed	5	1	1	run-11	0	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+prefix	-3	1	0	run-2	0	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+suffix	8	1	0	run-2	0	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+precedence	14	1	0	run-11	0	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+right_group	234	1	0	run-11	0	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+builtin	14	0	0	ok	14	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36
+skipped	1	0	0	ok	1	0	0	2b0116df3dba81a0eacd469a85e7f5cd3b72d5e60ea503ff76dbcb24ab86da36

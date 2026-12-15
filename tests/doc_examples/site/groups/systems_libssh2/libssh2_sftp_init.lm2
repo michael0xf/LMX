@@ -1,0 +1,2 @@
+address :@net\ssh\libssh2\LIBSSH2_SFTP net\ssh\libssh2\sftp_init(session)
+hasAddress :int (address != 0)

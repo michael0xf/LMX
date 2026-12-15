@@ -1,0 +1,2 @@
+address :@document\json\cjson\cJSON document\json\cjson\cJSONUtils_GeneratePatches(from to)
+hasAddress :int (address != 0)

@@ -1,0 +1,31 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d67/typeof.v67.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+int: i 5
+int: u
+@: p int (@ i)
+main_case:
+    Box:
+        int: value 1
+    end: Box
+    @Box: h
+    main:
+end: main_case
+main_case\main()
+int: t_cell (typeof (@ i))
+int: t_ref (typeof p)
+int: t_uninit (typeof (@ u))
+int: t_box (typeof (main_case \ Box))
+int: t_held (typeof (main_case \ h))
+int: t_null (typeof 0)
+int: same (t_cell = t_ref)
+int: differs (t_cell != t_box)
+inside_case:
+    int: a
+    return: int
+    inside:
+        return: (typeof (@ a))
+    end: inside
+end: inside_case
+int: t_formal inside_case\inside(7)
+@: observed_h (main_case \ h)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2920

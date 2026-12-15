@@ -1,0 +1,51 @@
+# Образец записи в DATA другой области. Не перенос (B): target 1, прежний 2 (прежняя публикация при выходе).
+# Own references keep working values distinct from published data.
+@: Observed (
+    int: seen 0
+    int: published 0
+    int: merged 0
+    int: pending_work 0
+    int: pending_pub 0
+    int: target 0
+    int: held 0
+    int: pending_target 0
+)
+@: main_case (
+    @: A (
+        int: x 1
+    )
+    @: B (
+        int: x 2
+    )
+    @: p A
+    @: own merge(A; B)
+    @: body merge(A; B)
+    @: pending A
+    @: reset_case (
+        reset(
+            main_case\pending := main_case\A
+        )
+    )
+    main(
+        p := B
+        Observed\seen := p\x
+        Observed\published := main_case\p\x
+        Observed\merged := own\x + body\x
+        pending := B
+        reset_case\reset()
+        Observed\pending_work := pending\x
+        Observed\pending_pub := main_case\pending\x
+    )
+)
+main_case\main()
+Observed\target := main_case\p\x
+Observed\held := main_case\body\x
+Observed\pending_target := main_case\pending\x
+int: seen Observed\seen
+int: published Observed\published
+int: merged Observed\merged
+int: target main_case\p\x
+int: held main_case\body\x
+int: pending_work Observed\pending_work
+int: pending_pub Observed\pending_pub
+int: pending_target main_case\pending\x

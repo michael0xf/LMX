@@ -1,0 +1,44 @@
+include: "<stddef.h>"
+
+# The static integers of expressions (design/stage-3-translator/P4-EXPRESSIONS.md, section 8): each case of static-reference.txt
+# (lmx-dev/redesign/sonnet/typing/static_samples.py) is a source whose group probe has its method run bound by Binding, the lists the
+# walk read grouped by Expression and every node typed by Typing, which gives it its static integer. The expected text is that of the
+# typing (tests/typing.lm2), with the integer of each node after its TYPE, between < and >: a number, ! for an operation that is not
+# defined, nothing for a node that is not static.
+StaticCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/static-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        size_t: at 0U
+        size_t: found 0U
+        size_t: failed 0U
+        while: at < count
+            # == name source-bytes expected-bytes
+            size_t: space at + 3U
+            while: reference[space] != ' '
+                space := space + 1U
+            size_t: next space + 1U
+            size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
+            size_t: expected_bytes BindingCheck\reference_cursor\number(reference @next)
+            if: ExpressionCheck\source_count_expected_bytes_typed\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, 2) = 0
+                reference[space] := 0
+                Platform\text\line("failed case:")
+                Platform\text\line(reference + at + 3U)
+                failed := failed + 1U
+            at := next + source_bytes + expected_bytes
+            found := found + 1U
+        Memory\address\free(reference)
+        if: failed != 0U
+            Platform\text_code\line("failed cases:" (cast: (int) failed))
+            return: 3
+        if: found < 40U
+            return: 4
+        Platform\text\line("kernel static: PASS")
+        return: 0
+end: StaticCheck

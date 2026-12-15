@@ -1,0 +1,1192 @@
+C99Native_knowledge_extra_libdmtx:
+    component :[]char "knowledge_extra:libdmtx"
+    Types:
+        lmx_knowledge_extra_libdmtx_readonly_DmtxByteList_06c2f3f717:
+            source :[]char "const DmtxByteList *"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253:
+            source :[]char "const DmtxRay2 *"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d:
+            source :[]char "const DmtxVector2 *"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libdmtx_unsigned_char_dd753db0d2:
+            source :[]char "unsigned char *"
+            role :[]char "result"
+        lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d:
+            source :[]char "unsigned char *"
+            role :[]char "parameter"
+    Entries:
+        capi_b9ab17455496c1f0:
+            symbol :[]char "dmtxByteListBuild"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxByteList"
+            line :size_t 648
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_3e15c70ff2d76e68:
+            symbol :[]char "dmtxByteListClear"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxByteListClear ( DmtxByteList * list )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 650
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_1ed4ffd5c707fce5:
+            symbol :[]char "dmtxByteListCopy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , DmtxPassFail * passFail )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 652
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxByteList_06c2f3f717"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_be0ed761f58da80f:
+            symbol :[]char "dmtxByteListHasCapacity"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxBoolean"
+            line :size_t 651
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_3e7ebe8bdf05fd6e:
+            symbol :[]char "dmtxByteListInit"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value , DmtxPassFail * passFail )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 649
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_a6566c49f31763b6:
+            symbol :[]char "dmtxByteListPop"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxByte"
+            line :size_t 654
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_ae9ccc1d5c893b30:
+            symbol :[]char "dmtxByteListPrint"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxByteListPrint ( DmtxByteList * list , char * prefix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 655
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_92b20e13cda773b7:
+            symbol :[]char "dmtxByteListPush"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFail * passFail )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 653
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_a7225e271e8875c8:
+            symbol :[]char "dmtxDecodeCreate"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxDecode *"
+            line :size_t 571
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_237c9a7a3cd8cfe4:
+            symbol :[]char "dmtxDecodeCreateDiagnostic"
+            header :[]char "dmtx.h"
+            signature :[]char "extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * totalBytes , int * headerBytes , int style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char *"
+            line :size_t 580
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_unsigned_char_dd753db0d2"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_d1c1dbd849b3b6ff:
+            symbol :[]char "dmtxDecodeDestroy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 572
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_34ad71dea0863802:
+            symbol :[]char "dmtxDecodeGetCache"
+            header :[]char "dmtx.h"
+            signature :[]char "extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char *"
+            line :size_t 575
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_unsigned_char_dd753db0d2"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_68c8e11bf2195c81:
+            symbol :[]char "dmtxDecodeGetPixelValue"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y , int channel , int * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 576
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_13f85e5700306751:
+            symbol :[]char "dmtxDecodeGetProp"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 574
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_eda68b000bd64755:
+            symbol :[]char "dmtxDecodeMatrixRegion"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxMessage *"
+            line :size_t 577
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_1773d0f0bb1828b5:
+            symbol :[]char "dmtxDecodeMosaicRegion"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxMessage *"
+            line :size_t 579
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_50075891edf00b90:
+            symbol :[]char "dmtxDecodePopulatedArray"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg , int fix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxMessage *"
+            line :size_t 578
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_4f66f7892ad1395e:
+            symbol :[]char "dmtxDecodeSetProp"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 573
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_61cb6c7fffd4bddf:
+            symbol :[]char "dmtxDistanceAlongRay2"
+            header :[]char "dmtx.h"
+            signature :[]char "extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 620
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253"
+                item1 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_9bf6be919f125d2d:
+            symbol :[]char "dmtxDistanceFromRay2"
+            header :[]char "dmtx.h"
+            signature :[]char "extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 619
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253"
+                item1 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_45263ec6cfa2e18e:
+            symbol :[]char "dmtxEncodeCreate"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxEncode * dmtxEncodeCreate ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxEncode *"
+            line :size_t 559
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_15a8f4fbedf8fb5c:
+            symbol :[]char "dmtxEncodeDataMatrix"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned char * s , DmtxBoolean bReaderProgramming )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 564
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+                item1 :[]char "ifdef HAVE_READER_PROGRAMMING"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_01b5a759f523a2c6:
+            symbol :[]char "dmtxEncodeDataMosaic"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned char * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 568
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_4aa440bacc989740:
+            symbol :[]char "dmtxEncodeDestroy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 560
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_95e595b61076b3d5:
+            symbol :[]char "dmtxEncodeGetProp"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 562
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_488b76f6bd9ac52d:
+            symbol :[]char "dmtxEncodeSetProp"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 561
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_1ae0e69ff7a5d2c0:
+            symbol :[]char "dmtxGetBlockDataSize"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 644
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_331e3a548b20198f:
+            symbol :[]char "dmtxGetSymbolAttribute"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 643
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_42365e4ea50f203a:
+            symbol :[]char "dmtxHasReaderProgramming"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxBoolean dmtxHasReaderProgramming ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxBoolean"
+            line :size_t 658
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_c4f56e7c95ae3a32:
+            symbol :[]char "dmtxImageContainsFloat"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxBoolean dmtxImageContainsFloat ( DmtxImage * img , double x , double y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxBoolean"
+            line :size_t 606
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_d4821525b82c4228:
+            symbol :[]char "dmtxImageContainsInt"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxBoolean dmtxImageContainsInt ( DmtxImage * img , int margin , int x , int y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxBoolean"
+            line :size_t 605
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_947bfe090bc035c0:
+            symbol :[]char "dmtxImageCreate"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int height , int pack )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxImage *"
+            line :size_t 597
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_b4b66f24e900201d:
+            symbol :[]char "dmtxImageDestroy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 598
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_a5d2a99909236144:
+            symbol :[]char "dmtxImageGetByteOffset"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxImageGetByteOffset ( DmtxImage * img , int x , int y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 602
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_d9b8083b7747732c:
+            symbol :[]char "dmtxImageGetPixelValue"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , int channel , int * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 603
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_dbf5a3fce9eee00e:
+            symbol :[]char "dmtxImageGetProp"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxImageGetProp ( DmtxImage * img , int prop )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 601
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_9bc446ebcad97666:
+            symbol :[]char "dmtxImageSetChannel"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , int bitsPerChannel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 599
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_f573d7f515c0e254:
+            symbol :[]char "dmtxImageSetPixelValue"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , int channel , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 604
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_4ca0dafc5897e3fe:
+            symbol :[]char "dmtxImageSetProp"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 600
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_c03cec2705390606:
+            symbol :[]char "dmtxMatrix3Copy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 625
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_63649bda649e8012:
+            symbol :[]char "dmtxMatrix3Identity"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Identity ( DmtxMatrix3 m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 626
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_15ca52e08d9342b7:
+            symbol :[]char "dmtxMatrix3LineSkewSide"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3LineSkewSide ( DmtxMatrix3 m , double b0 , double b1 , double sz )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 633
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_f0facdc64d9636b2:
+            symbol :[]char "dmtxMatrix3LineSkewSideInv"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3LineSkewSideInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 634
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_d513c255d4a820c9:
+            symbol :[]char "dmtxMatrix3LineSkewTop"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3LineSkewTop ( DmtxMatrix3 m , double b0 , double b1 , double sz )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 631
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_dfe68026b2ed4295:
+            symbol :[]char "dmtxMatrix3LineSkewTopInv"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3LineSkewTopInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 632
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_3af9503dcb229e93:
+            symbol :[]char "dmtxMatrix3Multiply"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix3 m1 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 635
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_ee11bca1f4f5cc1b:
+            symbol :[]char "dmtxMatrix3MultiplyBy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 636
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_a127f70923637aac:
+            symbol :[]char "dmtxMatrix3Print"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Print ( DmtxMatrix3 m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 639
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_75bcf077e25771d9:
+            symbol :[]char "dmtxMatrix3Rotate"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Rotate ( DmtxMatrix3 m , double angle )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 628
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_43c2b81dd4cc312e:
+            symbol :[]char "dmtxMatrix3Scale"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Scale ( DmtxMatrix3 m , double sx , double sy )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 629
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_68ed74521f21ea13:
+            symbol :[]char "dmtxMatrix3Shear"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Shear ( DmtxMatrix3 m , double shx , double shy )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 630
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_36d1c3c63166b090:
+            symbol :[]char "dmtxMatrix3Translate"
+            header :[]char "dmtx.h"
+            signature :[]char "extern void dmtxMatrix3Translate ( DmtxMatrix3 m , double tx , double ty )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 627
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_74bde690f89d3b5b:
+            symbol :[]char "dmtxMatrix3VMultiply"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxMatrix3 m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 637
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_f8603487c9610a5b:
+            symbol :[]char "dmtxMatrix3VMultiplyBy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 638
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_c93e7f2e99869a44:
+            symbol :[]char "dmtxMessageCreate"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxMessage * dmtxMessageCreate ( int sizeIdx , int symbolFormat )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxMessage *"
+            line :size_t 593
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_927a26ee470651e3:
+            symbol :[]char "dmtxMessageDestroy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 594
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_9606d7e6aba6cb83:
+            symbol :[]char "dmtxPointAlongRay2"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * r , double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 622
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_d4a228293a0a310b:
+            symbol :[]char "dmtxRay2Intersect"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p0 , const DmtxRay2 * p1 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 621
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_d4855e518f2adc86:
+            symbol :[]char "dmtxRegionCreate"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxRegion *"
+            line :size_t 583
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_447baded7695bb22:
+            symbol :[]char "dmtxRegionDestroy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 584
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_ef01c140b85f1eb8:
+            symbol :[]char "dmtxRegionFindNext"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxRegion *"
+            line :size_t 585
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_259cd10453e5291b:
+            symbol :[]char "dmtxRegionFindNextDeterministic"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxScanConstraint * constraint )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxRegion *"
+            line :size_t 586
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_a9b465d6566b0973:
+            symbol :[]char "dmtxRegionScanPixel"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxRegion *"
+            line :size_t 587
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_a703e3047da0d579:
+            symbol :[]char "dmtxRegionUpdateCorners"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * reg , DmtxVector2 p00 , DmtxVector2 p10 , DmtxVector2 p11 , DmtxVector2 p01 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 588
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_e00a28cafb3bb6ef:
+            symbol :[]char "dmtxRegionUpdateXfrms"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxPassFail"
+            line :size_t 590
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_c04bec1efa55465d:
+            symbol :[]char "dmtxSymbolModuleStatus"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int row , int col )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 642
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_47222952ff8675e3:
+            symbol :[]char "dmtxTimeAdd"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxTime"
+            line :size_t 555
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_349fde8f40c73756:
+            symbol :[]char "dmtxTimeExceeded"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int dmtxTimeExceeded ( DmtxTime timeout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 556
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_df5e28a86cfddacc:
+            symbol :[]char "dmtxTimeNow"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxTime dmtxTimeNow ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxTime"
+            line :size_t 554
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_452f2bfc5acdc409:
+            symbol :[]char "dmtxVector2Add"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v1 , const DmtxVector2 * v2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxVector2 *"
+            line :size_t 610
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_91c7ef2a7ef6cfcf:
+            symbol :[]char "dmtxVector2AddTo"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxVector2 *"
+            line :size_t 609
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_c7c79190f6c24956:
+            symbol :[]char "dmtxVector2Cross"
+            header :[]char "dmtx.h"
+            signature :[]char "extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 615
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_0bf5c967c78049b2:
+            symbol :[]char "dmtxVector2Dot"
+            header :[]char "dmtx.h"
+            signature :[]char "extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 617
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_8ce0865f63ab68ef:
+            symbol :[]char "dmtxVector2Mag"
+            header :[]char "dmtx.h"
+            signature :[]char "extern double dmtxVector2Mag ( const DmtxVector2 * v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 618
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_9dba7c51be2d0216:
+            symbol :[]char "dmtxVector2Norm"
+            header :[]char "dmtx.h"
+            signature :[]char "extern double dmtxVector2Norm ( DmtxVector2 * v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 616
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_665ebd17ac428e67:
+            symbol :[]char "dmtxVector2Scale"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 * v , double s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxVector2 *"
+            line :size_t 614
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_11042d47fc00b341:
+            symbol :[]char "dmtxVector2ScaleBy"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxVector2 *"
+            line :size_t 613
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_695b6186a4d543bb:
+            symbol :[]char "dmtxVector2Sub"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v1 , const DmtxVector2 * v2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxVector2 *"
+            line :size_t 612
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_f50f96545e23eaa0:
+            symbol :[]char "dmtxVector2SubFrom"
+            header :[]char "dmtx.h"
+            signature :[]char "extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 * v2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "DmtxVector2 *"
+            line :size_t 611
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d"
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_55b1ffb777e83f32:
+            symbol :[]char "dmtxVersion"
+            header :[]char "dmtx.h"
+            signature :[]char "extern char * dmtxVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 657
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"
+        capi_b51ca44463021d88:
+            symbol :[]char "getSizeIdxFromSymbolDimension"
+            header :[]char "dmtx.h"
+            signature :[]char "extern int getSizeIdxFromSymbolDimension ( int rows , int cols )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 645
+            Conditions:
+                item0 :[]char "ifndef __DMTX_H__"
+            Targets:
+                item0 :[]char "LMX::dmtx"

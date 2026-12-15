@@ -1,0 +1,70 @@
+{
+  "schema": "lmx-spec-revision-retired-mirrors-v1",
+  "scope": "Historical source identities and origins; no current source or runtime assertion.",
+  "fixtures": [
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/TYPE_DECLARATION_FORMS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "TYPE_DECLARATION_FORMS.s97ee0b0907f959ee",
+        "sha256": "97ee0b0907f959ee9facad7bd3cc9ac0f779a2df4ca33a736f18fef7e2c9cda9",
+        "source": "tests/spec_revision_examples/retired/src/TYPE_DECLARATION_FORMS.s97ee0b0907f959ee.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/TYPE_DECLARATION_FORMS.md",
+            "block": 8,
+            "line": 204,
+            "open_line": 203,
+            "close_line": 206,
+            "source_sha256": "2d787334e3bc4185acc1c0f290cb86026a8d97e4e551a845a4f416cf70305bc1",
+            "normalized_code_sha256": "97ee0b0907f959ee9facad7bd3cc9ac0f779a2df4ca33a736f18fef7e2c9cda9"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/TYPE_DECLARATION_FORMS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "TYPE_DECLARATION_FORMS.sdc966c015db9f8b6",
+        "sha256": "dc966c015db9f8b66992dff32ff41f08a0b75c6d6d6049fabfc87e89e338ab32",
+        "source": "tests/spec_revision_examples/retired/src/TYPE_DECLARATION_FORMS.sdc966c015db9f8b6.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/TYPE_DECLARATION_FORMS.md",
+            "block": 3,
+            "line": 61,
+            "open_line": 60,
+            "close_line": 67,
+            "source_sha256": "2d787334e3bc4185acc1c0f290cb86026a8d97e4e551a845a4f416cf70305bc1",
+            "normalized_code_sha256": "dc966c015db9f8b66992dff32ff41f08a0b75c6d6d6049fabfc87e89e338ab32"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    }
+  ]
+}

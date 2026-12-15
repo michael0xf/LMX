@@ -1,0 +1,22 @@
+probe:
+    actual:
+        x :int 3
+        y :int 4
+        return: int
+        sum:
+            return: x + y
+    ---
+    template:
+        first :int 100
+        second :int 200
+        return: int
+    Signature :: @template
+    plus :@Signature @(actual\sum)
+    Seen:
+        defaults :int 0
+        named :int 0
+        source_x :int 0
+    run:
+        Seen\defaults := plus()
+        Seen\named := plus(first := 2, second := 8)
+        Seen\source_x := actual\x

@@ -1,0 +1,113 @@
+C99Help_text_hash_extra_libccd:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "text_hash_extra:libccd"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "geo.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/text_hash_extra_libccd.lmx"
+    methodGuide :[]char "help/text_hash_extra_libccd.md#method-capi_6bc0a889cada71cd"
+    Brief:
+        title :[]char "libccd: disjoint convex boxes"
+        summary :[]char "Collision detection for convex shapes uses application-supplied support mappings and GJK or MPR algorithms."
+        operation :[]char "Test two axis-aligned boxes with half-extent 1 and centers (0,0,0) and (3,0,0); they do not intersect."
+        nativeSymbol :[]char "ccdGJKIntersect"
+        cDeclaration :[]char "CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "2.0 in upstream CMake; pinned upstream commit"
+        license :[]char "BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "libccd — непересекающиеся выпуклые тела"
+            summary :[]char "Обнаружение столкновений выпуклых фигур через опорные функции приложения и алгоритмы GJK или MPR."
+            operation :[]char "Проверка двух осевых параллелепипедов с полуразмером 1 и центрами (0,0,0), (3,0,0): пересечения нет."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use the pinned double-precision ccd_real_t profile from the retained geometry fixture."
+        condition01 :[]char "Support callbacks choose the signed extreme corner immediately; they neither retain the temporary direction pointer nor depend on Message replies."
+        condition02 :[]char "The collision query borrows both shapes and the ccd configuration. The fixture owns callback code and all native objects."
+    ---
+    Fixture:
+        entry :[]char "capi_6bc0a889cada71cd"
+        adapter :[]char "geo\\collision\\ccdGJKIntersect"
+        call :[]char "geo\\collision\\ccdGJKIntersect"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "obj1"
+            meaning :[]char "A live native box fixture with center [0,0,0] and half extent 1."
+        argument01:
+            name :[]char "obj2"
+            meaning :[]char "A live native box fixture with center [3,0,0] and half extent 1."
+        argument02:
+            name :[]char "ccd"
+            meaning :[]char "A ccd_t initialized with CCD_INIT, support1/support2 mappings for these boxes, center callbacks, and max_iterations=128."
+    ---
+    Examples:
+        usage:
+            const: @: obj1 obj2
+            const: ccd :@geo\collision\libccd\ccd_t
+            return: int
+            run:
+                return: geo\collision\ccdGJKIntersect(obj1 obj2 ccd)
+    ---
+    Tests:
+        file :[]char "text_hash_extra_libccd.help.lm2"
+        entry :[]char "C99Help_text_hash_extra_libccd\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_text_hash_extra_libccd\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Test two axis-aligned boxes with half-extent 1 and centers (0,0,0) and (3,0,0); they do not intersect."
+        behavior:
+            const: @: obj1 obj2
+            const: ccd :@geo\collision\libccd\ccd_t
+            return: int
+            check:
+                const: @:
+                    input00_00 := obj1
+                    input00_01 := obj2
+                const: input00_02 :@geo\collision\libccd\ccd_t ccd
+                actual00 :int C99Help_text_hash_extra_libccd\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+            line :int 96
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for ccdGJKIntersect."
+            sha256 :[]char "fff1ef9b45bb5c73ff09eecd54c61196b9b0cef2a0fff90b168b63b29769a350"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/ccd.c"
+            line :int 26
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained fixture uses these exact two boxes and support mappings."
+            sha256 :[]char "2e361285f66679d10d53d125a44f1821bd7b5bba4f91b092b7e2eb19385afa50"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/ccd.c"
+            line :int 38
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The retained native test's deterministic disjointness oracle is zero."
+            sha256 :[]char "2e361285f66679d10d53d125a44f1821bd7b5bba4f91b092b7e2eb19385afa50"
+        upstream000:
+            url :[]char "https://github.com/danfis/libccd"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/danfis/libccd/tar.gz/7931e764a19ef6b21b443376c699bbc9c6d4fba8"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libccd/src/ccd.c"
+            line :int 91
+            kind :[]char "c_source"
+            symbol :[]char "ccdGJKIntersect"
+            sha256 :[]char "92a55f1f807082f144f9b5b2f45ee8797a1d2b40ce75aa5a082714dd798b6780"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-91"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=ru#line-91"

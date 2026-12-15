@@ -1,0 +1,3 @@
+int:
+    observed := net\ssh\libssh2\session_banner_set(session banner)
+    matches := observed = expected

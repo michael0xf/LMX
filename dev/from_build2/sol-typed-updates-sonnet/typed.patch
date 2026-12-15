@@ -1,0 +1,36 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -2774,8 +2774,7 @@
+                 if: c.lmx_type_base(leaf_value\type) = c.LMX_TYPE_LMX
+                     return: lmx_graph_result_int(g, @ leaf_value, out)
+                 return: 4
+-            \out := leaf_value\number
+-            return: 0
++            return: lmx_graph_result_int(g, @ leaf_value, out)
+         if: c.lmx_graph_kind(g, (cast: (@) row\cell)) = 4
+             return: lmx_graph_number_from_group(g, (cast: (c.Lmx@) row\cell), out)
+         if: lmx_graph_scalar_pool(g, (cast: (@) row\cell)) != 0 || lmx_graph_own_kind(g, (cast: (@) row\cell)) != 1
+@@ -2796,8 +2795,7 @@
+             if: c.lmx_type_base(leaf_value\type) = c.LMX_TYPE_LMX
+                 return: lmx_graph_result_int(g, @ leaf_value, out)
+             return: 4
+-        \out := leaf_value\number
+-        return: 0
++        return: lmx_graph_result_int(g, @ leaf_value, out)
+     if: c.lmx_graph_kind(g, value) = 4
+         return: lmx_graph_number_from_group(g, (cast: (c.Lmx@) value), out)
+     return: c.lmx_graph_value_int(g, value, out)
+@@ -3955,8 +3953,12 @@
+         return: 5
+     if: suffix != 0 && out != 0 && c.lmx_walk_scalar_snapshot(g\arena, @ old) != c.LMX_WALK_OK
+         return: 4
++    # The step of `++`/`--` is a literal one of no type of its own: it takes the promoted type of the old value
++    # (int, unsigned, unsigned long, size_t), where a typed int one is a conversion refusal for all but int.
+     if: rhs = 0
+-        status := c.lmx_expr_make_int(1, @ supplied)
++        if: c.lmx_walk_value_lit(@ supplied, 1, 0, 0) != c.LMX_WALK_OK
++            status := 4
++        ---
+     else:
+         status := lmx_graph_eval_record(g, scope, rhs, @ supplied)
+     ---

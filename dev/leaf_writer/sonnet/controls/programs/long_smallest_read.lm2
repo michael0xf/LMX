@@ -1,0 +1,10 @@
+# long_smallest_read: a path reads the smallest value (long).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    long: x -2147483648L
+)
+int: a 41
+if: S\x = -2147483648L
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

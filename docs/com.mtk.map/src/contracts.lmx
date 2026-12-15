@@ -1,0 +1,164 @@
+# DRAFT — LMX source, not an executed production library.
+# Load contracts, collections, storage, cursor before upper-level modules.
+# All document mutations run on one ordinary Message owner lane. Mutable
+# references never authorize another OS thread to walk the live tree.
+
+MapThrows:
+    MapFailure
+
+const: MapNil :@ (independent(immutable((absent :int 1))))
+
+# Each call owns its value formal. Returning its address retains that local
+# record by the ordinary return/lifetime rule; no record operator is needed.
+MapIntegerRecord:
+    value :int
+    return: @int
+    make:
+        return: @value
+
+MapScopeModel:
+    nextId :int 1
+    limit :int 2147483647
+    root :@ MapNil
+    documents :@ MapNil
+
+MapDocumentModel:
+    id :int 0
+    p0Source :int 0
+    scope :@ MapNil
+    root :@ MapNil
+    first :@ MapNil
+    last :@ MapNil
+    count :int 0
+    pageCapacity :int 32
+    revision :int 0
+    txDepth :int 0
+    txOrigin :int 1
+    txBeforeRevision :int 0
+    txBeforeLength :int 0
+    pending :@ MapNil
+    events :@ MapNil
+    tags :@ MapNil
+    keys :@ MapNil
+    keyIndex :@ MapNil
+    properties :@ MapNil
+    factory :@ MapNil
+    entries :@ MapNil
+
+# kind 0 = branch, 1 = leaf. Children may have different depths/capacities.
+# parent = MapNil marks the physical root; leaf prev/next only connect one bunch.
+MapNodeModel:
+    id :int 0
+    kind :int 0
+    capacity :int 32
+    index :int 0
+    document :@ MapNil
+    parent :@ MapNil
+    slots :@ MapNil
+    anchors :@ MapNil
+    prev :@ MapNil
+    next :@ MapNil
+
+MapCellModel:
+    id :int 0
+    index :int 0
+    leaf :@ MapNil
+    value :@ MapNil
+
+# A stable zero-width anchor. The cursor is not a UI-only caret.
+# position is a derived coordinate, never the identity; bias 0=left, 1=right.
+# parserNode/tag/attributes are ordinary graph links, not a hidden parser cache.
+MapCursorModel:
+    id :int 0
+    document :@ MapNil
+    leaf :@ MapNil
+    slot :int 0
+    bias :int 1
+    released :int 0
+    registered :int 0
+    scope :@ MapNil
+    parserNode :@ MapNil
+    tag :@ MapNil
+    attributes :@ MapNil
+
+MapLocationModel:
+    leaf :@ MapNil
+    slot :int 0
+
+MapBunchModel:
+    document :@ MapNil
+    member :@ MapNil
+
+# Every edit's coordinates refer to the source immediately before that edit.
+# Events preserve this order. Do not combine min/max from different coordinate
+# systems. kind 1=splice, 2=semantic metadata, 3=topology.
+MapEditModel:
+    sequence :int 0
+    kind :int 1
+    begin :int 0
+    oldEnd :int 0
+    newEnd :int 0
+    itemId :int 0
+    removed :@ MapNil
+    inserted :@ MapNil
+
+# origin 1=user/source, 2=parser-derived annotation, 3=semantic attribute.
+# Origin 2 is bookkeeping-only: no source revision/event and no source edits.
+# edits, removed and inserted sequences are fresh snapshots of references;
+# payload references retain their actual ownership, not fictional deep copying.
+# Queue entries remain until acknowledge(revision) after downstream acceptance.
+MapChangeModel:
+    documentId :int 0
+    beforeRevision :int 0
+    revision :int 0
+    origin :int 1
+    oldLength :int 0
+    newLength :int 0
+    hasSingleRange :int 0
+    kind :int 0
+    begin :int 0
+    oldEnd :int 0
+    newEnd :int 0
+    edits :@ MapNil
+
+MapTableModel:
+    keyEquals :@ MapNil
+    keys :@ MapNil
+    values :@ MapNil
+    values2 :@ MapNil
+
+MapIteratorModel:
+    values :@ MapNil
+    begin :int 0
+    end :int 0
+    position :int 0
+    direction :int 1
+
+# units are unsigned bytes. utf16=1 preserves the Java legacy 0,hi,lo
+# escaped-code-unit format; it is NOT standard UTF-16. utf16=0 is UTF-8.
+# This model does not expose a host Java byte[] or StringBuffer.
+MapBytesModel:
+    units :@ MapNil
+    begin :int 0
+    count :int 0
+    utf16 :int 0
+
+# A child document is a bounded view of the original source, not a copied text.
+# head/tail remain ordinary parent cursors; ID is independent of current offset.
+MapSpanModel:
+    id :int 0
+    document :@ MapNil
+    head :@ MapNil
+    tail :@ MapNil
+    createdRevision :int 0
+    parsedRevision :int -1
+    p0Root :@ MapNil
+    checkpoints :@ MapNil
+    ownerBinding :@ MapNil
+    anchor :@ MapNil
+
+# Generic live collection membership is explicit, without Java instanceof.
+MapLiveEntryModel:
+    vector :@ MapNil
+    value :@ MapNil
+    index :int -1

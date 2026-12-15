@@ -1,0 +1,6 @@
+arr :[]int [1 2 3]
+savedType :lmx type(arr)
+@:
+    instanceFields := sys.descriptor(arr)
+    typeInfo := sys.descriptor(savedType)
+    sameTypeInfo := sys.descriptor(type(arr))

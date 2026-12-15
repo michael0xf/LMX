@@ -1,0 +1,10 @@
+# G1_length_refused: two unspecified axes admit [2][3] by type, but a is empty and the assignment resizes nothing: refused by length
+# Form: [][]int: a
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    int: seen 0
+    run:
+        [2][3]int: m [[1 2 3] [4 5 6]]
+        [][]int: a
+        a := m
+        data\seen := 1

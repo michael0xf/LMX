@@ -1,0 +1,1259 @@
+{
+  "status": "NATIVE_ADMISSION_MIGRATION_PASS",
+  "entries": [
+    {
+      "id": "capi_b0bb096e16acb95b",
+      "symbol": "liquid_vectorcf_init",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_liquid_vectorcf_init_b0bb096e16acb95b"
+    },
+    {
+      "id": "capi_0e38ab058af05a89",
+      "symbol": "liquid_vectorcf_pnorm",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_liquid_vectorcf_pnorm_0e38ab058af05a89"
+    },
+    {
+      "id": "capi_4a4efd7a166ac5e4",
+      "symbol": "liquid_vectorcf_sumsq",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_liquid_vectorcf_sumsq_4a4efd7a166ac5e4"
+    },
+    {
+      "id": "capi_a8644c103975aab8",
+      "symbol": "liquid_vectorf_init",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_liquid_vectorf_init_a8644c103975aab8"
+    },
+    {
+      "id": "capi_7ef07890663f7be8",
+      "symbol": "liquid_vectorf_pnorm",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_liquid_vectorf_pnorm_7ef07890663f7be8"
+    },
+    {
+      "id": "capi_97972fa471d7d59d",
+      "symbol": "liquid_vectorf_sumsq",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_liquid_vectorf_sumsq_97972fa471d7d59d"
+    },
+    {
+      "id": "capi_77bf02802b8b9abe",
+      "symbol": "modem_copy",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_modem_copy_77bf02802b8b9abe"
+    },
+    {
+      "id": "capi_809342120ac699ce",
+      "symbol": "poly_findroots_bairstow",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_poly_findroots_bairstow_809342120ac699ce"
+    },
+    {
+      "id": "capi_171fdad98ae31e9c",
+      "symbol": "poly_findroots_durandkerner",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_poly_findroots_durandkerner_171fdad98ae31e9c"
+    },
+    {
+      "id": "capi_9dc111f7a461d871",
+      "symbol": "polyc_findroots_bairstow",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_polyc_findroots_bairstow_9dc111f7a461d871"
+    },
+    {
+      "id": "capi_0f32d2228a61ca86",
+      "symbol": "polyc_findroots_durandkerner",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_polyc_findroots_durandkerner_0f32d2228a61ca86"
+    },
+    {
+      "id": "capi_117a5fcd194c62d6",
+      "symbol": "polycf_findroots_bairstow",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_polycf_findroots_bairstow_117a5fcd194c62d6"
+    },
+    {
+      "id": "capi_c58b131823cdf0ca",
+      "symbol": "polycf_findroots_durandkerner",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_polycf_findroots_durandkerner_c58b131823cdf0ca"
+    },
+    {
+      "id": "capi_1fa607c128c66e8e",
+      "symbol": "polyf_findroots_bairstow",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_polyf_findroots_bairstow_1fa607c128c66e8e"
+    },
+    {
+      "id": "capi_7f4dcfac3dc36578",
+      "symbol": "polyf_findroots_durandkerner",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_polyf_findroots_durandkerner_7f4dcfac3dc36578"
+    },
+    {
+      "id": "capi_d91f8fe106895be7",
+      "symbol": "resamp_cccf_get_scale",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_resamp_cccf_get_scale_d91f8fe106895be7"
+    },
+    {
+      "id": "capi_0d6381a2b45ac2f5",
+      "symbol": "resamp_cccf_set_scale",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_resamp_cccf_set_scale_0d6381a2b45ac2f5"
+    },
+    {
+      "id": "capi_56529b48446f92e8",
+      "symbol": "resamp_crcf_get_scale",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_resamp_crcf_get_scale_56529b48446f92e8"
+    },
+    {
+      "id": "capi_6d84e3a845a89c85",
+      "symbol": "resamp_crcf_set_scale",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_resamp_crcf_set_scale_6d84e3a845a89c85"
+    },
+    {
+      "id": "capi_f4078595de5d3916",
+      "symbol": "resamp_rrrf_get_scale",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_resamp_rrrf_get_scale_f4078595de5d3916"
+    },
+    {
+      "id": "capi_4b9cc68419a514f8",
+      "symbol": "resamp_rrrf_set_scale",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_resamp_rrrf_set_scale_4b9cc68419a514f8"
+    },
+    {
+      "id": "capi_013eedb0f79a86bb",
+      "symbol": "symtrack_rrrf_adjust_frequency",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_adjust_frequency_013eedb0f79a86bb"
+    },
+    {
+      "id": "capi_2c540e890fb3a738",
+      "symbol": "symtrack_rrrf_adjust_phase",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_adjust_phase_2c540e890fb3a738"
+    },
+    {
+      "id": "capi_b1b5ec780ece677c",
+      "symbol": "symtrack_rrrf_create",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_create_b1b5ec780ece677c"
+    },
+    {
+      "id": "capi_f190add9301b3fa2",
+      "symbol": "symtrack_rrrf_create_default",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_create_default_f190add9301b3fa2"
+    },
+    {
+      "id": "capi_03c689bd644b2f4e",
+      "symbol": "symtrack_rrrf_destroy",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_destroy_03c689bd644b2f4e"
+    },
+    {
+      "id": "capi_f228807633edba96",
+      "symbol": "symtrack_rrrf_execute",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_execute_f228807633edba96"
+    },
+    {
+      "id": "capi_32d68101cf100a11",
+      "symbol": "symtrack_rrrf_execute_block",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_execute_block_32d68101cf100a11"
+    },
+    {
+      "id": "capi_dfa33606af8d558f",
+      "symbol": "symtrack_rrrf_get_bandwidth",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_get_bandwidth_dfa33606af8d558f"
+    },
+    {
+      "id": "capi_eec915961345aa5c",
+      "symbol": "symtrack_rrrf_get_beta",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_get_beta_eec915961345aa5c"
+    },
+    {
+      "id": "capi_c035ff596806c80f",
+      "symbol": "symtrack_rrrf_get_ftype",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_get_ftype_c035ff596806c80f"
+    },
+    {
+      "id": "capi_0aaf2048b5696631",
+      "symbol": "symtrack_rrrf_get_k",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_get_k_0aaf2048b5696631"
+    },
+    {
+      "id": "capi_645f6a76d355f107",
+      "symbol": "symtrack_rrrf_get_m",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_get_m_645f6a76d355f107"
+    },
+    {
+      "id": "capi_460c4778e9c95902",
+      "symbol": "symtrack_rrrf_get_modscheme",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_get_modscheme_460c4778e9c95902"
+    },
+    {
+      "id": "capi_e889bd8411cbb7a0",
+      "symbol": "symtrack_rrrf_print",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_print_e889bd8411cbb7a0"
+    },
+    {
+      "id": "capi_f3baf8bfc919497e",
+      "symbol": "symtrack_rrrf_reset",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_reset_f3baf8bfc919497e"
+    },
+    {
+      "id": "capi_4744ad802839fb0b",
+      "symbol": "symtrack_rrrf_set_bandwidth",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_set_bandwidth_4744ad802839fb0b"
+    },
+    {
+      "id": "capi_5f9fe4faab3eb300",
+      "symbol": "symtrack_rrrf_set_eq_cm",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_set_eq_cm_5f9fe4faab3eb300"
+    },
+    {
+      "id": "capi_04187354ecb3ee8a",
+      "symbol": "symtrack_rrrf_set_eq_dd",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_set_eq_dd_04187354ecb3ee8a"
+    },
+    {
+      "id": "capi_3d53b22cc449aad5",
+      "symbol": "symtrack_rrrf_set_eq_off",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_set_eq_off_3d53b22cc449aad5"
+    },
+    {
+      "id": "capi_2bf56faadc73a478",
+      "symbol": "symtrack_rrrf_set_modscheme",
+      "component": "acoustic:liquid_dsp",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_symtrack_rrrf_set_modscheme_2bf56faadc73a478"
+    },
+    {
+      "id": "capi_92bd1a36c7925ba7",
+      "symbol": "quiet_encoder_set_emit_blocking",
+      "component": "acoustic:quiet",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_quiet_encoder_set_emit_blocking_92bd1a36c7925ba7"
+    },
+    {
+      "id": "capi_f012e4e3e11e5ee1",
+      "symbol": "quiet_encoder_set_emit_nonblocking",
+      "component": "acoustic:quiet",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_quiet_encoder_set_emit_nonblocking_f012e4e3e11e5ee1"
+    },
+    {
+      "id": "capi_891e9f66a39807ee",
+      "symbol": "SzArEx_GetFolderFullPackSize",
+      "component": "archives:lzma_sdk",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_SzArEx_GetFolderFullPackSize_891e9f66a39807ee"
+    },
+    {
+      "id": "capi_402528a16b0f02bc",
+      "symbol": "SzArEx_GetFolderStreamPos",
+      "component": "archives:lzma_sdk",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_SzArEx_GetFolderStreamPos_402528a16b0f02bc"
+    },
+    {
+      "id": "capi_d610d69a996555e0",
+      "symbol": "denoise",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_denoise_d610d69a996555e0"
+    },
+    {
+      "id": "capi_9642732f986c3705",
+      "symbol": "denoise_free",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_denoise_free_9642732f986c3705"
+    },
+    {
+      "id": "capi_db1209f59b05c66c",
+      "symbol": "denoise_init",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_denoise_init_db1209f59b05c66c"
+    },
+    {
+      "id": "capi_0c1d0e18a62c03e8",
+      "symbol": "getDWTRecCoeff",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_getDWTRecCoeff_0c1d0e18a62c03e8"
+    },
+    {
+      "id": "capi_953e0b2b1aed8f89",
+      "symbol": "mad",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_mad_953e0b2b1aed8f89"
+    },
+    {
+      "id": "capi_b0e045fa22c4dbad",
+      "symbol": "modwtshrink",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_modwtshrink_b0e045fa22c4dbad"
+    },
+    {
+      "id": "capi_48c76368f5cc260a",
+      "symbol": "setDenoiseMethod",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_setDenoiseMethod_48c76368f5cc260a"
+    },
+    {
+      "id": "capi_91b5dfa30ee38f07",
+      "symbol": "setDenoiseParameters",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_setDenoiseParameters_91b5dfa30ee38f07"
+    },
+    {
+      "id": "capi_4c3dca67b4a11b16",
+      "symbol": "setDenoiseWTExtension",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_setDenoiseWTExtension_4c3dca67b4a11b16"
+    },
+    {
+      "id": "capi_4590f3bda001078f",
+      "symbol": "setDenoiseWTMethod",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_setDenoiseWTMethod_4590f3bda001078f"
+    },
+    {
+      "id": "capi_b628ba5f93808aad",
+      "symbol": "sureshrink",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_sureshrink_b628ba5f93808aad"
+    },
+    {
+      "id": "capi_70adcb569b4fe9bf",
+      "symbol": "visushrink",
+      "component": "base:wavelib",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_visushrink_70adcb569b4fe9bf"
+    },
+    {
+      "id": "capi_5afbbd2e0744d75a",
+      "symbol": "tml_free",
+      "component": "media:TinySoundFont",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf"
+        ]
+      },
+      "after": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "status": "TYPED_ADAPTER_DRAFT_NOT_RUN",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_tml_free_5afbbd2e0744d75a"
+    },
+    {
+      "id": "capi_4ad8a8d6d2152512",
+      "symbol": "tml_get_info",
+      "component": "media:TinySoundFont",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf"
+        ]
+      },
+      "after": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "status": "TYPED_ADAPTER_DRAFT_NOT_RUN",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_tml_get_info_4ad8a8d6d2152512"
+    },
+    {
+      "id": "capi_7a84557756d9192b",
+      "symbol": "tml_get_tempo_value",
+      "component": "media:TinySoundFont",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf"
+        ]
+      },
+      "after": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "status": "TYPED_ADAPTER_DRAFT_NOT_RUN",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_tml_get_tempo_value_7a84557756d9192b"
+    },
+    {
+      "id": "capi_ddc63b9a40b06947",
+      "symbol": "tml_load",
+      "component": "media:TinySoundFont",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf"
+        ]
+      },
+      "after": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "status": "TYPED_ADAPTER_DRAFT_NOT_RUN",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_tml_load_ddc63b9a40b06947"
+    },
+    {
+      "id": "capi_c493c7a42dd2b68f",
+      "symbol": "tml_load_filename",
+      "component": "media:TinySoundFont",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf"
+        ]
+      },
+      "after": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "status": "TYPED_ADAPTER_DRAFT_NOT_RUN",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_tml_load_filename_c493c7a42dd2b68f"
+    },
+    {
+      "id": "capi_8f224458342e90f4",
+      "symbol": "tml_load_memory",
+      "component": "media:TinySoundFont",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf"
+        ]
+      },
+      "after": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "status": "TYPED_ADAPTER_DRAFT_NOT_RUN",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_tml_load_memory_8f224458342e90f4"
+    },
+    {
+      "id": "capi_89daeabab65789da",
+      "symbol": "tml_load_tsf_stream",
+      "component": "media:TinySoundFont",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf"
+        ]
+      },
+      "after": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "status": "TYPED_ADAPTER_DRAFT_NOT_RUN",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_tml_load_tsf_stream_89daeabab65789da"
+    },
+    {
+      "id": "capi_ddccbd493f1616c9",
+      "symbol": "dom_html_opt_group_element_get_form",
+      "component": "netsurf_extra:libdom",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_dom_html_opt_group_element_get_form_ddccbd493f1616c9"
+    },
+    {
+      "id": "capi_700b76a322c16251",
+      "symbol": "avgpooling_build",
+      "component": "nnom:nnom",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_avgpooling_build_700b76a322c16251"
+    },
+    {
+      "id": "capi_f75e4129521a3dce",
+      "symbol": "output_build",
+      "component": "nnom:nnom",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_output_build_f75e4129521a3dce"
+    },
+    {
+      "id": "capi_c71e432e90c94d8a",
+      "symbol": "reshape_free",
+      "component": "nnom:nnom",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_reshape_free_c71e432e90c94d8a"
+    },
+    {
+      "id": "capi_9a4e5a4e9ba3f22d",
+      "symbol": "nc_filter_path_query",
+      "component": "scientific_formats:netcdf",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_scientific_resource_bridge"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_nc_filter_path_query_9a4e5a4e9ba3f22d"
+    },
+    {
+      "id": "capi_ecfbcbfadedf9650",
+      "symbol": "ncaux_copy_data",
+      "component": "scientific_formats:netcdf",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_scientific_resource_bridge"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_ncaux_copy_data_ecfbcbfadedf9650"
+    },
+    {
+      "id": "capi_fddf07b7e34051e8",
+      "symbol": "ncaux_copy_data_all",
+      "component": "scientific_formats:netcdf",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_scientific_resource_bridge"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_ncaux_copy_data_all_fddf07b7e34051e8"
+    },
+    {
+      "id": "capi_2ba5b3b835203e44",
+      "symbol": "ic_completion_input",
+      "component": "text_hash_extra:isocline",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_ic_completion_input_2ba5b3b835203e44"
+    },
+    {
+      "id": "capi_657f2b3320c8eced",
+      "symbol": "ic_init_custom_alloc",
+      "component": "text_hash_extra:isocline",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_ic_init_custom_alloc_657f2b3320c8eced"
+    },
+    {
+      "id": "capi_54e0658770c43c1e",
+      "symbol": "utf8coll",
+      "component": "text_paths:utf8",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_utf8coll_54e0658770c43c1e"
+    },
+    {
+      "id": "capi_dc43988428ce0c5f",
+      "symbol": "utf8fry",
+      "component": "text_paths:utf8",
+      "before": {
+        "availability": "declared_source_profile_not_link_checked",
+        "ffi_disposition": "typed_L2_shim_then_L3_wrapper"
+      },
+      "after": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "status": "UNAVAILABLE_IN_SELECTED_PROFILE",
+      "parameter_and_result_abi": "UNCHANGED",
+      "native_gate": "c.lmx_bridge_utf8fry_dc43988428ce0c5f"
+    }
+  ],
+  "declarations_and_ids": "PRESERVED",
+  "lmx_runtime": "NOT_RUN",
+  "scope": "Reviewed availability/routing facts; this tool is not a linker or ABI/runtime acceptance test.",
+  "findings_sha256": "3c4e4d918894fe2dbabc18556b8c45a73c0c67ad1d4ccbf97f25d4c339552556",
+  "before_fields_scope": "Values before this audit, consolidated from the first successful application for each entry; subsequent identical applications preserve the intended result."
+}

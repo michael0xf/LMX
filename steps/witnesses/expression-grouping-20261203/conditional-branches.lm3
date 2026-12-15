@@ -1,0 +1,47 @@
+Observed:
+    int: condition 0
+    int: left 0
+    int: right 0
+    int: value 0
+
+fn: test () int
+    Observed\condition := Observed\condition + 1
+    return: 0
+end: test
+
+fn: yes () int
+    Observed\left := Observed\left + 1
+    return: 7
+end: yes
+
+fn: no () int
+    Observed\right := Observed\right + 1
+    return: 8
+end: no
+
+Object:
+    int: marker 17
+end: Object
+
+fn: touch (@: target) int
+    target\marker := 19
+    return: target\marker
+end: touch
+
+Trial:
+    false:
+        Observed\value := test() ? yes() : no()
+    true:
+        Observed\value := (test() = 0) ? yes() : no()
+    explicit:
+        Observed\value := `?:`(test(); yes(); no())
+    right:
+        Observed\value := 1 ? 0 : 1 ? yes() : no()
+    right_selected:
+        Observed\value := 0 ? 0 : 1 ? yes() : no()
+    nested:
+        Observed\value := 1 ? (test() ? yes() : no()) : yes()
+    precedence:
+        Observed\value := 1 || 0 ? 0 : no()
+    retained_address:
+        Observed\value := touch(1 ? @Object : @Observed)

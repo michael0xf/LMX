@@ -1,0 +1,65 @@
+--- a/src/l2src/l2_graph_tool.lm2
++++ b/src/l2src/l2_graph_tool.lm2
+@@ -90,6 +90,41 @@
+     return
+ end: lm_graph_emit_separator
+ 
++# The numbers a described dense Array holds, written into the Array the generated code has just made (local l2_arr<id>):
++# each element's own C literal (lmx_graph_scalar_typed_text), read back and stored by the writer of a leaf, which takes the
++# element's row from the Array's pool -- no bytes are copied. An element that is not a present value of a leaf row -- a
++# Structure, an address, absence -- is left as the constructor made it. 0; 1 for a number without a literal or no memory.
++fn: lm_graph_emit_dense_numbers (c.LmxGraph@: g; c.FILE@: f; c.LmxArray@: dense; size_t: count; size_t: id) int
++    c.LmxGraphEmitScratch: name_storage
++    char@: spelled (cast: (char@) name_storage\returned)
++    c.Lmx@: row 0
++    @: element 0
++    char@: source_word 0
++    size_t: size 0U
++    size_t: j 0U
++    int: declared 0
++    while: j < count
++        element := c.lmx_array_cell_in((cast: (c.LmxArena@) g\arena), dense, j)
++        if: element = 0
++            return: 1
++        if: c.lmx_graph_kind(g, element) != 4 && c.lmx_graph_leaf_read(g, element, @ row, @ size) = 0 && c.lmx_graph_leaf_kind(row) = 1 && c.lmx_graph_leaf_absent(row) = 0
++            if: c.lmx_graph_scalar_typed_text(g, element, @ source_word, spelled, 64U) != 0
++                return: 1
++            if: declared = 0
++                c.fprintf(f, "        LmxScalarLiteral: l2_elit%zu\n        @: LmxScalarLiteral l2_elitp%zu @ l2_elit%zu\n", id, id, id)
++                declared := 1
++            ---
++            c.fputs("        if: lmx_graph_literal_read(", f)
++            lm_graph_emit_quoted(f, spelled)
++            c.fprintf(f, ", %zuU, @ l2_elit%zu) != 0\n            return: 1\n", (cast: (size_t) c.strlen(spelled)), id)
++            c.fprintf(f, "        if: lmx_graph_leaf_store_literal(l2_g, lmx_array_cell_in(arena, l2_arr%zu, %zuU), @ l2_elit%zu) != 0\n            return: 1\n", id, j, id)
++            c.fprintf(f, "        c.free((cast: (@: void) l2_elitp%zu\text))\n", id)
++        ---
++        j := j + 1U
++    ---
++    return: 0
++end: lm_graph_emit_dense_numbers
++
+ # One temporary source-address map covers the emitted graph, primitives and uninitialized referents. Each live
+ # address is allocated once; subsequent edges use that generated local. The map is destroyed by this translation.
+ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map; size_t@: next; size_t@: out) int
+@@ -138,13 +173,19 @@
+             ---
+             if: c.lmx_range_type_of(g\arena, value) = c.LMX_TYPE_ARRAY_OF_DENSE
+                 # The instance of a described element (an Array of double, of an address, of a model): the generated code builds it by the same
+-                # constructor, over the TypeRef and the length; the elements are written by the program, as for an Array declared without a value.
++                # constructor, over the TypeRef and the length. The numbers it holds -- a literal the builder wrote -- are written again
++                # (lm_graph_emit_dense_numbers); other elements are the constructor's.
+                 c.LmxArray@: dense (cast: (c.LmxArray@) value)
+                 c.VoidArray@: dense_payload @ dense\array
+                 if: lm_graph_declared_matches(g, type_ref, dense_payload\size) != 0
+                     status := lm_graph_emit_declared(f, id, target)
+                 else:
+                     c.fprintf(f, "        @: LmxArray l2_arr%zu 0\n        if: lmx_array_new_typed(arena, 0, (cast: (@: Lmx) l2_gv%zu), %zuU, 0, @ l2_arr%zu) != 0\n            return: 1\n        ---\n        l2_gv%zu: (cast: (@: void) l2_arr%zu)\n", id, target, (cast: (size_t) dense_payload\size), id, id, id)
++                ---
++                if: status = 0
++                    status := lm_graph_emit_dense_numbers(g, f, dense, dense_payload\size, id)
++                if: status != 0
++                    return: 1
+                 ---
+                 if: dense\parent != 0
+                     status := lm_graph_emit_node(g, f, (cast: (@) dense\parent), map, next, @ target)

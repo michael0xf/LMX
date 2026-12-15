@@ -1,0 +1,3 @@
+item: {color: red} value
+item: value {color: red}
+{color: red}    item: value

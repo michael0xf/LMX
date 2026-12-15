@@ -1,0 +1,331 @@
+C99Native_graphics_olive:
+    component :[]char "graphics:olive"
+    Types:
+        lmx_graphics_olive_readonly_char_e0838c7647:
+            source :[]char "const char *"
+            role :[]char "parameter"
+    Entries:
+        capi_c8ba4b084c05d9cb:
+            symbol :[]char "olivec_barycentric"
+            header :[]char "olive.c"
+            signature :[]char "static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int xp , int yp , int * u1 , int * u2 , int * det )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 427
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_b8fc14b5872f4673:
+            symbol :[]char "olivec_blend_color"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 418
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_4d08bfbc3e4edc02:
+            symbol :[]char "olivec_canvas"
+            header :[]char "olive.c"
+            signature :[]char "static inline Olivec_Canvas olivec_canvas ( uint32_t * pixels , size_t width , size_t height , size_t stride )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "Olivec_Canvas"
+            line :size_t 415
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_34da2eadac15f32b:
+            symbol :[]char "olivec_circle"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_circle ( Olivec_Canvas oc , int cx , int cy , int r , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 422
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_5066820c9d23df8b:
+            symbol :[]char "olivec_ellipse"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx , int ry , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 423
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_df883c9ef71b0a37:
+            symbol :[]char "olivec_fill"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 419
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_e48062f17698344a:
+            symbol :[]char "olivec_frame"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int h , size_t thiccness , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 421
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_72a92ba9e6bc5650:
+            symbol :[]char "olivec_in_bounds"
+            header :[]char "olive.c"
+            signature :[]char "static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 417
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_f122704adca9e1c9:
+            symbol :[]char "olivec_line"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 425
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_40b10d4f82dc2b17:
+            symbol :[]char "olivec_normalize_rect"
+            header :[]char "olive.c"
+            signature :[]char "static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_t canvas_width , size_t canvas_height , Olivec_Normalized_Rect * nr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 461
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_c48b262c45308fc4:
+            symbol :[]char "olivec_normalize_triangle"
+            header :[]char "olive.c"
+            signature :[]char "static inline bool olivec_normalize_triangle ( size_t width , size_t height , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int * lx , int * hx , int * ly , int * hy )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 426
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_4722bec7f1f36495:
+            symbol :[]char "olivec_pixel_bilinear"
+            header :[]char "olive.c"
+            signature :[]char "static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , int ny , int w , int h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 437
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_259a65bacebe7e97:
+            symbol :[]char "olivec_rect"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int h , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 420
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_53acd31effbfe88a:
+            symbol :[]char "olivec_sprite_blend"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 434
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_1a8016188a31f69b:
+            symbol :[]char "olivec_sprite_copy"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 435
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_d78e2fb7afe62b67:
+            symbol :[]char "olivec_sprite_copy_bilinear"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 436
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_7b79d42358deb4c8:
+            symbol :[]char "olivec_subcanvas"
+            header :[]char "olive.c"
+            signature :[]char "static inline Olivec_Canvas olivec_subcanvas ( Olivec_Canvas oc , int x , int y , int w , int h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "Olivec_Canvas"
+            line :size_t 416
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_91dd8ebf683f2dd3:
+            symbol :[]char "olivec_text"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , int y , Olivec_Font font , size_t size , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 433
+            Aliases:
+                item0 :[]char "lmx_graphics_olive_readonly_char_e0838c7647"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_ef98a55772782ac9:
+            symbol :[]char "olivec_triangle"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 428
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_67b1a70f34528390:
+            symbol :[]char "olivec_triangle3c"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t c1 , uint32_t c2 , uint32_t c3 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 429
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_a3daab9f275e26b5:
+            symbol :[]char "olivec_triangle3uv"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 431
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_1cf1fd9093b0bd61:
+            symbol :[]char "olivec_triangle3uv_bilinear"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 432
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"
+        capi_e6b34a0c406fae41:
+            symbol :[]char "olivec_triangle3z"
+            header :[]char "olive.c"
+            signature :[]char "static inline void olivec_triangle3z ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float z1 , float z2 , float z3 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/olive/olive.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 430
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::olive"

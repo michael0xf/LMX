@@ -1,0 +1,7 @@
+# A signature that no head asks for, over a name used as a plain head: is the :: record executed at all?
+Observed:
+    int: seen 0
+end: Observed
+S :: 5
+Main:
+    Observed\seen := 1

@@ -1,0 +1,5 @@
+SiderealAngle:
+    return: double
+    run:
+        julianDate :double 2451545.0
+        return: orbit\sgp4\gstime(julianDate)

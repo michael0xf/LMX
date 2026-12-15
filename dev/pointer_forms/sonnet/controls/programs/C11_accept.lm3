@@ -1,0 +1,8 @@
+# C11_accept: the declaration is accepted
+# Form: []@@int: chains
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    run:
+        []@@int: chains
+        data\seen := 42

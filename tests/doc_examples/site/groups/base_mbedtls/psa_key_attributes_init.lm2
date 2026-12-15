@@ -1,0 +1,4 @@
+ReadPsaKeyAttributesInit:
+    return: crypto\mbedtls\psa_key_attributes_t
+    run:
+        return: crypto\mbedtls\psa_key_attributes_init()

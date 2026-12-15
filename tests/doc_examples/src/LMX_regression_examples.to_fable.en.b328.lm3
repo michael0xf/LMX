@@ -1,0 +1,25 @@
+Panel:
+    width :int 0
+    height :int 0
+    return: int
+    area:
+        return: width * height
+    builder:
+        value :int
+        return: Panel
+        set_width:
+            Panel\width := value
+        set_height:
+            Panel\height := value
+        finish:
+            return: (merge(@Panel, ()))
+    ---
+    demo:
+        builder\set_width(2)
+        builder\set_height(7)
+        first :@ builder\finish()
+        builder\set_width(5)
+        builder\set_height(3)
+        second :@ builder\finish()
+        builder\set_width(99)
+        return: first\area() + second\area()

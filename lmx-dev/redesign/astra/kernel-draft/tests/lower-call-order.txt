@@ -1,0 +1,21 @@
+Counter:
+    calls :int
+    return: int
+    next:
+        calls := calls + 1
+        return: calls
+    read:
+        return: calls
+    run:
+        value :int Target\run(y := Counter\next(), x := Counter\next())
+        if: value != 21
+            return: 1
+        if: Counter\read() != 2
+            return: 2
+        return: 0
+Target:
+    x :int
+    y :int
+    return: int
+    run:
+        return: x * 10 + y

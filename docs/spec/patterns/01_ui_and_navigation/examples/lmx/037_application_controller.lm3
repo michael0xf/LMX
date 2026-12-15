@@ -1,0 +1,11 @@
+Navigation:
+    screen :int 1
+    valid :int
+    return: int
+    submit:
+        if: \screen = 1 && valid != 0
+            \screen := 2
+        return: \screen
+    demo:
+        \screen := 1
+        return: submit(valid := 1)

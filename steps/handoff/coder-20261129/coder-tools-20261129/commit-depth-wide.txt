@@ -1,0 +1,14 @@
+[coder] Record the wide checks of the depth-removal set that ran after its publication
+
+The set coder-depth02 (commit deeb02c06) was checked from 04:54 to 06:00 on
+2026-11-28: the full list, the kernel self-tests, the graph fixture set and the
+self-build bootstrap quick. The record goes into the witness of the slice and into
+the paragraph of steps/current.md.
+
+- Full list: SUITE 237 rows, 48 failures -- the same 48 rows as the set coder-g1c01.
+- Kernel self-tests: SUITE 17 rows, 0 failures.
+- Graph fixture set: 665 verdicts, equal 665, changed 0.
+- bootstrap quick on the pure stage: 0 failures; G1 = G2 (SAME x5, EXE-SAME x3,
+  consumed inputs 363 = 363).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

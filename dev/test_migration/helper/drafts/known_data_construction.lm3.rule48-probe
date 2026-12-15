@@ -1,0 +1,32 @@
+# Known reference construction is distinct from CODE execution and pure preflight.
+# ПРОБА (частичная, правило 48): первая секция «functions» — [0]pick/[1]pick по индексам; не полный перенос.
+@: Observed (
+    int: kd_functions_first 0
+    int: kd_functions_second 0
+)
+@: KdA (
+    int: x
+    return: int
+    kd_functions_a(
+        return: x + 1
+    )
+)
+@: KdB (
+    int: x
+    return: int
+    kd_functions_b(
+        return: x + 2
+    )
+)
+@: main_case (
+    @: kd_functions_Calls (
+        @: pick KdA\kd_functions_a
+        @: pick KdB\kd_functions_b
+    )
+    main:
+        int: k 0
+        Observed\kd_functions_first := kd_functions_Calls\[0]pick(10)
+        Observed\kd_functions_second := kd_functions_Calls\[1]pick(10)
+    end: main
+)
+main_case\main()

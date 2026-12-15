@@ -1,0 +1,7 @@
+SimplifyPath:
+    const: path :@char
+    buffer :@char
+    return: size_t
+    run:
+        capacity :size_t 8
+        return: os\path\cwalk\cwk_path_normalize(path buffer capacity)

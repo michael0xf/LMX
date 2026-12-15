@@ -1,0 +1,10 @@
+# int_name_group: an int place already reads its right side by contract 0.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: 2.3, must not change (bare name).
+# The expected outcome: ../EXPECTED.tsv.
+int: n 1
+int: k 7
+n := (k)
+int: a 0
+a := 40 + n
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

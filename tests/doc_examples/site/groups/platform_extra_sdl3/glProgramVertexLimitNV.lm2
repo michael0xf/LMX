@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glProgramVertexLimitNV(target limit)
+    calls += 1

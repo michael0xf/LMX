@@ -1,0 +1,315 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_bundles_extra_cute_spritebatch:
+    d_019d575e4294d34c12c1:
+        @BridgeAbi\Pointer: arg_sb arg_atlas arg_sentinel arg_next
+    d_02c6d060dbdf733e4a5e:
+        arg_sb :@BridgeAbi\Pointer
+        arg_key :@BridgeAbi\NativeValue
+        return: int
+    d_0320c9018412e219d3b1:
+        arg_b :@BridgeAbi\Pointer
+        int: arg_lo arg_hi
+        arg_a :@BridgeAbi\Pointer
+    d_04c5dd26aabf3911244f:
+        @BridgeAbi\Pointer: arg_lonely_table arg_items
+        arg_count :int
+    d_0bb63dfbff5bfcd6aabc:
+        @BridgeAbi\Pointer: arg_sb arg_table
+    d_0bfb28805bb77e67fe81:
+        arg_sb :@BridgeAbi\Pointer
+    d_1cb59a7015f4236a1fbf:
+        arg_map :@BridgeAbi\Pointer
+        return: int
+    d_1d2240872445f26da142:
+        arg_sb :@BridgeAbi\Pointer
+        arg_sprite :@BridgeAbi\NativeValue
+        arg_out :@BridgeAbi\Pointer
+        return: int
+    d_29d5d94b0f155aac5a68:
+        arg_sb :@BridgeAbi\Pointer
+        return: _Bool
+    d_2b40bee9c6b88e8bd119:
+        arg_image_id :@BridgeAbi\NativeValue
+        arg_buffer :@BridgeAbi\Pointer
+        arg_bytes_to_fill :int
+        arg_udata :@BridgeAbi\Pointer
+    d_408372a686e83d8d3f63:
+        arg_sprites :@BridgeAbi\Pointer
+        int: arg_count arg_texture_w arg_texture_h
+        arg_udata :@BridgeAbi\Pointer
+    d_41daa0d3b8d0c70545b3:
+        arg_sb :@BridgeAbi\Pointer
+        arg_image_id :@BridgeAbi\NativeValue
+        int: arg_w arg_h
+    d_43742600ac08be264a71:
+        @BridgeAbi\Pointer: arg_a arg_b
+        arg_n :int
+    d_43e047a91dcaf8009551:
+        arg_sb :@BridgeAbi\Pointer
+        arg_image_id :@BridgeAbi\NativeValue
+        int: arg_w arg_h arg_make_tex
+        return: @BridgeAbi\Pointer
+    d_57a8f1f45065a4bc19c3:
+        arg_v :unsigned
+        return: unsigned
+    d_5b1ad611376ab63ff3ef:
+        int: arg_sp arg_w arg_h
+        arg_nodes :@BridgeAbi\Pointer
+        return: @BridgeAbi\Pointer
+    d_5cecadb5fa78f65c7f98:
+        @BridgeAbi\Pointer: arg_a arg_b
+        return: int
+    d_711692779d0015e7738a:
+        arg_map :@BridgeAbi\Pointer
+        arg_key :@BridgeAbi\NativeValue
+        arg_item :@BridgeAbi\Pointer
+        return: @BridgeAbi\Pointer
+    d_7292efaabfcf49798051:
+        arg_atlas :@BridgeAbi\Pointer
+    d_75f1245a3e34c3b86367:
+        arg_key :@BridgeAbi\NativeValue
+        return: unsigned
+    d_7a61813f2d7737eee7d4:
+        arg_texture_id :@BridgeAbi\NativeValue
+        arg_udata :@BridgeAbi\Pointer
+    d_8f82e87345658dd082b0:
+        arg_map :@BridgeAbi\Pointer
+        return: @BridgeAbi\Pointer
+    d_9b04ea0943ee453d5f4c:
+        arg_pixels :@BridgeAbi\Pointer
+        int: arg_w arg_h
+        arg_udata :@BridgeAbi\Pointer
+        return: @BridgeAbi\NativeValue
+    d_9e777b2432b1ec33adf5:
+        arg_map :@BridgeAbi\Pointer
+    d_9f4498bc2be76c8df98c:
+        @BridgeAbi\NativeValue: arg_a arg_b
+        return: @BridgeAbi\NativeValue
+    d_a3310a76fe1dc270e04b:
+        arg_sb :@BridgeAbi\Pointer
+        arg_image_id :@BridgeAbi\NativeValue
+        int: arg_w arg_h
+        return: @BridgeAbi\NativeValue
+    d_ace4d8940ce1f0745ac9:
+        arg_map :@BridgeAbi\Pointer
+        int: arg_item_size arg_initial_capacity
+        arg_mem_ctx :@BridgeAbi\Pointer
+    d_cdd73dd604a8bc0f607a:
+        arg_a :@BridgeAbi\Pointer
+        int: arg_lo arg_split arg_hi
+        arg_b :@BridgeAbi\Pointer
+    d_dd052d39a0b362527934:
+        @BridgeAbi\Pointer: arg_sb arg_atlas_out arg_imgs
+        arg_img_count :int
+    d_dd92bda88f669a9cf4ac:
+        arg_sprites :@BridgeAbi\Pointer
+        arg_count :int
+    d_e0533225ea165f75ae8d:
+        @BridgeAbi\Pointer: arg_sb arg_s
+        arg_skip_missing_textures :int
+        return: int
+    d_e0e01e1706d27d6ea75a:
+        arg_map :@BridgeAbi\Pointer
+        arg_key :@BridgeAbi\NativeValue
+    d_eba8ef4ca308b53fe201:
+        arg_sb :@BridgeAbi\Pointer
+        arg_sprite :@BridgeAbi\NativeValue
+    d_ed27a8d0bac677525f74:
+        arg_sb :@BridgeAbi\Pointer
+        arg_skip_missing_textures :int
+    d_f6137debb0e623f26835:
+        arg_map :@BridgeAbi\Pointer
+        arg_key :@BridgeAbi\NativeValue
+        return: int
+    d_f625d64b1fd16af8b6c4:
+        int: arg_x arg_y
+        return: @BridgeAbi\NativeValue
+    d_f6f8a867472a8fb2c8a8:
+        arg_map :@BridgeAbi\Pointer
+        arg_key :@BridgeAbi\NativeValue
+        return: @BridgeAbi\Pointer
+    d_ffb04a7d1cdefe8a3f81:
+        arg_map :@BridgeAbi\Pointer
+        int: arg_index_a arg_index_b
+
+C99Signatures_bundles_extra_cute_spritebatch:
+    Facades:
+        spritebatch_clear :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_void
+        spritebatch_defrag :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_int
+        spritebatch_fetch :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64_int_int\sb_image_id_w_h_to_spritebatch_sprite_t
+        spritebatch_flush :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_int
+        spritebatch_init :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_ref_spritebatch_config_t_ref_\sb_config_udata_to_int
+        spritebatch_invalidate :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64\sb_image_id_to_void
+        spritebatch_prefetch :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64_int_int\sb_image_id_w_h_to_void
+        spritebatch_push :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_spritebatch_sprite_t\sb_sprite_to_void
+        spritebatch_register_premade_atlas :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64_int_int_int_ref_spritebatch_premade_sprite_t\sb_texture_id_w_h_sprite_count_sprites_to_void
+        spritebatch_reset_function_ptrs :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_ref_submit_batch_fn_ref_get_pixels_fn_ref_ge_2dec620aae15\sb_batch_callback_get_pixels_callback_generate_texture_callback_dele_96061b0ea36a
+        spritebatch_set_default_config :: image\sprite\cute_spritebatch\case\ref_spritebatch_config_t\config_to_void
+        spritebatch_term :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_void
+        spritebatch_tick :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_void
+    Native:
+        sprite_batch_internal_use_scratch_buffer :: C99SignatureData_bundles_extra_cute_spritebatch\d_29d5d94b0f155aac5a68
+        spritebatch_add :: C99SignatureData_bundles_extra_cute_spritebatch\d_9f4498bc2be76c8df98c
+        spritebatch_best_fit :: C99SignatureData_bundles_extra_cute_spritebatch\d_5b1ad611376ab63ff3ef
+        spritebatch_clear :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_void
+        spritebatch_defrag :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_int
+        spritebatch_fetch :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64_int_int\sb_image_id_w_h_to_spritebatch_sprite_t
+        spritebatch_flush :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_int
+        spritebatch_init :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_ref_spritebatch_config_t_ref_\sb_config_udata_to_int
+        spritebatch_internal_append_sprite :: C99SignatureData_bundles_extra_cute_spritebatch\d_eba8ef4ca308b53fe201
+        spritebatch_internal_buffer_key :: C99SignatureData_bundles_extra_cute_spritebatch\d_02c6d060dbdf733e4a5e
+        spritebatch_internal_fill_internal_sprite :: C99SignatureData_bundles_extra_cute_spritebatch\d_1d2240872445f26da142
+        spritebatch_internal_flush_atlas :: C99SignatureData_bundles_extra_cute_spritebatch\d_019d575e4294d34c12c1
+        spritebatch_internal_generate_texture_handle :: C99SignatureData_bundles_extra_cute_spritebatch\d_a3310a76fe1dc270e04b
+        spritebatch_internal_get_pixels :: C99SignatureData_bundles_extra_cute_spritebatch\d_41daa0d3b8d0c70545b3
+        spritebatch_internal_image_less_than_or_equal :: C99SignatureData_bundles_extra_cute_spritebatch\d_5cecadb5fa78f65c7f98
+        spritebatch_internal_image_merge_sort :: C99SignatureData_bundles_extra_cute_spritebatch\d_43742600ac08be264a71
+        spritebatch_internal_image_merge_sort_iteration :: C99SignatureData_bundles_extra_cute_spritebatch\d_cdd73dd604a8bc0f607a
+        spritebatch_internal_image_merge_sort_recurse :: C99SignatureData_bundles_extra_cute_spritebatch\d_0320c9018412e219d3b1
+        spritebatch_internal_log_chain :: C99SignatureData_bundles_extra_cute_spritebatch\d_7292efaabfcf49798051
+        spritebatch_internal_lonely_pred :: C99SignatureData_bundles_extra_cute_spritebatch\d_5cecadb5fa78f65c7f98
+        spritebatch_internal_lonelybuffer_push :: C99SignatureData_bundles_extra_cute_spritebatch\d_43e047a91dcaf8009551
+        spritebatch_internal_merge_sort :: C99SignatureData_bundles_extra_cute_spritebatch\d_43742600ac08be264a71
+        spritebatch_internal_merge_sort_iteration :: C99SignatureData_bundles_extra_cute_spritebatch\d_cdd73dd604a8bc0f607a
+        spritebatch_internal_merge_sort_recurse :: C99SignatureData_bundles_extra_cute_spritebatch\d_0320c9018412e219d3b1
+        spritebatch_internal_process_input :: C99SignatureData_bundles_extra_cute_spritebatch\d_ed27a8d0bac677525f74
+        spritebatch_internal_push_sprite :: C99SignatureData_bundles_extra_cute_spritebatch\d_e0533225ea165f75ae8d
+        spritebatch_internal_qsort_lonely :: C99SignatureData_bundles_extra_cute_spritebatch\d_04c5dd26aabf3911244f
+        spritebatch_internal_remove_table_entries :: C99SignatureData_bundles_extra_cute_spritebatch\d_0bb63dfbff5bfcd6aabc
+        spritebatch_internal_sort_sprites :: C99SignatureData_bundles_extra_cute_spritebatch\d_0bfb28805bb77e67fe81
+        spritebatch_internal_sprite_less_than_or_equal :: C99SignatureData_bundles_extra_cute_spritebatch\d_5cecadb5fa78f65c7f98
+        spritebatch_invalidate :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64\sb_image_id_to_void
+        spritebatch_make_atlas :: C99SignatureData_bundles_extra_cute_spritebatch\d_dd052d39a0b362527934
+        spritebatch_map_clear :: C99SignatureData_bundles_extra_cute_spritebatch\d_9e777b2432b1ec33adf5
+        spritebatch_map_count :: C99SignatureData_bundles_extra_cute_spritebatch\d_1cb59a7015f4236a1fbf
+        spritebatch_map_expand_items :: C99SignatureData_bundles_extra_cute_spritebatch\d_9e777b2432b1ec33adf5
+        spritebatch_map_expand_slots :: C99SignatureData_bundles_extra_cute_spritebatch\d_9e777b2432b1ec33adf5
+        spritebatch_map_find :: C99SignatureData_bundles_extra_cute_spritebatch\d_f6f8a867472a8fb2c8a8
+        spritebatch_map_find_slot :: C99SignatureData_bundles_extra_cute_spritebatch\d_f6137debb0e623f26835
+        spritebatch_map_hash :: C99SignatureData_bundles_extra_cute_spritebatch\d_75f1245a3e34c3b86367
+        spritebatch_map_init :: C99SignatureData_bundles_extra_cute_spritebatch\d_ace4d8940ce1f0745ac9
+        spritebatch_map_insert :: C99SignatureData_bundles_extra_cute_spritebatch\d_711692779d0015e7738a
+        spritebatch_map_items :: C99SignatureData_bundles_extra_cute_spritebatch\d_8f82e87345658dd082b0
+        spritebatch_map_pow2ceil :: C99SignatureData_bundles_extra_cute_spritebatch\d_57a8f1f45065a4bc19c3
+        spritebatch_map_remove :: C99SignatureData_bundles_extra_cute_spritebatch\d_e0e01e1706d27d6ea75a
+        spritebatch_map_swap :: C99SignatureData_bundles_extra_cute_spritebatch\d_ffb04a7d1cdefe8a3f81
+        spritebatch_map_term :: C99SignatureData_bundles_extra_cute_spritebatch\d_9e777b2432b1ec33adf5
+        spritebatch_prefetch :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64_int_int\sb_image_id_w_h_to_void
+        spritebatch_push :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_spritebatch_sprite_t\sb_sprite_to_void
+        spritebatch_register_premade_atlas :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_SPRITEBATCH_U64_int_int_int_ref_spritebatch_premade_sprite_t\sb_texture_id_w_h_sprite_count_sprites_to_void
+        spritebatch_reset_function_ptrs :: image\sprite\cute_spritebatch\case\mixed_ref_spritebatch_t_ref_submit_batch_fn_ref_get_pixels_fn_ref_ge_2dec620aae15\sb_batch_callback_get_pixels_callback_generate_texture_callback_dele_96061b0ea36a
+        spritebatch_set_default_config :: image\sprite\cute_spritebatch\case\ref_spritebatch_config_t\config_to_void
+        spritebatch_sub :: C99SignatureData_bundles_extra_cute_spritebatch\d_9f4498bc2be76c8df98c
+        spritebatch_term :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_void
+        spritebatch_tick :: image\sprite\cute_spritebatch\case\ref_spritebatch_t\sb_to_void
+        spritebatch_v2 :: C99SignatureData_bundles_extra_cute_spritebatch\d_f625d64b1fd16af8b6c4
+    Callbacks:
+        destroy_texture_handle_fn :: C99SignatureData_bundles_extra_cute_spritebatch\d_7a61813f2d7737eee7d4
+        generate_texture_handle_fn :: C99SignatureData_bundles_extra_cute_spritebatch\d_9b04ea0943ee453d5f4c
+        get_pixels_fn :: C99SignatureData_bundles_extra_cute_spritebatch\d_2b40bee9c6b88e8bd119
+        sprites_sorter_fn :: C99SignatureData_bundles_extra_cute_spritebatch\d_dd92bda88f669a9cf4ac
+        submit_batch_fn :: C99SignatureData_bundles_extra_cute_spritebatch\d_408372a686e83d8d3f63
+
+C99SignatureIndex_bundles_extra_cute_spritebatch:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "bundles_extra:cute_spritebatch"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_043f1f83010cee57 :@ ("get_pixels_fn";"callback";"";"";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\get_pixels_fn";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_043f1f83010cee57";"")
+        capi_08f1091d8daf04bd :@ ("spritebatch_internal_buffer_key";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_buffer_key";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_08f1091d8daf04bd";"")
+        capi_0a1a644c79fe180f :@ ("spritebatch_internal_fill_internal_sprite";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_fill_internal_sprite";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_0a1a644c79fe180f";"")
+        capi_0c1a82c225241e98 :@ ("spritebatch_map_hash";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_hash";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_0c1a82c225241e98";"")
+        capi_0cbb6bd61c7b5e7d :@ ("spritebatch_internal_merge_sort";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_merge_sort";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_0cbb6bd61c7b5e7d";"")
+        capi_0cf6622be71b2f66 :@ ("SPRITEBATCH_CHECK";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_0cf6622be71b2f66";"")
+        capi_11767419d7456e04 :@ ("spritebatch_internal_append_sprite";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_append_sprite";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_11767419d7456e04";"")
+        capi_13dcb188280dacbd :@ ("spritebatch_map_find";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_find";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_13dcb188280dacbd";"")
+        capi_14dc1957bc8d46f2 :@ ("spritebatch_tick";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_tick";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_tick";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_14dc1957bc8d46f2";"")
+        capi_169512abd98c5a8a :@ ("spritebatch_internal_premade_sprite";"function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_169512abd98c5a8a";"")
+        capi_17d13e8cc5be4422 :@ ("spritebatch_internal_image_merge_sort_iteration";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_image_merge_sort_iteration";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_17d13e8cc5be4422";"")
+        capi_196f0557f799e9aa :@ ("spritebatch_v2";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_v2";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_196f0557f799e9aa";"")
+        capi_1e490c7b4a435a0e :@ ("spritebatch_internal_lonelybuffer_push";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_lonelybuffer_push";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_1e490c7b4a435a0e";"")
+        capi_2192b2a42c554c8c :@ ("spritebatch_fetch";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_fetch";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_fetch";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_2192b2a42c554c8c";"")
+        capi_2484713d9ba510b7 :@ ("spritebatch_internal_image_less_than_or_equal";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_image_less_than_or_equal";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_2484713d9ba510b7";"")
+        capi_2709d4cffea5674f :@ ("spritebatch_map_find_slot";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_find_slot";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_2709d4cffea5674f";"")
+        capi_2a6bcd0895a6bb8d :@ ("spritebatch_internal_sprite_less_than_or_equal";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_sprite_less_than_or_equal";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_2a6bcd0895a6bb8d";"")
+        capi_30fa220f414eded9 :@ ("spritebatch_prefetch";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_prefetch";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_prefetch";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_30fa220f414eded9";"")
+        capi_351f515fd34dbf8d :@ ("SPRITEBATCH_CHECK_BUFFER_GROW";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_351f515fd34dbf8d";"")
+        capi_38fd575b865b5411 :@ ("spritebatch_map_expand_items";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_expand_items";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_38fd575b865b5411";"")
+        capi_3c437ce2bd2a1559 :@ ("spritebatch_map_term";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_term";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_3c437ce2bd2a1559";"")
+        capi_3d44413e50b3dd01 :@ ("SPRITEBATCH_MEMSET";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_3d44413e50b3dd01";"")
+        capi_43323028de312066 :@ ("spritebatch_map_count";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_count";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_43323028de312066";"")
+        capi_4ed153e8708e1d06 :@ ("spritebatch_clear";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_clear";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_clear";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_4ed153e8708e1d06";"")
+        capi_4fa0477eb0192410 :@ ("spritebatch_internal_lonely_pred";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_lonely_pred";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_4fa0477eb0192410";"")
+        capi_510ba953f9b197d1 :@ ("spritebatch_best_fit";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_best_fit";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_510ba953f9b197d1";"")
+        capi_5465e17ef7c86d30 :@ ("spritebatch_term";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_term";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_term";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_5465e17ef7c86d30";"")
+        capi_564443947aa2c534 :@ ("spritebatch_internal_remove_table_entries";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_remove_table_entries";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_564443947aa2c534";"")
+        capi_575214355275eecc :@ ("spritebatch_internal_sort_sprites";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_sort_sprites";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_575214355275eecc";"")
+        capi_592e5a170545ec1d :@ ("spritebatch_map_insert";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_insert";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_592e5a170545ec1d";"")
+        capi_5bb1bf7388709c02 :@ ("sprite_batch_internal_use_scratch_buffer";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\sprite_batch_internal_use_scratch_buffer";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_5bb1bf7388709c02";"")
+        capi_5e1bf74d7143e05b :@ ("SPRITEBATCH_ASSERT";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_5e1bf74d7143e05b";"")
+        capi_60c9356af5990bcf :@ ("destroy_texture_handle_fn";"callback";"";"";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\destroy_texture_handle_fn";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_60c9356af5990bcf";"")
+        capi_60dc512bd223e6ab :@ ("spritebatch_map_swap";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_swap";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_60dc512bd223e6ab";"")
+        capi_652b4091d940587b :@ ("sprites_sorter_fn";"callback";"";"";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\sprites_sorter_fn";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_652b4091d940587b";"")
+        capi_65f09563ddaca1b9 :@ ("spritebatch_invalidate";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_invalidate";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_invalidate";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_65f09563ddaca1b9";"")
+        capi_6b541552e7756a2a :@ ("spritebatch_map_remove";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_remove";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_6b541552e7756a2a";"")
+        capi_70f98915ffdb609a :@ ("spritebatch_internal_image_merge_sort";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_image_merge_sort";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_70f98915ffdb609a";"")
+        capi_7460efc26c7351d9 :@ ("spritebatch_map_items";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_items";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_7460efc26c7351d9";"")
+        capi_80f0029e9f0b72e7 :@ ("spritebatch_internal_qsort_lonely";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_qsort_lonely";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_80f0029e9f0b72e7";"")
+        capi_85f3ea40c0e59592 :@ ("SPRITEBATCH_LOG";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_85f3ea40c0e59592";"")
+        capi_8b8a3393f7c41b01 :@ ("SPRITEBATCH_MEMCPY";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_8b8a3393f7c41b01";"")
+        capi_8fdc48111f12dedb :@ ("SPRITEBATCH_MALLOC";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_8fdc48111f12dedb";"")
+        capi_8ff0e0d0d084ebc5 :@ ("spritebatch_internal_process_input";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_process_input";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_8ff0e0d0d084ebc5";"")
+        capi_91dda54fc45d72ef :@ ("spritebatch_push";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_push";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_push";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_91dda54fc45d72ef";"")
+        capi_9287307b08e83151 :@ ("spritebatch_internal_push_sprite";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_push_sprite";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_9287307b08e83151";"")
+        capi_9287c4f5607e1875 :@ ("spritebatch_internal_merge_sort_iteration";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_merge_sort_iteration";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_9287c4f5607e1875";"")
+        capi_97295da8b539ddba :@ ("spritebatch_map_init";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_init";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_97295da8b539ddba";"")
+        capi_979ac7c0c4327f9e :@ ("SPRITEBATCH_MEMMOVE";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_979ac7c0c4327f9e";"")
+        capi_9a4c4b7c64f7d1f4 :@ ("spritebatch_sub";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_sub";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_9a4c4b7c64f7d1f4";"")
+        capi_9f85938d9fd1339a :@ ("generate_texture_handle_fn";"callback";"";"";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\generate_texture_handle_fn";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_9f85938d9fd1339a";"")
+        capi_a1ddffc644a90f92 :@ ("spritebatch_map_clear";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_clear";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a1ddffc644a90f92";"")
+        capi_a4cd6d1af5ae1d8f :@ ("spritebatch_reset_function_ptrs";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_reset_function_ptrs";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_reset_function_ptrs";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f";"")
+        capi_a71dca423fcf2f97 :@ ("spritebatch_init";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_init";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a71dca423fcf2f97";"")
+        capi_a8656b42d207bb47 :@ ("spritebatch_internal_merge_sort_recurse";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_merge_sort_recurse";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a8656b42d207bb47";"")
+        capi_ae053d8d071335f5 :@ ("spritebatch_set_default_config";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_set_default_config";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_set_default_config";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_ae053d8d071335f5";"")
+        capi_c357dc252eb9ff65 :@ ("spritebatch_internal_image_merge_sort_recurse";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_image_merge_sort_recurse";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_c357dc252eb9ff65";"")
+        capi_c3fb09b51e58ae88 :@ ("SPRITEBATCH_FREE";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_c3fb09b51e58ae88";"")
+        capi_c6097ca04a9d771d :@ ("spritebatch_internal_generate_texture_handle";"static_inline";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_generate_texture_handle";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_c6097ca04a9d771d";"")
+        capi_c91a1ff1940b23f1 :@ ("spritebatch_internal_log_chain";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_log_chain";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_c91a1ff1940b23f1";"")
+        capi_ca1bb231e333e79d :@ ("submit_batch_fn";"callback";"";"";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\submit_batch_fn";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_ca1bb231e333e79d";"")
+        capi_d4770a17cb80189f :@ ("spritebatch_make_atlas";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_make_atlas";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_d4770a17cb80189f";"")
+        capi_d9a2f8c667816cf8 :@ ("spritebatch_register_premade_atlas";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_register_premade_atlas";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_register_premade_atlas";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_d9a2f8c667816cf8";"")
+        capi_da0a6923f6b26e8b :@ ("spritebatch_internal_lonely_sprite";"function";"";"";"";"";"SELECT_DECLARATION_VARIANT";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_da0a6923f6b26e8b";"")
+        capi_dffb56be8a4069ba :@ ("spritebatch_internal_get_pixels";"static_inline";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_get_pixels";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_dffb56be8a4069ba";"")
+        capi_e93478339ffa6d30 :@ ("spritebatch_add";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_add";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_e93478339ffa6d30";"")
+        capi_edf027e54d5ea7ce :@ ("spritebatch_flush";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_flush";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_flush";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_edf027e54d5ea7ce";"")
+        capi_f282baf5d1052b0b :@ ("spritebatch_internal_flush_atlas";"function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_internal_flush_atlas";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_f282baf5d1052b0b";"")
+        capi_fae760ec223fa3ec :@ ("spritebatch_map_expand_slots";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_expand_slots";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_fae760ec223fa3ec";"")
+        capi_fecf3aa8bb805184 :@ ("spritebatch_defrag";"function";"C99Signatures_bundles_extra_cute_spritebatch\\Facades\\spritebatch_defrag";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_defrag";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_fecf3aa8bb805184";"")
+        capi_ff477fa67c9f5dfa :@ ("spritebatch_map_pow2ceil";"static_header_function";"";"C99Signatures_bundles_extra_cute_spritebatch\\Native\\spritebatch_map_pow2ceil";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_ff477fa67c9f5dfa";"")
+    CallbackSlots:
+        capi_a4cd6d1af5ae1d8f_arg1 :@ ("capi_a4cd6d1af5ae1d8f";1;"batch_callback";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\submit_batch_fn";"C99CallbackAdapters_bundles_extra_cute_spritebatch\\Callbacks\\submit_batch_fn\\make";"COMPLETE";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_a4cd6d1af5ae1d8f_arg1";"")
+        capi_a4cd6d1af5ae1d8f_arg2 :@ ("capi_a4cd6d1af5ae1d8f";2;"get_pixels_callback";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\get_pixels_fn";"C99CallbackAdapters_bundles_extra_cute_spritebatch\\Callbacks\\get_pixels_fn\\make";"COMPLETE";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_a4cd6d1af5ae1d8f_arg2";"")
+        capi_a4cd6d1af5ae1d8f_arg3 :@ ("capi_a4cd6d1af5ae1d8f";3;"generate_texture_callback";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\generate_texture_handle_fn";"C99CallbackAdapters_bundles_extra_cute_spritebatch\\Callbacks\\generate_texture_handle_fn\\make";"COMPLETE";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_a4cd6d1af5ae1d8f_arg3";"")
+        capi_a4cd6d1af5ae1d8f_arg4 :@ ("capi_a4cd6d1af5ae1d8f";4;"delete_texture_callback";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\destroy_texture_handle_fn";"C99CallbackAdapters_bundles_extra_cute_spritebatch\\Callbacks\\destroy_texture_handle_fn\\make";"COMPLETE";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_a4cd6d1af5ae1d8f_arg4";"")
+        capi_a4cd6d1af5ae1d8f_arg5 :@ ("capi_a4cd6d1af5ae1d8f";5;"sprites_sorter_callback";"C99Signatures_bundles_extra_cute_spritebatch\\Callbacks\\sprites_sorter_fn";"C99CallbackAdapters_bundles_extra_cute_spritebatch\\Callbacks\\sprites_sorter_fn\\make";"COMPLETE";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_a4cd6d1af5ae1d8f_arg5";"")
+
+# Exact source/ABI evidence, not extra inputs in any signature DATA.
+C99SignatureEvidence_bundles_extra_cute_spritebatch:
+    capi_043f1f83010cee57 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_043f1f83010cee57"));("array_suffix";("s";""));("c_signature";("s";"typedef void ( get_pixels_fn ) ( SPRITEBATCH_U64 image_id , void * buffer , int bytes_to_fill , void * udata )"));("calling_convention_ref";("s";"C99SignatureShared_bundles_extra_cute_spritebatch\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_043f1f83010cee57"));("classification";("s";"callback"));("component";("s";"bundles_extra:cute_spritebatch"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_043f1f83010cee57"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"image_id"));("c_type";("s";"SPRITEBATCH_U64"));("declaration";("s";"SPRITEBATCH_U64 image_id"));("lmx_name";("s";"arg_image_id"));("lmx_type";("s";"@BridgeAbi\\NativeValue"));("position";("i";0))));("d";(("c_name";("s";"buffer"));("c_type";("s";"void *"));("declaration";("s";"void * buffer"));("lmx_name";("s";"arg_buffer"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";1))));("d";(("c_name";("s";"bytes_to_fill"));("c_type";("s";"int"));("declaration";("s";"int bytes_to_fill"));("lmx_name";("s";"arg_bytes_to_fill"));("lmx_type";("s";"int"));("position";("i";2))));("d";(("c_name";("s";"udata"));("c_type";("s";"void *"));("declaration";("s";"void * udata"));("lmx_name";("s";"arg_udata"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";3)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";0));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";319));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("symbol";("s";"get_pixels_fn"));("variants";("l";(("d";(("c_signature";("s";"typedef void ( get_pixels_fn ) ( SPRITEBATCH_U64 image_id , void * buffer , int bytes_to_fill , void * udata )"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("reasons";("l";()));("source";("d";(("line";("i";319));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE")))))))))
+    capi_60c9356af5990bcf :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_60c9356af5990bcf"));("array_suffix";("s";""));("c_signature";("s";"typedef void ( destroy_texture_handle_fn ) ( SPRITEBATCH_U64 texture_id , void * udata )"));("calling_convention_ref";("s";"C99SignatureShared_bundles_extra_cute_spritebatch\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_60c9356af5990bcf"));("classification";("s";"callback"));("component";("s";"bundles_extra:cute_spritebatch"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_60c9356af5990bcf"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"texture_id"));("c_type";("s";"SPRITEBATCH_U64"));("declaration";("s";"SPRITEBATCH_U64 texture_id"));("lmx_name";("s";"arg_texture_id"));("lmx_type";("s";"@BridgeAbi\\NativeValue"));("position";("i";0))));("d";(("c_name";("s";"udata"));("c_type";("s";"void *"));("declaration";("s";"void * udata"));("lmx_name";("s";"arg_udata"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";1)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";0));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";328));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("symbol";("s";"destroy_texture_handle_fn"));("variants";("l";(("d";(("c_signature";("s";"typedef void ( destroy_texture_handle_fn ) ( SPRITEBATCH_U64 texture_id , void * udata )"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("reasons";("l";()));("source";("d";(("line";("i";328));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE")))))))))
+    capi_652b4091d940587b :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_652b4091d940587b"));("array_suffix";("s";""));("c_signature";("s";"typedef void ( sprites_sorter_fn ) ( spritebatch_sprite_t * sprites , int count )"));("calling_convention_ref";("s";"C99SignatureShared_bundles_extra_cute_spritebatch\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_652b4091d940587b"));("classification";("s";"callback"));("component";("s";"bundles_extra:cute_spritebatch"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_652b4091d940587b"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"sprites"));("c_type";("s";"spritebatch_sprite_t *"));("declaration";("s";"spritebatch_sprite_t * sprites"));("lmx_name";("s";"arg_sprites"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"count"));("c_type";("s";"int"));("declaration";("s";"int count"));("lmx_name";("s";"arg_count"));("lmx_type";("s";"int"));("position";("i";1)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";0));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";343));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("symbol";("s";"sprites_sorter_fn"));("variants";("l";(("d";(("c_signature";("s";"typedef void ( sprites_sorter_fn ) ( spritebatch_sprite_t * sprites , int count )"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("reasons";("l";()));("source";("d";(("line";("i";343));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE")))))))))
+    capi_9f85938d9fd1339a :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_9f85938d9fd1339a"));("array_suffix";("s";""));("c_signature";("s";"typedef SPRITEBATCH_U64 ( generate_texture_handle_fn ) ( void * pixels , int w , int h , void * udata )"));("calling_convention_ref";("s";"C99SignatureShared_bundles_extra_cute_spritebatch\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_9f85938d9fd1339a"));("classification";("s";"callback"));("component";("s";"bundles_extra:cute_spritebatch"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_9f85938d9fd1339a"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"pixels"));("c_type";("s";"void *"));("declaration";("s";"void * pixels"));("lmx_name";("s";"arg_pixels"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"w"));("c_type";("s";"int"));("declaration";("s";"int w"));("lmx_name";("s";"arg_w"));("lmx_type";("s";"int"));("position";("i";1))));("d";(("c_name";("s";"h"));("c_type";("s";"int"));("declaration";("s";"int h"));("lmx_name";("s";"arg_h"));("lmx_type";("s";"int"));("position";("i";2))));("d";(("c_name";("s";"udata"));("c_type";("s";"void *"));("declaration";("s";"void * udata"));("lmx_name";("s";"arg_udata"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";3)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";0));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"SPRITEBATCH_U64"));("lmx_type";("s";"@BridgeAbi\\NativeValue")))));("return_type";("s";"SPRITEBATCH_U64"));("source";("d";(("line";("i";324));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("symbol";("s";"generate_texture_handle_fn"));("variants";("l";(("d";(("c_signature";("s";"typedef SPRITEBATCH_U64 ( generate_texture_handle_fn ) ( void * pixels , int w , int h , void * udata )"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("reasons";("l";()));("source";("d";(("line";("i";324));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE")))))))))
+    capi_a4cd6d1af5ae1d8f_arg1 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("c_name";("s";"batch_callback"));("c_type";("s";"submit_batch_fn *"));("callback_type_refs";("l";(("s";"capi_ca1bb231e333e79d"))));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("component";("s";"bundles_extra:cute_spritebatch"));("declaration";("s";"submit_batch_fn * batch_callback"));("entry_id";("s";"capi_a4cd6d1af5ae1d8f"));("factory_eligible";("b";1));("id";("s";"capi_a4cd6d1af5ae1d8f_parameter_1"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_batch_callback"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";1));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";347));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("s";"capi_ca1bb231e333e79d"));("targets";("l";(("d";(("evidence";("s";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_ca1bb231e333e79d"));("target_id";("s";"capi_ca1bb231e333e79d")))))))))
+    capi_a4cd6d1af5ae1d8f_arg2 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("c_name";("s";"get_pixels_callback"));("c_type";("s";"get_pixels_fn *"));("callback_type_refs";("l";(("s";"capi_043f1f83010cee57"))));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("component";("s";"bundles_extra:cute_spritebatch"));("declaration";("s";"get_pixels_fn * get_pixels_callback"));("entry_id";("s";"capi_a4cd6d1af5ae1d8f"));("factory_eligible";("b";1));("id";("s";"capi_a4cd6d1af5ae1d8f_parameter_2"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_get_pixels_callback"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";2));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";347));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("s";"capi_043f1f83010cee57"));("targets";("l";(("d";(("evidence";("s";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_043f1f83010cee57"));("target_id";("s";"capi_043f1f83010cee57")))))))))
+    capi_a4cd6d1af5ae1d8f_arg3 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("c_name";("s";"generate_texture_callback"));("c_type";("s";"generate_texture_handle_fn *"));("callback_type_refs";("l";(("s";"capi_9f85938d9fd1339a"))));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("component";("s";"bundles_extra:cute_spritebatch"));("declaration";("s";"generate_texture_handle_fn * generate_texture_callback"));("entry_id";("s";"capi_a4cd6d1af5ae1d8f"));("factory_eligible";("b";1));("id";("s";"capi_a4cd6d1af5ae1d8f_parameter_3"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_generate_texture_callback"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";3));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";347));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("s";"capi_9f85938d9fd1339a"));("targets";("l";(("d";(("evidence";("s";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_9f85938d9fd1339a"));("target_id";("s";"capi_9f85938d9fd1339a")))))))))
+    capi_a4cd6d1af5ae1d8f_arg4 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("c_name";("s";"delete_texture_callback"));("c_type";("s";"destroy_texture_handle_fn *"));("callback_type_refs";("l";(("s";"capi_60c9356af5990bcf"))));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("component";("s";"bundles_extra:cute_spritebatch"));("declaration";("s";"destroy_texture_handle_fn * delete_texture_callback"));("entry_id";("s";"capi_a4cd6d1af5ae1d8f"));("factory_eligible";("b";1));("id";("s";"capi_a4cd6d1af5ae1d8f_parameter_4"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_delete_texture_callback"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";4));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";347));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("s";"capi_60c9356af5990bcf"));("targets";("l";(("d";(("evidence";("s";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_60c9356af5990bcf"));("target_id";("s";"capi_60c9356af5990bcf")))))))))
+    capi_a4cd6d1af5ae1d8f_arg5 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("c_name";("s";"sprites_sorter_callback"));("c_type";("s";"sprites_sorter_fn *"));("callback_type_refs";("l";(("s";"capi_652b4091d940587b"))));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_a4cd6d1af5ae1d8f"));("component";("s";"bundles_extra:cute_spritebatch"));("declaration";("s";"sprites_sorter_fn * sprites_sorter_callback"));("entry_id";("s";"capi_a4cd6d1af5ae1d8f"));("factory_eligible";("b";1));("id";("s";"capi_a4cd6d1af5ae1d8f_parameter_5"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_sprites_sorter_callback"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";5));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";347));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("s";"capi_652b4091d940587b"));("targets";("l";(("d";(("evidence";("s";"C99SignatureEvidence_bundles_extra_cute_spritebatch\\capi_652b4091d940587b"));("target_id";("s";"capi_652b4091d940587b")))))))))
+    capi_ca1bb231e333e79d :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_bundles_extra_cute_spritebatch\\Entries\\capi_ca1bb231e333e79d"));("array_suffix";("s";""));("c_signature";("s";"typedef void ( submit_batch_fn ) ( spritebatch_sprite_t * sprites , int count , int texture_w , int texture_h , void * udata )"));("calling_convention_ref";("s";"C99SignatureShared_bundles_extra_cute_spritebatch\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_bundles_extra_cute_spritebatch\\Entries\\capi_ca1bb231e333e79d"));("classification";("s";"callback"));("component";("s";"bundles_extra:cute_spritebatch"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_ca1bb231e333e79d"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"sprites"));("c_type";("s";"spritebatch_sprite_t *"));("declaration";("s";"spritebatch_sprite_t * sprites"));("lmx_name";("s";"arg_sprites"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"count"));("c_type";("s";"int"));("declaration";("s";"int count"));("lmx_name";("s";"arg_count"));("lmx_type";("s";"int"));("position";("i";1))));("d";(("c_name";("s";"texture_w"));("c_type";("s";"int"));("declaration";("s";"int texture_w"));("lmx_name";("s";"arg_texture_w"));("lmx_type";("s";"int"));("position";("i";2))));("d";(("c_name";("s";"texture_h"));("c_type";("s";"int"));("declaration";("s";"int texture_h"));("lmx_name";("s";"arg_texture_h"));("lmx_type";("s";"int"));("position";("i";3))));("d";(("c_name";("s";"udata"));("c_type";("s";"void *"));("declaration";("s";"void * udata"));("lmx_name";("s";"arg_udata"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";4)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";0));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";309));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE"));("symbol";("s";"submit_batch_fn"));("variants";("l";(("d";(("c_signature";("s";"typedef void ( submit_batch_fn ) ( spritebatch_sprite_t * sprites , int count , int texture_w , int texture_h , void * udata )"));("conditions";("l";(("s";"ifndef SPRITEBATCH_H"))));("reasons";("l";()));("source";("d";(("line";("i";309));("path";("s";"third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h")))));("status";("s";"COMPLETE")))))))))
+
+# Lossless shared convention/macro source evidence; *_ref uses these paths.
+C99SignatureShared_bundles_extra_cute_spritebatch:
+    e_647be58804f3d543302e :@ ("d";(("macro_evidence";("l";()));("selected_abi";("s";"NOT_SELECTED"));("tokens";("l";()));("unresolved_macros";("l";()))))

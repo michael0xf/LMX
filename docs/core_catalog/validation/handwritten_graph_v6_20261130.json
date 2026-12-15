@@ -1,0 +1,95 @@
+{
+  "mode": "STATIC_SOURCE_CHECKS_NOT_P0_NOT_RUNTIME",
+  "counts": {
+    "files": 13,
+    "errors": 0,
+    "unsupported_forms": 0,
+    "c_tokens": 6
+  },
+  "files": [
+    {
+      "file": "docs/core_catalog/bridge/typed_request.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bridge/callback_slots.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bridge/signature_adapters.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bridge/lowering_contract.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/types/common_models.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/types/abi_types.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/matrix/calls.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/signatures/examples/callback_cells.lm3",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/signatures/examples/usage.lm3",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/sqlite_catalog/src/catalogue.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/sqlite_catalog/src/models.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/sqlite_catalog/src/native.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 6
+    },
+    {
+      "file": "docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    }
+  ],
+  "limitations": [
+    "No type/admission/ABI checking",
+    "No declaration or semantic role resolution",
+    "No runtime execution",
+    "Only generated lexical subset supported"
+  ]
+}

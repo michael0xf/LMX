@@ -1,0 +1,15 @@
+probe:
+    missing:
+        x :int
+    group:
+        p :@int
+        depth :int
+        return: int
+        read:
+            if: depth > 0
+                return: read(@(missing\x), 0)
+            return: p@
+    ---
+    run:
+        initialized :int 1
+        group\read(@initialized, 1)

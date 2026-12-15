@@ -1,0 +1,39 @@
+# The author's case B-04, connected: `required: value` uses and checks the caller's place and declares none;
+# change writes it through connected (B21); a nested read before connected returns sees 8 (no copy-out).
+@: Observed (int: seen 0)
+@: ChangeArea (
+    return: int
+    change(
+        value := value + 3
+        return: 0
+    )
+)
+@: ProbeArea (
+    return: int
+    probe(
+        return: value
+    )
+)
+@: ConnectedArea (
+    return: int
+    connected(
+        required: value
+        int: r ChangeArea\change()
+        return: ProbeArea\probe()
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: value 5
+        int: inside ConnectedArea\connected()
+        return: value * 100 + inside
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

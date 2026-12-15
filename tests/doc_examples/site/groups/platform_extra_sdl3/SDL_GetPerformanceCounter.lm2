@@ -1,0 +1,4 @@
+ReadGetPerformanceCounter:
+    return: os\time\sdl\Uint64
+    run:
+        return: os\time\sdl\GetPerformanceCounter()

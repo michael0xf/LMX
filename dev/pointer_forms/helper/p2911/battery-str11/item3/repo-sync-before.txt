@@ -1,0 +1,5 @@
+battery-str11 corpus sync check (before the suite run), 2026-12-05_05:50:44
+repo copy = /home/mtk/bat11/repo (cp -a of /home/mtk/bat10/repo at battery start)
+worktree corpus = /mnt/c/Nyasha_Planet/LMX/tests/parser/current
+diff -rq rc=0, 0 differing entries; 856 files both sides
+=> NOTHING to sync: the bat10 snapshot already carries the committed record migration (entry 145, parts_constructs x3, the four derived block records of Z5).

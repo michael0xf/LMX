@@ -1,0 +1,15 @@
+# Norm #fn-satisfies: a candidate with one input does not satisfy a two-input signature: a refusal is expected.
+SumSignature :: (int: a; int: b; return: int)
+Observed:
+    int: seen 0
+end: Observed
+One:
+    int: a
+    return: int
+    f:
+        return: a
+    end: f
+end: One
+Main:
+    @SumSignature: p One\f
+    Observed\seen := 9

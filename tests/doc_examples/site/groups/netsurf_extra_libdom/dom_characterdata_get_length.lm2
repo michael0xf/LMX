@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_characterdata_get_length(cdata length)
+matched :int (observed = expectedStatus)

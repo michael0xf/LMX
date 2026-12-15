@@ -1,0 +1,2 @@
+observed :uint net\dns\cares\ares_dns_rr_get_ttl(rr)
+matches :int (observed = expected)

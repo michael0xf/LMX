@@ -1,0 +1,19 @@
+---
+    Observed:
+        int: seen 1
+        int: ticks 0
+    end: Observed
+---
+fn: tick () int
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ ticks) (((shared \ Observed) \ ticks) + 1)
+    return: ((shared \ Observed) \ ticks)
+end: tick
+sub: main () (
+    int: seen 5
+)
+    @: shared (node [] 0)
+    :=: seen (1 || (tick))
+    :=: ((shared \ Observed) \ seen) seen
+end: main
+main:

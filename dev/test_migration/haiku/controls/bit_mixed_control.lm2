@@ -1,0 +1,14 @@
+# Control of bit_mixed_refused.lm2 (refused at 5:9, mixed numeric types): the same program with both operands of one
+# type (unsigned 10U instead of int 10). It is accepted and keeps the previous value 7 (the mixed-type refusal is the cause).
+@: bit_mixed_case (
+    return: int
+    run:
+        unsigned: a 12U
+        unsigned: b 10U
+        if: (a & b) != 8U
+            return: 1
+        return: 7
+    end: run
+)
+send: exit(exit_code: bit_mixed_case\run(); stdout: ""; stderr: "")
+return

@@ -1,0 +1,32 @@
+@: Counter (
+    int: steps 0
+)
+@: Sum (
+    int: a 1
+    int: b 2
+    return: int
+    add(
+        Counter\steps := Counter\steps + a * 10 + b
+    )
+)
+@: Args (
+    int: a 7
+    int: b 3
+)
+@: D (
+    int: z 1
+)
+@: Observed (
+    int: before 0
+    int: after 0
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\before := 1
+        call(Args; Sum\add; D)
+        Observed\after := 2
+    end: main
+)
+main_case\main()
+int: steps Counter\steps

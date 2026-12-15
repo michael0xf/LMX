@@ -1,0 +1,28 @@
+baseline_line	function	reads	class_before	code_after	class_after
+610	lmx_walk_value_foreign_take	scalar_abi+stride	C	C	non-Array pool, follow-up: reuse test of a scalar cell by its pool ABI
+639	lmx_walk_value_foreign_capture	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+678	lmx_walk_value_scalar_storage	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+683	lmx_walk_value_scalar_storage	scalar_abi	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+826	lmx_walk_values_arg_place_scalar	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+828	lmx_walk_values_arg_place_scalar	scalar_abi	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+849	lmx_walk_values_arg_read_scalar	scalar_abi	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+929	lmx_call_result_value	scalar_abi	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+1447	lmx_walk_value_load	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+1455	lmx_walk_value_load	scalar_abi	B	X	blocked: the entry takes a cell, not a place or value; the element description has no carrier at this entry
+3024	lmx_walk_arg_place_witness	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+3029	lmx_walk_arg_place_witness	scalar_abi	B	N	not a dense-element read: the cell is a call formal or a declared result witness (its own ABI is right)
+3188	lmx_walk_place_read	scalar_abi	B	V	converted
+3633	lmx_walk_value_prepare_scalar_place	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+3640	lmx_walk_value_prepare_scalar_place	scalar_abi	B	V	converted
+3680	lmx_walk_value_store_place	scalar_abi	B	V	converted
+4059	lmx_walk_native_result_context	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+4062	lmx_walk_native_result_context	scalar_abi	B	N	not a dense-element read: the cell is a call formal or a declared result witness (its own ABI is right)
+4071	lmx_walk_native_result_context	scalar_abi	B	N	not a dense-element read: the cell is a call formal or a declared result witness (its own ABI is right)
+4134	lmx_walk_result_dest	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+4139	lmx_walk_result_dest	scalar_abi	B	N	not a dense-element read: the cell is a call formal or a declared result witness (its own ABI is right)
+6437	lmx_call_receive_formal_in	scalar_abi	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+6439	lmx_call_receive_formal_in	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+6441	lmx_call_receive_formal_in	scalar_abi	B	N	not a dense-element read: the cell is a call formal or a declared result witness (its own ABI is right)
+6740	lmx_walk_argument_storage	scalar_abi	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+6742	lmx_walk_argument_storage	scalar_abi+stride	A	A	not a dense-element read: integrity check, kept (INVALID on mismatch)
+6744	lmx_walk_argument_storage	scalar_abi	B	N	not a dense-element read: the cell is a call formal or a declared result witness (its own ABI is right)

@@ -1,0 +1,36 @@
+# Native additions for nnabla_c_runtime:nnabla_c_runtime.
+include: "../ml.lm2"
+
+NnablaNative:
+    Variable:
+        lmxType :[]char "Variable"
+        cType :[]char "rt_variable_t"
+        cRole :[]char "any"
+        header :[]char "nnablart/functions.h"
+        binding :[]char "native_alias"
+    ReluContext:
+        lmxType :[]char "ReluContext"
+        cType :[]char "relu_local_context_t"
+        cRole :[]char "any"
+        header :[]char "nnablart/functions.h"
+        binding :[]char "native_alias"
+    DataType:
+        lmxType :[]char "DataType"
+        cType :[]char "nn_data_type_t"
+        cRole :[]char "any"
+        header :[]char "nnablart/network.h"
+        binding :[]char "native_alias"
+    FloatDataCall:
+        return: NnablaNative\DataType
+        run:
+            return: c.NN_DATA_TYPE_FLOAT
+    ---
+    FloatDataCallSignature :: FloatDataCall
+    floatData :@FloatDataCallSignature @(FloatDataCall\run)
+    SuccessCall:
+        return: ml\nnabla\nnabla_c_runtime\rt_function_error_t
+        run:
+            return: c.RT_FUNCTION_ERROR_NOERROR
+    ---
+    SuccessCallSignature :: SuccessCall
+    success :@SuccessCallSignature @(SuccessCall\run)

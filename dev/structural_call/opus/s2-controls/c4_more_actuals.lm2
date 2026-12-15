@@ -1,0 +1,9 @@
+# c4_more_actuals (opus; Fable, section 26): the defect of the binding buffers before S2. The DATA of C are D, whose
+# only field is C: one formal and no input. The record C(a := 1; b := 2) has more actuals than D has formals; it is
+# refused by its form (answer 5) before C is entered: no exit 12. A kernel that sizes the buffers by the formals alone
+# writes past them here.
+@: D (
+    C(send: exit(exit_code: 12; stdout: ""; stderr: ""))
+)
+D\C(a := 1; b := 2)
+return

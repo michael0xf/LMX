@@ -1,0 +1,3 @@
+int:
+    measured := text\font\stb\stbtt_GetKerningTableLength(info)
+    atLeast16 := measured >= 16

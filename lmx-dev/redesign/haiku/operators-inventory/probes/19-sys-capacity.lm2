@@ -1,0 +1,3 @@
+probe:
+    run:
+        c :size_t sys.capacity(probe)

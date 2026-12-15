@@ -1,0 +1,2 @@
+address :@document\xml\libxml2\xmlBuffer document\xml\libxml2\xmlBufferCreateSize(size)
+hasAddress :int (address != 0)

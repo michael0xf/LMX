@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+    succeeded := status = 0

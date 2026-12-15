@@ -1,0 +1,1715 @@
+{
+  "scope": "All leading raw dereference call actuals in 28 raw bootstrap modules, actual grouping retained; read-only lexical audit, not rewrite",
+  "source_sha256": {
+    "l1_backend_emit.lm2": "bf3c3f74ea2fa237739dba146a8f925b638c03bbf852310ca8442e2033c53ee0",
+    "l1_backend_platform_posix.lm2": "78984c1f2f07435d1025a89d2c82821886472735f23695794c48f32f60eecb2a",
+    "l1_backend_platform_win.lm2": "fbe967d3efd9042d5369926b05d6136f62ec670e7f6ff1fff496f8bb6f77120c",
+    "l1_backend_state_helpers.lm2": "86bef3bf07131f263dd6c277168b1db6231cabc48078f53e6677d47938246a2e",
+    "l1_backend_text.lm2": "5857d8f3f66d777494fd5b843289dff7df935273cc3f7f5fadb47453870648ac",
+    "l2_consumer_uses.lm2": "fdefdec7ba11079429434ff3b53904ac81117e1dd20c44fe68d88b9529cce33c",
+    "l2_copy_uses.lm2": "6993862b3f488cc9e2b4b2a10a69a3bf76d36d45d047aea77222a49f314788bc",
+    "l2_frontend_alloc.lm2": "74230f5e3bb9ed3642b94634fa7633badfae2924024f9b2318ee462a3c137fc5",
+    "l2_frontend_context.lm2": "60584ad5a4ab6ecb90ef565ff2d557d261938c404e03fc8d6a6741d69a85f1f3",
+    "l2_frontend_coords.lm2": "0c499546da9db9f0f986a94ace1843ef16239ee4ed54fba8e38f66760af488f6",
+    "l2_frontend_core.lm2": "ac68036cb377c46315e627bc59332d8c396d46bdcce67567eabd05a23265b7a7",
+    "l2_frontend_emit.lm2": "5993d9aa5593ffbfc3d305a61ba28651ae567a6dfd3f09cd668327d7b1d41f22",
+    "l2_frontend_graph.lm2": "7f9db6754bdd5681ef40b99ff555ef9c546ade1d1b458cec56b2099bc3dfb816",
+    "l2_frontend_helpers.lm2": "cb6aec72ff65a9d03a3c728ea48d20a67b5b0d8e672ac7a2a4242ad9a4dbabca",
+    "l2_frontend_intern.lm2": "3895c7ee32092b5ad43aac93e91b89daf324faeb4d519a89c90c949351011e73",
+    "l2_frontend_lower.lm2": "e4450de3befd0a30de479744dd11c6caf38352fb78ce261b819b1089e160af3e",
+    "l2_frontend_resolve.lm2": "a85d7b5ea5d23c3ef2a4b419c6ef1a6c85adfe380d4f9cbe30a20a1d2bb16909",
+    "l2_frontend_types.lm2": "adb19ccf525b6514ee709d54a79d7a372ba1075616138ce564f481c1767afbd5",
+    "l2_frontend_useplan.lm2": "2e480ce4f9d0c381b2e5d9d4be65cff8a853adbf728f1fca04ad9cf729fc6398",
+    "l2_frontend_values.lm2": "95fdb0af05d1ef6199b6f97fc5aefdf576ca2dc59d07a2c60effaf836f788035",
+    "l2_frontend_views.lm2": "d00fb10a7a2553b0db6db7349e5cbc76081aa40fe2d62218de76d6a75ac23103",
+    "l2_libc.lm2": "abf51d46c60ba6b9063e2a878c42c245db89e6eefdb0f7e5a60459643a3d287a",
+    "l2_machine_types.lm2": "80974c57f0efa5b0145e1748d289e8d1a092f8912817ee447fe797cc17c691a1",
+    "l2_receiving_source.lm2": "d3012462ad44a9906345833f103fcb78abb1204756b0df0e52e80056812adb4f",
+    "p0_own.lm2": "9b7f4c8bb607343675d7b2f302674361d7ce16e2a77c038dd700eec952037419",
+    "p0_parser.lm2": "51b2bca31b1ad8be102b9596953db9e305b97cc10f4aad63945621dcc62684fd",
+    "p0_scan.lm2": "29c88ca2ec84b75da039f623ea9fb92b33a7ae92ec52ccf8ed2c16a822ead895",
+    "p0_text.lm2": "364ac443c275d3dc53b72fa491353a8127d7b2700c93050516271b5c676ec4ab"
+  },
+  "calls": 35845,
+  "actuals": 79210,
+  "rows": [
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_lit",
+      "callee": "c.fprintf",
+      "line": 13072,
+      "column": 167,
+      "offset": 675979,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 675585,
+          "line": 13067,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_int(l2_program_arena, l2_rw%d, 1U, %d) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_int(l2_program_arena, l2_rw%d, 1U, %d) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_code_root",
+      "callee": "c.fprintf",
+      "line": 13171,
+      "column": 200,
+      "offset": 680347,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 679919,
+          "line": 13166,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, 0U) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, 0U) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_clit",
+      "callee": "c.fprintf",
+      "line": 13221,
+      "column": 168,
+      "offset": 683267,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 682872,
+          "line": 13216,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_char(l2_program_arena, l2_rw%d, 1U, %d) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_char(l2_program_arena, l2_rw%d, 1U, %d) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_reference_contracts",
+      "callee": "c.sprintf",
+      "line": 13937,
+      "column": 41,
+      "offset": 715766,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 714418,
+          "line": 13911,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"l2_rw%d\"",
+      "call_prefix": "c.sprintf(frame, \"l2_rw%d\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_catalog_frame",
+      "callee": "c.sprintf",
+      "line": 13954,
+      "column": 41,
+      "offset": 716575,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 716120,
+          "line": 13945,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"l2_rw%d\"",
+      "call_prefix": "c.sprintf(frame, \"l2_rw%d\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_receiving_record",
+      "callee": "c.sprintf",
+      "line": 14013,
+      "column": 41,
+      "offset": 720176,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 717003,
+          "line": 13962,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"l2_rw%d\"",
+      "call_prefix": "c.sprintf(frame, \"l2_rw%d\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_named",
+      "callee": "c.fprintf",
+      "line": 15061,
+      "column": 169,
+      "offset": 768420,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 767959,
+          "line": 15056,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_core.lm2",
+      "caller": "lm_compiler_rw_mad_at",
+      "callee": "c.fprintf",
+      "line": 15918,
+      "column": 169,
+      "offset": 816190,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 815795,
+          "line": 15913,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %uU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %uU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_graph_path_full",
+      "callee": "c.fprintf",
+      "line": 7641,
+      "column": 170,
+      "offset": 464358,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 460698,
+          "line": 7583,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_host_read",
+      "callee": "c.fprintf",
+      "line": 7671,
+      "column": 170,
+      "offset": 466010,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 465069,
+          "line": 7656,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_host_put",
+      "callee": "c.fprintf",
+      "line": 7695,
+      "column": 170,
+      "offset": 467322,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 466373,
+          "line": 7679,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_tlit",
+      "callee": "c.fprintf",
+      "line": 7762,
+      "column": 172,
+      "offset": 470468,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 469435,
+          "line": 7741,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_ulong(l2_program_arena, l2_rw%d, 1U, (cast: (ulong) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_ulong(l2_program_arena, l2_rw%d, 1U, (cast: (ulong) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_tlit",
+      "callee": "c.fprintf",
+      "line": 7766,
+      "column": 172,
+      "offset": 470710,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 469435,
+          "line": 7741,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, (cast: (size_t) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, (cast: (size_t) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_tlit",
+      "callee": "c.fprintf",
+      "line": 7770,
+      "column": 258,
+      "offset": 471036,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 6,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 469435,
+          "line": 7741,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 3U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 3U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_tlit",
+      "callee": "c.fprintf",
+      "line": 7770,
+      "column": 270,
+      "offset": 471048,
+      "length": 4,
+      "text": "\\out",
+      "argument": 5,
+      "argument_count": 6,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 469435,
+          "line": 7741,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "usuf",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 3U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\out, usuf, \\",
+      "predecessor_kind": "bare-name"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_tlit",
+      "callee": "c.fprintf",
+      "line": 7807,
+      "column": 174,
+      "offset": 473295,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 469435,
+          "line": 7741,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, (cast: (size_t) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, (cast: (size_t) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_tlit",
+      "callee": "c.fprintf",
+      "line": 7809,
+      "column": 180,
+      "offset": 473507,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 469435,
+          "line": 7741,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_unsigned(l2_program_arena, l2_rw%d, 1U, (cast: (unsigned) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_unsigned(l2_program_arena, l2_rw%d, 1U, (cast: (unsigned) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_tlit",
+      "callee": "c.fprintf",
+      "line": 7811,
+      "column": 175,
+      "offset": 473714,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 469435,
+          "line": 7741,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_ulong(l2_program_arena, l2_rw%d, 1U, (cast: (ulong) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_ulong(l2_program_arena, l2_rw%d, 1U, (cast: (ulong) %lluU)) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_reference_model_full",
+      "callee": "c.fprintf",
+      "line": 8357,
+      "column": 209,
+      "offset": 506762,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 504078,
+          "line": 8317,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_reference_model_full",
+      "callee": "c.fprintf",
+      "line": 8379,
+      "column": 209,
+      "offset": 508207,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 504078,
+          "line": 8317,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_reference_model_full",
+      "callee": "c.fprintf",
+      "line": 8388,
+      "column": 214,
+      "offset": 508797,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 5,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 504078,
+          "line": 8317,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 1U, (cast: (@: void) %s[%d])) != 0\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 1U, (cast: (@: void) %s[%d])) != 0\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_selected_model_tail_full",
+      "callee": "c.fprintf",
+      "line": 8414,
+      "column": 205,
+      "offset": 510288,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 509186,
+          "line": 8394,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_selected_model_tail_full",
+      "callee": "c.fprintf",
+      "line": 8434,
+      "column": 201,
+      "offset": 511897,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 509186,
+          "line": 8394,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_local_model_at",
+      "callee": "c.fprintf",
+      "line": 8616,
+      "column": 202,
+      "offset": 521532,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 519146,
+          "line": 8578,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_ns_value_at",
+      "callee": "c.fprintf",
+      "line": 8656,
+      "column": 190,
+      "offset": 523705,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 522017,
+          "line": 8626,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, 0U) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, 0U) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_ns_value_at",
+      "callee": "c.fprintf",
+      "line": 8663,
+      "column": 173,
+      "offset": 524454,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 522017,
+          "line": 8626,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_ns_value_at",
+      "callee": "c.fprintf",
+      "line": 8702,
+      "column": 169,
+      "offset": 527009,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 522017,
+          "line": 8626,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_admit_project_at",
+      "callee": "c.fprintf",
+      "line": 8792,
+      "column": 182,
+      "offset": 532596,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 5,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 531073,
+          "line": 8773,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 4U, (cast: (@: void) %s[%d])) != 0\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 4U, (cast: (@: void) %s[%d])) != 0\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_reference_receive_span",
+      "callee": "c.fprintf",
+      "line": 9047,
+      "column": 172,
+      "offset": 548817,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 545298,
+          "line": 8989,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, 1U) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, 1U) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_ownnode",
+      "callee": "c.fprintf",
+      "line": 9726,
+      "column": 174,
+      "offset": 594189,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 593025,
+          "line": 9709,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_write",
+      "callee": "c.fprintf",
+      "line": 9765,
+      "column": 172,
+      "offset": 596584,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 595004,
+          "line": 9742,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, 1U) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, 1U) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_write",
+      "callee": "c.fprintf",
+      "line": 9777,
+      "column": 174,
+      "offset": 597410,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 595004,
+          "line": 9742,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_write",
+      "callee": "c.fprintf",
+      "line": 9796,
+      "column": 174,
+      "offset": 598723,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 595004,
+          "line": 9742,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %zuU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_arg_lex",
+      "callee": "c.fprintf",
+      "line": 10663,
+      "column": 169,
+      "offset": 647107,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 646565,
+          "line": 10656,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_callee_at",
+      "callee": "c.fprintf",
+      "line": 10701,
+      "column": 205,
+      "offset": 649777,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 647519,
+          "line": 10671,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_callee_at",
+      "callee": "c.fprintf",
+      "line": 10714,
+      "column": 120,
+      "offset": 650413,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 647519,
+          "line": 10671,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 1U, (cast: (@: void) \"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 1U, (cast: (@: void) \", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_callee_at",
+      "callee": "c.fprintf",
+      "line": 10718,
+      "column": 120,
+      "offset": 650756,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 647519,
+          "line": 10671,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 1U, (cast: (@: void) \"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_arena_ref_store(l2_program_arena, l2_rw%d, 1U, (cast: (@: void) \", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_callee_at",
+      "callee": "c.fprintf",
+      "line": 10722,
+      "column": 145,
+      "offset": 651072,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 647519,
+          "line": 10671,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 2U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_arg_fb",
+      "callee": "c.fprintf",
+      "line": 10785,
+      "column": 169,
+      "offset": 654701,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 653022,
+          "line": 10758,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_arg",
+      "callee": "c.fprintf",
+      "line": 10817,
+      "column": 169,
+      "offset": 656841,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 655917,
+          "line": 10807,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_reception",
+      "callee": "c.fprintf",
+      "line": 13983,
+      "column": 169,
+      "offset": 840162,
+      "length": 4,
+      "text": "\\out",
+      "argument": 3,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out",
+          "text": "int@: out",
+          "offset": 839358,
+          "line": 13971,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [],
+      "previous_actual": "\"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\"",
+      "call_prefix": "c.fprintf(out_cell[0], \"        if: lmx_walk_store_size(l2_program_arena, l2_rw%d, 1U, %dU) != c.LMX_WALK_OK\\n            return: 1\\n\", \\",
+      "predecessor_kind": "quoted"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_body_var_slots",
+      "callee": "c.lm_compiler_source_field_slot",
+      "line": 19229,
+      "column": 62,
+      "offset": 1143584,
+      "length": 5,
+      "text": "\\made",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "made",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "made",
+          "text": "int@: made",
+          "offset": 1142948,
+          "line": 19217,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_core.lm2",
+          "line": 5502,
+          "formal": "int: slot"
+        }
+      ],
+      "previous_actual": "own",
+      "call_prefix": "c.lm_compiler_source_field_slot(source, own, \\",
+      "predecessor_kind": "bare-name"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_body_var_slots",
+      "callee": "lm_compiler_emit_root_head",
+      "line": 19231,
+      "column": 74,
+      "offset": 1143711,
+      "length": 5,
+      "text": "\\made",
+      "argument": 2,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "made",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "made",
+          "text": "int@: made",
+          "offset": 1142948,
+          "line": 19217,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_emit.lm2",
+          "line": 13671,
+          "formal": "int: slot"
+        }
+      ],
+      "previous_actual": "into",
+      "call_prefix": "lm_compiler_emit_root_head(into, \\",
+      "predecessor_kind": "bare-name"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_body_var_slots",
+      "callee": "c.lm_compiler_source_field_slot",
+      "line": 19248,
+      "column": 66,
+      "offset": 1144759,
+      "length": 5,
+      "text": "\\made",
+      "argument": 3,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "made",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "made",
+          "text": "int@: made",
+          "offset": 1142948,
+          "line": 19217,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_core.lm2",
+          "line": 5502,
+          "formal": "int: slot"
+        }
+      ],
+      "previous_actual": "own",
+      "call_prefix": "c.lm_compiler_source_field_slot(source, own, \\",
+      "predecessor_kind": "bare-name"
+    },
+    {
+      "module": "l2_frontend_emit.lm2",
+      "caller": "lm_compiler_rw_body_var_slots",
+      "callee": "lm_compiler_emit_root_head",
+      "line": 19250,
+      "column": 78,
+      "offset": 1144894,
+      "length": 5,
+      "text": "\\made",
+      "argument": 2,
+      "argument_count": 3,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "made",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "made",
+          "text": "int@: made",
+          "offset": 1142948,
+          "line": 19217,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_emit.lm2",
+          "line": 13671,
+          "formal": "int: slot"
+        }
+      ],
+      "previous_actual": "into",
+      "call_prefix": "lm_compiler_emit_root_head(into, \\",
+      "predecessor_kind": "bare-name"
+    },
+    {
+      "module": "l2_frontend_helpers.lm2",
+      "caller": "lm_compiler_reference_fields",
+      "callee": "lm_compiler_next_active",
+      "line": 1630,
+      "column": 45,
+      "offset": 66951,
+      "length": 6,
+      "text": "\\first",
+      "argument": 1,
+      "argument_count": 1,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "first",
+      "declarations": [
+        {
+          "type": "c.LmP0Field",
+          "depth": 2,
+          "variable": "first",
+          "text": "c.LmP0Field@@: first",
+          "offset": 66872,
+          "line": 1629,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_helpers.lm2",
+          "line": 127,
+          "formal": "c.LmP0Field@: field"
+        }
+      ],
+      "previous_actual": null,
+      "call_prefix": "lm_compiler_next_active(\\",
+      "predecessor_kind": "first"
+    },
+    {
+      "module": "l2_frontend_resolve.lm2",
+      "caller": "lm_compiler_colon_simple_ty",
+      "callee": "c.lm_compiler_ft_is_free",
+      "line": 1233,
+      "column": 49,
+      "offset": 68767,
+      "length": 7,
+      "text": "\\out_ty",
+      "argument": 1,
+      "argument_count": 1,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out_ty",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out_ty",
+          "text": "int@: out_ty",
+          "offset": 66223,
+          "line": 1184,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_helpers.lm2",
+          "line": 3602,
+          "formal": "int: ft"
+        }
+      ],
+      "previous_actual": null,
+      "call_prefix": "c.lm_compiler_ft_is_free(\\",
+      "predecessor_kind": "first"
+    },
+    {
+      "module": "l2_frontend_resolve.lm2",
+      "caller": "lm_compiler_node_head_select",
+      "callee": "c.lm_compiler_m_nsof",
+      "line": 3223,
+      "column": 73,
+      "offset": 165187,
+      "length": 5,
+      "text": "\\host",
+      "argument": 1,
+      "argument_count": 1,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "host",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "host",
+          "text": "int@: host",
+          "offset": 164244,
+          "line": 3202,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_views.lm2",
+          "line": 604,
+          "formal": "int: mi"
+        }
+      ],
+      "previous_actual": null,
+      "call_prefix": "c.lm_compiler_m_nsof(\\",
+      "predecessor_kind": "first"
+    },
+    {
+      "module": "l2_frontend_resolve.lm2",
+      "caller": "lm_compiler_node_head_select",
+      "callee": "lm_compiler_root_heads",
+      "line": 3234,
+      "column": 37,
+      "offset": 165519,
+      "length": 5,
+      "text": "\\host",
+      "argument": 1,
+      "argument_count": 7,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "host",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "host",
+          "text": "int@: host",
+          "offset": 164244,
+          "line": 3202,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_resolve.lm2",
+          "line": 3075,
+          "formal": "int: mi"
+        }
+      ],
+      "previous_actual": null,
+      "call_prefix": "lm_compiler_root_heads(\\",
+      "predecessor_kind": "first"
+    },
+    {
+      "module": "l2_frontend_types.lm2",
+      "caller": "lm_compiler_predef_result_ty",
+      "callee": "c.lm_compiler_result_value_ty",
+      "line": 701,
+      "column": 54,
+      "offset": 37916,
+      "length": 7,
+      "text": "\\out_ty",
+      "argument": 1,
+      "argument_count": 1,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out_ty",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out_ty",
+          "text": "int@: out_ty",
+          "offset": 37519,
+          "line": 691,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_values.lm2",
+          "line": 1040,
+          "formal": "int: code"
+        }
+      ],
+      "previous_actual": null,
+      "call_prefix": "c.lm_compiler_result_value_ty(\\",
+      "predecessor_kind": "first"
+    },
+    {
+      "module": "l2_frontend_types.lm2",
+      "caller": "lm_compiler_contract_formal_here",
+      "callee": "c.lm_compiler_type_parts",
+      "line": 1001,
+      "column": 46,
+      "offset": 54021,
+      "length": 7,
+      "text": "\\out_ty",
+      "argument": 1,
+      "argument_count": 4,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out_ty",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out_ty",
+          "text": "int@: out_ty",
+          "offset": 53353,
+          "line": 985,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_values.lm2",
+          "line": 1377,
+          "formal": "int: raw"
+        }
+      ],
+      "previous_actual": null,
+      "call_prefix": "c.lm_compiler_type_parts(\\",
+      "predecessor_kind": "first"
+    },
+    {
+      "module": "l2_frontend_values.lm2",
+      "caller": "lm_compiler_method_part_seg",
+      "callee": "lm_compiler_part_slot",
+      "line": 1717,
+      "column": 35,
+      "offset": 76206,
+      "length": 9,
+      "text": "\\out_part",
+      "argument": 2,
+      "argument_count": 2,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "out_part",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "out_part",
+          "text": "int@: out_part",
+          "offset": 75590,
+          "line": 1704,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_values.lm2",
+          "line": 3443,
+          "formal": "int: part"
+        }
+      ],
+      "previous_actual": "mi",
+      "call_prefix": "lm_compiler_part_slot(mi, \\",
+      "predecessor_kind": "bare-name"
+    },
+    {
+      "module": "l2_frontend_values.lm2",
+      "caller": "lm_compiler_emit_roots_mark",
+      "callee": "lm_compiler_emit_roots_mark_named",
+      "line": 3669,
+      "column": 77,
+      "offset": 166721,
+      "length": 3,
+      "text": "\\id",
+      "argument": 5,
+      "argument_count": 5,
+      "kind": "raw_direct_dereference",
+      "dereference_depth": 1,
+      "base": "id",
+      "declarations": [
+        {
+          "type": "int",
+          "depth": 1,
+          "variable": "id",
+          "text": "int@: id",
+          "offset": 166424,
+          "line": 3660,
+          "kind": "formal"
+        }
+      ],
+      "target_formals": [
+        {
+          "module": "l2_frontend_values.lm2",
+          "line": 3640,
+          "formal": "int: id"
+        }
+      ],
+      "previous_actual": "\"l2_gr_mark\"",
+      "call_prefix": "lm_compiler_emit_roots_mark_named(mi, ind, arena, \"l2_gr_mark\", \\",
+      "predecessor_kind": "quoted"
+    }
+  ],
+  "already_grouped": [
+    {
+      "module": "l2_frontend_context.lm2",
+      "line": 1356,
+      "callee": "lm_compiler_contract_source_end",
+      "argument": 2,
+      "text": "(\\horizon_on)"
+    },
+    {
+      "module": "l2_frontend_context.lm2",
+      "line": 1356,
+      "callee": "lm_compiler_contract_source_end",
+      "argument": 3,
+      "text": "(\\horizon_at)"
+    }
+  ]
+}

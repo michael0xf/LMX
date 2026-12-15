@@ -1,0 +1,2 @@
+address :@hash\xxhash_modern\XXH_MALLOCF_XXH32_state_t hash\xxhash_modern\XXH32_createState()
+hasAddress :int (address != 0)

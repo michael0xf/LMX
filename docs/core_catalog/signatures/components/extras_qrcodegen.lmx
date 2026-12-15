@@ -1,0 +1,54 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_extras_qrcodegen:
+    Facades:
+        qrcodegen_calcSegmentBufferSize :: image\code\qrcodegen\case\mixed_enum_qrcodegen_Mode_size_t\mode_numChars_to_size_t
+        qrcodegen_encodeBinary :: image\code\qrcodegen\case\mixed_uint8_t_array_parameter_size_t_uint8_t_array_parameter_enum_qr_839ec4271c89\dataAndTemp_dataLen_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_encodeSegments :: image\code\qrcodegen\case\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_3185fc3dfae9\segs_len_ecl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeSegmentsAdvanced :: image\code\qrcodegen\case\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_06f30f4318e8\segs_len_ecl_minVersion_maxVersion_mask_boostEcl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeText :: image\code\qrcodegen\case\mixed_const_char_ptr_uint8_t_array_parameter_uint8_t_array_parameter_f4c49e2af847\text_tempBuffer_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_getModule :: image\code\qrcodegen\case\mixed_const_uint8_t_array_parameter_int_int\qrcode_x_y_to_native_bool
+        qrcodegen_getSize :: image\code\qrcodegen\case\const_uint8_t_array_parameter\qrcode_to_int
+        qrcodegen_isAlphanumeric :: image\code\qrcodegen\case\const_char_ptr\text_to_native_bool
+        qrcodegen_isNumeric :: image\code\qrcodegen\case\const_char_ptr\text_to_native_bool
+        qrcodegen_makeAlphanumeric :: image\code\qrcodegen\case\mixed_const_char_ptr_uint8_t_array_parameter\text_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeBytes :: image\code\qrcodegen\case\mixed_const_uint8_t_array_parameter_size_t_uint8_t_array_parameter\data_len_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeEci :: image\code\qrcodegen\case\mixed_long_uint8_t_array_parameter\assignVal_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeNumeric :: image\code\qrcodegen\case\mixed_const_char_ptr_uint8_t_array_parameter\digits_buf_to_struct_qrcodegen_Segment
+    Native:
+        qrcodegen_calcSegmentBufferSize :: image\code\qrcodegen\case\mixed_enum_qrcodegen_Mode_size_t\mode_numChars_to_size_t
+        qrcodegen_encodeBinary :: image\code\qrcodegen\case\mixed_uint8_t_array_parameter_size_t_uint8_t_array_parameter_enum_qr_839ec4271c89\dataAndTemp_dataLen_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_encodeSegments :: image\code\qrcodegen\case\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_3185fc3dfae9\segs_len_ecl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeSegmentsAdvanced :: image\code\qrcodegen\case\mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_06f30f4318e8\segs_len_ecl_minVersion_maxVersion_mask_boostEcl_tempBuffer_qrcode_to_native_bool
+        qrcodegen_encodeText :: image\code\qrcodegen\case\mixed_const_char_ptr_uint8_t_array_parameter_uint8_t_array_parameter_f4c49e2af847\text_tempBuffer_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool
+        qrcodegen_getModule :: image\code\qrcodegen\case\mixed_const_uint8_t_array_parameter_int_int\qrcode_x_y_to_native_bool
+        qrcodegen_getSize :: image\code\qrcodegen\case\const_uint8_t_array_parameter\qrcode_to_int
+        qrcodegen_isAlphanumeric :: image\code\qrcodegen\case\const_char_ptr\text_to_native_bool
+        qrcodegen_isNumeric :: image\code\qrcodegen\case\const_char_ptr\text_to_native_bool
+        qrcodegen_makeAlphanumeric :: image\code\qrcodegen\case\mixed_const_char_ptr_uint8_t_array_parameter\text_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeBytes :: image\code\qrcodegen\case\mixed_const_uint8_t_array_parameter_size_t_uint8_t_array_parameter\data_len_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeEci :: image\code\qrcodegen\case\mixed_long_uint8_t_array_parameter\assignVal_buf_to_struct_qrcodegen_Segment
+        qrcodegen_makeNumeric :: image\code\qrcodegen\case\mixed_const_char_ptr_uint8_t_array_parameter\digits_buf_to_struct_qrcodegen_Segment
+
+C99SignatureIndex_extras_qrcodegen:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "extras:qrcodegen"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_0fd95e0845734005 :@ ("qrcodegen_makeBytes";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_makeBytes";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_makeBytes";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_0fd95e0845734005";"")
+        capi_32335b1553244aae :@ ("qrcodegen_calcSegmentBufferSize";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_calcSegmentBufferSize";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_calcSegmentBufferSize";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_32335b1553244aae";"")
+        capi_4768e115539dce6b :@ ("qrcodegen_isNumeric";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_isNumeric";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_isNumeric";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_4768e115539dce6b";"")
+        capi_56f12dbc5a34ae1f :@ ("qrcodegen_makeEci";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_makeEci";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_makeEci";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_56f12dbc5a34ae1f";"")
+        capi_65187046eaffcf92 :@ ("qrcodegen_encodeBinary";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_encodeBinary";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_encodeBinary";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_65187046eaffcf92";"")
+        capi_7f218d1787f90060 :@ ("qrcodegen_encodeSegmentsAdvanced";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_encodeSegmentsAdvanced";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_encodeSegmentsAdvanced";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_7f218d1787f90060";"")
+        capi_8accdad006b01311 :@ ("qrcodegen_encodeText";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_encodeText";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_encodeText";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_8accdad006b01311";"")
+        capi_a122e965b5e2274b :@ ("qrcodegen_getModule";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_getModule";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_getModule";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_a122e965b5e2274b";"")
+        capi_afdcdccab64f388a :@ ("qrcodegen_isAlphanumeric";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_isAlphanumeric";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_isAlphanumeric";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_afdcdccab64f388a";"")
+        capi_b8f00c94c4a07583 :@ ("qrcodegen_makeAlphanumeric";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_makeAlphanumeric";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_makeAlphanumeric";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_b8f00c94c4a07583";"")
+        capi_be22a293de9daf6d :@ ("qrcodegen_getSize";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_getSize";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_getSize";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_be22a293de9daf6d";"")
+        capi_c96c767439ad35d3 :@ ("qrcodegen_BUFFER_LEN_FOR_VERSION";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_c96c767439ad35d3";"")
+        capi_d3a76b5635b38a20 :@ ("qrcodegen_encodeSegments";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_encodeSegments";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_encodeSegments";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_d3a76b5635b38a20";"")
+        capi_d61d105219a1b755 :@ ("qrcodegen_makeNumeric";"function";"C99Signatures_extras_qrcodegen\\Facades\\qrcodegen_makeNumeric";"C99Signatures_extras_qrcodegen\\Native\\qrcodegen_makeNumeric";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_qrcodegen\\Entries\\capi_d61d105219a1b755";"")

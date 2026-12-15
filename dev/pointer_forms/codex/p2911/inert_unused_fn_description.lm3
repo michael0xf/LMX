@@ -1,0 +1,8 @@
+@: Scope (
+    fn: bad (args: (); return: int; code: (return: 7); extra: ())
+)
+
+Case:
+    int: seen 0
+    keep:
+        data\seen := 42

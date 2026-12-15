@@ -1,0 +1,7 @@
+{
+  "format": "lmx-bootstrap-check-1",
+  "inputs": ["../../kernel-draft/kernel", "one_past_probe.lm2"],
+  "entry": "OnePastProbe\\run",
+  "data_model": "lp64",
+  "targetOs": "linux"
+}

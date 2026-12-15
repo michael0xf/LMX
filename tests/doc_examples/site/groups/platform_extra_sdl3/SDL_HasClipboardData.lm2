@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool ui\sdl\HasClipboardData(mime_type)
+if: flag
+    matches += 1

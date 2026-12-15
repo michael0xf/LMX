@@ -1,0 +1,24 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2
+@@ -690,9 +690,9 @@
+ # A parser assignment flag becomes an ordinary Lmx operator and its operands. No parser flag survives.
+ # The written selector is split here, once; consumers use the same nested field expression as every other path.
+ # The operand is the body written after `:=`, read by the one model of a Frame (§3.3) as the body of a Frame given by
+-# its head is: a single value -- a word, an unnamed int, an Lmx or a formed Frame -- is the operand itself.
+-# Any other body -- no field, several, or a named primitive place -- is the Structure of its fields as written
+-# (an unnamed Lmx), so that `args := (int: a)` gives the same Structure as `args: (int: a)`. An assignment written
++# its head is: a single value or declaration is the operand itself. A declaration represented
++# by a physical leaf is one form, just as its deferred representation is. An explicit group remains
++# the enclosing Structure, so `args := (int: a)` supplies the group containing the declaration. An assignment written
+ # there, `code := (total := total + d)`, is such a Frame -- a statement, no value: the operand is the body of that one
+ # statement. A consumer that evaluates the operand reads a Structure of one field as that field (lmx_graph_eval_value,
+ # lm_graph_emit_operand): a Frame applying a callable or merge stays that application.
+@@ -718,7 +718,7 @@
+     if: state != 0 && c.lmx_graph_count((cast: (c.Lmx@) rhs)) = 1U
+         single := c.lmx_graph_get_in(g, (cast: (c.Lmx@) rhs), 0U)
+         kind := c.lmx_graph_kind(g, single)
+-        if: kind = 2 || kind = 4 || (kind = 1 && c.lmx_graph_name_of(g, single) = 0)
++        if: kind = 1 || kind = 2 || kind = 4 || (kind = 10 && c.lmx_graph_name_of(g, single) != 0)
+             operand := single
+         ---
+         if: kind = 4 && c.lmx_graph_name_of(g, single) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) single), 0U)) = state\w_assign

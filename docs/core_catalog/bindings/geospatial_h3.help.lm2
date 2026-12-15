@@ -1,0 +1,89 @@
+C99Help_geospatial_h3:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "geospatial:h3"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "geo.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/geospatial_h3.lmx"
+    methodGuide :[]char "help/geospatial_h3.md#method-capi_3932e2695b69a859"
+    Brief:
+        title :[]char "H3 angular units"
+        summary :[]char "H3 indexes locations on a hierarchical hexagonal grid; its coordinate API uses radians."
+        operation :[]char "Convert zero degrees to exactly zero radians."
+        nativeSymbol :[]char "degsToRads"
+        cDeclaration :[]char "double degsToRads ( double degrees )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "4.6.0"
+        license :[]char "Apache-2.0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Угловые единицы H3"
+            summary :[]char "H3 индексирует положения на иерархической шестиугольной сетке. API координат использует радианы."
+            operation :[]char "Перевод нуля градусов точно в ноль радиан."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_3932e2695b69a859"
+        adapter :[]char "geo\\degsToRads"
+        call :[]char "geo\\degsToRads"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "degrees"
+            meaning :[]char "Angle in degrees."
+            valueNotation :[]char "0.0"
+    ---
+    Examples:
+        usage:
+            degrees :double
+            return: double
+            run:
+                return: geo\degsToRads(degrees)
+    ---
+    Tests:
+        file :[]char "geospatial_h3.help.lm2"
+        entry :[]char "C99Help_geospatial_h3\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_geospatial_h3\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Convert zero degrees to exactly zero radians."
+        behavior:
+            degrees :double
+            return: int
+            check:
+                double:
+                    input00_00 := degrees
+                    actual00 := C99Help_geospatial_h3\Examples\usage\run(input00_00)
+                if: actual00 != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/h3/src/h3lib/lib/latLng.c"
+            line :int 101
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "degsToRads multiplies the input by M_PI_180."
+            sha256 :[]char "5cf54a17dc33552cef84af4f8e40ccd861d53d361f782e924a93960caf6d0d03"
+        upstream000:
+            url :[]char "https://github.com/uber/h3"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/uber/h3/tar.gz/33ec62807261311a26eb59f8a1c95163c988efff"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/h3/src/h3lib/lib/latLng.c"
+            line :int 101
+            kind :[]char "c_source"
+            symbol :[]char "degsToRads"
+            sha256 :[]char "5cf54a17dc33552cef84af4f8e40ccd861d53d361f782e924a93960caf6d0d03"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-101"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-101"

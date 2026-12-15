@@ -1,0 +1,2 @@
+const: address :@char io\input\sdl\GetMouseNameForID(instance_id)
+hasAddress :int (address != 0)

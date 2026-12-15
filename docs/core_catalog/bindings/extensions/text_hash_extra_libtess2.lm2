@@ -1,0 +1,25 @@
+# Native additions for text_hash_extra:libtess2.
+include: "../geo.lm2"
+
+LibTess2Native:
+    PolygonElementsCall:
+        return: int
+        run:
+            return: c.TESS_POLYGONS
+    ---
+    PolygonElementsCallSignature :: PolygonElementsCall
+    polygonElements :@PolygonElementsCallSignature @(PolygonElementsCall\run)
+    UndefinedIndexCall:
+        return: int
+        run:
+            return: c.TESS_UNDEF
+    ---
+    UndefinedIndexCallSignature :: UndefinedIndexCall
+    undefinedIndex :@UndefinedIndexCallSignature @(UndefinedIndexCall\run)
+    OddWindingCall:
+        return: int
+        run:
+            return: c.TESS_WINDING_ODD
+    ---
+    OddWindingCallSignature :: OddWindingCall
+    oddWinding :@OddWindingCallSignature @(OddWindingCall\run)

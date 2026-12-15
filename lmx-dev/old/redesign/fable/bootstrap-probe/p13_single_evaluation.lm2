@@ -1,0 +1,23 @@
+# Bootstrap probe, rung 13: an actual is evaluated once.
+# Rule: the actual of a call is computed once and its value fills the place of the group; reading the place twice
+# does not repeat the call that produced the actual.
+# Entry: probe\run. Expected by the rule: Seen\value 14 (7 read twice), Seen\ticks 1; the run answers 0.
+probe:
+    Seen:
+        int: value 0
+        int: ticks 0
+    source:
+        return: int
+        tick:
+            Seen\ticks := Seen\ticks + 1
+            return: 7
+    ---
+    twice:
+        v:
+            int: v
+            return: int
+            sum:
+                return: v + v
+    ---
+    run:
+        Seen\value := twice\v\sum(source\tick())

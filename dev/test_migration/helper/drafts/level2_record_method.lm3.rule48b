@@ -1,0 +1,35 @@
+# Witness: метод под L2: — имя ветви записи; вызов внутри записи даёт 7, после записи — 90 (пин: result 790).
+# Перевод (правило 48, попытка 2): метод ветви записи — областью (без прежних форм fn:).
+@: Observed (
+    int: result 0
+)
+@: LeafArea (
+    return: int
+    leaf(
+        return: 90
+    )
+)
+@: OuterArea (
+    int: inside 0
+    int: outside 0
+    return: int
+    outer(
+        L2:
+            @: Leaf2 (
+                return: int
+                leaf(
+                    return: 7
+                )
+            )
+            inside := Leaf2\leaf()
+        outside := LeafArea\leaf()
+        return: inside * 100 + outside
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\result := OuterArea\outer()
+    end: main
+)
+main_case\main()

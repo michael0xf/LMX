@@ -1,0 +1,23 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/document.lm2"
+include: "../bindings/extensions/jansson.lm2"
+
+JanssonStrictDecode:
+    return: int
+    run:
+        []char:
+            duplicateKeysJson := "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+            validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
+            nameKey := "name\0"
+            countKey := "count\0"
+        invalid :@document\json\jansson\json_t document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+        Standard\assert(invalid = 0)
+        root :@document\json\jansson\json_t document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+        Standard\assert(root != 0)
+        const: name :@char document\json\string_value(document\json\object_get(root, @nameKey[0]))
+        Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
+        Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+        Standard\assert(Standard\strcmp(name "α") = 0)
+        Standard\puts("decoded name: α")
+        document\json\decref(root)
+        return: 0

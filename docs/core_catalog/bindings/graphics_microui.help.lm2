@@ -1,0 +1,99 @@
+C99Help_graphics_microui:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "graphics:microui"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ui.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/graphics_microui.lmx"
+    methodGuide :[]char "help/graphics_microui.md#method-capi_05763b940ffc14fe"
+    Brief:
+        title :[]char "Immediate-mode UI clipping"
+        summary :[]char "Build immediate-mode UI command lists with explicit context and rectangle state."
+        operation :[]char "Classify rectangle [20,20,2,2] against the current clip [0,0,10,10] as fully clipped."
+        nativeSymbol :[]char "mu_check_clip"
+        cDeclaration :[]char "int mu_check_clip ( mu_Context * ctx , mu_Rect r )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "0850aba86095"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Отсечение в immediate-mode UI"
+            summary :[]char "Построение списков UI-команд с явным контекстом и состоянием прямоугольников."
+            operation :[]char "Прямоугольник [20,20,2,2] полностью отсекается областью [0,0,10,10]."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_05763b940ffc14fe"
+        adapter :[]char "ui\\mu_check_clip"
+        call :[]char "ui\\mu_check_clip"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "ctx"
+            meaning :[]char "Live mu_Context with a nonempty clip stack whose top is x=0,y=0,w=10,h=10."
+        argument01:
+            name :[]char "r"
+            meaning :[]char "By-value mu_Rect with x=20,y=20,w=2,h=2, admitted using the selected ABI layout."
+    ---
+    Examples:
+        usage:
+            ctx :@ui\microui\mu_Context
+            r :ui\microui\mu_Rect
+            return: int
+            run:
+                return: ui\mu_check_clip(ctx r)
+    ---
+    Tests:
+        file :[]char "graphics_microui.help.lm2"
+        entry :[]char "C99Help_graphics_microui\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_graphics_microui\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Classify rectangle [20,20,2,2] against the current clip [0,0,10,10] as fully clipped."
+        behavior:
+            ctx :@ui\microui\mu_Context
+            r :ui\microui\mu_Rect
+            return: int
+            check:
+                input00_00 :@ui\microui\mu_Context ctx
+                input00_01 :ui\microui\mu_Rect r
+                actual00 :int C99Help_graphics_microui\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            line :int 32
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "MU_CLIP_PART is 1 and MU_CLIP_ALL is 2."
+            sha256 :[]char "9aa08e7f58c2152dbfcb4d7deb1f5d79ab1bf0c2809d87f3ff89dc34e24d0c63"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/microui/src/microui.c"
+            line :int 266
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Disjoint rectangles return MU_CLIP_ALL; an empty clip stack is invalid."
+            sha256 :[]char "880ce7e017fe307553586c9ba8291e9d9f56cdb20bc4188df072f1e8bd9af6dd"
+        upstream000:
+            url :[]char "https://codeload.github.com/rxi/microui/tar.gz/0850aba860959c3e75fb3e97120ca92957f9d057"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/rxi/microui"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/microui/src/microui.c"
+            line :int 266
+            kind :[]char "c_source"
+            symbol :[]char "mu_check_clip"
+            sha256 :[]char "880ce7e017fe307553586c9ba8291e9d9f56cdb20bc4188df072f1e8bd9af6dd"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-266"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-266"

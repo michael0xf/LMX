@@ -1,0 +1,2 @@
+observed :int64_t db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
+matches :int (observed = expected)

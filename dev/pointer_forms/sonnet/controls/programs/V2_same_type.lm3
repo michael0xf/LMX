@@ -1,0 +1,10 @@
+# V2_same_type: its type is the type of [][][]
+# Form: [](3): anyVolume
+# Norm: TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
+Case:
+    int: seen 0
+    run:
+        [](3): anyVolume
+        [][][]: other
+        if: typeof(anyVolume) = typeof(other)
+            data\seen := 42

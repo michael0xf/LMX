@@ -1,0 +1,2 @@
+status :document\hdf5\hdf5\H5HL_DLL_herr_t document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+failed :int (status < 0)

@@ -1,0 +1,5 @@
+FieldSpace:
+    return: int
+    run:
+        ascii :int 9
+        return: text\sdl\isspace(ascii)

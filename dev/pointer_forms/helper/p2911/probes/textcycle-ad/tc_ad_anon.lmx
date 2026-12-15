@@ -1,0 +1,5 @@
+int: a 1
+x:
+    (int: b 2
+     b := a)
+end: x

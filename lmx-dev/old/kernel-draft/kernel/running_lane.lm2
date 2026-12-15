@@ -1,0 +1,58 @@
+RunningLane:
+    schedule:
+        @lmx: schedule
+        return: int
+        ended:
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || \slot\lane = 0
+                return: 1
+            return: RunningWork\item\running((cast: (@lmx) \slot\lane)) = 0
+        reap:
+            if: ended() = 0
+                return: Manager\status\ok
+            return: join()
+        join:
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || \slot\lane = 0
+                return: Manager\status\ok
+            int: outcome RunningWork\item\join((cast: (@lmx) \slot\lane))
+            if: outcome != 0
+                return: Manager\status\invalid
+            \slot\lane := 0
+            return: Manager\status\ok
+        ---
+    arena_schedule:
+        @KernelArena: arena
+        @lmx: schedule
+        return: int
+        start:
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || \slot\owner = 0 || \slot\arena != arena
+                return: Manager\status\invalid
+            if: \slot\lane != 0
+                return: Manager\status\ok
+            @lmx: owner (cast: (@lmx) \slot\owner)
+            if: Thread\item_to_int\running(owner) = 0
+                return: Manager\status\ok
+            @lmx: lane RunningWork\arena_entry_argument\prepare(arena @payload\begin schedule)
+            if: lane = 0
+                return: Manager\status\invalid
+            \slot\lane := lane
+            if: RunningWork\item\launch(lane) != 0
+                \slot\lane := 0
+                return: Manager\status\invalid
+            return: Manager\status\ok
+        ---
+    payload:
+        @: payload
+        return: int
+        begin:
+            @lmx: schedule (cast: (@lmx) payload)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || \slot\owner = 0
+                return: Manager\status\invalid
+            @lmx: owner (cast: (@lmx) \slot\owner)
+            while: Thread\item_to_int\running(owner) != 0 && Schedule\item_to_int\read(schedule) = Schedule\state\waiting
+                Thread\item_ticks_now\step(owner 1U Clock\ulong\now())
+                Platform\ms\milliseconds(1U)
+            return: Manager\status\ok

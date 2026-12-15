@@ -1,0 +1,2 @@
+measured :size_t document\xml\libxml2\xmlMemSize(ptr)
+atLeast16 :int (measured >= 16)

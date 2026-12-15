@@ -1,0 +1,15 @@
+# Plan M7, step 4 (the author, 2026-11-10; the book, forms-declare-or-call): a structural form declares or calls and writes
+# no known place.  The cell a pointer names is a known place: `\p: 3` is refused -- it is written `\p := 3`.
+# The former root x is a local of the body: the subject is the dereference colon refusal, @ addresses the same local.
+@: FArea (
+    return: int
+    f(
+        int: x 1
+        @: p int 0
+        p := @ x
+        \p: 3
+        return: x
+    )
+)
+
+FArea\f()

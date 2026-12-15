@@ -1,0 +1,11 @@
+--- a/dev/l2src_sandbox/l2trans.lm1
++++ b/dev/l2src_sandbox/l2trans.lm1
+@@ -40673,7 +40673,7 @@
+         return: 0
+     compatible: l2_colon_types_compatible(target, plan\source_ft)
+     if: compatible != 0 && l2_prim_code_name(plan\source_ft) != 0 && c.strcmp(l2_prim_code_name(target), l2_prim_code_name(plan\source_ft)) != 0 && l2_cv_used = 0
+-        compatible: l2_convert_hit(l2_prim_code_name(plan\source_ft), l2_prim_code_name(target))
++        compatible: (l2_convert_hit(l2_prim_code_name(plan\source_ft), l2_prim_code_name(target)) != 0)
+         if: compatible != 0
+             l2_cv_used: 1
+         ---

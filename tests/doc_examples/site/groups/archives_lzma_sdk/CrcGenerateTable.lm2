@@ -1,0 +1,3 @@
+if: hasItem
+    archive\lzma_sdk\CrcGenerateTable()
+    calls += 1

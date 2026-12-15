@@ -1,0 +1,9 @@
+# Ordinary L2 owner of the native parser-inventory regression library.
+predef: "l2src/docs_parser_inventory_revision.lm1"
+
+fn: run () int
+    return: c.pir_run()
+---
+
+send: exit(exit_code: run(); stdout: ""; stderr: "")
+return

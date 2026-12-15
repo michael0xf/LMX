@@ -1,0 +1,5 @@
+@: main_case (
+        @: later_case (
+        )
+)
+main_case\main()

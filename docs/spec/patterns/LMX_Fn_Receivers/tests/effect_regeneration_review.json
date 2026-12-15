@@ -1,0 +1,28 @@
+{
+  "scope": "Two passes compare local failure names, external copy paths and source text",
+  "external_copies": {
+    "FxArrayRevisionDynamicResize\\run": [
+      "sys\\resize\\throws"
+    ]
+  },
+  "source_format": "as_authored",
+  "runtime_executed": false,
+  "effect_inference_performed": false,
+  "normalizer": "tools/sync_effects.py",
+  "contracts": 421,
+  "explicit_declarations": 397,
+  "shared_lists": 20,
+  "all_explicit_contracts_preserved": true,
+  "prior_report_contracts_preserved": true,
+  "non_throws_code_unchanged": true,
+  "idempotent": true,
+  "second_run_changed_files": [],
+  "resolved_contracts_sha256": "a824435047af4c3d480182dc619e93c98897aae2c4e1f517a2ce1acad8a4283f",
+  "limitations": [
+    "Existing conservative overdeclarations are intentionally preserved, including old blanket fixture names.",
+    "No calls, implicit failures, dynamic targets, catch coverage, or rethrows are inferred or proved.",
+    "Only authored identifier lists and unambiguous copy streams are resolved; other syntax is an error.",
+    "Source formatting is preserved unless --normalize is explicitly requested. Long Throws are a documented language benefit.",
+    "Empty legacy report entries mean no explicit list was recorded; they do not prove a method cannot fail."
+  ]
+}

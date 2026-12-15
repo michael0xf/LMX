@@ -1,0 +1,3 @@
+int:
+    status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+    succeeded := status = 0

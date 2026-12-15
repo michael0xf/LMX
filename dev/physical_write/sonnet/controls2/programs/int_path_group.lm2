@@ -1,0 +1,12 @@
+# int_path_group: an int field already reads its right side by contract 0.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: 2.3, must not change (path).
+# The expected outcome: ../EXPECTED.tsv.
+@: D (
+    int: n 1
+)
+int: k 7
+D\n := (k)
+int: a 0
+a := 40 + D\n
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,15 @@
+Model:
+    int: x 7
+Observed:
+    @: first 0
+    @: second 0
+    int: seen 0
+Case:
+    assign:
+        Observed\first := @Model
+        Observed\second := Observed\first
+        Observed\first\x := 9
+        Observed\seen := Observed\second\x
+    reread:
+        Observed\second\x := 12
+        Observed\seen := Observed\first\x

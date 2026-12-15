@@ -1,0 +1,26 @@
+# A computed field read through a path executes its written declaration (#call-frame-20261115); a number is not a Structure value, so length refuses it.
+# The reads run in the root's sub main, which names the root by `node[0]`; `before` and `Holder` are the root's
+# places, denoted transparently (#binding-caller-place).
+@: Observed (
+    int: calls 0
+    int: before 0
+)
+@: touch_case (
+    return: int
+    touch:
+        Observed\calls := Observed\calls + 1
+        return: 7
+    end: touch
+)
+@: Holder (int: p touch_case\touch())
+int: before 0
+before := 1
+@: main_case (
+    main:
+        Observed\before := before
+        int: observed 0
+        before := 2
+    end: main
+)
+main_case\main()
+

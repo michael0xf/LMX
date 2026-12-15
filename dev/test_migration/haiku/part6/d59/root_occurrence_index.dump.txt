@@ -1,0 +1,14 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g5/root_occurrence_index.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: seen 0
+end: Observed
+@: shared (data [] 0)
+int: x 2
+int: x 3
+int: seen (data \ [1]x)
+main_case:
+    main: (:= (Observed \ seen) seen)
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2129

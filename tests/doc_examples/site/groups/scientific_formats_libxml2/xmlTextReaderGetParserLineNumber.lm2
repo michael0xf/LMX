@@ -1,0 +1,3 @@
+int:
+    measured := document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
+    atLeast16 := measured >= 16

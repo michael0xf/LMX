@@ -1,0 +1,32 @@
+DepthProbe:
+    T :lmx
+    T: left right
+    depth :int
+    required: right depth
+    return: int
+    apply:
+        return: depth
+
+DepthSource:
+    calls :int 0
+    return: int
+    get:
+        DepthSource\calls += 1
+        return: 1 + 9
+
+# Invoke preparation before translating the entry that uses the binary form.
+PrepareDepthOperator:
+    prepare:
+        throws: copy(@(FxRegisterOperator\register\throws))
+        FxRegisterOperator\register(@(DepthProbe\apply), @(FxOperatorTemplates\binary))
+
+Example:
+    return: @
+    run:
+        DepthSource\calls := 0
+        int:
+            infix := 5 .(DepthSource\get())DepthProbe\apply 6
+            prefix := .(1 + 9)DepthProbe\apply(right := 5)
+            x := 5
+            receiver := DepthProbe\apply(x, 6, depth := 10)
+        return: (infix prefix receiver DepthSource\calls)

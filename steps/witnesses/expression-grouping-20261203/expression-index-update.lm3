@@ -1,0 +1,15 @@
+[]int: items [10 20 30]
+Probe:
+    int: value 0
+    int: after 0
+    int: calls 0
+    run:
+        Probe\value := items[next()]++
+        Probe\after := items[1]
+    end: run
+end: Probe
+
+fn: next () int
+    Probe\calls := Probe\calls + 1
+    return: 1
+end: next

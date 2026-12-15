@@ -1,0 +1,4 @@
+fn: probe (@: x) int
+    @@int: q 0
+    q := (cast: (@@int) x)
+    return: 42

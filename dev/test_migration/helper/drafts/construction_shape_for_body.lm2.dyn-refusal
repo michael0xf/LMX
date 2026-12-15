@@ -1,0 +1,14 @@
+# A for body is not its header: field 1 must remain a declaration.
+# fn в теле for (правило 36 — предмет отказа); вызов с неизвестным формалом сохранён.
+@: MainArea (
+    main(
+        int: n 0
+        for: (n := 0; n < 0; n := n + 1)
+            int: dummy 0
+            fn: take (int: value) int (return: value)
+            take(unknown := 1)
+        end: for
+    )
+)
+
+int: done 1

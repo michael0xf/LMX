@@ -1,0 +1,174 @@
+{
+  "HTML-файл пользователя.": {
+    "ru": "Передайте исходный файл HTML.",
+    "en": "Supply an HTML file."
+  },
+  "Markdown из stdin или указанного файла.": {
+    "ru": "Текст Markdown поступает из указанного файла или со стандартного ввода.",
+    "en": "Read Markdown from the named file or standard input."
+  },
+  "PNG-файл пользователя.": {
+    "ru": "Передайте изображение PNG.",
+    "en": "Supply a PNG image."
+  },
+  "PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.": {
+    "ru": "Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres.",
+    "en": "Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres."
+  },
+  "PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.": {
+    "ru": "Отправьте четыре уведомления `NOTIFY TBL2` из второго клиента PostgreSQL. Соседний SQL-файл показывает вариант с правилом.",
+    "en": "Send four `NOTIFY TBL2` commands from another PostgreSQL client. The accompanying SQL file shows a rule-based variant."
+  },
+  "PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.": {
+    "ru": "Сначала выполните `testlibpq3.sql` в отдельной базе PostgreSQL для примеров.",
+    "en": "Run the accompanying `testlibpq3.sql` in a separate PostgreSQL example database first."
+  },
+  "Redis 6+ с RESP3, без обязательного TLS/auth; тестовые key:* будут изменены.": {
+    "ru": "Используйте отдельный Redis 6 или новее с RESP3 без обязательных TLS и авторизации. Пример изменяет ключи `key:*`.",
+    "en": "Use an isolated Redis 6 or later instance with RESP3 and no required TLS or authentication. This example changes `key:*` entries."
+  },
+  "Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.": {
+    "ru": "Пример обращается к Redis на 127.0.0.1:6379. Последний аргумент задаёт значение команды SET.",
+    "en": "This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET."
+  },
+  "Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.": {
+    "ru": "Укажите адрес и порт Redis либо сокет Unix. По умолчанию используется 127.0.0.1:6379.",
+    "en": "Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379."
+  },
+  "TOML в stdin либо пользовательском файле.": {
+    "ru": "Передайте TOML через стандартный ввод или укажите файл.",
+    "en": "Supply TOML on standard input or name an input file."
+  },
+  "WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.": {
+    "ru": "Укажите изображения WebP и имена выходных файлов в аргументах команды.",
+    "en": "Specify the WebP images and output filenames as command arguments."
+  },
+  "Win32 system dialogs.": {
+    "ru": "Пример использует системные диалоги Win32.",
+    "en": "The example uses Win32 system dialogs."
+  },
+  "Windows system dialogs либо внешние POSIX dialog tools/console fallback.": {
+    "ru": "В Windows открывается системный диалог. В POSIX используются внешняя программа диалога или консоль.",
+    "en": "Windows uses system dialogs. POSIX uses an external dialog tool or the console."
+  },
+  "XML в stdin.": {
+    "ru": "Передайте XML через стандартный ввод.",
+    "en": "Supply XML on standard input."
+  },
+  "YAML в stdin, результат в stdout.": {
+    "ru": "Передайте YAML через стандартный ввод. Результат поступит в стандартный вывод.",
+    "en": "Read YAML from standard input and send the result to standard output."
+  },
+  "stdout; входные тексты встроены в пример.": {
+    "ru": "Входные тексты приведены в коде. Результат поступит в стандартный вывод.",
+    "en": "The input texts are embedded in the code. Results go to standard output."
+  },
+  "Аудиоустройство воспроизведения; входного файла нет.; Интерактивный запуск; аудиоустройства при отборе не открывались.": {
+    "ru": "Для воспроизведения понадобится звуковое устройство. Сигнал формируется в программе.",
+    "en": "Playback requires an audio device. The program generates its own signal."
+  },
+  "Аудиофайл пользователя и аудиоустройство воспроизведения.; Интерактивный запуск; аудиоустройства при отборе не открывались.": {
+    "ru": "Подготовьте звуковой файл и устройство воспроизведения.",
+    "en": "Supply an audio file and a playback device."
+  },
+  "Входной PNG/QOI и выходное имя с расширением .png либо .qoi.": {
+    "ru": "Укажите входной файл PNG или QOI и имя результата с расширением .png или .qoi.",
+    "en": "Supply a PNG or QOI input and an output filename ending in .png or .qoi."
+  },
+  "Доступные системные аудиобэкенды.; Интерактивный запуск; аудиоустройства при отборе не открывались.": {
+    "ru": "Доступные способы работы со звуком зависят от системы.",
+    "en": "The available audio interfaces depend on the system."
+  },
+  "Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с поддерживаемым libssh2 ключом.": {
+    "ru": "Понадобятся сервер SSH/SFTP, учётная запись и ключ, поддерживаемый libssh2, в агенте SSH.",
+    "en": "Use an SSH/SFTP server, an account and an SSH agent holding a key supported by libssh2."
+  },
+  "Доступный локальный путь/каталог; программа только читает сведения о файлах.": {
+    "ru": "Укажите доступный локальный каталог. Программа читает сведения о файлах.",
+    "en": "Supply a readable local directory. The program reads file metadata."
+  },
+  "Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.": {
+    "ru": "Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов.",
+    "en": "The source specifies the server URL. HTTPS needs a trusted certificate bundle."
+  },
+  "Имена входного/выходного файла задаются аргументами.": {
+    "ru": "Передайте имена входного и выходного файлов в аргументах команды.",
+    "en": "Pass input and output filenames as command arguments."
+  },
+  "Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.": {
+    "ru": "Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты.",
+    "en": "Provide SHP and DBF files. Pass the names, fields and coordinates as arguments."
+  },
+  "Имена файлов/архива и режим CLI задаются аргументами.": {
+    "ru": "Имена файлов, архив и режим работы задаются в аргументах команды.",
+    "en": "Specify files, archive name and operation as command arguments."
+  },
+  "Интерактивный терминал с ANSI-последовательностями.": {
+    "ru": "Понадобится интерактивный терминал с поддержкой управляющих последовательностей ANSI.",
+    "en": "Use an interactive terminal supporting ANSI escape sequences."
+  },
+  "Локальный HTTP-сервер либо заменённый адрес localhost.": {
+    "ru": "Подготовьте локальный сервер HTTP или замените адрес localhost в исходнике.",
+    "en": "Provide a local HTTP server or replace the localhost address in the source."
+  },
+  "Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.": {
+    "ru": "Используйте отдельную базу MongoDB без обязательных TLS и SCRAM. Адрес подключения задаётся в командной строке.",
+    "en": "Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line."
+  },
+  "Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.": {
+    "ru": "Приложение предоставляет `nk_context`, обрабатывает ввод и рисует каждый кадр по полученным командам.",
+    "en": "The application supplies `nk_context`, processes input and renders each frame from the resulting commands."
+  },
+  "Путь выходного файла первым аргументом; файл будет создан или перезаписан.": {
+    "ru": "Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан.",
+    "en": "The first argument gives the output path. An existing file will be overwritten."
+  },
+  "Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.": {
+    "ru": "Для сервера нужен свободный порт TCP 8000. Примеры путей запроса — `/`, `/date`, `/count` и `/ip`.",
+    "en": "The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`."
+  },
+  "Свободный TCP-порт 8000; сервер работает до остановки пользователем.": {
+    "ru": "Сервер занимает порт TCP 8000, пока вы его не остановите.",
+    "en": "The server uses TCP port 8000 until stopped."
+  },
+  "Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.": {
+    "ru": "Замените `postit.example.com` адресом своего обработчика POST.",
+    "en": "Replace `postit.example.com` with the address of your POST handler."
+  },
+  "Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.": {
+    "ru": "Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах.",
+    "en": "Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments."
+  },
+  "Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.": {
+    "ru": "Понадобится доступное звуковое устройство. Аргументы указаны в исходнике.",
+    "en": "Use an available audio device and the arguments specified in the source."
+  },
+  "Текст NMEA в stdin; GPS-устройство не требуется.": {
+    "ru": "Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется.",
+    "en": "Supply NMEA text on standard input. No GPS receiver is needed."
+  },
+  "Указанные пользователем звуковые файлы и устройство вывода.; Интерактивный запуск; аудиоустройства при отборе не открывались.": {
+    "ru": "Укажите звуковые файлы и выберите устройство воспроизведения.",
+    "en": "Supply audio files and select a playback device."
+  },
+  "Устройства ввода и вывода; возможна акустическая обратная связь.; Интерактивный запуск; аудиоустройства при отборе не открывались.": {
+    "ru": "Понадобятся устройства записи и воспроизведения. Во избежание акустической обратной связи используйте наушники.",
+    "en": "Recording and playback devices are required. Use headphones to avoid acoustic feedback."
+  },
+  "Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.": {
+    "ru": "Выберите устройство записи и имя для выходного файла WAV.",
+    "en": "Choose a recording device and an output WAV filename."
+  },
+  "Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.": {
+    "ru": "Передайте текст с управляющими последовательностями из файла или через стандартный ввод.",
+    "en": "Read text with escape sequences from a file or standard input."
+  },
+  "Файлы пользователя; для dictionary_* также файл словаря.": {
+    "ru": "Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря.",
+    "en": "Supply the input files. The `dictionary_*` examples also need a dictionary file."
+  },
+  "Числовые строки stdin; форматы аргументов описаны в комментарии исходника.": {
+    "ru": "Передайте строки чисел через стандартный ввод. Форматы приведены в комментарии к программе.",
+    "en": "Supply numeric strings on standard input. The source comment lists supported formats."
+  }
+}

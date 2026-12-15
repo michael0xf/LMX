@@ -1,0 +1,5 @@
+# c1: C under independent: in the DATA of D; the body Run without a qualifier calls C() by the short name.
+# C has parent 0 and its own locals; it sends the exit itself: 11.
+@: D (independent: C(int: a 8; int: b 3; send: exit(exit_code: a + b; stdout: ""; stderr: "")); Run(C()))
+D\Run()
+return

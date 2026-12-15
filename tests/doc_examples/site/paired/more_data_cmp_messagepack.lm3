@@ -1,0 +1,27 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/archives_cmp.lm2"
+
+CmpMessagepack:
+    return: int
+    run:
+        file :@Standard\File Standard\tmpfile()
+        document\binary\cmp\cmp_ctx_t: writer reader
+        uint32_t:
+            count := 0
+            capacity := 8
+        number :int32_t 0
+        text :[8]char
+        Standard\assert(file != 0)
+        document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+        Standard\assert(document\binary\cmp_write_array(@writer, 2))
+        Standard\assert(document\binary\cmp_write_integer(@writer, -7))
+        Standard\assert(document\binary\cmp_write_str(@writer, "ok", 2))
+        Standard\rewind(file)
+        document\binary\cmp_init(@reader, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+        Standard\assert(document\binary\cmp_read_array(@reader, @count) && count = 2)
+        Standard\assert(document\binary\cmp_read_int(@reader, @number) && number = -7)
+        Standard\assert(document\binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
+        Standard\assert(Standard\fclose(file) = 0)
+        Standard\puts("MessagePack: [-7, ok]")
+        return: 0

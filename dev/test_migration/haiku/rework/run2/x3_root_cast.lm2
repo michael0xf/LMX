@@ -1,0 +1,4 @@
+int: n 5
+unsigned: x (cast: (unsigned) n)
+send: exit(exit_code: n; stdout: ""; stderr: "")
+return

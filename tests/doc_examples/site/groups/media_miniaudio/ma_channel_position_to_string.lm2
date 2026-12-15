@@ -1,0 +1,5 @@
+ChannelName:
+    return: const: @char
+    run:
+        channel :audio\miniaudio\ma_channel 2
+        return: audio\miniaudio\ma_channel_position_to_string(channel)

@@ -1,0 +1,43 @@
+predef: "l2src/lmx_arena.h.lm1"
+
+# Arena's array of references: a Structure's child-pointer array is an array of
+# the arena like every other (SPEC 1237 / SPEC 2 at 1141). The arena allocates
+# it, owns it, and its descriptor -- KIND_CHILDREN with TYPE_REFS (ABI number 7)
+# -- answers for every slot. data addresses an ordered array of void * child
+# values and array.size is exactly their count. A slot holds the address of its child's
+# value in the array of that child's type; a slot ADDRESS classifies as the
+# storage location it is (KIND_CHILDREN), never as the child.
+#
+# Only an empty parent may be opened. This storage constructor does not alter
+# structural parent link; graph-copy traversal performs parent fixups.
+prototype:
+    # A graph header selected by its actual typed pool, never by field shape
+    # or by casting a raw C/List descriptor. Both Structure and Array use it.
+    fn: lmx_graph_node_in (@: LmxArena arena; @: void value) @: Lmx
+    fn: lmx_graph_backing_cell_in (@: LmxArena arena; @: Lmx node; size_t: index) @: void
+    # One backing-cell address algorithm for graph fields and Array elements.
+    # The physical pool supplies stride; a primitive T cell is not void*.
+    fn: lmx_graph_cell_in (@: LmxArena arena; @: Lmx node; size_t: index) @: void
+    # Logical child value: a CHILDREN/REF cell holds an address; a primitive
+    # element IS its typed value cell (including a machine @T pointer cell).
+    fn: lmx_graph_value_in (@: LmxArena arena; @: Lmx node; size_t: index) @: void
+    # Construction-only: preserves the logical order of actual stable field
+    # addresses, using direct contiguous backing where possible.
+    fn: lmx_graph_fields_bind (@: LmxArena arena; @: Lmx node; @@: void cells) int
+    fn: lmx_graph_ref_store_in (@: LmxArena arena; @: Lmx node; size_t: index; @: void value) int
+    # Typed adapters of the SAME resolved cell/value, not another traversal.
+    fn: lmx_graph_ref_cell_in (@: LmxArena arena; @: Lmx node; size_t: index) @@: void
+    fn: lmx_graph_ref_struct_in (@: LmxArena arena; @: Lmx node; size_t: index) @: Lmx
+    fn: lmx_arena_refs_open_owned (@: LmxArena arena; @: Lmx parent; size_t: children) int
+    fn: lmx_arena_refs_open_profiled (@: LmxArena arena; @: Lmx parent; size_t: children; @: Lmx profile) int
+    # Slot address &children[index], or null when parent/data is null or index
+    # is out of range. A store through it rebinds that child reference; the
+    # parent's field count never changes.
+    fn: lmx_arena_ref_cell (@: Lmx parent; size_t: index) @@: void
+    # Current child value, or null when unset or out of range.
+    fn: lmx_arena_ref_value (@: Lmx parent; size_t: index) @: void
+    fn: lmx_arena_ref_store (@: Lmx parent; size_t: index; @: void value) int
+    # Only for closed-unit paths whose child is a compiler-proven Structure.
+    # This is not dynamic type discovery and not a generic raw-pointer cast.
+    fn: lmx_arena_ref_struct (@: Lmx parent; size_t: index) @: Lmx
+end: prototype

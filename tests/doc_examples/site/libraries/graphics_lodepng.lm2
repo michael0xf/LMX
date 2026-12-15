@@ -1,0 +1,5 @@
+PixelBits:
+    const: colorMode :@image\lodepng\LodePNGColorMode
+    return: uint
+    run:
+        return: image\lodepng\lodepng_get_bpp(colorMode)

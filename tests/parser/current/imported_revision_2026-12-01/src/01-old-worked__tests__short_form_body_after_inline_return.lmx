@@ -1,0 +1,7 @@
+lm_trans_text_equals:
+    const: (text :LmP0Text)
+    const: value :@char
+    return: int
+    run:
+        length :size_t c.strlen(value)
+        return: text\length = length && c.memcmp(text\data, value, length) = 0

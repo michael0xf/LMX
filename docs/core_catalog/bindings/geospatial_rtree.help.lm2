@@ -1,0 +1,101 @@
+C99Help_geospatial_rtree:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "geospatial:rtree"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "geo.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/geospatial_rtree.lmx"
+    methodGuide :[]char "help/geospatial_rtree.md#method-capi_d9aef1298360f406"
+    Brief:
+        title :[]char "Spatial rectangle index"
+        summary :[]char "Index axis-aligned rectangles and query their intersections; tree ownership is separate from application item ownership."
+        operation :[]char "Count two successfully inserted disjoint rectangles."
+        nativeSymbol :[]char "rtree_count"
+        cDeclaration :[]char "size_t rtree_count ( const struct rtree * tr )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "0.6.1"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Пространственный индекс прямоугольников"
+            summary :[]char "Индексирование прямоугольников вдоль координатных осей и поиск их пересечений. Владение деревом и объектами приложения разделено."
+            operation :[]char "Подсчёт двух успешно вставленных непересекающихся прямоугольников."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Require the retained two-dimensional DIMS configuration (RTREE_DIMS=2 when overridden) for the stated coordinate fixture; adapt all coordinates if a different dimension is selected."
+        condition01 :[]char "Check both insertion results; destroy the tree and release separately owned item resources after the call."
+    ---
+    Fixture:
+        entry :[]char "capi_d9aef1298360f406"
+        adapter :[]char "geo\\rtree_count"
+        call :[]char "geo\\rtree_count"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "tr"
+            meaning :[]char "Live default-dimensional rtree after successful insertion of two distinct rectangles, [0,0]-[1,1] and [2,2]-[3,3], with two live item handles."
+    ---
+    Examples:
+        usage:
+            const: tr :@geo\rtree\struct_rtree
+            return: size_t
+            run:
+                return: geo\rtree_count(tr)
+    ---
+    Tests:
+        file :[]char "geospatial_rtree.help.lm2"
+        entry :[]char "C99Help_geospatial_rtree\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_geospatial_rtree\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Count two successfully inserted disjoint rectangles."
+        behavior:
+            const: tr :@geo\rtree\struct_rtree
+            return: int
+            check:
+                const: input00_00 :@geo\rtree\struct_rtree tr
+                actual00 :size_t C99Help_geospatial_rtree\Examples\usage\run(input00_00)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+            line :int 48
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "rtree_insert copies rectangle coordinates and reports allocation failure."
+            sha256 :[]char "7e4cf4e35f8417cec157b9cefb1a613076f4622b6e8d37a1d1ecad3086b1babc"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/rtree/rtree.c"
+            line :int 13
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "DIMS defaults to 2 and RTREE_DIMS overrides it."
+            sha256 :[]char "c30f04c18e0521d5876dec99b26ffac5d11ca0bef73240cb052ce1b47e602fa0"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/rtree/rtree.c"
+            line :int 627
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "rtree_count returns the current stored item count."
+            sha256 :[]char "c30f04c18e0521d5876dec99b26ffac5d11ca0bef73240cb052ce1b47e602fa0"
+        upstream000:
+            url :[]char "https://github.com/tidwall/rtree.c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/tidwall/rtree.c/tar.gz/eebc774929f89fd5f4095f7c8835a87f2d2fb73f"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/rtree/rtree.c"
+            line :int 627
+            kind :[]char "c_source"
+            symbol :[]char "rtree_count"
+            sha256 :[]char "c30f04c18e0521d5876dec99b26ffac5d11ca0bef73240cb052ce1b47e602fa0"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-627"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-627"

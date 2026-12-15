@@ -1,0 +1,2 @@
+address :@char document\json\cjson\Print(item)
+hasAddress :int (address != 0)

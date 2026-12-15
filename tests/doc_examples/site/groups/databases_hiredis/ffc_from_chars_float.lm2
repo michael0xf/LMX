@@ -1,0 +1,7 @@
+ReadFfcFromCharsFloat:
+    const: start :@char
+    const: end :@char
+    givenOut :@float
+    return: db\redis\hiredis\ffc_result
+    run:
+        return: db\redis\hiredis\ffc_from_chars_float(start end givenOut)

@@ -1,0 +1,2477 @@
+C99Native_numeric_extra_libbf:
+    component :[]char "numeric_extra:libbf"
+    Types:
+        lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635:
+            source :[]char "const bf_t *"
+            role :[]char "parameter"
+        lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181:
+            source :[]char "const bfdec_t *"
+            role :[]char "parameter"
+        lmx_numeric_extra_libbf_readonly_char_1b94855ec6:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_numeric_extra_libbf_readonly_char_7200dac8ec:
+            source :[]char "const char * *"
+            role :[]char "parameter"
+        lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b:
+            source :[]char "const limb_t *"
+            role :[]char "parameter"
+        lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_numeric_extra_libbf_readonly_uint8_t_a1f291f149:
+            source :[]char "const uint8_t * *"
+            role :[]char "parameter"
+    Entries:
+        capi_d2d973366e726240:
+            symbol :[]char "bf_acos"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 414
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_40fbf3b4bdad0bea:
+            symbol :[]char "bf_add"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 282
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_11151dd089183532:
+            symbol :[]char "bf_add_si"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 284
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4f5d4530d6164277:
+            symbol :[]char "bf_asin"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 413
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_222a546fd2c86a66:
+            symbol :[]char "bf_atan"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 410
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_c922f0bed533db98:
+            symbol :[]char "bf_atan2"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 411
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_9f888009c89e55f5:
+            symbol :[]char "bf_atof"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 318
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_char_7200dac8ec"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_9b76c8a8c91e5e13:
+            symbol :[]char "bf_atof2"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 322
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_char_7200dac8ec"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_1f94194f44ff425d:
+            symbol :[]char "bf_can_round"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 387
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_47bbd9dc90a56774:
+            symbol :[]char "bf_clear_cache"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_clear_cache ( bf_context_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 198
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_da0b7b16007e4fd2:
+            symbol :[]char "bf_cmp"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_cmp ( const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 266
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_72d483ccc0f6925a:
+            symbol :[]char "bf_cmp_eq"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 267
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_6e56743d98b2dc2f:
+            symbol :[]char "bf_cmp_full"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_cmp_full ( const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 265
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_e0ed8d93d89cac66:
+            symbol :[]char "bf_cmp_le"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 272
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_18388a5dd92e3c90:
+            symbol :[]char "bf_cmp_lt"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 277
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_d932f4d8cc7c673e:
+            symbol :[]char "bf_cmpu"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_cmpu ( const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 264
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_276b1f570ec2f057:
+            symbol :[]char "bf_const_log2"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 401
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_2b78612ef40998b3:
+            symbol :[]char "bf_const_pi"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 402
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4ed51b1f7bfdc6a8:
+            symbol :[]char "bf_context_end"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_context_end ( bf_context_t * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 196
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_6ff60e60e0353b1c:
+            symbol :[]char "bf_context_init"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , void * realloc_opaque )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 194
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_2c50a2d45866896e:
+            symbol :[]char "bf_cos"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 407
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_487d280ed8a51e14:
+            symbol :[]char "bf_delete"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bf_delete ( bf_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 220
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b8f10be2d77b158a:
+            symbol :[]char "bf_div"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 290
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_1035c68376448cbb:
+            symbol :[]char "bf_divrem"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 292
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_9bf952830b155e9c:
+            symbol :[]char "bf_exp"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 403
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a915f313b72729a0:
+            symbol :[]char "bf_free"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bf_free ( bf_context_t * s , void * ptr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 211
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_0572138ef2b679cb:
+            symbol :[]char "bf_ftoa"
+            header :[]char "libbf.h"
+            signature :[]char "char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 372
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_c6f7119684b5d039:
+            symbol :[]char "bf_get_exp_bits"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bf_get_exp_bits ( bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 152
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_db382467ffe60684:
+            symbol :[]char "bf_get_exp_min"
+            header :[]char "libbf.h"
+            signature :[]char "slimb_t bf_get_exp_min ( const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "slimb_t"
+            line :size_t 303
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_191ddf7f12270312:
+            symbol :[]char "bf_get_fft_size"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 385
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_89460ca5a3853585:
+            symbol :[]char "bf_get_float64"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 261
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b9755024318ed55b:
+            symbol :[]char "bf_get_int32"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_get_int32 ( int * pres , const bf_t * a , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 377
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_26de958ce1107171:
+            symbol :[]char "bf_get_int64"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 378
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b8dfab4e78b286c6:
+            symbol :[]char "bf_get_uint64"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_get_uint64 ( uint64_t * pres , const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 379
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_7f930b09ea096b4e:
+            symbol :[]char "bf_init"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_init ( bf_context_t * s , bf_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 218
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_858e9215d96658f9:
+            symbol :[]char "bf_is_finite"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bf_is_finite ( const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 234
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b7b6b7def5381422:
+            symbol :[]char "bf_is_nan"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bf_is_nan ( const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 239
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_68347bd44ec60f0b:
+            symbol :[]char "bf_is_zero"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bf_is_zero ( const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 244
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_345ed07460974413:
+            symbol :[]char "bf_isqrt"
+            header :[]char "libbf.h"
+            signature :[]char "limb_t bf_isqrt ( limb_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "limb_t"
+            line :size_t 398
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4d061f477eb79022:
+            symbol :[]char "bf_log"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 404
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_6cba8d131c3a6d77:
+            symbol :[]char "bf_logic_and"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 306
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_bb593c1ff96d9cfd:
+            symbol :[]char "bf_logic_or"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 304
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a4d27fb2ccb12955:
+            symbol :[]char "bf_logic_xor"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 305
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a9cb5a4804cd5372:
+            symbol :[]char "bf_malloc"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void * bf_malloc ( bf_context_t * s , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 206
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_5f942455c6375ec8:
+            symbol :[]char "bf_max"
+            header :[]char "libbf.h"
+            signature :[]char "static inline slimb_t bf_max ( slimb_t a , slimb_t b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "slimb_t"
+            line :size_t 178
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_016aac46c700d1ac:
+            symbol :[]char "bf_memcpy"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bf_memcpy ( bf_t * r , const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 249
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_ceea2093a7c26836:
+            symbol :[]char "bf_min"
+            header :[]char "libbf.h"
+            signature :[]char "static inline slimb_t bf_min ( slimb_t a , slimb_t b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "slimb_t"
+            line :size_t 186
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_adc5f17dcd68908d:
+            symbol :[]char "bf_move"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_move ( bf_t * r , bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 260
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b8b79c72bfa05c6e:
+            symbol :[]char "bf_mul"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 285
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_30083e3c852a611f:
+            symbol :[]char "bf_mul_2exp"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 289
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_20ae7197e6d55e04:
+            symbol :[]char "bf_mul_log2_radix"
+            header :[]char "libbf.h"
+            signature :[]char "slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int is_ceil1 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "slimb_t"
+            line :size_t 388
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_f8d9dbe3a5deb830:
+            symbol :[]char "bf_mul_pow_radix"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 325
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_1c0a505e70244aa1:
+            symbol :[]char "bf_mul_si"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 287
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_692e7d836ebc10c9:
+            symbol :[]char "bf_mul_ui"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 286
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_3757aac35f030522:
+            symbol :[]char "bf_neg"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bf_neg ( bf_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 229
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_af2ec6c129d47d06:
+            symbol :[]char "bf_normalize_and_round"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 386
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_0182f6ab12e9f336:
+            symbol :[]char "bf_pow"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 406
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_e0f2b0069ed0f28b:
+            symbol :[]char "bf_print_str"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_print_str ( const char * str , const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 383
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_de97c4bb9a40f8dc:
+            symbol :[]char "bf_realloc"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 200
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_2f8afe2a7c6198aa:
+            symbol :[]char "bf_rem"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 294
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_8a660ec350654cc7:
+            symbol :[]char "bf_remquo"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 296
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_0817dbcfc406c738:
+            symbol :[]char "bf_resize"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_resize ( bf_t * r , limb_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 384
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_75fbac45f1fa7937:
+            symbol :[]char "bf_rint"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_rint ( bf_t * r , int rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 299
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_91408160fff3fef6:
+            symbol :[]char "bf_round"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 300
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_543d821aaf9341eb:
+            symbol :[]char "bf_set"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_set ( bf_t * r , const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 259
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_0ea20f78ba9de14b:
+            symbol :[]char "bf_set_exp_bits"
+            header :[]char "libbf.h"
+            signature :[]char "static inline bf_flags_t bf_set_exp_bits ( int n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bf_flags_t"
+            line :size_t 162
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_0542aec3f2a72265:
+            symbol :[]char "bf_set_float64"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_set_float64 ( bf_t * a , double d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 262
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_81af920de0f98e69:
+            symbol :[]char "bf_set_inf"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_set_inf ( bf_t * r , int is_neg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 258
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_5dc00a71ef0d0230:
+            symbol :[]char "bf_set_nan"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_set_nan ( bf_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 256
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_ebccf2b4e5b03801:
+            symbol :[]char "bf_set_si"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_set_si ( bf_t * r , int64_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 255
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_e05ec20c7410f2ac:
+            symbol :[]char "bf_set_ui"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_set_ui ( bf_t * r , uint64_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 254
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_efc90be011d59ffa:
+            symbol :[]char "bf_set_zero"
+            header :[]char "libbf.h"
+            signature :[]char "void bf_set_zero ( bf_t * r , int is_neg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 257
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_9bb0678881715dc8:
+            symbol :[]char "bf_sin"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 408
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_44c211ab62339d27:
+            symbol :[]char "bf_sqrt"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 302
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_959def0550091688:
+            symbol :[]char "bf_sqrtrem"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 301
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a57b85c5788a183e:
+            symbol :[]char "bf_sub"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 283
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_09b1affb58faf55d:
+            symbol :[]char "bf_tan"
+            header :[]char "libbf.h"
+            signature :[]char "int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 409
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b935cc3e8bb22c57:
+            symbol :[]char "bfdec_add"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 500
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4f2f6e001edf7d6d:
+            symbol :[]char "bfdec_add_si"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 504
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_0a9fc8a04ca610a5:
+            symbol :[]char "bfdec_atof"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 523
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_char_7200dac8ec"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_68748a2e4fed1df8:
+            symbol :[]char "bfdec_cmp"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 483
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_daef5b9c45617055:
+            symbol :[]char "bfdec_cmp_eq"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 487
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_c96fa220e2ed13c5:
+            symbol :[]char "bfdec_cmp_full"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 479
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_9ff606d07da55da3:
+            symbol :[]char "bfdec_cmp_le"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 491
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_7c021c27ea610efb:
+            symbol :[]char "bfdec_cmp_lt"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 495
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_0eee2c75869d4b56:
+            symbol :[]char "bfdec_cmpu"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 475
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_cf1e4849947b38bf:
+            symbol :[]char "bfdec_delete"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_delete ( bfdec_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 422
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_6dd19e96cf628012:
+            symbol :[]char "bfdec_div"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 510
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_edd2de0aa5e8c2c8:
+            symbol :[]char "bfdec_divrem"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 512
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_8cde6e90baae9fd4:
+            symbol :[]char "bfdec_from_f"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 526
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_5e8f3d6fcfbc7438:
+            symbol :[]char "bfdec_ftoa"
+            header :[]char "libbf.h"
+            signature :[]char "char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 522
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_bbefd6dc01cb1250:
+            symbol :[]char "bfdec_get_int32"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_get_int32 ( int * pres , const bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 519
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_260405adae2be8c3:
+            symbol :[]char "bfdec_init"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 418
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_1c24b4caa6fbd56d:
+            symbol :[]char "bfdec_is_finite"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_is_finite ( const bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 432
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_99e98c85bda73cb1:
+            symbol :[]char "bfdec_is_nan"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_is_nan ( const bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 437
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_63cae543134b0467:
+            symbol :[]char "bfdec_is_zero"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_is_zero ( const bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 442
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_cc9862ef86beeb78:
+            symbol :[]char "bfdec_memcpy"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 447
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_479c50cc8742a857:
+            symbol :[]char "bfdec_move"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 471
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_f0bdfa54c8acb96c:
+            symbol :[]char "bfdec_mul"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 506
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_8d9f06075530acf5:
+            symbol :[]char "bfdec_mul_si"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 508
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_ec0d3338f87c168e:
+            symbol :[]char "bfdec_neg"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_neg ( bfdec_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 427
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_2b573dc88d5868fd:
+            symbol :[]char "bfdec_normalize_and_round"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 535
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_e451b242b811ff66:
+            symbol :[]char "bfdec_pow_ui"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 520
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_d518c77c391450a3:
+            symbol :[]char "bfdec_print_str"
+            header :[]char "libbf.h"
+            signature :[]char "void bfdec_print_str ( const char * str , const bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 530
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_5db9bb540f23fe41:
+            symbol :[]char "bfdec_rem"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 514
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_420dd0ba183f77a4:
+            symbol :[]char "bfdec_resize"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_resize ( bfdec_t * r , limb_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 531
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a50ce035e8b8625f:
+            symbol :[]char "bfdec_rint"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_rint ( bfdec_t * r , int rnd_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 516
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4e67051435674471:
+            symbol :[]char "bfdec_round"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 518
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_3e68d59ab265b450:
+            symbol :[]char "bfdec_set"
+            header :[]char "libbf.h"
+            signature :[]char "static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 467
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_d223ca9914128778:
+            symbol :[]char "bfdec_set_inf"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 463
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_9dac58158323e931:
+            symbol :[]char "bfdec_set_nan"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_set_nan ( bfdec_t * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 455
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_7991ddc3b763cefa:
+            symbol :[]char "bfdec_set_si"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_set_si ( bfdec_t * r , int64_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 453
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_cf16cf534f9875f5:
+            symbol :[]char "bfdec_set_ui"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_set_ui ( bfdec_t * r , uint64_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 452
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_84db3940ff82e735:
+            symbol :[]char "bfdec_set_zero"
+            header :[]char "libbf.h"
+            signature :[]char "static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 459
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a9964ff9e4118428:
+            symbol :[]char "bfdec_sqrt"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 517
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4d2a7af96201d181:
+            symbol :[]char "bfdec_sub"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 502
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4fba6d3872f296b5:
+            symbol :[]char "bfdec_to_f"
+            header :[]char "libbf.h"
+            signature :[]char "int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 525
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_50ad8168b6ceb3ba:
+            symbol :[]char "clamp_int"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int clamp_int ( int val , int min_val , int max_val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 77
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a78e57fb2a55e230:
+            symbol :[]char "clz32"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int clz32 ( unsigned int a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 88
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_94c0b73bb37c7b47:
+            symbol :[]char "clz64"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int clz64 ( uint64_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 94
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_aa932435fa2a5e51:
+            symbol :[]char "ctz32"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int ctz32 ( unsigned int a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 100
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_94c5bffbfa030b78:
+            symbol :[]char "ctz64"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int ctz64 ( uint64_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 106
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_daeafcb0e886021c:
+            symbol :[]char "lmx_bf_dbuf_error"
+            header :[]char "cutils.h"
+            signature :[]char "static inline BOOL dbuf_error ( DynBuf * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "BOOL"
+            line :size_t 168
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_24734d37f4d63c22:
+            symbol :[]char "lmx_bf_dbuf_free"
+            header :[]char "cutils.h"
+            signature :[]char "void dbuf_free ( DynBuf * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 167
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b6e8d4bacefbee34:
+            symbol :[]char "lmx_bf_dbuf_init"
+            header :[]char "cutils.h"
+            signature :[]char "void dbuf_init ( DynBuf * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 150
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_37d4e8eb69b291fe:
+            symbol :[]char "lmx_bf_dbuf_init2"
+            header :[]char "cutils.h"
+            signature :[]char "void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_cc04122f1d3d5c9e:
+            symbol :[]char "lmx_bf_dbuf_printf"
+            header :[]char "cutils.h"
+            signature :[]char "int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , const char * fmt , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int )"
+            line :size_t 165
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+                item1 :[]char "result: unbalanced C declarator"
+        capi_db5f88b4de481195:
+            symbol :[]char "lmx_bf_dbuf_put"
+            header :[]char "cutils.h"
+            signature :[]char "int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 154
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_d587c69df2190991:
+            symbol :[]char "lmx_bf_dbuf_put_u16"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 161
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_9d21cf271e0c05b3:
+            symbol :[]char "lmx_bf_dbuf_put_u32"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 157
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4db99230635cbedd:
+            symbol :[]char "lmx_bf_dbuf_putc"
+            header :[]char "cutils.h"
+            signature :[]char "int dbuf_putc ( DynBuf * s , uint8_t c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 155
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_f5a681b15b72a573:
+            symbol :[]char "lmx_bf_dbuf_putstr"
+            header :[]char "cutils.h"
+            signature :[]char "int dbuf_putstr ( DynBuf * s , const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 156
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_ba894702a7d1b1cf:
+            symbol :[]char "lmx_bf_dbuf_realloc"
+            header :[]char "cutils.h"
+            signature :[]char "int dbuf_realloc ( DynBuf * s , size_t new_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 152
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_089d2c3ccf35cb00:
+            symbol :[]char "lmx_bf_dbuf_write"
+            header :[]char "cutils.h"
+            signature :[]char "int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 153
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_b2b9719a77e881b7:
+            symbol :[]char "get_u16"
+            header :[]char "cutils.h"
+            signature :[]char "static inline uint32_t get_u16 ( const uint8_t * tab )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 129
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_a1bf1a3f0c71b441:
+            symbol :[]char "get_u32"
+            header :[]char "cutils.h"
+            signature :[]char "static inline uint32_t get_u32 ( const uint8_t * tab )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 119
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_e2197016912d4fff:
+            symbol :[]char "max_int"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int max_int ( int a , int b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 61
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_5b4d32ac5267f622:
+            symbol :[]char "min_int"
+            header :[]char "cutils.h"
+            signature :[]char "static inline int min_int ( int a , int b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 69
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_8312182933c41b88:
+            symbol :[]char "lmx_bf_mp_add"
+            header :[]char "libbf.h"
+            signature :[]char "limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t n , limb_t carry )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "limb_t"
+            line :size_t 393
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_f6eec8629a9d1111:
+            symbol :[]char "lmx_bf_mp_add_ui"
+            header :[]char "libbf.h"
+            signature :[]char "limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "limb_t"
+            line :size_t 395
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_cdfa10d0667a4a68:
+            symbol :[]char "lmx_bf_mp_mul"
+            header :[]char "libbf.h"
+            signature :[]char "int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op1_size , const limb_t * op2 , limb_t op2_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 390
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_5bbfe1a319d1ffab:
+            symbol :[]char "lmx_bf_mp_print_str"
+            header :[]char "libbf.h"
+            signature :[]char "void mp_print_str ( const char * str , const limb_t * tab , limb_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 382
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_e648f88c0ca0576a:
+            symbol :[]char "lmx_bf_mp_recip"
+            header :[]char "libbf.h"
+            signature :[]char "int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 397
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b"
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_f9f1ec93d6bc034e:
+            symbol :[]char "lmx_bf_mp_sqrtrem"
+            header :[]char "libbf.h"
+            signature :[]char "int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 396
+            Conditions:
+                item0 :[]char "ifndef LIBBF_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4700be90f5073a78:
+            symbol :[]char "lmx_bf_pstrcat"
+            header :[]char "cutils.h"
+            signature :[]char "char * pstrcat ( char * buf , int buf_size , const char * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 58
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_4b70cc672378faa6:
+            symbol :[]char "lmx_bf_pstrcpy"
+            header :[]char "cutils.h"
+            signature :[]char "void pstrcpy ( char * buf , int buf_size , const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 57
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_1de74354ee1a02fa:
+            symbol :[]char "put_u16"
+            header :[]char "cutils.h"
+            signature :[]char "static inline void put_u16 ( uint8_t * tab , uint16_t val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 134
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_f06e09c4c96a910f:
+            symbol :[]char "put_u32"
+            header :[]char "cutils.h"
+            signature :[]char "static inline void put_u32 ( uint8_t * tab , uint32_t val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 124
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_e4216f6ad082ba4b:
+            symbol :[]char "lmx_bf_strstart"
+            header :[]char "cutils.h"
+            signature :[]char "int strstart ( const char * str , const char * val , const char * * ptr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 59
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_char_1b94855ec6"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_char_7200dac8ec"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_d828f607eb066697:
+            symbol :[]char "lmx_bf_unicode_from_utf8"
+            header :[]char "cutils.h"
+            signature :[]char "int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 176
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db"
+                item1 :[]char "lmx_numeric_extra_libbf_readonly_uint8_t_a1f291f149"
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"
+        capi_d7e23a9e8940c7b4:
+            symbol :[]char "lmx_bf_unicode_to_utf8"
+            header :[]char "cutils.h"
+            signature :[]char "int unicode_to_utf8 ( uint8_t * buf , unsigned int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libbf/cutils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 175
+            Conditions:
+                item0 :[]char "ifndef _CUTILS_H"
+            Targets:
+                item0 :[]char "LMX::libbf"
+                item1 :[]char "LMX::real"

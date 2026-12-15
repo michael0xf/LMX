@@ -1,0 +1,12 @@
+GRAPH-AFTER-BEGIN
+c.puts: """a
+c.puts: "|after"
+sendMessage:
+    exit:
+        exit_code: 7
+        stdout: ""
+        stderr: ""
+    end: exit
+end: sendMessage
+return
+GRAPH-AFTER-END

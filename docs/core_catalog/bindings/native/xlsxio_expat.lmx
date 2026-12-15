@@ -1,0 +1,1358 @@
+C99Native_xlsxio_expat:
+    component :[]char "xlsxio:expat"
+    Types:
+        lmx_xlsxio_expat_enum_XML_Error_5e7c1f7afa:
+            source :[]char "enum XML_Error"
+            role :[]char "result"
+        lmx_xlsxio_expat_enum_XML_Error_b595c1ccc6:
+            source :[]char "enum XML_Error"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_enum_XML_ParamEntityParsing_186bd9cafd:
+            source :[]char "enum XML_ParamEntityParsing"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec:
+            source :[]char "enum XML_Parser_Property"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_enum_XML_Prop_Error_cd50ad3591:
+            source :[]char "enum XML_Prop_Error"
+            role :[]char "result"
+        lmx_xlsxio_expat_enum_XML_Status_4f1eb23296:
+            source :[]char "enum XML_Status"
+            role :[]char "result"
+        lmx_xlsxio_expat_readonly_XML_Char_28caebeeec:
+            source :[]char "const XML_Char *"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_readonly_XML_Char_a5e41a513d:
+            source :[]char "const XML_Char *"
+            role :[]char "result"
+        lmx_xlsxio_expat_readonly_XML_Feature_4a279c96c6:
+            source :[]char "const XML_Feature *"
+            role :[]char "result"
+        lmx_xlsxio_expat_readonly_XML_LChar_16b354e05e:
+            source :[]char "const XML_LChar *"
+            role :[]char "result"
+        lmx_xlsxio_expat_readonly_XML_Memory_Handling_Suite_a716f4b7ca:
+            source :[]char "const XML_Memory_Handling_Suite *"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_readonly_char_609f1cc6fb:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_readonly_char_a01cdf535e:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_xlsxio_expat_readonly_uint8_t_16_55a86d3732:
+            source :[]char "const uint8_t [ 16 ]"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_unsigned_long_4416a2cdef:
+            source :[]char "unsigned long"
+            role :[]char "parameter"
+        lmx_xlsxio_expat_unsigned_long_long_d4b0a29693:
+            source :[]char "unsigned long long"
+            role :[]char "parameter"
+    Entries:
+        capi_5e236de9a4cbdf48:
+            symbol :[]char "XML_DefaultCurrent"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 685
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_47aa5b7890ac2eb4:
+            symbol :[]char "XML_ErrorString"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( const XML_LChar * ) XML_ErrorString ( enum XML_Error code )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "const XML_LChar *"
+            line :size_t 1035
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Error_b595c1ccc6"
+                item1 :[]char "lmx_xlsxio_expat_readonly_XML_LChar_16b354e05e"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_580f9c57f65d092f:
+            symbol :[]char "XML_ExpatVersion"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "const XML_LChar *"
+            line :size_t 1039
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_LChar_16b354e05e"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_0206c199f66d1c0f:
+            symbol :[]char "XML_ExpatVersionInfo"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Expat_Version"
+            line :size_t 1051
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_c0746902cd2ae0dd:
+            symbol :[]char "XML_ExternalEntityParserCreate"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , const XML_Char * context , const XML_Char * encoding )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Parser"
+            line :size_t 887
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_28caebeeec"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_87474315b2bf15c3:
+            symbol :[]char "XML_FreeContentModel"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_FreeContentModel ( XML_Parser parser , XML_Content * model )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 1014
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_373d980f444c88ae:
+            symbol :[]char "XML_GetBase"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "const XML_Char *"
+            line :size_t 761
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_a5e41a513d"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_bb3ecd4e78be4eec:
+            symbol :[]char "XML_GetBuffer"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void * ) XML_GetBuffer ( XML_Parser parser , int len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void *"
+            line :size_t 793
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_98c2d91e795620fc:
+            symbol :[]char "XML_GetBuffer64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void *"
+            line :size_t 797
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_3c8b73831a16ce0a:
+            symbol :[]char "XML_GetCurrentByteCount"
+            header :[]char "expat.h"
+            signature :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentByteCount64 instead\" ) XMLPARSEAPI ( int ) XML_GetCurrentByteCount ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentByteCount64 instead\" ) int"
+            line :size_t 987
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_fa19884b4c447a37:
+            symbol :[]char "XML_GetCurrentByteCount64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "uint64_t"
+            line :size_t 989
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_2e5126f02e2cb4ea:
+            symbol :[]char "XML_GetCurrentByteIndex"
+            header :[]char "expat.h"
+            signature :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentByteIndex64 instead\" ) XMLPARSEAPI ( XML_Index ) XML_GetCurrentByteIndex ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentByteIndex64 instead\" ) XML_Index"
+            line :size_t 979
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_dd08d162f8255bfd:
+            symbol :[]char "XML_GetCurrentByteIndex64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "int64_t"
+            line :size_t 980
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_8f61b7318e3fdeca:
+            symbol :[]char "XML_GetCurrentColumnNumber"
+            header :[]char "expat.h"
+            signature :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentColumnNumber64 instead\" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentColumnNumber ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentColumnNumber64 instead\" ) XML_Size"
+            line :size_t 976
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_c03f745c58a8484e:
+            symbol :[]char "XML_GetCurrentColumnNumber64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "uint64_t"
+            line :size_t 977
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_1ad544854b5b006b:
+            symbol :[]char "XML_GetCurrentLineNumber"
+            header :[]char "expat.h"
+            signature :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentLineNumber64 instead\" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentLineNumber ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetCurrentLineNumber64 instead\" ) XML_Size"
+            line :size_t 973
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_34b7ef32abb4b031:
+            symbol :[]char "XML_GetCurrentLineNumber64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( uint64_t ) XML_GetCurrentLineNumber64 ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "uint64_t"
+            line :size_t 974
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_73a8f7b613882994:
+            symbol :[]char "XML_GetErrorCode"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Error ) XML_GetErrorCode ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Error"
+            line :size_t 950
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Error_5e7c1f7afa"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_11b025eec4a97283:
+            symbol :[]char "XML_GetFeatureList"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "const XML_Feature *"
+            line :size_t 1088
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Feature_4a279c96c6"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_85a480f05b1d394b:
+            symbol :[]char "XML_GetIdAttributeIndex"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "int"
+            line :size_t 779
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_bac70aff323f748c:
+            symbol :[]char "XML_GetInputContext"
+            header :[]char "expat.h"
+            signature :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetInputContext64 instead\" ) XMLPARSEAPI ( const char * ) XML_GetInputContext ( XML_Parser parser , int * offset , int * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "XML_ATTR_DEPRECATED ( \"please use XML_GetInputContext64 instead\" ) const char *"
+            line :size_t 1003
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_dd8288bf54fed455:
+            symbol :[]char "XML_GetInputContext64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t * offset , uint64_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "const char *"
+            line :size_t 1005
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_char_a01cdf535e"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_e4b7490eea144f01:
+            symbol :[]char "XML_GetParsingStatus"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 868
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_714bed509313ae45:
+            symbol :[]char "XML_GetPropertyBool"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Prop_Error"
+            line :size_t 1107
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Prop_Error_cd50ad3591"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_10a19c4c3251c35f:
+            symbol :[]char "XML_GetPropertyDouble"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Prop_Error"
+            line :size_t 1110
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Prop_Error_cd50ad3591"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_165a7bd9809470a1:
+            symbol :[]char "XML_GetPropertyUInt64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Prop_Error"
+            line :size_t 1113
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Prop_Error_cd50ad3591"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_7ecae66ef4559ba7:
+            symbol :[]char "XML_GetSpecifiedAttributeCount"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "int"
+            line :size_t 770
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_7704fc04908fea29:
+            symbol :[]char "XML_MemFree"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 1027
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_d7a9b4b51bc49ae8:
+            symbol :[]char "XML_MemMalloc"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc ( XML_Parser parser , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void * XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 )"
+            line :size_t 1020
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: compound C declarator needs source resolution"
+        capi_7bd378b9cde779d8:
+            symbol :[]char "XML_MemRealloc"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser parser , void * ptr , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void * XML_ATTR_ALLOC_SIZE ( 3 )"
+            line :size_t 1024
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: compound C declarator needs source resolution"
+        capi_05824a9ffe42e3ee:
+            symbol :[]char "XML_Parse"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s , int len , int isFinal )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 786
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_char_609f1cc6fb"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_5e8706ef1c7c4a01:
+            symbol :[]char "XML_Parse64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s , size_t len , XML_Bool isFinal )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 790
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_char_609f1cc6fb"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_0b4f821583baddb2:
+            symbol :[]char "XML_ParseBuffer"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , int isFinal )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 800
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_49d7a904d935c5d9:
+            symbol :[]char "XML_ParseBuffer64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t len , XML_Bool isFinal )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 804
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_4ee9f74c4d42665e:
+            symbol :[]char "XML_ParserCreate"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Parser ) XML_ParserCreate ( const XML_Char * encoding )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Parser"
+            line :size_t 262
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_28caebeeec"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_86661bd30cfac284:
+            symbol :[]char "XML_ParserCreateNS"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_Char namespaceSeparator )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Parser"
+            line :size_t 287
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_28caebeeec"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_62bc54b9f78c93c4:
+            symbol :[]char "XML_ParserCreate_MM"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , const XML_Memory_Handling_Suite * memsuite , const XML_Char * namespaceSeparator )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Parser"
+            line :size_t 299
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_28caebeeec"
+                item1 :[]char "lmx_xlsxio_expat_readonly_XML_Memory_Handling_Suite_a716f4b7ca"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_f0c0f3421de2450d:
+            symbol :[]char "XML_ParserFree"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_ParserFree ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 1031
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_4d8855cb3ef63ed4:
+            symbol :[]char "XML_ParserReset"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * encoding )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Bool"
+            line :size_t 313
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_28caebeeec"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_fb0a37ff6a66a134:
+            symbol :[]char "XML_ResumeParser"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 853
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_a767b61602670e98:
+            symbol :[]char "XML_SetAllocTrackerActivationThreshold"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Bool"
+            line :size_t 1145
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_unsigned_long_long_d4b0a29693"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+                item1 :[]char "if defined(XML_DTD) || (defined(XML_GE) && XML_GE == 1)"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_2592bf059f378030:
+            symbol :[]char "XML_SetAllocTrackerMaximumAmplification"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Bool"
+            line :size_t 1140
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+                item1 :[]char "if defined(XML_DTD) || (defined(XML_GE) && XML_GE == 1)"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_e8787e17092ed803:
+            symbol :[]char "XML_SetAttlistDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_AttlistDeclHandler attdecl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 234
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_aaffce21d516dc3e:
+            symbol :[]char "XML_SetBase"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char * base )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 758
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_28caebeeec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_48901735b112caa2:
+            symbol :[]char "XML_SetBillionLaughsAttackProtectionActivationThreshold"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Bool"
+            line :size_t 1135
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_unsigned_long_long_d4b0a29693"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+                item1 :[]char "if defined(XML_DTD) || (defined(XML_GE) && XML_GE == 1)"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_40989275a185221d:
+            symbol :[]char "XML_SetBillionLaughsAttackProtectionMaximumAmplification"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Bool"
+            line :size_t 1129
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+                item1 :[]char "if defined(XML_DTD) || (defined(XML_GE) && XML_GE == 1)"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_728d60d2550eb950:
+            symbol :[]char "XML_SetCdataSectionHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start , XML_EndCdataSectionHandler end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 599
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_c6799fae3f8c5fa1:
+            symbol :[]char "XML_SetCharacterDataHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_CharacterDataHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 589
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_be0afb9d2301c46f:
+            symbol :[]char "XML_SetCommentHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 596
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_dd25818782d71bf5:
+            symbol :[]char "XML_SetDefaultHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 616
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_1336f1937a8971c3:
+            symbol :[]char "XML_SetDefaultHandlerExpand"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_DefaultHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 623
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_7ebb3ba4a5a246bc:
+            symbol :[]char "XML_SetDoctypeDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start , XML_EndDoctypeDeclHandler end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 626
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_3bfa2aea74fd02d2:
+            symbol :[]char "XML_SetElementDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetElementDeclHandler ( XML_Parser parser , XML_ElementDeclHandler eldecl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 219
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_2e2aa41854eb3787:
+            symbol :[]char "XML_SetElementHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetElementHandler ( XML_Parser parser , XML_StartElementHandler start , XML_EndElementHandler end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 579
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_f6690b77df546973:
+            symbol :[]char "XML_SetEncoding"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_Char * encoding )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 718
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_XML_Char_28caebeeec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_dee98d1c89ec874d:
+            symbol :[]char "XML_SetEndCdataSectionHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_EndCdataSectionHandler end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 608
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_a6c38536e31815c5:
+            symbol :[]char "XML_SetEndDoctypeDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndDoctypeDeclHandler end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 634
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_0d0ec409060bdff5:
+            symbol :[]char "XML_SetEndElementHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndElementHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 586
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_484ddf04e0aaf05d:
+            symbol :[]char "XML_SetEndNamespaceDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_EndNamespaceDeclHandler end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 653
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_965075ee6f9785fd:
+            symbol :[]char "XML_SetEntityDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDeclHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 396
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_b25eff3919e44acf:
+            symbol :[]char "XML_SetExternalEntityRefHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_ExternalEntityRefHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 661
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_1c22ae0285a72254:
+            symbol :[]char "XML_SetExternalEntityRefHandlerArg"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , void * arg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 669
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_e3adcb4782dc1a7e:
+            symbol :[]char "XML_SetHashSalt"
+            header :[]char "expat.h"
+            signature :[]char "XML_ATTR_DEPRECATED ( \"please use XML_SetHashSalt16Bytes instead\" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "XML_ATTR_DEPRECATED ( \"please use XML_SetHashSalt16Bytes instead\" ) int"
+            line :size_t 934
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_unsigned_long_4416a2cdef"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_b6cc821d0286eb16:
+            symbol :[]char "XML_SetHashSalt16Bytes"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint8_t entropy [ 16 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Bool"
+            line :size_t 944
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_readonly_uint8_t_16_55a86d3732"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_b250b4e07ab4975a:
+            symbol :[]char "XML_SetNamespaceDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start , XML_EndNamespaceDeclHandler end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 644
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_efdc3dc869b1a84d:
+            symbol :[]char "XML_SetNotStandaloneHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotStandaloneHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 657
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_ce7de13d8d9cda3a:
+            symbol :[]char "XML_SetNotationDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_NotationDeclHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 641
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_62c9b326f1331e78:
+            symbol :[]char "XML_SetParamEntityParsing"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_ParamEntityParsing parsing )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "int"
+            line :size_t 921
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_ParamEntityParsing_186bd9cafd"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_eabd178e02e3e11f:
+            symbol :[]char "XML_SetProcessingInstructionHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , XML_ProcessingInstructionHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 593
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_f7993c84d3164ab8:
+            symbol :[]char "XML_SetPropertyBool"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Prop_Error"
+            line :size_t 1116
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Prop_Error_cd50ad3591"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_47372c1b3b48b66b:
+            symbol :[]char "XML_SetPropertyDouble"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Prop_Error"
+            line :size_t 1119
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Prop_Error_cd50ad3591"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_b64ff9a5959b8413:
+            symbol :[]char "XML_SetPropertyUInt64"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Prop_Error"
+            line :size_t 1122
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec"
+                item1 :[]char "lmx_xlsxio_expat_enum_XML_Prop_Error_cd50ad3591"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_8bf773e1af9d9c4d:
+            symbol :[]char "XML_SetReparseDeferralEnabled"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML_Bool enabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "XML_Bool"
+            line :size_t 1151
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_1eeb86dc0a90d0ba:
+            symbol :[]char "XML_SetReturnNSTriplet"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 702
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_ffeabc04a4a77d5b:
+            symbol :[]char "XML_SetSkippedEntityHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_SkippedEntityHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 672
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_08500afb4606471b:
+            symbol :[]char "XML_SetStartCdataSectionHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 604
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_854408799efbcc16:
+            symbol :[]char "XML_SetStartDoctypeDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 630
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_28d1d33903a48ba3:
+            symbol :[]char "XML_SetStartElementHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartElementHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 583
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_a8d752857e97365f:
+            symbol :[]char "XML_SetStartNamespaceDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 649
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_ffa691af2a3a42cc:
+            symbol :[]char "XML_SetUnknownEncodingHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_UnknownEncodingHandler handler , void * encodingHandlerData )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 676
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_5ea75af69220e706:
+            symbol :[]char "XML_SetUnparsedEntityDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_UnparsedEntityDeclHandler handler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 637
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_80fe0daacd35fea2:
+            symbol :[]char "XML_SetUserData"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetUserData ( XML_Parser parser , void * userData )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 706
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_ef0ebe7d44df20aa:
+            symbol :[]char "XML_SetXmlDeclHandler"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHandler xmldecl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 250
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_0295af201fc02376:
+            symbol :[]char "XML_StopParser"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Status ) XML_StopParser ( XML_Parser parser , XML_Bool resumable )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Status"
+            line :size_t 838
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Status_4f1eb23296"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_b343026eaf45adf0:
+            symbol :[]char "XML_UseForeignDTD"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool useDTD )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "enum XML_Error"
+            line :size_t 747
+            Aliases:
+                item0 :[]char "lmx_xlsxio_expat_enum_XML_Error_5e7c1f7afa"
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"
+        capi_e8720628062353ae:
+            symbol :[]char "XML_UseParserAsHandlerArg"
+            header :[]char "expat.h"
+            signature :[]char "XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:XMLPARSEAPI"
+            return_source :[]char "void"
+            line :size_t 725
+            Conditions:
+                item0 :[]char "ifndef Expat_INCLUDED"
+            Targets:
+                item0 :[]char "LMX::expat"

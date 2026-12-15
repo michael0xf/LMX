@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool fs\sdl\CreateDirectory(path)
+if: flag
+    matches += 1

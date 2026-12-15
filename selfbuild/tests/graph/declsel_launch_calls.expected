@@ -1,0 +1,11 @@
+Observed:
+    int: seen 1
+end: Observed
+fn: foo () int
+    :=: (Observed \ seen) ((Observed \ seen) + 1)
+    return: 1
+end: foo
+C: (foo)
+Main:
+    call: C
+end: Main

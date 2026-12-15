@@ -1,0 +1,24 @@
+probe:
+    Seen:
+        int: value 0
+    helper:
+        int: x
+        return: int
+        get:
+            return: x
+        caller:
+            wrapped\run()
+            return: x
+    receiver:
+        int: item
+        return: int
+        pass:
+            return: item
+    wrapped:
+        return: int
+        run:
+            int: temporary receiver\pass(helper\get(7))
+            return: temporary
+    run:
+        wrapped\run()
+        Seen\value := helper\caller()

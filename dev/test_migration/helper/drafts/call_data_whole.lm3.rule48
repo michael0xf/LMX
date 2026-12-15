@@ -1,0 +1,34 @@
+# Witness: литеральные объявления читаются на месте; вычисленные исполняются на своей строке; запуск Self и Data Code.
+# Перевод (правило 48): Self/Code/Data в DATA main_case; запуски call(Self), call(Data; Code) сохранены — попытка.
+@: Observed (
+    int: literal_above 0
+    int: supplied_above 0
+    int: self_x 0
+    int: data_x 0
+)
+@: main_case (
+    @: Self (
+        y := x + 1
+        int: x 5
+        int: y
+    )
+    @: Code (
+        y := x + 1
+        int: x
+        int: y
+    )
+    @: Data (
+        int: x 5
+        int: y 0
+    )
+    main:
+        int: k 0
+        call(Self)
+        call(Data; Code)
+        Observed\literal_above := Self\y
+        Observed\supplied_above := Data\y
+        Observed\self_x := Self\x
+        Observed\data_x := Data\x
+    end: main
+)
+main_case\main()

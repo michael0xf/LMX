@@ -1,0 +1,2 @@
+const: address :@char text\search\apr_util\strmatch(pattern s slen)
+hasAddress :int (address != 0)

@@ -1,0 +1,4 @@
+coefficients :[]float [6.0, -5.0, 1.0]
+roots :[2]float_complex
+count :uint 3
+status :int audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)

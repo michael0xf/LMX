@@ -1,0 +1,5 @@
+ReadGlIsSemaphoreEXT:
+    semaphore :image\gpu\sdl\GLuint
+    return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+    run:
+        return: image\gpu\sdl\glIsSemaphoreEXT(semaphore)

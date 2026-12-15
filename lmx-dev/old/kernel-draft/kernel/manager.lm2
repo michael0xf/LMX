@@ -1,0 +1,183 @@
+Manager:
+    Init :: @Manager\item_to_int
+    Pair :: @Manager\item_schedule
+    Take :: @Manager\item_to_ref_lmx
+    Count :: @Manager\item_to_size_t
+    Step :: @Manager\item_now
+    Round :: @Manager\item_ticks_now
+    API:
+        @Init: init @Manager\item_to_int\init
+        @Pair: add @Manager\item_schedule\add
+        @Pair: remove @Manager\item_schedule\remove
+        @Take: take @Manager\item_to_ref_lmx\take
+        @Count: count @Manager\item_to_size_t\count
+        @Step: step @Manager\item_now\step
+        @Round: round @Manager\item_ticks_now\run
+    status:
+        int: ok 0
+        int: invalid 1
+        int: empty 2
+    item_to_ref_ManagerFields:
+        @lmx: item
+        return: @ManagerFields
+        fields:
+            if: item = 0 || length(item) != sizeof(ManagerFields) / sizeof(@) || item\storage = 0
+                return: 0
+            return: (cast: (@ManagerFields) item\storage)
+        ---
+    arena_owner:
+        @KernelArena: arena
+        @lmx: owner
+        return: @lmx
+        create:
+            if: arena = 0 || Message\item_to_int\is_thread(owner) = 0
+                return: 0
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(ManagerFields) / sizeof(@))
+            if: item = 0
+                return: 0
+            @ManagerFields: fields (cast: (@ManagerFields) item\storage)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+            fields\cursor := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+            fields\api := RuntimeRecords\arena_value_to_ref_ref\make(arena @API)
+            if: RuntimeRecords\item\complete(item) = 0
+                return: 0
+            return: item
+        ---
+    item_to_int:
+        @lmx: item
+        return: int
+        init:
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            \fields\owner := 0,
+            \fields\cursor := 0U
+            return: status\ok
+        ---
+    item_schedule:
+        @lmx: item
+        @lmx: schedule
+        return: int
+        item_owner:
+            @lmx: item
+            @lmx: owner
+            return: int
+            bind:
+                @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+                if: fields = 0 || Message\item_to_int\is_thread(owner) = 0
+                    return: status\invalid
+                if: \fields\owner != 0 && \fields\owner != owner
+                    return: status\invalid
+                \fields\owner := owner
+                if: \fields\cursor > Thread\item_to_size_t\count(owner)
+                    \fields\cursor := 0U
+                return: status\ok
+            ---
+        add:
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: fields = 0 || slot = 0
+                return: status\invalid
+            @lmx: child (cast: (@lmx) \slot\owner)
+            @lmx: parent Thread\item_to_ref_lmx\parent(child)
+            if: parent = 0 || item_owner\bind(item parent) != status\ok || Thread\parent_child\contains(parent child) = 0
+                return: status\invalid
+            return: status\ok
+        remove:
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: fields = 0 || slot = 0
+                return: status\invalid
+            @lmx: child (cast: (@lmx) \slot\owner)
+            @lmx: parent (cast: (@lmx) \fields\owner)
+            if: parent = 0 || Thread\item_to_ref_lmx\parent(child) != parent || Thread\parent_child\contains(parent child) = 0
+                return: status\invalid
+            return: status\ok
+        ---
+    item_to_ref_lmx:
+        @lmx: item
+        return: @lmx
+        # the next child in turn; a child on its own lane is stepped by that lane alone
+        take:
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            if: fields = 0 || \fields\owner = 0
+                return: 0
+            @lmx: owner (cast: (@lmx) \fields\owner)
+            size_t: count Thread\item_to_size_t\count(owner)
+            if: count = 0U
+                \fields\cursor := 0U
+                return: 0
+            size_t: passed 0U
+            while: passed < count
+                if: \fields\cursor >= count
+                    \fields\cursor := 0U
+                @lmx: child Thread\item_index\at(owner, \fields\cursor)
+                \fields\cursor += 1U
+                if: child = 0
+                    return: 0
+                @lmx: schedule Thread\item_to_ref_lmx\schedule(child)
+                @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0 || \slot\lane = 0
+                    return: schedule
+                passed += 1U
+            return: 0
+        ---
+    item_to_size_t:
+        @lmx: item
+        return: size_t
+        count:
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            if: fields = 0
+                return: 0U
+            return: Thread\item_to_size_t\count((cast: (@lmx) \fields\owner))
+        ---
+    item_now:
+        @lmx: item
+        ulong: now
+        return: int
+        step:
+            @lmx: manager item
+            ulong: reading now
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(manager)
+            if: fields = 0
+                return: status\invalid
+            @lmx: schedule item_to_ref_lmx\take(manager)
+            if: schedule = 0
+                return: status\empty
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0
+                return: status\invalid
+            @lmx: child (cast: (@lmx) \slot\owner)
+            if: child = 0
+                return: status\invalid
+            # a stopped child is ordinary manager work; a failed turn is not a successful round
+            if: Thread\item_ticks_now\step(child 1U reading) = Thread\status\invalid
+                return: status\invalid
+            return: status\ok
+        ---
+    item_ticks_now:
+        @lmx: item
+        uint: ticks
+        ulong: now
+        return: int
+        run:
+            if: item = 0 || ticks = 0U
+                return: status\invalid
+            @lmx: manager item
+            uint: budget ticks
+            ulong: reading now
+            uint: index 0U
+            while: index < budget
+                int: outcome item_now\step(manager reading)
+                if: outcome = status\empty
+                    return: status\ok
+                if: outcome != status\ok
+                    return: outcome
+                index += 1U
+            return: status\ok
+        round:
+            @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            @API: api (cast: (@API) \fields\api)
+            return: api\round(item ticks now)

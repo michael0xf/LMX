@@ -1,0 +1,21 @@
+@: Observed (
+    int: seen 0
+)
+@: outer_case (
+    int: total 7
+    return: int
+    inner(
+        return: node\total
+    )
+    outer(
+        int: r inner()
+        return: r
+    )
+)
+int: seen outer_case\outer()
+@: main_case (
+    main(
+        Observed\seen := seen
+    )
+)
+main_case\main()

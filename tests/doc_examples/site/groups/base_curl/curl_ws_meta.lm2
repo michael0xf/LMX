@@ -1,0 +1,2 @@
+const: address :@net\curl\struct_curl_ws_frame net\curl\curl_ws_meta(curl)
+hasAddress :int (address != 0)

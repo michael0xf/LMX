@@ -1,0 +1,25 @@
+# Bind the three real references at deployment. There are no provider mocks.
+# The user calls Chat\ask(question := "Inspect Work and explain its state.").
+# Instantiating/retaining Chat is ordinary owner-graph work, not a new API table.
+
+Chat:
+    service :@LmxServerService 0
+    model :@LmxServerModelPort 0
+    sink :@LmxServerEventSinkAPI 0
+    question :[]char
+    return: @LmxServerAgentJob
+    ask:
+        return: LmxServerAgent\ask(service := \service, model := \model, sink := \sink, question := question, roundLimit := 4, timeoutMs := 30000)
+
+# The callable's DATA is Receiver: exactly one formal event. State is in the
+# enclosing ordinary owner, so it does not add hidden signature positions.
+LmxServerExampleSink:
+    State:
+        count :int 0
+        last :@LmxServerEvent 0
+    Receiver:
+        event :@LmxServerEvent
+        accept:
+            owner :@ parent(\)
+            owner\State\count += 1
+            owner\State\last := event

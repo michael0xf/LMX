@@ -1,0 +1,95 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_core_helpers_tlsf:
+    d_a5712d46ee52a9de9099:
+        arg_ptr :@BridgeAbi\Pointer
+        arg_size :size_t
+        arg_used :int
+        arg_user :@BridgeAbi\Pointer
+
+C99Signatures_core_helpers_tlsf:
+    Facades:
+        tlsf_add_pool :: os\memory\tlsf\case\mixed_tlsf_t_ref__size_t\tlsf_mem_bytes_to_pool_t
+        tlsf_align_size :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_alloc_overhead :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_block_size :: os\memory\tlsf\case\ref_\ptr_to_size_t
+        tlsf_block_size_max :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_block_size_min :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_check :: os\memory\tlsf\case\tlsf_t_arguments\tlsf_to_int
+        tlsf_check_pool :: os\memory\tlsf\case\pool_t_arguments\pool_to_int
+        tlsf_create :: os\memory\tlsf\case\ref_\mem_to_tlsf_t
+        tlsf_create_with_pool :: os\memory\tlsf\case\mixed_ref__size_t\mem_bytes_to_tlsf_t
+        tlsf_destroy :: os\memory\tlsf\case\tlsf_t_arguments\tlsf_to_void
+        tlsf_free :: os\memory\tlsf\case\mixed_tlsf_t_ref_\tlsf_ptr_to_void
+        tlsf_get_pool :: os\memory\tlsf\case\tlsf_t_arguments\tlsf_to_pool_t
+        tlsf_malloc :: os\memory\tlsf\case\mixed_tlsf_t_size_t\tlsf_bytes_to_ref_
+        tlsf_memalign :: os\memory\tlsf\case\mixed_tlsf_t_size_t_size_t\tlsf_align_bytes_to_ref_
+        tlsf_pool_overhead :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_realloc :: os\memory\tlsf\case\mixed_tlsf_t_ref__size_t\tlsf_ptr_size_to_ref_
+        tlsf_remove_pool :: os\memory\tlsf\case\mixed_tlsf_t_pool_t\tlsf_pool_to_void
+        tlsf_size :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_walk_pool :: os\memory\tlsf\case\mixed_pool_t_tlsf_walker_ref_\pool_walker_user_to_void
+    Native:
+        tlsf_add_pool :: os\memory\tlsf\case\mixed_tlsf_t_ref__size_t\tlsf_mem_bytes_to_pool_t
+        tlsf_align_size :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_alloc_overhead :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_block_size :: os\memory\tlsf\case\ref_\ptr_to_size_t
+        tlsf_block_size_max :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_block_size_min :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_check :: os\memory\tlsf\case\tlsf_t_arguments\tlsf_to_int
+        tlsf_check_pool :: os\memory\tlsf\case\pool_t_arguments\pool_to_int
+        tlsf_create :: os\memory\tlsf\case\ref_\mem_to_tlsf_t
+        tlsf_create_with_pool :: os\memory\tlsf\case\mixed_ref__size_t\mem_bytes_to_tlsf_t
+        tlsf_destroy :: os\memory\tlsf\case\tlsf_t_arguments\tlsf_to_void
+        tlsf_free :: os\memory\tlsf\case\mixed_tlsf_t_ref_\tlsf_ptr_to_void
+        tlsf_get_pool :: os\memory\tlsf\case\tlsf_t_arguments\tlsf_to_pool_t
+        tlsf_malloc :: os\memory\tlsf\case\mixed_tlsf_t_size_t\tlsf_bytes_to_ref_
+        tlsf_memalign :: os\memory\tlsf\case\mixed_tlsf_t_size_t_size_t\tlsf_align_bytes_to_ref_
+        tlsf_pool_overhead :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_realloc :: os\memory\tlsf\case\mixed_tlsf_t_ref__size_t\tlsf_ptr_size_to_ref_
+        tlsf_remove_pool :: os\memory\tlsf\case\mixed_tlsf_t_pool_t\tlsf_pool_to_void
+        tlsf_size :: os\memory\tlsf\case\none\empty_to_size_t
+        tlsf_walk_pool :: os\memory\tlsf\case\mixed_pool_t_tlsf_walker_ref_\pool_walker_user_to_void
+    Callbacks:
+        tlsf_walker :: C99SignatureData_core_helpers_tlsf\d_a5712d46ee52a9de9099
+
+C99SignatureIndex_core_helpers_tlsf:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "core_helpers:tlsf"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_1444dfad5bbe19a9 :@ ("tlsf_get_pool";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_get_pool";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_get_pool";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_1444dfad5bbe19a9";"")
+        capi_1ee0a5cb384c014b :@ ("tlsf_create";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_create";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_create";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_1ee0a5cb384c014b";"")
+        capi_2240c27fdeb3c84b :@ ("tlsf_create_with_pool";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_create_with_pool";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_create_with_pool";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_2240c27fdeb3c84b";"")
+        capi_2bbccca5cf0ba6e6 :@ ("tlsf_pool_overhead";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_pool_overhead";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_pool_overhead";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_2bbccca5cf0ba6e6";"")
+        capi_2f1c5cf67e3106e1 :@ ("tlsf_walker";"callback";"";"";"C99Signatures_core_helpers_tlsf\\Callbacks\\tlsf_walker";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_2f1c5cf67e3106e1";"")
+        capi_31a02f439095fba3 :@ ("tlsf_free";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_free";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_31a02f439095fba3";"")
+        capi_3d226a183b34852d :@ ("tlsf_size";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_size";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_size";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_3d226a183b34852d";"")
+        capi_3fc7eeb5bb58776d :@ ("tlsf_align_size";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_align_size";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_align_size";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_3fc7eeb5bb58776d";"")
+        capi_461df9bc6b916efa :@ ("tlsf_malloc";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_malloc";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_malloc";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_461df9bc6b916efa";"")
+        capi_6cd6e0531a558856 :@ ("tlsf_check";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_check";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_check";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_6cd6e0531a558856";"")
+        capi_77116bb8edac684c :@ ("tlsf_alloc_overhead";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_alloc_overhead";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_alloc_overhead";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_77116bb8edac684c";"")
+        capi_7cae2946c705ca8a :@ ("tlsf_block_size_min";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_block_size_min";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_block_size_min";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_7cae2946c705ca8a";"")
+        capi_7f5bb61fc008155c :@ ("tlsf_destroy";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_destroy";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_destroy";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_7f5bb61fc008155c";"")
+        capi_95e289a10228409f :@ ("tlsf_memalign";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_memalign";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_memalign";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_95e289a10228409f";"")
+        capi_a4a44249e1e80267 :@ ("tlsf_add_pool";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_add_pool";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_add_pool";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_a4a44249e1e80267";"")
+        capi_c81c88dc3c771f71 :@ ("tlsf_realloc";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_realloc";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_realloc";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_c81c88dc3c771f71";"")
+        capi_d07765b0f992f17d :@ ("tlsf_walk_pool";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_walk_pool";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_walk_pool";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_d07765b0f992f17d";"")
+        capi_d7ec2c6ba1a89a6f :@ ("tlsf_remove_pool";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_remove_pool";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_remove_pool";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_d7ec2c6ba1a89a6f";"")
+        capi_dbe1c9de6b052ea6 :@ ("tlsf_check_pool";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_check_pool";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_check_pool";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_dbe1c9de6b052ea6";"")
+        capi_f0d9dcc7295e2083 :@ ("tlsf_block_size_max";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_block_size_max";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_block_size_max";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_f0d9dcc7295e2083";"")
+        capi_f0d9f2e58c0cf353 :@ ("tlsf_block_size";"function";"C99Signatures_core_helpers_tlsf\\Facades\\tlsf_block_size";"C99Signatures_core_helpers_tlsf\\Native\\tlsf_block_size";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_f0d9f2e58c0cf353";"")
+    CallbackSlots:
+        capi_d07765b0f992f17d_arg1 :@ ("capi_d07765b0f992f17d";1;"walker";"C99Signatures_core_helpers_tlsf\\Callbacks\\tlsf_walker";"C99CallbackAdapters_core_helpers_tlsf\\Callbacks\\tlsf_walker\\make";"COMPLETE";"C99SignatureEvidence_core_helpers_tlsf\\capi_d07765b0f992f17d_arg1";"")
+
+# Exact source/ABI evidence, not extra inputs in any signature DATA.
+C99SignatureEvidence_core_helpers_tlsf:
+    capi_2f1c5cf67e3106e1 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_2f1c5cf67e3106e1"));("array_suffix";("s";""));("c_signature";("s";"typedef void ( * tlsf_walker ) ( void * ptr , size_t size , int used , void * user )"));("calling_convention_ref";("s";"C99SignatureShared_core_helpers_tlsf\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_core_helpers_tlsf\\Entries\\capi_2f1c5cf67e3106e1"));("classification";("s";"callback"));("component";("s";"core_helpers:tlsf"));("conditions";("l";(("s";"ifndef INCLUDED_tlsf"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_2f1c5cf67e3106e1"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"ptr"));("c_type";("s";"void *"));("declaration";("s";"void * ptr"));("lmx_name";("s";"arg_ptr"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"size"));("c_type";("s";"size_t"));("declaration";("s";"size_t size"));("lmx_name";("s";"arg_size"));("lmx_type";("s";"size_t"));("position";("i";1))));("d";(("c_name";("s";"used"));("c_type";("s";"int"));("declaration";("s";"int used"));("lmx_name";("s";"arg_used"));("lmx_type";("s";"int"));("position";("i";2))));("d";(("c_name";("s";"user"));("c_type";("s";"void *"));("declaration";("s";"void * user"));("lmx_name";("s";"arg_user"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";3)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";1));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";80));("path";("s";"third_party/lmx_c99_compact/vendor/tlsf/tlsf.h")))));("status";("s";"COMPLETE"));("symbol";("s";"tlsf_walker"));("variants";("l";(("d";(("c_signature";("s";"typedef void ( * tlsf_walker ) ( void * ptr , size_t size , int used , void * user )"));("conditions";("l";(("s";"ifndef INCLUDED_tlsf"))));("reasons";("l";()));("source";("d";(("line";("i";80));("path";("s";"third_party/lmx_c99_compact/vendor/tlsf/tlsf.h")))));("status";("s";"COMPLETE")))))))))
+    capi_d07765b0f992f17d_arg1 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_core_helpers_tlsf\\Entries\\capi_d07765b0f992f17d"));("c_name";("s";"walker"));("c_type";("s";"tlsf_walker"));("callback_type_refs";("l";(("s";"capi_2f1c5cf67e3106e1"))));("catalog_entry";("s";"C99Catalog_core_helpers_tlsf\\Entries\\capi_d07765b0f992f17d"));("component";("s";"core_helpers:tlsf"));("declaration";("s";"tlsf_walker walker"));("entry_id";("s";"capi_d07765b0f992f17d"));("factory_eligible";("b";1));("id";("s";"capi_d07765b0f992f17d_parameter_1"));("indirection";("i";0));("inferred_callback_type_refs";("b";0));("lmx_name";("s";"arg_walker"));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("position";("i";1));("reasons";("l";()));("slot_kind";("s";"direct_callback_value"));("source";("d";(("line";("i";81));("path";("s";"third_party/lmx_c99_compact/vendor/tlsf/tlsf.h")))));("status";("s";"COMPLETE"));("target_catalog_id";("s";"capi_2f1c5cf67e3106e1"));("targets";("l";(("d";(("evidence";("s";"C99SignatureEvidence_core_helpers_tlsf\\capi_2f1c5cf67e3106e1"));("target_id";("s";"capi_2f1c5cf67e3106e1")))))))))
+
+# Lossless shared convention/macro source evidence; *_ref uses these paths.
+C99SignatureShared_core_helpers_tlsf:
+    e_647be58804f3d543302e :@ ("d";(("macro_evidence";("l";()));("selected_abi";("s";"NOT_SELECTED"));("tokens";("l";()));("unresolved_macros";("l";()))))

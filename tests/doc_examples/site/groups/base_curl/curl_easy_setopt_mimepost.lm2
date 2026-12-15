@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_mimepost(easy form)
+attached :int (status = 0)

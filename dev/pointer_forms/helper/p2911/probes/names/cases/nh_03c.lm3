@@ -1,0 +1,16 @@
+# nh_03c — check 3: the plain path without an index on two same-named fields (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: LMX_semantics #fields :344 (at several entries the index is mandatory; the first or the last is not
+# chosen automatically); projects/graph-input.md :26 (the search without an index reports ambiguity).
+Observed:
+    int: seen 0
+M:
+    int: x 11
+    int: x 22
+end: M
+Case:
+    int: seen 0
+    run:
+        data\seen := M\x
+    end: run
+end: Case

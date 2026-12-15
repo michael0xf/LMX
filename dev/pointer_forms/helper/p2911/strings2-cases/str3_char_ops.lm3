@@ -1,0 +1,22 @@
+# Z3 probe (helper, 5 Dec 2026): the operations over []char.
+# chars: [3]char 97 98 99 -- length 3, chars[0] = 97, chars[1] = 98; equality of two []char;
+# the admission of the ordinary literal into []char (chars2 := "abc" -- the type stays []char).
+(
+    Observed:
+        int: n_chars 0
+        int: c0 0
+        int: c1 0
+        int: n_admitted 0
+        int: a0 0
+)
+chars: [3]char 97 98 99
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n_chars := length(chars)
+    shared\Observed\c0 := chars[0]
+    shared\Observed\c1 := chars[1]
+    chars2: [3]char 0 0 0
+    chars2 := "abc"
+    shared\Observed\n_admitted := length(chars2)
+    shared\Observed\a0 := chars2[0]
+main()

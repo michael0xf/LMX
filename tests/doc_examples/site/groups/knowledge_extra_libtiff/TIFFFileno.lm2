@@ -1,0 +1,3 @@
+int:
+    descriptor := image\tiff\libtiff\TIFFFileno(tiff)
+    sameFileDescriptor := descriptor = original

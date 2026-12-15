@@ -1,0 +1,1 @@
+int: status := text\unicode\sdl\iconv_close(cd), succeeded := status = 0

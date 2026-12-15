@@ -1,0 +1,27 @@
+probe:
+    Seen:
+        calls :int 0
+        total :int 0
+        after_empty :int 0
+        after_inline :int 0
+    Ping:
+        tick:
+            probe\Seen\calls += 1
+    Sum:
+        x :int
+        y :int 3
+        add:
+            probe\Seen\total += x + y
+    Caller:
+        return: int
+        empty:
+            Ping\tick:
+            Ping\tick:
+            return: 17
+        inline:
+            Sum\add: 5, 7
+            Sum\add: x := 11, y := 13
+            return: 19
+    run:
+        probe\Seen\after_empty := Caller\empty()
+        probe\Seen\after_inline := Caller\inline()

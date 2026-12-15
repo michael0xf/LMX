@@ -1,0 +1,45 @@
+# An expression statement with calls in it runs them, in order, and drops the value: the calls'
+# own typed temporaries hold it -- a nested call, and int, size_t, unsigned and pointer results
+# (plan §3: "use the temp typing method-call lowering already has").  Each callee adds its own
+# digit: m 1 (twice), g 10, msz 100, mun 1000, mptr 10000 -- 11112.
+# Each callee writes the unit field through the explicit path `node\hits`: a bare
+# `hits` in a method is its hidden input, and assigning it changes only the
+# activation-local value (Q52).
+# The root reads the published cell through its address: its own bare `hits`
+# keeps the entry working value and is not reloaded after a call.
+int: hits 0
+@: published int @hits
+
+fn: m () int
+    node\hits: node\hits + 1
+    return: 2
+end: m
+
+fn: g (int: x) int
+    node\hits: node\hits + 10
+    return: x
+end: g
+
+fn: msz () size_t
+    node\hits: node\hits + 100
+    return: 3U
+end: msz
+
+fn: mun () unsigned
+    node\hits: node\hits + 1000
+    return: 4U
+end: mun
+
+fn: mptr () @: char
+    node\hits: node\hits + 10000
+    return: "p"
+end: mptr
+
+g(m()) + 1
+m() * 2
+msz() + 1U
+mun() + 1U
+mptr() = 0
+int: total \published
+sendMessage: exit(exit_code: total; stdout: ""; stderr: "")
+return

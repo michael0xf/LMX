@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool image\gpu\sdl\LockTextureToSurface(texture rect surface)
+if: flag
+    matches += 1

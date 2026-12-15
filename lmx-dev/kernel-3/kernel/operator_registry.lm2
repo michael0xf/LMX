@@ -1,0 +1,54 @@
+# sys.operators is ordinary LMX data: { operation :@, template :lmx }.
+# A template publishes integer left/right, each 0 or 1. Names are resolved
+# while preparing the registry. The dispatch key is the actual method address.
+# This service belongs to translation/interpretation, never implicit L2 native.
+OperatorRegistry:
+    arena_record_word:
+        arena :@KernelArena
+        record :@KernelLmx
+        word :@char
+        return: @@
+        field:
+            name :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+            return: Names\arena_structure_name_index\field(arena record name 0U)
+    ---
+    arena_registry_operation_to_int:
+        arena :@KernelArena
+        registry :@KernelLmx
+        operation :@
+        return: int
+        uses:
+            if: registry = 0 || operation = 0
+                return: 0
+            items :@@ (cast: (@@) registry\storage)
+            allowed :int 0
+            i :size_t 0U
+            while: i < length(registry)
+                record :@KernelLmx (cast: (@KernelLmx) items[i])
+                i += 1U
+                op :@@ OperatorRegistry\arena_record_word\field(arena record "operation")
+                model :@@ OperatorRegistry\arena_record_word\field(arena record "template")
+                if: op = 0 || model = 0
+                    return: -1
+                target :@@ (cast: (@@) op@)
+                if: target@ != operation
+                    continue
+                template_cell :@@ (cast: (@@) model@)
+                template :@KernelLmx (cast: (@KernelLmx) template_cell@)
+                left_cell :@@ OperatorRegistry\arena_record_word\field(arena template "left")
+                right_cell :@@ OperatorRegistry\arena_record_word\field(arena template "right")
+                if: left_cell = 0 || right_cell = 0
+                    return: -1
+                left :int ((cast: (@int) left_cell@))@
+                right :int ((cast: (@int) right_cell@))@
+                if: left < 0 || left > 1 || right < 0 || right > 1 || (left = 0 && right = 0)
+                    return: -1
+                if: left != 0 && right != 0
+                    allowed := allowed | Operand\uses\infix
+                else:
+                    if: left != 0
+                        allowed := allowed | Operand\uses\suffix
+                    else:
+                        allowed := allowed | Operand\uses\prefix
+                    ---
+            return: allowed

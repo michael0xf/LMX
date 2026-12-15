@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool geo\minmea\minmea_check(sentence strict)
+if: flag
+    matches += 1

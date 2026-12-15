@@ -1,0 +1,448 @@
+C99Native_text_paths_cwalk:
+    component :[]char "text_paths:cwalk"
+    Types:
+        lmx_text_paths_cwalk_enum_cwk_path_style_6efb9a015f:
+            source :[]char "enum cwk_path_style"
+            role :[]char "parameter"
+        lmx_text_paths_cwalk_enum_cwk_path_style_c450a132f6:
+            source :[]char "enum cwk_path_style"
+            role :[]char "result"
+        lmx_text_paths_cwalk_enum_cwk_segment_type_3801458216:
+            source :[]char "enum cwk_segment_type"
+            role :[]char "result"
+        lmx_text_paths_cwalk_readonly_char_32b77d4d53:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_text_paths_cwalk_readonly_char_a1e5e4b02c:
+            source :[]char "const char * *"
+            role :[]char "parameter"
+        lmx_text_paths_cwalk_readonly_struct_cwk_segment_6250865533:
+            source :[]char "const struct cwk_segment *"
+            role :[]char "parameter"
+        lmx_text_paths_cwalk_struct_cwk_segment_f2be711500:
+            source :[]char "struct cwk_segment *"
+            role :[]char "parameter"
+    Entries:
+        capi_69c121dbf7dbe341:
+            symbol :[]char "cwk_path_change_basename"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * new_basename , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 249
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_a8bd7373d7c02b53:
+            symbol :[]char "cwk_path_change_extension"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * new_extension , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 315
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_723ee1a29966d7d8:
+            symbol :[]char "cwk_path_change_root"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_root , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 188
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_8ee943a741172dff:
+            symbol :[]char "cwk_path_change_segment"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const char * value , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 443
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_struct_cwk_segment_f2be711500"
+                item1 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_216201e0298dc98c:
+            symbol :[]char "cwk_path_get_absolute"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 93
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_f6ccd4486c2de713:
+            symbol :[]char "cwk_path_get_basename"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basename , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 228
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+                item1 :[]char "lmx_text_paths_cwalk_readonly_char_a1e5e4b02c"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_1c7dbb91c503421f:
+            symbol :[]char "cwk_path_get_dirname"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 263
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_490390dac14bebc0:
+            symbol :[]char "cwk_path_get_extension"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * extension , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 280
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+                item1 :[]char "lmx_text_paths_cwalk_readonly_char_a1e5e4b02c"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_a3ed9c04ac6e8da5:
+            symbol :[]char "cwk_path_get_first_segment"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segment * segment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 368
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+                item1 :[]char "lmx_text_paths_cwalk_struct_cwk_segment_f2be711500"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_4a01ef7cfcfaeab9:
+            symbol :[]char "cwk_path_get_intersection"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const char * path_other )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 354
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_d21933e8977a4e19:
+            symbol :[]char "cwk_path_get_last_segment"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segment * segment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 384
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+                item1 :[]char "lmx_text_paths_cwalk_struct_cwk_segment_f2be711500"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_6cdac48814727d0f:
+            symbol :[]char "cwk_path_get_next_segment"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 397
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_struct_cwk_segment_f2be711500"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_a367a53e0140b6f9:
+            symbol :[]char "cwk_path_get_previous_segment"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 410
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_struct_cwk_segment_f2be711500"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_8bdafbb7f8f05bcb:
+            symbol :[]char "cwk_path_get_relative"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const char * path , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 114
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_ca73545fb5618350:
+            symbol :[]char "cwk_path_get_root"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 169
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_ba6c3f7205f18531:
+            symbol :[]char "cwk_path_get_segment_type"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_segment * segment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "enum cwk_segment_type"
+            line :size_t 423
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_struct_cwk_segment_6250865533"
+                item1 :[]char "lmx_text_paths_cwalk_enum_cwk_segment_type_3801458216"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_825eaee5cbc088aa:
+            symbol :[]char "cwk_path_get_style"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "enum cwk_path_style"
+            line :size_t 492
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_enum_cwk_path_style_c450a132f6"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_3c35b8300cc05418:
+            symbol :[]char "cwk_path_guess_style"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "enum cwk_path_style"
+            line :size_t 469
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+                item1 :[]char "lmx_text_paths_cwalk_enum_cwk_path_style_c450a132f6"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_3b21db6a7aba0a1a:
+            symbol :[]char "cwk_path_has_extension"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_has_extension ( const char * path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 292
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_57429dc8c975e83d:
+            symbol :[]char "cwk_path_is_absolute"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 200
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_373e6cb7184a409a:
+            symbol :[]char "cwk_path_is_relative"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_is_relative ( const char * path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 211
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_670ea66024d36ce0:
+            symbol :[]char "cwk_path_is_separator"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC bool cwk_path_is_separator ( const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 457
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_56b69d2109e12f89:
+            symbol :[]char "cwk_path_join"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 135
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_981e5c75a2c15d7d:
+            symbol :[]char "cwk_path_join_multiple"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 156
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_a1e5e4b02c"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_1470bbef0221734d:
+            symbol :[]char "cwk_path_normalize"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_t buffer_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 340
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_readonly_char_32b77d4d53"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"
+        capi_037b944d5b838ad2:
+            symbol :[]char "cwk_path_set_style"
+            header :[]char "cwalk.h"
+            signature :[]char "CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 482
+            Aliases:
+                item0 :[]char "lmx_text_paths_cwalk_enum_cwk_path_style_6efb9a015f"
+            Conditions:
+                item0 :[]char "ifndef CWK_LIBRARY_H"
+            Targets:
+                item0 :[]char "LMX::cwalk"

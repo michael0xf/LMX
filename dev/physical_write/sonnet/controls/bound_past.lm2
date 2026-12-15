@@ -1,0 +1,13 @@
+# bound_past: an index write past the length of a Structure is refused by the array check of the checked route (design section 1, step 1).
+# Expected after the change: a refusal, answer 7, in interp and in L3. The exit 40 would mean the write went through.
+# Not run in native L2: a write past the length corrupts the memory of the process.
+# Native executor of the write: walker (the path passes a modifier record, which translation cannot know: lm_graph_context_structure).
+@: D (
+    const:
+        Inner(return: 7)
+    end: const
+)
+D\const[1] := 7
+int: a 40
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

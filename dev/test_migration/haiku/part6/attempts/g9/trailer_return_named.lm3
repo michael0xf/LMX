@@ -1,0 +1,19 @@
+# A bare return at the level that opens an ordinary named Structure (no fn, no sub) adds the return to the end of its body and closes its Frame
+# (the grammar, section 17): the dump prints it as the last statement of Point, and the Structure is run by call.
+@: Observed (
+    int: y 0
+)
+@: Point_case (
+    int: x 3
+    int: y 0
+    Point(
+        Point_case\y := x + 4
+    )
+)
+@: main_case (
+    main(
+        Point_case\Point()
+        Observed\y := Point_case\y
+    )
+)
+main_case\main()

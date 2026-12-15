@@ -1,0 +1,5 @@
+L2:
+    c.puts: "x\ny"
+    sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
+    return
+end: L2

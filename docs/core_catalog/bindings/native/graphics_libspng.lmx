@@ -1,0 +1,1047 @@
+C99Native_graphics_libspng:
+    component :[]char "graphics:libspng"
+    Types:
+        lmx_graphics_libspng_enum_spng_option_2d0765c816:
+            source :[]char "enum spng_option"
+            role :[]char "parameter"
+        lmx_graphics_libspng_readonly_char_3e6d789d74:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_graphics_libspng_readonly_void_6e8e2c5dba:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_alloc_65559f71ec:
+            source :[]char "struct spng_alloc *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae:
+            source :[]char "struct spng_bkgd *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_chrm_fb484e9445:
+            source :[]char "struct spng_chrm *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae:
+            source :[]char "struct spng_chrm_int *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_exif_cc12ae68ed:
+            source :[]char "struct spng_exif *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_hist_8ba768fca5:
+            source :[]char "struct spng_hist *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_iccp_9ace9384f7:
+            source :[]char "struct spng_iccp *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_ihdr_b740daceab:
+            source :[]char "struct spng_ihdr *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_offs_82d4b67b7d:
+            source :[]char "struct spng_offs *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_phys_d2e6904b41:
+            source :[]char "struct spng_phys *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_plte_64f6c18f85:
+            source :[]char "struct spng_plte *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_row_info_5b5bfca158:
+            source :[]char "struct spng_row_info *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_sbit_bef3174d50:
+            source :[]char "struct spng_sbit *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_splt_2d4556bea8:
+            source :[]char "struct spng_splt *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_text_1406e39d71:
+            source :[]char "struct spng_text *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_time_d8de838f60:
+            source :[]char "struct spng_time *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_trns_0f08a29356:
+            source :[]char "struct spng_trns *"
+            role :[]char "parameter"
+        lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1:
+            source :[]char "struct spng_unknown_chunk *"
+            role :[]char "parameter"
+    Entries:
+        capi_c6d7dccb26ef706d:
+            symbol :[]char "spng_ctx_free"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API void spng_ctx_free ( spng_ctx * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 444
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_392bf2aedb4d1f23:
+            symbol :[]char "spng_ctx_new"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API spng_ctx * spng_ctx_new ( int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "spng_ctx *"
+            line :size_t 442
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_88061e21f91406c0:
+            symbol :[]char "spng_ctx_new2"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "spng_ctx *"
+            line :size_t 443
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_alloc_65559f71ec"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_8713fcb90bc83a7c:
+            symbol :[]char "spng_decode_chunks"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_decode_chunks ( spng_ctx * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 471
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_ff43f251bf1564b7:
+            symbol :[]char "spng_decode_image"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_decode_image ( spng_ctx * ctx , void * out , size_t len , int fmt , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 466
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_9b1d4c0ba9c35ee1:
+            symbol :[]char "spng_decode_row"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_decode_row ( spng_ctx * ctx , void * out , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 470
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_ec227e9e25325ecb:
+            symbol :[]char "spng_decode_scanline"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 469
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_990f3d70ee3bd816:
+            symbol :[]char "spng_decoded_image_size"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_decoded_image_size ( spng_ctx * ctx , int fmt , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 463
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_e8f0e78507f64cd6:
+            symbol :[]char "spng_encode_chunks"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_encode_chunks ( spng_ctx * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 482
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_07743c075eb49b7e:
+            symbol :[]char "spng_encode_image"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_encode_image ( spng_ctx * ctx , const void * img , size_t len , int fmt , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 477
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_readonly_void_6e8e2c5dba"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_05ef9982c7700f1a:
+            symbol :[]char "spng_encode_row"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 481
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_readonly_void_6e8e2c5dba"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_200cb244074c7024:
+            symbol :[]char "spng_encode_scanline"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 480
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_readonly_void_6e8e2c5dba"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_6fb9848c8f91d4d8:
+            symbol :[]char "spng_get_bkgd"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 495
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_deaede90f813cb30:
+            symbol :[]char "spng_get_chrm"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 487
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_chrm_fb484e9445"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_d63205329bc59ec6:
+            symbol :[]char "spng_get_chrm_int"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 488
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_320bdd9d66326134:
+            symbol :[]char "spng_get_chunk_limits"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size_t * cache_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 456
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_933bb68d5148cb4a:
+            symbol :[]char "spng_get_exif"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 504
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_exif_cc12ae68ed"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_eee11fabec716af0:
+            symbol :[]char "spng_get_gama"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 489
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_b5d0a2e23610f60c:
+            symbol :[]char "spng_get_gama_int"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 490
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_cd6e764b40429fae:
+            symbol :[]char "spng_get_hist"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 496
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_hist_8ba768fca5"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_9cc24b9f62e4ac59:
+            symbol :[]char "spng_get_iccp"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 491
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_iccp_9ace9384f7"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_4a54a57ee691bae0:
+            symbol :[]char "spng_get_ihdr"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 484
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_ihdr_b740daceab"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_cec89e3e64ed8afe:
+            symbol :[]char "spng_get_image_limits"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_t * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 453
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_4215e13185174e81:
+            symbol :[]char "spng_get_offs"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 503
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_offs_82d4b67b7d"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_628c2043a9864fdc:
+            symbol :[]char "spng_get_option"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 461
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_enum_spng_option_2d0765c816"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_517f16e65effa478:
+            symbol :[]char "spng_get_phys"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 497
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_phys_d2e6904b41"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_ea9cdf54a47dfa65:
+            symbol :[]char "spng_get_plte"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_plte ( spng_ctx * ctx , struct spng_plte * plte )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 485
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_plte_64f6c18f85"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_c452e85c0ac33785:
+            symbol :[]char "spng_get_png_buffer"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API void * spng_get_png_buffer ( spng_ctx * ctx , size_t * len , int * error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 450
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_e04feba715e4063b:
+            symbol :[]char "spng_get_row_info"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_row_info ( spng_ctx * ctx , struct spng_row_info * row_info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 474
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_row_info_5b5bfca158"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_f47f9d8011342bcc:
+            symbol :[]char "spng_get_sbit"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 492
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_sbit_bef3174d50"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_b2bc33c178583cec:
+            symbol :[]char "spng_get_splt"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t * n_splt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 498
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_splt_2d4556bea8"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_5d4f8083ddb456a8:
+            symbol :[]char "spng_get_srgb"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 493
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_85d86ee91fa46533:
+            symbol :[]char "spng_get_text"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_text ( spng_ctx * ctx , struct spng_text * text , uint32_t * n_text )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 494
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_text_1406e39d71"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_43883c54941048ea:
+            symbol :[]char "spng_get_time"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 499
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_time_d8de838f60"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_63204cdff044708e:
+            symbol :[]char "spng_get_trns"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 486
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_trns_0f08a29356"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_d605b95fb618cd95:
+            symbol :[]char "spng_get_unknown_chunks"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t * n_chunks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 500
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_20847bca5987fab3:
+            symbol :[]char "spng_set_bkgd"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 518
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_d165cf79c69697a7:
+            symbol :[]char "spng_set_chrm"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 510
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_chrm_fb484e9445"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_ea4af888dd2f8b7f:
+            symbol :[]char "spng_set_chrm_int"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 511
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_c5cdda4b1ce8edfa:
+            symbol :[]char "spng_set_chunk_limits"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_chunk_limits ( spng_ctx * ctx , size_t chunk_size , size_t cache_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 455
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_3dbde7db46bafc02:
+            symbol :[]char "spng_set_crc_action"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_crc_action ( spng_ctx * ctx , int critical , int ancillary )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 458
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_ef6e8b6578d40e63:
+            symbol :[]char "spng_set_exif"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 527
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_exif_cc12ae68ed"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_872c65ae304a9c91:
+            symbol :[]char "spng_set_gama"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 512
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_76554bfab8ea74de:
+            symbol :[]char "spng_set_gama_int"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 513
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_432676ad50ad00a4:
+            symbol :[]char "spng_set_hist"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 519
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_hist_8ba768fca5"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_4ad1202d5dfc8748:
+            symbol :[]char "spng_set_iccp"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 514
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_iccp_9ace9384f7"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_f0c3d40e83d63d10:
+            symbol :[]char "spng_set_ihdr"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 507
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_ihdr_b740daceab"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_cce390d3e476e845:
+            symbol :[]char "spng_set_image_limits"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 452
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_1faf385647f51d00:
+            symbol :[]char "spng_set_offs"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 526
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_offs_82d4b67b7d"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_9f4f202d67e4017f:
+            symbol :[]char "spng_set_option"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_option ( spng_ctx * ctx , enum spng_option option , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 460
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_enum_spng_option_2d0765c816"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_bb795d9db1b20869:
+            symbol :[]char "spng_set_phys"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 520
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_phys_d2e6904b41"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_67e9e850aeea4636:
+            symbol :[]char "spng_set_plte"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 508
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_plte_64f6c18f85"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_552c6bea3d2b8eb0:
+            symbol :[]char "spng_set_png_buffer"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 446
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_readonly_void_6e8e2c5dba"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_134d31867d5e71c0:
+            symbol :[]char "spng_set_png_file"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_png_file ( spng_ctx * ctx , FILE * file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 448
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_e907cbd398cc104f:
+            symbol :[]char "spng_set_png_stream"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 447
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_8f430d3fee5d574c:
+            symbol :[]char "spng_set_sbit"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 515
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_sbit_bef3174d50"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_4e4b724b67114884:
+            symbol :[]char "spng_set_splt"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t n_splt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 521
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_splt_2d4556bea8"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_584d1d5b95625ef9:
+            symbol :[]char "spng_set_srgb"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 516
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_4bce1856987fa2fe:
+            symbol :[]char "spng_set_text"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t n_text )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 517
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_text_1406e39d71"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_0561429a0da53c52:
+            symbol :[]char "spng_set_time"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 522
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_time_d8de838f60"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_68a86cf2ff716256:
+            symbol :[]char "spng_set_trns"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 509
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_trns_0f08a29356"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_b1772870dbe4b966:
+            symbol :[]char "spng_set_unknown_chunks"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t n_chunks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 523
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_62a2bb3ea6e3219e:
+            symbol :[]char "spng_strerror"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API const char * spng_strerror ( int err )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 530
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_readonly_char_3e6d789d74"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"
+        capi_d9df1417cdd8fcdb:
+            symbol :[]char "spng_version_string"
+            header :[]char "spng.h"
+            signature :[]char "SPNG_API const char * spng_version_string ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 531
+            Aliases:
+                item0 :[]char "lmx_graphics_libspng_readonly_char_3e6d789d74"
+            Conditions:
+                item0 :[]char "ifndef SPNG_H"
+            Targets:
+                item0 :[]char "LMX::libspng"

@@ -1,0 +1,2 @@
+address :@net\curl\curl_version_info_data net\curl\curl_version_info(stamp)
+hasAddress :int (address != 0)

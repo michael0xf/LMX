@@ -1,0 +1,11 @@
+# D-27: \[N] numbers declarations. x is declared once, so \[1]x does not exist.
+fn: mytest () int
+    int: x
+    x: 10
+    x: 20
+    if: \[1]x != 20
+        return: 1
+    return: 7
+end: mytest
+sendMessage: exit(exit_code: mytest(); stdout: ""; stderr: "")
+return

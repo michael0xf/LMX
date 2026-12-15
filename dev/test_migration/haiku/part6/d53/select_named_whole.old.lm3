@@ -1,0 +1,15 @@
+(
+    Observed:
+        int: seen 0
+)
+@: Model (int: a 0; int: b 0)
+fn: f (@: a Model) int
+    return: 7
+fn: f (int: a; int: b) int
+    return: a * 10 + b
+sub: main () (
+    S(int: a 1; int: b 2)
+)
+    @: shared node[0]
+    shared\Observed\seen := f(a := S)
+main()

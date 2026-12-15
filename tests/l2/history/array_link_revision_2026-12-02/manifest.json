@@ -1,0 +1,258 @@
+{
+  "schema": "lmx-test-source-review-lineage-v1",
+  "revision": "2026-12-02",
+  "archive": "LMX-2-Dec-2026-5.tar.gz",
+  "archive_sha256": "917571c5751127684ef78a0dea92e29e34215054fc05fdbb21a5654ffa2bde83",
+  "meaning": "Exact incoming pending sources and migration maps, retained as history. These bytes are not current source selection and confer no execution receipt on revised sources.",
+  "source_count": 21,
+  "sources": [
+    {
+      "source": "tests/l2/current/os/os_callable_result.lm2",
+      "incoming_sha256": "f2c2f12cca90bc5511da4390b01768d086191a5b17a8a8fa8694abc7e943ba60",
+      "current_sha256": "af69f139303692e31c068fc9d48ae1ae6993f99fcb6bb2ce9b294ee7e63fc91b",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_callable_result.lm2",
+      "revision_id": "l2-20261202-af69f139303692e3",
+      "reason": "Deep merge clones callable DATA; whole link arguments/returned methods use @. Two factory results (offset 5 and 9) must remain independent when called after both constructions; no captured factory DATA or shallow target sharing.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os/os_requirements.lm2",
+      "incoming_sha256": "51f00a290fc38b38fc01e2f2b283ad518ab4bdcfd40bd9a406731279375e6d12",
+      "current_sha256": "d572843be4c71649490b7465a30111ee429915435e031a25858603afea370743",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_requirements.lm2",
+      "revision_id": "l2-20261202-d572843be4c71649",
+      "reason": "Pass the Box and callable as whole pointer values, not expanding lmx-links.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os/os_implements.lm2",
+      "incoming_sha256": "1a2f31e2c502029dced3ec941550904b8c28f7e619100d96cf64f69ba57adf8d",
+      "current_sha256": "d2f678d7c7ce81261aa69887b4ebdb9d1015c3c3674b5d8ce2d3f8e6c6ed867b",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements.lm2",
+      "revision_id": "l2-20261202-d2f678d7c7ce8126",
+      "reason": "Pass the whole candidate address. In the negative fixture the missing B field remains the intended admission refusal, not an unrelated bare-link argument failure.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os/os_implements_refused.lm2",
+      "incoming_sha256": "1973c4f511818f6cbf45d58228a6bec19f99d44344700acebe7891a73e97221c",
+      "current_sha256": "94b48e2ac3e038b2ae0b593d2f90518acf29298ddbbf5b4139996e6819cec20c",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements_refused.lm2",
+      "revision_id": "l2-20261202-94b48e2ac3e038b2",
+      "reason": "Pass the whole candidate address. In the negative fixture the missing B field remains the intended admission refusal, not an unrelated bare-link argument failure.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os/os_walk_values.lm2",
+      "incoming_sha256": "d30019998797f70b1d8fdc005cf1fc338b1d5814c1ddc95794cdefe86b78acb2",
+      "current_sha256": "345a6d2c1b1079cddb2312e8b30d49488742c55d74aada73ddf909ebd8edef5d",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values.lm2",
+      "revision_id": "l2-20261202-345a6d2c1b1079cd",
+      "reason": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os/os_walk_values_const.lm2",
+      "incoming_sha256": "4c64f2ab8904a58f8192531e5adffdc2628e10c497ba681f29b6fad25674750f",
+      "current_sha256": "d510987261be661c0fac89bf637af74cc56bd01d6298a4e936f5e9db5b9adb18",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values_const.lm2",
+      "revision_id": "l2-20261202-d510987261be661c",
+      "reason": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os_twins/callable_value_os.lm2",
+      "incoming_sha256": "d765778e84cad981b7dee6f7f719b8654f0d9e677706f98f9256e7ecd64da656",
+      "current_sha256": "c2707b35e46ddbbb6ee68fad5add9c1a1f260926d283b0251d1ac83b9bd49f40",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_os.lm2",
+      "revision_id": "l2-20261202-c2707b35e46ddbbb",
+      "reason": "A function pointer actual requires @ on the named CODE link.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os_twins/forward_header_os.lm2",
+      "incoming_sha256": "9ee3433179e94632d9ca0db9bd12f7c8e155960b14ce05ee168bfbf8e1847e0f",
+      "current_sha256": "6917ca0af8da556d53b1b97e659c0fd535350189a4f01f0d347cbdb35addb330",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_os.lm2",
+      "revision_id": "l2-20261202-6917ca0af8da556d",
+      "reason": "Initialize the ordinary callable pointer from the target address; no bare-link RHS exemption exists.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os_twins/root_path_read_os.lm2",
+      "incoming_sha256": "e43f8bf99d61961081ea807be55c7a2071e8f7ba2991d921e21eddbb6faaa483",
+      "current_sha256": "e06503d53365ef94af9b810c4e046e920849ed65a61d9564be3aa158bb2828bd",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/root_path_read_os.lm2",
+      "revision_id": "l2-20261202-e06503d53365ef94",
+      "reason": "Pass the whole State while preserving explicit writes and retained DATA behavior.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os_twins/callable_value_unit.lm2",
+      "incoming_sha256": "28ce2a9b01b13484a80165934b2f396dd61d0a0474f967aa830b06b219a4bb8c",
+      "current_sha256": "41a27a75a3ddbc434da17142827e694c3e7fc967b101297d1a6373e4d2925373",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_unit.lm2",
+      "revision_id": "l2-20261202-41a27a75a3ddbc43",
+      "reason": "A function pointer actual requires @ on the named CODE link.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os_twins/forward_header_unit.lm2",
+      "incoming_sha256": "05c55b8d39529761665fbd91153efd97cfc1033370f61cfb9fc738f493b8c881",
+      "current_sha256": "f59bda13955bc7442c4c1b7350f46974a7f20e8cae504f600cc5d9f34e21f9b7",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_unit.lm2",
+      "revision_id": "l2-20261202-f59bda13955bc744",
+      "reason": "Initialize the ordinary callable pointer from the target address; no bare-link RHS exemption exists.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/os_twins/root_path_read_unit.lm2",
+      "incoming_sha256": "c0c2f58c0c17f95567e371abb87fe3a1d038296c4013acedbd9206b56404c51e",
+      "current_sha256": "bf7f8468c05adc65977a535f84112034b5cf18b2832c2dc06e8185de80135acb",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/root_path_read_unit.lm2",
+      "revision_id": "l2-20261202-bf7f8468c05adc65",
+      "reason": "Pass the whole State while preserving explicit writes and retained DATA behavior.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "incoming_sha256": "61d394817b937588270a7ff28fdb60c5e54a6e24eea33a62ba669d5f263bb923",
+      "current_sha256": "ac21a4c52ad7a1832e3c7b44da22fe236f0f71ad5fad1e37cc9bc52071f6aa6d",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "revision_id": "l2-20261202-ac21a4c52ad7a183",
+      "reason": "Pass named source Structures explicitly to copy/merge. copy remains shallow; this case does not promise isolation of Wide.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "incoming_sha256": "a10bcd24a2cddc8551d17b78052500133f71518312f5f70443986d455438f05e",
+      "current_sha256": "11b7be30c091684764fa31de89e0f965aed6fef2ebcda32a13f737a7a0740d64",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "revision_id": "l2-20261202-11b7be30c0916847",
+      "reason": "Address named models explicitly. The ordinary pointer b stays bare, and the compatible field overlay inside merge remains legal.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/native_pending/lib/lib_owner.lm2",
+      "incoming_sha256": "7813361c371f656dfcc3786c0ca58621eed72d37d704c445d1e04dbdb5a3d4e1",
+      "current_sha256": "70fb7880368177219fbd42df6613f821ec2e50ba72b55becde83cac22755b2bd",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/lib_owner.lm2",
+      "revision_id": "l2-20261202-70fb788036817721",
+      "reason": "Remove single-source merge and old declaration spelling, supply whole callable addresses. The separate-library ABI remains blocked; no current runtime behavior is inferred.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/native_pending/lib/qualified_pointer_owner.lm2",
+      "incoming_sha256": "56494a6c35d86ef4419e924641e04dbb2935f1d8dc61a9ce9c9b3d885cfe373a",
+      "current_sha256": "3eb77434320317f2faf3f857aef23e25d8e4fe05d3d24ab48079d24e1aa07cb7",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/qualified_pointer_owner.lm2",
+      "revision_id": "l2-20261202-3eb77434320317f2",
+      "reason": "Use current pointer declaration and a two-source deep merge; preserve the intended qualified write refusal. Native arena/export ABI still requires rebasing.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/native_pending/native_closure_values.lm2",
+      "incoming_sha256": "c6daa6077c698fa4342c0082c5d044b3546510bf2cbf966d66aa76b296d847f9",
+      "current_sha256": "fc863ed0d3c1cbddd47b2369966169f1477e190ce3916a9691c3f7339da881be",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/native_closure_values.lm2",
+      "revision_id": "l2-20261202-fc863ed0d3c1cbdd",
+      "reason": "Correct explicit pointer declarations and intended C-field stores. Integer TYPE codes, legacy native fields and all C-door layouts remain ABI reference debt, not the current TypeRef contract.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/native_pending/call/status_transport.lm2",
+      "incoming_sha256": "46ed6a449c0079c32b903d5f62489e47c37aad525747a348472a8d0e5a50c6ea",
+      "current_sha256": "6db5fa140b5dae3d32d732e3f7b6677d4e59ba11675c0cfe5d8cf232a63b3d9b",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/call/status_transport.lm2",
+      "revision_id": "l2-20261202-6db5fa140b5dae3d",
+      "reason": "Spell the intended legacy C field write as assignment. A current implementation must replace this old ABI installation with the native table contract.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/native_pending/child/reserve_values.lm2",
+      "incoming_sha256": "e8dbae4214771112f0f6ae51f9571b9e6b412bc209d7246ab25f627e060b64fb",
+      "current_sha256": "2032aa566c40a6b4f0d417acf85a4c9ad7957f03339d6a99c390e6e583718112",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/child/reserve_values.lm2",
+      "revision_id": "l2-20261202-2032aa566c40a6b4",
+      "reason": "Spell intended foreign record flag writes as assignment; allocator/private-prefix ABI is still pending.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/native_pending/manager/running_values.lm2",
+      "incoming_sha256": "12c5737b046eda3ca884069391647af7270bbb3da0f59e8711d85f293973b73e",
+      "current_sha256": "973088966307e4e8d7ae1c11961acb162523cf4e3b034e6ea9297ad81b96bbf9",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/manager/running_values.lm2",
+      "revision_id": "l2-20261202-973088966307e4e8",
+      "reason": "Correct intended C record writes while explicitly retaining the obsolete native-entry layout as an ABI blocker.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "source": "tests/l2/current/native_pending/settle/values.lm2",
+      "incoming_sha256": "ce614f25438032d0cc78c24b1d10102ae03fcf03254bd41d311a1dc34fd89ac5",
+      "current_sha256": "10f840a21f6252f9cda175d2cdd2931802f9f45655b11ab3020127279b40c7e4",
+      "incoming_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/settle/values.lm2",
+      "revision_id": "l2-20261202-10f840a21f6252f9",
+      "reason": "Correct intended pointer-target/foreign-record writes. Native settle/ownership layouts and host delivery remain blocked.",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "metadata": [
+    {
+      "path": "tests/l2/history/array_link_revision_2026-12-02/metadata/os_migration.pending.json",
+      "sha256": "f588a337d8e4f603573e240fe653feec25094b69180ee2d11e4121b2cd3356e9"
+    },
+    {
+      "path": "tests/l2/history/array_link_revision_2026-12-02/metadata/os_twins_migration.pending.json",
+      "sha256": "987ded3e70fa9fe58127b0c5d1d76aac7eeb38bf41c4e5e78f7a3a5c1258ed9a"
+    },
+    {
+      "path": "tests/l2/history/array_link_revision_2026-12-02/metadata/other_migration.pending.json",
+      "sha256": "068d81904f3b7338738ea91055feefc43c2250ddffc66481043e006753ded08b"
+    }
+  ],
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN"
+}

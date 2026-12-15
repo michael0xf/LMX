@@ -1,0 +1,1529 @@
+C99Native_storage_extra_tinycbor:
+    component :[]char "storage_extra:tinycbor"
+    Types:
+        lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79:
+            source :[]char "const CborEncoder *"
+            role :[]char "parameter"
+        lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40:
+            source :[]char "const CborValue *"
+            role :[]char "parameter"
+        lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_storage_extra_tinycbor_readonly_char_2020e4377f:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_storage_extra_tinycbor_readonly_char_ec0cf6ca03:
+            source :[]char "const char * *"
+            role :[]char "parameter"
+        lmx_storage_extra_tinycbor_readonly_struct_CborParserOperations_3cd04457c2:
+            source :[]char "const struct CborParserOperations *"
+            role :[]char "parameter"
+        lmx_storage_extra_tinycbor_readonly_uint8_t_3338dd1891:
+            source :[]char "const uint8_t *"
+            role :[]char "result"
+        lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_storage_extra_tinycbor_readonly_uint8_t_f768f5b5a3:
+            source :[]char "const uint8_t * *"
+            role :[]char "parameter"
+        lmx_storage_extra_tinycbor_readonly_void_e131ab3011:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_fd9b235559a8a400:
+            symbol :[]char "cbor_encode_boolean"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 255
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_9897ab74852ae1c3:
+            symbol :[]char "cbor_encode_byte_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 251
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2ec45fef08afa3c8:
+            symbol :[]char "cbor_encode_double"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 267
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_667e2f5d3be5a8fa:
+            symbol :[]char "cbor_encode_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 265
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_5ad9e83294d022bc:
+            symbol :[]char "cbor_encode_float_as_half_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , float value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 264
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_7a72603aae96a3cf:
+            symbol :[]char "cbor_encode_floating_point"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 252
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_void_e131ab3011"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_516d0e40f68be172:
+            symbol :[]char "cbor_encode_half_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const void * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 262
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_void_e131ab3011"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_870a3e6cf75adef5:
+            symbol :[]char "cbor_encode_int"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 244
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_804ef0db8e4520bf:
+            symbol :[]char "cbor_encode_negative_int"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 245
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_0c319438c6713f6e:
+            symbol :[]char "cbor_encode_null"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 257
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_19d3364e050caf23:
+            symbol :[]char "cbor_encode_raw"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 253
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_f09bcc52bab29783:
+            symbol :[]char "cbor_encode_simple_value"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 246
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_3c731a0a6687cfab:
+            symbol :[]char "cbor_encode_tag"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 247
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_0a4e4e1df444fd28:
+            symbol :[]char "cbor_encode_text_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 248
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2c514d2518f2afbb:
+            symbol :[]char "cbor_encode_text_stringz"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 249
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_0b001572144f2387:
+            symbol :[]char "cbor_encode_uint"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 243
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_e7f2f7406fd20a8b:
+            symbol :[]char "cbor_encode_undefined"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 259
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_ff38cfdaaceea25a:
+            symbol :[]char "cbor_encoder_close_container"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 272
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_3be371876f420812:
+            symbol :[]char "cbor_encoder_close_container_checked"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 273
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_b6416bcee224a875:
+            symbol :[]char "cbor_encoder_create_array"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 270
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_51dca7d4afcb8b06:
+            symbol :[]char "cbor_encoder_create_map"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 271
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_b4614a8ac8da2f6c:
+            symbol :[]char "cbor_encoder_get_buffer_size"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encoder , const uint8_t * buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 280
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79"
+                item1 :[]char "lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_a902960495df5f9d:
+            symbol :[]char "cbor_encoder_get_extra_bytes_needed"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder * encoder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 285
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_1cbc8a834cc08c9e:
+            symbol :[]char "cbor_encoder_init"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 241
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_0c0b86380a757226:
+            symbol :[]char "cbor_encoder_init_writer"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWriteFunction writer , void * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 242
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_ENCODER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_af53907239dc3b15:
+            symbol :[]char "cbor_error_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API const char * cbor_error_string ( CborError error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 206
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_char_2020e4377f"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_7bc3525d35c88fd2:
+            symbol :[]char "cbor_parser_init"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 355
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_f644a2459f438ebc:
+            symbol :[]char "cbor_parser_init_reader"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations * ops , CborParser * parser , CborValue * it , void * token )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 356
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_struct_CborParserOperations_3cd04457c2"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2937b388cc5104b3:
+            symbol :[]char "cbor_value_advance"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_advance ( CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 366
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_784ecb09187f3ec5:
+            symbol :[]char "cbor_value_advance_fixed"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 365
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_1af0653482f65322:
+            symbol :[]char "cbor_value_at_end"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 360
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_aad7518bc060bdde:
+            symbol :[]char "cbor_value_begin_string_iteration"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 533
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_096c8c82958c03c6:
+            symbol :[]char "cbor_value_calculate_string_length"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 491
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_05cab97bd7031e86:
+            symbol :[]char "cbor_value_copy_byte_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value , uint8_t * buffer , size_t * buflen , CborValue * next )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 499
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_d0c93f6cd720fd8a:
+            symbol :[]char "cbor_value_copy_text_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value , char * buffer , size_t * buflen , CborValue * next )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 493
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_e9508f1d1f19ca9e:
+            symbol :[]char "cbor_value_dup_byte_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value , uint8_t * * buffer , size_t * buflen , CborValue * next )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 512
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_02b53f8dda3c1959:
+            symbol :[]char "cbor_value_dup_text_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value , char * * buffer , size_t * buflen , CborValue * next )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 506
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2c632f573490ee80:
+            symbol :[]char "cbor_value_enter_container"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 369
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_fe4672b56ff872cf:
+            symbol :[]char "cbor_value_finish_string_iteration"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 541
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_f3637be11f866796:
+            symbol :[]char "cbor_value_get_array_length"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 570
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_a607f29694608a30:
+            symbol :[]char "cbor_value_get_boolean"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , bool * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 393
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_745d8feb8134ec17:
+            symbol :[]char "cbor_value_get_byte_string_chunk"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * value , const uint8_t * * bufferptr , size_t * len , CborValue * next )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 555
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+                item1 :[]char "lmx_storage_extra_tinycbor_readonly_uint8_t_f768f5b5a3"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_f4720e281781dbf1:
+            symbol :[]char "cbor_value_get_double"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , double * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 626
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_b567ed393663c1b9:
+            symbol :[]char "cbor_value_get_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 614
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_92141182197db987:
+            symbol :[]char "cbor_value_get_half_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , void * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 602
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_05129816d65d6dbc:
+            symbol :[]char "cbor_value_get_half_float_as_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 601
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_0b05eaa3e1907afb:
+            symbol :[]char "cbor_value_get_int"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 441
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2094ede705034a7d:
+            symbol :[]char "cbor_value_get_int64"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64_t * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 432
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_0a8987391e21c175:
+            symbol :[]char "cbor_value_get_int64_checked"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 450
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_15184935148ab459:
+            symbol :[]char "cbor_value_get_int_checked"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 451
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_8136ee58bd80c5ba:
+            symbol :[]char "cbor_value_get_map_length"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 583
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_50ebc140b4cc9e85:
+            symbol :[]char "cbor_value_get_next_byte"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const uint8_t *"
+            line :size_t 362
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+                item1 :[]char "lmx_storage_extra_tinycbor_readonly_uint8_t_3338dd1891"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_70abbdab3e416886:
+            symbol :[]char "cbor_value_get_raw_integer"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value , uint64_t * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 418
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_b5abf7e95ffd8633:
+            symbol :[]char "cbor_value_get_simple_type"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value , uint8_t * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 403
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2346d1c8bc5f4324:
+            symbol :[]char "cbor_value_get_string_chunk_size"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * value , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 520
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_c2df0e994bc29db2:
+            symbol :[]char "cbor_value_get_string_length"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 473
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_475fe9fe7f66dbfe:
+            symbol :[]char "cbor_value_get_tag"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 459
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_7bd60831b10373ad:
+            symbol :[]char "cbor_value_get_text_string_chunk"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * value , const char * * bufferptr , size_t * len , CborValue * next )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 549
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+                item1 :[]char "lmx_storage_extra_tinycbor_readonly_char_ec0cf6ca03"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_e5c03f8959c5fb01:
+            symbol :[]char "cbor_value_get_type"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborType"
+            line :size_t 381
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_466b0b88fb304026:
+            symbol :[]char "cbor_value_get_uint64"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint64_t * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 425
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_8f3aa4c4a6a23c81:
+            symbol :[]char "cbor_value_is_array"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 565
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2ac31514c16c4bb6:
+            symbol :[]char "cbor_value_is_boolean"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 391
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_a67b2cea9c83f642:
+            symbol :[]char "cbor_value_is_byte_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 468
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_3aa2c0b16a842617:
+            symbol :[]char "cbor_value_is_container"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 367
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_32d87554f8cac0c0:
+            symbol :[]char "cbor_value_is_double"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 624
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_f2ffd961da556af2:
+            symbol :[]char "cbor_value_is_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 612
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_0f41aa2e09f7fe52:
+            symbol :[]char "cbor_value_is_half_float"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 599
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_774c9801f967b7b7:
+            symbol :[]char "cbor_value_is_integer"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 411
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_c1957140e474c03a:
+            symbol :[]char "cbor_value_is_length_known"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 453
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_abfe3251c653b054:
+            symbol :[]char "cbor_value_is_map"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 567
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_21099cffbce46150:
+            symbol :[]char "cbor_value_is_negative_integer"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 415
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_af63011461e99dd4:
+            symbol :[]char "cbor_value_is_null"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 385
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_ebcbf7e0173784de:
+            symbol :[]char "cbor_value_is_simple_type"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 401
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_71b4abcc695ccfdd:
+            symbol :[]char "cbor_value_is_tag"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 457
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_ca664bb3647a78a4:
+            symbol :[]char "cbor_value_is_text_string"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 470
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_c9809536c609ebe4:
+            symbol :[]char "cbor_value_is_undefined"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 387
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_a152960d8960cc9f:
+            symbol :[]char "cbor_value_is_unsigned_integer"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 413
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_e5d715e8e5b394f8:
+            symbol :[]char "cbor_value_is_valid"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 379
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_76f4677539275bad:
+            symbol :[]char "cbor_value_leave_container"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 370
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_1d91494299aeb24a:
+            symbol :[]char "cbor_value_map_find_value"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 596
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+                item1 :[]char "lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_fe7dea9d4c6a1870:
+            symbol :[]char "cbor_value_reparse"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_reparse ( CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 364
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_87b6c7149ae690cc:
+            symbol :[]char "cbor_value_skip_tag"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_skip_tag ( CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 465
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_015f229ff25f7b26:
+            symbol :[]char "cbor_value_string_iteration_at_end"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 526
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_71903a288229a3c0:
+            symbol :[]char "cbor_value_text_string_equals"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 562
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+                item1 :[]char "lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_49b1d2618442d29d:
+            symbol :[]char "cbor_value_to_pretty"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 712
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+                item2 :[]char "ifndef CBOR_NO_PRETTY_API"
+                item3 :[]char "if !defined(__STDC_HOSTED__) || __STDC_HOSTED__-0 == 1"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_e28bd8f6a1c33db7:
+            symbol :[]char "cbor_value_to_pretty_advance"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 711
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+                item2 :[]char "ifndef CBOR_NO_PRETTY_API"
+                item3 :[]char "if !defined(__STDC_HOSTED__) || __STDC_HOSTED__-0 == 1"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_4a8e7fb84e3628b4:
+            symbol :[]char "cbor_value_to_pretty_advance_flags"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 710
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+                item2 :[]char "ifndef CBOR_NO_PRETTY_API"
+                item3 :[]char "if !defined(__STDC_HOSTED__) || __STDC_HOSTED__-0 == 1"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_2074081b3bf81f81:
+            symbol :[]char "cbor_value_to_pretty_stream"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 706
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+                item2 :[]char "ifndef CBOR_NO_PRETTY_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_d1d1b3736292a29c:
+            symbol :[]char "cbor_value_validate"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 680
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+                item2 :[]char "ifndef CBOR_NO_VALIDATION_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"
+        capi_f6842a0b06e031f2:
+            symbol :[]char "cbor_value_validate_basic"
+            header :[]char "cbor.h"
+            signature :[]char "CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CborError"
+            line :size_t 358
+            Aliases:
+                item0 :[]char "lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40"
+            Conditions:
+                item0 :[]char "ifndef CBOR_H"
+                item1 :[]char "ifndef CBOR_NO_PARSER_API"
+            Targets:
+                item0 :[]char "LMX::tinycbor"

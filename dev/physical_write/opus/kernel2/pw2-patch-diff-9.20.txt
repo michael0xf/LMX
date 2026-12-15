@@ -1,0 +1,131 @@
+10,11c10,11
+< +# The same store; barrier 0 leaves out the barrier of immutability -- the path write into the fresh cell of an
+< +# immutable place (lmx_graph_store_path_scalar; the second physical-write design, 2.2: a path write checks no modifier).
+---
+> +# The same store; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh cell
+> +# of an immutable place (lmx_graph_store_path_scalar; the second physical-write design, 2.2: it checks no modifier).
+34c34,47
+< @@ -2035,8 +2042,79 @@
+---
+> @@ -2025,18 +2032,91 @@
+>      return: 0
+>  end: lmx_graph_known_int
+>  
+> -# A path write replaces the fragment of the field (the book, #frame-and-graph-assignment: «An explicit
+> +# A write into the clean graph replaces the fragment of the field (the book, #frame-and-graph-assignment: «An explicit
+>  # `S\novalue := 5` replaces the graph fragment at S's selected structural place»): cell, named as the field, goes
+>  # into the slot of the field's leaf -- under its qualifier records at the place lmx_graph_receiving_place gives, as a
+> -# publication does -- through the one element write lmx_graph_write_slot. The former fragment is not touched:
+> +# publication does -- through the element write lmx_graph_write_element, which checks no modifier. The former
+> +# fragment is not touched:
+>  # another cell that refers to it keeps it. 0, or 1 for no cell, no name or a refused write.
+>  fn: lmx_graph_replace_leaf (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: cell) int
+>      c.Lmx@: inner 0
+42c55,56
+< +# The kind and the full type of the place a path write replaces (the second physical-write design, 2.4; Fable 9.17):
+---
+> +# The kind and the full type of the place a write into the clean graph replaces (the second physical-write design, 2.4;
+> +# Fable 9.17):
+115c129
+< @@ -2066,17 +2144,26 @@
+---
+> @@ -2066,17 +2146,26 @@
+145c159
+< @@ -2089,12 +2176,13 @@
+---
+> @@ -2089,12 +2178,13 @@
+161c175
+< @@ -2106,7 +2194,13 @@
+---
+> @@ -2106,7 +2196,13 @@
+176c190
+< @@ -2129,7 +2223,7 @@
+---
+> @@ -2129,7 +2225,7 @@
+185c199
+< @@ -2246,18 +2340,15 @@
+---
+> @@ -2246,18 +2342,15 @@
+213c227
+< @@ -2274,8 +2365,8 @@
+---
+> @@ -2274,8 +2367,8 @@
+224c238
+< @@ -3229,6 +3320,10 @@
+---
+> @@ -3229,6 +3322,10 @@
+230c244
+< +        if: word != 0 && c.lmx_graph_declaration_name(g, child) != 0
+---
+> +        if: word != 0 && c.lmx_graph_declaration_place_name(g, child) != 0
+237c251
+< @@ -2469,8 +2469,9 @@
+---
+> @@ -2469,8 +2469,10 @@
+243,244c257,259
+< +# entry (kernel-implementation §6.5). No modifier is checked: an assignment to a field and an array-cell write take
+< +# this write (the second physical-write design, 2.1; the book #receiver-replacement). 0, or 1.
+---
+> +# entry (kernel-implementation §6.5). No modifier is checked: a write into the clean graph (S\x := v) and the physical
+> +# write by the array rules (S[n] := v) take this write (the second physical-write design, 2.1; the book
+> +# #receiver-replacement). 0, or 1.
+249c264
+< @@ -2481,9 +2482,25 @@
+---
+> @@ -2481,9 +2483,25 @@
+278c293
+< @@ -3831,7 +3848,7 @@
+---
+> @@ -3831,7 +3849,7 @@
+289c304
+< @@ -3259,6 +3259,12 @@
+---
+> @@ -3259,6 +3259,13 @@
+296,297c311,313
+< +# The same preparation; barrier 0 leaves out the barrier of immutability -- the path write into the fresh cell of an
+< +# immutable place (lmx_graph_scalar_store_place; the second physical-write design, 2.2: a path write checks no modifier).
+---
+> +# The same preparation; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh
+> +# cell of an immutable place (lmx_graph_scalar_store_place; the second physical-write design, 2.2: it checks no
+> +# modifier).
+302c318
+< @@ -3272,7 +3278,7 @@
+---
+> @@ -3272,7 +3279,7 @@
+311c327
+< @@ -3281,11 +3287,17 @@
+---
+> @@ -3281,11 +3288,17 @@
+330c346
+< @@ -3295,12 +3307,12 @@
+---
+> @@ -3295,12 +3308,12 @@
+345c361
+< @@ -3347,7 +3359,7 @@
+---
+> @@ -3347,7 +3360,7 @@
+374,375c390,391
+< +    # An array-cell write checks no modifier (the second physical-write design, 2.1): the immutable node takes target,
+< +    # and its native entry stays.
+---
+> +    # The physical write by the array rules checks no modifier (the second physical-write design, 2.1): the immutable
+> +    # node takes target, and its native entry stays.
+387,388c403,404
+< +    # A path write checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type, immutable mark
+< +    # included, takes y's value; immutable_x, its bytes and its context stay.
+---
+> +    # A write into the clean graph checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type,
+> +    # immutable mark included, takes y's value; immutable_x, its bytes and its context stay.
+392a409,420
+> --- a/src/l2src/l2_graph_build.lm2
+> +++ b/src/l2src/l2_graph_build.lm2
+> @@ -139,7 +139,8 @@
+>  
+>  # Construction consumes the P0 sequence and its argument separators. The only resulting expression representation
+>  # is the nested Lmx graph. Temporary cursors and the scratch list leave with construction.
+> -# Only construction assigns a parent while putting a written child; runtime writes go through lmx_graph_write_slot.
+> +# Only construction assigns a parent while putting a written child; runtime writes go through lmx_graph_write_element
+> +# (a write into the clean graph, the physical write by the array rules) and lmx_graph_write_slot (a publication).
+>  fn: lm_graph_build_put (c.LmxGraph@: g; c.Lmx@: parent; size_t: index; @: value) int
+>      c.Lmx@: child 0
+>      if: c.lmx_graph_put_in(g, parent, index, value) != 0

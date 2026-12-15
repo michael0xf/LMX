@@ -1,0 +1,2648 @@
+{
+  "schema": 1,
+  "source_name": "p0_parser.lm2",
+  "source_sha256": "51b2bca31b1ad8be102b9596953db9e305b97cc10f4aad63945621dcc62684fd",
+  "reviewed_abi_sha256": "1751fd855c7fb70ab3753b1e82a645826708a5f169c675a9211be93f5a24ee09",
+  "scope": "fixed direct same-type foreign scalar actuals and three declared size_t pointer offsets; historical recovery only",
+  "inventory": {
+    "functions": 309,
+    "internal_calls": 1149,
+    "admitted_actuals": 31,
+    "excluded_direct_actuals": 0,
+    "pointer_offsets": 3,
+    "total_projections": 34
+  },
+  "sites": [
+    {
+      "caller": "lm_p0_prefix_scan_step",
+      "callee": "lm_p0_indent_tab_column",
+      "argument": 1,
+      "actual": {
+        "offset": 33749,
+        "length": 18,
+        "line": 776,
+        "column": 67,
+        "text": "scan\\prefix_indent"
+      },
+      "record_variable": "scan",
+      "field": "prefix_indent",
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 8331,
+          "length": 14,
+          "line": 200,
+          "column": 30,
+          "text": "size_t: column"
+        }
+      },
+      "record_type": "LmP0LayoutScan",
+      "record_declaration": {
+        "offset": 33123,
+        "length": 23,
+        "line": 761,
+        "column": 90,
+        "text": "c.LmP0LayoutScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_layout_scan_run",
+      "callee": "lm_p0_layout_scan_prefix",
+      "argument": 5,
+      "actual": {
+        "offset": 58384,
+        "length": 15,
+        "line": 1319,
+        "column": 77,
+        "text": "scan\\scan_index"
+      },
+      "record_variable": "scan",
+      "field": "scan_index",
+      "formal": {
+        "name": "from",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 35786,
+          "length": 12,
+          "line": 820,
+          "column": 117,
+          "text": "size_t: from"
+        }
+      },
+      "record_type": "LmP0LayoutScan",
+      "record_declaration": {
+        "offset": 57321,
+        "length": 23,
+        "line": 1294,
+        "column": 99,
+        "text": "c.LmP0LayoutScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_layout_scan_run",
+      "callee": "lm_p0_match_block_string_fence_line",
+      "argument": 2,
+      "actual": {
+        "offset": 65713,
+        "length": 15,
+        "line": 1477,
+        "column": 75,
+        "text": "scan\\token_line"
+      },
+      "record_variable": "scan",
+      "field": "token_line",
+      "formal": {
+        "name": "line_start",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 39827,
+          "length": 18,
+          "line": 912,
+          "column": 66,
+          "text": "size_t: line_start"
+        }
+      },
+      "record_type": "LmP0LayoutScan",
+      "record_declaration": {
+        "offset": 57321,
+        "length": 23,
+        "line": 1294,
+        "column": 99,
+        "text": "c.LmP0LayoutScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_layout_scan_run",
+      "callee": "lm_p0_match_block_string_fence_line",
+      "argument": 4,
+      "actual": {
+        "offset": 65743,
+        "length": 16,
+        "line": 1477,
+        "column": 105,
+        "text": "scan\\fence_count"
+      },
+      "record_variable": "scan",
+      "field": "fence_count",
+      "formal": {
+        "name": "eq_count",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 39865,
+          "length": 16,
+          "line": 912,
+          "column": 104,
+          "text": "size_t: eq_count"
+        }
+      },
+      "record_type": "LmP0LayoutScan",
+      "record_declaration": {
+        "offset": 57321,
+        "length": 23,
+        "line": 1294,
+        "column": 99,
+        "text": "c.LmP0LayoutScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_layout_scan_run",
+      "callee": "lm_p0_match_raw_comment_fence_line",
+      "argument": 2,
+      "actual": {
+        "offset": 65856,
+        "length": 15,
+        "line": 1479,
+        "column": 74,
+        "text": "scan\\token_line"
+      },
+      "record_variable": "scan",
+      "field": "token_line",
+      "formal": {
+        "name": "line_start",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 40584,
+          "length": 18,
+          "line": 934,
+          "column": 65,
+          "text": "size_t: line_start"
+        }
+      },
+      "record_type": "LmP0LayoutScan",
+      "record_declaration": {
+        "offset": 57321,
+        "length": 23,
+        "line": 1294,
+        "column": 99,
+        "text": "c.LmP0LayoutScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_layout_scan_run",
+      "callee": "lm_p0_match_raw_comment_fence_line",
+      "argument": 4,
+      "actual": {
+        "offset": 65886,
+        "length": 16,
+        "line": 1479,
+        "column": 104,
+        "text": "scan\\fence_count"
+      },
+      "record_variable": "scan",
+      "field": "fence_count",
+      "formal": {
+        "name": "star_count",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 40622,
+          "length": 18,
+          "line": 934,
+          "column": 103,
+          "text": "size_t: star_count"
+        }
+      },
+      "record_type": "LmP0LayoutScan",
+      "record_declaration": {
+        "offset": 57321,
+        "length": 23,
+        "line": 1294,
+        "column": 99,
+        "text": "c.LmP0LayoutScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 87420,
+        "length": 9,
+        "line": 1939,
+        "column": 60,
+        "text": "scan\\line"
+      },
+      "record_variable": "scan",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 87570,
+        "length": 9,
+        "line": 1941,
+        "column": 60,
+        "text": "scan\\line"
+      },
+      "record_variable": "scan",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_break_provisional",
+      "argument": 3,
+      "actual": {
+        "offset": 88080,
+        "length": 15,
+        "line": 1951,
+        "column": 66,
+        "text": "scan\\scan_index"
+      },
+      "record_variable": "scan",
+      "field": "scan_index",
+      "formal": {
+        "name": "index",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 37255,
+          "length": 13,
+          "line": 850,
+          "column": 74,
+          "text": "size_t: index"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 88339,
+        "length": 9,
+        "line": 1956,
+        "column": 56,
+        "text": "scan\\line"
+      },
+      "record_variable": "scan",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 88505,
+        "length": 9,
+        "line": 1958,
+        "column": 56,
+        "text": "scan\\line"
+      },
+      "record_variable": "scan",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_find_physical_line_end",
+      "argument": 3,
+      "actual": {
+        "offset": 89618,
+        "length": 15,
+        "line": 1981,
+        "column": 73,
+        "text": "scan\\scan_index"
+      },
+      "record_variable": "scan",
+      "field": "scan_index",
+      "formal": {
+        "name": "start",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 14484,
+          "length": 13,
+          "line": 363,
+          "column": 79,
+          "text": "size_t: start"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_match_block_string_fence_line",
+      "argument": 2,
+      "actual": {
+        "offset": 90439,
+        "length": 15,
+        "line": 1997,
+        "column": 68,
+        "text": "scan\\scan_start"
+      },
+      "record_variable": "scan",
+      "field": "scan_start",
+      "formal": {
+        "name": "line_start",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 39827,
+          "length": 18,
+          "line": 912,
+          "column": 66,
+          "text": "size_t: line_start"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_match_block_string_fence_line",
+      "argument": 4,
+      "actual": {
+        "offset": 90469,
+        "length": 16,
+        "line": 1997,
+        "column": 98,
+        "text": "scan\\fence_count"
+      },
+      "record_variable": "scan",
+      "field": "fence_count",
+      "formal": {
+        "name": "eq_count",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 39865,
+          "length": 16,
+          "line": 912,
+          "column": 104,
+          "text": "size_t: eq_count"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_match_raw_comment_fence_line",
+      "argument": 2,
+      "actual": {
+        "offset": 90567,
+        "length": 15,
+        "line": 1999,
+        "column": 67,
+        "text": "scan\\scan_start"
+      },
+      "record_variable": "scan",
+      "field": "scan_start",
+      "formal": {
+        "name": "line_start",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 40584,
+          "length": 18,
+          "line": 934,
+          "column": 65,
+          "text": "size_t: line_start"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_match_raw_comment_fence_line",
+      "argument": 4,
+      "actual": {
+        "offset": 90597,
+        "length": 16,
+        "line": 1999,
+        "column": 97,
+        "text": "scan\\fence_count"
+      },
+      "record_variable": "scan",
+      "field": "fence_count",
+      "formal": {
+        "name": "star_count",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 40622,
+          "length": 18,
+          "line": 934,
+          "column": 103,
+          "text": "size_t: star_count"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 91692,
+        "length": 9,
+        "line": 2026,
+        "column": 44,
+        "text": "scan\\line"
+      },
+      "record_variable": "scan",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 91794,
+        "length": 9,
+        "line": 2028,
+        "column": 44,
+        "text": "scan\\line"
+      },
+      "record_variable": "scan",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_parse_fields_until_with_layout",
+      "callee": "lm_p0_probe_returned",
+      "argument": 2,
+      "actual": {
+        "offset": 262187,
+        "length": 15,
+        "line": 4887,
+        "column": 48,
+        "text": "frame\\probe_row"
+      },
+      "record_variable": "frame",
+      "field": "probe_row",
+      "formal": {
+        "name": "probe_row",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 388438,
+          "length": 17,
+          "line": 7372,
+          "column": 55,
+          "text": "size_t: probe_row"
+        }
+      },
+      "record_type": "LmP0FieldParseLoopFrame",
+      "record_declaration": {
+        "offset": 188598,
+        "length": 33,
+        "line": 3962,
+        "column": 5,
+        "text": "c.LmP0FieldParseLoopFrame@: frame"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_next",
+      "callee": "lm_p0_fence_scan_start",
+      "argument": 4,
+      "actual": {
+        "offset": 310757,
+        "length": 6,
+        "line": 5891,
+        "column": 90,
+        "text": "m\\line"
+      },
+      "record_variable": "m",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 86164,
+          "length": 12,
+          "line": 1906,
+          "column": 85,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 309286,
+        "length": 22,
+        "line": 5853,
+        "column": 58,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_next",
+      "callee": "lm_p0_fence_scan_start",
+      "argument": 4,
+      "actual": {
+        "offset": 310877,
+        "length": 6,
+        "line": 5893,
+        "column": 91,
+        "text": "m\\line"
+      },
+      "record_variable": "m",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 86164,
+          "length": 12,
+          "line": 1906,
+          "column": 85,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 309286,
+        "length": 22,
+        "line": 5853,
+        "column": 58,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_next",
+      "callee": "lm_p0_stream_dot_level",
+      "argument": 3,
+      "actual": {
+        "offset": 313622,
+        "length": 6,
+        "line": 5953,
+        "column": 58,
+        "text": "m\\line"
+      },
+      "record_variable": "m",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 267490,
+          "length": 12,
+          "line": 4958,
+          "column": 70,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 309286,
+        "length": 22,
+        "line": 5853,
+        "column": 58,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_next",
+      "callee": "lm_p0_skip_leading_brace_marks",
+      "argument": 4,
+      "actual": {
+        "offset": 314152,
+        "length": 6,
+        "line": 5964,
+        "column": 78,
+        "text": "m\\line"
+      },
+      "record_variable": "m",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 81923,
+          "length": 12,
+          "line": 1811,
+          "column": 106,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 309286,
+        "length": 22,
+        "line": 5853,
+        "column": 58,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_next",
+      "callee": "lm_p0_stream_indent_level",
+      "argument": 6,
+      "actual": {
+        "offset": 315310,
+        "length": 6,
+        "line": 5982,
+        "column": 123,
+        "text": "m\\line"
+      },
+      "record_variable": "m",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 268541,
+          "length": 12,
+          "line": 4973,
+          "column": 149,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 309286,
+        "length": 22,
+        "line": 5853,
+        "column": 58,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_next",
+      "callee": "lm_p0_skip_leading_brace_marks",
+      "argument": 4,
+      "actual": {
+        "offset": 315685,
+        "length": 6,
+        "line": 5990,
+        "column": 74,
+        "text": "m\\line"
+      },
+      "record_variable": "m",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 81923,
+          "length": 12,
+          "line": 1811,
+          "column": 106,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 309286,
+        "length": 22,
+        "line": 5853,
+        "column": 58,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 321896,
+        "length": 13,
+        "line": 6126,
+        "column": 52,
+        "text": "m\\header_line"
+      },
+      "record_variable": "m",
+      "field": "header_line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 320971,
+        "length": 22,
+        "line": 6100,
+        "column": 57,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_disabled_scan_run",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 321911,
+        "length": 15,
+        "line": 6126,
+        "column": 67,
+        "text": "m\\header_column"
+      },
+      "record_variable": "m",
+      "field": "header_column",
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 320971,
+        "length": 22,
+        "line": 6100,
+        "column": 57,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_stream_fence_finish",
+      "callee": "lm_p0_fence_scan_run",
+      "argument": 3,
+      "actual": {
+        "offset": 336303,
+        "length": 22,
+        "line": 6426,
+        "column": 54,
+        "text": "document\\source_length"
+      },
+      "record_variable": "document",
+      "field": "source_length",
+      "formal": {
+        "name": "byte_count",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 86577,
+          "length": 18,
+          "line": 1919,
+          "column": 78,
+          "text": "size_t: byte_count"
+        }
+      },
+      "record_type": "LmP0Document",
+      "record_declaration": {
+        "offset": 335727,
+        "length": 25,
+        "line": 6418,
+        "column": 32,
+        "text": "c.LmP0Document@: document"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_stream_disabled_finish",
+      "callee": "lm_p0_parse_stream_leave",
+      "argument": 2,
+      "actual": {
+        "offset": 341874,
+        "length": 8,
+        "line": 6497,
+        "column": 45,
+        "text": "m\\offset"
+      },
+      "record_variable": "m",
+      "field": "offset",
+      "formal": {
+        "name": "offset",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 329900,
+          "length": 14,
+          "line": 6283,
+          "column": 58,
+          "text": "size_t: offset"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 340354,
+        "length": 22,
+        "line": 6470,
+        "column": 5,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_stream_disabled_finish",
+      "callee": "lm_p0_parse_stream_leave",
+      "argument": 3,
+      "actual": {
+        "offset": 341884,
+        "length": 6,
+        "line": 6497,
+        "column": 55,
+        "text": "m\\line"
+      },
+      "record_variable": "m",
+      "field": "line",
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 329916,
+          "length": 12,
+          "line": 6283,
+          "column": 74,
+          "text": "size_t: line"
+        }
+      },
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 340354,
+        "length": 22,
+        "line": 6470,
+        "column": 5,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_cast_pointer",
+      "callee": "lm_p0_lower_types_reference",
+      "argument": 3,
+      "actual": {
+        "offset": 418498,
+        "length": 15,
+        "line": 8062,
+        "column": 82,
+        "text": "spelling\\length"
+      },
+      "record_variable": "spelling",
+      "field": "length",
+      "formal": {
+        "name": "run_size",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 410073,
+          "length": 16,
+          "line": 7856,
+          "column": 82,
+          "text": "size_t: run_size"
+        }
+      },
+      "record_type": "LmP0Text",
+      "record_declaration": {
+        "offset": 417116,
+        "length": 21,
+        "line": 8029,
+        "column": 5,
+        "text": "c.LmP0Text@: spelling"
+      },
+      "field_type": "size_t"
+    }
+  ],
+  "pointer_offsets": [
+    {
+      "caller": "lm_p0_fence_scan_run",
+      "operator": "+",
+      "pointer_base": {
+        "name": "source",
+        "type": "char",
+        "pointer_depth": 1,
+        "declaration": {
+          "offset": 86561,
+          "length": 13,
+          "line": 1919,
+          "column": 62,
+          "text": "char@: source"
+        }
+      },
+      "pointer_expression": {
+        "offset": 91082,
+        "length": 27,
+        "line": 2011,
+        "column": 32,
+        "text": "source + scan\\content_start"
+      },
+      "actual": {
+        "offset": 91091,
+        "length": 18,
+        "line": 2011,
+        "column": 41,
+        "text": "scan\\content_start"
+      },
+      "record_variable": "scan",
+      "field": "content_start",
+      "record_type": "LmP0FenceScan",
+      "record_declaration": {
+        "offset": 86597,
+        "length": 22,
+        "line": 1919,
+        "column": 98,
+        "text": "c.LmP0FenceScan@: scan"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_pending_mix_flush",
+      "operator": "+",
+      "pointer_base": {
+        "name": "source",
+        "type": "char",
+        "pointer_depth": 1,
+        "declaration": {
+          "offset": 302837,
+          "length": 13,
+          "line": 5724,
+          "column": 17,
+          "text": "char@: source"
+        }
+      },
+      "pointer_expression": {
+        "offset": 303381,
+        "length": 21,
+        "line": 5733,
+        "column": 24,
+        "text": "source + event\\offset"
+      },
+      "actual": {
+        "offset": 303390,
+        "length": 12,
+        "line": 5733,
+        "column": 33,
+        "text": "event\\offset"
+      },
+      "record_variable": "event",
+      "field": "offset",
+      "record_type": "LmP0StreamEvent",
+      "record_declaration": {
+        "offset": 302795,
+        "length": 25,
+        "line": 5723,
+        "column": 9,
+        "text": "c.LmP0StreamEvent@: event"
+      },
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_stream_disabled_finish",
+      "operator": "+",
+      "pointer_base": {
+        "name": "source",
+        "type": "char",
+        "pointer_depth": 1,
+        "declaration": {
+          "offset": 340391,
+          "length": 13,
+          "line": 6471,
+          "column": 13,
+          "text": "char@: source"
+        }
+      },
+      "pointer_expression": {
+        "offset": 341221,
+        "length": 24,
+        "line": 6485,
+        "column": 14,
+        "text": "source + m\\header_offset"
+      },
+      "actual": {
+        "offset": 341230,
+        "length": 15,
+        "line": 6485,
+        "column": 23,
+        "text": "m\\header_offset"
+      },
+      "record_variable": "m",
+      "field": "header_offset",
+      "record_type": "LmP0DisabledScan",
+      "record_declaration": {
+        "offset": 340354,
+        "length": 22,
+        "line": 6470,
+        "column": 5,
+        "text": "c.LmP0DisabledScan@: m"
+      },
+      "field_type": "size_t"
+    }
+  ],
+  "nested_actuals": [
+    {
+      "caller": "lm_p0_index_content",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 135971,
+        "length": 15,
+        "line": 2892,
+        "column": 51,
+        "text": "value\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 133510,
+        "length": 18,
+        "line": 2823,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_index_content",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 135988,
+        "length": 17,
+        "line": 2892,
+        "column": 68,
+        "text": "value\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 133510,
+        "length": 18,
+        "line": 2823,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_postprocess_run",
+      "callee": "lm_p0_wrap_fields_from_line",
+      "argument": 3,
+      "actual": {
+        "offset": 370076,
+        "length": 17,
+        "line": 6983,
+        "column": 76,
+        "text": "p0_node\\span\\line"
+      },
+      "formal": {
+        "name": "head_line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 371124,
+          "length": 17,
+          "line": 7010,
+          "column": 90,
+          "text": "size_t: head_line"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 367241,
+        "length": 20,
+        "line": 6929,
+        "column": 5,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 379201,
+        "length": 15,
+        "line": 7201,
+        "column": 51,
+        "text": "value\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 379218,
+        "length": 17,
+        "line": 7201,
+        "column": 68,
+        "text": "value\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 379597,
+        "length": 15,
+        "line": 7206,
+        "column": 55,
+        "text": "value\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 379614,
+        "length": 17,
+        "line": 7206,
+        "column": 72,
+        "text": "value\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 380061,
+        "length": 15,
+        "line": 7214,
+        "column": 55,
+        "text": "value\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 380078,
+        "length": 17,
+        "line": 7214,
+        "column": 72,
+        "text": "value\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 380292,
+        "length": 15,
+        "line": 7218,
+        "column": 55,
+        "text": "value\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 380309,
+        "length": 17,
+        "line": 7218,
+        "column": 72,
+        "text": "value\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 380533,
+        "length": 15,
+        "line": 7222,
+        "column": 55,
+        "text": "value\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 380550,
+        "length": 17,
+        "line": 7222,
+        "column": 72,
+        "text": "value\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "value",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378348,
+        "length": 18,
+        "line": 7182,
+        "column": 5,
+        "text": "c.LmP0Node@: value"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 381029,
+        "length": 20,
+        "line": 7234,
+        "column": 43,
+        "text": "prior_node\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "prior_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378371,
+        "length": 23,
+        "line": 7183,
+        "column": 5,
+        "text": "c.LmP0Node@: prior_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 381051,
+        "length": 22,
+        "line": 7234,
+        "column": 65,
+        "text": "prior_node\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "prior_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378371,
+        "length": 23,
+        "line": 7183,
+        "column": 5,
+        "text": "c.LmP0Node@: prior_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 381204,
+        "length": 23,
+        "line": 7238,
+        "column": 43,
+        "text": "last_question\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "last_question",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378399,
+        "length": 26,
+        "line": 7184,
+        "column": 5,
+        "text": "c.LmP0Node@: last_question"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_check_conditionals_structure",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 381229,
+        "length": 25,
+        "line": 7238,
+        "column": 68,
+        "text": "last_question\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "last_question",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 378399,
+        "length": 26,
+        "line": 7184,
+        "column": 5,
+        "text": "c.LmP0Node@: last_question"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 427466,
+        "length": 17,
+        "line": 8276,
+        "column": 43,
+        "text": "p0_node\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 427485,
+        "length": 19,
+        "line": 8276,
+        "column": 62,
+        "text": "p0_node\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 427870,
+        "length": 17,
+        "line": 8281,
+        "column": 43,
+        "text": "p0_node\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 427889,
+        "length": 19,
+        "line": 8281,
+        "column": 62,
+        "text": "p0_node\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 428769,
+        "length": 17,
+        "line": 8291,
+        "column": 43,
+        "text": "p0_node\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 428788,
+        "length": 19,
+        "line": 8291,
+        "column": 62,
+        "text": "p0_node\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 3,
+      "actual": {
+        "offset": 429088,
+        "length": 17,
+        "line": 8298,
+        "column": 43,
+        "text": "p0_node\\span\\line"
+      },
+      "formal": {
+        "name": "line",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45974,
+          "length": 12,
+          "line": 1062,
+          "column": 66,
+          "text": "size_t: line"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: line",
+          "record": "LmP0Span",
+          "field": "line",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    },
+    {
+      "caller": "lm_p0_lower_types_node",
+      "callee": "lm_p0_set_diagnostic",
+      "argument": 4,
+      "actual": {
+        "offset": 429107,
+        "length": 19,
+        "line": 8298,
+        "column": 62,
+        "text": "p0_node\\span\\column"
+      },
+      "formal": {
+        "name": "column",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 45988,
+          "length": 14,
+          "line": 1062,
+          "column": 80,
+          "text": "size_t: column"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 426665,
+        "length": 20,
+        "line": 8260,
+        "column": 56,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_chain": [
+        {
+          "type": "LmP0Span",
+          "pointer_depth": 1,
+          "declaration": "@: LmP0Span span",
+          "record": "LmP0Node",
+          "field": "span",
+          "abi": "l1src/p0.h.lm1"
+        },
+        {
+          "type": "size_t",
+          "pointer_depth": 0,
+          "declaration": "size_t: column",
+          "record": "LmP0Span",
+          "field": "column",
+          "abi": "l1src/p0.h.lm1"
+        }
+      ],
+      "field_type": "size_t"
+    }
+  ],
+  "nested_sums": [
+    {
+      "caller": "lm_p0_postprocess_run",
+      "callee": "lm_p0_wrap_fields_from_line",
+      "argument": 4,
+      "actual": {
+        "offset": 370095,
+        "length": 41,
+        "line": 6983,
+        "column": 95,
+        "text": "p0_node\\span\\offset + p0_node\\span\\length"
+      },
+      "formal": {
+        "name": "inline_event_end_offset",
+        "type": "size_t",
+        "pointer_depth": 0,
+        "declaration": {
+          "offset": 371143,
+          "length": 31,
+          "line": 7010,
+          "column": 109,
+          "text": "size_t: inline_event_end_offset"
+        }
+      },
+      "record_variable": "p0_node",
+      "record_type": "LmP0Node",
+      "record_pointer_depth": 1,
+      "record_declaration": {
+        "offset": 367241,
+        "length": 20,
+        "line": 6929,
+        "column": 5,
+        "text": "c.LmP0Node@: p0_node"
+      },
+      "field_type": "size_t",
+      "operator": "+",
+      "terms": [
+        {
+          "actual": {
+            "offset": 370095,
+            "length": 19,
+            "line": 6983,
+            "column": 95,
+            "text": "p0_node\\span\\offset"
+          },
+          "field_chain": [
+            {
+              "type": "LmP0Span",
+              "pointer_depth": 1,
+              "declaration": "@: LmP0Span span",
+              "record": "LmP0Node",
+              "field": "span",
+              "abi": "l1src/p0.h.lm1"
+            },
+            {
+              "type": "size_t",
+              "pointer_depth": 0,
+              "declaration": "size_t: offset",
+              "record": "LmP0Span",
+              "field": "offset",
+              "abi": "l1src/p0.h.lm1"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "offset": 370117,
+            "length": 19,
+            "line": 6983,
+            "column": 117,
+            "text": "p0_node\\span\\length"
+          },
+          "field_chain": [
+            {
+              "type": "LmP0Span",
+              "pointer_depth": 1,
+              "declaration": "@: LmP0Span span",
+              "record": "LmP0Node",
+              "field": "span",
+              "abi": "l1src/p0.h.lm1"
+            },
+            {
+              "type": "size_t",
+              "pointer_depth": 0,
+              "declaration": "size_t: length",
+              "record": "LmP0Span",
+              "field": "length",
+              "abi": "l1src/p0.h.lm1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

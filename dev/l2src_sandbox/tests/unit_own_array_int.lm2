@@ -1,0 +1,7 @@
+fn: m (int: z) int
+    []: int buf 003
+    []: char letters 4
+    return: 0
+end: m
+sendMessage: exit(exit_code: m(7); stdout: ""; stderr: "")
+return

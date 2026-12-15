@@ -1,0 +1,9 @@
+set pagination off
+set confirm off
+ptype LmxArray
+ptype Lmx
+ptype VoidArray
+info functions lmx_graph_length
+info line lmx_graph_length
+info line lmx_graph_target
+quit

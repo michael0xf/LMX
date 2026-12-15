@@ -1,0 +1,11 @@
+set pagination off
+set confirm off
+break *lmx_graph_length
+run
+info registers rcx rdx r8 r9
+x/4gx $rcx
+x/4gx $rdx
+x/4gx $r8
+x/6i $pc
+info symbol $pc
+quit

@@ -1,0 +1,8 @@
+# gw_private_place, 4 Dec 2026 (coder): the modifier private as the head of a place declaration reached in CODE (class of const; lmx_graph_declaration_receiver lists it)
+# Norm: docs/spec/LMX_semantics.ru.md :629, :645 (the modifiers apply through one mechanism)
+# Expected by the norm: no refusal; int: seen 5
+Case:
+    int: seen 0
+    run:
+        private: int: x 5
+        data\seen := x

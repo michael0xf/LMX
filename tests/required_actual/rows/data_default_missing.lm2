@@ -1,0 +1,114 @@
+# Focused witnesses for required and separate invocation frames (2026-12-14).
+# Load as an ordinary source graph and invoke one Case method in a fresh graph.
+Observed:
+    entered :int 0
+
+RequiredData:
+    value :int 9
+    required: value
+    return: int
+    read:
+        Observed\entered := Observed\entered + 1
+        return: value
+
+RequiredInline:
+    required: value :int 9
+    return: int
+    read:
+        Observed\entered := Observed\entered + 1
+        return: value
+
+RequiredCode:
+    value :int 9
+    return: int
+    read:
+        required: value
+        Observed\entered := Observed\entered + 1
+        return: value
+    retained:
+        first :int RequiredCode\read(value := 31)
+        return: RequiredCode\read()
+
+# K40 (5 Dec): the whole source is passed as @Source (L1, Copy and merge); a bare name is a link the argument stream expands.
+CopiedMethods:
+    copy(@RequiredCode)
+
+RequiredRecursive:
+    value :int
+    return: int
+    missing:
+        required: value
+        Observed\entered := Observed\entered + 1
+        if: value > 0
+            return: RequiredRecursive\missing()
+        return: value
+    supplied:
+        required: value
+        Observed\entered := Observed\entered + 1
+        if: value > 0
+            return: RequiredRecursive\supplied(value := value - 1)
+        return: value
+
+RequiredPointer:
+    pointer :@
+    return: @
+    read:
+        required: pointer
+        return: pointer
+
+OrdinaryLexical:
+    value :int
+    return: int
+    read:
+        return: value
+    retained:
+        first :int OrdinaryLexical\read(value := 31)
+        return: OrdinaryLexical\read()
+
+RequiredCases:
+    return: int
+    explicit_positional:
+        return: RequiredData\read(7)
+    explicit_named:
+        return: RequiredData\read(value := 8)
+    explicit_expression:
+        source :int 20
+        return: RequiredCode\read(value := source + 22)
+    explicit_copy:
+        return: CopiedMethods\read(value := 43)
+    inline_override:
+        return: RequiredInline\read(value := 44)
+    data_default_missing:
+        return: RequiredData\read()
+    inline_default_missing:
+        return: RequiredInline\read()
+    code_default_missing:
+        return: RequiredCode\read()
+    caller_visible_missing:
+        value :int 21
+        return: RequiredCode\read()
+    retained_missing:
+        return: RequiredCode\retained(value := 17)
+    recursive_missing:
+        return: RequiredRecursive\missing(value := 1)
+    recursive_supplied:
+        return: RequiredRecursive\supplied(value := 3)
+    ordinary_lexical_retained:
+        return: OrdinaryLexical\retained(value := 17)
+    explicit_absent_read:
+        missing :int
+        return: RequiredCode\read(value := missing)
+    explicit_wrong_type:
+        return: RequiredData\read(value := (member :int 1))
+
+RequiredPointerCases:
+    return: @
+    explicit_null:
+        return: RequiredPointer\read(pointer := 0)
+
+Seen:
+    value :int -1
+
+Wrap:
+    five:
+        Seen\value := RequiredCases\data_default_missing()

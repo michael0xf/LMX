@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool image\gpu\sdl\RenderDebugText(renderer x y str)
+if: flag
+    matches += 1

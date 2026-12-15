@@ -1,0 +1,2 @@
+measured :uint16_t net\discovery\mdns\mdns_answer_get_record_count(records record_count)
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,21 @@
+@: Observed (
+    int: x 0
+    int: r 0
+)
+@: probe_case (
+    int: x 10
+    return: int
+    probe(
+        x := x + 1
+        node\x := 30
+        return: x * 100 + node\x
+    )
+)
+int: r probe_case\probe()
+@: main_case (
+    main(
+        Observed\x := probe_case\x
+        Observed\r := r
+    )
+)
+main_case\main()

@@ -1,0 +1,10 @@
+# The full method follows the primitive in written source order.
+int: hInt 77
+fn: hMethod () int
+    return: 20
+end: hMethod
+fn: getPart () int
+    if: hMethod() != 20 || node\hInt != 77
+        return: 81
+    return: 3
+end: getPart

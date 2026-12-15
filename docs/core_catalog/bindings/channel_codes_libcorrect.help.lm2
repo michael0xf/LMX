@@ -1,0 +1,86 @@
+C99Help_channel_codes_libcorrect:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "channel_codes:libcorrect"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "code.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/channel_codes_libcorrect.lmx"
+    methodGuide :[]char "help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c"
+    Brief:
+        title :[]char "libcorrect channel coding"
+        summary :[]char "Convolutional and Reed-Solomon error-correcting codes plus compatibility helpers. Encoder/decoder handles retain code parameters and require matching destruction."
+        operation :[]char "Compute odd parity of the unsigned bit pattern 7."
+        nativeSymbol :[]char "parity"
+        cDeclaration :[]char "static inline int parity ( unsigned int x )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "pinned snapshot 2026-02-04; upstream has no release/tag"
+        license :[]char "BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "libcorrect — помехоустойчивое кодирование"
+            summary :[]char "Свёрточные коды, коды Рида — Соломона и вспомогательные операции совместимости. Кодер и декодер сохраняют параметры кода и освобождаются соответствующей операцией."
+            operation :[]char "Проверка нечётности числа единичных битов беззнакового значения 7."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_3a3fdd65c233230c"
+        adapter :[]char "code\\channel\\parity"
+        call :[]char "code\\channel\\parity"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            x :uint 7
+            return: int
+            run:
+                return: code\channel\parity(x)
+    ---
+    Tests:
+        file :[]char "channel_codes_libcorrect.help.lm2"
+        entry :[]char "C99Help_channel_codes_libcorrect\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_channel_codes_libcorrect\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute odd parity of the unsigned bit pattern 7."
+        behavior:
+            return: int
+            check:
+                input00_00 :uint 7
+                actual00 :int C99Help_channel_codes_libcorrect\Examples\usage\run(input00_00)
+                if: actual00 != (1)
+                    return: 0
+                input01_00 :uint 3
+                actual01 :int C99Help_channel_codes_libcorrect\Examples\usage\run(input01_00)
+                if: actual01 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            line :int 65
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Parallel bit folding and the 0x6996 lookup return the bit population parity."
+            sha256 :[]char "8d403dbd0f5316e7bdc9c4d5409a0ae91bfc77909f483e51b247dccb644ccebb"
+        upstream000:
+            url :[]char "https://github.com/quiet/libcorrect"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/quiet/libcorrect/tar.gz/ee82e6673a806dfdf0a969b975ab36596ecc5401"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            line :int 65
+            kind :[]char "header_inline"
+            symbol :[]char "parity"
+            sha256 :[]char "8d403dbd0f5316e7bdc9c4d5409a0ae91bfc77909f483e51b247dccb644ccebb"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65"

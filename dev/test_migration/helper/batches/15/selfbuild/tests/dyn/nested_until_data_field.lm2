@@ -1,0 +1,24 @@
+# The own DATA field is read only in the body of an anonymous block closed by until (one turn). 5 + 2 = 7.
+@: OnlyUntilArea (
+    int: k 5
+    return: int
+    only_until(
+        int: r 0
+        ---
+            r := k + 2
+        until: 1
+        return: r
+    )
+)
+@: ProbeD3uArea (
+    return: int
+    probe_d3u(
+        int: got OnlyUntilArea\only_until()
+        if: got != 7
+            return: 83
+        return: 7
+    )
+)
+
+send: exit(exit_code: ProbeD3uArea\probe_d3u(); stdout: ""; stderr: "")
+return

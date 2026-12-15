@@ -1,0 +1,184 @@
+include: "<string.h>"
+
+# Name identity after attaching child arenas (03-KERNEL-3-ARCHITECTURE, #name-identity, item 2).
+# Two child arenas intern the same text on their own. Attaching a child moves its chunks, records
+# and name rows without interning again, so a name is identified by its spelling address (switch).
+# Each check opens its own parent arena, so a failure in one check does not hide the others.
+NameIdentityCheck:
+    return: int
+    arena_plain:
+        canonical :@KernelArena
+        return: @KernelArena
+        plain:
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+            if: arena = 0
+                return: 0
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            if: Message\arena_graph\plain(arena graph) = 0
+                Ownership\arena\release(arena)
+                return: 0
+            return: arena
+        ---
+    check_independent:
+        return: int
+        canonical :@KernelArena
+        body:
+            child_a :@KernelArena arena_plain\plain(canonical)
+            child_b :@KernelArena arena_plain\plain(canonical)
+            if: child_a = 0 || child_b = 0
+                return: 11
+            name_a :@KernelLmx Names\arena_bytes_count\intern(child_a "name" 4U)
+            name_b :@KernelLmx Names\arena_bytes_count\intern(child_b "name" 4U)
+            if: name_a = 0 || name_b = 0 || name_a = name_b
+                return: 12
+            if: length(name_a) != 4U || length(name_b) != 4U
+                return: 13
+            if: Memory\left_right_count\compare(name_a\storage "name" 4U) != 0 || Memory\left_right_count\compare(name_b\storage "name" 4U) != 0
+                return: 14
+            if: Ownership\arena\release(child_a) != 0 || Ownership\arena\release(child_b) != 0
+                return: 15
+            return: 0
+    check_attached_fields:
+        return: int
+        canonical :@KernelArena
+        body:
+            parent :@KernelArena arena_plain\plain(canonical)
+            child_a :@KernelArena arena_plain\plain(canonical)
+            child_b :@KernelArena arena_plain\plain(canonical)
+            if: parent = 0 || child_a = 0 || child_b = 0
+                return: 21
+            data_a :@KernelLmx Graph\arena_parent_count\create(child_a 0 2U)
+            data_b :@KernelLmx Graph\arena_parent_count\create(child_b 0 2U)
+            if: data_a = 0 || data_b = 0
+                return: 22
+            slots_a :@@ (cast: (@@) data_a\storage)
+            slots_b :@@ (cast: (@@) data_b\storage)
+            if: Names\arena_slot_bytes_count\bind(child_a @slots_a[0] "name" 4U) != 0 || Names\arena_slot_bytes_count\bind(child_b @slots_b[0] "name" 4U) != 0
+                return: 23
+            if: Ownership\destination_source_to_int\attach(parent child_a) != 0
+                return: 24
+            name_a :@KernelLmx Names\arena_bytes_count\intern(parent "name" 4U)
+            if: name_a = 0 || Names\arena_slot\lookup(parent @slots_a[0]) != name_a
+                return: 25
+            if: Names\arena_structure_name_index\field(parent data_a name_a 0U) != @slots_a[0]
+                return: 26
+            if: Ownership\destination_source_to_int\attach(parent child_b) != 0
+                return: 27
+            name_d :@KernelLmx Names\arena_bytes_count\intern(parent "name" 4U)
+            if: name_d = 0 || Names\arena_slot\lookup(parent @slots_b[0]) != name_d
+                return: 28
+            if: Names\arena_structure_name_index\field(parent data_b name_d 0U) != @slots_b[0]
+                return: 29
+            if: Ownership\arena\release(parent) != 0
+                return: 30
+            return: 0
+    check_attached_dense:
+        return: int
+        canonical :@KernelArena
+        body:
+            parent :@KernelArena arena_plain\plain(canonical)
+            child :@KernelArena arena_plain\plain(canonical)
+            if: parent = 0 || child = 0
+                return: 41
+            holder :@KernelLmx Graph\arena_parent_count\create(child 0 1U)
+            if: holder = 0
+                return: 42
+            dense :@KernelLmx Records\arena_description_parent_count\create(child Types\arena_to_ref_lmx\characters(child) holder 4U)
+            if: dense = 0
+                return: 43
+            Memory\destination_value_count\fill(dense\storage 0 4U)
+            spelling :@KernelLmx Names\arena_bytes_count\intern(child "x" 1U)
+            if: spelling = 0
+                return: 44
+            element :@ ((cast: (@byte) dense\storage) + 1U)
+            if: Names\arena_address_record\bind(child element spelling) != 0
+                return: 45
+            if: Ownership\destination_source_to_int\attach(parent child) != 0
+                return: 46
+            x_name :@KernelLmx Names\arena_bytes_count\intern(parent "x" 1U)
+            if: x_name = 0 || Names\arena_address\lookup(parent element) != x_name
+                return: 47
+            found :@ Names\arena_structure_name_occurrence\address(parent dense x_name 0U)
+            if: found != element
+                return: 48
+            if: length(dense) != 4U
+                return: 49
+            if: Ownership\arena\release(parent) != 0
+                return: 50
+            return: 0
+    check_collected:
+        return: int
+        canonical :@KernelArena
+        body:
+            parent :@KernelArena arena_plain\plain(canonical)
+            child :@KernelArena arena_plain\plain(canonical)
+            if: parent = 0 || child = 0
+                return: 61
+            data :@KernelLmx Graph\arena_parent_count\create(child 0 2U)
+            if: data = 0
+                return: 62
+            slots :@@ (cast: (@@) data\storage)
+            if: Names\arena_slot_bytes_count\bind(child @slots[0] "name" 4U) != 0
+                return: 63
+            holder :@KernelLmx Graph\arena_parent_count\create(child 0 1U)
+            if: holder = 0
+                return: 64
+            dense :@KernelLmx Records\arena_description_parent_count\create(child Types\arena_to_ref_lmx\characters(child) holder 4U)
+            if: dense = 0
+                return: 65
+            Memory\destination_value_count\fill(dense\storage 0 4U)
+            spelling :@KernelLmx Names\arena_bytes_count\intern(child "x" 1U)
+            if: spelling = 0
+                return: 66
+            element :@ ((cast: (@byte) dense\storage) + 1U)
+            if: Names\arena_address_record\bind(child element spelling) != 0
+                return: 67
+            if: Ownership\destination_source_to_int\attach(parent child) != 0
+                return: 68
+            @KernelLmx:
+                token_data := ExecutionRoots\arena_value\retain(parent, (cast: (@byte) data))
+                token_dense := ExecutionRoots\arena_value\retain(parent, (cast: (@byte) dense))
+            if: token_data = 0 || token_dense = 0
+                return: 69
+            name_before :@KernelLmx Names\arena_slot\lookup(parent @slots[0])
+            x_before :@KernelLmx Names\arena_address\lookup(parent element)
+            if: name_before = 0 || x_before = 0
+                return: 70
+            if: Collection\arena_thread\collect(parent 0) != 0
+                return: 71
+            if: Names\arena_slot\lookup(parent @slots[0]) != name_before || Names\arena_bytes_count\intern(parent "name" 4U) != name_before
+                return: 72
+            if: Names\arena_structure_name_index\field(parent data name_before 0U) != @slots[0]
+                return: 73
+            found :@ Names\arena_structure_name_occurrence\address(parent dense x_before 0U)
+            if: found != element
+                return: 74
+            if: ExecutionRoots\arena_token\release(parent token_data) != 0 || ExecutionRoots\arena_token\release(parent token_dense) != 0
+                return: 75
+            if: Ownership\arena\release(parent) != 0
+                return: 76
+            return: 0
+    run:
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        if: canonical = 0
+            return: 1
+        first :int check_independent\body(canonical)
+        second :int check_attached_fields\body(canonical)
+        third :int check_attached_dense\body(canonical)
+        fourth :int check_collected\body(canonical)
+        if: Ownership\arena\release(canonical) != 0
+            return: 2
+        Platform\text_code\line("name_identity: independent" first)
+        Platform\text_code\line("name_identity: attached fields" second)
+        Platform\text_code\line("name_identity: attached dense element" third)
+        Platform\text_code\line("name_identity: collection keeps names" fourth)
+        if: first != 0
+            return: first
+        if: second != 0
+            return: second
+        if: third != 0
+            return: third
+        if: fourth != 0
+            return: fourth
+        Platform\text\line("name_identity: PASS")
+        return: 0

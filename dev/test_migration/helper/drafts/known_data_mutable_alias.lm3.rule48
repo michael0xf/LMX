@@ -1,0 +1,14 @@
+# Witness: Calls holds first -> last -> a; the call through the chain takes the present target after the re-assignment: seen 11.
+# Перевод (правило 48): a — область; цепь ссылок first -> last -> a сохранена.
+@: AArea (
+    int: x
+    return: int
+    a(
+        return: x + 1
+    )
+)
+@: Calls (
+    @: first AArea\last
+    @: last AArea\a
+)
+int: seen Calls\first(10)

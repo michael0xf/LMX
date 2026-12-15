@@ -1,0 +1,15 @@
+Example:
+    items :[]int
+    return: @
+    run:
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]int []
+        int:
+            total := 0
+            i := 0
+        while: i < length(items)
+            if: items[i] >= 0 && items[i] % 2 = 0
+                FxSeqPush\append(out, (record(items[i])))
+                total += items[i]
+            i += 1
+        return: (out; total)

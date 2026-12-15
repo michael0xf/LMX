@@ -1,0 +1,114 @@
+path	group	first edge from
+dev/l2src_sandbox/tests/unit_os_prologue.lm2	dev/l2src_sandbox/tests	entry
+l1src/libc_abi.lm1	прочее	l2src/lmx_walk.lm1
+l2src/l2_no_such_platform_file.h.lm1	l2src (не tests)	tests/l2/os/os_unselected_invalid.lm2
+l2src/lmx.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_arena.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_arena.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_arena_refs.h.lm1	l2src (не tests)	l2src/lmx_child.lm1
+l2src/lmx_arena_refs.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_array_owned.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_array_ref_owned.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_call.h.lm1	l2src (не tests)	l2src/lmx_walk.lm1
+l2src/lmx_call.lm1	l2src (не tests)	l2src/lmx_thread.lm1
+l2src/lmx_chars.h.lm1	l2src (не tests)	l2src/lmx_array_owned.lm1
+l2src/lmx_chars.lm1	l2src (не tests)	l2src/lmx_walk.lm1
+l2src/lmx_child.h.lm1	l2src (не tests)	l2src/lmx_child.lm1
+l2src/lmx_child.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_clock.h.lm1	l2src (не tests)	l2src/lmx_settle.lm1
+l2src/lmx_clock.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_gc.h.lm1	l2src (не tests)	l2src/lmx_gc.lm1
+l2src/lmx_gc.lm1	l2src (не tests)	l2src/lmx_turn.lm1
+l2src/lmx_graph_copy_owned.lm1	l2src (не tests)	l2src/lmx_child.lm1
+l2src/lmx_implements.h.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_implements.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_list_owned.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_manager.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_manager.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_manager_running.lm1	l2src (не tests)	tests/l2/native_closure_values.lm2
+l2src/lmx_manager_running_lane.lm1	l2src (не tests)	l2src/lmx_thread.lm1
+l2src/lmx_message.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_orphan.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_orphan.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_pool.h.lm1	l2src (не tests)	l2src/lmx_arena.lm1
+l2src/lmx_pool.lm1	l2src (не tests)	l2src/lmx_scratch.lm1
+l2src/lmx_post.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_post.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_primitive.h.lm1	l2src (не tests)	l2src/lmx_walk.lm1
+l2src/lmx_process_deadline.lm1	l2src (не tests)	tests/l2/native_closure_values.lm2
+l2src/lmx_range.lm1	l2src (не tests)	l2src/lmx_walk.lm1
+l2src/lmx_root.h.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_root.lm1	l2src (не tests)	tests/l2/native_closure_values.lm2
+l2src/lmx_schedule.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_schedule.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_scratch.h.lm1	l2src (не tests)	l2src/lmx_walk.h.lm1
+l2src/lmx_scratch.lm1	l2src (не tests)	l2src/lmx_walk.lm1
+l2src/lmx_service.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_service.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_settle.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_source_names.lm1	l2src (не tests)	tests/l2/native_closure_values.lm2
+l2src/lmx_thread.h.lm1	l2src (не tests)	l2src/lmx_root.h.lm1
+l2src/lmx_thread.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_turn.h.lm1	l2src (не tests)	l2src/lmx_turn.lm1
+l2src/lmx_turn.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_value_owned.h.lm1	l2src (не tests)	l2src/lmx_call.lm1
+l2src/lmx_value_owned.lm1	l2src (не tests)	l2src/lmx_root.lm1
+l2src/lmx_walk.h.lm1	l2src (не tests)	l2src/lmx_walk.lm1
+l2src/lmx_walk.lm1	l2src (не tests)	tests/l2/native_closure_values.lm2
+lmx_arena_blocks.h.lm1	прочее	l2src/lmx_arena.h.lm1
+lmx_arena_blocks.lm1	прочее	l2src/lmx_arena.lm1
+lmx_arena_refs.h.lm1	прочее	l2src/lmx_arena_refs.lm1
+lmx_array_owned.h.lm1	прочее	l2src/lmx_array_owned.lm1
+lmx_array_ref_owned.h.lm1	прочее	l2src/lmx_array_ref_owned.lm1
+lmx_graph_copy_owned.h.lm1	прочее	l2src/lmx_graph_copy_owned.lm1
+lmx_implements.h.lm1	прочее	l2src/lmx_value_owned.lm1
+lmx_list_owned.h.lm1	прочее	l2src/lmx_list_owned.lm1
+lmx_range.lm1	прочее	l2src/lmx_arena.lm1
+lmx_settle.h.lm1	прочее	l2src/lmx_settle.lm1
+lmx_value_owned.h.lm1	прочее	l2src/lmx_value_owned.lm1
+tests/l2/bits/bit_mixed_refused.lm2	tests/l2	entry
+tests/l2/bits/bit_reference_refused.lm2	tests/l2	entry
+tests/l2/bits/bit_values.lm2	tests/l2	entry
+tests/l2/cdoor/c_call_one_actual.lm2	tests/l2	entry
+tests/l2/cdoor/c_call_one_actual_root.lm2	tests/l2	entry
+tests/l2/cdoor/define_struct_tm.lm2	tests/l2	entry
+tests/l2/lib/lib_a.lm2	tests/l2	entry
+tests/l2/lib/lib_b.lm2	tests/l2	entry
+tests/l2/lib/lib_c.lm2	tests/l2	entry
+tests/l2/lib/lib_m.lm2	tests/l2	entry
+tests/l2/lib/lib_owner.lm2	tests/l2	entry
+tests/l2/native_closure_values.lm2	tests/l2	entry
+tests/l2/os/os_bodies.lm2	tests/l2	entry
+tests/l2/os/os_branch_head_refused.lm2	tests/l2	entry
+tests/l2/os/os_branch_twice_refused.lm2	tests/l2	entry
+tests/l2/os/os_callable_result.lm2	tests/l2	entry
+tests/l2/os/os_duplicate_refused.lm2	tests/l2	entry
+tests/l2/os/os_implements.lm2	tests/l2	entry
+tests/l2/os/os_implements_refused.lm2	tests/l2	entry
+tests/l2/os/os_item_refused.lm2	tests/l2	entry
+tests/l2/os/os_requirements.lm2	tests/l2	entry
+tests/l2/os/os_second_block_refused.lm2	tests/l2	entry
+tests/l2/os/os_select_only.lm2	tests/l2	entry
+tests/l2/os/os_signatures_differ.lm2	tests/l2	entry
+tests/l2/os/os_throws.lm2	tests/l2	entry
+tests/l2/os/os_unknown_name_refused.lm2	tests/l2	entry
+tests/l2/os/os_unselected_invalid.lm2	tests/l2	entry
+tests/l2/os/os_walk_values.lm2	tests/l2	entry
+tests/l2/os_twins/callable_value_os.lm2	tests/l2	entry
+tests/l2/os_twins/calls_unit_below_os.lm2	tests/l2	entry
+tests/l2/os_twins/forward_header_os.lm2	tests/l2	entry
+tests/l2/os_twins/hidden_input_os.lm2	tests/l2	entry
+tests/l2/os_twins/method_above_os.lm2	tests/l2	entry
+tests/l2/os_twins/named_call_below_os.lm2	tests/l2	entry
+tests/l2/os_twins/recursion_os.lm2	tests/l2	entry
+tests/l2/os_twins/root_colon_above_os.lm2	tests/l2	entry
+tests/l2/os_twins/root_path_read_os.lm2	tests/l2	entry
+tests/l2/os_twins/root_vertical_above_os.lm2	tests/l2	entry
+tests/l2/os_twins/sub_call_os.lm2	tests/l2	entry
+tests/l2/rr2/unit_rr2_qualified_merge_callable.lm2	tests/l2	entry
+tests/l2/rr2/unit_rr2_qualified_merge_immutable.lm2	tests/l2	entry
+tests/l2/rr2/unit_rr2_qualified_merge_root.lm2	tests/l2	entry
+tests/l2/sha/sha256_vectors.lm2	tests/l2	entry
+tests/l2/suite/entry_large.lm2	tests/l2	entry
+tests/l2/suite/entry_negative.lm2	tests/l2	entry
+tests/l2/twins	tests/l2	entry

@@ -1,0 +1,1909 @@
+{
+  "format": "lmx.argument-types-migration.v1",
+  "inputs_sha256": {
+    "tools/build_adapter_drafts.py": "da2f70de655ca26aae5d122422db36f9474056c1a713684f5726e0ef51228ca4",
+    "tools/build_c_catalog.py": "a8b4864799b8684e04889e9f34fe89d9e893cceada14e81e47cb6ace7d0866f2",
+    "tools/extract_inventory.py": "986d52fb6da0cb92315b16c4df01820807d7fb7d499b1e037b3bcc714023e602",
+    "tools/native_bindings.py": "fd3dec004f3786d75b6a03aa5b69a74869f74a8644ee190a1f22e1212d7c9e40",
+    "tools/native_type_resolution.py": "b2edd316dab20346944afdc382f7816ba3538fc105b2f5977d7db052fa4652e9",
+    "tools/native_type_table.py": "6581f08a6bb525438653f15c65f39785a113845bf63833378b4986714940b695",
+    "tools/refresh_argument_types.py": "6e19b7b7539b7d1eb602f8470b0421fc5d4358a67fd001db2de6412e9126e1bf",
+    "types/type_table.lmx": "b2c40fb909865a6e4503a93a1afc06b280a63f5328eb31996f26390425efb1ac"
+  },
+  "legacy_ids": {
+    "capi_ef39bebe2f5835a0": "capi_217fa96c0d098830"
+  },
+  "methods": 184,
+  "native_admission": "UNCHANGED",
+  "native_compilation": "NOT_RUN",
+  "parameters": 190,
+  "preserved": {
+    "available_bindings": 32707,
+    "available_bindings_sha256": "ee31ef53ee7cb7934e3df5bbfe01ccc68cd2df70ca91d8bee960b34cd43ad33c",
+    "native_body_files_sha256": {
+      "bindings/archive.lm2": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579",
+      "bindings/astro.lm2": "87662fdd837900977c2547ad126ad99296dc47e691794ff455b2927580d17b3f",
+      "bindings/audio.lm2": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9",
+      "bindings/code.lm2": "4896cd738f1f6b5f64657bba17c31af4f286142be13a0d061135ba18eac1a0fe",
+      "bindings/control.lm2": "2c3f4c4ef5b0c7fd2a19713ff86e400b9bb8ff0f5d87cc3f1b2b8ed6403e017d",
+      "bindings/crypto.lm2": "44c766f64b4198dab336a25e6a9c849e8db8592e1006cb986fb468c371f29745",
+      "bindings/db.lm2": "74bde4079b4622285f7620790955cdf3126101863455acd7541052ca3fd3b817",
+      "bindings/document.lm2": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c",
+      "bindings/fs.lm2": "746ca74c2fdff87aefefcdbb45655e6b95f93d00ad52618acd37404a1d86dfc2",
+      "bindings/geo.lm2": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa",
+      "bindings/hash.lm2": "e5568dc79bd5b46e1153d3d2d43142f8c5b5bf4be8358d1b969f128f8290e590",
+      "bindings/image.lm2": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0",
+      "bindings/io.lm2": "016b72c5f2b53bc4605388c5551b523c2bf10616aa08f74e0b20d2ff4eed9e83",
+      "bindings/math.lm2": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de",
+      "bindings/ml.lm2": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1",
+      "bindings/net.lm2": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d",
+      "bindings/number.lm2": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd",
+      "bindings/orbit.lm2": "5577c106a68f40798ee15da0d05e93d424cdcecb8830bc8de420cc3a295dc89b",
+      "bindings/os.lm2": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0",
+      "bindings/random.lm2": "1d817edcff0b3334ff57c74979a6df7707fcc0f80bbb79068b31e2f1e9662692",
+      "bindings/sensor.lm2": "a0c60f0f2ff67199f7e60850c2d6772ce007cc5705e84612ef7d14af0f4b935d",
+      "bindings/seq.lm2": "488669dbdb920eba7c78ff8dd69611779950d478824431faca581453d2414638",
+      "bindings/tensor.lm2": "6b84dda67e7c502cadf4c5efe7e9f433b4cd6926b3908ebaa757dd34ee465828",
+      "bindings/text.lm2": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4",
+      "bindings/ui.lm2": "d202ed63b7a99666655efffd905a968a90e0ca4d28cab3e7d1e340f98c1c077d",
+      "bindings/video.lm2": "70672bf0533b52811a052720d533386d6c813b8af47708f7897906ca49b3e6b3"
+    }
+  },
+  "runtime": "NOT_RUN",
+  "status": "SOURCE_TYPE_CONTRACTS_RESOLVED",
+  "type_contracts": {
+    "capi_003209f3e09701ac": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatDTDAttlist",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_0125dc42f7663f47": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDLTest_LogMessage",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_028aff9a92fc9a9b": {
+      "component": "acoustic:liquid_dsp",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "liquid_log",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_03319629d92a113e": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_Log",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_06b177fcd89cf251": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_str_appendf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_081eaaf6ea14dce5": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatPI",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_0aa67a0801ca23dc": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_easy_setopt",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_0b1ee0ce1c286c18": {
+      "component": "databases:hiredis",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "redisAsyncCommand",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_0e33c3e6a20bce52": {
+      "component": "systems:dyad",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "dyad_writef",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_146cd3b48f3751fd": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kad_const",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_14bed5b213762021": {
+      "component": "platform_extra:apr_util",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_brigade_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_17c5e2a3a6a0f997": {
+      "component": "acoustic:jansson",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "json_unpack",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_17e4234e0279bd7a": {
+      "component": "databases:hiredis",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "redisAppendCommand",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_180454d543fad9c2": {
+      "component": "databases:hiredis",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "redisCommand",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_184828ed6e1aa903": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "text"
+      ],
+      "symbol": "SDL_vsnprintf",
+      "types": [
+        "@char"
+      ]
+    },
+    "capi_1a55fb169581992f": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatDTD",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_1babe0bd421fc5cb": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst",
+        "src"
+      ],
+      "symbol": "SDL_memmove",
+      "types": [
+        "@",
+        "const_void_ptr"
+      ]
+    },
+    "capi_1d8465f49144ab5e": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst"
+      ],
+      "symbol": "SDL_strlcat",
+      "types": [
+        "@char"
+      ]
+    },
+    "capi_1db83bfcf9a7d16e": {
+      "component": "systems:libssh2",
+      "parameters": [
+        "my_alloc",
+        "my_free",
+        "my_realloc"
+      ],
+      "symbol": "libssh2_session_init_ex",
+      "types": [
+        "LIBSSH2_ALLOC_FUNC",
+        "LIBSSH2_FREE_FUNC",
+        "LIBSSH2_REALLOC_FUNC"
+      ]
+    },
+    "capi_1e156a884096905a": {
+      "component": "netsurf_extra:libparserutils",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "parserutils_buffer_appendv",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_217fa96c0d098830": {
+      "component": "base:mbedtls",
+      "parameters": [
+        "session"
+      ],
+      "symbol": "mbedtls_ssl_session_get_id",
+      "types": [
+        "@const_mbedtls_ssl_session"
+      ]
+    },
+    "capi_22804c7b2d8d47ab": {
+      "component": "databases:hiredis",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sdscatprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_22cb006ea8444816": {
+      "component": "geospatial:minmea",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "minmea_scan",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_24c2519de7526684": {
+      "component": "base:tinyspline",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "ts_bspline_new_with_control_points",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_24d6f413dadf776f": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_270a2344c4baa1a8": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlStrPrintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_284709e45d20b3d9": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst",
+        "src"
+      ],
+      "symbol": "SDL_memcpy",
+      "types": [
+        "@",
+        "const_void_ptr"
+      ]
+    },
+    "capi_29a693d83677efb4": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_platform_set_window_title",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2a2aaec18f6532e8": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogMessage",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2b008a5394fb44b1": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFGetField",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2b0c2f4267011b5a": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlParserValidityError",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2d2a5a75d2d58227": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kann_unroll",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2d3cb82f2fc80432": {
+      "component": "databases:hiredis",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "redisFormatCommand",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2dd15c3e258451ba": {
+      "component": "storage_extra:fatfs",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "f_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2e76b63a2d3af3e1": {
+      "component": "text_hash_extra:isocline",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "ic_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2f1b4a09677d8ef8": {
+      "component": "numeric_extra:libtomfloat",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "mpf_clear_multi",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_2f85729d097a805b": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatRaw",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_33c81082a283eab3": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_msprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_34106572540ce0cb": {
+      "component": "knowledge_extra:matio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "Mat_Message",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_3621e8f42a778bb4": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_test_control",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_3800512ee49a1863": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFWarningExtR",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_3b0fb5171c651842": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDLTest_LogError",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_3b513c4d16c9b10b": {
+      "component": "scientific_formats:hdf5",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "H5Epush2",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_3d68fdac874a7683": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "text",
+        "varargs"
+      ],
+      "symbol": "SDL_swprintf",
+      "types": [
+        "@wchar_t",
+        "[]lmx"
+      ]
+    },
+    "capi_3f0e83a88e0a1a8b": {
+      "component": "scientific_formats:netcdf",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "nc_advise",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_3f19a11d23165678": {
+      "component": "graphics:sokol",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sdtx_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_40bb0246da276755": {
+      "component": "graphics:nuklear",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "nk_tooltipf_offset",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_41497ac628389a63": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFErrorExtR",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_41cb49475db49c0b": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bson_copy_to_excluding_noinit",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_4209693626ab5d74": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatAttribute",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_440751f915e4f005": {
+      "component": "systems:libssh2",
+      "parameters": [
+        "sign_callback"
+      ],
+      "symbol": "libssh2_userauth_publickey_sk",
+      "types": [
+        "LIBSSH2_USERAUTH_SK_SIGN_FUNC"
+      ]
+    },
+    "capi_44446e60d02774c0": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFErrorExt",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_44605e1b2053e5b7": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bcon_extract_va",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_44bfd6f6e786babb": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlParserValidityWarning",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_45c7b63a64550282": {
+      "component": "graphics:nuklear",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "nk_labelf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_48e5e6df4d812756": {
+      "component": "knowledge_extra:matio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "Mat_VerbMessage",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_4955583869d30c7f": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kad_var",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_49ce7cb7384a3cb7": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_asprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_4eb1dada236a9155": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_SetError",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_4f38b9ae2f16c987": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_mprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_534eff25bb3d12b2": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDLTest_TextWindowAddText",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_5705ab69213b10d3": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bcon_new",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_57214cabfddf0ade": {
+      "component": "platform_extra:apr",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_pstrcat",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_57278a8942ada1d9": {
+      "component": "systems:libssh2",
+      "parameters": [
+        "buffer"
+      ],
+      "symbol": "libssh2_sftp_readdir_ex",
+      "types": [
+        "@char"
+      ]
+    },
+    "capi_57ace5f7d5ee8060": {
+      "component": "graphics:nuklear",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "nk_labelf_colored",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_592a35fedc146d3e": {
+      "component": "base:klib",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "ksprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_5a93a0f7c9fda842": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst"
+      ],
+      "symbol": "SDL_wcslcpy",
+      "types": [
+        "@wchar_t"
+      ]
+    },
+    "capi_5abb5d2c85545e9f": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_IOprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_5b4acd641e597672": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFWarningExt",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_5b87b4f410281082": {
+      "component": "base:zlib",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gzprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_5b95c2427c2d51dc": {
+      "component": "pdf_extra:pdfio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "pdfioContentTextNewLineShowf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_5c25bd71c5fa0b69": {
+      "component": "systems:libssh2",
+      "parameters": [
+        "response_callback"
+      ],
+      "symbol": "libssh2_userauth_keyboard_interactive_ex",
+      "types": [
+        "LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC"
+      ]
+    },
+    "capi_5d22b1f93b2295e8": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bson_strdup_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_63eaa9e53fa9bfee": {
+      "component": "graphics:nuklear",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "nk_labelf_wrap",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_64e04b4d26bae66b": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_easy_getinfo",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_6556b8497bfb4ee7": {
+      "component": "platform_extra:apr",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_file_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_65b4a0d41341f720": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_string_append_fmt",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_65eedb18d8721ca4": {
+      "component": "pdf_extra:pdfio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "pdfioContentTextShowf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_6a6994a7b0ac0713": {
+      "component": "base:klib",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kson_by_path",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_6be10522cff7f7dd": {
+      "component": "platform_extra:apr_util",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_dbd_pvquery",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_6bfecf8331e20cb2": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst"
+      ],
+      "symbol": "SDL_strlcpy",
+      "types": [
+        "@char"
+      ]
+    },
+    "capi_6d47999b1b28d253": {
+      "component": "systems:libssh2",
+      "parameters": [
+        "passwd_change_cb"
+      ],
+      "symbol": "libssh2_userauth_password_ex",
+      "types": [
+        "LIBSSH2_PASSWD_CHANGEREQ_FUNC"
+      ]
+    },
+    "capi_6de3d6ed4849493a": {
+      "component": "platform_extra:apr_util",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_dbd_pvbquery",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_6e51b34b7b5738b3": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_msnprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_6f03b9f72039052f": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_sscanf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_6f3c47706d0bf320": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bcon_extract",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_71617a4fd8e6cc18": {
+      "component": "acoustic:jansson",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "json_pack_ex",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_726c9349a840d28c": {
+      "component": "knowledge_extra:matio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "Mat_Error",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_73704d8df1bc3a3e": {
+      "component": "knowledge_extra:matio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "Mat_Warning",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_74ffa131aa7d55ca": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_756a3c9aeecce38b": {
+      "component": "base:stb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "stbsp_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_761414720c44c260": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlParserWarning",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_76391607b4a98198": {
+      "component": "graphics:nuklear",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "nk_labelf_colored_wrap",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_764572380f522dcf": {
+      "component": "knowledge_extra:matio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "Mat_Critical",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_778040cac0392684": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bson_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_7948c4b2f5180726": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_fprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_79b174b0ec5c4b5b": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogWarn",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_7ded590aebc08b0b": {
+      "component": "pdf_extra:pdfio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "pdfioDictSetStringf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_7e95130378a9b29c": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kad_compile",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_7ecf1043a04a5c44": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bcon_append",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_8004521cee66e694": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_vtab_config",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_8008d92d81012e1e": {
+      "component": "control_extra:lwip",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "fcntl",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_807cf0845ec7fe13": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_db_config",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_80c74a563918c3b1": {
+      "component": "systems:libssh2",
+      "parameters": [
+        "sign_callback"
+      ],
+      "symbol": "libssh2_userauth_publickey",
+      "types": [
+        "LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC"
+      ]
+    },
+    "capi_81698f100422a8a8": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_share_setopt",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_861cfc914dec0395": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_mprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_8698b6649c673b7d": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kann_new_leaf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_87075ec1a955b8e4": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDLTest_Log",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_878c41950e712463": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDLTest_AssertPass",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_8978f1b99abc518f": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "mongoc_log",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_8d3c360ed11dedcd": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDLTest_AssertCheck",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_92577a2fdaafba24": {
+      "component": "knowledge_extra:matio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "Mat_DebugMessage",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_92920780d2264111": {
+      "component": "base:stb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "stbsp_sprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_930c0b1f076e2e2e": {
+      "component": "platform_extra:apr_util",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_brigade_putstrs",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_93c5a19e10c5e37e": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogVerbose",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_991f4101bce15119": {
+      "component": "platform_extra:apr",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_995ce271d0a52e1e": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatDTDElement",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_9a3840dc1fb199cd": {
+      "component": "acoustic:jansson",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "json_unpack_ex",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_a1413e0e84d174cd": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_assert_handler",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_a2e8e6ae5474efe1": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bson_set_error",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_a4bd26179e4e6f15": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_bprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_a7c83708eee6fea1": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogDebug",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_a95517ada293c9ca": {
+      "component": "base:mbedtls",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "mbedtls_platform_win32_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ab3690704a5f8f8a": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFSetField",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ac47c1e73e01d28e": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlParserError",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ac7180dff8ede5ab": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bcon_extract_ctx",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_acd777fbb0962b24": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogTrace",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ad3ee8c3b4f8cb2b": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_RenderDebugTextFormat",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_b0309f1d9e234ef1": {
+      "component": "graphics:nuklear",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "nk_tooltipf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_b0c24590daabf4da": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst"
+      ],
+      "symbol": "SDL_memset",
+      "types": [
+        "@"
+      ]
+    },
+    "capi_b17672d9fdc60ce9": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogInfo",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_b27014a0c9682c7b": {
+      "component": "numeric_extra:libtomfloat",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "mpf_init_multi",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_b4fcd502ccb905ce": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFGetFieldDefaulted",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_b6bdd411022220bd": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst"
+      ],
+      "symbol": "SDL_wcslcat",
+      "types": [
+        "@wchar_t"
+      ]
+    },
+    "capi_b740e224d8a03aea": {
+      "component": "base:libtommath",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "mp_clear_multi",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_b81ec6489c863e6f": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatElementNS",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_b95e6bb5770b2c3d": {
+      "component": "platform_extra:apr",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_psprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_bc4f64cd69969f61": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kann_new",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_bd5e5f28cadf9be7": {
+      "component": "platform_extra:apr",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_table_do",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_bd684aa8ac206336": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kann_new_leaf2",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_c2766b5505befa70": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatComment",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_c35aa7a491da2b58": {
+      "component": "network_extra:libevent",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "evbuffer_add_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_c617cd188add3188": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_maprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_c66a9a5a109a231a": {
+      "component": "platform_extra:apr_util",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_dbd_pvbselect",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_c9bc6f4ed40c468d": {
+      "component": "pdf_extra:pdfio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "pdfioStringCreatef",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_cafc2c3b84540eff": {
+      "component": "databases:hiredis",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "c99_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_cc04122f1d3d5c9e": {
+      "component": "numeric_extra:libbf",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "dbuf_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_cd4c6b18ab159777": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatDTDInternalEntity",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_d55bf0188cd67d83": {
+      "component": "base:libtommath",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "mp_init_multi",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_d5ad8b140ee8bfab": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "text"
+      ],
+      "symbol": "SDL_vswprintf",
+      "types": [
+        "@wchar_t"
+      ]
+    },
+    "capi_d643f76b34902ffc": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatElement",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_d658fc9a698e6d2c": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatString",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_d7429ac70a754f82": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_formadd",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_d76819be90614b1f": {
+      "component": "base:tinyspline",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "ts_bspline_set_knots_varargs",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_d8a163052d2ec9dc": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDLTest_Assert",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_dad671ab628af7bd": {
+      "component": "platform_extra:apr_util",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "apr_dbd_pvselect",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_dbb01960bda9cd5d": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "text",
+        "varargs"
+      ],
+      "symbol": "SDL_snprintf",
+      "types": [
+        "@char",
+        "[]lmx"
+      ]
+    },
+    "capi_dbe0efbfd7bde1a3": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogCritical",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_dd858b6825ec94b2": {
+      "component": "archives:mpack",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "mpack_break_hit_format",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e01127a75d27b729": {
+      "component": "text_hash_extra:isocline",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "ic_term_writef",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e03aba7bf5e45f79": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "SDL_LogError",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e15635c914c8e95e": {
+      "component": "documents:ezxml",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "ezxml_get",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e381295b3ef30304": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kad_concat",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e4fc1ecd376b769e": {
+      "component": "kann:kann",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "kad_feed",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e592f8646a758913": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFError",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e68ae901e3f85f95": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_multi_setopt",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e79c0d07a7e298e0": {
+      "component": "acoustic:jansson",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "json_pack",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e8936449879d684b": {
+      "component": "acoustic:liquid_dsp",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "liquid_error_config_fl",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_e9b28f4e23744b63": {
+      "component": "databases:mongo_c_driver",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "bcon_append_ctx",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ea1817eabf280a90": {
+      "component": "databases:hiredis",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sdscatfmt",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ea967dcaf7a05d6e": {
+      "component": "network_extra:libevent",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "evutil_snprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_eacdc321e51c8240": {
+      "component": "media:miniaudio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "ma_log_postf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_edabcf503cdc9b8e": {
+      "component": "base:curl",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "curl_mfprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ef68998fd2592423": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_config",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_f40f7612785b2f6b": {
+      "component": "acoustic:jansson",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "json_sprintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_f4bb53c15b801076": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatAttributeNS",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_f71fbcd8b02164bf": {
+      "component": "platform_extra:sdl3",
+      "parameters": [
+        "dst"
+      ],
+      "symbol": "SDL_utf8strlcpy",
+      "types": [
+        "@char"
+      ]
+    },
+    "capi_f810a9ca559ef992": {
+      "component": "scientific_formats:libxml2",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "xmlTextWriterWriteFormatCDATA",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_fa80c4e4839a61cb": {
+      "component": "base:sqlite3",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "sqlite3_log",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_fb6e0e7cad74521d": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_printf_err",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_fe8b9f640540bb87": {
+      "component": "bundles_extra:gb",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "gb_printf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_fe9c9099165e144e": {
+      "component": "pdf_extra:pdfio",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "pdfioStreamPrintf",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_fed3a927e75c05ae": {
+      "component": "knowledge_extra:libtiff",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "TIFFWarning",
+      "types": [
+        "[]lmx"
+      ]
+    },
+    "capi_ffe894e6a5086b0d": {
+      "component": "acoustic:liquid_dsp",
+      "parameters": [
+        "varargs"
+      ],
+      "symbol": "liquid_error_fl",
+      "types": [
+        "[]lmx"
+      ]
+    }
+  },
+  "variadic_arrays": 167
+}

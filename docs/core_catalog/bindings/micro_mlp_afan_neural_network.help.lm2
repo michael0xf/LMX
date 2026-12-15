@@ -1,0 +1,100 @@
+C99Help_micro_mlp_afan_neural_network:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "micro_mlp:afan_neural_network"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ml.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/micro_mlp_afan_neural_network.lmx"
+    methodGuide :[]char "help/micro_mlp_afan_neural_network.md#method-capi_c55981e6d1e00d43"
+    Brief:
+        title :[]char "Neural-network squared error"
+        summary :[]char "Build and train dense neural networks; the scalar error helper computes half the squared output difference."
+        operation :[]char "Outputs 3 and 1 have half-squared error 2; matching outputs have error zero."
+        nativeSymbol :[]char "compute_error"
+        cDeclaration :[]char "double compute_error ( double output , double expected_output )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "pinned snapshot 2024-07-05"
+        license :[]char "NOASSERTION"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Квадратичная ошибка нейронной сети"
+            summary :[]char "Построение и обучение полносвязных нейронных сетей. Скалярная функция ошибки вычисляет половину квадрата разности выходов."
+            operation :[]char "Для выходов 3 и 1 ошибка равна 2; для одинаковых выходов — нулю."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_c55981e6d1e00d43"
+        adapter :[]char "ml\\compute_error"
+        call :[]char "ml\\compute_error"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "output"
+            meaning :[]char "Actual output."
+            valueNotation :[]char "3.0"
+        argument01:
+            name :[]char "expected_output"
+            meaning :[]char "Desired output."
+            valueNotation :[]char "1.0"
+    ---
+    Examples:
+        usage:
+            double:
+                output := 3.0
+                expected_output := 1.0
+            return: double
+            run:
+                return: ml\compute_error(output expected_output)
+    ---
+    Tests:
+        file :[]char "micro_mlp_afan_neural_network.help.lm2"
+        entry :[]char "C99Help_micro_mlp_afan_neural_network\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_micro_mlp_afan_neural_network\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Outputs 3 and 1 have half-squared error 2; matching outputs have error zero."
+        behavior:
+            return: int
+            check:
+                double:
+                    input00_00 := 3.0
+                    input00_01 := 1.0
+                    actual00 := C99Help_micro_mlp_afan_neural_network\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (2.0)
+                    return: 0
+                double:
+                    input01_00 := 0.5
+                    input01_01 := 0.5
+                    actual01 := C99Help_micro_mlp_afan_neural_network\Examples\usage\run(input01_00 input01_01)
+                if: actual01 != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c"
+            line :int 141
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "compute_error returns pow(output-expected_output,2)/2."
+            sha256 :[]char "d7d7ca7dad51978e293d9da2e03674f44e254649e087eaf768ac74d40072f314"
+        upstream000:
+            url :[]char "https://github.com/afan0918/Neural-Network"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/afan0918/Neural-Network/tar.gz/739c9f472c672ca15efc10ad5f472b2a42e7a4f0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c"
+            line :int 141
+            kind :[]char "c_source"
+            symbol :[]char "compute_error"
+            sha256 :[]char "d7d7ca7dad51978e293d9da2e03674f44e254649e087eaf768ac74d40072f314"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-141"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141"

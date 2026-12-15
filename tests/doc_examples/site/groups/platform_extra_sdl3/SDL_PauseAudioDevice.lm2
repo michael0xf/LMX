@@ -1,0 +1,5 @@
+PausePlayback:
+    device :audio\sdl\SDL_AudioDeviceID
+    return: native_bool
+    run:
+        return: audio\sdl\PauseAudioDevice(device)

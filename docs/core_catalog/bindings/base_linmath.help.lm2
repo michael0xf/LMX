@@ -1,0 +1,95 @@
+C99Help_base_linmath:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:linmath"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_linmath.lmx"
+    methodGuide :[]char "help/base_linmath.md#method-capi_5c0df10b87cda4a9"
+    Brief:
+        title :[]char "linmath vectors and matrices"
+        summary :[]char "Small float vector, matrix and quaternion operations. Array lengths and row/column conventions belong to each function contract."
+        operation :[]char "Compute the Euclidean length of the two-vector (3,4)."
+        nativeSymbol :[]char "vec2_len"
+        cDeclaration :[]char "static inline float vec2_len ( vec2 const v )"
+        nativeResult :[]char "float"
+        resultModel :[]char "float"
+        adapterResult :[]char "float"
+        version :[]char "snapshot 2022-06-19"
+        license :[]char "WTFPL-2.0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "linmath — векторы и матрицы"
+            summary :[]char "Компактные операции с векторами, матрицами и кватернионами типа float. Длины массивов и порядок строк и столбцов задаются контрактом каждой функции."
+            operation :[]char "Вычисление евклидовой длины вектора (3,4)."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_5c0df10b87cda4a9"
+        adapter :[]char "math\\linear\\vec2_len"
+        call :[]char "math\\linear\\vec2_len"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "v"
+            meaning :[]char "A readable native vec2 with exactly two float elements [3.0, 4.0]."
+    ---
+    Examples:
+        usage:
+            const: v :math\linear\linmath\vec2
+            return: float
+            run:
+                return: math\linear\vec2_len(v)
+    ---
+    Tests:
+        file :[]char "base_linmath.help.lm2"
+        entry :[]char "C99Help_base_linmath\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_linmath\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the Euclidean length of the two-vector (3,4)."
+        behavior:
+            const: v :math\linear\linmath\vec2
+            return: int
+            check:
+                const: input00_00 :math\linear\linmath\vec2 v
+                actual00 :float C99Help_base_linmath\Examples\usage\run(input00_00)
+                if: actual00 < (5.0) - (0.000001)
+                    return: 0
+                if: (actual00 <= (5.0) + (0.000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            line :int 42
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "vecN_len returns sqrtf of the self dot product."
+            sha256 :[]char "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+        upstream000:
+            url :[]char "https://codeload.github.com/datenwolf/linmath.h/tar.gz/3eef82841046507e16a0f6194a61cee2eadd34b3"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/datenwolf/linmath.h"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            line :int 70
+            kind :[]char "header_macro"
+            symbol :[]char "vec2_len"
+            sha256 :[]char "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70"
+            macroBody000:
+                file :[]char "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+                line :int 14
+                sha256 :[]char "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+                viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14"
+                viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14"

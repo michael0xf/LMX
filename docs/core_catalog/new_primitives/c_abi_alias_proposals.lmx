@@ -1,0 +1,31 @@
+# Historical alias proposals, synchronized with ../types/type_table.lmx.
+# ptrdiff_t is already a bootstrap scalar; intmax_t/uintmax_t are native settings.
+# Reading these descriptions does not modify a kernel table.
+# These aliases join the ordinary TypeRef canonicalization when implemented;
+# they do not create numeric type ids, independent arenas or opaque-width casts.
+#
+CAbiAliasProposals:
+    ptrdiff_t:
+        cSpelling :[]char "ptrdiff_t"
+        header :[]char "stddef.h"
+        valueContract :[]char "signed difference type with actual PTRDIFF_MIN..PTRDIFF_MAX"
+        adapter :[]char "types/native_adapters/abi_ptrdiff.lm2"
+        interimModel :[]char "BridgeAbi\\Integer"
+        typeIdentity :[]char "canonical system TypeRef of the complete admitted native requirement"
+        status :[]char "BOOTSTRAP_SCALAR; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; FULL_RUNTIME_INTEGRATION_NOT_RUN"
+    intmax_t:
+        cSpelling :[]char "intmax_t"
+        header :[]char "stdint.h"
+        valueContract :[]char "greatest-width signed integer of selected C implementation"
+        adapter :[]char "types/native_adapters/abi_intmax.lm2"
+        interimModel :[]char "BridgeAbi\\Integer"
+        typeIdentity :[]char "exact native typedef target, never guessed equal to int64_t or longlong"
+        status :[]char "NATIVE_ALIAS_SETTINGS; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"
+    uintmax_t:
+        cSpelling :[]char "uintmax_t"
+        header :[]char "stdint.h"
+        valueContract :[]char "greatest-width unsigned integer of selected C implementation"
+        adapter :[]char "types/native_adapters/abi_uintmax.lm2"
+        interimModel :[]char "BridgeAbi\\Integer"
+        typeIdentity :[]char "exact native typedef target, never guessed equal to uint64_t or ulonglong"
+        status :[]char "NATIVE_ALIAS_SETTINGS; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"

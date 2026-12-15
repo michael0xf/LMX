@@ -1,0 +1,7 @@
+# Distinct fields stay in source order; the first field is read by its name.
+Holder:
+    int: nFirst 1
+    int: nLast 2
+end: Holder
+sendMessage: exit(exit_code: (Holder\nFirst); stdout: ""; stderr: "")
+return

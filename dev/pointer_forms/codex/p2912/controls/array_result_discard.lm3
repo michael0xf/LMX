@@ -1,0 +1,30 @@
+Observed:
+    int: seen 0
+    int: calls 0
+Storage:
+    [1]char: symbol [43]
+    [1]int: numbers [43]
+ArrayKey:
+    return: []char
+    value:
+        Observed\calls := Observed\calls + 1
+        return: Storage\symbol
+    end: value
+    pointer:
+        Observed\calls := Observed\calls + 1
+        return: @Storage\symbol
+    end: pointer
+    wrong:
+        Observed\calls := Observed\calls + 1
+        return: Storage\numbers
+    end: wrong
+Case:
+    value:
+        ArrayKey\value()
+        Observed\seen := 9
+    pointer:
+        ArrayKey\pointer()
+        Observed\seen := 9
+    wrong_element:
+        ArrayKey\wrong()
+        Observed\seen := 9

@@ -1,0 +1,26 @@
+Example:
+    xs :[]int
+    return: @
+    run:
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
+        i :int 0
+        while: i < length(xs)
+            prior :int 0
+            while: prior < i && xs[prior] != xs[i]
+                prior += 1
+            if: prior = i
+                int:
+                    key := xs[i] % 2 != 0
+                    j := 0
+                while: j < length(out) && (out[j]\key)@ != key
+                    j += 1
+                if: j = length(out)
+                    group :@ (merge(@FxGroup, ()))
+                    group\key := (record(key))
+                    items :@ ()
+                    group\items := items
+                    FxSeqPush\append(out group)
+                FxSeqPush\append(out[j]\items, (record(xs[i])))
+            i += 1
+        return: out

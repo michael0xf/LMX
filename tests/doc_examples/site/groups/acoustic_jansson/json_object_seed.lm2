@@ -1,0 +1,3 @@
+if: hasItem
+    document\json\jansson\object_seed(seed)
+    calls += 1

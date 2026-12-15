@@ -1,0 +1,11 @@
+# S4_array_rhs_shape_refused: two elements are not [3]int: refused 4 by the shape; s keeps its elements (no partial write)
+# Form: q := t
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    [3]int: s [1 2 3]
+    run:
+        [2]int: t [7 8]
+        @[3]int: q @s
+        q := t
+        data\seen := 1

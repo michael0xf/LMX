@@ -1,0 +1,577 @@
+{
+  "status": "HOST_C99_AND_CLASSIFIER_PASS",
+  "scope": "Local C99 converter executable and conservative text classifier; not LMX execution or other target ABIs",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "native_runs": [
+    {
+      "profile": "default",
+      "compile_flags": [
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "probe": {
+        "checks": 644,
+        "failures": 0,
+        "char_bit": 8,
+        "char_signed": 1,
+        "sizeof_bool": 1,
+        "sizeof_long": 8,
+        "sizeof_size_t": 8,
+        "sizeof_ptrdiff_t": 8,
+        "sizeof_intmax_t": 8,
+        "sizeof_long_double": 16,
+        "float_radix": 2,
+        "double_mantissa": 53,
+        "long_double_mantissa": 64
+      },
+      "diagnostic": ""
+    },
+    {
+      "profile": "unsigned_char",
+      "compile_flags": [
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-funsigned-char"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "probe": {
+        "checks": 640,
+        "failures": 0,
+        "char_bit": 8,
+        "char_signed": 0,
+        "sizeof_bool": 1,
+        "sizeof_long": 8,
+        "sizeof_size_t": 8,
+        "sizeof_ptrdiff_t": 8,
+        "sizeof_intmax_t": 8,
+        "sizeof_long_double": 16,
+        "float_radix": 2,
+        "double_mantissa": 53,
+        "long_double_mantissa": 64
+      },
+      "diagnostic": ""
+    },
+    {
+      "profile": "signed_char",
+      "compile_flags": [
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-fsigned-char"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "probe": {
+        "checks": 644,
+        "failures": 0,
+        "char_bit": 8,
+        "char_signed": 1,
+        "sizeof_bool": 1,
+        "sizeof_long": 8,
+        "sizeof_size_t": 8,
+        "sizeof_ptrdiff_t": 8,
+        "sizeof_intmax_t": 8,
+        "sizeof_long_double": 16,
+        "float_radix": 2,
+        "double_mantissa": 53,
+        "long_double_mantissa": 64
+      },
+      "diagnostic": ""
+    },
+    {
+      "profile": "without_complex",
+      "compile_flags": [
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-DLMX_ABI_NO_COMPLEX=1"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "probe": {
+        "checks": 641,
+        "failures": 0,
+        "char_bit": 8,
+        "char_signed": 1,
+        "sizeof_bool": 1,
+        "sizeof_long": 8,
+        "sizeof_size_t": 8,
+        "sizeof_ptrdiff_t": 8,
+        "sizeof_intmax_t": 8,
+        "sizeof_long_double": 16,
+        "float_radix": 2,
+        "double_mantissa": 53,
+        "long_double_mantissa": 64
+      },
+      "diagnostic": ""
+    }
+  ],
+  "type_plans": 64,
+  "classifier_cases": [
+    {
+      "source": "int (*)[4]",
+      "expected": [
+        "pointer",
+        "pointer_to_array",
+        1
+      ],
+      "actual": [
+        "pointer",
+        "pointer_to_array",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "source": "const char * const *",
+      "expected": [
+        "pointer",
+        "object_pointer",
+        2
+      ],
+      "actual": [
+        "pointer",
+        "object_pointer",
+        2
+      ],
+      "pass": true
+    },
+    {
+      "source": "void (*)(void *)",
+      "expected": [
+        "callback",
+        "function_pointer",
+        1
+      ],
+      "actual": [
+        "callback",
+        "function_pointer",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "source": "void (*a[3])(void *)",
+      "expected": [
+        "array",
+        "callback_array",
+        null
+      ],
+      "actual": [
+        "array",
+        "callback_array",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "source": "int a[static restrict 4]",
+      "expected": [
+        "array",
+        "native_array",
+        0
+      ],
+      "actual": [
+        "array",
+        "native_array",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "long unsigned int",
+      "expected": [
+        "scalar",
+        "unsigned_integer",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "unsigned_integer",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "signed long long int",
+      "expected": [
+        "scalar",
+        "signed_integer",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "signed_integer",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "unsigned long long int",
+      "expected": [
+        "scalar",
+        "unsigned_integer",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "unsigned_integer",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "ptrdiff_t",
+      "expected": [
+        "scalar",
+        "signed_integer",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "signed_integer",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "intptr_t",
+      "expected": [
+        "scalar",
+        "signed_integer",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "signed_integer",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "time_t",
+      "expected": [
+        "scalar",
+        "arithmetic_time",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "arithmetic_time",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "wint_t",
+      "expected": [
+        "scalar",
+        "wide_character_or_eof",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "wide_character_or_eof",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "long double",
+      "expected": [
+        "scalar",
+        "extended_real",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "extended_real",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "double _Complex",
+      "expected": [
+        "scalar",
+        "complex",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "complex",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "long double complex",
+      "expected": [
+        "scalar",
+        "complex",
+        0
+      ],
+      "actual": [
+        "scalar",
+        "complex",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "enum color",
+      "expected": [
+        "enum",
+        "native_enum",
+        0
+      ],
+      "actual": [
+        "enum",
+        "native_enum",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "struct date",
+      "expected": [
+        "record",
+        "native_record",
+        0
+      ],
+      "actual": [
+        "record",
+        "native_record",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "FILE",
+      "expected": [
+        "opaque_stream_type",
+        "opaque_stream_type",
+        0
+      ],
+      "actual": [
+        "opaque_stream_type",
+        "opaque_stream_type",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "va_list",
+      "expected": [
+        "opaque_varargs_state",
+        "opaque_varargs_state",
+        0
+      ],
+      "actual": [
+        "opaque_varargs_state",
+        "opaque_varargs_state",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "...",
+      "expected": [
+        "variadic",
+        "finite_varargs",
+        0
+      ],
+      "actual": [
+        "variadic",
+        "finite_varargs",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "mp_int",
+      "expected": [
+        "unresolved",
+        "component_scoped_unresolved",
+        0
+      ],
+      "actual": [
+        "unresolved",
+        "component_scoped_unresolved",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "source": "int callback(int *)",
+      "expected": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "actual": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "source": "char *(*)(void *)",
+      "expected": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "actual": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "source": "char *(*)(void *)",
+      "expected": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "actual": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "source": "int (**)(void)",
+      "expected": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "actual": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "source": "int (**)(void)",
+      "expected": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "actual": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "source": "int *(*p)[4]",
+      "expected": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "actual": [
+        "unresolved",
+        "component_scoped_unresolved",
+        null
+      ],
+      "pass": true
+    }
+  ],
+  "additional_classifier_assertions": 9,
+  "static_lmx_files": 55,
+  "static_lmx_errors": 0,
+  "lmx_runtime": "NOT_RUN",
+  "other_platform_builds": "NOT_RUN",
+  "source_sha256": {
+    "abi_registry.lmx": "f2419ea46a8dbfabe708c3d22d6561d215e501d9dda8ac663b6b69b9f4e524d4",
+    "abi_types.lmx": "30055aa283c07b3a23a1ecfdaae2bcb54cd9576b15e9bd8517cbd91031e3c275",
+    "abi_value_bridge.c": "5a96da1df2c39e2be54ed5f8ab27c52a47b5b0cc48790b5551437a57c8ec8151",
+    "abi_value_bridge.h": "387f86ba6c06f1549cbc6a6c6cc01d31f5e3da5e502e95db9ee65e7842b85326",
+    "array_descriptors/ports.lmx": "db7383384e3bc3f50ba318d49cec8c5ceafa9ba90b133734028882a247bc3ac6",
+    "array_descriptors/probe.c": "90ab63dbda61bab94cbf79e8091e2d57113c30020871478c0cc21cfa2dcd53f0",
+    "array_descriptors/receivers.lmx": "f95b7dd50c60c50165b4ebcd8af10b74ad7b4139f1e56e1a2bf0a4ea09fdce99",
+    "array_descriptors/reference.c": "9c97bc657d50963e5f214d8e63b9ab007bd066aedb7a73b1969189b528cabc96",
+    "array_descriptors/reference.h": "ca334eebcf129a430b80851d64763f2b510ebc55e1544bdc0ed7b541dbd7e981",
+    "audit_abi_sources.py": "cf0aabf8e6a6f153c07d193dc01cf12d0436bd0ca5479536c30dd126d0c2a549",
+    "backend_models.lmx": "394ceba089b319bf13b50d9a0b1b433f0c6bbb1b7269f0acf9d5fed76f5d7803",
+    "build_abi_types.py": "fbccbc1166f0fd129a05993ade42fc436de4054d4831cbedaeb0e010da4f8c40",
+    "c_abi_types.py": "b8a1327775a6e4ed74baf1859471875ca9a02747c073200c9c288e090874c6b1",
+    "check_abi_types.py": "1a91994d079d90669220b3e58d2548abe65e9f180654a79f577b705981702e33",
+    "common_models.lmx": "efa953e34e798c21e9a5e80dd0dfb850084ce021bce97f8dace3caba57cdac47",
+    "converters.lmx": "27409351a639deb99016a0ebe015485137ab91d7b39b05e185cd9e1ad3eccf53",
+    "native_adapters/abi_bool.lm2": "0e278c89d9c04fe9c43df4b034578049907190f4ffcd06f893ab114ec19abc78",
+    "native_adapters/abi_char.lm2": "243c6c5cdd8226b771c4742b2d076e45f4fe2569bae0787f53567a70b99bd601",
+    "native_adapters/abi_fast16.lm2": "4a93d79bbbae0a6466be684c1a6f136761689e0d522c3f57a04c4944d769b2d8",
+    "native_adapters/abi_fast32.lm2": "9feee60a55dec7f17ee11c1d2580cb8e19610137228928d2d258ad166ab4344b",
+    "native_adapters/abi_fast64.lm2": "8a9226d0f391cb04ebe2dddc18a1e546d52c554d239a192ca9726d513792de87",
+    "native_adapters/abi_fast8.lm2": "20c5e776a67138e754ff1782df6d1b8cc597955bd7fdfcfe10a9f54e5ff9b7ec",
+    "native_adapters/abi_i16.lm2": "437c6739f962d01230c706c8520f51ea39ae6b62258e10430c2403f2aec4efc1",
+    "native_adapters/abi_i32.lm2": "4145fadf9bbea27d9377d213a3185cc47d6ab37a984e02b7f02e2c3de5ba1dcb",
+    "native_adapters/abi_i64.lm2": "0768d7c51a59da2a58e3ce5b5719521b5d3b9af18dbb788022275b8a99e2dc8b",
+    "native_adapters/abi_i8.lm2": "93e57d176da83bda0654634bbcd0644703889aaa3b3f391c21ee76f5758b5669",
+    "native_adapters/abi_int.lm2": "ee06b8c15e9de295690ecef263780e9700ebd9b6e5636cccac1d1023e8468297",
+    "native_adapters/abi_intmax.lm2": "13bf078129da32e6163e39d591fcc9948dccbe8d1ab888185e9289210ba05924",
+    "native_adapters/abi_intptr.lm2": "e6685967244f16c1659a1fc2807d13bc70006049eb0b8561c4866e4a20f34a06",
+    "native_adapters/abi_least16.lm2": "03c62964b195cc15e7b7e9048b77da52d118f0077cc2156b801223b98f0b0898",
+    "native_adapters/abi_least32.lm2": "e541032fb9b2e7f82b2cc4994a5a76c758c4768ec7f65e09ba7d3420a2f0ac61",
+    "native_adapters/abi_least64.lm2": "3476f54f6559da564c91446a4de80eb43cfffaf0be64e1afd29f14d47ee3811f",
+    "native_adapters/abi_least8.lm2": "b089774d03c0b85313c90863859878efb0366c1524239c3b913b38c3b091e6cc",
+    "native_adapters/abi_llong.lm2": "de2c03714b2ccc9e0253429a19bce430398755a5e677dfb3b23a8dcbfb497a22",
+    "native_adapters/abi_long.lm2": "4c42984b7a69077dc053af3ac9023838494dccee12e8ee5ed7f90851aa4e3a99",
+    "native_adapters/abi_ptrdiff.lm2": "a62d063b4f26473f5d700eda91b2b75320224f28043486eb0a2d36307ee45078",
+    "native_adapters/abi_schar.lm2": "3edd49b1ddd5040f5282f92d2ff4a57da48bb4358a9a44baeb28bb9df05c5c35",
+    "native_adapters/abi_short.lm2": "a89a7ce9d1003e43f093fd5f00dfa35e6ac392d1f1ed4c681b67b4dc43bb3083",
+    "native_adapters/abi_sig_atomic.lm2": "655097faa0381b08aa4864b9fe61949f12051001a9ad866615ba005d28750389",
+    "native_adapters/abi_size.lm2": "79c4113f940512a304420c1e086463712e76c00253e3d07dbe1911e31b47da1c",
+    "native_adapters/abi_u16.lm2": "1188e699380f476367bfadae1702f33fc1bbb9aae147d17082a3752ff27e85c1",
+    "native_adapters/abi_u32.lm2": "5e718d62fbf95ad64d8feb9ec92121293ac71ed3f7a1d8ba77e1b3585110b012",
+    "native_adapters/abi_u64.lm2": "425e0945bbbb3c5998864d5c959b67bddb009e325efcef3f17ea46b07e6c7c42",
+    "native_adapters/abi_u8.lm2": "d0d83bf9160db682649fbc9ddae256145307b9fd38f9a9844a6a15981bfbf163",
+    "native_adapters/abi_uchar.lm2": "a6ae5b3809535d8e8bf02522baa1291bf4513f3d473863821907627ca6015f44",
+    "native_adapters/abi_ufast16.lm2": "543e23e8ae357f7072eb748116ee8aaa88c359a9f9cc6f58ba9575a48722c17a",
+    "native_adapters/abi_ufast32.lm2": "8205cd19662cfcc857ccb3dd59c732df4b4fcb7da805b6e2e1765b8c452f65db",
+    "native_adapters/abi_ufast64.lm2": "0a53306089d94832940ac4b3b7cd0c36c5bd3d835aebb2f89073e017d4fcb97c",
+    "native_adapters/abi_ufast8.lm2": "1cff12e7afaf3eb0fa46392308703fd3ec32edb8158e5e9877a40c930d7890e5",
+    "native_adapters/abi_uint.lm2": "65a85dc5446bb81f781976d90070d8ca7012c177695b8cfd85dcd6df7cf7f685",
+    "native_adapters/abi_uintmax.lm2": "3b60fb58d083786e6f5862f3e45d41018459863c494fa56027e0b03e93aff84c",
+    "native_adapters/abi_uintptr.lm2": "e756ec247c9e5ca4d5bf2adc6836eaed906be2179920f9488d03b96abf1199d6",
+    "native_adapters/abi_uleast16.lm2": "5450668b7216d6b5f7d5fc4b9a55294f66e64402d08c7dc9bc148e4f7e05cac0",
+    "native_adapters/abi_uleast32.lm2": "bcb6cd71271a59fdfbb5b9ba7422c794dda6f1370847c5f5bc4b0b8133d9fbef",
+    "native_adapters/abi_uleast64.lm2": "8cea97b3c3e8fac545e23960930a3f8f957d5142abc32196c201ea2733325f33",
+    "native_adapters/abi_uleast8.lm2": "927af0ba05a4df4a396ad6d35f5404cbe7c86979c10afcd38b8ba737bb2654d2",
+    "native_adapters/abi_ullong.lm2": "c81529d86a1da4d6167cb4fcefaaaab80519a4c04c063a7cbfd6cfd257ea7e36",
+    "native_adapters/abi_ulong.lm2": "da56baaad5fe8cecbded8bb39c9c58e6d53801b1cb44763694a8ca6942ef576b",
+    "native_adapters/abi_ushort.lm2": "05aa18e6b9cd6dbc1f3c277417ce90cd2455b37a40427db329e58b2b29ccdf47",
+    "native_adapters/abi_wchar.lm2": "1a80e8304bd7286f98dea50e61c5504638f129dd4932d498260cdf15ed2441e4",
+    "native_adapters/abi_wint.lm2": "68dae38e97933552fb1f6bcecb2dfba3891089cb5d9cb982bca106b0b2c05e80",
+    "nnabla_models.lmx": "02eaf3152ec4a3b1942d79f7ecd812fbc2620129aa8774e84bfff4b65aba8632",
+    "scientific_profiles.lmx": "3f78fb780beb3caa3e78bcdc4c02cd91a9ca555f3fb574d4e7c073e85037fb3e",
+    "test_abi_value_bridge.c": "023ee14c7b79d62bb53ad29578abbf31ac8bdd69a69b0fa2d73ff2971b8010fe",
+    "test_c_abi_types.py": "68f631397416779b9aab47cfde71f9cad662036a2fefb24d76e8c15b2dbee7cf",
+    "test_callback_slots.c": "7063c77f28029e40a794834a27ef364d49c65153ee40b5bbab76147709f4a2ef",
+    "type_table.lmx": "e7e1d3266ce80df36b2b68c87164fafe9097d342bee8138178dd1f9c2f93ef6f"
+  }
+}

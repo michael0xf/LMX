@@ -1,0 +1,8 @@
+ReadCorrectReedSolomonDecode:
+    rs :@code\channel\libcorrect\correct_reed_solomon
+    const: encoded :@uint8_t
+    encoded_length :size_t
+    msg :@uint8_t
+    return: native_ssize_t
+    run:
+        return: code\channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)

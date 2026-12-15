@@ -1,0 +1,47 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Ссылки на части fn (f\data, f\args, f\code) квалифицированы именем области (FArea\f\...); пути data\value
+# в теле сохранены как написано. Правило 48 (-49): одна Observed, релея main нет.
+@: Observed (
+    int: initial 0
+    int: args_deferred 0
+    int: code_deferred 0
+    int: first 0
+    int: after_first 0
+    int: changed 0
+    int: second 0
+    int: after_second 0
+    int: current 0
+)
+@: FArea (
+    int: value 7
+    return: int
+    f(
+        data\value := data\value + 1
+        return: data\value
+    )
+)
+@: D (
+    @: data_snapshot f\data
+    @: args_snapshot f\args
+    @: code_snapshot f\code
+)
+
+int: initial 0
+initial := D\data_snapshot\value
+int: args_deferred 0
+args_deferred := length(D[1])
+int: code_deferred 0
+code_deferred := length(D[2])
+int: first 0
+first := FArea\f()
+int: after_first 0
+after_first := D\data_snapshot\value
+D\data_snapshot\value := 11
+int: changed 0
+changed := D\data_snapshot\value
+int: second 0
+second := FArea\f()
+int: after_second 0
+after_second := D\data_snapshot\value
+int: current 0
+current := f\data\value

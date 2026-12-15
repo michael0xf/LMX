@@ -1,0 +1,3 @@
+# gp_eqeq, 4 Dec 2026 (helper, Request CODER-HELPER-S4-GROUPING-20261204-S4): `==` is NOT a word of any table; expectation: refusal or a different read, shows `==` is not w_eq.
+@: Observed (int: seen 0)
+Observed\seen := (3 == 3) + 100

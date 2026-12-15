@@ -1,0 +1,8 @@
+# gw_L2_block, 4 Dec 2026 (coder): the level receiver L2 in CODE (L2 is in the receiver list; the control for L1 and L3)
+# Norm: docs/spec/LMX_grammar.ru.md :931 (L2 is a method: the record stays in the graph)
+# Expected by the norm: no refusal; int: seen 42
+Case:
+    int: seen 0
+    run:
+        L2:
+            data\seen := 42

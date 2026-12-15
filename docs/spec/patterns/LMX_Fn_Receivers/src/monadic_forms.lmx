@@ -1,0 +1,57 @@
+# Shared typed constructor and binding representations.
+# Public role/family selection is specified in ../../../MONADIC_OPERATIONS.md.
+
+FxMaybeActive:
+    input :@FxMaybe
+    return: int
+    active:
+        return: input\present
+
+FxResultActive:
+    input :@FxResult
+    return: int
+    active:
+        return: input\ok
+
+FxBindChain:
+    current :@
+    steps :[]@
+    @: step active
+    return: @
+    run:
+        throws: copy(@(FxThrows\call)) FxArity
+        if: length(steps) = 0
+            throw: FxArity()
+        i :int 0
+        while: i < length(steps)
+            if: active(input := current) = 0
+                return: current
+            current := step(input := current, next := steps[i]@)
+            i += 1
+        return: current
+
+FxBindOperandTail:
+    right :@
+    required: left right
+
+FxMaybeBindOperand:
+    left :@@FxMaybe
+    copy: FxBindOperandTail
+    return: @FxMaybe
+    bind:
+        throws: copy(@(FxThrows\call)) FxArity
+        return: FxBind\bind(input := left@, next := right@)
+
+FxResultBindOperand:
+    left :@@FxResult
+    copy: FxBindOperandTail
+    return: @FxResult
+    bind:
+        throws: copy(@(FxThrows\call)) FxArity
+        return: FxBindResult\bind(input := left@, next := right@)
+
+MonadBindings:
+    import: FxBind FxBindResult FxMaybeBindOperand FxResultBindOperand
+
+ArrayBinding:
+    const: bind :@ FxAsOperand\asOperand(@(FxListBind\bind), @(FxOperatorTemplates\binary))

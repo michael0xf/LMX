@@ -1,0 +1,557 @@
+idx	name	exit_new	exit_ref	diag_new	diag_ref	passed_new	passed_ref	stdout_equal	stderr_equal
+0	empty_vertical_body.lmx	0	0			1	1	1	1
+1	empty_parenthesized_argument.lmx	0	0			1	1	1	1
+2	empty_vertical_then_parenthesized.lmx	0	0			1	1	1	1
+3	empty_vertical_comment.lmx	0	0			1	1	1	1
+4	empty_vertical_nested.lmx	0	0			1	1	1	1
+5	empty_parenthesized_nested.lmx	0	0			1	1	1	1
+6	missing_colon_argument.lmx	0	0			1	1	1	1
+7	missing_colon_argument_semicolon.lmx	0	0			1	1	1	1
+8	missing_colon_argument_bounded.lmx	0	0			1	1	1	1
+9	compact_no_arguments.lmx	0	0			1	1	1	1
+10	standalone_fence.lmx	0	0			1	1	1	1
+11	empty_compact_f.lmx	0	0			1	1	1	1
+12	empty_paren_f.lmx	0	0			1	1	1	1
+13	empty_vertical_f.lmx	0	0			1	1	1	1
+14	missing_colon_f.lmx	0	0			1	1	1	1
+15	empty_paren_mystruct.lmx	0	0			1	1	1	1
+16	empty_compact_mystruct.lmx	0	0			1	1	1	1
+17	nonempty_paren_f.lmx	0	0			1	1	1	1
+18	nonempty_colon_paren_f.lmx	0	0			1	1	1	1
+19	nonempty_vertical_f.lmx	0	0			1	1	1	1
+20	receiveMessage_paren.lmx	0	0			1	1	1	1
+21	receiveMessage_colon_paren.lmx	0	0			1	1	1	1
+22	receiveMessage_vertical.lmx	0	0			1	1	1	1
+23	mix_brace_keeps_structure.lmx	0	0			1	1	1	1
+24	paren_sole_unwraps.lmx	0	0			1	1	1	1
+25	fm_closed_by_bare_return.lmx	0	0			1	1	1	1
+26	named_structure_closed_by_bare_return.lmx	0	0			1	1	1	1
+27	named_structure_then_value_return.lmx	0	0			1	1	1	1
+28	if_then_bare_return.lmx	0	0			1	1	1	1
+29	vertical_call_then_value_return.lmx	0	0			1	1	1	1
+30	headless_codex_dotted.lmx	0	0			1	1	1	1
+31	headless_codex_fenced.lmx	0	0			1	1	1	1
+32	headless_forms.lmx	0	0			1	1	1	1
+33	headless_forms_vertical.lmx	0	0			1	1	1	1
+34	nested_record_in_body.lmx	0	0			1	1	1	1
+35	nested_record_beside_body.lmx	0	0			1	1	1	1
+36	nested_record_beside_oneline.lmx	0	0			1	1	1	1
+37	nested_record_empty_ping_refused.lmx	0	0			1	1	1	1
+38	empty_end_f.lmx	0	0			1	1	1	1
+39	empty_end_nested.lmx	0	0			1	1	1	1
+40	empty_end_other_target_refused.lmx	0	0			1	1	1	1
+41	empty_colon_then_statement_refused.lmx	0	0			1	1	1	1
+42	parenthesis_end_closes_block.lmx	0	0			1	1	1	1
+43	parenthesis_end_closes_empty_block.lmx	0	0			1	1	1	1
+44	parenthesis_end_closes_nested_block.lmx	0	0			1	1	1	1
+45	parenthesis_end_closes_two_blocks.lmx	0	0			1	1	1	1
+46	parenthesis_end_without_block_is_field.lmx	0	0			1	1	1	1
+47	parenthesis_end_after_semicolon_is_field.lmx	0	0			1	1	1	1
+48	parenthesis_fence_closes_block.lmx	0	0			1	1	1	1
+49	parenthesis_fence_closes_empty_block.lmx	0	0			1	1	1	1
+50	parenthesis_fence_opens_structure.lmx	0	0			1	1	1	1
+51	parenthesis_fence_trailing_text_refused.lmx	1	1	26@4:5	26@4:5	1	1	1	1
+52	parenthesis_bare_return_closes_block.lmx	0	0			1	1	1	1
+53	parenthesis_until_closes_loop.lmx	0	0			1	1	1	1
+54	group_two_level_drop_refused.lmx	1	1	13@5:5	13@5:5	1	1	1	1
+55	group_bracket_two_level_drop_refused.lmx	1	1	13@5:5	13@5:5	1	1	1	1
+56	group_bracket_end_closes_block.lmx	0	0			1	1	1	1
+57	group_index_end_closes_block.lmx	0	0			1	1	1	1
+58	group_call_end_closes_block.lmx	0	0			1	1	1	1
+59	group_inline_body_continuation.lmx	0	0			1	1	1	1
+60	group_deeper_line_is_structure.lmx	0	0			1	1	1	1
+61	group_dot_after_indent_is_atom.lmx	0	0			1	1	1	1
+62	group_tail_fields_then_lines.lmx	0	0			1	1	1	1
+63	group_leading_separator_line.lmx	0	0			1	1	1	1
+64	group_skipped_position_across_lines.lmx	0	0			1	1	1	1
+65	group_expect_after_closed_frame.lmx	0	0			1	1	1	1
+66	group_shallow_line_refused.lmx	1	1	13@3:5	13@3:5	1	1	1	1
+67	group_nested_groups.lmx	0	0			1	1	1	1
+68	group_in_mark.lmx	0	0			1	1	1	1
+69	group_disabled_item.lmx	0	0			1	1	1	1
+70	group_lost_paren_after.lmx	1	1	33@3:1	33@3:1	1	1	1	1
+71	group_comment_lines.lmx	0	0			1	1	1	1
+72	group_closing_on_content_line.lmx	0	0			1	1	1	1
+73	lost_paren_in_item.lmx	1	1	33@1:6	33@1:6	1	1	1	1
+74	lost_paren_alone.lmx	1	1	33@1:1	33@1:1	1	1	1	1
+75	lost_paren_after_group.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+76	lost_paren_in_plain_end.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+77	lost_paren_in_bracket_form.lmx	1	1	33@1:7	33@1:7	1	1	1	1
+78	lost_paren_in_index.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+79	lost_bracket_in_item.lmx	1	1	33@1:6	33@1:6	1	1	1	1
+80	lost_bracket_in_call.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+81	lost_paren_in_mark.lmx	1	1	33@1:7	33@1:7	1	1	1	1
+82	lost_paren_in_mark_in_call.lmx	1	1	33@1:9	33@1:9	1	1	1	1
+83	lost_bracket_in_mark.lmx	1	1	33@1:7	33@1:7	1	1	1	1
+84	disabled_lost_paren.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+85	disabled_lost_bracket.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+86	disabled_lost_bracket_in_call.lmx	1	1	33@1:10	33@1:10	1	1	1	1
+87	disabled_lost_paren_in_bracket_form.lmx	1	1	33@1:9	33@1:9	1	1	1	1
+88	disabled_balanced_forms.lmx	0	0			1	1	1	1
+89	mark_comment_ends_at_brace.lmx	0	0			1	1	1	1
+90	mark_comment_in_call.lmx	0	0			1	1	1	1
+91	mark_comment_multiline.lmx	0	0			1	1	1	1
+92	mark_comment_nested.lmx	0	0			1	1	1	1
+93	disabled_mark_comment.lmx	0	0			1	1	1	1
+94	mark_inline_body_wrapped_once.lmx	0	0			1	1	1	1
+95	mark_sole_structure_read_once.lmx	0	0			1	1	1	1
+96	lost_brace_in_item.lmx	1	1	33@1:6	33@1:6	1	1	1	1
+97	lost_brace_in_word.lmx	1	1	33@1:5	33@1:5	1	1	1	1
+98	lost_brace_alone.lmx	1	1	33@1:1	33@1:1	1	1	1	1
+99	lost_brace_in_call.lmx	1	1	33@1:5	33@1:5	1	1	1	1
+100	lost_brace_in_index.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+101	lost_brace_after_mark.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+102	lost_brace_in_c_surface.lmx	1	1	33@1:10	33@1:10	1	1	1	1
+103	lost_brace_in_group.lmx	1	1	33@2:7	33@2:7	1	1	1	1
+104	disabled_lost_brace.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+105	brace_in_protected_content.lmx	0	0			1	1	1	1
+106	string_mark_tree.lmx	0	0			1	1	1	1
+107	string_mark_empty.lmx	0	0			1	1	1	1
+108	string_mark_two.lmx	0	0			1	1	1	1
+109	string_mark_nested.lmx	0	0			1	1	1	1
+110	string_mark_unclosed_then_closed.lmx	0	0			1	1	1	1
+111	string_mark_error_passed_whole.lmx	0	0			1	1	1	1
+112	string_mark_character_number.lmx	0	0			1	1	1	1
+113	string_mark_c_prefix.lmx	0	0			1	1	1	1
+114	string_mark_triple.lmx	0	0			1	1	1	1
+115	string_mark_triple_multiline.lmx	0	0			1	1	1	1
+116	string_mark_block.lmx	0	0			0	1	0	1
+117	string_mark_not_in_char_or_exact.lmx	0	0			1	1	1	1
+118	string_mark_not_in_head.lmx	0	0			1	1	1	1
+119	string_mark_in_mark.lmx	0	0			1	1	1	1
+120	string_mark_in_group.lmx	0	0			1	1	1	1
+121	string_mark_comment.lmx	0	0			1	1	1	1
+122	string_mark_quote_inside.lmx	0	0			1	1	1	1
+123	string_mark_backslash_brace.lmx	0	0			1	1	1	1
+124	string_mark_disabled_item.lmx	0	0			1	1	1	1
+125	string_mark_non_bmp_character.lmx	0	0			1	1	1	1
+126	brace_mark_string_payload.lmx	0	0			1	1	1	1
+127	p0_mix_string_boundary.lmx	0	0			1	1	1	1
+128	t0.lmx	0	0			1	1	1	1
+129	test4.lmx	0	0			1	1	1	1
+130	test3.lmx	1	1	13@26:3	13@26:3	1	1	1	1
+131	preserved_groups.lmx	0	0			1	1	1	1
+132	blank_01_factory.lmx	0	0			1	1	1	1
+133	blank_02_deep_then_root_declaration.lmx	0	0			1	1	1	1
+134	blank_02b_root_dash_before_blank.lmx	0	0			1	1	1	1
+135	blank_03_blank_is_spaces_and_tabs.lmx	0	0			1	1	1	1
+136	blank_04_many_blanks_start_inside_end.lmx	0	0			1	1	1	1
+137	blank_05_single_newline_continues.lmx	0	0			1	1	1	1
+138	blank_06a_indent_after_blank_one_level.lmx	0	0			1	1	1	1
+139	blank_06b_same_text_at_start_one_level.lmx	0	0			1	1	1	1
+140	blank_06c_indent_after_blank_two_levels.lmx	0	0			1	1	1	1
+141	blank_06d_same_text_at_start_two_levels.lmx	0	0			1	1	1	1
+142	blank_06e_indent_after_blank_three_levels.lmx	0	0			1	1	1	1
+143	blank_06f_same_text_at_start_three_levels.lmx	0	0			1	1	1	1
+144	blank_07_comment_line_is_not_blank.lmx	0	0			1	1	1	1
+145	blank_08a_blank_inside_block_text.lmx	0	0			1	1	0	1
+146	blank_08b_blank_inside_raw_comment.lmx	0	0			1	1	1	1
+147	blank_09a_blank_with_open_paren_refused.lmx	1	1	5@2:1	5@2:1	1	1	1	1
+148	blank_09b_blank_with_open_bracket_refused.lmx	1	1	5@2:1	5@2:1	1	1	1	1
+149	blank_10_mix_two_blocks.lmx	0	0			1	1	1	1
+150	blank_11a_eof_with_final_lf.lmx	0	0			1	1	1	1
+151	blank_11b_eof_without_final_lf.lmx	0	0			1	1	1	1
+152	blank_12a_crlf.lmx	0	0			1	1	1	1
+153	blank_12b_cr.lmx	0	0			1	1	1	1
+154	blank_12c_lf.lmx	0	0			1	1	1	1
+155	blank_14_mix_only_then_blank_then_declaration.lmx	0	0			1	1	1	1
+156	blank_15_empty_colon_then_blank.lmx	0	0			1	1	1	1
+157	blank_16_level_jump_without_blank_refused.lmx	1	1	13@5:1	13@5:1	1	1	1	1
+158	blank_17_dots_layout_then_blank.lmx	0	0			1	1	1	1
+159	blank_10b_mix_two_blocks_at_column_zero.lmx	0	0			1	1	1	1
+160	blank_14b_pending_mix_then_blank_then_indent.lmx	0	0			1	1	1	1
+161	blank_18b_dashes_closer_then_blank_then_deeper.lmx	0	0			1	1	1	1
+162	double_colon_two_right.lmx	0	0			1	1	1	1
+163	double_colon_one_group.lmx	0	0			1	1	1	1
+164	double_colon_data.lmx	0	0			1	1	1	1
+165	double_colon_reference.lmx	0	0			1	1	1	1
+166	double_colon_compact.lmx	0	0			1	1	1	1
+167	double_colon_three_refused.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+168	double_colon_assign_kept.lmx	0	0			1	1	1	1
+169	value_return_second_is_item.lmx	0	0			1	1	1	1
+170	value_return_after_neighbour_is_item.lmx	0	0			1	1	1	1
+171	value_return_inside_body_is_item.lmx	0	0			1	1	1	1
+172	value_return_after_blank_is_item.lmx	0	0			1	1	1	1
+173	value_return_indented_after_blank_is_item.lmx	0	0			1	1	1	1
+174	value_return_after_end_is_item.lmx	0	0			1	1	1	1
+175	value_return_not_after_control_head.lmx	0	0			1	1	1	1
+176	value_return_not_after_inline_body.lmx	0	0			1	1	1	1
+177	value_return_in_group_closes_block.lmx	0	0			1	1	1	1
+178	value_return_after_end_inside_named.lmx	0	0			1	1	1	1
+179	value_return_closes_nested_named.lmx	0	0			1	1	1	1
+180	value_return_args_in_prepared.lmx	0	0			1	1	1	1
+181	value_return_one_level_after_block.lmx	0	0			1	1	1	1
+182	value_return_two_level_drop.lmx	1	1	13@6:5	13@6:5	1	1	1	1
+183	value_return_two_level_drop_with_cutter.lmx	0	0			1	1	1	1
+184	value_return_two_level_while.lmx	1	1	13@6:5	13@6:5	1	1	1	1
+185	value_return_flyweight_demo.lmx	0	0			1	1	1	1
+186	receiver_head_bare_return_is_item.lmx	0	0			1	1	1	1
+187	path_head_value_return_is_item.lmx	0	0			1	1	1	1
+188	path_head_bare_return_is_item.lmx	0	0			1	1	1	1
+189	value_return_after_repeated_name_is_declaration.lmx	0	0			1	1	1	1
+190	receiver_head_merge_bare_return_is_item.lmx	0	0			1	1	1	1
+191	value_return_after_receiver_prefix_name_closes.lmx	0	0			1	1	1	1
+192	primitive_head_bare_return_is_item.lmx	0	0			1	1	1	1
+193	primitive_head_value_return_is_item.lmx	0	0			1	1	1	1
+194	primitive_name_without_cell_bare_return_closes.lmx	0	0			1	1	1	1
+195	iterate_inline_value_return_is_item.lmx	0	0			1	1	1	1
+196	iterate_inline_bare_return_is_item.lmx	0	0			1	1	1	1
+197	while_then_bare_return_is_item.lmx	0	0			1	1	1	1
+198	for_then_bare_return_is_item.lmx	0	0			1	1	1	1
+199	exact_name_value_return_closes_declaration.lmx	0	0			1	1	1	1
+200	t233_a05_generic_anonymous.lmx	0	0			1	1	1	1
+201	t233_a09_refarray.lmx	0	0			1	1	1	1
+202	t233_a10_generic_uninit.lmx	0	0			1	1	1	1
+203	t233_a11_any_ref.lmx	0	0			1	1	1	1
+204	t233_a12_any_any.lmx	0	0			1	1	1	1
+205	t233_a17_universal_ref.lmx	0	0			1	1	1	1
+206	t233_a18_universal_depth2.lmx	0	0			1	1	1	1
+207	t233_a26_compact_ref.lmx	0	0			1	1	1	1
+208	t233_a27_compact_array.lmx	0	0			1	1	1	1
+209	t233_a28_compact_ref2.lmx	0	0			1	1	1	1
+210	t233_a29_square_base_ref.lmx	0	0			1	1	1	1
+211	t233_a30_square_base_plain.lmx	0	0			1	1	1	1
+212	t233_b15_group_no_suffix.lmx	0	0			1	1	1	1
+213	t233_b16_group_two_atoms_plain.lmx	0	0			1	1	1	1
+214	t233_b18_empty_group_head.lmx	0	0			1	1	1	1
+215	t233_d01_standalone.lmx	0	0			1	1	1	1
+216	t233_d02_standalone_empty.lmx	0	0			1	1	1	1
+217	t233_d03_value.lmx	0	0			1	1	1	1
+218	t233_d04_nested_square.lmx	0	0			1	1	1	1
+219	t233_d05_square_of_round.lmx	0	0			1	1	1	1
+220	t233_d06_round_of_square.lmx	0	0			1	1	1	1
+221	t233_d07_argument.lmx	0	0			1	1	1	1
+222	t233_d08_argument_empty.lmx	0	0			1	1	1	1
+223	t233_d09_multiline.lmx	0	0			1	1	1	1
+224	t233_d11_round_control.lmx	0	0			1	1	1	1
+225	t233_d12_index_control.lmx	0	0			1	1	1	1
+226	t233_d13_two_groups.lmx	0	0			1	1	1	1
+227	t233_d14_group_with_mix.lmx	0	0			1	1	1	1
+228	t233_d15_group_with_comment.lmx	0	0			1	1	1	1
+229	t233_d17_empty_square_space.lmx	0	0			1	1	1	1
+230	t233_e02_index_empty_group.lmx	0	0			1	1	1	1
+231	t233_e05_index_copy.lmx	0	0			1	1	1	1
+232	t233_e06_index_name.lmx	0	0			1	1	1	1
+233	t233_e09_separate_arrays_path.lmx	0	0			1	1	1	1
+234	t233_e11_two_indexes.lmx	0	0			1	1	1	1
+235	t233_e12_index_two_fields.lmx	0	0			1	1	1	1
+236	t233_f03_prefix_name.lmx	0	0			1	1	1	1
+237	t233_f06_prefix_space_before.lmx	0	0			1	1	1	1
+238	t233_f09_prefix_series.lmx	0	0			1	1	1	1
+239	t233_f13_after_index.lmx	0	0			1	1	1	1
+240	t233_f14_spaced_both_sides.lmx	0	0			1	1	1	1
+241	t233_f15_after_number.lmx	0	0			1	1	1	1
+242	t233_f16_after_operator.lmx	0	0			1	1	1	1
+243	t233_g02_address_group.lmx	0	0			1	1	1	1
+244	t233_g03_address_path.lmx	0	0			1	1	1	1
+245	t233_g04_address_compact.lmx	0	0			1	1	1	1
+246	t233_g05_empty_group_assign.lmx	0	0			1	1	1	1
+247	t236_c04_cast_bare.lmx	0	0			0	0	1	1
+248	t236_d04_primitive_head.lmx	0	0			1	1	1	1
+249	t236_d05_address_prefix.lmx	0	0			1	1	1	1
+250	t236_q01_c_call.lmx	0	0			1	1	1	1
+251	t236_q02_c_path.lmx	0	0			1	1	1	1
+252	t236_q03_c_index.lmx	0	0			1	1	1	1
+253	t236_q04_c_name.lmx	0	0			1	1	1	1
+254	t236_q06_c_at_in_brackets.lmx	0	0			1	1	1	1
+255	t236_q07_c_arrow.lmx	0	0			1	1	1	1
+256	t236_q09_string_postfix.lmx	1	1	18@1:9	18@1:9	1	1	1	1
+257	t236_g08_index_base.lmx	0	0			1	1	1	1
+258	t236_g09_path_index_base.lmx	0	0			1	1	1	1
+259	t236_i03_sizeof_bare.lmx	0	0			0	0	1	1
+260	t236_i04_const_bare.lmx	0	0			0	0	1	1
+261	t236_i07_address_prefix_in_sizeof.lmx	0	0			1	1	1	1
+262	t237_a03_flags_assign.lmx	0	0			1	1	1	1
+263	t237_a07_flags_square_group.lmx	0	0			1	1	1	1
+264	t237_a09_flags_compact.lmx	0	0			1	1	1	1
+265	t237_a14_flags_mark.lmx	0	0			1	1	1	1
+266	operand_depth_one_tokens.lmx	0	0			1	1	1	1
+267	operand_depth_designators.lmx	0	0			1	1	1	1
+268	operand_depth_missing_designator.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+269	conditional_fields.lmx	0	0			1	1	1	1
+270	conditional_missing_colon.lmx	1	1	6@1:11	6@1:11	1	1	1	1
+271	conditional_missing_then.lmx	1	1	6@1:13	6@1:13	1	1	1	1
+272	conditional_missing_else.lmx	1	1	6@1:15	6@1:15	1	1	1	1
+273	slice_fields.lmx	0	0			1	1	1	1
+274	slice_omissions_spans.lmx	0	0			1	1	1	1
+275	slice_too_many_separators.lmx	1	1	6@1:16	6@1:16	1	1	1	1
+276	slice_cannot_close_outer_conditional.lmx	1	1	6@1:9	6@1:9	1	1	1	1
+277	slice_cannot_close_inner_conditional.lmx	1	1	6@1:22	6@1:22	1	1	1	1
+278	slice_cannot_supply_conditional_else.lmx	1	1	6@1:22	6@1:22	1	1	1	1
+279	slice_double_separator_cannot_close_conditional.lmx	1	1	6@1:16	6@1:16	1	1	1	1
+280	slice_multiline.lmx	0	0			1	1	1	1
+281	slice_dotted_document.lmx	0	0			1	1	1	1
+282	conditional_multiline_group.lmx	0	0			1	1	1	1
+283	prefix_type_grouped_heads.lmx	0	0			1	1	1	1
+284	prefix_type_exact_heads.lmx	0	0			1	1	1	1
+285	prefix_type_array_axes.lmx	0	0			1	1	1	1
+286	prefix_type_pointer_lowering.lmx	0	0			0	0	1	1
+287	prefix_type_literal_count_heads.lmx	0	0			1	1	1	1
+288	prefix_type_literal_count_named.lmx	0	0			1	1	1	1
+289	prefix_type_pointer_cast.lmx	0	0			0	0	1	1
+290	prefix_type_counted_group_base.lmx	0	0			1	1	1	1
+291	prefix_type_count_operand_scope.lmx	0	0			1	1	1	1
+292	prefix_type_literal_count_operands.lmx	0	0			1	1	1	1
+293	prefix_type_reference_arrays.lmx	0	0			1	1	1	1
+294	prefix_type_literal_count_lowering.lmx	0	0			0	0	1	1
+295	prefix_type_and_index_roles.lmx	0	0			1	1	1	1
+296	semicolon_anonymous_segments.lmx	0	0			1	1	1	1
+297	semicolon_call_groups.lmx	0	0			1	1	1	1
+298	semicolon_short_tail.lmx	0	0			1	1	1	1
+299	semicolon_nested_segments.lmx	0	0			1	1	1	1
+300	semicolon_vertical_tail.lmx	0	0			1	1	1	1
+301	call_line_nested_call.lmx	0	0			1	1	1	1
+302	call_line_string_with_paren.lmx	0	0			1	1	1	1
+303	call_line_backquote_with_paren.lmx	0	0			1	1	1	1
+304	call_line_bracket_inside_refused.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+305	call_line_comment_after_call.lmx	0	0			1	1	1	1
+306	call_line_unclosed_refused.lmx	1	1	5@1:5	5@1:5	1	1	1	1
+307	call_line_comment_swallows_close_refused.lmx	1	1	5@1:5	5@1:5	1	1	1	1
+308	call_line_empty_then_token.lmx	0	0			1	1	1	1
+309	call_line_in_group.lmx	0	0			1	1	1	1
+310	call_line_in_index.lmx	0	0			1	1	1	1
+311	call_line_index_inside.lmx	0	0			1	1	1	1
+312	call_line_trailing_comma.lmx	0	0			1	1	1	1
+313	call_line_two_statements.lmx	0	0			1	1	1	1
+314	call_line_semicolon_inside.lmx	0	0			1	1	1	1
+315	call_line_then_index.lmx	0	0			1	1	1	1
+316	call_line_token_after.lmx	0	0			1	1	1	1
+317	call_line_frame_inside.lmx	0	0			1	1	1	1
+318	call_line_nested_bracket_refused.lmx	1	1	33@1:10	33@1:10	1	1	1	1
+319	call_line_bracket_only_refused.lmx	1	1	33@1:6	33@1:6	1	1	1	1
+320	call_line_two_calls.lmx	0	0			1	1	1	1
+321	call_line_bracket_in_string.lmx	0	0			1	1	1	1
+322	call_line_bracket_no_close_refused.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+323	call_line_group_bad_paren_refused.lmx	1	1	33@1:9	33@1:9	1	1	1	1
+324	call_line_inner_bad_bracket_refused.lmx	1	1	33@1:9	33@1:9	1	1	1	1
+325	call_line_inner_unclosed_bracket_refused.lmx	1	1	5@1:8	5@1:8	1	1	1	1
+326	group_line_in_index.lmx	0	0			1	1	1	1
+327	group_line_in_index_two.lmx	0	0			1	1	1	1
+328	group_line_in_index_slice.lmx	0	0			1	1	1	1
+329	group_line_in_index_empty.lmx	0	0			1	1	1	1
+330	group_line_in_index_nested.lmx	0	0			1	1	1	1
+331	group_line_in_index_unclosed_refused.lmx	1	1	5@1:5	5@1:5	1	1	1	1
+332	group_line_under_question.lmx	0	0			1	1	1	1
+333	group_line_under_question_two.lmx	0	0			1	1	1	1
+334	group_line_under_question_nested.lmx	0	0			1	1	1	1
+335	group_line_nested.lmx	0	0			1	1	1	1
+336	group_line_break_in_string.lmx	0	0			1	1	1	1
+337	group_line_inside_and_after.lmx	0	0			1	1	1	1
+338	group_line_multiline.lmx	0	0			1	1	1	1
+339	group_line_square.lmx	0	0			1	1	1	1
+340	call_line_multiline.lmx	0	0			1	1	1	1
+341	depth_short_plus_refused.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+342	depth_short_power_refused.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+343	depth_short_power_assign_refused.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+344	depth_short_double_colon_refused.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+345	depth_short_path_refused.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+346	depth_short_path_exact_refused.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+347	depth_short_equal_refused.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+348	depth_short_equal_glued_refused.lmx	1	1	6@1:2	6@1:2	1	1	1	1
+349	depth_short_square_group_refused.lmx	1	1	6@1:9	6@1:9	1	1	1	1
+350	depth_joined_name_refused.lmx	1	1	6@1:5	6@1:5	1	1	1	1
+351	depth_joined_path_refused.lmx	1	1	6@1:5	6@1:5	1	1	1	1
+352	depth_joined_operator_refused.lmx	1	1	6@1:5	6@1:5	1	1	1	1
+353	depth_joined_double_colon_refused.lmx	1	1	6@1:5	6@1:5	1	1	1	1
+354	depth_joined_group_refused.lmx	1	1	6@1:9	6@1:9	1	1	1	1
+355	depth_joined_call_refused.lmx	1	1	6@1:8	6@1:8	1	1	1	1
+356	depth_joined_index_refused.lmx	1	1	6@1:8	6@1:8	1	1	1	1
+357	depth_joined_call_head_refused.lmx	1	1	6@1:5	6@1:5	1	1	1	1
+358	depth_joined_number_tail_refused.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+359	depth_joined_hex_tail_refused.lmx	1	1	6@1:9	6@1:9	1	1	1	1
+360	depth_joined_left_space_refused.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+361	depth_joined_lib_path_refused.lmx	1	1	6@1:5	6@1:5	1	1	1	1
+362	depth_short_field_start_refused.lmx	1	1	6@1:4	6@1:4	1	1	1	1
+363	depth_short_after_indent_refused.lmx	1	1	6@3:5	6@3:5	1	1	1	1
+364	depth_dotted_head_refused.lmx	1	1	6@1:2	6@1:2	1	1	1	1
+365	depth_root_joined_refused.lmx	1	1	6@1:2	6@1:2	1	1	1	1
+366	depth_mix_mark_dotted_refused.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+367	depth_kept_c_surface_chain.lmx	0	0			1	1	1	1
+368	depth_kept_lone_dot_end.lmx	0	0			1	1	1	1
+369	depth_kept_dot_then_space.lmx	0	0			1	1	1	1
+370	depth_kept_dot_then_digit.lmx	0	0			1	1	1	1
+371	depth_kept_dot_then_index.lmx	0	0			1	1	1	1
+372	depth_kept_dot_in_group.lmx	0	0			1	1	1	1
+373	depth_kept_dot_with_spaces.lmx	0	0			1	1	1	1
+374	depth_kept_two_dots.lmx	0	0			1	1	1	1
+375	depth_kept_number_dot_plus.lmx	0	0			1	1	1	1
+376	depth_kept_number_dot_digit.lmx	0	0			1	1	1	1
+377	depth_kept_number_dot_assign.lmx	0	0			1	1	1	1
+378	depth_kept_exact_name_with_dots.lmx	0	0			1	1	1	1
+379	depth_kept_string_with_dots.lmx	0	0			1	1	1	1
+380	depth_kept_comment_with_dots.lmx	0	0			1	1	1	1
+381	depth_kept_dot_layout_after_indent.lmx	0	0			1	1	1	1
+382	depth_kept_c_surface_head.lmx	0	0			1	1	1	1
+383	depth_kept_explicit_custom_operand.lmx	0	0			1	1	1	1
+384	depth_kept_explicit_after_number.lmx	0	0			1	1	1	1
+385	depth_kept_explicit_multiline_group.lmx	0	0			1	1	1	1
+386	depth_kept_head_c_surface_call.lmx	0	0			1	1	1	1
+387	depth_kept_dot_colon_head.lmx	0	0			1	1	1	1
+388	depth_kept_dot_colon_glued.lmx	0	0			1	1	1	1
+389	depth_kept_exact_operator.lmx	0	0			1	1	1	1
+390	depth_kept_mix_in_string.lmx	0	0			1	1	1	1
+391	depth_kept_mix_plain.lmx	0	0			1	1	1	1
+392	depth_mix_in_string_dotted_kept.lmx	0	0			1	1	1	1
+393	depth_mix_in_string_neighbors_kept.lmx	0	0			1	1	1	1
+394	assign_group_call_spaced.lmx	0	0			1	1	1	1
+395	assign_group_call_glued.lmx	0	0			1	1	1	1
+396	assign_group_two_groups.lmx	0	0			1	1	1	1
+397	assign_group_call_semicolon.lmx	0	0			1	1	1	1
+398	assign_token_first_in_group.lmx	0	0			1	1	1	1
+399	assign_token_bare.lmx	0	0			1	1	1	1
+400	assign_group_in_field.lmx	0	0			1	1	1	1
+401	assign_group_after_indent.lmx	0	0			1	1	1	1
+402	assign_group_token_end.lmx	0	0			1	1	1	1
+403	assign_kept_frame_spaced.lmx	0	0			1	1	1	1
+404	assign_kept_frame_glued.lmx	0	0			1	1	1	1
+405	assign_kept_in_call.lmx	0	0			1	1	1	1
+406	assign_kept_in_group.lmx	0	0			1	1	1	1
+407	assign_kept_in_index.lmx	0	0			1	1	1	1
+408	assign_kept_two_names.lmx	0	0			1	1	1	1
+409	assign_kept_no_value.lmx	0	0			1	1	1	1
+410	assign_kept_head_group_colon.lmx	0	0			1	1	1	1
+411	assign_kept_double_colon_call.lmx	0	0			1	1	1	1
+412	assign_kept_head_double_colon.lmx	0	0			1	1	1	1
+413	assign_kept_slice.lmx	0	0			1	1	1	1
+414	assign_kept_index_group_assign.lmx	0	0			1	1	1	1
+415	assign_colon_space_equal_refused.lmx	1	1	6@1:9	6@1:9	1	1	1	1
+416	depth_line_exact_with_spaces.lmx	0	0			1	1	1	1
+417	depth_line_custom_operand_kept.lmx	0	0			1	1	1	1
+418	depth_line_multiline_kept.lmx	0	0			1	1	1	1
+419	depth_line_next_line_kept.lmx	0	0			1	1	1	1
+420	depth_line_quiet_call_control.lmx	0	0			1	1	1	1
+421	depth_line_quiet_depth_mark.lmx	0	0			1	1	1	1
+422	depth_line_bracket_unclosed_refused.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+423	depth_line_bracket_then_close_refused.lmx	1	1	33@1:8	33@1:8	1	1	1	1
+424	depth_line_unclosed_kept.lmx	1	1	5@1:7	5@1:7	1	1	1	1
+425	depth_line_bracket_group_kept.lmx	1	1	6@1:10	6@1:10	1	1	1	1
+426	parts_constructs.lmx	0	0			1	1	0	1
+427	parts_constructs.lmx	0	0			1	1	0	1
+428	parts_constructs.lmx	0	0			1	1	0	1
+429	parts_tokens.lmx	0	0			1	1	1	1
+430	parts_tokens.lmx	0	0			1	1	1	1
+431	parts_marks_multiline.lmx	0	0			1	1	1	1
+432	parts_marks_multiline.lmx	0	0			1	1	1	1
+433	parts_dotted_prefix.lmx	0	0			1	1	1	1
+434	parts_crlf.lmx	0	0			1	1	1	1
+435	parts_crlf.lmx	0	0			1	1	1	1
+436	parts_mix_pending.lmx	0	0			1	1	1	1
+437	parts_disabled_long.lmx	0	0			1	1	1	1
+438	parts_unclosed_paren.lmx	0	0	5@2:12	5@2:12	1	1	1	1
+439	parts_unclosed_paren.lmx	0	0	5@2:12	5@2:12	1	1	1	1
+440	parts_split_dotted_prefix.lmx	0	0	5@2:1	5@2:1	1	1	1	1
+441	parts_split_dotted_prefix.lmx	0	0	5@2:1	5@2:1	1	1	1	1
+442	parts_newline_in_string.lmx	0	0	19@2:8	19@2:8	1	1	1	1
+443	parts_newline_in_string.lmx	0	0	19@2:8	19@2:8	1	1	1	1
+444	parts_unterminated_fence.lmx	0	0	24@2:1	24@2:1	1	1	1	1
+445	parts_unterminated_disabled.lmx	0	0	22@2:3	22@2:3	1	1	1	1
+446	parts_unterminated_disabled.lmx	0	0	22@2:3	22@2:3	1	1	1	1
+447	parts_empty.lmx	0	0			1	1	1	1
+448	parts_empty.lmx	0	0			1	1	1	1
+449	parts_disabled_long.lmx	0	0			1	1	1	1
+450	parts_unclosed_paren.lmx	0	0	5@2:12	5@2:12	1	1	1	1
+451	parts_split_dotted_prefix.lmx	0	0	5@2:1	5@2:1	1	1	1	1
+452	parts_newline_in_string.lmx	0	0	19@2:8	19@2:8	1	1	1	1
+453	foreign_ab.lmx	1	1	6@1:5	6@1:5	1	1	1	1
+454	foreign_alone.lmx	0	0			1	1	1	1
+455	foreign_empty_eof_c.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+456	foreign_empty_eof_py.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+457	foreign_empty_group_c.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+458	foreign_empty_group_py.lmx	1	1	6@1:8	6@1:8	1	1	1	1
+459	foreign_empty_head_c.lmx	1	1	6@1:3	6@1:3	1	1	1	1
+460	foreign_empty_head_py.lmx	1	1	6@1:4	6@1:4	1	1	1	1
+461	foreign_empty_index_c.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+462	foreign_empty_index_py.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+463	foreign_empty_paren_c.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+464	foreign_empty_paren_py.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+465	foreign_empty_space_c.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+466	foreign_empty_space_dot_c.lmx	1	1	6@1:6	6@1:6	1	1	1	1
+467	foreign_empty_space_dot_py.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+468	foreign_empty_space_py.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+469	foreign_mixed_c.lmx	0	0			1	1	1	1
+470	foreign_not_prefix.lmx	1	1	6@1:7	6@1:7	1	1	1	1
+471	foreign_mixed_py.lmx	0	0			1	1	1	1
+472	foreign_mixed_py.lmx	0	0			1	1	1	1
+473	foreign_alone.lmx	0	0			1	1	1	1
+474	foreign_empty_eof_py.lmx	0	0	6@1:7	6@1:7	1	1	1	1
+475	foreign_empty_eof_py.lmx	0	0	6@1:7	6@1:7	1	1	1	1
+476	foreign_empty_paren_py.lmx	0	0	6@1:7	6@1:7	1	1	1	1
+477	foreign_empty_head_py.lmx	0	0	6@1:4	6@1:4	1	1	1	1
+478	foreign_empty_index_c.lmx	0	0	6@1:6	6@1:6	1	1	1	1
+479	foreign_empty_group_py.lmx	0	0	6@1:8	6@1:8	1	1	1	1
+480	foreign_empty_space_dot_py.lmx	0	0	6@1:7	6@1:7	1	1	1	1
+481	resume_chunk_cr.lmx	0	0			1	1	1	1
+482	resume_empty_line.lmx	0	0			1	1	1	1
+483	resume_empty_line.lmx	0	0			1	1	1	1
+484	resume_empty_line_crlf.lmx	0	0			1	1	1	1
+485	resume_empty_line_crlf.lmx	0	0			1	1	1	1
+486	resume_nested.lmx	0	0			1	1	1	1
+487	resume_nested.lmx	0	0			1	1	1	1
+488	resume_escaped_crlf.lmx	0	0			0	0	1	1
+489	resume_fence_crlf.lmx	0	0			1	1	1	1
+490	resume_long_prefix.lmx	0	0			1	1	1	1
+491	resume_long_depth.lmx	0	0			1	1	1	1
+492	resume_split_depth.lmx	0	0			1	1	1	1
+493	resume_chunk_crlf.lmx	0	0			1	1	1	1
+494	resume_chunk_cr.lmx	0	0			1	1	1	1
+495	resume_chunk_crlf.lmx	0	0			1	1	1	1
+496	resume_empty_line.lmx	0	0			1	1	1	1
+497	resume_empty_line.lmx	0	0			1	1	1	1
+498	resume_empty_line.lmx	0	0			1	1	1	1
+499	resume_nested.lmx	0	0			1	1	1	1
+500	resume_nested.lmx	0	0			1	1	1	1
+501	resume_nested.lmx	0	0			1	1	1	1
+502	resume_nested.lmx	0	0			1	1	1	1
+503	resume_nested.lmx	0	0			1	1	1	1
+504	resume_escaped_crlf.lmx	0	0			0	0	1	1
+505	resume_escaped_crlf.lmx	0	0			0	0	1	1
+506	resume_fence_crlf.lmx	0	0			1	1	1	1
+507	resume_fence_crlf.lmx	0	0			1	1	1	1
+508	resume_fence_crlf.lmx	0	0			1	1	1	1
+509	resume_long_prefix.lmx	0	0			1	1	1	1
+510	resume_long_depth.lmx	0	0			1	1	1	1
+511	resume_split_depth.lmx	0	0			1	1	1	1
+512	resume_empty_line_crlf.lmx	0	0			1	1	1	1
+513	resume_empty_line_crlf.lmx	0	0			1	1	1	1
+514	graph_mix_nested.lmx	0	0			1	1	1	1
+515	graph_mix_nested.lmx	0	0			1	1	1	1
+516	graph_nested_l2.lm2	0	0			1	1	1	1
+517	graph_nested_l2.lm2	0	0			1	1	1	1
+518	graph_nested_square_call.lmx	0	0			1	1	1	1
+519	graph_nested_square_call.lmx	0	0			1	1	1	1
+520	graph_nested_square_call.lmx	0	0			1	1	1	1
+521	graph_nested_square_call.lmx	0	0			1	1	1	1
+522	graph_refused_unclosed.lmx	0	0			1	1	1	0
+523	graph_refused_unclosed.lmx	0	0			1	1	1	0
+524	graph_square_lines.lmx	0	0			1	1	1	1
+525	graph_square_lines.lmx	0	0			1	1	1	1
+526	graph_square_lines.lmx	0	0			1	1	1	1
+527	mix_mark_plain.lmx	0	0			1	1	1	1
+528	mix_mark_plain.lmx	0	0			1	1	1	1
+529	mix_marks_chars.lmx	0	0			1	1	1	1
+530	mix_marks_chars.lmx	0	0			1	1	1	1
+531	mix_marks_chars.lmx	0	0			1	1	1	1
+532	quotes_n3.lmx	0	0			1	1	1	1
+533	quotes_n4.lmx	0	0			1	1	1	1
+534	quotes_n80.lmx	0	0			1	1	1	1
+535	quotes_inner_n3.lmx	0	0			1	1	1	1
+536	quotes_inner_n4.lmx	0	0			1	1	1	1
+537	quotes_inner_n80.lmx	0	0			1	1	1	1
+538	quotes_81_double_refused.lmx	1	1	23@1:4	23@1:4	1	1	1	1
+539	quotes_81_single_refused.lmx	1	1	23@1:4	23@1:4	1	1	1	1
+540	quotes_unclosed_double_refused.lmx	1	1	4@1:4	4@1:4	1	1	1	1
+541	quotes_unclosed_single_refused.lmx	1	1	4@1:4	4@1:4	1	1	1	1
+542	quotes_unclosed_n80_refused.lmx	1	1	4@1:4	4@1:4	1	1	1	1
+543	quotes_table_examples.lmx	0	0			1	1	1	1
+544	quotes_adjacent_separate.lmx	0	0			1	1	1	1
+545	quotes_backslash.lmx	0	0			1	1	1	1
+546	quotes_nul.lmx	0	0			1	1	1	1
+547	quotes_field_and_nested.lmx	0	0			1	1	1	1
+548	quotes_block_n3.lmx	0	0			0	1	0	1
+549	quotes_block_n4.lmx	0	0			0	1	0	1
+550	quotes_block_n80.lmx	0	0			0	1	0	1
+551	quotes_raw_n3.lmx	0	0			1	1	1	1
+552	quotes_raw_n4.lmx	0	0			1	1	1	1
+553	quotes_raw_n80.lmx	0	0			1	1	1	1
+554	quotes_dash_lengths.lmx	0	0			1	1	1	1
+555	quotes_dash_81_refused.lmx	1	1	25@2:1	25@2:1	1	1	1	1

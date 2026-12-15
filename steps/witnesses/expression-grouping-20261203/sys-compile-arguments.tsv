@@ -1,0 +1,5 @@
+entry	actual	interp	native	forced	marker	seen	entered	called	addressed	after
+Probe\run	@Case\keep	ok	ok	ok	117	117	1	0	0	0
+PointerProbe\run	p	ok	ok	ok	117	117	1	0	0	0
+Trial\run	@Case\keep	run-3	R0 stopped	R0 stopped	17	0	0	0	0	0
+PointerTrial\run	p	run-3	R0 stopped	R0 stopped	17	0	0	0	17	0

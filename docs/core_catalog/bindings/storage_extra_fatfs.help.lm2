@@ -1,0 +1,166 @@
+C99Help_storage_extra_fatfs:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "storage_extra:fatfs"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "fs.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/storage_extra_fatfs.lmx"
+    methodGuide :[]char "help/storage_extra_fatfs.md#method-capi_59fbb6e1ff4223b9"
+    Brief:
+        title :[]char "FatFs: bounded file read"
+        summary :[]char "FAT filesystem implementation over an application-supplied block-device interface. File and buffer layouts depend on ffconf.h."
+        operation :[]char "Read a three-byte file LMX using a four-byte destination, checking FR_OK and the three-byte output count."
+        nativeSymbol :[]char "f_read"
+        cDeclaration :[]char "FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )"
+        nativeResult :[]char "FRESULT"
+        resultModel :[]char "FRESULT"
+        adapterResult :[]char "FRESULT"
+        version :[]char "R0.16 + official patch 1 + patch 2 (2026-07-10) + official compact Unicode source"
+        license :[]char "LicenseRef-FatFs-ChaN"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "FatFs — чтение файла в ограниченный буфер"
+            summary :[]char "Реализация FAT поверх интерфейса блочного устройства приложения. Размещение файловых структур и буферов определяется ffconf.h."
+            operation :[]char "Чтение трёхбайтового файла LMX в четырёхбайтовый буфер с проверкой FR_OK и числа прочитанных байтов 3."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use a RAM-backed or isolated test volume with the retained ffconf.h and matching diskio implementation; no real filesystem is reformatted."
+        condition01 :[]char "Check mount and file-open results before calling the file operation."
+        condition02 :[]char "The fixture owns the mounted volume and FIL. Keep the file open through the call, then close and unmount via FatFs."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_59fbb6e1ff4223b9"
+        adapter :[]char "fs\\f_read"
+        call :[]char "fs\\f_read"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "fp"
+            meaning :[]char "A valid open FIL at offset zero for a fixture-owned read-only file containing exactly the bytes LMX."
+        argument01:
+            name :[]char "buff"
+            meaning :[]char "An admitted writable four-byte destination buffer."
+        argument02:
+            name :[]char "btr"
+            meaning :[]char "Requested maximum byte count."
+            valueNotation :[]char "4"
+        argument03:
+            name :[]char "br"
+            meaning :[]char "A writable native UINT output slot for the byte count."
+    ---
+    Contracts:
+        ObserveBr :: (input0 :@fs\fatfs\FIL; input1 :@; input2 :fs\fatfs\UINT; input3 :@fs\fatfs\UINT; nativeResult :fs\fatfs\FRESULT; return: uint)
+        ObserveBuff03 :: (input0 :@fs\fatfs\FIL; input1 :@; input2 :fs\fatfs\UINT; input3 :@fs\fatfs\UINT; nativeResult :fs\fatfs\FRESULT; return: []uint8_t)
+    ---
+    Examples:
+        usage:
+            fp :@fs\fatfs\FIL
+            buff :@
+            btr :fs\fatfs\UINT
+            br :@fs\fatfs\UINT
+            return: fs\fatfs\FRESULT
+            run:
+                return: fs\f_read(fp buff btr br)
+    ---
+    Tests:
+        file :[]char "storage_extra_fatfs.help.lm2"
+        entry :[]char "C99Help_storage_extra_fatfs\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_storage_extra_fatfs\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read a three-byte file LMX using a four-byte destination, checking FR_OK and the three-byte output count."
+        observationBr:
+            argument :[]char "observeBr"
+            meaning :[]char "EOF truncates the requested count to the three bytes actually available."
+            resultType :[]char "uint"
+            expected :[]char "3"
+        observationBuff03:
+            argument :[]char "observeBuff03"
+            meaning :[]char "The file's exact bytes; the API does not append a string terminator. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            resultType :[]char "[]uint8_t"
+            expected :[]char "[76, 77, 88]"
+        behavior:
+            fp :@fs\fatfs\FIL
+            buff :@
+            btr :fs\fatfs\UINT
+            br :@fs\fatfs\UINT
+            observeBr :@C99Help_storage_extra_fatfs\Contracts\ObserveBr
+            observeBuff03 :@C99Help_storage_extra_fatfs\Contracts\ObserveBuff03
+            return: int
+            check:
+                throws: copy(@(observeBr\throws)) copy(@(observeBuff03\throws))
+                savedBr :@C99Help_storage_extra_fatfs\Contracts\ObserveBr observeBr
+                savedBuff03 :@C99Help_storage_extra_fatfs\Contracts\ObserveBuff03 observeBuff03
+                input00_00 :@fs\fatfs\FIL fp
+                input00_01 :@ buff
+                input00_02 :fs\fatfs\UINT btr
+                input00_03 :@fs\fatfs\UINT br
+                actual00 :fs\fatfs\FRESULT C99Help_storage_extra_fatfs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                if: actual00 != (0)
+                    return: 0
+                observed0Br :uint savedBr(input00_00 input00_01 input00_02 input00_03 actual00)
+                if: observed0Br != (3)
+                    return: 0
+                observed0Buff03 :[]uint8_t savedBuff03(input00_00 input00_01 input00_02 input00_03 actual00)
+                if: length(observed0Buff03) != 3
+                    return: 0
+                if: observed0Buff03[0] != 76
+                    return: 0
+                if: observed0Buff03[1] != 77
+                    return: 0
+                if: observed0Buff03[2] != 88
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            line :int 325
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for f_read."
+            sha256 :[]char "86099100a6ef3c3623dfbeaacb3a2613ff266df76aad1386513042b831c5b733"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            line :int 294
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Defines the native success enum."
+            sha256 :[]char "86099100a6ef3c3623dfbeaacb3a2613ff266df76aad1386513042b831c5b733"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/fatfs/source/ff.c"
+            line :int 4021
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Bounds the request by the file bytes remaining and accumulates the number read in *br."
+            sha256 :[]char "3c30280ffe2d0fb19a5241d9ed9f20a2c3911c2861652ebf6ad57f74fb369250"
+        upstream000:
+            url :[]char "https://elm-chan.org/fsw/ff/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://elm-chan.org/fsw/ff/arc/ff16.zip"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://elm-chan.org/fsw/ff/patches.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            url :[]char "https://elm-chan.org/fsw/ff/patch/ff16p1.diff"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream004:
+            url :[]char "https://elm-chan.org/fsw/ff/patch/ff16p2.diff"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream005:
+            url :[]char "https://elm-chan.org/fsw/ff/patch/ffunicode.zip"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/fatfs/source/ff.c"
+            line :int 4001
+            kind :[]char "c_source"
+            symbol :[]char "f_read"
+            sha256 :[]char "3c30280ffe2d0fb19a5241d9ed9f20a2c3911c2861652ebf6ad57f74fb369250"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4001"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4001"

@@ -1,0 +1,9 @@
+@: w_case (
+    return: int
+    w:
+        @int: p
+        p := @x
+)
+int: r w_case\w()
+@: main_case (
+)

@@ -1,0 +1,66 @@
+Observed:
+    int: seen 0
+    int: later 0
+    int: calls 0
+
+fn: tick () int
+    Observed\calls := Observed\calls + 1
+    return: 5
+end: tick
+
+fn: pair (int: b; int: a) int
+    return: b * 10 + a
+end: pair
+
+Trial:
+    int_call:
+        int: k 17
+        Observed\seen := int(k)
+    int_call_operand:
+        int: k 17
+        Observed\seen := 1 + int(k)
+    int_call_uninitialized:
+        int: k
+        Observed\seen := int(k)
+    int_call_literal:
+        Observed\seen := 1 + int(17)
+    reached_declaration:
+        Observed\seen := 1 + (int: entry_value tick())
+        Observed\later := entry_value
+    embedded_declaration:
+        Observed\seen := 1 + (int: entry_value tick())
+    skipped_declaration:
+        Observed\seen := 1 || (int: entry_value tick())
+    literal_declaration:
+        Observed\seen := 1 + (int: entry_value 5)
+        Observed\later := entry_value
+    literal_unparenthesized:
+        Observed\seen := 1 + int: entry_value 5
+        Observed\later := entry_value
+    literal_direct:
+        Observed\seen := int(entry_value 5)
+        Observed\later := entry_value
+    shadowing:
+        int: entry_value 17
+        if: 1
+            Observed\seen := 1 + (int: entry_value tick())
+            Observed\calls := Observed\calls + entry_value
+        ---
+        Observed\later := entry_value
+    duplicate_later:
+        Observed\seen := 1 + (int: entry_value 5)
+        int: entry_value tick()
+        Observed\later := entry_value
+    duplicate_earlier:
+        int: entry_value 17
+        Observed\seen := 1 + (int: entry_value tick())
+        Observed\later := entry_value
+    repeated:
+        int: rounds 0
+        while: rounds < 2
+            Observed\seen := Observed\seen + (int: entry_value tick())
+            Observed\later := entry_value
+            rounds += 1
+        ---
+    declaration_actual:
+        Observed\seen := pair(int: b tick(); 5)

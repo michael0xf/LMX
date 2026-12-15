@@ -1,0 +1,30 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/uninit_reference_merge.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: calls 1
+end: Observed
+touch_case:
+    return: int
+    touch:
+        :=: (Observed \ calls) ((Observed \ calls) + 1)
+        return: 7
+    end: touch
+end: touch_case
+Source:
+    int: x 10
+end: Source
+Fill_case:
+    Fill: (@int p (@ (Source \ x)))
+end: Fill_case
+@:
+    Mixed
+    merge: ((@ p int) (int q touch_case\touch()))
+end: @
+int: before_type (typeof (Mixed [] 0))
+call: Mixed Fill
+int: seen (\ (Mixed \ p))
+int: after_type (typeof (Mixed [] 0))
+int: made (length Mixed)
+int: computed (Mixed \ q)
+int: ran (data \ calls)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2169

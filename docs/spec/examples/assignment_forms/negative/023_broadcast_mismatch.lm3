@@ -1,0 +1,7 @@
+BroadcastMismatch:
+    return: @
+    run:
+        throws: copy(@(slice\throws)) copy(@(`.:`\throws))
+        values :[2][2]int [1 2; 3 4]
+        values[:] .: [7 8 9]
+        return: values

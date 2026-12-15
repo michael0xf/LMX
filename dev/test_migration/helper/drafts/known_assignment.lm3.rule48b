@@ -1,0 +1,121 @@
+# := survives construction as an ordinary graph operator. Same stable int cells and working places.
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+# Перевод (правило 48): sub/fn DATA-кортежи — области; call: Data Code — call(Data; Code); наблюдатели корня сохранены.
+int: root 1
+root := 5
+root:=int: 7
+int: i 1
+@: p int @i
+@: CheckpointArea (
+    return: int
+    checkpoint(
+        return:
+    )
+)
+i := 5
+int: before_publish \p
+CheckpointArea\checkpoint()
+int: first \p
+i:=7
+CheckpointArea\checkpoint()
+int: second \p
+@: main_case (
+    @: Box (
+        int: value 1
+        @: Child (
+            int: item 2
+        )
+    )
+    @: CodeData (
+        int: x 1
+        int: y 2
+    )
+    @: Code (
+        data\x := data\x + 1
+        data\y := data\x * 2
+    )
+    @: Data (
+        int: y 30
+        int: x 10
+    )
+    int: changed 0
+    main:
+        Box\value := root + 2
+        Box\Child\item := 11
+        call(Data; Code)
+        changed := ChangeArea\change(Box)
+    end: main
+)
+main_case\main()
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: 3
+    )
+)
+@: LocalArea (
+    int: arg
+    return: int
+    local(
+        x := 7
+        int: x
+        arg := arg + 1
+        x := x + arg
+        x := x + TickArea\tick()
+        return: x
+    )
+)
+int: local_result LocalArea\local(4)
+int: calls TickArea\tick\data\calls
+@: BumpArea (
+    int: delta 2
+    int: count 0
+    bump(
+        count := count + delta
+    )
+)
+BumpArea\bump()
+BumpArea\bump(3)
+int: procedure_count BumpArea\bump\data\count
+@: ChangeArea (
+    @: target Box
+    return: int
+    change(
+        target\value := 17
+        return: target\value
+    )
+)
+int: data_x main_case\Data\x
+int: data_y main_case\Data\y
+int: model_x main_case\CodeData\x
+int: changed main_case\changed
+int: nested_value main_case\Box\Child\item
+int: box_value main_case\Box\value
+@: CleanArea (
+    int: x 1
+    return: int
+    clean_path(
+        data\x := 9
+        return: x * 10 + data\x
+    )
+)
+int: clean_snapshot CleanArea\clean_path()
+int: clean_published CleanArea\clean_path\data\x
+@: DirtyArea (
+    int: x 1
+    return: int
+    dirty_path(
+        x := 2
+        data\x := 9
+        return: x * 100 + data\x
+    )
+)
+int: dirty_snapshot DirtyArea\dirty_path()
+int: dirty_published DirtyArea\dirty_path\data\x
+int: n 0
+for: (n := 0; n < 3; n := n + 1)
+    root := root + 1
+finally:
+    root := root + 10

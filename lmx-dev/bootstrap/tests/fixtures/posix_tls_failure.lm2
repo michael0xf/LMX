@@ -1,0 +1,7 @@
+probe:
+    return: int
+    run:
+        c.lmx_fault_probe := 1U
+        if: c.lmx_fault_probe != 1U
+            return: 1
+        return: 0

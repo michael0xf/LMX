@@ -1,0 +1,200 @@
+include: "<string.h>"
+
+# One primary address -> name relation per arena. The key is the value
+# address stored in LMX storage, never the address or index of a storage slot.
+# Text interning below scans this same relation during graph preparation.
+# Native L2 bodies never call Names as implicit variable-access machinery.
+Names:
+    arena_address:
+        arena :@KernelArena
+        address :@
+        return: @KernelLmx
+        lookup:
+            if: arena = 0 || arena\root = 0 || address = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            row :@KernelLmx Tables\head_key\find(roots\names address)
+            if: row = 0
+                return: 0
+            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            return: (cast: (@KernelLmx) fields\value)
+    ---
+    arena_address_record:
+        arena :@KernelArena
+        address :@
+        record :@KernelLmx
+        return: int
+        bind:
+            if: arena = 0 || arena\root = 0 || address = 0 || record = 0
+                return: 1
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            row :@KernelLmx Tables\head_key\find(roots\names address)
+            if: row != 0
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                fields\value := record
+                return: 0
+            row := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelAssociationFields) / sizeof(@))
+            if: row = 0
+                return: 1
+            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            previous :@ (roots\names)@
+            fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
+            fields\value := record
+            fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
+            if: fields\key = 0 || fields\next = 0
+                return: 1
+            (roots\names)@ := row
+            return: 0
+    ---
+    arena_bytes_count:
+        arena :@KernelArena
+        bytes :@char
+        count :size_t
+        return: @KernelLmx
+        intern:
+            if: arena = 0 || arena\root = 0 || (bytes = 0 && count != 0U)
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+            while: row != 0
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                existing :@KernelLmx (cast: (@KernelLmx) fields\value)
+                if: existing != 0 && Records\value\type_of((cast: (@byte) existing)) = Types\arena_to_ref_lmx\characters(arena)
+                    if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
+                        return: existing
+                    ---
+                row := (cast: (@KernelLmx) (fields\next)@)
+            spelling :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) arena\root count)
+            if: spelling = 0
+                return: 0
+            if: count != 0U
+                Memory\destination_source_count\copy(spelling\storage bytes count)
+            # A spelling names itself in the same primary relation.
+            if: Names\arena_address_record\bind(arena spelling spelling) != 0
+                return: 0
+            return: spelling
+    ---
+    arena:
+        arena :@KernelArena
+        return: int
+        # Every child already owns its one address/name relation.
+        own_spellings:
+            return: arena = 0 || arena\root = 0
+    ---
+    arena_slot:
+        arena :@KernelArena
+        slot :@@
+        return: @KernelLmx
+        # Compatibility at the caller boundary only; no slot-keyed storage.
+        lookup:
+            if: slot = 0
+                return: 0
+            return: Names\arena_address\lookup(arena slot@)
+    ---
+    arena_structure_name_index:
+        arena :@KernelArena
+        @KernelLmx: structure name
+        index :size_t
+        return: @@
+        field:
+            if: arena = 0 || structure = 0 || name = 0
+                return: 0
+            slots :@@ (cast: (@@) structure\storage)
+            size_t: passed := 0U, i := 0U
+            while: i < length(structure)
+                if: Names\arena_address\lookup(arena slots[i]) = name
+                    if: passed = index
+                        return: @slots[i]
+                    passed += 1U
+                i += 1U
+            return: 0
+    ---
+    arena_structure_name_occurrence:
+        arena :@KernelArena
+        @KernelLmx: structure name
+        occurrence :size_t
+        return: @
+        # Address selection also supports dense primitive arrays. No temporary
+        # pointer slot is created for an inline element of [n]T.
+        address:
+            if: arena = 0 || structure = 0 || name = 0
+                return: 0
+            description :@KernelLmx Records\value\type_of((cast: (@byte) structure))
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+            dense :int (fields\family = Types\arena_to_ref_lmx\characters(arena))
+            width :size_t sizeof(@)
+            if: dense != 0
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                width := Types\item\bytes(element)
+            bytes :@byte (cast: (@byte) structure\storage)
+            slots :@@ (cast: (@@) structure\storage)
+            size_t: seen := 0U, i := 0U
+            while: i < length(structure)
+                value :@ (bytes + i * width)
+                if: dense = 0
+                    value := slots[i]
+                if: Names\arena_address\lookup(arena value) = name
+                    if: seen = occurrence
+                        return: value
+                    seen += 1U
+                i += 1U
+            return: 0
+    ---
+    arena_slot_bytes_count:
+        arena :@KernelArena
+        slot :@@
+        bytes :@char
+        count :size_t
+        return: int
+        bind:
+            if: slot = 0
+                return: 1
+            spelling :@KernelLmx Names\arena_bytes_count\intern(arena bytes count)
+            return: Names\arena_slot_record\bind(arena slot spelling)
+    ---
+    arena_slot_record:
+        arena :@KernelArena
+        slot :@@
+        record :@KernelLmx
+        return: int
+        bind:
+            if: slot = 0
+                return: 1
+            existing :@KernelLmx Names\arena_address\lookup(arena slot@)
+            if: existing != 0 && existing != record
+                return: 1
+            return: Names\arena_address_record\bind(arena slot@ record)
+        rename:
+            if: slot = 0
+                return: 1
+            return: Names\arena_address_record\bind(arena slot@ record)
+    ---
+    # A bare Structure address identifies a slot only for a unique direct
+    # occurrence in its parent. If two slots share it, callers must use the
+    # occurrence they already have. A detached branch has no reverse entry.
+    arena_structure:
+        arena :@KernelArena
+        structure :@KernelLmx
+        return: @@
+        find:
+            if: arena = 0 || arena\root = 0 || structure = 0
+                return: 0
+            kind :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+            if: Records\value\type_of((cast: (@byte) structure)) != kind
+                return: 0
+            owner :@KernelLmx parent(structure)
+            if: owner = 0 || Records\value\type_of((cast: (@byte) owner)) != kind
+                return: 0
+            @@: slots := (cast: (@@) owner\storage), result := 0
+            i :size_t 0U
+            while: i < length(owner)
+                if: slots[i] = structure
+                    if: result != 0
+                        return: 0
+                    result := @slots[i]
+                ---
+                i += 1U
+            if: result = 0 || Names\arena_slot\lookup(arena result) = 0
+                return: 0
+            return: result
+    ---

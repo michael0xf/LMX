@@ -1,0 +1,13 @@
+# S4_array_rhs_stays: p is not rebound by the first copy: the second copy reaches s again (5), not b
+# Form: p := b; p := c
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        [3]int: s [1 2 3]
+        [3]int: b [7 8 9]
+        [3]int: c [5 5 5]
+        @[]int: p @s
+        p := b
+        p := c
+        data\seen := s[0] + 37

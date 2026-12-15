@@ -1,0 +1,3 @@
+if: releasePending
+    code\channel\libcorrect\correct_reed_solomon_destroy(rs)
+    releasePending := 0

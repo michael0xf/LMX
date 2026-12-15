@@ -1,0 +1,2 @@
+measured :size_t document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
+atLeast16 :int (measured >= 16)

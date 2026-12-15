@@ -1,0 +1,31 @@
+[coder] Correct the fixture uninit_reference_visibility by the norm: a path write replaces the fragment (d4)
+
+The row was recorded in plan 29.3 as a kernel defect: typeof gives 1001025
+instead of 1001028. By the decision of Sol and Astra it is a defect of the
+fixture. The norm (P01, #uninit-record-control; #frame-and-graph-assignment;
+#get-type) requires that an explicit path write replaces the fragment at the
+structural place; the kernel is unchanged. The old expectation (early 1001028)
+asserted the state before a write that its reading never saw: early was a
+computed DATA declaration read after build().
+
+The fixture reads typeof(D[0]) in the executed body of build three times, each
+read written to a data place by its path: before the write (1001028, the uninit
+record), after a non-null reference is set (1001025, a ready int reference),
+and after a typed null (1001025); the target's value 7 is read before the
+null. The expectation was derived from the norm before the first run; the
+canonical text is the AFTER block the three routes print identically.
+
+Checks on the accepted set coder-c99x: the row passes in interp, native and
+forced; 21 neighbouring rows (every tests/graph fixture with typeof and the
+families uninit_reference*, checks_pointer_nulled*, deferred_reference_*,
+physical_reference_*, deferred_numeric_type_refused) answer as in the wide
+check. inputs.sha256: two lines, 1788 inputs.
+
+Records: a witness, plan 29.3 (d4) and 29.5 (the author's compact bundle: the
+four binaries marked -text in 73ba211e3; the control-byte decision), checklist,
+current. The docs check on this tree is red only by the control-byte rule in
+70 vendored sources of the author's new bundle: a separate slice.
+
+Decision of Sol: CODER-D3-D4-DESIGN-QUESTION-20261125-01-ASTRA-ANSWER.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

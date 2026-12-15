@@ -1,0 +1,60 @@
+{
+  "scope": "Limited source/package checks; not LMX parsing, compilation or execution",
+  "lmx_runtime_executed": false,
+  "combined_file": "LMX_Receivers.lmx",
+  "source_parts": 54,
+  "source_lines": 11123,
+  "requested_receivers": 216,
+  "canonical_variants": 228,
+  "uploaded_export_migrations": 212,
+  "catalog_status_counts": {
+    "BODY_WITH_BRIDGE": 216
+  },
+  "active_root_definitions": 650,
+  "disabled_catalog_skeletons": [],
+  "intentional_external_providers": [
+    "FxKernel"
+  ],
+  "provider_methods": [
+    "acceptsRequirement",
+    "arrayAdmit",
+    "arrayInfo",
+    "arrayRead",
+    "arrayWrite",
+    "attempt",
+    "attemptAccepted",
+    "callable",
+    "currentCall",
+    "enter",
+    "fieldNames",
+    "frameSlot",
+    "normalizeType",
+    "operandDepthContext",
+    "prepare",
+    "raise",
+    "releaseCall",
+    "renameFields",
+    "signature",
+    "signatureData"
+  ],
+  "prepared_assertions": 226,
+  "checks": [
+    "literal and bracket balance",
+    "four-space indentation",
+    "indentation-defined block boundaries",
+    "qualified root coverage",
+    "single-file assembly equality",
+    "complete unique callable/operand catalog coverage and canonical word/symbol names",
+    "no active obsolete receiver",
+    "two current assignment examples",
+    "ordinary DATA and explicit unary/binary registration; no fictitious generic input or old priority marker",
+    "exact documented provider dependencies"
+  ],
+  "limitations": [
+    "does not implement full LMX grammar or name lookup",
+    "does not prove type admission, parent links or execution",
+    "does not execute generated body text",
+    "does not verify allocator/lifetime or native ABI"
+  ],
+  "errors": []
+}

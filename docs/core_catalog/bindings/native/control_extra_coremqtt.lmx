@@ -1,0 +1,1809 @@
+C99Native_control_extra_coremqtt:
+    component :[]char "control_extra:coremqtt"
+    Types:
+        lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec:
+            source :[]char "const MQTTConnectInfo_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTConnectionProperties_t_3b69f39fed:
+            source :[]char "const MQTTConnectionProperties_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b:
+            source :[]char "const MQTTContext_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de:
+            source :[]char "const MQTTFixedBuffer_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311:
+            source :[]char "const MQTTPacketInfo_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453:
+            source :[]char "const MQTTPropBuilder_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065:
+            source :[]char "const MQTTPublishInfo_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7:
+            source :[]char "const MQTTSubscribeInfo_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9:
+            source :[]char "const MQTTSuccessFailReasonCode_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTUserProperty_t_5cfa93a117:
+            source :[]char "const MQTTUserProperty_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_MQTTVec_t_7589f3f9c8:
+            source :[]char "const MQTTVec_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_TransportInterface_t_4b3cd073b9:
+            source :[]char "const TransportInterface_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_char_00f7e47ae5:
+            source :[]char "const char * *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_char_15bedc8856:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_char_df3689f1f0:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_control_extra_coremqtt_readonly_size_t_26f77bcf2a:
+            source :[]char "const size_t"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_size_t_e460cdf448:
+            source :[]char "const size_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_control_extra_coremqtt_readonly_void_0a8e576b33:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_9590823e0c0b715a:
+            symbol :[]char "MQTTPropAdd_AuthData"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_AuthData ( MQTTPropBuilder_t * pPropertyBuilder , const char * authData , size_t authDataLength , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2275
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_15bedc8856"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_d36690a449e2d66d:
+            symbol :[]char "MQTTPropAdd_AuthMethod"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_AuthMethod ( MQTTPropBuilder_t * pPropertyBuilder , const char * authMethod , size_t authMethodLength , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2251
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_15bedc8856"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_2a3ca48202837f0b:
+            symbol :[]char "MQTTPropAdd_ContentType"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_ContentType ( MQTTPropBuilder_t * pPropertyBuilder , const char * contentType , size_t contentTypeLength , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2434
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_15bedc8856"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_d743d891e5e74115:
+            symbol :[]char "MQTTPropAdd_CorrelationData"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_CorrelationData ( MQTTPropBuilder_t * pPropertyBuilder , const void * pCorrelationData , size_t correlationLength , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2410
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_void_0a8e576b33"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_8ff26d4df14604b6:
+            symbol :[]char "MQTTPropAdd_MaxPacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_MaxPacketSize ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t maxPacketSize , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2162
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_2c930bdfdfc96837:
+            symbol :[]char "MQTTPropAdd_MessageExpiry"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_MessageExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t messageExpiry , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2320
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_b7dfa846bf6e3535:
+            symbol :[]char "MQTTPropAdd_PayloadFormat"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_PayloadFormat ( MQTTPropBuilder_t * pPropertyBuilder , bool payloadFormat , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2298
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_a6358408d2ebaee5:
+            symbol :[]char "MQTTPropAdd_ReasonString"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_ReasonString ( MQTTPropBuilder_t * pPropertyBuilder , const char * pReasonString , size_t reasonStringLength , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2458
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_15bedc8856"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_2f2fc5cf39ceddfb:
+            symbol :[]char "MQTTPropAdd_ReceiveMax"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_ReceiveMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t receiveMax , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2140
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_b537bf9daa59358a:
+            symbol :[]char "MQTTPropAdd_RequestProbInfo"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_RequestProbInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestProblemInfo , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2228
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_0e6d8357c5b44597:
+            symbol :[]char "MQTTPropAdd_RequestRespInfo"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_RequestRespInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestResponseInfo , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2206
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_62aad1d266c3c4bf:
+            symbol :[]char "MQTTPropAdd_ResponseTopic"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_ResponseTopic ( MQTTPropBuilder_t * pPropertyBuilder , const char * responseTopic , size_t responseTopicLength , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2387
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_15bedc8856"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_020adaadf5d8cbec:
+            symbol :[]char "MQTTPropAdd_SessionExpiry"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_SessionExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t sessionExpiry , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2117
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_f2eeb239943134d3:
+            symbol :[]char "MQTTPropAdd_SubscriptionId"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_SubscriptionId ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t subscriptionId , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2074
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_ad3351b550a5c591:
+            symbol :[]char "MQTTPropAdd_TopicAlias"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_TopicAlias ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAlias , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2364
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_c776ab01a844035e:
+            symbol :[]char "MQTTPropAdd_TopicAliasMax"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_TopicAliasMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAliasMax , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2184
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_30ec8b5e42c644d0:
+            symbol :[]char "MQTTPropAdd_UserProp"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_UserProp ( MQTTPropBuilder_t * pPropertyBuilder , const MQTTUserProperty_t * userProperty , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2096
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTUserProperty_t_5cfa93a117"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_5d34096de6257af0:
+            symbol :[]char "MQTTPropAdd_WillDelayInterval"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropAdd_WillDelayInterval ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t willDelayInterval , const uint8_t * pOptionalMqttPacketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2342
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_4df13b8cc858d3dd:
+            symbol :[]char "MQTTPropGet_AssignedClientId"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_AssignedClientId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pClientId , size_t * pClientIdLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2722
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_f5d4a3ead5ec06ac:
+            symbol :[]char "MQTTPropGet_AuthData"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_AuthData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthData , size_t * pAuthDataLen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2892
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_66dfc5b4549f9771:
+            symbol :[]char "MQTTPropGet_AuthMethod"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_AuthMethod ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthMethod , size_t * pAuthMethodLen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2874
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_1bce9e276fbf2c61:
+            symbol :[]char "MQTTPropGet_ContentType"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_ContentType ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pContentType , size_t * pContentTypeLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3015
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_994fcabe5bca3fc0:
+            symbol :[]char "MQTTPropGet_CorrelationData"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_CorrelationData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pCorrelationData , size_t * pCorrelationDataLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2976
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_313dd111494ea9cf:
+            symbol :[]char "MQTTPropGet_MaxPacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_MaxPacketSize ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMaxPacketSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2705
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_afeb82016f0cac8d:
+            symbol :[]char "MQTTPropGet_MaxQos"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_MaxQos ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pMaxQos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2673
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_6c4768da95a75b52:
+            symbol :[]char "MQTTPropGet_MessageExpiryInterval"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_MessageExpiryInterval ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMessageExpiry )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2925
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_8b36683648f32e7d:
+            symbol :[]char "MQTTPropGet_PayloadFormatIndicator"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_PayloadFormatIndicator ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pPayloadFormat )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2909
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_af2ceab6c9c14cd1:
+            symbol :[]char "MQTTPropGet_ReasonString"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_ReasonString ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pReasonString , size_t * pReasonStringLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2756
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_ceb36551d122890d:
+            symbol :[]char "MQTTPropGet_ReceiveMax"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_ReceiveMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pReceiveMax )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2657
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_7085adc8c382cab7:
+            symbol :[]char "MQTTPropGet_ResponseInfo"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_ResponseInfo ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseInfo , size_t * pResponseInfoLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2838
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_718501402e74148a:
+            symbol :[]char "MQTTPropGet_ResponseTopic"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_ResponseTopic ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseTopic , size_t * pResponseTopicLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2958
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_4df11d3c4cb3970e:
+            symbol :[]char "MQTTPropGet_RetainAvailable"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_RetainAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pRetainAvailable )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2689
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_de796e6810948947:
+            symbol :[]char "MQTTPropGet_ServerKeepAlive"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_ServerKeepAlive ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pServerKeepAlive )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2821
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_fa824fe3a138a975:
+            symbol :[]char "MQTTPropGet_ServerRef"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_ServerRef ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pServerRef , size_t * pServerRefLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2856
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_char_00f7e47ae5"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_37af41d7ad40d16b:
+            symbol :[]char "MQTTPropGet_SessionExpiry"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_SessionExpiry ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSessionExpiry )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2641
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_223da0a4e30d4087:
+            symbol :[]char "MQTTPropGet_SharedSubAvailable"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_SharedSubAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSharedSubAvailable )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2805
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_aa57318c129bd9f3:
+            symbol :[]char "MQTTPropGet_SubsIdAvailable"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_SubsIdAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSubsIdAvailable )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2789
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_c647db9401085c99:
+            symbol :[]char "MQTTPropGet_SubscriptionId"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_SubscriptionId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSubscriptionId )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2993
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_51b14ea12f0a4d41:
+            symbol :[]char "MQTTPropGet_TopicAlias"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_TopicAlias ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAlias )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2941
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_50ab2678c1a342fa:
+            symbol :[]char "MQTTPropGet_TopicAliasMax"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_TopicAliasMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAliasMax )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2739
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_49382cee898c331d:
+            symbol :[]char "MQTTPropGet_UserProp"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_UserProp ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , MQTTUserProperty_t * pUserProperty )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2625
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_7bce458e30f97dc3:
+            symbol :[]char "MQTTPropGet_WildcardId"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropGet_WildcardId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pWildcardAvailable )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2773
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_496dc9102fa575a2:
+            symbol :[]char "MQTTPropertyBuilder_Init"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTTPropertyBuilder_Init ( MQTTPropBuilder_t * pPropertyBuilder , uint8_t * buffer , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1997
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_7c8d14d19559ee84:
+            symbol :[]char "MQTT_CalculateStateAck"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "MQTTPublishState_t MQTT_CalculateStateAck ( MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTQoS_t qos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTPublishState_t"
+            line :size_t 162
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_a4fb5bb74c01c85d:
+            symbol :[]char "MQTT_CalculateStatePublish"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "MQTTPublishState_t MQTT_CalculateStatePublish ( MQTTStateOperation_t opType , MQTTQoS_t qos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTPublishState_t"
+            line :size_t 100
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_199a2d89cd1ea87e:
+            symbol :[]char "MQTT_CancelCallback"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_CancelCallback ( const MQTTContext_t * pContext , uint16_t packetId )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1077
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_df2fdfdc9ff9f04e:
+            symbol :[]char "MQTT_CheckConnectStatus"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_CheckConnectStatus ( const MQTTContext_t * pContext )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 736
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_9c0abddd63d2f0e4:
+            symbol :[]char "MQTT_Connect"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_Connect ( MQTTContext_t * pContext , const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , uint32_t timeoutMs , bool * pSessionPresent , MQTTPropBuilder_t * pPropertyBuilder , const MQTTPropBuilder_t * pWillPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 898
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_9364256606c4f124:
+            symbol :[]char "MQTT_DeserializeAck"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_DeserializeAck ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTReasonCodeInfo_t * pReasonCode , MQTTPropBuilder_t * pPropBuffer , const MQTTConnectionProperties_t * pConnectProperties )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1838
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTConnectionProperties_t_3b69f39fed"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_c2e44f110d6ae810:
+            symbol :[]char "MQTT_DeserializeConnAck"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_DeserializeConnAck ( const MQTTPacketInfo_t * pIncomingPacket , bool * pSessionPresent , MQTTPropBuilder_t * pPropBuffer , MQTTConnectionProperties_t * pConnectProperties )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1858
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_bd30f87c1b39ba8a:
+            symbol :[]char "MQTT_DeserializeDisconnect"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_DeserializeDisconnect ( const MQTTPacketInfo_t * pPacket , uint32_t maxPacketSize , MQTTReasonCodeInfo_t * pDisconnectInfo , MQTTPropBuilder_t * pPropBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3209
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_69ffa011f7f90bc5:
+            symbol :[]char "MQTT_DeserializePublish"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_DeserializePublish ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTPublishInfo_t * pPublishInfo , MQTTPropBuilder_t * propBuffer , uint32_t maxPacketSize , uint16_t topicAliasMax )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1786
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_8afa7f80f26697ca:
+            symbol :[]char "MQTT_Disconnect"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_Disconnect ( MQTTContext_t * pContext , const MQTTPropBuilder_t * pPropertyBuilder , const MQTTSuccessFailReasonCode_t * pReasonCode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1223
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_9a52b004f97be573:
+            symbol :[]char "MQTT_GetAckPacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetAckPacketSize ( uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , size_t ackPropertyLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3148
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_268ae07e5f160dd7:
+            symbol :[]char "MQTT_GetBytesInMQTTVec"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_GetBytesInMQTTVec ( const MQTTVec_t * pVec , size_t * pOutput )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1651
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTVec_t_7589f3f9c8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_1c723857b704eeea:
+            symbol :[]char "MQTT_GetConnectPacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetConnectPacketSize ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 861
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_1c3e6a9551739f29:
+            symbol :[]char "MQTT_GetDisconnectPacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetDisconnectPacketSize ( const MQTTPropBuilder_t * pDisconnectProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , const MQTTSuccessFailReasonCode_t * pReasonCode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1580
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_507192d317d912c5:
+            symbol :[]char "MQTT_GetIncomingPacketTypeAndLength"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetIncomingPacketTypeAndLength ( TransportRecv_t readFunc , NetworkContext_t * pNetworkContext , MQTTPacketInfo_t * pIncomingPacket )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1925
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_b1fbea9814f0582d:
+            symbol :[]char "MQTT_GetNextPropertyType"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetNextPropertyType ( const MQTTPropBuilder_t * pPropertyBuilder , const size_t * currentIndex , uint8_t * property )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2541
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_size_t_e460cdf448"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_587391547ed397fb:
+            symbol :[]char "MQTT_GetPacketId"
+            header :[]char "core_mqtt.h"
+            signature :[]char "uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint16_t"
+            line :size_t 1380
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_7f8485c0a53372a9:
+            symbol :[]char "MQTT_GetPacketTypeString"
+            header :[]char "core_mqtt.h"
+            signature :[]char "const char * MQTT_GetPacketTypeString ( uint8_t packetType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 1691
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_df3689f1f0"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_f145150c079a04d4:
+            symbol :[]char "MQTT_GetPingreqPacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetPingreqPacketSize ( uint32_t * pPacketSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1673
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_61316868c9086e7e:
+            symbol :[]char "MQTT_GetPublishPacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetPublishPacketSize ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1300
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_3871823bbc064420:
+            symbol :[]char "MQTT_GetSubAckStatusCodes"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_GetSubAckStatusCodes ( const MQTTPacketInfo_t * pSubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1545
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_9a79bd3e8d2cd692:
+            symbol :[]char "MQTT_GetSubscribePacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetSubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1007
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_f53d371c4c9ebf5d:
+            symbol :[]char "MQTT_GetUnsubAckStatusCodes"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_GetUnsubAckStatusCodes ( const MQTTPacketInfo_t * pUnsubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1621
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_a7215df37926e9d2:
+            symbol :[]char "MQTT_GetUnsubscribePacketSize"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_GetUnsubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1147
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_9490d2c3e51fdb36:
+            symbol :[]char "MQTT_Init"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_Init ( MQTTContext_t * pContext , const TransportInterface_t * pTransportInterface , MQTTGetCurrentTimeFunc_t getTimeFunction , MQTTEventCallback_t userCallback , const MQTTFixedBuffer_t * pNetworkBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 533
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_TransportInterface_t_4b3cd073b9"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_113d7732d9142bd0:
+            symbol :[]char "MQTT_InitConnect"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_InitConnect ( MQTTConnectionProperties_t * pConnectProperties )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1982
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_415dc71e34f909ca:
+            symbol :[]char "MQTT_InitRetransmits"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_InitRetransmits ( MQTTContext_t * pContext , MQTTStorePacketForRetransmit storeFunction , MQTTRetrievePacketForRetransmit retrieveFunction , MQTTClearPacketForRetransmit clearFunction )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 719
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_0121c0739081b371:
+            symbol :[]char "MQTT_InitStatefulQoS"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_InitStatefulQoS ( MQTTContext_t * pContext , MQTTPubAckInfo_t * pOutgoingPublishRecords , size_t outgoingPublishCount , MQTTPubAckInfo_t * pIncomingPublishRecords , size_t incomingPublishCount , uint8_t * pAckPropsBuf , size_t ackPropsBufLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 620
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_629031c47f1f59fa:
+            symbol :[]char "MQTT_MatchTopic"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_MatchTopic ( const char * pTopicName , const size_t topicNameLength , const char * pTopicFilter , const size_t topicFilterLength , bool * pIsMatch )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1431
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_15bedc8856"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_size_t_26f77bcf2a"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_a331a14a130a92ab:
+            symbol :[]char "MQTT_Ping"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_Ping ( MQTTContext_t * pContext )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1095
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_c7d4d4533a225913:
+            symbol :[]char "MQTT_ProcessIncomingPacketTypeAndLength"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ProcessIncomingPacketTypeAndLength ( const uint8_t * pBuffer , const size_t * pIndex , MQTTPacketInfo_t * pIncomingPacket )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1949
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_size_t_e460cdf448"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_1a5922107cc84476:
+            symbol :[]char "MQTT_ProcessLoop"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1294
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_e77f66c41ce981fa:
+            symbol :[]char "MQTT_Publish"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t * pPublishInfo , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1053
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_c7ab69fbaf6e928b:
+            symbol :[]char "MQTT_PublishToResend"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "uint16_t MQTT_PublishToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint16_t"
+            line :size_t 284
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_33f9218425ddcd0c:
+            symbol :[]char "MQTT_PubrelToResend"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "uint16_t MQTT_PubrelToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor , MQTTPublishState_t * pState )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint16_t"
+            line :size_t 212
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_0d2932f6e9ac996c:
+            symbol :[]char "MQTT_ReceiveLoop"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_ReceiveLoop ( MQTTContext_t * pContext )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1369
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_e79566c946346920:
+            symbol :[]char "MQTT_RemoveStateRecord"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "MQTTStatus_t MQTT_RemoveStateRecord ( const MQTTContext_t * pMqttContext , uint16_t packetId )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 143
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_25cd881128422a01:
+            symbol :[]char "MQTT_ReserveState"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "MQTTStatus_t MQTT_ReserveState ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTQoS_t qos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 81
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_444d9d9c84ecc699:
+            symbol :[]char "MQTT_SerializeAck"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializeAck ( const MQTTFixedBuffer_t * pFixedBuffer , uint8_t packetType , uint16_t packetId , const MQTTPropBuilder_t * pAckProperties , const MQTTSuccessFailReasonCode_t * pReasonCode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1535
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_a2636d6222da806e:
+            symbol :[]char "MQTT_SerializeConnect"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializeConnect ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 932
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item3 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_9ee650ab19994f55:
+            symbol :[]char "MQTT_SerializeDisconnect"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializeDisconnect ( const MQTTPropBuilder_t * pDisconnectProperties , const MQTTSuccessFailReasonCode_t * pReasonCode , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1642
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_27b90dde8054491a:
+            symbol :[]char "MQTT_SerializeMQTTVec"
+            header :[]char "core_mqtt.h"
+            signature :[]char "void MQTT_SerializeMQTTVec ( uint8_t * pAllocatedMem , const MQTTVec_t * pVec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1665
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTVec_t_7589f3f9c8"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_0689370d10704bef:
+            symbol :[]char "MQTT_SerializePingreq"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializePingreq ( const MQTTFixedBuffer_t * pFixedBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1715
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_6aa76bec08a441b6:
+            symbol :[]char "MQTT_SerializePublish"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializePublish ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1375
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_ea8ea10bc5c8b4b6:
+            symbol :[]char "MQTT_SerializePublishHeader"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializePublishHeader ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer , size_t * pHeaderSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1480
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_938530d19bceb4f7:
+            symbol :[]char "MQTT_SerializePublishHeaderWithoutTopic"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializePublishHeaderWithoutTopic ( const MQTTPublishInfo_t * pPublishInfo , uint32_t remainingLength , uint8_t * pBuffer , size_t * headerSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1396
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_265485ba9a9cc30f:
+            symbol :[]char "MQTT_SerializeSubscribe"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializeSubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1082
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_c4646e035c9f179a:
+            symbol :[]char "MQTT_SerializeUnsubscribe"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SerializeUnsubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1232
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+                item2 :[]char "lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_4d65f54fae9159ac:
+            symbol :[]char "MQTT_SkipNextProperty"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_SkipNextProperty ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2611
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_bda955c889a987e4:
+            symbol :[]char "MQTT_State_strerror"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "const char * MQTT_State_strerror ( MQTTPublishState_t state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 301
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_df3689f1f0"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_e18f22aa6bc5b44f:
+            symbol :[]char "MQTT_Status_strerror"
+            header :[]char "core_mqtt.h"
+            signature :[]char "const char * MQTT_Status_strerror ( MQTTStatus_t status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 1634
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_char_df3689f1f0"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_03699fb2de384032:
+            symbol :[]char "MQTT_Subscribe"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_Subscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 974
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_24bb9501aa341744:
+            symbol :[]char "MQTT_Unsubscribe"
+            header :[]char "core_mqtt.h"
+            signature :[]char "MQTTStatus_t MQTT_Unsubscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1169
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7"
+                item1 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_bcd4ef9be2a65be0:
+            symbol :[]char "MQTT_UpdateDuplicatePublishFlag"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_UpdateDuplicatePublishFlag ( uint8_t * pHeader , bool set )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 1964
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_636a1cb2ae4111e0:
+            symbol :[]char "MQTT_UpdateStateAck"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "MQTTStatus_t MQTT_UpdateStateAck ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTPublishState_t * pNewState )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 187
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_1e182755fee5f5cd:
+            symbol :[]char "MQTT_UpdateStatePublish"
+            header :[]char "core_mqtt_state.h"
+            signature :[]char "MQTTStatus_t MQTT_UpdateStatePublish ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTStateOperation_t opType , MQTTQoS_t qos , MQTTPublishState_t * pNewState )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_state.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 122
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_STATE_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_538191ebd0e4a50f:
+            symbol :[]char "MQTT_ValidateConnectProperties"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidateConnectProperties ( const MQTTPropBuilder_t * pPropertyBuilder , bool * isRequestProblemInfoSet , uint32_t * pPacketMaxSizeValue )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2028
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_9c32cba12688eeba:
+            symbol :[]char "MQTT_ValidateDisconnectProperties"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidateDisconnectProperties ( uint32_t connectSessionExpiry , const MQTTPropBuilder_t * pPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3167
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_d0381a9f9e922e05:
+            symbol :[]char "MQTT_ValidatePublishAckProperties"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidatePublishAckProperties ( const MQTTPropBuilder_t * pPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3095
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_b41a2e035354b90f:
+            symbol :[]char "MQTT_ValidatePublishParams"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidatePublishParams ( const MQTTPublishInfo_t * pPublishInfo , uint8_t retainAvailable , uint8_t maxQos , uint16_t topicAlias , uint32_t maxPacketSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3079
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_3be22df7f6a27719:
+            symbol :[]char "MQTT_ValidatePublishProperties"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidatePublishProperties ( uint16_t serverTopicAliasMax , const MQTTPropBuilder_t * propBuilder , uint16_t * topicAlias )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3036
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_b0dfb4fc79c2b83c:
+            symbol :[]char "MQTT_ValidateSubscribeProperties"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidateSubscribeProperties ( bool isSubscriptionIdAvailable , const MQTTPropBuilder_t * propBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2477
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_3e23495357a397c9:
+            symbol :[]char "MQTT_ValidateUnsubscribeProperties"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidateUnsubscribeProperties ( const MQTTPropBuilder_t * pPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 3107
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_de7bafee284594c3:
+            symbol :[]char "MQTT_ValidateWillProperties"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t MQTT_ValidateWillProperties ( const MQTTPropBuilder_t * pPropertyBuilder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2011
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"
+        capi_67837a5665a0b094:
+            symbol :[]char "updateContextWithConnectProps"
+            header :[]char "core_mqtt_serializer.h"
+            signature :[]char "MQTTStatus_t updateContextWithConnectProps ( const MQTTPropBuilder_t * pPropBuilder , MQTTConnectionProperties_t * pConnectProperties )"
+            source :[]char "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt_serializer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "MQTTStatus_t"
+            line :size_t 2517
+            Aliases:
+                item0 :[]char "lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453"
+            Conditions:
+                item0 :[]char "ifndef CORE_MQTT_SERIALIZER_H"
+            Targets:
+                item0 :[]char "LMX::coremqtt"

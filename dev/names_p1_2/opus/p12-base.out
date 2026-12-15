@@ -1,0 +1,43 @@
+r01   len_int(Sizes\sizes)               | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+r02   len_char(K\k)                      | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+r03   len_char("a+b")                    | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+r04   first(Fixed\a)                     | seen 0; calls 0; run 4; exit 0/1             | want: 1                    | graph: run answered 4
+r05   fixed(Fixed\a)                     | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+r06   len_char(Sizes\sizes)              | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+r07   len_int(K\k)                       | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+r08   len_int("a+b")                     | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+r09   fixed(Sizes\sizes)                 | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+r10   len_int(Fixed\a)                   | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+rA    fixed(Two\two)                     | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rB    fixed(Pair\p)                      | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rC1a  pick(Sizes\sizes)                  | seen 0; calls 0; run 4; exit 0/1             | want: 1                    | graph: run answered 4
+rC1b  pick(K\k)                          | seen 0; calls 0; run 4; exit 0/1             | want: 2                    | graph: run answered 4
+rC1c  pick("a+b")                        | seen 0; calls 0; run 4; exit 0/1             | want: 2                    | graph: run answered 4
+rC2a  by(Sizes\sizes)                    | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+rC2b  by(Two\two)                        | seen 0; calls 0; run 4; exit 0/1             | want: 2                    | graph: run answered 4
+rC2c  by(Four\four)                      | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rD1   same_type(Fixed\a; Sizes\sizes)    | seen 0; calls 0; run 5; exit 0/1             | want: 0                    | graph: run answered 5
+rD2   same_type(Fixed\a; Fixed\a)        | seen 0; calls 0; run 5; exit 0/1             | want: 1                    | graph: run answered 5
+rF    len_int(a := Sizes\sizes)          | seen 0; calls 0; run 5; exit 0/1             | want: 3                    | graph: run answered 5
+rG    req(Sizes\sizes)                   | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+rH1   len_int(E\e)                       | seen 0; calls 0; run 4; exit 0/1             | want: 0                    | graph: run answered 4
+rH2   fixed(E\e)                         | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rI1   len_int(M\m)                       | seen 0; calls 0; run 4; exit 0/1             | want: 6                    | graph: run answered 4
+rI2   first(M\m)                         | seen 0; calls 0; run 4; exit 0/1             | want: 1                    | graph: run answered 4
+rJ1   same_type(M\m; M\m)                | seen 0; calls 0; run 5; exit 0/1             | want: 1                    | graph: run answered 5
+rJ2   same_type(M\m; Sizes\sizes)        | seen 0; calls 0; run 5; exit 0/1             | want: 0                    | graph: run answered 5
+rK    mat(Six\six)                       | seen 0; calls 0; run 4; exit 0/1             | want: refused 4; calls 0   | graph: run answered 4
+rL1   six(M\m)                           | seen 0; calls 0; run 4; exit 0/1             | want: 6                    | graph: run answered 4
+rL2   six_type(M\m)                      | seen 0; calls 0; run 4; exit 0/1             | want: 1                    | graph: run answered 4
+rM    fixed(M\m)                         | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rN    rows4(T3\t)                        | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rO1   w3(M\m)                            | seen 0; calls 0; run 4; exit 0/1             | want: 6                    | graph: run answered 4
+rO2   w3(Q\q)                            | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rP1   d2(W6\w)                           | seen 0; calls 0; run 4; exit 0/1             | want: 6                    | graph: run answered 4
+rP2   d2(W9\w)                           | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rQ    f_ptr(@Sizes\sizes)                | seen 0; calls 0; run 4; exit 0/1             | want: measure              | graph: run answered 4
+rR1   d()                                | seen 2; calls 0; exit 0/0                    | want: 2                    | 
+rR2   d(Sizes\sizes)                     | seen 0; calls 0; run 4; exit 0/1             | want: 3                    | graph: run answered 4
+rS1   len_int(5)                         | seen 0; calls 0; run 5; exit 0/1             | want: refused 4            | graph: run answered 5
+rS2   len_int(Sizes)                     | seen 0; calls 0; run 4; exit 0/1             | want: refused 4            | graph: run answered 4
+rQc   f_cptr(@K\k)                       | seen 0; calls 0; run 4; exit 0/1             | want: measure              | graph: run answered 4

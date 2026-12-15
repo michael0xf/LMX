@@ -1,0 +1,2 @@
+measured :uint64_t seq\klib\kbi_popcount64(y)
+atLeast16 :int (measured >= 16)

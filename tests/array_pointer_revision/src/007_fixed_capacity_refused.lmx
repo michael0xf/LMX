@@ -1,0 +1,5 @@
+FixedCapacityRefused:
+    return: size_t
+    run:
+        fixed :[3]int [1 2 3]
+        return: sys.capacity(fixed)

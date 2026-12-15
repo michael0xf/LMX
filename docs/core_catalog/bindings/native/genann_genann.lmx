@@ -1,0 +1,251 @@
+C99Native_genann_genann:
+    component :[]char "genann:genann"
+    Types:
+        lmx_genann_genann_double_const_59f2c3b79a:
+            source :[]char "double const *"
+            role :[]char "parameter"
+        lmx_genann_genann_double_const_5b890aac68:
+            source :[]char "double const *"
+            role :[]char "result"
+        lmx_genann_genann_genann_const_bf7652e51e:
+            source :[]char "genann const *"
+            role :[]char "parameter"
+        lmx_genann_genann_readonly_genann_5be5289624:
+            source :[]char "const genann *"
+            role :[]char "parameter"
+    Entries:
+        capi_44616543c9845426:
+            symbol :[]char "genann_act_linear"
+            header :[]char "genann.h"
+            signature :[]char "double genann_act_linear ( const genann * ann , double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 101
+            Aliases:
+                item0 :[]char "lmx_genann_genann_readonly_genann_5be5289624"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_2d8e8e01ac4b3902:
+            symbol :[]char "genann_act_relu"
+            header :[]char "genann.h"
+            signature :[]char "double genann_act_relu ( const genann * ann , double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 103
+            Aliases:
+                item0 :[]char "lmx_genann_genann_readonly_genann_5be5289624"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_4d937a0997541b3b:
+            symbol :[]char "genann_act_sigmoid"
+            header :[]char "genann.h"
+            signature :[]char "double genann_act_sigmoid ( const genann * ann , double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 98
+            Aliases:
+                item0 :[]char "lmx_genann_genann_readonly_genann_5be5289624"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_bb1da0ca84abfe93:
+            symbol :[]char "genann_act_sigmoid_cached"
+            header :[]char "genann.h"
+            signature :[]char "double genann_act_sigmoid_cached ( const genann * ann , double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 99
+            Aliases:
+                item0 :[]char "lmx_genann_genann_readonly_genann_5be5289624"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_6160f40b0554ee01:
+            symbol :[]char "genann_act_tanh"
+            header :[]char "genann.h"
+            signature :[]char "double genann_act_tanh ( const genann * ann , double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 102
+            Aliases:
+                item0 :[]char "lmx_genann_genann_readonly_genann_5be5289624"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_e22b8ec1b9ecb5b1:
+            symbol :[]char "genann_act_threshold"
+            header :[]char "genann.h"
+            signature :[]char "double genann_act_threshold ( const genann * ann , double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 100
+            Aliases:
+                item0 :[]char "lmx_genann_genann_readonly_genann_5be5289624"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_2abeb2ab6b304ac7:
+            symbol :[]char "genann_copy"
+            header :[]char "genann.h"
+            signature :[]char "genann * genann_copy ( genann const * ann )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "genann *"
+            line :size_t 83
+            Aliases:
+                item0 :[]char "lmx_genann_genann_genann_const_bf7652e51e"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_beec36282fb8680b:
+            symbol :[]char "genann_free"
+            header :[]char "genann.h"
+            signature :[]char "void genann_free ( genann * ann )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 86
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_43af6dcbdac5233e:
+            symbol :[]char "genann_init"
+            header :[]char "genann.h"
+            signature :[]char "genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "genann *"
+            line :size_t 74
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_8a2901250e3e59f5:
+            symbol :[]char "genann_init_sigmoid_lookup"
+            header :[]char "genann.h"
+            signature :[]char "void genann_init_sigmoid_lookup ( const genann * ann )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 97
+            Aliases:
+                item0 :[]char "lmx_genann_genann_readonly_genann_5be5289624"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_2b9e20c496f495a8:
+            symbol :[]char "genann_randomize"
+            header :[]char "genann.h"
+            signature :[]char "void genann_randomize ( genann * ann )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 80
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_1065de2c0e707572:
+            symbol :[]char "genann_read"
+            header :[]char "genann.h"
+            signature :[]char "genann * genann_read ( FILE * in )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "genann *"
+            line :size_t 77
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_572c79736224574c:
+            symbol :[]char "genann_run"
+            header :[]char "genann.h"
+            signature :[]char "double const * genann_run ( genann const * ann , double const * inputs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double const *"
+            line :size_t 89
+            Aliases:
+                item0 :[]char "lmx_genann_genann_genann_const_bf7652e51e"
+                item1 :[]char "lmx_genann_genann_double_const_59f2c3b79a"
+                item2 :[]char "lmx_genann_genann_double_const_5b890aac68"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_eccad1895adfca02:
+            symbol :[]char "genann_train"
+            header :[]char "genann.h"
+            signature :[]char "void genann_train ( genann const * ann , double const * inputs , double const * desired_outputs , double learning_rate )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 92
+            Aliases:
+                item0 :[]char "lmx_genann_genann_genann_const_bf7652e51e"
+                item1 :[]char "lmx_genann_genann_double_const_59f2c3b79a"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"
+        capi_00abdf2bd40c96b0:
+            symbol :[]char "genann_write"
+            header :[]char "genann.h"
+            signature :[]char "void genann_write ( genann const * ann , FILE * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/genann/genann.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 95
+            Aliases:
+                item0 :[]char "lmx_genann_genann_genann_const_bf7652e51e"
+            Conditions:
+                item0 :[]char "ifndef GENANN_H"
+            Targets:
+                item0 :[]char "LMX::genann"

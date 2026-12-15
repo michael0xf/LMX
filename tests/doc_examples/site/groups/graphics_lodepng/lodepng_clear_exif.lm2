@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\lodepng\lodepng_clear_exif(info)
+    settingsChanged := 0

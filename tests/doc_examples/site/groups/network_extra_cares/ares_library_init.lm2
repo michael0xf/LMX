@@ -1,0 +1,1 @@
+int: observed := net\dns\cares\ares_library_init(flags), matches := observed = expected

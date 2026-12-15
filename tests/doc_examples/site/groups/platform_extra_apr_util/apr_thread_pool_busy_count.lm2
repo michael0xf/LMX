@@ -1,0 +1,5 @@
+ReadThreadPoolBusyCount:
+    me :@os\thread\apr_util\apr_thread_pool_t
+    return: os\thread\apr_util\apr_size_t
+    run:
+        return: os\thread\apr_util\thread_pool_busy_count(me)

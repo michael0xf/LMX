@@ -1,0 +1,57 @@
+Seen:
+    size_t: before 0U
+    size_t: after 0U
+    int: bodies 0
+    int: producers 0
+    int: edited 0
+end: Seen
+Wide:
+    size_t: value 3000000000U
+end: Wide
+fn: choose (size_t: x) size_t
+    Seen\bodies := Seen\bodies + 1
+    return: x
+end: choose
+fn: effect () size_t
+    Seen\producers := Seen\producers + 1
+    return: Wide\value
+end: effect
+fn: changed (int: x) int
+    return: x
+end: changed
+fn: toggle () size_t
+    Seen\producers := Seen\producers + 1
+    choose[0] := changed[0]
+    Seen\edited := 1
+    return: Wide\value
+end: toggle
+Trial:
+    Seen\before := choose(effect())
+    choose[0] := changed[0]
+    Seen\edited := 1
+    Seen\after := choose(effect())
+end: Trial
+Both:
+    Seen\before := choose(effect())
+    choose[0] := changed[0]
+    effect[1] := changed[1]
+    Seen\edited := 1
+    Seen\after := choose(effect())
+end: Both
+During:
+    Seen\before := choose(effect())
+    Seen\after := choose(toggle())
+end: During
+Grouped:
+    Seen\before := choose(effect())
+    choose[0] := changed[0]
+    Seen\edited := 1
+    Seen\after := choose(((effect())))
+end: Grouped
+Removed:
+    Seen\before := choose(effect())
+    choose[0] := changed[0]
+    effect[1] := changed[0]
+    Seen\edited := 1
+    Seen\after := choose(effect())
+end: Removed

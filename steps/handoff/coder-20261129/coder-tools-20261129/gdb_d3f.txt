@@ -1,0 +1,29 @@
+set pagination off
+set confirm off
+set print address on
+break driver.c:30864
+commands
+  silent
+  printf "RUN RETURNED code '%s' value %d\n", lmx_graph_name_of(l2_p182_0_g, l2_p182_1_code), l2_t58
+  continue
+end
+break driver.c:30867
+commands
+  silent
+  printf "STATUS STORED code '%s' status %d\n", lmx_graph_name_of(l2_p182_0_g, l2_p182_1_code), l2_q827_status
+  continue
+end
+break driver.c:30870
+commands
+  silent
+  printf "WORK FINISHED code '%s' status %d\n", lmx_graph_name_of(l2_p182_0_g, l2_p182_1_code), l2_t62
+  continue
+end
+break driver.c:30858
+commands
+  silent
+  printf "OPEN RETURNED code '%s' status %d\n", lmx_graph_name_of(l2_p182_0_g, l2_p182_1_code), l2_q827_status
+  continue
+end
+run
+quit

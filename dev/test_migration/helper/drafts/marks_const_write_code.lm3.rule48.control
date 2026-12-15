@@ -1,0 +1,13 @@
+# CONTROL for marks_const_write_code: the field is not const; the same write passes: seen 1.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    int: b 1
+    main:
+        int: k 0
+        b := 2
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

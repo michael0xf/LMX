@@ -1,0 +1,2 @@
+const: address :@char db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+hasAddress :int (address != 0)

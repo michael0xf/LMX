@@ -1,0 +1,17 @@
+# v8_in_fn: exit code Counter steps + 20.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+fn: go () int
+    Step\add()
+    return: 0
+end: go
+int: z go()
+send: exit(exit_code: Counter\steps + 20; stdout: ""; stderr: "")
+return

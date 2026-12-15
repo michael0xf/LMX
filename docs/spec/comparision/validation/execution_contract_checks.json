@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "Current fixture startup metadata; source and runtime behavior are not executed by this check.",
+  "lmx_runtime": "NOT_RUN",
+  "documents": [
+    {
+      "path": "../comparision/expected_results.json",
+      "sha256": "e5251f4d186be82764abdd0c51cefc9363183048f6ff2fed768f1dcd8fc38707"
+    },
+    {
+      "path": "../comparision/haskell_comparision/comparison_index.json",
+      "sha256": "dbab9c42aa044f290a2404ddc716b7ac35e17a36584cbfb3de235180bc42316a"
+    },
+    {
+      "path": "../comparision/variants.json",
+      "sha256": "eb9d9480cf3f656963206ffa1e71012520d500c2180d9909e669ff44c6d0c549"
+    },
+    {
+      "path": "../comparision/julia_comparison/examples.json",
+      "sha256": "c93ad076142ce5cebd39afe2945a90828eeea1c89f590acc64f3d5e9d81e80dd"
+    },
+    {
+      "path": "../comparision/perl_comparison/examples.json",
+      "sha256": "6ee6940ab9fda03e97a50aa717bd0a4bc522f4e7ea2ae1b065704b81bdb002cf"
+    },
+    {
+      "path": "../comparision/SBCL_comparison/examples.json",
+      "sha256": "dd32a45a24e91d2237e9ac19e72130413e2edc04f5d0a2925cd182b7a6e9c823"
+    },
+    {
+      "path": "09_functional_computation/patterns.json",
+      "sha256": "b013828a059865195caed4c1a52895e04b67b450a5e73c83afafc9108e103743"
+    },
+    {
+      "path": "../comparision/julia_comparison/validation/semantic_cases.json",
+      "sha256": "a342411826e5de720f4ab7ef784b8eb109e85ba8e83563d991730fc673b0e4f7"
+    },
+    {
+      "path": "../comparision/perl_comparison/validation/lmx_acceptance_cases.json",
+      "sha256": "d8ba6a7cca600ee8a58668ed551606227331f6f72a027a752cf003b8540eca6c"
+    },
+    {
+      "path": "../comparision/SBCL_comparison/validation/lmx_acceptance_cases.json",
+      "sha256": "606df7478de996b4d3c04cea351a602caa196bd38a5c58f2f2388b0f77fd17d7"
+    },
+    {
+      "path": "../comparision/validation/lazy_completeness_20261123.json",
+      "sha256": "9c8681f7ac58976c5259db7938cf4331e6492aab7a7aa2f49b2b4fb1791daa04"
+    },
+    {
+      "path": "09_functional_computation/acceptance_cases.json",
+      "sha256": "552fad233e104e3fc7a7e43bbb143087ccb518c0103b0463201fa6363225ce54"
+    },
+    {
+      "path": "09_functional_computation/style_acceptance_cases.json",
+      "sha256": "2b0fa4cc93db2dad34b40d596cd1ef2ce3817773ab6066d14a78557449b7e1df"
+    }
+  ],
+  "checks": 1484,
+  "failures": []
+}

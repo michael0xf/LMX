@@ -1,0 +1,80 @@
+C99Help_acoustic_liquid_dsp:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "acoustic:liquid_dsp"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "audio.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/acoustic_liquid_dsp.lmx"
+    methodGuide :[]char "help/acoustic_liquid_dsp.md#method-capi_39a0f53f6dcd0327"
+    Brief:
+        title :[]char "liquid-dsp signal processing"
+        summary :[]char "Streaming filters, modulation, resampling and signal-processing primitives. Stateful DSP objects have matching create/destroy operations and retain sample history between calls."
+        operation :[]char "Read the pinned runtime version number encoded as major<<16 | minor<<8 | patch."
+        nativeSymbol :[]char "liquid_libversion_number"
+        cDeclaration :[]char "int liquid_libversion_number ( void )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.8.3"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "liquid-dsp — обработка сигналов"
+            summary :[]char "Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. Объекты сохраняют историю отсчётов между вызовами и имеют парные операции create/destroy."
+            operation :[]char "Чтение номера версии в формате major<<16 | minor<<8 | patch."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_39a0f53f6dcd0327"
+        adapter :[]char "audio\\dsp\\liquid_libversion_number"
+        call :[]char "audio\\dsp\\liquid_libversion_number"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: audio\dsp\liquid_libversion_number()
+    ---
+    Tests:
+        file :[]char "acoustic_liquid_dsp.help.lm2"
+        entry :[]char "C99Help_acoustic_liquid_dsp\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_acoustic_liquid_dsp\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read the pinned runtime version number encoded as major<<16 | minor<<8 | patch."
+        behavior:
+            return: int
+            check:
+                actual00 :int C99Help_acoustic_liquid_dsp\Examples\usage\run()
+                if: actual00 != (67587)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h"
+            line :int 64
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Version 1.8.3; the encoding is defined at line 76."
+            sha256 :[]char "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+        upstream000:
+            url :[]char "https://github.com/jgaeddert/liquid-dsp"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/jgaeddert/liquid-dsp/tar.gz/10041f70cebbe3b97887e75bb41e48b73dda1b23"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/liquid_dsp/src/libliquid.c"
+            line :int 42
+            kind :[]char "c_source"
+            symbol :[]char "liquid_libversion_number"
+            sha256 :[]char "5882114297c4c54f3cf53b9d764afbf90b5103acaef97910375c94f873b9b74b"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=en#line-42"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=ru#line-42"

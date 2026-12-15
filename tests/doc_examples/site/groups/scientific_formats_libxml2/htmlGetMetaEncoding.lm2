@@ -1,0 +1,2 @@
+const: address :@document\html\libxml2\xmlChar document\html\libxml2\htmlGetMetaEncoding(doc)
+hasAddress :int (address != 0)

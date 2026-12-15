@@ -1,0 +1,16 @@
+Square:
+    value :int
+    return: int
+    run:
+        Example\calls += 1
+        return: value * value
+
+Example:
+    items :[]int
+    calls :int 0
+    return: @
+    run:
+        throws: copy(@(memoize\throws)) copy(@(map\throws))
+        \calls := 0
+        result :@ (map items (memoize Square\run))
+        return: (result; \calls)

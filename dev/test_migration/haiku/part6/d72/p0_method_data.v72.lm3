@@ -1,0 +1,22 @@
+@: Observed (
+    int: result 0
+    int: stored 0
+)
+@: main_case (
+    Outer:
+        Inner:
+            int: x 4
+        end: Inner
+    end: Outer
+    int: y 2
+    int: result 0
+    return: int
+    main(
+        main_case\result := main_case\Outer\Inner\x + main_case\y
+        return: main_case\result
+    )
+)
+int: result main_case\main()
+int: stored main_case\result
+Observed\result := result
+Observed\stored := stored

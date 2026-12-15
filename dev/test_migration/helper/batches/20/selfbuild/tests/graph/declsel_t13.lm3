@@ -1,0 +1,20 @@
+# Witness: one declaration with a required second formal, called with one value: no pair is assigned, refused (R82)
+# Перевод (правило 48, форма batch-20). Негативный; контроль — вызов с двумя значениями.
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    int: a
+    required: int: b
+    return: int
+    f(
+        return: a * 10 + b
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\seen := FArea\f(7)
+    end: main
+)
+main_case\main()

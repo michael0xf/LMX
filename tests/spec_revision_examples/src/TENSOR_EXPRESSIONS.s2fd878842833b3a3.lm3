@@ -1,0 +1,9 @@
+A :[2][2]double [2 0; 0 3]
+B :[2]double [2 6]
+C :[2][2]double [4 2; 3 6]
+@:
+    factors := math.linear\lu(A)
+    firstSolution := factors\solve(factors B)
+    secondSolution := factors\solve(factors C)
+# firstSolution: [1 2]
+# secondSolution: [2 1; 1 2]

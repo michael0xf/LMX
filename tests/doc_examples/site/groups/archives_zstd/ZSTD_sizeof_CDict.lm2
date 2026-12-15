@@ -1,0 +1,2 @@
+measured :size_t archive\zstd\sizeof_CDict(cdict)
+atLeast16 :int (measured >= 16)

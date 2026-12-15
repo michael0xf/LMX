@@ -1,0 +1,18 @@
+# nh_08 — acceptance check 8, the profile tables through one real conversion (projects/graph-input.md :31) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: projects/graph-input.md :31 (both profile tables found by string names; the expected columns; one real
+# conversion; quoted and unquoted keys select different rows); docs/spec/reference/field-name-keys.md :43.
+# Expected by the norm: int -> long (widen, convert.lm2 :23) answers 7 here; the tables are the frontend's own
+# (selfbuild/src/l2src/primitive.lm2 :14 name `primitive.description`, convert.lm2 :3 name `primitive.convert`),
+# so a program cannot query them directly — the lookup route (lm_compiler_table_find/lm_compiler_table_col,
+# lower.lm2:1086/1098 through payload_eq, helpers.lm2:2552) runs inside every translate/native/forced route.
+# The quoted-vs-unquoted row-key half needs a profile source variant and a rebuild — not done here (no builds).
+Observed:
+    int: seen 0
+Case:
+    int: seen 0
+    run:
+        int: i 7
+        long: v 0
+        v := i
+        data\seen := v

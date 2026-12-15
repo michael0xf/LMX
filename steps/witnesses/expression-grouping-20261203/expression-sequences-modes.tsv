@@ -1,0 +1,26 @@
+entry	verdict
+adjacent_links	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:1791728ab30a05be native:1791728ab30a05be forced:1791728ab30a05be
+adjacent	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:62b833e3231a74ea native:62b833e3231a74ea forced:62b833e3231a74ea
+alias	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:657b48376ba9ab6d native:657b48376ba9ab6d forced:657b48376ba9ab6d
+atom	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:032ad76a5259af05 native:032ad76a5259af05 forced:032ad76a5259af05
+bitwise_compact	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a5a963dcf452d1f0 native:a5a963dcf452d1f0 forced:a5a963dcf452d1f0
+bitwise_precedence	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:b486467d300e298e native:b486467d300e298e forced:b486467d300e298e
+bitwise_prefix	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:b83d07b50f655afc native:b83d07b50f655afc forced:b83d07b50f655afc
+comma	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:62b833e3231a74ea native:62b833e3231a74ea forced:62b833e3231a74ea
+difference	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:c3c8d05807dc6fa3 native:c3c8d05807dc6fa3 forced:c3c8d05807dc6fa3
+empty	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:a8623993caf11d17 native:a8623993caf11d17 forced:a8623993caf11d17
+grouped_power	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:8e47b36de58d54ae native:8e47b36de58d54ae forced:8e47b36de58d54ae
+linked_actual	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:b8ea89df5d344480 native:b8ea89df5d344480 forced:b8ea89df5d344480
+linked	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:657b48376ba9ab6d native:657b48376ba9ab6d forced:657b48376ba9ab6d
+negative	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:330edc1bdb895eec native:330edc1bdb895eec forced:330edc1bdb895eec
+nested_actual	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:363bb06fc466837d native:363bb06fc466837d forced:363bb06fc466837d
+nested	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:7d882d6f779fdcb4 native:7d882d6f779fdcb4 forced:7d882d6f779fdcb4
+once	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:83bdab2b35e1aad0 native:83bdab2b35e1aad0 forced:83bdab2b35e1aad0
+plain_actual	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:363bb06fc466837d native:363bb06fc466837d forced:363bb06fc466837d
+raw	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:b45d3531a4588919 native:b45d3531a4588919 forced:b45d3531a4588919
+returned_actual	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:0c747b1954481f54 native:0c747b1954481f54 forced:0c747b1954481f54
+returned	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:c2b3947875aafb07 native:c2b3947875aafb07 forced:c2b3947875aafb07
+shift_associativity	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:e8b49fafd7baaf2d native:e8b49fafd7baaf2d forced:e8b49fafd7baaf2d
+shift_precedence	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:64b317b631708582 native:64b317b631708582 forced:64b317b631708582
+sum	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:b99757ee6dbfcb12 native:b99757ee6dbfcb12 forced:b99757ee6dbfcb12
+unary_power	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:1d8aba8f6c6f4e4b native:1d8aba8f6c6f4e4b forced:1d8aba8f6c6f4e4b

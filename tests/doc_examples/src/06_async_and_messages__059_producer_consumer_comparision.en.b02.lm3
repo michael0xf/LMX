@@ -1,0 +1,17 @@
+ProducerMessage:
+    consumer :@
+    run:
+        post:
+            ask:
+                consumer\accept(value := 1)
+                consumer\accept(value := 2)
+                consumer\accept(value := 3)
+                consumer\finish()
+
+ConsumerMessage:
+    value :int, total :int 0
+    sink :@
+    accept:
+        \total += value
+    finish:
+        sink\write(\total)

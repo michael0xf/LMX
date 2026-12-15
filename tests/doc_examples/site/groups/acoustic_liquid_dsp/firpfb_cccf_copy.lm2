@@ -1,0 +1,5 @@
+ReadFirpfbCccfCopy:
+    _q :audio\dsp\liquid_dsp\firpfb_cccf
+    return: audio\dsp\liquid_dsp\firpfb_cccf
+    run:
+        return: audio\dsp\liquid_dsp\firpfb_cccf_copy(_q)

@@ -1,0 +1,19 @@
+include: "../text.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdbool.h>" "<libwapcaplet/libwapcaplet.h>"
+
+WapcapletNative:
+    UnrefCall:
+        value :@text\libwapcaplet\lwc_string
+        return: void
+        run:
+            c.lwc_string_unref(value)
+    ---
+    UnrefCallSignature :: UnrefCall
+    unref :@UnrefCallSignature @(UnrefCall\run)
+    Lwc_error_okCall:
+        return: text\libwapcaplet\lwc_error
+        run:
+            return: c.lwc_error_ok
+    ---
+    Lwc_error_okCallSignature :: Lwc_error_okCall
+    lwc_error_ok :@Lwc_error_okCallSignature @(Lwc_error_okCall\run)

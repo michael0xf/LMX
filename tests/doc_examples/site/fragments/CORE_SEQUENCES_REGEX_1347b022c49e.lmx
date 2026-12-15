@@ -1,0 +1,4 @@
+[2]Struct: [a b]
+var :[2]Struct [a b]
+var :[]Struct [a b]
+Struct[2] := [a b]

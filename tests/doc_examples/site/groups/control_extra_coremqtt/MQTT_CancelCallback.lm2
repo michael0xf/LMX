@@ -1,0 +1,2 @@
+observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
+matched :int (observed = expectedStatus)

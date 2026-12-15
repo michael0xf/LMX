@@ -1,0 +1,658 @@
+C99Native_text_hash_extra_libccd:
+    component :[]char "text_hash_extra:libccd"
+    Types:
+        lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3:
+            source :[]char "_ccd_inline ccd_real_t"
+            role :[]char "result"
+        lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3:
+            source :[]char "_ccd_inline int"
+            role :[]char "result"
+        lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b:
+            source :[]char "_ccd_inline void"
+            role :[]char "result"
+        lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0:
+            source :[]char "const ccd_quat_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d:
+            source :[]char "const ccd_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba:
+            source :[]char "const ccd_vec3_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libccd_readonly_void_42ce094fb7:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_18caf5ebfbf9e9b5:
+            symbol :[]char "ccdEq"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline int"
+            line :size_t 110
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_918d28002d0c9ea3:
+            symbol :[]char "ccdFirstDirDefault"
+            header :[]char "ccd/ccd.h"
+            signature :[]char "CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 75
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_void_42ce094fb7"
+            Conditions:
+                item0 :[]char "ifndef __CCD_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_6bc0a889cada71cd:
+            symbol :[]char "ccdGJKIntersect"
+            header :[]char "ccd/ccd.h"
+            signature :[]char "CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 96
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_void_42ce094fb7"
+                item1 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d"
+            Conditions:
+                item0 :[]char "ifndef __CCD_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_644b2984617de276:
+            symbol :[]char "ccdGJKPenetration"
+            header :[]char "ccd/ccd.h"
+            signature :[]char "CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 124
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_void_42ce094fb7"
+                item1 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d"
+            Conditions:
+                item0 :[]char "ifndef __CCD_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_0eed090aaae55860:
+            symbol :[]char "ccdGJKSeparate"
+            header :[]char "ccd/ccd.h"
+            signature :[]char "CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_vec3_t * sep )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 107
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_void_42ce094fb7"
+                item1 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d"
+            Conditions:
+                item0 :[]char "ifndef __CCD_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_ffea12cdf4f1104c:
+            symbol :[]char "ccdIsZero"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline int ccdIsZero ( ccd_real_t val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline int"
+            line :size_t 108
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_ebb31df8d0febb52:
+            symbol :[]char "ccdMPRIntersect"
+            header :[]char "ccd/ccd.h"
+            signature :[]char "CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 131
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_void_42ce094fb7"
+                item1 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d"
+            Conditions:
+                item0 :[]char "ifndef __CCD_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_4c3090e68d08eb34:
+            symbol :[]char "ccdMPRPenetration"
+            header :[]char "ccd/ccd.h"
+            signature :[]char "CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 146
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_void_42ce094fb7"
+                item1 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d"
+            Conditions:
+                item0 :[]char "ifndef __CCD_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_2c9f763769c345de:
+            symbol :[]char "ccdQuatCopy"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 40
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_7b9683dbd9ca0f47:
+            symbol :[]char "ccdQuatInvert"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline int ccdQuatInvert ( ccd_quat_t * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline int"
+            line :size_t 64
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_054c48d1ee8a64c6:
+            symbol :[]char "ccdQuatInvert2"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline int"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_c79d0e55fd6915da:
+            symbol :[]char "ccdQuatLen"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 37
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_e203008ee5d99d0c:
+            symbol :[]char "ccdQuatLen2"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 36
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_f253d37051c5c50e:
+            symbol :[]char "ccdQuatMul"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 52
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_42616380d128f77b:
+            symbol :[]char "ccdQuatMul2"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd_quat_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 57
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_042eaebb961b52b5:
+            symbol :[]char "ccdQuatNormalize"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline int"
+            line :size_t 42
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_8bc38776e0e76ce2:
+            symbol :[]char "ccdQuatRotVec"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 71
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_ff68009124284565:
+            symbol :[]char "ccdQuatScale"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 47
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_41007660bc3a0e29:
+            symbol :[]char "ccdQuatSet"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd_real_t z , ccd_real_t w )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 39
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_93240ac296a61c3b:
+            symbol :[]char "ccdQuatSetAngleAxis"
+            header :[]char "ccd/quat.h"
+            signature :[]char "_ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const ccd_vec3_t * axis )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 44
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_QUAT_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_2c82d3cdedfa1202:
+            symbol :[]char "ccdSign"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline int ccdSign ( ccd_real_t val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline int"
+            line :size_t 106
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_65a3968744a01d79:
+            symbol :[]char "ccdVec3Add"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 154
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_61e04c44a0b49cee:
+            symbol :[]char "ccdVec3Copy"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 144
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_c4ca968e6236c1df:
+            symbol :[]char "ccdVec3Cross"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const ccd_vec3_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 180
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_327f50326bad13d0:
+            symbol :[]char "ccdVec3Dist2"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 136
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_9ba547e077fffd17:
+            symbol :[]char "ccdVec3Dot"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 175
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_9fc95c637d97b8f2:
+            symbol :[]char "ccdVec3Eq"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline int"
+            line :size_t 126
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_int_28b1c392e3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_5109b193bd6148bd:
+            symbol :[]char "ccdVec3Len2"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 131
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_37658ec0b8f4e19a:
+            symbol :[]char "ccdVec3Normalize"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 169
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_3a8687f038a297c4:
+            symbol :[]char "ccdVec3PointSegmentDist2"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , ccd_vec3_t * witness )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ccd_real_t"
+            line :size_t 188
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_ebb5b32ca7e38679:
+            symbol :[]char "ccdVec3PointTriDist2"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , const ccd_vec3_t * c , ccd_vec3_t * witness )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ccd_real_t"
+            line :size_t 198
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_01c6a315019a2b31:
+            symbol :[]char "ccdVec3Scale"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 164
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_114136701cd97310:
+            symbol :[]char "ccdVec3Set"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd_real_t z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 139
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_4bbf79f8cdcee0c5:
+            symbol :[]char "ccdVec3Sub"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 149
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_f885b45c72994398:
+            symbol :[]char "ccdVec3Sub2"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd_vec3_t * w )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline void"
+            line :size_t 159
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_void_03a9b5d63b"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_d58b5c578838b73b:
+            symbol :[]char "ccdVec3X"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 119
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_a95d6466c4e2de16:
+            symbol :[]char "ccdVec3Y"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 120
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"
+        capi_c6ff774bbae17ca2:
+            symbol :[]char "ccdVec3Z"
+            header :[]char "ccd/vec3.h"
+            signature :[]char "_ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "_ccd_inline ccd_real_t"
+            line :size_t 121
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba"
+                item1 :[]char "lmx_text_hash_extra_libccd_ccd_inline_ccd_real_t_4f97b862c3"
+            Conditions:
+                item0 :[]char "ifndef __CCD_VEC3_H__"
+            Targets:
+                item0 :[]char "LMX::ccd"

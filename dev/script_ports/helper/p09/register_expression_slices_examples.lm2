@@ -1,0 +1,571 @@
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
+# Port of docs/spec/tools/register_expression_slices_examples.py on L2, with
+# existing operations only. The script registers the expression_slices cohort
+# in doc_examples format; it never runs an LMX parser. Parity rules kept from
+# Python: files are compared after universal-newline translation and written
+# back through a text-mode FILE*, so an unchanged file keeps its on-disk bytes
+# and a rewritten file gains the platform line ending; argparse refusals exit
+# with code 2; a check with differences exits with code 1. The regenerated
+# catalog README names the LMX program instead of Python: that text is a
+# recorded difference against the reference output.
+
+
+
+
+
+# The name ends with ".lm3" in any letter case.
+fn: rs_suffix_lm3 (char@: s) int
+    size_t: n c.strlen(s)
+    size_t: base 0U
+    size_t: i 0U
+    char@: ref ".lm3"
+    if: n < 4U
+        return: 0
+    ---
+    base := n - 4U
+    while: i < 4U
+        char: x s[base + i]
+        if: x >= 65 && x <= 90
+            x := (cast: (char) (x + 32))
+        ---
+        if: x != ref[i]
+            return: 0
+        ---
+        i := i + 1U
+    ---
+    return: 1
+end: rs_suffix_lm3
+
+
+
+
+
+
+# ---------- csv writer (QUOTE_MINIMAL, tab delimiter, LF terminator) ----------
+
+
+
+# ---------- the ten cohort cases ----------
+
+fn: rs_case_name (size_t: i) char@
+    if: i = 0U
+        return: "001_author_slices"
+    ---
+    if: i = 1U
+        return: "002_slice_omission"
+    ---
+    if: i = 2U
+        return: "003_lazy_conditional"
+    ---
+    if: i = 3U
+        return: "004_conditional_receiver"
+    ---
+    if: i = 4U
+        return: "005_overlap_reverse"
+    ---
+    if: i = 5U
+        return: "006_group_rotation"
+    ---
+    if: i = 6U
+        return: "007_pointer_neighbor"
+    ---
+    if: i = 7U
+        return: "008_nested_conditional"
+    ---
+    if: i = 8U
+        return: "009_conditional_bound"
+    ---
+    return: "010_slice_zero_step"
+end: rs_case_name
+
+# The expected object of a case, laid out exactly as json.dumps(indent=2)
+# renders it inside the case object (members at eight spaces).
+fn: rs_case_expected (size_t: i) char@
+    if: i = 0U
+        return: "{\n        \"value\": [\n          [\n            0,\n            2,\n            4,\n            6\n          ],\n          [\n            6,\n            5,\n            4,\n            3,\n            2,\n            1,\n            0\n          ],\n          [\n            4,\n            5,\n            6\n          ],\n          [\n            0,\n            1,\n            2,\n            3,\n            4\n          ],\n          [\n            5,\n            4,\n            3,\n            2\n          ]\n        ]\n      }"
+    ---
+    if: i = 1U
+        return: "{\n        \"value\": [\n          [\n            6,\n            5,\n            4,\n            3,\n            2,\n            1,\n            0\n          ],\n          [],\n          [\n            6,\n            4,\n            2,\n            0\n          ]\n        ]\n      }"
+    ---
+    if: i = 2U || i = 3U
+        return: "{\n        \"value\": 42,\n        \"unused_arm_calls\": 0\n      }"
+    ---
+    if: i = 4U
+        return: "{\n        \"value\": [\n          6,\n          5,\n          4,\n          3,\n          2,\n          1,\n          0\n        ]\n      }"
+    ---
+    if: i = 5U
+        return: "{\n        \"value\": [\n          2,\n          3,\n          1\n        ]\n      }"
+    ---
+    if: i = 6U
+        return: "{\n        \"value\": 10\n      }"
+    ---
+    if: i = 7U
+        return: "{\n        \"inputs\": [\n          [\n            1,\n            0\n          ],\n          [\n            0,\n            1\n          ],\n          [\n            0,\n            0\n          ]\n        ],\n        \"values\": [\n          10,\n          20,\n          30\n        ]\n      }"
+    ---
+    if: i = 8U
+        return: "{\n        \"inputs\": [\n          1,\n          0\n        ],\n        \"values\": [\n          [\n            1,\n            3,\n            5\n          ],\n          [\n            2,\n            4\n          ]\n        ]\n      }"
+    ---
+    return: "{\n        \"failure\": \"SequenceStep\",\n        \"source_unchanged\": true\n      }"
+end: rs_case_expected
+
+fn: rs_case_ident (size_t: i) char@
+    return: txt_cat3("expression_slices__", rs_case_name(i), "")
+end: rs_case_ident
+
+# ---------- parent directories ----------
+
+
+# ---------- compare or write ----------
+
+
+
+# The catalog README text; the regeneration line names the LMX program
+# (recorded difference against the Python reference output).
+fn: rs_catalog_readme () char@
+    return: "# Дополнительная группа doc_examples: условные формы и срезы\n\nЭто отдельная группа из 10 новых текстов редакции 26 ноября 2026. В поставленном\nархиве docs не было корневого doc_examples; прежние тексты и результаты из другой\nредакции сюда не перенесены. Эта группа подготовлена для слияния с общим каталогом.\n\nФормат соответствует прежнему каталогу: `src/<id>.lm3`, `index.tsv` и `places.tsv`.\nУ текста два места: самостоятельный файл и полный блок README рядом с ним. Пути\nв places.tsv относительны каталогу, содержащему docs. Идентификаторы начинаются\nс `expression_slices__`; при слиянии они сохраняются. Нормализация ограничена\nCRLF/CR → LF и одним завершающим LF, остальные символы сохраняются.\n\nКолонки p0/build/run имеют `-`, класс — `не проверен`. Строка #graph говорит\nNOT_RUN, а не называет ранее испытанный Graph. Совпадение текстов и host-model\nPASS не являются результатом P0, трансляции или запуска этих LMX-программ.\n\nПовторная регистрация: `spec/tools/register_expression_slices_examples.exe`\nиз docs; проверка без записи — та же команда с `--check`.\nМашиночитаемые ожидания и SHA-256: [отчёт](../../../validation/expression_slices_examples_20261127.json).\n"
+end: rs_catalog_readme
+
+
+fn: rs_run (char@: tools_dir; int: check_flag) int
+    char@: prog rs_prog_name()
+    char@: spec_dir os_path_dirname(tools_dir)
+    char@: docs_dir os_path_dirname(spec_dir)
+    char@: examples_dir txt_cat3(spec_dir, "/examples/expression_slices", "")
+    char@: catalog_dir txt_cat3(examples_dir, "/doc_examples", "")
+    char@: readme_path txt_cat3(examples_dir, "/README.md", "")
+    char@@: names 0
+    unsigned@: kinds 0
+    size_t: found 0U
+    char@@: sorted 0
+    size_t: cases 0U
+    size_t: i 0U
+    char@@: codes 0
+    size_t@: code_lens 0
+    char@@: hexes 0
+    size_t@: first_lines 0
+    char@@: stems 0
+    size_t@: expected_idx 0
+    char@: rm_data 0
+    size_t: rm_len 0U
+    size_t: rm_cap 0U
+    char@: readme_raw 0
+    size_t: readme_len 0U
+    size_t: begin_at 0U
+    char@: head 0
+    size_t: head_len 0U
+    char@: ix_data 0
+    size_t: ix_len 0U
+    size_t: ix_cap 0U
+    char@: pl_data 0
+    size_t: pl_len 0U
+    size_t: pl_cap 0U
+    char@: js_data 0
+    size_t: js_len 0U
+    size_t: js_cap 0U
+    char@@: row c.calloc(9U, sizeof(char@))
+    char@@: prow c.calloc(5U, sizeof(char@))
+    char@@: changed c.calloc(24U, sizeof(char@))
+    size_t: changed_n 0U
+    if: spec_dir = 0 || docs_dir = 0 || examples_dir = 0 || catalog_dir = 0 || readme_path = 0 || row = 0 || prow = 0 || changed = 0
+        c.fprintf(c.stderr, "%s: error: cannot resolve the working directories\n", prog)
+        return: 1
+    ---
+    if: os_directory_entries(examples_dir, @ names, @ kinds, @ found) != 0
+        found := 0U
+    ---
+    sorted := c.calloc(found + 1U, sizeof(char@))
+    codes := c.calloc(found + 1U, sizeof(char@))
+    code_lens := c.calloc(found + 1U, c.sizeof(c.size_t))
+    hexes := c.calloc(found + 1U, sizeof(char@))
+    first_lines := c.calloc(found + 1U, c.sizeof(c.size_t))
+    stems := c.calloc(found + 1U, sizeof(char@))
+    expected_idx := c.calloc(found + 1U, c.sizeof(c.size_t))
+    if: sorted = 0 || codes = 0 || code_lens = 0 || hexes = 0 || first_lines = 0 || stems = 0 || expected_idx = 0
+        return: 1
+    ---
+    i := 0U
+    while: i < found
+        if: rs_suffix_lm3(names[i]) != 0
+            size_t: k 0U
+            size_t: at 0U
+            while: k < cases && c.strcmp(sorted[k], names[i]) < 0
+                k := k + 1U
+            ---
+            at := k
+            size_t: m cases
+            while: m > at
+                sorted[m] := sorted[m - 1U]
+                m := m - 1U
+            ---
+            sorted[at] := txt_dup(names[i])
+            cases := cases + 1U
+        ---
+        i := i + 1U
+    ---
+    i := 0U
+    while: i < cases
+        char@: path txt_cat3(examples_dir, "/", sorted[i])
+        size_t: raw_len 0U
+        char@: raw 0
+        char@: norm 0
+        size_t: norm_len 0U
+        size_t: nl c.strlen(sorted[i])
+        char@: stem txt_ndup(sorted[i], nl - 4U)
+        size_t: j 0U
+        size_t: ej 0U
+        int: known 0
+        if: rs_read_text(path, @ raw, @ raw_len) != 0
+            c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, path)
+            return: 1
+        ---
+        if: rs_normalized(raw, raw_len, @ norm, @ norm_len) != 0
+            return: 1
+        ---
+        while: j < 10U
+            if: c.strcmp(stem, rs_case_name(j)) = 0
+                ej := j
+                known := 1
+            ---
+            j := j + 1U
+        ---
+        if: known = 0
+            c.fprintf(c.stderr, "%s: error: unknown cohort case '%s'\n", prog, stem)
+            return: 1
+        ---
+        codes[i] := norm
+        code_lens[i] := norm_len
+        hexes[i] := c.malloc(65U)
+        if: hexes[i] = 0 || sha256_bytes(norm, norm_len, hexes[i]) != 0
+            return: 1
+        ---
+        stems[i] := stem
+        expected_idx[i] := ej
+        c.free(raw)
+        c.free(path)
+        i := i + 1U
+    ---
+    if: rs_read_text(readme_path, @ readme_raw, @ readme_len) != 0
+        c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, readme_path)
+        return: 1
+    ---
+    begin_at := rs_find_begin(readme_raw, readme_len, "<!-- generated-source-blocks:start -->")
+    if: begin_at = (cast: (size_t) -1)
+        head := txt_ndup(readme_raw, readme_len)
+        head_len := readme_len
+    else:
+        head := txt_ndup(readme_raw, begin_at)
+        head_len := begin_at
+    ---
+    if: head = 0
+        return: 1
+    ---
+    size_t: strip_n head_len
+    rs_rstrip_ws(head, strip_n, @ head_len)
+    if: rs_buf_put(@ rm_data, @ rm_len, @ rm_cap, head, head_len) != 0
+        return: 1
+    ---
+    if: rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n\n") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "<!-- generated-source-blocks:start -->") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n\n## Полные листинги\n\nБлоки ниже синхронизированы с отдельными `.lm3`. [Каталог в формате doc_examples](doc_examples/README.md) сохраняет два места каждого текста и отдельный статус NOT_RUN.\n") != 0
+        return: 1
+    ---
+    i := 0U
+    while: i < cases
+        if: rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n### ") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, sorted[i]) != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n\n```lmx\n") != 0
+            return: 1
+        ---
+        first_lines[i] := rs_count_lf(rm_data, rm_len) + 1U
+        if: rs_buf_put(@ rm_data, @ rm_len, @ rm_cap, codes[i], code_lens[i]) != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "```\n") != 0
+            return: 1
+        ---
+        i := i + 1U
+    ---
+    if: rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "<!-- generated-source-blocks:end -->") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n") != 0
+        return: 1
+    ---
+    row[0] := "id"
+    row[1] := "kind"
+    row[2] := "places"
+    row[3] := "p0"
+    row[4] := "build"
+    row[5] := "run"
+    row[6] := "class"
+    row[7] := "step_or_fix"
+    row[8] := "note"
+    if: rs_csv_row(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+        return: 1
+    ---
+    row[0] := "#graph"
+    row[1] := "-"
+    row[2] := "-"
+    row[3] := "label=NOT_RUN"
+    row[4] := "-"
+    row[5] := "-"
+    row[6] := "-"
+    row[7] := "-"
+    row[8] := "No production Graph/parser/compiler/runtime was executed for this cohort"
+    if: rs_csv_row(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+        return: 1
+    ---
+    i := 0U
+    while: i < cases
+        row[0] := txt_cat3("expression_slices__", stems[i], "")
+        row[1] := "fragment"
+        row[2] := "2"
+        row[3] := "-"
+        row[4] := "-"
+        row[5] := "-"
+        row[6] := "не проверен"
+        row[7] := "2026-11-27"
+        row[8] := "Normative source; P0/translator/LMX runtime NOT_RUN"
+        if: rs_csv_row(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+            return: 1
+        ---
+        i := i + 1U
+    ---
+    prow[0] := "id"
+    prow[1] := "doc"
+    prow[2] := "kind"
+    prow[3] := "block"
+    prow[4] := "line"
+    if: rs_csv_row(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+        return: 1
+    ---
+    i := 0U
+    while: i < cases
+        char@: src_doc txt_cat3("docs/spec/examples/expression_slices/", sorted[i], "")
+        char@: num txt_int((cast: (int) (i + 1U)))
+        char@: line_num txt_int((cast: (int) first_lines[i]))
+        prow[0] := txt_cat3("expression_slices__", stems[i], "")
+        prow[1] := src_doc
+        prow[2] := "file"
+        prow[3] := "-"
+        prow[4] := "1"
+        if: rs_csv_row(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+            return: 1
+        ---
+        prow[1] := "docs/spec/examples/expression_slices/README.md"
+        prow[2] := "block"
+        prow[3] := num
+        prow[4] := line_num
+        if: rs_csv_row(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+            return: 1
+        ---
+        c.free(src_doc)
+        c.free(num)
+        c.free(line_num)
+        i := i + 1U
+    ---
+    char@: ex_n txt_int((cast: (int) cases))
+    char@: pl_n txt_int((cast: (int) (2U * cases)))
+    if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "{\n  \"revision\": \"2026-11-27\",\n  \"status\": \"SOURCE_MD_SYNC_PASS\",\n  \"scope\": \"Additive expression_slices cohort; no production execution\",\n  \"examples\": ") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ex_n) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n  \"places\": ") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, pl_n) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n  \"normalization\": \"LF and exactly one final LF; all other bytes retained\",\n") != 0
+        return: 1
+    ---
+    if: cases = 0U
+        if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "  \"cases\": []\n}\n") != 0
+            return: 1
+        ---
+    else:
+        if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "  \"cases\": [\n") != 0
+            return: 1
+        ---
+        i := 0U
+        while: i < cases
+            char@: src_doc txt_cat3("spec/examples/expression_slices/", sorted[i], "")
+            char@: num txt_int((cast: (int) (i + 1U)))
+            char@: line_num txt_int((cast: (int) first_lines[i]))
+            if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "    {\n      \"id\": \"") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, txt_cat3("expression_slices__", stems[i], "")) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, "\",\n      \"source\": \"") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, src_doc) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, "\",\n      \"sha256\": \"") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, hexes[i]) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, "\",\n      \"markdown\": \"spec/examples/expression_slices/README.md\",\n      \"block\": ") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, num) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n      \"line\": ") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, line_num) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n      \"source_markdown_sync\": \"PASS\",\n      \"expected\": ") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, rs_case_expected(expected_idx[i])) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n      \"production_p0\": \"NOT_RUN\",\n      \"production_translator\": \"NOT_RUN\",\n      \"lmx_runtime\": \"NOT_RUN\"\n    }") != 0
+                return: 1
+            ---
+            if: i + 1U < cases
+                if: rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n") != 0
+                    return: 1
+                ---
+            ---
+            c.free(src_doc)
+            c.free(num)
+            c.free(line_num)
+            i := i + 1U
+        ---
+        if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "\n  ]\n}\n") != 0
+            return: 1
+        ---
+    ---
+    i := 0U
+    while: i < cases
+        char@: out_path txt_cat3(catalog_dir, "/src/", txt_cat3("expression_slices__", stems[i], ""))
+        char@: out_path2 txt_cat3(out_path, ".lm3", "")
+        char@: rel txt_cat3("spec/examples/expression_slices/doc_examples/src/", txt_cat3("expression_slices__", stems[i], ""), ".lm3")
+        if: rs_compare_or_write(out_path2, codes[i], code_lens[i], check_flag, changed, @ changed_n, rel, prog) != 0
+            return: 1
+        ---
+        c.free(out_path)
+        c.free(out_path2)
+        c.free(rel)
+        i := i + 1U
+    ---
+    if: rs_compare_or_write(readme_path, rm_data, rm_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/README.md", prog) != 0
+        return: 1
+    ---
+    char@: ix_path txt_cat3(catalog_dir, "/index.tsv", "")
+    if: rs_compare_or_write(ix_path, ix_data, ix_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/index.tsv", prog) != 0
+        return: 1
+    ---
+    char@: pl_path txt_cat3(catalog_dir, "/places.tsv", "")
+    if: rs_compare_or_write(pl_path, pl_data, pl_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/places.tsv", prog) != 0
+        return: 1
+    ---
+    char@: crm rs_catalog_readme()
+    char@: crm_path txt_cat3(catalog_dir, "/README.md", "")
+    if: rs_compare_or_write(crm_path, crm, c.strlen(crm), check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/README.md", prog) != 0
+        return: 1
+    ---
+    char@: vj_path txt_cat3(spec_dir, "/validation/expression_slices_examples_20261127.json", "")
+    if: rs_compare_or_write(vj_path, js_data, js_len, check_flag, changed, @ changed_n, "spec/validation/expression_slices_examples_20261127.json", prog) != 0
+        return: 1
+    ---
+    int: failed 0
+    if: check_flag != 0 && changed_n > 0U
+        failed := 1
+    ---
+    if: failed != 0
+        c.fprintf(c.stdout, "{\"status\": \"FAIL\", \"examples\": 10, \"locations\": 20, \"production_execution\": \"NOT_RUN\", \"changed\": [")
+    else:
+        c.fprintf(c.stdout, "{\"status\": \"PASS\", \"examples\": 10, \"locations\": 20, \"production_execution\": \"NOT_RUN\", \"changed\": [")
+    ---
+    size_t: k 0U
+    while: k < changed_n
+        if: k > 0U
+            c.fprintf(c.stdout, ", ")
+        ---
+        c.fprintf(c.stdout, "\"%s\"", changed[k])
+        k := k + 1U
+    ---
+    c.fprintf(c.stdout, "]}\n")
+    return: failed
+end: rs_run
+
+
+
+
+
+
+fn: rs_cli (int: argc; char@@: argv) int
+    char@: full os_self()
+    size_t: full_bytes 0U
+    if: full = 0 && argc > 0
+        if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
+            full := 0
+        ---
+    ---
+    if: full = 0
+        c.fprintf(c.stderr, "Cannot resolve the executable path.\n")
+        return: 1
+    ---
+    char@: tools_dir os_path_dirname(full)
+    char@: prog rs_prog_name()
+    int: check_flag 0
+    int: exit_code 0
+    if: tools_dir = 0 || prog = 0
+        return: 1
+    ---
+    if: rs_args_parse(argc, argv, prog, "Register the new examples in doc_examples format; never run an LMX parser.\nThis is a standalone additive cohort because the supplied docs archive does\nnot contain the project's root doc_examples directory. Its stable IDs and TSV\ncolumns can be merged into that directory without inheriting historic PASS.", @ check_flag, @ exit_code) != 0
+        return: exit_code
+    ---
+    return: rs_run(tools_dir, check_flag)
+end: rs_cli
+os:
+    win:
+        include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
+        fn: os_from_native (c.void@: pointer) char@
+            c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
+            char@: text 0
+            if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
+                return: 0
+            return: text
+        end: os_from_native
+        fn: os_cwd () char@
+            unsigned: count c.GetCurrentDirectoryW(0U, 0)
+            if: count = 0U
+                return: 0
+            c.WCHAR@: wide c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+            if: wide = 0
+                return: 0
+            unsigned: got c.GetCurrentDirectoryW(count, wide)
+            char@: text 0
+            if: got != 0U && got < count
+                text := os_from_native((cast: (@) wide))
+            c.free(wide)
+            return: text
+        end: os_cwd
+        fn: os_dir_make (char@: path) int
+            c.void@: wpath os_native(path)
+            if: wpath = 0
+                return: 1
+            c.CreateDirectoryW((cast: (c.WCHAR@) wpath), 0)
+            c.free(wpath)
+            return: 0
+        end: os_dir_make
+        fn: os_self () char@
+            unsigned: cap 260U
+            unsigned: n 0U
+            c.WCHAR@: w 0
+            char@: s 0
+            while: cap < 65536U
+                w := c.calloc((cast: (size_t) cap), c.sizeof(c.WCHAR))
+                if: w = 0
+                    return: 0
+                ---
+                n := c.GetModuleFileNameW(0, w, cap)
+                if: n > 0U && n < cap
+                    s := os_from_native((cast: (@) w))
+                    c.free(w)
+                    return: s
+                ---
+                c.free(w)
+                if: n = 0U
+                    return: 0
+                ---
+                cap := 2U * cap
+            return: 0
+        end: os_self
+        fn: main (int: ansi_count; char@@: ansi_args) int
+            int: argc 0
+            c.WCHAR@@: wide c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
+            if: wide = 0 || argc < 1
+                return: 1
+            char@@: argv c.calloc((cast: (size_t) argc), sizeof(char@))
+            if: argv = 0
+                c.LocalFree(wide)
+                return: 1
+            int: i 0
+            while: i < argc
+                if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
+                    break
+                i := i + 1
+            ---
+            int: rc 1
+            if: i = argc
+                rc := rs_cli(argc, argv)
+            while: i > 0
+                i := i - 1
+                c.free(argv[i])
+            ---
+            c.free(argv)
+            c.LocalFree(wide)
+            return: rc
+        end: main
+    default:
+        include: "<sys/stat.h>"
+        fn: os_cwd () char@
+            return: fp_posix_cwd()
+        end: os_cwd
+        fn: os_dir_make (char@: path) int
+            c.mkdir(path, 493)
+            return: 0
+        end: os_dir_make
+        fn: os_self () char@
+            return: 0
+        end: os_self
+        fn: main (int: argc; char@@: argv) int
+            return: rs_cli(argc, argv)
+        end: main
+end: os

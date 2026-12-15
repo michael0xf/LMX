@@ -1,0 +1,2 @@
+address :@number\decimal\decnumber\decQuad number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
+hasAddress :int (address != 0)

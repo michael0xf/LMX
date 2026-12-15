@@ -1,0 +1,4 @@
+sub: ctl_check (int: n)
+    throws: range
+    if: n < 0
+        throw: range

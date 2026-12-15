@@ -1,0 +1,19 @@
+# Named path writes in native L2 code (an .lm2 file; SLICE.md §1a): the field's receiving context selects the store
+# (the book, #correspondence-stability: «Named receiving places use the ordinary admission contract») and the native
+# reference to Target\y holds that reference; Holder, which addressed the former fragment of x, keeps it (x 1). The
+# values fit the fields, so the checked routes (interp, forced) answer the same as native.
+@: Holder (
+    int: h 0
+)
+@: Target (
+    int: y 7
+)
+    int: x 1
+    @int: p 0
+)
+@: main_case (
+    main:
+    end: main
+)
+main_case\main()
+

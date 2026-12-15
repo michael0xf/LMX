@@ -1,0 +1,19 @@
+# h09_value_named: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+Observed\seen := SumContext\sum(first := 2; second := 3)
+int: code 7
+if: Observed\seen != 5
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

@@ -1,0 +1,9 @@
+# i64_novalue_admitted_frame: a declaration admits a record without a value (i64).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    i64: x
+)
+i64: v S\x
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

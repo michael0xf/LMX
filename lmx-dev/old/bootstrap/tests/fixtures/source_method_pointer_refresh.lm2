@@ -1,0 +1,24 @@
+probe:
+    methods:
+        return: int
+        one:
+            return: 1
+        two:
+            return: 2
+    ---
+    Signature :: @methods
+    library:
+        @Signature: selected @methods\one
+        return: int
+        change:
+            library\selected := @methods\two
+            return: selected()
+        fresh:
+            return: selected()
+    ---
+    Seen:
+        int: active 0
+        int: fresh 0
+    run:
+        Seen\active := library\change()
+        Seen\fresh := library\fresh()

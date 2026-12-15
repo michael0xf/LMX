@@ -1,0 +1,12 @@
+probe:
+    group:
+        int: a b
+        int: b 7
+        return: int
+        read:
+            return: a
+    ---
+    Seen:
+        int: value 0
+    run:
+        Seen\value := group\read()

@@ -1,0 +1,1 @@
+double: observed := seq\klib\kf_gammap(s z), difference := observed - reference

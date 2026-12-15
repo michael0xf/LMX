@@ -1,0 +1,6 @@
+WriteCounter:
+    stream :@document\binary\nanopb\pb_ostream_t
+    return: native_bool
+    run:
+        counter :uint64_t 150
+        return: document\binary\nanopb\pb_encode_varint(stream counter)

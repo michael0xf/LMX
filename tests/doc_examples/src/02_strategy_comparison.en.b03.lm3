@@ -1,0 +1,14 @@
+strategy:
+    value :int
+    selected :@ @twice
+    return: int
+    twice:
+        return: value * 2
+    thrice:
+        return: value * 3
+    apply:
+        return: selected(value)
+    demo:
+        first :int apply(5)
+        selected := @thrice
+        return: first + apply(5)

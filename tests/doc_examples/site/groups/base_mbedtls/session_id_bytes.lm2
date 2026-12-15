@@ -1,0 +1,4 @@
+const: data :@uchar crypto\mbedtls\session_id_bytes(session)
+size_t:
+    used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+    digits := used * 2

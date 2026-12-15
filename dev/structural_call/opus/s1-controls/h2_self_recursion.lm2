@@ -1,0 +1,18 @@
+# h2 (s2_self_recursion, Fable 18.17): the body Count in the DATA of D calls itself by its bare name until D\n
+# reaches 9; the counter is written and read by an explicit path. The author: «проверьте что упоминание себя работает,
+# для рекурсии точно работает». Expected 9 -- a value that is no answer code of the kernel, so a refusal cannot pass
+# for it.
+@: D (
+    int: n 0
+    return: int
+    Count(
+        D\n := D\n + 1
+        if: D\n < 9
+            Count()
+        return: D\n
+    )
+)
+int: a 0
+a := D\Count()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

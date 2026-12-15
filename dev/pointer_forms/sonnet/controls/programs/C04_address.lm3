@@ -1,0 +1,12 @@
+# C04_address: an address initializer gives a value
+# Form: @[]int: arrayPtr
+# Norm: TYPE_DECLARATION_FORMS section 2 (an address initializer after the name)
+Case:
+    int: seen 0
+    run:
+        []int: a [1 2 3]
+        @[]int: arrayPtr @a
+        if: arrayPtr = nil
+            data\seen := 1
+        else:
+            data\seen := 42

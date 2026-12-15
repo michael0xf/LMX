@@ -1,0 +1,5 @@
+# rf_ix_a, 4 Dec 2026 (helper, Request CODER-HELPER-S3-SQUARE-20261204-S3): index read glued (root style, address_array_type_refs form).
+# Pair with rf_ix_b: v[2] -> 3, zero-based (address_array_type_refs.expected).
+[]int: v [1 2 3]
+@: Observed (int: seen 0)
+Observed\seen := v[2]

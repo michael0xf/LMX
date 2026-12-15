@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
+unsupported :int (status = CurlNative\CURLE_UNKNOWN_OPTION())

@@ -1,0 +1,11 @@
+# Native additions for base:decnumber.
+include: "../number.lm2"
+
+DecNumberNative:
+    Decimal64ContextCall:
+        return: int
+        run:
+            return: c.DEC_INIT_DECIMAL64
+    ---
+    Decimal64ContextCallSignature :: Decimal64ContextCall
+    decimal64Context :@Decimal64ContextCallSignature @(Decimal64ContextCall\run)

@@ -1,0 +1,3 @@
+# e7_c_exit
+include: "<stdlib.h>"
+c.exit(7)

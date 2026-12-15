@@ -1,0 +1,8 @@
+{
+  "format": "lmx-bootstrap-check-1",
+  "inputs": ["records.lm2", "lexer.lm2", "rules.lm2", "gate.lm2",
+             "../kernel-draft/kernel/memory.lm2", "../kernel-draft/kernel/platform.lm2"],
+  "entry": "Gate\\run\\main",
+  "data_model": "lp64",
+  "targetOs": "linux"
+}

@@ -1,0 +1,5 @@
+ReadCgltfComponentSize:
+    component_type :image\scene\cgltf\cgltf_component_type
+    return: image\scene\cgltf\cgltf_size
+    run:
+        return: image\scene\cgltf\cgltf_component_size(component_type)

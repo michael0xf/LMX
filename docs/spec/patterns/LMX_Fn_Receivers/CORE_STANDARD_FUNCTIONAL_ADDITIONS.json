@@ -1,0 +1,2342 @@
+{
+  "date": "2026-11-23",
+  "baseline_public_count": 123,
+  "entries": [
+    {
+      "name": "take",
+      "api": "FxStdCut\\take",
+      "signature": "items; count -> same-profile Array",
+      "arguments": "items; count",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Fresh prefix; count is clamped to 0..length.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_take_normal",
+        "SF_take_negative",
+        "SF_take_large"
+      ],
+      "definition": "FxStdCut",
+      "characters": 322,
+      "sha256": "3f77926002aa08afa824f6d916f1c9d97831908c2662549b13d3a1fa4101676b",
+      "family": "default",
+      "call": {
+        "target": "FxStdCut\\take",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\take",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "items :@",
+          "count :int"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdCut:\n    items :@\n    count :int\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "drop",
+      "api": "FxStdCut\\drop",
+      "signature": "items; count -> same-profile Array",
+      "arguments": "items; count",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Fresh suffix after a clamped count.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_drop_negative",
+        "SF_drop_large"
+      ],
+      "definition": "FxStdCut",
+      "characters": 322,
+      "sha256": "3f77926002aa08afa824f6d916f1c9d97831908c2662549b13d3a1fa4101676b",
+      "family": "default",
+      "call": {
+        "target": "FxStdCut\\drop",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\drop",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "items :@",
+          "count :int"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdCut:\n    items :@\n    count :int\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "splitAt",
+      "api": "FxStdCut\\splitAt",
+      "signature": "items; count -> FxPair(first prefix, second suffix)",
+      "arguments": "items; count",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Both slices use one clamped cut; source remains unchanged.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_splitAt_middle"
+      ],
+      "definition": "FxStdCut",
+      "characters": 322,
+      "sha256": "3f77926002aa08afa824f6d916f1c9d97831908c2662549b13d3a1fa4101676b",
+      "family": "default",
+      "call": {
+        "target": "FxStdCut\\splitAt",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\splitAt",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "items :@",
+          "count :int"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdCut:\n    items :@\n    count :int\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "takeWhile",
+      "api": "FxStdPrefix\\takeWhile",
+      "signature": "items; accepts -> same-profile Array",
+      "arguments": "items; accepts",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Longest true prefix; predicate runs once per visited item, including first rejection.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://docs.python.org/3/library/itertools.html",
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+      ],
+      "acceptance": [
+        "SF_takeWhile_stop"
+      ],
+      "definition": "FxStdPrefix",
+      "characters": 476,
+      "sha256": "6a607b3c83a0e340f74625f77b417450f6b5860e9efedd72d0d96cecffc825c8",
+      "family": "default",
+      "call": {
+        "target": "FxStdPrefix\\takeWhile",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\takeWhile",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: accepts"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdPrefix:\n    @: items accepts\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "dropWhile",
+      "api": "FxStdPrefix\\dropWhile",
+      "signature": "items; accepts -> same-profile Array",
+      "arguments": "items; accepts",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Suffix begins with first rejected item; no later predicates are evaluated.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://docs.python.org/3/library/itertools.html",
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+      ],
+      "acceptance": [
+        "SF_dropWhile_stop"
+      ],
+      "definition": "FxStdPrefix",
+      "characters": 476,
+      "sha256": "6a607b3c83a0e340f74625f77b417450f6b5860e9efedd72d0d96cecffc825c8",
+      "family": "default",
+      "call": {
+        "target": "FxStdPrefix\\dropWhile",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\dropWhile",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: accepts"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdPrefix:\n    @: items accepts\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "span",
+      "api": "FxStdPrefix\\span",
+      "signature": "items; accepts -> FxPair(prefix, suffix)",
+      "arguments": "items; accepts",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "One prefix scan supplies both parts, without reevaluating an effectful predicate.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_span_stop"
+      ],
+      "definition": "FxStdPrefix",
+      "characters": 476,
+      "sha256": "6a607b3c83a0e340f74625f77b417450f6b5860e9efedd72d0d96cecffc825c8",
+      "family": "default",
+      "call": {
+        "target": "FxStdPrefix\\span",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\span",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: accepts"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdPrefix:\n    @: items accepts\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "partition",
+      "api": "FxStdPartition\\partition",
+      "signature": "items; accepts -> FxPair(accepted, rejected)",
+      "arguments": "items; accepts",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Stable two-way partition with exactly one predicate call per item.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_partition_stable",
+        "SF_partition_typedEmpty"
+      ],
+      "definition": "FxStdPartition",
+      "characters": 472,
+      "sha256": "95d3a9bba0180420fed23fb28cbec152991238398edcb720eb4c9f7b8d5c68e6",
+      "family": "default",
+      "call": {
+        "target": "FxStdPartition\\partition",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\partition",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: accepts"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdPartition:\n    @: items accepts\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "enumerate",
+      "api": "FxStdEnumerate\\enumerate",
+      "signature": "items; start=0 -> Array of FxPair(int index record, item record)",
+      "arguments": "items; start=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Indices are admitted to the current int type from exact arithmetic; no wrapping index is accepted.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/builtins/functions.html",
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+      ],
+      "acceptance": [
+        "SF_enumerate_offset",
+        "SF_enumerate_overflow"
+      ],
+      "definition": "FxStdEnumerate",
+      "characters": 388,
+      "sha256": "1250947e63ac6ad7d9a125fd0f1e575809dc83da375af64df5f6e2346c15cb17",
+      "family": "default",
+      "call": {
+        "target": "FxStdEnumerate\\enumerate",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\enumerate",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "items :@",
+          "start :int 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdEnumerate:\n    items :@\n    start :int 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "windows",
+      "api": "FxStdWindows\\windows",
+      "signature": "items; width=2; step=1; partial=0 -> Array of same-profile Array windows",
+      "arguments": "items; width=2; step=1; partial=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Positive width/step; full windows by default. partial permits one last nonempty short window. No suffix after a window reaches the end.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://doc.rust-lang.org/std/primitive.slice.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_windows_pairwise",
+        "SF_windows_full",
+        "SF_windows_partial",
+        "SF_windows_noRedundantSuffix",
+        "SF_windows_zeroWidth"
+      ],
+      "definition": "FxStdWindows",
+      "characters": 448,
+      "sha256": "0f4f2cbeac0c9ed145ad195ac968093a4af6320312d62c06fc3bedc9a650631e",
+      "family": "default",
+      "call": {
+        "target": "FxStdWindows\\windows",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\windows",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "items :@",
+          "int: width := 2",
+          "int: step := 1",
+          "int: partial := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdWindows:\n    items :@\n    int:\n        width := 2\n        step := 1\n        partial := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "chunks",
+      "api": "FxStdChunks\\chunks",
+      "signature": "items; size; strict=0 -> Array of same-profile Array chunks",
+      "arguments": "items; size; strict=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Nonoverlapping chunks, final short chunk permitted unless strict; invalid size fails before iteration.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/library/itertools.html",
+        "https://doc.rust-lang.org/std/primitive.slice.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_chunks_tail",
+        "SF_chunks_strict",
+        "SF_chunks_zeroSize"
+      ],
+      "definition": "FxStdChunks",
+      "characters": 246,
+      "sha256": "a18e13ee0a1797d2039d2b60084fed6538d617e966dd7d8700870d735f1ee6bc",
+      "family": "default",
+      "call": {
+        "target": "FxStdChunks\\chunks",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\chunks",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "items :@",
+          "int: size",
+          "int: strict := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdChunks:\n    items :@\n    int: size strict := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "intersperse",
+      "api": "FxStdIntersperse\\intersperse",
+      "signature": "items; separatorRecord -> same-profile Array",
+      "arguments": "items; separatorRecord",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Insert an admitted separator between items; empty and singleton inputs do not admit an unused separator.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html"
+      ],
+      "acceptance": [
+        "SF_intersperse_normal",
+        "SF_intersperse_empty",
+        "SF_intersperse_singleton"
+      ],
+      "definition": "FxStdIntersperse",
+      "characters": 530,
+      "sha256": "f4d963844a19686e55f1fd345bef6f94722d3666505699a8d21e20a3228b80b4",
+      "family": "default",
+      "call": {
+        "target": "FxStdIntersperse\\intersperse",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\intersperse",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: separator"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdIntersperse:\n    @: items separator\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "join",
+      "api": "FxStdJoin\\join",
+      "signature": "parts; separator -> Array under existing concat profile",
+      "arguments": "parts; separator",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Separate sequence parts and concatenate; empty parts returns a fresh empty sequence of separator profile.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html"
+      ],
+      "acceptance": [
+        "SF_intercalate_normal",
+        "SF_intercalate_empty"
+      ],
+      "definition": "FxStdJoin",
+      "characters": 258,
+      "sha256": "f26cab28a07a940e9681a3c3a7ef4c517afcb3b1116d62769cb5e3908af20a35",
+      "family": "Array",
+      "call": {
+        "target": "FxStdJoin\\join",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\join_Array",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: parts",
+          "@: separator"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdJoin:\n    @: parts separator\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "unzip",
+      "api": "FxStdUnzip\\unzip",
+      "signature": "pairs -> FxPair(first record Array, second record Array)",
+      "arguments": "pairs",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Reverse the existing zip FxPair protocol; empty input returns two fresh empty record Arrays.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+      ],
+      "acceptance": [
+        "SF_unzip_zipRoundTrip",
+        "SF_unzip_empty"
+      ],
+      "definition": "FxStdUnzip",
+      "characters": 317,
+      "sha256": "b6e3b2833eb6d7535e1d15d6c77c49675841feef3fd582fff027aaf99d0ec45a",
+      "family": "default",
+      "call": {
+        "target": "FxStdUnzip\\unzip",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\unzip",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "pairs :@"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdUnzip:\n    pairs :@\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "foldr",
+      "api": "FxStdRightFold\\foldr",
+      "signature": "items; seedRecord; step -> typed result record",
+      "arguments": "items; seedRecord; step",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Strict finite right fold; step(item,accumulator), right-to-left callback order.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_foldr_nonCommutative",
+        "SF_foldr_empty"
+      ],
+      "definition": "FxStdRightFold",
+      "characters": 292,
+      "sha256": "a7d13dfa9f7ef58f71733fb611aed985568926cdfd8fed59b7c1c78fc1738a6a",
+      "family": "default",
+      "call": {
+        "target": "FxStdRightFold\\foldr",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\foldr",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: seed",
+          "@: step"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdRightFold:\n    @: items seed step\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "scanr",
+      "api": "FxStdRightFold\\scanr",
+      "signature": "items; seedRecord; step -> record Array",
+      "arguments": "items; seedRecord; step",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Right scan includes the seed at the final position; right-to-left callbacks.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://www.scala-lang.org/api/2.13.18/scala/collection/immutable/List.html"
+      ],
+      "acceptance": [
+        "SF_scanr_nonCommutative",
+        "SF_scanr_empty"
+      ],
+      "definition": "FxStdRightFold",
+      "characters": 292,
+      "sha256": "a7d13dfa9f7ef58f71733fb611aed985568926cdfd8fed59b7c1c78fc1738a6a",
+      "family": "default",
+      "call": {
+        "target": "FxStdRightFold\\scanr",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\scanr",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: seed",
+          "@: step"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdRightFold:\n    @: items seed step\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "filterMap",
+      "api": "FxStdMaybeMap\\filterMap",
+      "signature": "items; transform -> record Array",
+      "arguments": "items; transform",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Map to Maybe and keep present values, preserving zero/empty/reference values.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+      ],
+      "acceptance": [
+        "SF_filterMap_selection",
+        "SF_filterMap_zeroPresent",
+        "SF_filterMap_directNullReference",
+        "SF_filterMap_directReferenceIdentity"
+      ],
+      "definition": "FxStdMaybeMap",
+      "characters": 356,
+      "sha256": "f491f8020bb56515631b9be70962cedb51455f503e9948fb7e2f93320889db22",
+      "family": "default",
+      "call": {
+        "target": "FxStdMaybeMap\\filterMap",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\filterMap",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: transform"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdMaybeMap:\n    @: items transform\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "mapWhile",
+      "api": "FxStdMaybeMap\\mapWhile",
+      "signature": "items; transform -> record Array",
+      "arguments": "items; transform",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Map to Maybe; stop at first none, without calling later items.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+      ],
+      "acceptance": [
+        "SF_mapWhile_shortCircuit",
+        "SF_mapWhile_directNone"
+      ],
+      "definition": "FxStdMaybeMap",
+      "characters": 356,
+      "sha256": "f491f8020bb56515631b9be70962cedb51455f503e9948fb7e2f93320889db22",
+      "family": "default",
+      "call": {
+        "target": "FxStdMaybeMap\\mapWhile",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\mapWhile",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: transform"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdMaybeMap:\n    @: items transform\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "findMap",
+      "api": "FxStdMaybeMap\\findMap",
+      "signature": "items; transform -> FxMaybe",
+      "arguments": "items; transform",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Return the first present callback result; return none when all are absent.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html"
+      ],
+      "acceptance": [
+        "SF_findMap_first",
+        "SF_findMap_absent"
+      ],
+      "definition": "FxStdMaybeMap",
+      "characters": 356,
+      "sha256": "f491f8020bb56515631b9be70962cedb51455f503e9948fb7e2f93320889db22",
+      "family": "default",
+      "call": {
+        "target": "FxStdMaybeMap\\findMap",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\findMap",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: transform"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdMaybeMap:\n    @: items transform\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "mapAccumL",
+      "api": "FxStdMapAccum\\mapAccumL",
+      "signature": "items; seedRecord; step -> FxPair(final state record, output record Array)",
+      "arguments": "items; seedRecord; step",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "step(state,item) returns FxPair(next state,output); callbacks left-to-right.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html"
+      ],
+      "acceptance": [
+        "SF_mapAccumL_stateAndOutput",
+        "SF_mapAccumL_directPairMixedTypes"
+      ],
+      "definition": "FxStdMapAccum",
+      "characters": 217,
+      "sha256": "7291e7db1e94fb176afff08fb44a2e6ea117b3cdea7022199db5cb744cd37938",
+      "family": "default",
+      "call": {
+        "target": "FxStdMapAccum\\mapAccumL",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\mapAccumL",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: seed",
+          "@: step"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdMapAccum:\n    @: items seed step\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "mapAccumR",
+      "api": "FxStdMapAccum\\mapAccumR",
+      "signature": "items; seedRecord; step -> FxPair(final state record, output record Array)",
+      "arguments": "items; seedRecord; step",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Same stateful transform, callbacks right-to-left, outputs at original positions.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html"
+      ],
+      "acceptance": [
+        "SF_mapAccumR_stateAndOutput"
+      ],
+      "definition": "FxStdMapAccum",
+      "characters": 217,
+      "sha256": "7291e7db1e94fb176afff08fb44a2e6ea117b3cdea7022199db5cb744cd37938",
+      "family": "default",
+      "call": {
+        "target": "FxStdMapAccum\\mapAccumR",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\mapAccumR",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: seed",
+          "@: step"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdMapAccum:\n    @: items seed step\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "groupAdjacent",
+      "api": "FxStdGroupAdjacent\\groupAdjacent",
+      "signature": "items; keyOf; sameKey -> Array of FxGroup(key,items)",
+      "arguments": "items; keyOf=0; sameKey=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "stable grouping; optional identity projection and shared equality, each key computed once",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/library/itertools.html",
+        "https://doc.rust-lang.org/std/primitive.slice.html"
+      ],
+      "acceptance": [
+        "SF_groupAdjacent_separateRuns",
+        "SF_groupAdjacent_empty"
+      ],
+      "definition": "FxStdGroupAdjacent",
+      "characters": 726,
+      "sha256": "d67a4e4957115cbedd84a86bd17bcca576c5e3fb302d5ce4aace17f4613d8d8f",
+      "family": "default",
+      "call": {
+        "target": "FxStdGroupAdjacent\\groupAdjacent",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\groupAdjacent",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: keyOf := 0",
+          "@: sameKey := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdGroupAdjacent:\n    @:\n        items\n        keyOf := 0\n        sameKey := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "replicate",
+      "api": "FxStdReplicate\\replicate",
+      "signature": "valueRecord; count -> record Array",
+      "arguments": "valueRecord; count",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Finite copies of one ready value record; negative count gives empty; reference values retain one target.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://docs.python.org/3/library/itertools.html"
+      ],
+      "acceptance": [
+        "SF_replicate_finite",
+        "SF_replicate_negative",
+        "SF_replicate_referenceIdentity"
+      ],
+      "definition": "FxStdReplicate",
+      "characters": 201,
+      "sha256": "f4e785aad238a87afdc5310531f3c717797e081e78e0b851eae234e3f940c4c5",
+      "family": "default",
+      "call": {
+        "target": "FxStdReplicate\\replicate",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\replicate",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "value :@",
+          "count :int"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdReplicate:\n    value :@\n    count :int\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "cycle",
+      "api": "FxStdCycle\\cycle",
+      "signature": "items; count -> same-profile Array",
+      "arguments": "items; count; rejectNegative=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Required finite repetition count; nonpositive count gives empty; preflight result size.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html",
+        "https://docs.python.org/3/library/itertools.html"
+      ],
+      "acceptance": [
+        "SF_cycle_finite",
+        "SF_cycle_typedEmpty",
+        "SF_cycle_negative",
+        "SF_cycle_overflow"
+      ],
+      "definition": "FxStdCycle",
+      "characters": 343,
+      "sha256": "e3d75f5067d966276780f8cf7c7306fdd10c136d6a08e771cad4e78344025bb2",
+      "family": "default",
+      "call": {
+        "target": "FxStdCycle\\cycle",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\cycle_default",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "items :@",
+          "int: count",
+          "int: rejectNegative := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdCycle:\n    items :@\n    int: count rejectNegative := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "starmap",
+      "api": "FxStdStarMap\\starmap",
+      "signature": "rows; operation -> record Array",
+      "arguments": "rows; operation",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Each ready row becomes one actual vector; one typed callback result per row. No source graph field is executed while reading it.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/library/itertools.html"
+      ],
+      "acceptance": [
+        "SF_starmap_rows",
+        "SF_starmap_oneWholeArrayActual"
+      ],
+      "definition": "FxStdStarMap",
+      "characters": 348,
+      "sha256": "999f4d3d12f7a885f2715c35c6244942b3605b40f8b0c9c03bc0959c4fe6c86b",
+      "family": "default",
+      "call": {
+        "target": "FxStdStarMap\\starmap",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\starmap",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: rows",
+          "@: operation"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdStarMap:\n    @: rows operation\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "zipLongest",
+      "api": "FxStdZipLongest\\zipLongest",
+      "signature": "first; second; fillRecord -> Array of FxPair",
+      "arguments": "first; second; fillRecord",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Two sequences padded to the longer length with the explicit complete fill value record.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/library/itertools.html"
+      ],
+      "acceptance": [
+        "SF_zipLongest_fill",
+        "SF_zipLongest_empty"
+      ],
+      "definition": "FxStdZipLongest",
+      "characters": 390,
+      "sha256": "0c141c9f36768f4049f2de3bfe1396d714464a0b90a2834c23adc936fb644821",
+      "family": "default",
+      "call": {
+        "target": "FxStdZipLongest\\zipLongest",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\zipLongest",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: fill"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdZipLongest:\n    @: first second fill\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "collect",
+      "api": "FxStdCollect\\collect",
+      "signature": "next; limit=-1 -> record Array",
+      "arguments": "next; limit=-1",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Nullary producer through the existing call bridge until its Stop(), or finite limit; other declared failures retain their name and payload inside FxCallFailure.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://doc.rust-lang.org/std/iter/trait.Iterator.html",
+        "https://docs.python.org/3/builtins/functions.html"
+      ],
+      "acceptance": [
+        "SF_collect_stop",
+        "SF_collect_bounded",
+        "SF_collect_zeroLimit",
+        "SF_collect_wrappedFailure",
+        "SF_collect_typedPayloads",
+        "SF_collect_kernelFailure",
+        "SF_collect_badLimit"
+      ],
+      "definition": "FxStdCollect",
+      "characters": 449,
+      "sha256": "791ffe21ad40f143241297a691a7d91dc9d2ed9d6708a4b8ed92322c9ee4d897",
+      "family": "default",
+      "call": {
+        "target": "FxStdCollect\\collect",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\collect",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "next :@",
+          "limit :int -1"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdCollect:\n    next :@\n    limit :int -1\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "includes",
+      "api": "FxStdMembership\\includes",
+      "signature": "items; valueRecord; same -> int truth",
+      "arguments": "items; valueRecord; same=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Ordered short-circuit membership with explicit typed equality; no conflict with regex contains.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://doc.rust-lang.org/std/primitive.slice.html",
+        "https://hackage-content.haskell.org/package/base-4.20.2.0/docs/Data-List.html"
+      ],
+      "acceptance": [
+        "SF_includes_shortCircuit",
+        "SF_includes_empty"
+      ],
+      "definition": "FxStdMembership",
+      "characters": 136,
+      "sha256": "a242f0c91400dc3e16368b61b3aacefe14b8630a9462aac89d22e79eec5119b5",
+      "family": "default",
+      "call": {
+        "target": "FxStdMembership\\includes",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\includes",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: value",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "int",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdMembership:\n    @: items value same := 0\n    return: int"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "adjoin",
+      "api": "FxStdAdjoin\\adjoin",
+      "signature": "items; valueRecord; same -> Array",
+      "arguments": "items; valueRecord; same=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Return original source if already present; otherwise return a fresh same-profile Array with the new value prepended.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://www.lispworks.com/documentation/HyperSpec/Body/f_adjoin.htm"
+      ],
+      "acceptance": [
+        "SF_adjoin_prepend",
+        "SF_adjoin_identityWhenPresent"
+      ],
+      "definition": "FxStdAdjoin",
+      "characters": 241,
+      "sha256": "6f246b702921022949b78fd2010c0e1f90356d872747e12085949eea26c15d11",
+      "family": "default",
+      "call": {
+        "target": "FxStdAdjoin\\adjoin",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\adjoin",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: value",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdAdjoin:\n    @: items value same := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "union",
+      "api": "FxStdSets\\union",
+      "signature": "first; second; same -> Array under concat profile",
+      "arguments": "first; second; same=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Unique first occurrences from first then second; pure equivalence relation required.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/builtins/stdtypes.html#set-types-set-frozenset",
+        "https://doc.rust-lang.org/std/collections/struct.HashSet.html"
+      ],
+      "acceptance": [
+        "SF_union_stable"
+      ],
+      "definition": "FxStdSets",
+      "characters": 487,
+      "sha256": "6335f195caac533be87f0fb990802dc0a3ddaaf281bef06d6766d58b466c6f38",
+      "family": "default",
+      "call": {
+        "target": "FxStdSets\\union",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\union",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "intersection",
+      "api": "FxStdSets\\intersection",
+      "signature": "first; second; same -> first-profile Array",
+      "arguments": "first; second; same=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Unique first-source values present in second, preserving first-source order.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/builtins/stdtypes.html#set-types-set-frozenset",
+        "https://doc.rust-lang.org/std/collections/struct.HashSet.html"
+      ],
+      "acceptance": [
+        "SF_intersection_stable"
+      ],
+      "definition": "FxStdSets",
+      "characters": 487,
+      "sha256": "6335f195caac533be87f0fb990802dc0a3ddaaf281bef06d6766d58b466c6f38",
+      "family": "default",
+      "call": {
+        "target": "FxStdSets\\intersection",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\intersection",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "difference",
+      "api": "FxStdSets\\difference",
+      "signature": "first; second; same -> first-profile Array",
+      "arguments": "first; second; same=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Unique first-source values absent from second; set difference, not Haskell list multiset subtraction.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/builtins/stdtypes.html#set-types-set-frozenset",
+        "https://doc.rust-lang.org/std/collections/struct.HashSet.html"
+      ],
+      "acceptance": [
+        "SF_difference_setNotMultiset"
+      ],
+      "definition": "FxStdSets",
+      "characters": 487,
+      "sha256": "6335f195caac533be87f0fb990802dc0a3ddaaf281bef06d6766d58b466c6f38",
+      "family": "default",
+      "call": {
+        "target": "FxStdSets\\difference",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\difference",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "symmetricDifference",
+      "api": "FxStdSets\\symmetricDifference",
+      "signature": "first; second; same -> Array under concat profile",
+      "arguments": "first; second; same=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "First-only values then second-only values, each once; use existing difference and concat.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/builtins/stdtypes.html#set-types-set-frozenset",
+        "https://doc.rust-lang.org/std/collections/struct.HashSet.html"
+      ],
+      "acceptance": [
+        "SF_symmetricDifference_stable"
+      ],
+      "definition": "FxStdSets",
+      "characters": 487,
+      "sha256": "6335f195caac533be87f0fb990802dc0a3ddaaf281bef06d6766d58b466c6f38",
+      "family": "default",
+      "call": {
+        "target": "FxStdSets\\symmetricDifference",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\symmetricDifference",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "isSubset",
+      "api": "FxStdSubset\\isSubset",
+      "signature": "first; second; same -> int truth",
+      "arguments": "first; second; same=0",
+      "source": "coreStandardFunctional",
+      "source_file": "src/coreStandardFunctional.lmx",
+      "scope": "Every equivalence class from first appears in second; multiplicity is ignored.",
+      "contracts": {
+        "input_sequences": "finite admitted dense []T or Structure/[]@ except unzip, which accepts FxPair records produced by zip",
+        "value_transport": "parameters named *Record and generic seed/value/fill/separator use existing complete typed value records; scalar callers may use (value record)",
+        "evaluation": "eager finite result; written callback order is part of the contract",
+        "failures": "existing FxCallFailure envelope for declared callback failures; collect consumes producer Stop; bridge/kernel failures retain their ordinary finite names",
+        "ownership": "one owning Message; no hidden closure/graph/environment or automatic lifetime extension",
+        "runtime_status": "NOT_RUN"
+      },
+      "source_urls": [
+        "https://docs.python.org/3/builtins/stdtypes.html#set-types-set-frozenset",
+        "https://doc.rust-lang.org/std/collections/struct.HashSet.html"
+      ],
+      "acceptance": [
+        "SF_isSubset_duplicates",
+        "SF_isSubset_missing",
+        "SF_isSubset_empty"
+      ],
+      "definition": "FxStdSubset",
+      "characters": 161,
+      "sha256": "d31644c72cceaf4dd5460385cfbb9fb6a08c867dd631b50872df7a391a75b47f",
+      "family": "default",
+      "call": {
+        "target": "FxStdSubset\\isSubset",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\isSubset",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardFunctional.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "int",
+        "declared_throws": [
+          "FxArity",
+          "FxCallFailure",
+          "FxIndex",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "ReceiverPermutation",
+          "SequenceElement",
+          "SequenceSize",
+          "SequenceStep"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxStdSubset:\n    @: first second same := 0\n    return: int"
+      },
+      "runtime_status": "NOT_RUN"
+    }
+  ],
+  "new_public_count": 33,
+  "new_kernel_providers": [],
+  "new_parser_modes": [],
+  "source_semantics": "23-Nov specification, ordinary native/walker execution, typed value-record and dynamic-binding model",
+  "implemented_scope": "33 finite functional/collection operations plus reusable internal engines; not a claim that every foreign standard-library feature is now covered",
+  "existing_reused": [
+    "map",
+    "filter",
+    "foldl",
+    "scanl",
+    "bind",
+    "traverse",
+    "zip",
+    "zipWith",
+    "concat",
+    "reverse",
+    "slice",
+    "range",
+    "index",
+    "count",
+    "findFirst",
+    "unique",
+    "sort",
+    "apply",
+    "partial",
+    "flip",
+    "some",
+    "none",
+    "record",
+    "FxSeqInfo",
+    "FxSeqRead",
+    "FxSeqAllocate",
+    "FxSeqAdmit",
+    "FxSeqPush",
+    "FxSeqSize"
+  ],
+  "deliberate_differences": [
+    "Finite eager Arrays do not reproduce Haskell lazy/infinite lists or consuming Python/Rust iterators.",
+    "cycle requires a finite count; replicate returns a record Array.",
+    "unzip uses the existing named FxPair protocol, not an arbitrary two-field row without admission.",
+    "set results have stable first-occurrence order and eliminate duplicates; difference is set difference, not list multiset subtraction.",
+    "adjoin preserves source identity when present; its fresh-array absent case does not claim linked-list tail sharing.",
+    "The existing callback failure envelope is documented; collect consumes Stop and preserves other producer names/payloads in FxCallFailure."
+  ],
+  "operator_contract": "No prefix-only operator kind is introduced. Any operand wrapper must use ordinary OPERANDS_TEMPLATE left/right and the existing common prefix/infix rules. This file adds ordinary receivers, not parser special cases.",
+  "source_sha256": "da6e465f3ef57b12aa5e121533e2dd80d484817da13c927cf0b16bf7220a54c1",
+  "canonical_inventory": "catalog.json",
+  "canonical_migration": "CANONICAL_MIGRATION.json",
+  "runtime_executed": false
+}

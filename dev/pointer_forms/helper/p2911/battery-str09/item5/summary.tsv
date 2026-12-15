@@ -1,0 +1,40 @@
+probe	parse	interp	native-emit	native-run	native-p.c	forced-emit	forced-run	emitted-word-row
+str2_backslash_ord	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv4: lmx_graph_word(l2_g, "\"a\\nb\"", 6U)
+str2_backslash_raw	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv4: lmx_graph_word(l2_g, "\"\"\"a\\nb\"\"\"", 10U)
+str2_block_cr_breaks	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 367:42: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:42: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===
+line A
+line B
+===", 21U)
+str2_block_crlf_bare_ends	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 367:42: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:42: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===
+hello
+===", 14U)
+str2_block_crlf_first_empty	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 367:42: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:42: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===
+
+===", 9U)
+str2_block_empty_body	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 367:42: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:42: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===
+===", 7U)
+str2_block_midline_run	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 311:42: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:42: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===
+x\"\"\"y
+x====y
+===", 20U)
+str2_block_reduction	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 311:42: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:42: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===
+line one
+==
+====
+=====
+===", 30U)
+str2_block_value	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 311:42: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:42: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===
+hello
+===", 13U)
+str2_char_stays	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv4: lmx_graph_word(l2_g, "checks", 6U)
+str2_fence4_hello	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv4: lmx_graph_word(l2_g, "\"\"\"\"hello\"\"\"\"", 13U)
+str2_fence_tail_layout	parsed	graph: run answered 3	l1trans: l1trans parse error 19 at 367:45: unescaped newline in string literal	-	no	l1trans: l1trans parse error 19 at 142:45: unescaped newline in string literal	-	native: l2_gv4: lmx_graph_word(l2_g, "===   
+hello
+===", 16U)
+str2_name_contract	parsed	no run answer line	p.lm1 only	-	no	emitted	-	
+str2_ord_triple	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv4: lmx_graph_word(l2_g, "\"\"\"x\"\"\"", 7U)
+str2_other_kind	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv4: lmx_graph_word(l2_g, "\"\"\"x'''y\"\"\"", 11U)
+str2_single_series	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv4: lmx_graph_word(l2_g, "'''x'''", 7U)
+str2_unterminated	parsed	no run answer line	p.lm1 only	-	no	emitted	-	
+str2_zero_byte	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv3: lmx_graph_word(l2_g, "\"\"\"a", 4U)
+str2_zero_byte_length	parsed	graph: run answered 3	emitted	lmx: R0 was stopped: its turn failed	yes	emitted	lmx: R0 was stopped: its turn failed	native: l2_gv5: lmx_graph_word(l2_g, "n", 1U)

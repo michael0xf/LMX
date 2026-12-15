@@ -1,0 +1,30 @@
+# By-name comparison of the linux-s5-14 controls against the accepted ninth set (Request CODER-HELPER-CORPUS-MIGRATION-20261204-13, helper, 5 Dec 2026).
+# Linux s5-14: the eight sets through run_all_posix.sh with the s5-14 Graph
+# (sha256 f66f5e455c3a00ea3b142d0b5b0641e776e0376bbdc16301d77d83ce5888a543), DIRECT calls, no sandbox slot, no
+# machine.lock.d, no build; receipts in runs/ (declaration.out and the seven .out files, per-set dirs).
+# compiled_return: the original check_compiled_return_contract.py on the linux-s5-14 stage, direct
+# (stage gcc), rc 0 in 16 s, output runs/compiled_return + runs/compiled_return.out. Adaptation: the
+# task's literal relative output path (controls-posix/runs/compiled_return) is the ninth-set reference
+# itself, so the stand wrote into this receipt dir instead; the ninth-set reference was not touched.
+# The ninth-set reference: helper/p2911/controls-posix/runs/ (4 Dec); the s5-12 acceptance:
+# accept-s5-12/item4/runs/.
+# declaration: the whole 238-row declaration.out is line-for-line identical to the ninth set's and to
+#   the s5-12 acceptance's (0 diffs), so the 41 reds carry the same names and the same observed answers.
+# scope/sources/chain: the per-row lines are identical to both references; the only differing line is
+#   the summary's graph sha256.
+# preflight/syscheck: byte-identical .out (0 diffs).
+# admission/emit: the summary line's receipts path is the only difference; the per-case results.tsv
+#   rows are identical to the ninth set's (0 diffs).
+# compiled_return: the .out (23 lines, the Translated L1 SHA-256 included) is byte-identical to the
+#   ninth set's and to the s5-12 acceptance's (0 diffs); the case-directory names are the same 29.
+| set | s5-14 total/green | ninth set total/green | s5-12 total/green | differences by name |
+| --- | --- | --- | --- | --- |
+| declaration | 197/238 | 197/238 | 197/238 | none |
+| scope | 85/85 | 85/85 | 85/85 | none |
+| sources | 52/52 | 52/52 | 52/52 | none |
+| chain | 20/20 | 20/20 | 20/20 | none |
+| preflight | 40/40 | 40/40 | 40/40 | none |
+| syscheck | 69/69 | 69/69 | 69/69 | none |
+| admission | 64/64 | 64/64 | 64/64 | none |
+| emit | 6/6 | 6/6 | 6/6 | none |
+| compiled_return | 22/22 | 22/22 | 22/22 | none |

@@ -1,0 +1,2 @@
+measured :size_t image\stb\stbcc_grid_sizeof()
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,11 @@
+include: "<math.h>"
+
+probe:
+    Seen:
+        int: root 0
+        int: cosine 0
+    run:
+        double: value 81.0
+        double: zero 0.0
+        Seen\root := (cast: (int) c.sqrt(value))
+        Seen\cosine := (cast: (int) c.cos(zero))

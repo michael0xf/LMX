@@ -1,0 +1,12 @@
+@: Observed (
+    int: first 0
+)
+int: i 5
+@int: p @i
+int: first \p
+@: main_case (
+    main:
+        Observed\first := first
+    end: main
+)
+main_case\main()

@@ -1,0 +1,26 @@
+folder	name	s2k04	s2k04 graph	pwn01	pwn01 lines
+programs	index_group	exit 41	graph changed	exit 41	PW-ROUTE index
+programs	index_int_group	exit 41	graph changed	exit 41	PW-ROUTE index
+programs	index_int_plain	run 4	same graph	run 4	PW-INDEX-NUMBER
+programs	index_plain	exit 42	graph changed	exit 42	PW-ROUTE index
+programs	int_name_group	exit 47	same graph	exit 47	
+programs	int_path_group	exit 47	graph changed	exit 47	PW-ROUTE path
+programs	method_group	exit 41	same graph	exit 41	
+programs	method_plain	exit 42	same graph	exit 42	
+programs	name_group	exit 41	same graph	exit 41	
+programs	name_plain	exit 42	same graph	exit 42	
+programs	path_group	exit 41	graph changed	exit 41	PW-CONTRACT2 PW-ROUTE path
+programs	path_plain	exit 42	graph changed	exit 42	PW-ROUTE path
+reach	const_head_path_write	run 3	same graph	run 3	
+reach	const_path_write	run 4	same graph	run 4	PW-KIND
+reach	group_assign	build answered 2		build answered 2	
+reach	immutable_head_path_write	run 3	same graph	run 3	
+reach	immutable_head_read	run 3	same graph	run 3	
+reach	immutable_index_read	exit 41	same graph	exit 41	
+reach	immutable_index_write	run 4	same graph	run 4	PW-INDEX-NUMBER
+reach	immutable_path_write	run 4	same graph	run 4	PW-KIND
+reach	immutable_short_read	run 5	same graph	run 5	
+reach	immutable_size_path_write	run 4	same graph	run 4	PW-KIND
+reach	plain_index_write	run 4	same graph	run 4	PW-INDEX-NUMBER
+reach	plain_long_path_write	run 4	same graph	run 4	PW-KIND
+reach	plain_size_path_write	exit 41	graph changed	exit 41	PW-ROUTE path

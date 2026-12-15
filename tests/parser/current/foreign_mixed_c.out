@@ -1,0 +1,7 @@
+structure fields=2
+  frame head="h" body=structure fields=1
+    frame head="c.c.f" body=structure fields=1
+      atom "1"
+  frame head="u" body=structure fields=1
+    frame head="c.py.f" body=structure fields=1
+      atom "1"

@@ -1,0 +1,52 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    int: made 0
+Model:
+    int: item 1
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    add:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    end: add
+Named:
+    int: b 5
+    int: c 9
+Parts: 2 Ops\add 3 9
+Factory:
+    return: lmx
+    op:
+        Observed\made := Observed\made + 1
+        return: @Ops\add
+    end: op
+    names:
+        Observed\made := Observed\made + 1
+        return: @Named
+    end: names
+    parts:
+        Observed\made := Observed\made + 1
+        return: @Parts
+    end: parts
+Three:
+    int: a
+    int: b
+    int: c
+    save:
+        Observed\seen := a * 100 + b * 10 + c
+    end: save
+Case:
+    prior_refusal:
+        Three\save(@Model; 7; 2 Factory\op() 3)
+    unknown_tail:
+        Three\save(7; 2 Ops\add 3; unknown := Factory\op())
+    named_source:
+        Three\save(7; Factory\names())
+    mixed_source:
+        Three\save(7; Factory\parts())
+    plain:
+        Three\save(7; 5; 9)

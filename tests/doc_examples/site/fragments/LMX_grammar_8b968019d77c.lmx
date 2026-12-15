@@ -1,0 +1,5 @@
+volume :[](3)
+intVolume :[](3)int
+ptr_to_ptr :@(2)int
+pointers :[](R)@(P)int
+arrayPtr :@(P)[](R)int

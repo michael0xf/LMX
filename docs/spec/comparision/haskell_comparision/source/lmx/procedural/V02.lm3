@@ -1,0 +1,20 @@
+TicketCode:
+    candidate :[]char
+    return: int
+    accepts:
+        if: length(candidate) != 5
+            return: 0
+        i :int 0
+        while: i < 5
+            if: i != 2
+                char:
+                    first := '0'
+                    last := '9'
+                if: i < 2
+                    first := 'A'
+                    last := 'Z'
+                if: candidate[i] < first || candidate[i] > last
+                    return: 0
+                ---
+            i += 1
+        return: candidate[2] = '-'

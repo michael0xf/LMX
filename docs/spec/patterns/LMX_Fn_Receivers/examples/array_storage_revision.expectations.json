@@ -1,0 +1,79 @@
+{
+  "status": "NOT_RUN",
+  "scope": "Pending interpreter/native and both mixed-call directions; this is not a prior runtime receipt.",
+  "source": "array_storage_revision.lmx",
+  "entry_protocol": "Execute the named probe from an already running ordinary L3 root/handler. Negative probes receive pointer actuals to harness-owned Arrays.",
+  "cases": [
+    {
+      "id": "AR01",
+      "entry": "FxArrayRevisionAssignment\\run",
+      "status": "NOT_RUN",
+      "expected": "Same-shape whole-Array assignment copies elements; descriptor, parent, TypeRef, length and storage pointer of target stay unchanged.",
+      "expected_return": 1
+    },
+    {
+      "id": "AR02",
+      "entry": "FxArrayRevisionPointer\\run",
+      "status": "NOT_RUN",
+      "expected": "Array RHS writes pointee; pointer RHS rebinds once; numeric RHS 0 passes the same address admission and sets null, without a separate special-case branch.",
+      "expected_return": 1
+    },
+    {
+      "id": "AR03",
+      "entry": "FxArrayRevisionDynamicResize\\run",
+      "status": "NOT_RUN",
+      "expected": "Explicit resize changes a dynamic length before assignment; the later assignment does not resize or replace storage.",
+      "expected_return": 1
+    },
+    {
+      "id": "AR04",
+      "entry": "FxArrayRevisionFixedReplaceRange\\run",
+      "status": "NOT_RUN",
+      "expected": "Equal-size fixed mutation succeeds; provider trace contains no reserve or resize operation for target.",
+      "expected_return": 1
+    },
+    {
+      "id": "AR05",
+      "entry": "FxArrayRevisionFixedSizeChange\\run",
+      "status": "NOT_RUN",
+      "expected": "Fixed size change fails before any target write; target remains [1 2 3].",
+      "actuals": {
+        "target": "Pointer to harness-owned Array [3]int [1 2 3]",
+        "replacement": "Pointer to harness-owned Array [1]int [9]"
+      }
+    },
+    {
+      "id": "AR06",
+      "entry": "FxArrayRevisionLengthMismatch\\run",
+      "status": "NOT_RUN",
+      "expected": "Whole-Array length mismatch fails before any target write; target remains [1 2 3].",
+      "actuals": {
+        "target": "Pointer to harness-owned Array [3]int [1 2 3]",
+        "source": "Pointer to harness-owned Array [2]int [8 9]"
+      }
+    },
+    {
+      "id": "AR07",
+      "entry": "FxArrayRevisionNamedLink\\run",
+      "status": "NOT_RUN",
+      "expected_return": 1,
+      "expected": "@namedLink has the target Structure address and supplies it whole. Inspect TYPE/translation independently from the equal address value of the bare lmx-link; no link-cell address or extra pointer level is introduced."
+    },
+    {
+      "id": "AR08",
+      "entry": "FxArrayRevisionUniversalAddress\\run",
+      "status": "NOT_RUN",
+      "expected_pointer_value": 16384,
+      "expected": "Universal @ accepts the numeric address through the existing conversion/admission contract. The pointer is returned as a value and is never dereferenced."
+    },
+    {
+      "id": "AR09",
+      "entry": "FxArrayRevisionTypedAddress\\run",
+      "status": "NOT_RUN",
+      "expected": "satisfies and the conversion table check the supplied address against @int. The result for 16384 depends on the harness address/admission context; do not invent universal success/failure, reject merely because the RHS has type int, or store 16384 into the current pointee. Zero passes the same address check.",
+      "actuals": {
+        "address": "Harness-controlled numeric address; omitted default is 16384."
+      }
+    }
+  ]
+}

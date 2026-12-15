@@ -1,0 +1,2 @@
+address :@char document\binary\mpack\mpack_read_bytes_alloc(reader count)
+hasAddress :int (address != 0)

@@ -1,0 +1,1429 @@
+C99Native_base_tinyspline:
+    component :[]char "base:tinyspline"
+    Types:
+        lmx_base_tinyspline_readonly_char_dc91cf4635:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578:
+            source :[]char "const tsBSpline *"
+            role :[]char "parameter"
+        lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a:
+            source :[]char "const tsDeBoorNet *"
+            role :[]char "parameter"
+        lmx_base_tinyspline_readonly_tsReal_8648134a41:
+            source :[]char "const tsReal *"
+            role :[]char "parameter"
+        lmx_base_tinyspline_readonly_tsReal_cca051a663:
+            source :[]char "const tsReal * *"
+            role :[]char "parameter"
+        lmx_base_tinyspline_readonly_tsReal_da1f5ca811:
+            source :[]char "const tsReal *"
+            role :[]char "result"
+    Entries:
+        capi_aefed93ad97c6831:
+            symbol :[]char "ts_arr_fill"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 3086
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_7b6db2ab32a288d0:
+            symbol :[]char "ts_bspline_align"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline * s2 , tsReal epsilon , tsBSpline * s1_out , tsBSpline * s2_out , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2454
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_a837e2c0527b211c:
+            symbol :[]char "ts_bspline_bisect"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_bisect ( const tsBSpline * spline , tsReal value , tsReal epsilon , int persnickety , size_t index , int ascending , size_t max_iter , tsDeBoorNet * net , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1873
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_c5e2a8abe1aefce7:
+            symbol :[]char "ts_bspline_chord_lengths"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_chord_lengths ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * lengths , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2037
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_b32bba86cf117101:
+            symbol :[]char "ts_bspline_compute_rmf"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_compute_rmf ( const tsBSpline * spline , const tsReal * knots , size_t num , int has_first_normal , tsFrame * frames , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1998
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_e19fa71767afcd8f:
+            symbol :[]char "ts_bspline_control_point_at_ptr"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * spline , size_t index , const tsReal * * ctrlp , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 850
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_cca051a663"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_6f87a8888e8bc9cd:
+            symbol :[]char "ts_bspline_control_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , tsReal * * ctrlp , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 823
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_84de9b6415bcccab:
+            symbol :[]char "ts_bspline_control_points_ptr"
+            header :[]char "tinyspline.h"
+            signature :[]char "const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const tsReal *"
+            line :size_t 805
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_da1f5ca811"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_0eae1124a01e6d90:
+            symbol :[]char "ts_bspline_copy"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * dest , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1198
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_b9568333041150bd:
+            symbol :[]char "ts_bspline_degree"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 729
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_cc7b674cff9a5f6d:
+            symbol :[]char "ts_bspline_derive"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_derive ( const tsBSpline * spline , size_t n , tsReal epsilon , tsBSpline * deriv , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2228
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_8404a984ba4244d3:
+            symbol :[]char "ts_bspline_dimension"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 753
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_72e6f7af0c67fd49:
+            symbol :[]char "ts_bspline_domain"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min , tsReal * max )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1894
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_d523bff22a06794d:
+            symbol :[]char "ts_bspline_elevate_degree"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , size_t amount , tsReal epsilon , tsBSpline * elevated , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2418
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_3187c083f3c9565d:
+            symbol :[]char "ts_bspline_equidistant_knot_seq"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_equidistant_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots , size_t num_samples , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2119
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_37afc99e7f92c7fc:
+            symbol :[]char "ts_bspline_eval"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_eval ( const tsBSpline * spline , tsReal knot , tsDeBoorNet * net , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1741
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_a0ea985dde9d99b2:
+            symbol :[]char "ts_bspline_eval_all"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_eval_all ( const tsBSpline * spline , const tsReal * knots , size_t num , tsReal * * points , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1777
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_8657027055ba7ff5:
+            symbol :[]char "ts_bspline_free"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1225
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_f4652f5971a4ed11:
+            symbol :[]char "ts_bspline_init"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsBSpline TINYSPLINE_API ts_bspline_init ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsBSpline"
+            line :size_t 1096
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_0e97972d6b897f17:
+            symbol :[]char "ts_bspline_insert_knot"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_insert_knot ( const tsBSpline * spline , tsReal knot , size_t num , tsBSpline * result , size_t * k , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2264
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_894237e6d03e2d01:
+            symbol :[]char "ts_bspline_interpolate_catmull_rom"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_interpolate_catmull_rom ( const tsReal * points , size_t num_points , size_t dimension , tsReal alpha , const tsReal * first , const tsReal * last , tsReal epsilon , tsBSpline * spline , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1702
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_22bf8697fa005b0a:
+            symbol :[]char "ts_bspline_interpolate_cubic_natural"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_interpolate_cubic_natural ( const tsReal * points , size_t num_points , size_t dimension , tsBSpline * spline , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1645
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_a4d026b7b3872551:
+            symbol :[]char "ts_bspline_is_closed"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal epsilon , int * closed , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1917
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_5170e724aa0e6df2:
+            symbol :[]char "ts_bspline_knot_at"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t index , tsReal * knot , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 977
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_522631c370b9ea3e:
+            symbol :[]char "ts_bspline_knots"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * knots , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 956
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_d4dc7982c5ac9af7:
+            symbol :[]char "ts_bspline_knots_ptr"
+            header :[]char "tinyspline.h"
+            signature :[]char "const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const tsReal *"
+            line :size_t 938
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_da1f5ca811"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_e52f4f9af1a708ed:
+            symbol :[]char "ts_bspline_len_control_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 764
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_d30a210085c3ff5b:
+            symbol :[]char "ts_bspline_load"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_load ( const char * path , tsBSpline * spline , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2629
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_char_dc91cf4635"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_1c956098b7f6f2cd:
+            symbol :[]char "ts_bspline_morph"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_morph ( const tsBSpline * origin , const tsBSpline * target , tsReal t , tsReal epsilon , tsBSpline * out , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2504
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_503dc6452e631239:
+            symbol :[]char "ts_bspline_move"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1214
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_9764fc9f72f28155:
+            symbol :[]char "ts_bspline_new"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_new ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1126
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_24c2519de7526684:
+            symbol :[]char "ts_bspline_new_with_control_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_new_with_control_points ( size_t num_control_points , size_t dimension , size_t degree , tsBSplineType type , tsBSpline * spline , tsStatus * status , double first , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1170
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_7b197ea5261c1951:
+            symbol :[]char "ts_bspline_num_control_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 775
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_0e7bd610b395c7f5:
+            symbol :[]char "ts_bspline_num_knots"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 908
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_69578d70d1f9f4d1:
+            symbol :[]char "ts_bspline_order"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 740
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_c87a34de1164300d:
+            symbol :[]char "ts_bspline_parse_json"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_parse_json ( const char * json , tsBSpline * spline , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2572
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_char_dc91cf4635"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_fac91a60d66a3c93:
+            symbol :[]char "ts_bspline_sample"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num , tsReal * * points , size_t * actual_num , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1811
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_204054b3e0e0b02f:
+            symbol :[]char "ts_bspline_save"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_save ( const tsBSpline * spline , const char * path , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2593
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+                item1 :[]char "lmx_base_tinyspline_readonly_char_dc91cf4635"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_82a94117953eb0b9:
+            symbol :[]char "ts_bspline_set_control_point_at"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_set_control_point_at ( tsBSpline * spline , size_t index , const tsReal * ctrlp , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 894
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_6940683127885d1b:
+            symbol :[]char "ts_bspline_set_control_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , const tsReal * ctrlp , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 870
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_af9820033ee8c061:
+            symbol :[]char "ts_bspline_set_knot_at"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_set_knot_at ( tsBSpline * spline , size_t index , tsReal knot , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1061
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_8c03d25cc10c2567:
+            symbol :[]char "ts_bspline_set_knots"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_set_knots ( tsBSpline * spline , const tsReal * knots , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1001
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_d76819be90614b1f:
+            symbol :[]char "ts_bspline_set_knots_varargs"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_set_knots_varargs ( tsBSpline * spline , tsStatus * status , tsReal knot0 , double knot1 , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1033
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_7a6f044689f7e607:
+            symbol :[]char "ts_bspline_sof_control_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 787
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_0c096a11049bf1f0:
+            symbol :[]char "ts_bspline_sof_knots"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 920
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_01f096ef287d5061:
+            symbol :[]char "ts_bspline_split"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_split ( const tsBSpline * spline , tsReal knot , tsBSpline * split , size_t * k , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2294
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_cba29c1ba89ed05a:
+            symbol :[]char "ts_bspline_sub_spline"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_sub_spline ( const tsBSpline * spline , tsReal knot0 , tsReal knot1 , tsBSpline * sub , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2072
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_7f3c3fef0d0b83dd:
+            symbol :[]char "ts_bspline_tension"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_tension ( const tsBSpline * spline , tsReal beta , tsBSpline * out , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2363
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_916c92613fb4dca3:
+            symbol :[]char "ts_bspline_to_beziers"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpline * beziers , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2386
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_b989097404b3469d:
+            symbol :[]char "ts_bspline_to_json"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * json , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2538
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_7da49a458f204949:
+            symbol :[]char "ts_bspline_uniform_knot_seq"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , size_t num , tsReal * knots )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2090
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_ff2f536d6bf71f54:
+            symbol :[]char "ts_chord_lengths_equidistant_knot_seq"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_chord_lengths_equidistant_knot_seq ( const tsReal * knots , const tsReal * lengths , size_t num , size_t num_knot_seq , tsReal * knot_seq , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 3043
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_41cfd8d301e8c6d3:
+            symbol :[]char "ts_chord_lengths_length_to_knot"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError ts_chord_lengths_length_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal len , tsReal * knot , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 2972
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_afc6e9ad862f41c0:
+            symbol :[]char "ts_chord_lengths_t_to_knot"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_chord_lengths_t_to_knot ( const tsReal * knots , const tsReal * lengths , size_t num , tsReal t , tsReal * knot , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 3009
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_0226c6eb97a130a3:
+            symbol :[]char "ts_deboornet_copy"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet * dest , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1562
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_4c3418ee73e68b5b:
+            symbol :[]char "ts_deboornet_dimension"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1368
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_c122e749cb3877d8:
+            symbol :[]char "ts_deboornet_free"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1589
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_89c6be87f7acbfb0:
+            symbol :[]char "ts_deboornet_index"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1330
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_b573617556259361:
+            symbol :[]char "ts_deboornet_init"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsDeBoorNet"
+            line :size_t 1541
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_c8ff36c353804dc7:
+            symbol :[]char "ts_deboornet_knot"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsReal"
+            line :size_t 1319
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_bd316808e8f29b56:
+            symbol :[]char "ts_deboornet_len_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1379
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_82f91564951781e9:
+            symbol :[]char "ts_deboornet_len_result"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1449
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_b9943cd4b522823b:
+            symbol :[]char "ts_deboornet_move"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1578
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_327a15fa40419f0a:
+            symbol :[]char "ts_deboornet_multiplicity"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1341
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_9dea3e64d3857fc3:
+            symbol :[]char "ts_deboornet_num_insertions"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1354
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_af70ee10e6bb6d9a:
+            symbol :[]char "ts_deboornet_num_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1390
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_ae9eb1c9b5d8f34f:
+            symbol :[]char "ts_deboornet_num_result"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1461
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_21321713ff2d87ff:
+            symbol :[]char "ts_deboornet_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * * points , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1436
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_4ca3b621019c8fb2:
+            symbol :[]char "ts_deboornet_points_ptr"
+            header :[]char "tinyspline.h"
+            signature :[]char "const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const tsReal *"
+            line :size_t 1418
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_da1f5ca811"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_12a3d0efd1a73671:
+            symbol :[]char "ts_deboornet_result"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * * result , tsStatus * status )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsError"
+            line :size_t 1507
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_ee9a252266b30df6:
+            symbol :[]char "ts_deboornet_result_ptr"
+            header :[]char "tinyspline.h"
+            signature :[]char "const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const tsReal *"
+            line :size_t 1489
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+                item1 :[]char "lmx_base_tinyspline_readonly_tsReal_da1f5ca811"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_1fd79a9387494c7a:
+            symbol :[]char "ts_deboornet_sof_points"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1402
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_5b523ea906c4d164:
+            symbol :[]char "ts_deboornet_sof_result"
+            header :[]char "tinyspline.h"
+            signature :[]char "size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 1473
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsDeBoorNet_bdac05d53a"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_11cf973f7a63348a:
+            symbol :[]char "ts_distance"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t dim )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsReal"
+            line :size_t 3103
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_469ec2746db6e862:
+            symbol :[]char "ts_knots_equal"
+            header :[]char "tinyspline.h"
+            signature :[]char "int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 3072
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_923e11b4323d2be7:
+            symbol :[]char "ts_vec2_init"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2659
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_71da2152710458bf:
+            symbol :[]char "ts_vec2_set"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec2_set ( tsReal * out , const tsReal * x , size_t dim )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2722
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_8519118d6296158d:
+            symbol :[]char "ts_vec3_cross"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2868
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_f378123879926c64:
+            symbol :[]char "ts_vec3_init"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2678
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_8a20ae5ad8133ebe:
+            symbol :[]char "ts_vec3_set"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec3_set ( tsReal * out , const tsReal * x , size_t dim )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2742
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_dbe6ab8567f68cdb:
+            symbol :[]char "ts_vec4_init"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z , tsReal w )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2700
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_5b2487291c05da22:
+            symbol :[]char "ts_vec4_set"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec4_set ( tsReal * out , const tsReal * x , size_t dim )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2762
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_b3777778aa982c37:
+            symbol :[]char "ts_vec_add"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2780
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_2cf94013f85c7b9c:
+            symbol :[]char "ts_vec_angle"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsReal * buf , size_t dim )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsReal"
+            line :size_t 2849
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_ad6807bb3254aaed:
+            symbol :[]char "ts_vec_dot"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t dim )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsReal"
+            line :size_t 2821
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_f9d257dbf8abb87c:
+            symbol :[]char "ts_vec_mag"
+            header :[]char "tinyspline.h"
+            signature :[]char "tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tsReal"
+            line :size_t 2902
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_4cf8935b54fa8dfb:
+            symbol :[]char "ts_vec_mul"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , tsReal * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2920
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_36c6b931971c960a:
+            symbol :[]char "ts_vec_norm"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2887
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"
+        capi_17a52aac4cc7c273:
+            symbol :[]char "ts_vec_sub"
+            header :[]char "tinyspline.h"
+            signature :[]char "void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t dim , tsReal * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2800
+            Aliases:
+                item0 :[]char "lmx_base_tinyspline_readonly_tsReal_8648134a41"
+            Conditions:
+                item0 :[]char "ifndef TINYSPLINE_H"
+            Targets:
+                item0 :[]char "LMX::tinyspline"

@@ -1,0 +1,78 @@
+--- a/src/l2src/lmx_graph.lm2
++++ b/src/l2src/lmx_graph.lm2
+@@ -6235,6 +6235,17 @@
+         return: 0
+ return: c.lmx_graph_node_in((cast: (c.LmxArena@) g\arena), address)
+-
++
++# Select the existing dense Array behind a pointer before evaluating its indices.
++# A Structure uses its existing slot receiver; an unavailable target supplies no place.
++fn: lmx_graph_index_base (c.LmxGraph@: g; @: value) @
++    @: target void 0
++    if: lmx_graph_dense_array(g, value) != 0
++        return: value
++    if: lmx_graph_deref_target(g, value, @ target) = 0 && lmx_graph_dense_array(g, target) != 0
++        return: target
++    return: (cast: (@) lmx_graph_index_node(g, value))
++end: lmx_graph_index_base
++
+ # `S[i]`: an untyped reference to what slot index of the Structure value stands for holds -- the cell of an int field,
+ # the pointer of a field without a value, a nested Structure, a word, a reference place. 0 and the reference in out; 4
+ # for a value that stands for no Structure, or without memory; 7 for an index outside its fields.
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -3707,6 +3707,7 @@
+     ---
+     status := lmx_graph_read_received_value(g, scope, c.lmx_graph_get_in(g, first, 0U), 2, base)
+     if: status = 0
++        base[0] := c.lmx_graph_index_base(g, base[0])
+         mark := c.lmx_execution_roots_mark(g\arena)
+         c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, base[0], 0)
+         if: owners = 0
+@@ -3764,6 +3765,8 @@
+     int: status 0
+     int: rhs_kind 0
+     int: leaf 0
++    if: base = 0
++        return: 4
+     # An element of a dense Array -- int, char or of a described element -- is written in place: the value goes into the element by
+     # its row (ARRAY_STORAGE 2.4: `a[i]` is the element stored directly at i; no address replaces it). The index is checked against the
+     # length by lmx_graph_index_parts, which answers the element.
+--- a/src/l2src/l2_graph_tool.lm2
++++ b/src/l2src/l2_graph_tool.lm2
+@@ -733,6 +733,7 @@
+     ---
+     status := lm_graph_emit_received_operand(g, f, scope, owners[0U], 0U, 2, -1, temps, decl_names, decl_slots, decl_n, owner)
+     if: status = 0
++        c.fprintf(f, "        l2_v%d: lmx_graph_index_base(l2_g, l2_v%d)\n", owner[0], owner[0])
+         c.fprintf(f, "        @: LmxExecutionRoots l2_im%d lmx_execution_roots_mark(lmx_call_arena)\n        LmxExecutionRoots: l2_ir%d\n", id, id)
+         c.fprintf(f, "        lmx_execution_roots_push(lmx_call_arena, @ l2_ir%d, 0, 0U, 0, 0U, l2_v%d, 0)\n", id, owner[0])
+         temps[1] := failed
+--- a/tools/build.lm2
++++ b/tools/build.lm2
+@@ -2402,7 +2402,7 @@
+     char@@: checks_names c.calloc(5U, sizeof(char@))
+     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+-    char@@: graph_names c.calloc(165U, sizeof(char@))
++    char@@: graph_names c.calloc(166U, sizeof(char@))
+     char@@: graph_run_names c.calloc(103U, sizeof(char@))
+     char@: src txt_path(stage, "src")
+     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
+@@ -2505,6 +2505,7 @@
+     graph_names[162] := "lmx_expr_apply_int"
+     graph_names[163] := "lmx_expr_tree_ready"
+     graph_names[164] := "lmx_expr_unit_ready"
++    graph_names[165] := "lmx_graph_index_base"
+     graph_names[58] := "lmx_graph_index_form"
+     graph_names[59] := "lmx_graph_index"
+     graph_names[60] := "lmx_graph_index_write"
+@@ -3669,7 +3670,7 @@
+     language_names[2] := "lmx_language_call_word"
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 165, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 166, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 103, 1) != 0
+         return: 1

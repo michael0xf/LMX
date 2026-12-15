@@ -1,0 +1,7 @@
+# d1: K under const: in the DATA of D, before Inner; Deep (child of Inner) reads K\v. The DATA of the launch is
+# Inner; the name is visible at its level and below (the book :1577). Expected 7.
+@: D (return: int; const: K(int: v 7); Inner(return: int; Deep(return: K\v)))
+int: a 0
+a := D\Inner\Deep()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

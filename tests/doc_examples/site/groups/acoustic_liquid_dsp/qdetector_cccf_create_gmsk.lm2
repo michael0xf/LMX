@@ -1,0 +1,7 @@
+ReadQdetectorCccfCreateGmsk:
+    _sequence :@uchar
+    uint: _sequence_len _k _m
+    _beta :float
+    return: audio\dsp\liquid_dsp\qdetector_cccf
+    run:
+        return: audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(_sequence _sequence_len _k _m _beta)

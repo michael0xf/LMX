@@ -1,0 +1,17 @@
+# До своего объявления x читается обычным внешним разрешением (5 вызывающего), после — своё 7: seen 507.
+# Норма: книга, #shadowing-levels, наблюдение B26.
+(
+    Observed:
+        int: seen 0
+)
+fn: callee () int
+    int: before x
+    int: x 7
+    return: before * 100 + x
+fn: f () int
+    int: x 5
+    return: callee()
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := f()
+main()

@@ -1,0 +1,3 @@
+int:
+    observed := image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
+    matches := observed = expected

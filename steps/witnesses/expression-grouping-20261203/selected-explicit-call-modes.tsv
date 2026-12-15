@@ -1,0 +1,7 @@
+case	verdict
+effectful_args	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:1b0db1e9e6c5ae2e native:1b0db1e9e6c5ae2e forced:1b0db1e9e6c5ae2e
+effectful_later	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:1b0db1e9e6c5ae2e native:1b0db1e9e6c5ae2e forced:1b0db1e9e6c5ae2e
+good_comma	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:910af4b6c9e318ca native:910af4b6c9e318ca forced:910af4b6c9e318ca
+replaced	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:1b0db1e9e6c5ae2e native:1b0db1e9e6c5ae2e forced:1b0db1e9e6c5ae2e
+run	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:b0154bd3eff72ee7 native:b0154bd3eff72ee7 forced:b0154bd3eff72ee7
+unused	exit 0 | interp=PASS native=PASS forced=PASS | interp:ok native:ok forced:ok | interp:44a7c90d79e5dab2 native:44a7c90d79e5dab2 forced:44a7c90d79e5dab2

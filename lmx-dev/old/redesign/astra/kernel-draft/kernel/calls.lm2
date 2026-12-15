@@ -1,0 +1,73 @@
+Calls:
+    Body :: @Calls\body_data
+    Host :: @Calls\host_data
+    body_data:
+        @KernelArena: arena
+        @lmx: lexical
+        @int: result
+        return: int
+    host_data:
+        @lmx: lexical
+        return: int
+    arena_graph_body:
+        @KernelArena: arena
+        @lmx: graph
+        @Body: body
+        return: int
+        put:
+            if: arena = 0 || graph = 0 || body = 0
+                return: 1
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) graph)) = 0
+                return: 1
+            return: install()
+        install:
+            # the native entry of this graph in the table of this arena
+            @lmx: entry := RuntimeRecords\arena_parent_count\create_shape(arena, graph, sizeof(NativeEntryFields) / sizeof(@))
+            if: entry = 0
+                return: 1
+            @NativeEntryFields: fields := (cast: (@NativeEntryFields) entry\storage)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena body)
+            if: fields\body = 0
+                return: 1
+            return: Tables\arena_key_value\native(arena graph entry)
+        ---
+    arena_graph_row_result:
+        @KernelArena: arena
+        @lmx: graph row
+        @int: result
+        return: int
+        call:
+            if: arena = 0 || graph = 0 || result = 0
+                return: 1
+            if: row = 0
+                if: length(graph) = 0U
+                    \result := 0
+                    return: 0
+                return: 2
+            @: body_value := 0
+            if: Tables\row_body\read(row @body_value) != 0
+                return: 1
+            @Body: body := (cast: (@Body) body_value)
+            if: body = 0
+                return: 1
+            return: body(arena parent(graph) result)
+        ---
+    arena_graph_result:
+        @KernelArena: arena
+        @lmx: graph
+        @int: result
+        return: int
+        invoke:
+            if: arena = 0 || arena\root = 0 || graph = 0 || result = 0
+                return: 1
+            return: arena_graph_row_result\call(arena graph Tables\arena_key\native_row(arena graph) result)
+        ---
+    entry_lexical:
+        @Host: entry
+        @lmx: lexical
+        return: int
+        invoke:
+            if: entry = 0
+                return: 1
+            entry(lexical)
+            return: 0

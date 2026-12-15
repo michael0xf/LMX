@@ -1,0 +1,12 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -466,2 +466,9 @@
+         return: 0
++    # A materialized lmx value stores the target address. Reading this exact row preserves its model and parent.
++    # An ordinary pointer variable continues to address its own logical cell below.
++    if: c.lmx_range_type_of(g\arena, cell) = c.LMX_TYPE_LMX
++        cell := c.lmx_walk_graph_value_ref((cast: (c.LmxArena@) g\arena), cell)
++        if: lmx_graph_kind(g, cell) != 4 || lmx_graph_dense_array(g, cell) != 0
++            return: 0
++    ---
+     if: lmx_graph_target_kind(g, cell) = 1

@@ -1,0 +1,325 @@
+include: "<string.h>"
+include: "<stdint.h>"
+
+Retention:
+    arena_address_count:
+        @KernelArena: arena
+        @byte: address
+        size_t: count
+        return: int
+        inside:
+            return: Arena\arena_address_count\owns(arena address count)
+        ---
+    owner_value:
+        @KernelArena: owner
+        @byte: value
+        return: @lmx
+        read:
+            if: owner = 0 || owner\root = 0 || value = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) owner\root\storage)
+            if: value = \roots\owner
+                if: value = \roots\thread
+                    return: Types\arena_to_ref_lmx\thread(owner)
+                return: Types\arena_to_ref_lmx\message(owner)
+            return: read_local()
+        read_local:
+            if: owner = 0 || value = 0 || (cast: (uintptr_t) value) < sizeof(@)
+                return: 0
+            @byte: prefix (cast: (@byte) ((cast: (uintptr_t) value) - sizeof(@)))
+            if: arena_address_count\inside(owner prefix sizeof(@)) = 0
+                return: 0
+            @lmx: description 0
+            Memory\destination_source_count\copy(@description prefix sizeof(@))
+            if: Records\arena_item\valid(owner description) = 0
+                return: 0
+            size_t: width Types\item\bytes(description)
+            if: arena_address_count\inside(owner value width) = 0
+                return: 0
+            if: (cast: (uintptr_t) value) % Types\item\alignment(description) != 0U
+                return: 0
+            return: description
+        ---
+    arena_value:
+        @KernelArena: arena
+        @byte: value
+        return: int
+        type:
+            @KernelArena: owner Types\arena_to_ref_KernelArena\canonical(arena)
+            if: owner = 0
+                return: 0
+            return: owner_value\read(owner value) = Types\arena_to_ref_lmx\meta(owner)
+        ---
+    records_value:
+        @lmx: records
+        @byte: value
+        return: int
+        contains:
+            if: records = 0 || value = 0
+                return: 0
+            uintptr_t: address (cast: (uintptr_t) value)
+            @@: slots (cast: (@@) records\storage)
+            size_t: index 0U
+            while: index < length(records)
+                @lmx: row (cast: (@lmx) slots[index])
+                @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
+                uintptr_t: beginning (cast: (uintptr_t) \fields\value)
+                # the storage of an Array has no description of its own: its range holds the end of its bytes too
+                if: Arena\address_start_bytes_storage\inside(address, beginning, \fields\bytes, (cast: (int) (\fields\description = 0))) != 0
+                    return: 1
+                index += 1U
+            return: 0
+        ---
+    scratch_records_value_description_count:
+        @KernelArena: scratch
+        @lmx: records
+        @byte: value
+        @lmx: description
+        size_t: count
+        return: int
+        append:
+            if: value = 0
+                return: 0
+            @@: before (cast: (@@) records\storage)
+            size_t: index 0U
+            while: index < length(records)
+                @lmx: row (cast: (@lmx) before[index])
+                @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
+                if: \fields\value = value && \fields\description = description
+                    return: (cast: (int) (\fields\bytes != count))
+                index += 1U
+            @lmx: row RuntimeRecords\arena_parent_count\create_shape(scratch, records, sizeof(RetentionVisitFields) / sizeof(@))
+            if: row = 0
+                return: 1
+            @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
+            fields\value := RuntimeRecords\arena_value_to_ref_ref\make(scratch value)
+            fields\description := RuntimeRecords\arena_value_to_ref_ref\make(scratch description)
+            fields\bytes := RuntimeRecords\arena_value_to_ref_size_t\make(scratch count)
+            if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch, records, index + 1U) != 0
+                return: 1
+            @@: into (cast: (@@) records\storage)
+            into[index] := row
+            return: 0
+        ---
+    scratch_owner_records_value:
+        @KernelArena: scratch
+        @KernelArena: owner
+        @lmx: records
+        @byte: value
+        return: int
+        record:
+            if: value = 0 || arena_value\type(owner value) != 0
+                return: 0
+            @lmx: description owner_value\read(owner value)
+            if: description = 0 || description = Types\arena_to_ref_lmx\message(owner) || description = Types\arena_to_ref_lmx\thread(owner)
+                return: 1
+            return: scratch_records_value_description_count\append(scratch records value description Types\item\bytes(description))
+        ---
+    scratch_owner_branch:
+        @KernelArena: scratch
+        @KernelArena: owner
+        @lmx: branch
+        return: @lmx
+        scratch_owner_records_pointers_target:
+            @KernelArena: scratch
+            @KernelArena: owner
+            @lmx: records
+            @lmx: pointers
+            @byte: target
+            return: int
+            admit:
+                if: target = 0 || arena_value\type(owner target) != 0
+                    return: 0
+                # a pointer into the storage of an Array holds the Array, and its storage holds the target
+                @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(owner target)
+                if: region != 0
+                    if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) region\owner)) != 0
+                        return: 1
+                    ---
+                else:
+                    if: owner_value\read(owner target) != 0
+                        return: scratch_owner_records_value\record(scratch owner records target)
+                    ---
+                size_t: index length(pointers)
+                if: Arrays\arena_item_count\resize(scratch, pointers, index + 1U) != 0
+                    return: 1
+                @@: into (cast: (@@) pointers\storage)
+                into[index] := target
+                return: 0
+            ---
+        collect:
+            if: scratch = 0 || owner = 0 || branch = 0
+                return: 0
+            @lmx: records RuntimeRecords\arena_parent_count\create_array(scratch scratch\root 0U)
+            @lmx: pointers RuntimeRecords\arena_parent_count\create_array(scratch scratch\root 0U)
+            if: records = 0 || pointers = 0 || scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) branch)) != 0
+                return: 0
+            size_t: index 0U
+            while: index < length(records)
+                @@: rows (cast: (@@) records\storage)
+                @lmx: row (cast: (@lmx) rows[index])
+                @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
+                @byte: value (cast: (@byte) \fields\value)
+                @lmx: description (cast: (@lmx) \fields\description)
+                if: description != 0
+                    @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
+                    if: type\family = Types\arena_to_ref_lmx\pointer(owner)
+                        @@: target (cast: (@@) value)
+                        if: scratch_owner_records_pointers_target\admit(scratch, owner, records, pointers, (cast: (@byte) \target)) != 0
+                            return: 0
+                        ---
+                    if: type\family = Types\arena_to_ref_lmx\structure(owner) || type\family = Types\arena_to_ref_lmx\characters(owner)
+                        @lmx: item (cast: (@lmx) value)
+                        if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) parent(item))) != 0
+                            return: 0
+                        @lmx: element Types\arena_to_ref_lmx\pointer(owner)
+                        if: type\family = Types\arena_to_ref_lmx\characters(owner)
+                            element := (cast: (@lmx) \type\target)
+                            if: Arrays\arena_description\dense(owner description) = 0
+                                return: 0
+                            ---
+                        size_t: width Types\item\bytes(element)
+                        if: length(item) > (cast: (size_t) -1) / width
+                            return: 0
+                        # the whole storage of an Array: its elements and what stands past them, as the NUL of a string
+                        size_t: extent length(item) * width
+                        @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(owner, (cast: (@byte) item\storage))
+                        if: region != 0 && region\owner = item
+                            extent := region\bytes
+                        if: extent != 0U
+                            if: arena_address_count\inside(owner, (cast: (@byte) item\storage), extent) = 0
+                                return: 0
+                            if: scratch_records_value_description_count\append(scratch, records, (cast: (@byte) item\storage), 0, extent) != 0
+                                return: 0
+                            ---
+                        @@: slots (cast: (@@) item\storage)
+                        @KernelTypeFields: element_fields (cast: (@KernelTypeFields) element\storage)
+                        size_t: position 0U
+                        while: position < length(item)
+                            if: type\family = Types\arena_to_ref_lmx\structure(owner)
+                                if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) slots[position])) != 0
+                                    return: 0
+                                ---
+                            else:
+                                if: element_fields\family = Types\arena_to_ref_lmx\pointer(owner)
+                                    if: scratch_owner_records_pointers_target\admit(scratch, owner, records, pointers, (cast: (@byte) slots[position])) != 0
+                                        return: 0
+                                    ---
+                                ---
+                            position += 1U
+                        ---
+                    ---
+                index += 1U
+            @@: pending (cast: (@@) pointers\storage)
+            index := 0U
+            while: index < length(pointers)
+                if: Retention\records_value\contains(records, (cast: (@byte) pending[index])) = 0 && arena_value\type(owner, (cast: (@byte) pending[index])) = 0
+                    return: 0
+                index += 1U
+            return: records
+        ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        open:
+            if: arena = 0 || arena\ready = 0
+                return: 1
+            arena\run += 1
+            return: 0
+        close:
+            if: arena = 0 || arena\run <= 0
+                return: 1
+            arena\run -= 1
+            return: 0
+        ---
+    arena_record_passed:
+        @KernelArena: arena
+        @lmx: record
+        int: passed
+        return: int
+        arena_subject:
+            @KernelArena: arena
+            @lmx: subject
+            return: int
+            of:
+                @@: slot Names\arena_structure\find(arena subject)
+                if: slot = 0
+                    return: 0
+                @lmx: spelling Names\arena_slot\lookup(arena slot)
+                # a composite name is the Structure of its parts, no word
+                if: spelling = 0 || Records\value\type_of((cast: (@byte) spelling)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                if: length(spelling) = 11U && Memory\left_right_count\compare(spelling\storage "independent" 11U) = 0
+                    return: 1
+                if: length(spelling) = 9U && Memory\left_right_count\compare(spelling\storage "immutable" 9U) = 0
+                    return: 2
+                return: 0
+            ---
+        words:
+            if: arena = 0 || record = 0
+                return: passed
+            @lmx: climb record
+            @lmx: fast record
+            int: found passed
+            while: climb != 0
+                found := found | arena_subject\of(arena climb)
+                climb := parent(climb)
+                if: fast != 0
+                    fast := parent(fast)
+                if: fast != 0
+                    fast := parent(fast)
+                if: climb != 0 && climb = fast
+                    break
+                ---
+            return: found
+        ---
+    arena_branch:
+        @KernelArena: arena
+        @lmx: branch
+        return: int
+        arena_to_ref_KernelArena:
+            @KernelArena: arena
+            return: @KernelArena
+            open:
+                @KernelArena: scratch Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+                if: scratch = 0
+                    return: 0
+                @lmx: root Graph\arena_parent_count\create(scratch 0 0U)
+                if: root = 0 || Message\arena_graph\plain(scratch root) = 0
+                    Ownership\arena\release(scratch)
+                    return: 0
+                return: scratch
+            ---
+        arena_records:
+            @KernelArena: arena
+            @lmx: records
+            return: int
+            memory:
+                @@: rows (cast: (@@) records\storage)
+                size_t: index 0U
+                while: index < length(records)
+                    @lmx: row (cast: (@lmx) rows[index])
+                    @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
+                    @lmx: description (cast: (@lmx) \fields\description)
+                    # a record without payload is the arena's one record of its description, made outside any branch
+                    int: shared 0
+                    if: description != 0
+                        shared := (cast: (int) (Types\item\bytes(description) = 0U))
+                    if: shared = 0 && Collection\arena_address_count\find(arena, (cast: (@byte) \fields\value), 1U) != 0
+                        return: 1
+                    index += 1U
+                return: 0
+            ---
+        check:
+            if: arena = 0 || arena\root = 0 || branch = 0
+                return: 1
+            @KernelArena: scratch arena_to_ref_KernelArena\open(arena)
+            if: scratch = 0
+                return: 1
+            @lmx: records scratch_owner_branch\collect(scratch arena branch)
+            int: outcome 1
+            if: records != 0 && arena_records\memory(arena records) = 0
+                outcome := 0
+            Ownership\arena\release(scratch)
+            return: outcome
+        ---

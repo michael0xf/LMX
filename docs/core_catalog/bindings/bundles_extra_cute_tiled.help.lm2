@@ -1,0 +1,100 @@
+C99Help_bundles_extra_cute_tiled:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "bundles_extra:cute_tiled"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/bundles_extra_cute_tiled.lmx"
+    methodGuide :[]char "help/bundles_extra_cute_tiled.md#method-capi_1ff8f679298e1845"
+    Brief:
+        title :[]char "cute_tiled map documents"
+        summary :[]char "Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. Loaded maps own their parsed allocations and must be released by their matching free operation."
+        operation :[]char "Remove the vertical-flip bit from tile GID 0x40000007."
+        nativeSymbol :[]char "cute_tiled_unset_flags"
+        cDeclaration :[]char "static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )"
+        nativeResult :[]char "CUTE_TILED_INLINE int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.06"
+        license :[]char "zlib (selected alternative; public-domain alternative also retained)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "cute_tiled — карты"
+            summary :[]char "Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. Загруженная карта владеет разобранными данными и освобождается своей операцией free."
+            operation :[]char "Удаление бита вертикального отражения из GID тайла 0x40000007."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_1ff8f679298e1845"
+        adapter :[]char "document\\map\\cute_tiled_unset_flags"
+        call :[]char "document\\map\\cute_tiled_unset_flags"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            tile_data_gid :int 1073741831
+            return: int
+            run:
+                return: document\map\cute_tiled_unset_flags(tile_data_gid)
+    ---
+    Tests:
+        file :[]char "bundles_extra_cute_tiled.help.lm2"
+        entry :[]char "C99Help_bundles_extra_cute_tiled\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_bundles_extra_cute_tiled\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Remove the vertical-flip bit from tile GID 0x40000007."
+        behavior:
+            return: int
+            check:
+                int:
+                    input00_00 := 1073741831
+                    actual00 := C99Help_bundles_extra_cute_tiled\Examples\usage\run(input00_00)
+                if: actual00 != (7)
+                    return: 0
+                int:
+                    input01_00 := 7
+                    actual01 := C99Help_bundles_extra_cute_tiled\Examples\usage\run(input01_00)
+                if: actual01 != (7)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            line :int 310
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The vertical-flip bit is 0x40000000."
+            sha256 :[]char "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            line :int 318
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Masks all three flip bits to recover the underlying tile index."
+            sha256 :[]char "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733"
+        local002:
+            file :[]char "document.lm2"
+            line :int 66029
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
+            sha256 :[]char "79b5c0b5d80746cbdfbe81e58812f943d6b6cb5a00206725bc1d59d01b64db2b"
+        upstream000:
+            url :[]char "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h"
+            line :int 318
+            kind :[]char "header_inline"
+            symbol :[]char "cute_tiled_unset_flags"
+            sha256 :[]char "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318"

@@ -1,0 +1,2517 @@
+C99Native_base_curl:
+    component :[]char "base:curl"
+    Types:
+        lmx_base_curl_readonly_CURLU_d5b7994d5a:
+            source :[]char "const CURLU *"
+            role :[]char "parameter"
+        lmx_base_curl_readonly_char_08c6cbbe50:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_base_curl_readonly_char_2eaabb6ce7:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_base_curl_readonly_curl_ssl_backend_756940aa38:
+            source :[]char "const curl_ssl_backend * * *"
+            role :[]char "parameter"
+        lmx_base_curl_readonly_struct_curl_easyoption_c88db17595:
+            source :[]char "const struct curl_easyoption *"
+            role :[]char "result"
+        lmx_base_curl_readonly_struct_curl_easyoption_faa879b00c:
+            source :[]char "const struct curl_easyoption *"
+            role :[]char "parameter"
+        lmx_base_curl_readonly_struct_curl_ws_frame_117e902c22:
+            source :[]char "const struct curl_ws_frame *"
+            role :[]char "result"
+        lmx_base_curl_readonly_struct_curl_ws_frame_34ff3d8d57:
+            source :[]char "const struct curl_ws_frame * *"
+            role :[]char "parameter"
+        lmx_base_curl_readonly_time_t_205809c5f8:
+            source :[]char "const time_t *"
+            role :[]char "parameter"
+        lmx_base_curl_readonly_unsigned_char_566653906f:
+            source :[]char "const unsigned char *"
+            role :[]char "parameter"
+        lmx_base_curl_readonly_void_5f66b5ad98:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_header_4902ef3e4f:
+            source :[]char "struct curl_header *"
+            role :[]char "result"
+        lmx_base_curl_struct_curl_header_6805ff294d:
+            source :[]char "struct curl_header * *"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_header_d592d278ff:
+            source :[]char "struct curl_header *"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_httppost_8ffc7efa88:
+            source :[]char "struct curl_httppost *"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_httppost_9799bb5e1d:
+            source :[]char "struct curl_httppost * *"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_pushheaders_a473d806e4:
+            source :[]char "struct curl_pushheaders *"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_slist_a81403ebfb:
+            source :[]char "struct curl_slist *"
+            role :[]char "result"
+        lmx_base_curl_struct_curl_slist_d3d27200ad:
+            source :[]char "struct curl_slist *"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_waitfd_d133c0aabf:
+            source :[]char "struct curl_waitfd [ ]"
+            role :[]char "parameter"
+        lmx_base_curl_struct_curl_waitfd_da8fd6cc8f:
+            source :[]char "struct curl_waitfd *"
+            role :[]char "parameter"
+        lmx_base_curl_unsigned_int_52ec9e52b0:
+            source :[]char "unsigned int *"
+            role :[]char "parameter"
+    Entries:
+        capi_71867c21a4060fd2:
+            symbol :[]char "Wcurl_easy_getinfo_err_curl_certinfo"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to \" \"'struct curl_certinfo *'\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_certinfo ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 384
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_46f10466f2814998:
+            symbol :[]char "Wcurl_easy_getinfo_err_curl_off_t"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to curl_off_t\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_off_t ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 389
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_5bd8bd198bc578b7:
+            symbol :[]char "Wcurl_easy_getinfo_err_curl_slist"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to 'struct curl_slist *'\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_slist ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 379
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_041bb469d3981de5:
+            symbol :[]char "Wcurl_easy_getinfo_err_curl_socket"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to curl_socket_t\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_socket ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 387
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_1c543750085015d0:
+            symbol :[]char "Wcurl_easy_getinfo_err_curl_tlssessioninfo"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to \" \"'struct curl_tlssessioninfo *'\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_tlssessioninfo ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 381
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_24ad6ec9182dd704:
+            symbol :[]char "Wcurl_easy_getinfo_err_double"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to double\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_double ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 377
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_cf6f10ba3fefb776:
+            symbol :[]char "Wcurl_easy_getinfo_err_long"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to long\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_long ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 375
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_7b203014f78d8912:
+            symbol :[]char "Wcurl_easy_getinfo_err_string"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_getinfo expects a pointer to 'char *'\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_string ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 373
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_02e8c04c6270368e:
+            symbol :[]char "Wcurl_easy_setopt_err_CURLSH"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a CURLSH* argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_CURLSH ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 371
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_a73dcead24380559:
+            symbol :[]char "Wcurl_easy_setopt_err_FILE"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a 'FILE *' argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_FILE ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 359
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_39d6a2a49c67622e:
+            symbol :[]char "Wcurl_easy_setopt_err_cb_data"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a \" \"private data pointer as argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_cb_data ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 327
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_2586e6260bf390c4:
+            symbol :[]char "Wcurl_easy_setopt_err_chunk_bgn_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_chunk_bgn_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_chunk_bgn_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 330
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_62f13ac2eff6708f:
+            symbol :[]char "Wcurl_easy_setopt_err_chunk_end_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_chunk_end_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_chunk_end_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 332
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_e42afc6b152f409e:
+            symbol :[]char "Wcurl_easy_setopt_err_close_socket_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_closesocket_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_close_socket_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 334
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_92b588d04ba30ab4:
+            symbol :[]char "Wcurl_easy_setopt_err_conv_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_conv_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_conv_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 323
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_4abbf7a853f41760:
+            symbol :[]char "Wcurl_easy_setopt_err_curl"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a 'CURL *' argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 357
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_ad73eb4bd142e7b3:
+            symbol :[]char "Wcurl_easy_setopt_err_curl_httpost"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a 'struct curl_httppost *' \" \"argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_httpost ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 363
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_7c8e58db67765ab8:
+            symbol :[]char "Wcurl_easy_setopt_err_curl_mimepost"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a 'curl_mime *' \" \"argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_mimepost ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 366
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_cb22c5eb1211a1a3:
+            symbol :[]char "Wcurl_easy_setopt_err_curl_off_t"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_off_t argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_off_t ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 296
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_cd8c5be376c57fe5:
+            symbol :[]char "Wcurl_easy_setopt_err_curl_slist"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a 'struct curl_slist *' argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_slist ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 369
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_1faa1ea1b41eda07:
+            symbol :[]char "Wcurl_easy_setopt_err_curlu"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a 'CURLU *' argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curlu ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 355
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_dddcfdf81bdd6edd:
+            symbol :[]char "Wcurl_easy_setopt_err_debug_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_debug_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_debug_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 319
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_2c770dc064774799:
+            symbol :[]char "Wcurl_easy_setopt_err_error_buffer"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a \" \"char buffer of CURL_ERROR_SIZE as argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_error_buffer ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 352
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_d1a8d3c433beab28:
+            symbol :[]char "Wcurl_easy_setopt_err_fnmatch_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_fnmatch_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_fnmatch_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 336
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_e183e38a563c16a1:
+            symbol :[]char "Wcurl_easy_setopt_err_hstsread_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_hstsread_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_hstsread_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 338
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_42f6fb76f9a66ed1:
+            symbol :[]char "Wcurl_easy_setopt_err_hstswrite_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_hstswrite_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_hstswrite_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 340
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_b62388d25c4691ec:
+            symbol :[]char "Wcurl_easy_setopt_err_interleave_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_interleave_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_interleave_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 346
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_eb3aaa15c7b77d2b:
+            symbol :[]char "Wcurl_easy_setopt_err_ioctl_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_ioctl_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ioctl_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 308
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_4917216838ac4ff3:
+            symbol :[]char "Wcurl_easy_setopt_err_long"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a long argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_long ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 294
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_b9f3ab5aa48bb728:
+            symbol :[]char "Wcurl_easy_setopt_err_opensocket_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a \" \"curl_opensocket_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_opensocket_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 312
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_df65aac35b6dd71d:
+            symbol :[]char "Wcurl_easy_setopt_err_postfields"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a 'void *' or 'char *' argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_postfields ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 361
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_851ec29a8dbf6da2:
+            symbol :[]char "Wcurl_easy_setopt_err_prereq_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_prereq_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_prereq_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 348
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_f8c099c40fe319ba:
+            symbol :[]char "Wcurl_easy_setopt_err_progress_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_progress_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_progress_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 315
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_a84a3d416eff9faa:
+            symbol :[]char "Wcurl_easy_setopt_err_read_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_read_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_read_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 306
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_bb21757badaa54e4:
+            symbol :[]char "Wcurl_easy_setopt_err_resolver_start_callback"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a \" \"curl_resolver_start_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_resolver_start_callback ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 303
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_f66d72a3126c2e4c:
+            symbol :[]char "Wcurl_easy_setopt_err_seek_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_seek_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_seek_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 325
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_fff172a9e68896d7:
+            symbol :[]char "Wcurl_easy_setopt_err_sockopt_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_sockopt_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_sockopt_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 310
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_1655242d77493420:
+            symbol :[]char "Wcurl_easy_setopt_err_ssh_hostkey_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_sshhostkeycallback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssh_hostkey_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 344
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_cba389d5d1d9133d:
+            symbol :[]char "Wcurl_easy_setopt_err_ssh_key_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_sshkeycallback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssh_key_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 342
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_20bddeea57719574:
+            symbol :[]char "Wcurl_easy_setopt_err_ssl_ctx_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_ssl_ctx_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssl_ctx_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 321
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_979a7bf098201461:
+            symbol :[]char "Wcurl_easy_setopt_err_string"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a \" \"string ('char *' or []char) argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_string ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a \" \"string ('char *' or []char) argument\" ) ) )"
+            line :size_t 298
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: C type needs a resolved declaration"
+        capi_fc270ae18b6eaf82:
+            symbol :[]char "Wcurl_easy_setopt_err_trailer_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_trailerfunc_ok argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_trailer_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 350
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_f3bffa7b9a42dd97:
+            symbol :[]char "Wcurl_easy_setopt_err_write_callback"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_write_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_write_callback ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 301
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_7dc95a54224e822a:
+            symbol :[]char "Wcurl_easy_setopt_err_xferinfo_cb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_easy_setopt expects a curl_xferinfo_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_xferinfo_cb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 317
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_6d10a95f27f1aaf7:
+            symbol :[]char "Wcurl_multi_setopt_err_cb_data"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a 'void *' argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_cb_data ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 281
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_64fb6b4273df88e3:
+            symbol :[]char "Wcurl_multi_setopt_err_charpp"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a 'char **' argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_charpp ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 283
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_190857a67dbf4492:
+            symbol :[]char "Wcurl_multi_setopt_err_curl_off_t"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a curl_off_t argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_curl_off_t ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 279
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_0df37b342782d84a:
+            symbol :[]char "Wcurl_multi_setopt_err_long"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a long argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_long ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 277
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_ff9b392e35f0d885:
+            symbol :[]char "Wcurl_multi_setopt_err_notifycb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a curl_notify_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_notifycb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 287
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_c0d61211967ca896:
+            symbol :[]char "Wcurl_multi_setopt_err_pushcb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a curl_push_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_pushcb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 285
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_ee648cfb5e74f23a:
+            symbol :[]char "Wcurl_multi_setopt_err_socketcb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a curl_socket_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_socketcb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 289
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_43d9c9c1dd3b5942:
+            symbol :[]char "Wcurl_multi_setopt_err_timercb"
+            header :[]char "curl/typecheck-gcc.h"
+            signature :[]char "static void __attribute__ ( ( __warning__ ( \"curl_multi_setopt expects a curl_multi_timer_callback argument\" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_timercb ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void )"
+            line :size_t 291
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "result: unbalanced C declarator"
+        capi_225046a52fbf3ea1:
+            symbol :[]char "curl_easy_cleanup"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN void curl_easy_cleanup ( CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 44
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_beaf9af516f52561:
+            symbol :[]char "curl_easy_duphandle"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURL *"
+            line :size_t 73
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_d906f296f48c763b:
+            symbol :[]char "curl_easy_escape"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 2728
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_64e04b4d26bae66b:
+            symbol :[]char "curl_easy_getinfo"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 59
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_d0c2ec1b38c6544e:
+            symbol :[]char "curl_easy_header"
+            header :[]char "curl/header.h"
+            signature :[]char "CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_t nameindex , unsigned int origin , int request , struct curl_header * * hout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/header.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLHcode"
+            line :size_t 58
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+                item1 :[]char "lmx_base_curl_struct_curl_header_6805ff294d"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_HEADER_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_bb3a1e7def17c747:
+            symbol :[]char "curl_easy_init"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURL * curl_easy_init ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURL *"
+            line :size_t 41
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_2a234657cd441322:
+            symbol :[]char "curl_easy_nextheader"
+            header :[]char "curl/header.h"
+            signature :[]char "CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned int origin , int request , struct curl_header * prev )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/header.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct curl_header *"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_header_d592d278ff"
+                item1 :[]char "lmx_base_curl_struct_curl_header_4902ef3e4f"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_HEADER_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_d83f346608fa9c1c:
+            symbol :[]char "curl_easy_option_by_id"
+            header :[]char "curl/options.h"
+            signature :[]char "CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption id )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/options.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const struct curl_easyoption *"
+            line :size_t 62
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_struct_curl_easyoption_c88db17595"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_OPTIONS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_aaf3d553857445ad:
+            symbol :[]char "curl_easy_option_by_name"
+            header :[]char "curl/options.h"
+            signature :[]char "CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char * name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/options.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const struct curl_easyoption *"
+            line :size_t 59
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+                item1 :[]char "lmx_base_curl_readonly_struct_curl_easyoption_c88db17595"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_OPTIONS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_3631c6d89d8fbb87:
+            symbol :[]char "curl_easy_option_next"
+            header :[]char "curl/options.h"
+            signature :[]char "CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/options.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const struct curl_easyoption *"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_struct_curl_easyoption_faa879b00c"
+                item1 :[]char "lmx_base_curl_readonly_struct_curl_easyoption_c88db17595"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_OPTIONS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_ab559074f9c3151d:
+            symbol :[]char "curl_easy_pause"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 3282
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_e6f36bbff10761af:
+            symbol :[]char "curl_easy_perform"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 43
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_92223f22e4fb4985:
+            symbol :[]char "curl_easy_recv"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t buflen , size_t * n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 96
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_3a658951007c2916:
+            symbol :[]char "curl_easy_reset"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN void curl_easy_reset ( CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 86
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_b9ff88788ecc8aaf:
+            symbol :[]char "curl_easy_send"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t buflen , size_t * n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 107
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_void_5f66b5ad98"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_0aa67a0801ca23dc:
+            symbol :[]char "curl_easy_setopt"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_setopt ( CURL * curl , CURLoption option , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 42
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_fbe67489847645ac:
+            symbol :[]char "curl_easy_ssls_export"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb * export_fn , void * userptr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 3332
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_b214fdcd95bfb5d9:
+            symbol :[]char "curl_easy_ssls_import"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_key , const unsigned char * shmac , size_t shmac_len , const unsigned char * sdata , size_t sdata_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 3301
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+                item1 :[]char "lmx_base_curl_readonly_unsigned_char_566653906f"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_2f7fae68b63fb233:
+            symbol :[]char "curl_easy_strerror"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 3260
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_08c6cbbe50"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_31b6df92ceabde26:
+            symbol :[]char "curl_easy_unescape"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int inlength , int * outlength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 2747
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_e4c4e2223f807aab:
+            symbol :[]char "curl_easy_upkeep"
+            header :[]char "curl/easy.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 117
+            Conditions:
+                item0 :[]char "ifndef CURLINC_EASY_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_da64c0f3926c796e:
+            symbol :[]char "curl_escape"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN char * curl_escape ( const char * string , int length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 2733
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_d7429ac70a754f82:
+            symbol :[]char "curl_formadd"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , \"Use curl_mime_init()\" ) curl_formadd ( struct curl_httppost * * httppost , struct curl_httppost * * last_post , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , \"Use curl_mime_init()\" )"
+            line :size_t 2662
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_httppost_9799bb5e1d"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+                item1 :[]char "the extracted source declaration is unresolved"
+                item2 :[]char "result: C type needs a resolved declaration"
+        capi_ca5c02049f0b8508:
+            symbol :[]char "curl_formfree"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , \"Use curl_mime_free()\" ) curl_formfree ( struct curl_httppost * form )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void CURL_DEPRECATED ( 7.56 . 0 , \"Use curl_mime_free()\" )"
+            line :size_t 2698
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_httppost_8ffc7efa88"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_5d96da4dee86cf7b:
+            symbol :[]char "curl_formget"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , \"\" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int CURL_DEPRECATED ( 7.56 . 0 , \"\" )"
+            line :size_t 2688
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_httppost_8ffc7efa88"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_570104005b07b024:
+            symbol :[]char "curl_free"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN void curl_free ( void * p )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2764
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_025e62202beef778:
+            symbol :[]char "curl_getdate"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "time_t"
+            line :size_t 2899
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+                item1 :[]char "lmx_base_curl_readonly_time_t_205809c5f8"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_c02ce1a818ab347d:
+            symbol :[]char "curl_getenv"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN char * curl_getenv ( const char * variable )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 2708
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_393d7668044fb391:
+            symbol :[]char "curl_global_cleanup"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN void curl_global_cleanup ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2807
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_0f3b55fc07f96b64:
+            symbol :[]char "curl_global_init"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_global_init ( long flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2777
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_963668ef3b257294:
+            symbol :[]char "curl_global_init_mem"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m , curl_free_callback f , curl_realloc_callback r , curl_strdup_callback s , curl_calloc_callback c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2792
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_a4f0df4269109bcd:
+            symbol :[]char "curl_global_sslset"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * name , const curl_ssl_backend * * * avail )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLsslset"
+            line :size_t 2867
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+                item1 :[]char "lmx_base_curl_readonly_curl_ssl_backend_756940aa38"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_9b1e58ae188d4e29:
+            symbol :[]char "curl_global_trace"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_global_trace ( const char * config )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2820
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_c617cd188add3188:
+            symbol :[]char "curl_maprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 74
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_edabcf503cdc9b8e:
+            symbol :[]char "curl_mfprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 58
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_9b1e48e1140819a7:
+            symbol :[]char "curl_mime_addpart"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "curl_mimepart *"
+            line :size_t 2490
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_6cc3058b3d13ee35:
+            symbol :[]char "curl_mime_data"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data , size_t datasize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2537
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_91ae41d0baab0760:
+            symbol :[]char "curl_mime_data_cb"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datasize , curl_read_callback readfunc , curl_seek_callback seekfunc , curl_free_callback freefunc , void * arg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2557
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_930fa55d6f440a7f:
+            symbol :[]char "curl_mime_encoder"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * encoding )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2527
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_09ee675dbb504652:
+            symbol :[]char "curl_mime_filedata"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2547
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_702a710aae35a2f4:
+            symbol :[]char "curl_mime_filename"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2508
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_b481787d032f339a:
+            symbol :[]char "curl_mime_free"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN void curl_mime_free ( curl_mime * mime )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2480
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_830f31febd312f8f:
+            symbol :[]char "curl_mime_headers"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slist * headers , int take_ownership )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2580
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_slist_d3d27200ad"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_3632f1ce8af6a479:
+            symbol :[]char "curl_mime_init"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "curl_mime *"
+            line :size_t 2471
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_e64a5792f2125256:
+            symbol :[]char "curl_mime_name"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2499
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_af47510b16345f1c:
+            symbol :[]char "curl_mime_subparts"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * subparts )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2571
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_09eb18e37e6575a5:
+            symbol :[]char "curl_mime_type"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimetype )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 2518
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_861cfc914dec0395:
+            symbol :[]char "curl_mprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 56
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_6e51b34b7b5738b3:
+            symbol :[]char "curl_msnprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char * format , ... ) CURL_TEMP_PRINTF ( 3 , 4 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 62
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_33c81082a283eab3:
+            symbol :[]char "curl_msprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 60
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_6221abd410beecac:
+            symbol :[]char "curl_multi_add_handle"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_add_handle ( CURLM * m , CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 135
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_cb05bf14aa944f2f:
+            symbol :[]char "curl_multi_assign"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , void * sockp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 450
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_2b628589caaae459:
+            symbol :[]char "curl_multi_cleanup"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_cleanup ( CURLM * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 229
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_6894d80b99b9bf51:
+            symbol :[]char "curl_multi_fdset"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_set * write_fd_set , fd_set * exc_fd_set , int * max_fd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 157
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_8a04cab82b5f6cf5:
+            symbol :[]char "curl_multi_get_handles"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURL * *"
+            line :size_t 463
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_76cacf19caab702f:
+            symbol :[]char "curl_multi_get_offt"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , curl_off_t * pvalue )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 492
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_4f4cb555673f7a53:
+            symbol :[]char "curl_multi_info_read"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMsg *"
+            line :size_t 259
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_75f95689eb694736:
+            symbol :[]char "curl_multi_init"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLM * curl_multi_init ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLM *"
+            line :size_t 126
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_cbe9e8522921dcf7:
+            symbol :[]char "curl_multi_notify_disable"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notification )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 551
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_c0f53e28574d6bb9:
+            symbol :[]char "curl_multi_notify_enable"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notification )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 554
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_eaefb387b512de84:
+            symbol :[]char "curl_multi_perform"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_perform ( CURLM * m , int * running_handles )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 216
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_d0627e579b718477:
+            symbol :[]char "curl_multi_poll"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_poll ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 185
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_waitfd_d133c0aabf"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_834406933edd29b2:
+            symbol :[]char "curl_multi_remove_handle"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 145
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_e68ae901e3f85f95:
+            symbol :[]char "curl_multi_setopt"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 438
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_dcd9e803d8780000:
+            symbol :[]char "curl_multi_socket"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , \"Use curl_multi_socket_action()\" ) curl_multi_socket ( CURLM * m , curl_socket_t s , int * running_handles )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode CURL_DEPRECATED ( 7.19 . 5 , \"Use curl_multi_socket_action()\" )"
+            line :size_t 317
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_522636ed3c383508:
+            symbol :[]char "curl_multi_socket_action"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , int ev_bitmask , int * running_handles )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 319
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_2f751f4889c267db:
+            symbol :[]char "curl_multi_socket_all"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , \"Use curl_multi_socket_action()\" ) curl_multi_socket_all ( CURLM * m , int * running_handles )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode CURL_DEPRECATED ( 7.19 . 5 , \"Use curl_multi_socket_action()\" )"
+            line :size_t 325
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_27f1032fcae3c447:
+            symbol :[]char "curl_multi_strerror"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 271
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_08c6cbbe50"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_5ce1f93c1fee37d8:
+            symbol :[]char "curl_multi_timeout"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 343
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_ba9e42482d3e61cd:
+            symbol :[]char "curl_multi_wait"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 171
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_waitfd_d133c0aabf"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_b5834e5ab3ef66e6:
+            symbol :[]char "curl_multi_waitfds"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds , unsigned int size , unsigned int * fd_count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 531
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_waitfd_da8fd6cc8f"
+                item1 :[]char "lmx_base_curl_unsigned_int_52ec9e52b0"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_469c91b150b07d33:
+            symbol :[]char "curl_multi_wakeup"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLMcode"
+            line :size_t 198
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_b6cb9c4558a62f17:
+            symbol :[]char "curl_mvaprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 76
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_2c55277186ea4d38:
+            symbol :[]char "curl_mvfprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 67
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_b47b652328fdee2b:
+            symbol :[]char "curl_mvprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_d2cc9e88a0d69e8e:
+            symbol :[]char "curl_mvsnprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char * format , va_list args ) CURL_TEMP_PRINTF ( 3 , 0 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 71
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_57feed99c313c3b5:
+            symbol :[]char "curl_mvsprintf"
+            header :[]char "curl/mprintf.h"
+            signature :[]char "CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 69
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MPRINTF_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_3f88402d7ade763e:
+            symbol :[]char "curl_pushheader_byname"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const char * name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 513
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_pushheaders_a473d806e4"
+                item1 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_51bbd504ea7aa380:
+            symbol :[]char "curl_pushheader_bynum"
+            header :[]char "curl/multi.h"
+            signature :[]char "CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t num )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 511
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_pushheaders_a473d806e4"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_MULTI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_688125b227f6fc79:
+            symbol :[]char "curl_share_cleanup"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLSHcode"
+            line :size_t 3111
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_d160282d49209f43:
+            symbol :[]char "curl_share_init"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLSH * curl_share_init ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLSH *"
+            line :size_t 3109
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_81698f100422a8a8:
+            symbol :[]char "curl_share_setopt"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLSHcode"
+            line :size_t 3110
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_1696662a194137b0:
+            symbol :[]char "curl_share_strerror"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 3271
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_08c6cbbe50"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_77ed6ee7f7815598:
+            symbol :[]char "curl_slist_append"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN struct curl_slist * curl_slist_append ( struct curl_slist * list , const char * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "struct curl_slist *"
+            line :size_t 2878
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_slist_d3d27200ad"
+                item1 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+                item2 :[]char "lmx_base_curl_struct_curl_slist_a81403ebfb"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_92dbb5fb8e17cde2:
+            symbol :[]char "curl_slist_free_all"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 2888
+            Aliases:
+                item0 :[]char "lmx_base_curl_struct_curl_slist_d3d27200ad"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_24a6fc47304e058f:
+            symbol :[]char "curl_strequal"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 2453
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_fbbdc53a0aa06eeb:
+            symbol :[]char "curl_strnequal"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 2454
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_9c8f34182d0750e1:
+            symbol :[]char "curl_unescape"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN char * curl_unescape ( const char * string , int length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 2753
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_c6d8a63c6aafabe5:
+            symbol :[]char "curl_url"
+            header :[]char "curl/urlapi.h"
+            signature :[]char "CURL_EXTERN CURLU * curl_url ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLU *"
+            line :size_t 114
+            Conditions:
+                item0 :[]char "ifndef CURLINC_URLAPI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_4c6a748e9b425ef1:
+            symbol :[]char "curl_url_cleanup"
+            header :[]char "curl/urlapi.h"
+            signature :[]char "CURL_EXTERN void curl_url_cleanup ( CURLU * u )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 121
+            Conditions:
+                item0 :[]char "ifndef CURLINC_URLAPI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_d77164632747734a:
+            symbol :[]char "curl_url_dup"
+            header :[]char "curl/urlapi.h"
+            signature :[]char "CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLU *"
+            line :size_t 127
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_CURLU_d5b7994d5a"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_URLAPI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_9361f87c1683fde4:
+            symbol :[]char "curl_url_get"
+            header :[]char "curl/urlapi.h"
+            signature :[]char "CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * * part , unsigned int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLUcode"
+            line :size_t 134
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_CURLU_d5b7994d5a"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_URLAPI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_f5e5d0ca05df4fe6:
+            symbol :[]char "curl_url_set"
+            header :[]char "curl/urlapi.h"
+            signature :[]char "CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * part , unsigned int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLUcode"
+            line :size_t 142
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_URLAPI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_f8fddac1b197a527:
+            symbol :[]char "curl_url_strerror"
+            header :[]char "curl/urlapi.h"
+            signature :[]char "CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 150
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_08c6cbbe50"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_URLAPI_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_73b66e32017748d9:
+            symbol :[]char "curl_version"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN char * curl_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 2717
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_8de366afb6fc7876:
+            symbol :[]char "curl_version_info"
+            header :[]char "curl/curl.h"
+            signature :[]char "CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "curl_version_info_data *"
+            line :size_t 3249
+            Conditions:
+                item0 :[]char "ifndef CURLINC_CURL_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_c968663621a573d8:
+            symbol :[]char "curl_ws_meta"
+            header :[]char "curl/websockets.h"
+            signature :[]char "CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const struct curl_ws_frame *"
+            line :size_t 92
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_struct_curl_ws_frame_117e902c22"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_WEBSOCKETS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_7269e28ba48a2bf5:
+            symbol :[]char "curl_ws_recv"
+            header :[]char "curl/websockets.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen , size_t * recv , const struct curl_ws_frame * * metap )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 55
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_struct_curl_ws_frame_34ff3d8d57"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_WEBSOCKETS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_bf206ba5de51853b:
+            symbol :[]char "curl_ws_send"
+            header :[]char "curl/websockets.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size_t buflen , size_t * sent , curl_off_t fragsize , unsigned int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 70
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_void_5f66b5ad98"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_WEBSOCKETS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_9583a41df0c18242:
+            symbol :[]char "curl_ws_start_frame"
+            header :[]char "curl/websockets.h"
+            signature :[]char "CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , curl_off_t frame_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "CURLcode"
+            line :size_t 84
+            Conditions:
+                item0 :[]char "ifndef CURLINC_WEBSOCKETS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_0163eb10f6af60f4:
+            symbol :[]char "fread"
+            header :[]char "curl/stdcheaders.h"
+            signature :[]char "size_t fread ( void * , size_t , size_t , FILE * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 29
+            Conditions:
+                item0 :[]char "ifndef CURLINC_STDCHEADERS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_91398fd9669fc0ef:
+            symbol :[]char "fwrite"
+            header :[]char "curl/stdcheaders.h"
+            signature :[]char "size_t fwrite ( const void * , size_t , size_t , FILE * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 30
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_void_5f66b5ad98"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_STDCHEADERS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_1899621977d001ce:
+            symbol :[]char "strcasecmp"
+            header :[]char "curl/stdcheaders.h"
+            signature :[]char "int strcasecmp ( const char * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 32
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_STDCHEADERS_H"
+            Targets:
+                item0 :[]char "LMX::curl"
+        capi_b62ca0d2b02e9f8c:
+            symbol :[]char "strncasecmp"
+            header :[]char "curl/stdcheaders.h"
+            signature :[]char "int strncasecmp ( const char * , const char * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 33
+            Aliases:
+                item0 :[]char "lmx_base_curl_readonly_char_2eaabb6ce7"
+            Conditions:
+                item0 :[]char "ifndef CURLINC_STDCHEADERS_H"
+            Targets:
+                item0 :[]char "LMX::curl"

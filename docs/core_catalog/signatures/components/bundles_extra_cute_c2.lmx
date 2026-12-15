@@ -1,0 +1,388 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_bundles_extra_cute_c2:
+    d_055c45351d81c549530b:
+        float: arg_da arg_db
+        return: float
+    d_13e89097b42ec3c68b00:
+        @BridgeAbi\NativeValue: arg_A arg_dir
+        return: @BridgeAbi\NativeValue
+    d_37def5155b90dbbab48e:
+        arg_seg :@BridgeAbi\Pointer
+        @BridgeAbi\NativeValue: arg_ra arg_rb
+        arg_h :@BridgeAbi\Pointer
+        return: int
+    d_5cb6e4bf34e2ffcf4b18:
+        float: arg_p arg_n arg_d
+        return: float
+    d_72bd4bdef6fdbeea69c8:
+        arg_A :@BridgeAbi\Pointer
+        arg_ax :@BridgeAbi\NativeValue
+        arg_B :@BridgeAbi\Pointer
+        arg_bx :@BridgeAbi\NativeValue
+        arg_face_index :@BridgeAbi\Pointer
+        return: float
+    d_7527dc829451b0cda535:
+        arg_seg :@BridgeAbi\Pointer
+        arg_x :@BridgeAbi\NativeValue
+        arg_p :@BridgeAbi\Pointer
+        arg_e :int
+        arg_h :@BridgeAbi\Pointer
+        return: int
+    d_8255dd8154467a11edaf:
+        arg_verts :@BridgeAbi\Pointer
+        arg_count :int
+        arg_d :@BridgeAbi\NativeValue
+        return: @BridgeAbi\NativeValue
+    d_834da85ffdaf1342f77c:
+        arg_seg :@BridgeAbi\Pointer
+        arg_h :@BridgeAbi\NativeValue
+        return: int
+    d_a1a73c6c4a007fdc90c9:
+        arg_seg :@BridgeAbi\Pointer
+        arg_h :@BridgeAbi\NativeValue
+        arg_m :@BridgeAbi\Pointer
+    d_a28a11258eb8037819b6:
+        arg_poly :@BridgeAbi\NativeValue
+        arg_skin_factor :float
+        return: @BridgeAbi\NativeValue
+    d_b25dc9db06666ac7f986:
+        arg_s :@BridgeAbi\Pointer
+        return: @BridgeAbi\NativeValue
+    d_b4752ec3f00c4acc3521:
+        @BridgeAbi\Pointer: arg_s arg_a arg_b
+        return: @BridgeAbi\NativeValue
+    d_be477a2a5e8122604e93:
+        @BridgeAbi\Pointer: arg_incident arg_ip
+        @BridgeAbi\NativeValue: arg_ix arg_rn_in_incident_space
+    d_c76d72ffcca09b37c58c:
+        arg_cap :@BridgeAbi\NativeValue
+        arg_p :@BridgeAbi\Pointer
+        arg_x :@BridgeAbi\NativeValue
+        @BridgeAbi\Pointer: arg_face_out arg_n_out
+    d_dd34db9272190613eea5:
+        arg_shape :@BridgeAbi\Pointer
+        arg_type :@BridgeAbi\NativeValue
+        arg_p :@BridgeAbi\Pointer
+        return: @BridgeAbi\NativeValue
+    d_f6de6d30d589836acd1a:
+        @BridgeAbi\NativeValue: arg_A arg_B
+        return: int
+    d_fb376ace2f574f331083:
+        arg_p :@BridgeAbi\Pointer
+        arg_i :int
+        return: @BridgeAbi\NativeValue
+
+C99Signatures_bundles_extra_cute_c2:
+    Facades:
+        c2AABBtoAABB :: geo\collision\cute_c2\case\c2AABB_arguments\AB_to_int
+        c2AABBtoAABBManifold :: geo\collision\cute_c2\case\mixed_c2AABB_c2AABB_ref_c2Manifold\ABm_to_void
+        c2AABBtoCapsule :: geo\collision\cute_c2\case\mixed_c2AABB_c2Capsule\AB_to_int
+        c2AABBtoCapsuleManifold :: geo\collision\cute_c2\case\mixed_c2AABB_c2Capsule_ref_c2Manifold\ABm_to_void
+        c2AABBtoPoly :: geo\collision\cute_c2\case\mixed_c2AABB_ref_const_c2Poly_ref_const_c2x\A_B_bx_to_int
+        c2AABBtoPolyManifold :: geo\collision\cute_c2\case\mixed_c2AABB_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_B_bx_m_to_void
+        c2Absv :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Add :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2BBVerts :: geo\collision\cute_c2\case\mixed_ref_c2v_ref_c2AABB\out_bb_to_void
+        c2CCW90 :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2CapsuletoCapsule :: geo\collision\cute_c2\case\c2Capsule_arguments\AB_to_int
+        c2CapsuletoCapsuleManifold :: geo\collision\cute_c2\case\mixed_c2Capsule_c2Capsule_ref_c2Manifold\ABm_to_void
+        c2CapsuletoPoly :: geo\collision\cute_c2\case\mixed_c2Capsule_ref_const_c2Poly_ref_const_c2x\A_B_bx_to_int
+        c2CapsuletoPolyManifold :: geo\collision\cute_c2\case\mixed_c2Capsule_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_B_bx_m_to_void
+        c2CastRay :: geo\collision\cute_c2\case\mixed_c2Ray_const_void_ptr_ref_const_c2x_C2_TYPE_ref_c2Raycast\A_B_bx_typeB_out_to_int
+        c2CircletoAABB :: geo\collision\cute_c2\case\mixed_c2Circle_c2AABB\AB_to_int
+        c2CircletoAABBManifold :: geo\collision\cute_c2\case\mixed_c2Circle_c2AABB_ref_c2Manifold\ABm_to_void
+        c2CircletoCapsule :: geo\collision\cute_c2\case\mixed_c2Circle_c2Capsule\AB_to_int
+        c2CircletoCapsuleManifold :: geo\collision\cute_c2\case\mixed_c2Circle_c2Capsule_ref_c2Manifold\ABm_to_void
+        c2CircletoCircle :: geo\collision\cute_c2\case\c2Circle_arguments\AB_to_int
+        c2CircletoCircleManifold :: geo\collision\cute_c2\case\mixed_c2Circle_c2Circle_ref_c2Manifold\ABm_to_void
+        c2CircletoPoly :: geo\collision\cute_c2\case\mixed_c2Circle_ref_const_c2Poly_ref_const_c2x\A_B_bx_to_int
+        c2CircletoPolyManifold :: geo\collision\cute_c2\case\mixed_c2Circle_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_B_bx_m_to_void
+        c2Clampv :: geo\collision\cute_c2\case\c2v_arguments\a_lo_hi
+        c2Collide :: geo\collision\cute_c2\case\mixed_const_void_ptr_ref_const_c2x_C2_TYPE_const_void_ptr_ref_const_3efc23192fc1\A_ax_typeA_B_bx_typeB_m_to_void
+        c2Collided :: geo\collision\cute_c2\case\mixed_const_void_ptr_ref_const_c2x_C2_TYPE_const_void_ptr_ref_const_c2x_C2_TYPE\A_ax_typeA_B_bx_typeB_to_int
+        c2Det2 :: geo\collision\cute_c2\case\c2v_arguments\ab_to_float
+        c2Dist :: geo\collision\cute_c2\case\mixed_c2h_c2v\hp_to_float
+        c2Div :: geo\collision\cute_c2\case\mixed_c2v_float\ab
+        c2Dot :: geo\collision\cute_c2\case\c2v_arguments\ab_to_float
+        c2GJK :: geo\collision\cute_c2\case\mixed_const_void_ptr_C2_TYPE_ref_const_c2x_const_void_ptr_C2_TYPE_re_72fa6a570144\A_typeA_ax_ptr_B_typeB_bx_ptr_outA_outB_use_radius_iterations_cache_to_float
+        c2Hmax :: geo\collision\cute_c2\case\c2v_arguments\a_to_float
+        c2Hmin :: geo\collision\cute_c2\case\c2v_arguments\a_to_float
+        c2Hull :: geo\collision\cute_c2\case\mixed_ref_c2v_int\verts_count_to_int
+        c2Inflate :: geo\collision\cute_c2\case\mixed_ref__C2_TYPE_float\shape_type_skin_factor_to_void
+        c2Intersect :: geo\collision\cute_c2\case\mixed_c2v_c2v_float_float\a_b_da_db
+        c2Len :: geo\collision\cute_c2\case\c2v_arguments\a_to_float
+        c2Lerp :: geo\collision\cute_c2\case\mixed_c2v_c2v_float\abt
+        c2MakePoly :: geo\collision\cute_c2\case\ref_c2Poly\p_to_void
+        c2Maxv :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2Minv :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2Mulmm :: geo\collision\cute_c2\case\c2m_arguments\ab
+        c2MulmmT :: geo\collision\cute_c2\case\c2m_arguments\ab
+        c2Mulmv :: geo\collision\cute_c2\case\mixed_c2m_c2v\ab_to_c2v
+        c2MulmvT :: geo\collision\cute_c2\case\mixed_c2m_c2v\ab_to_c2v
+        c2Mulrr :: geo\collision\cute_c2\case\c2r_arguments\ab
+        c2MulrrT :: geo\collision\cute_c2\case\c2r_arguments\ab
+        c2Mulrv :: geo\collision\cute_c2\case\mixed_c2r_c2v\ab_to_c2v
+        c2MulrvT :: geo\collision\cute_c2\case\mixed_c2r_c2v\ab_to_c2v
+        c2Mulvs :: geo\collision\cute_c2\case\mixed_c2v_float\ab
+        c2Mulvv :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2Mulxh :: geo\collision\cute_c2\case\mixed_c2x_c2h\ab_to_c2h
+        c2MulxhT :: geo\collision\cute_c2\case\mixed_c2x_c2h\ab_to_c2h
+        c2Mulxv :: geo\collision\cute_c2\case\mixed_c2x_c2v\ab_to_c2v
+        c2MulxvT :: geo\collision\cute_c2\case\mixed_c2x_c2v\ab_to_c2v
+        c2Mulxx :: geo\collision\cute_c2\case\c2x_arguments\ab
+        c2MulxxT :: geo\collision\cute_c2\case\c2x_arguments\ab
+        c2Neg :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Norm :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Norms :: geo\collision\cute_c2\case\mixed_ref_c2v_ref_c2v_int\verts_norms_count_to_void
+        c2Origin :: geo\collision\cute_c2\case\c2h_arguments\h_to_c2v
+        c2Parallel :: geo\collision\cute_c2\case\mixed_c2v_c2v_float\a_b_kTol_to_int
+        c2PolytoPoly :: geo\collision\cute_c2\case\mixed_ref_const_c2Poly_ref_const_c2x_ref_const_c2Poly_ref_const_c2x\A_ax_B_bx_to_int
+        c2PolytoPolyManifold :: geo\collision\cute_c2\case\mixed_ref_const_c2Poly_ref_const_c2x_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_ax_B_bx_m_to_void
+        c2Project :: geo\collision\cute_c2\case\mixed_c2h_c2v\hp_to_c2v
+        c2RaytoAABB :: geo\collision\cute_c2\case\mixed_c2Ray_c2AABB_ref_c2Raycast\A_B_out_to_int
+        c2RaytoCapsule :: geo\collision\cute_c2\case\mixed_c2Ray_c2Capsule_ref_c2Raycast\A_B_out_to_int
+        c2RaytoCircle :: geo\collision\cute_c2\case\mixed_c2Ray_c2Circle_ref_c2Raycast\A_B_out_to_int
+        c2RaytoPoly :: geo\collision\cute_c2\case\mixed_c2Ray_ref_const_c2Poly_ref_const_c2x_ref_c2Raycast\A_B_bx_ptr_out_to_int
+        c2Rot :: geo\collision\cute_c2\case\float\radians_to_c2r
+        c2RotIdentity :: geo\collision\cute_c2\case\none\empty_to_c2r
+        c2RotX :: geo\collision\cute_c2\case\c2r_arguments\r_to_c2v
+        c2RotY :: geo\collision\cute_c2\case\c2r_arguments\r_to_c2v
+        c2SafeNorm :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2SinCos :: geo\collision\cute_c2\case\mixed_float_ref_float_ref_float\radians_s_c_to_void
+        c2Skew :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Sub :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2TOI :: geo\collision\cute_c2\case\mixed_const_void_ptr_C2_TYPE_ref_const_c2x_c2v_const_void_ptr_C2_TYP_c2dadcd99db8\A_typeA_ax_ptr_vA_B_typeB_bx_ptr_vB_use_radius_to_c2TOIResult
+        c2Transform :: geo\collision\cute_c2\case\mixed_c2v_float\p_radians_to_c2x
+        c2V :: geo\collision\cute_c2\case\float\xy_to_c2v
+        c2xIdentity :: geo\collision\cute_c2\case\none\empty_to_c2x
+    Native:
+        c22 :: C99SignatureData_bundles_extra_cute_c2\d_b25dc9db06666ac7f986
+        c23 :: C99SignatureData_bundles_extra_cute_c2\d_b25dc9db06666ac7f986
+        c2AABBtoAABB :: geo\collision\cute_c2\case\c2AABB_arguments\AB_to_int
+        c2AABBtoAABBManifold :: geo\collision\cute_c2\case\mixed_c2AABB_c2AABB_ref_c2Manifold\ABm_to_void
+        c2AABBtoCapsule :: geo\collision\cute_c2\case\mixed_c2AABB_c2Capsule\AB_to_int
+        c2AABBtoCapsuleManifold :: geo\collision\cute_c2\case\mixed_c2AABB_c2Capsule_ref_c2Manifold\ABm_to_void
+        c2AABBtoPoint :: C99SignatureData_bundles_extra_cute_c2\d_f6de6d30d589836acd1a
+        c2AABBtoPoly :: geo\collision\cute_c2\case\mixed_c2AABB_ref_const_c2Poly_ref_const_c2x\A_B_bx_to_int
+        c2AABBtoPolyManifold :: geo\collision\cute_c2\case\mixed_c2AABB_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_B_bx_m_to_void
+        c2Absv :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Add :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2AntinormalFace :: C99SignatureData_bundles_extra_cute_c2\d_c76d72ffcca09b37c58c
+        c2BBVerts :: geo\collision\cute_c2\case\mixed_ref_c2v_ref_c2AABB\out_bb_to_void
+        c2CCW90 :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2CapsuleSupport :: C99SignatureData_bundles_extra_cute_c2\d_13e89097b42ec3c68b00
+        c2CapsuletoCapsule :: geo\collision\cute_c2\case\c2Capsule_arguments\AB_to_int
+        c2CapsuletoCapsuleManifold :: geo\collision\cute_c2\case\mixed_c2Capsule_c2Capsule_ref_c2Manifold\ABm_to_void
+        c2CapsuletoPoly :: geo\collision\cute_c2\case\mixed_c2Capsule_ref_const_c2Poly_ref_const_c2x\A_B_bx_to_int
+        c2CapsuletoPolyManifold :: geo\collision\cute_c2\case\mixed_c2Capsule_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_B_bx_m_to_void
+        c2CastRay :: geo\collision\cute_c2\case\mixed_c2Ray_const_void_ptr_ref_const_c2x_C2_TYPE_ref_c2Raycast\A_B_bx_typeB_out_to_int
+        c2CheckFaces :: C99SignatureData_bundles_extra_cute_c2\d_72bd4bdef6fdbeea69c8
+        c2CircleToPoint :: C99SignatureData_bundles_extra_cute_c2\d_f6de6d30d589836acd1a
+        c2CircletoAABB :: geo\collision\cute_c2\case\mixed_c2Circle_c2AABB\AB_to_int
+        c2CircletoAABBManifold :: geo\collision\cute_c2\case\mixed_c2Circle_c2AABB_ref_c2Manifold\ABm_to_void
+        c2CircletoCapsule :: geo\collision\cute_c2\case\mixed_c2Circle_c2Capsule\AB_to_int
+        c2CircletoCapsuleManifold :: geo\collision\cute_c2\case\mixed_c2Circle_c2Capsule_ref_c2Manifold\ABm_to_void
+        c2CircletoCircle :: geo\collision\cute_c2\case\c2Circle_arguments\AB_to_int
+        c2CircletoCircleManifold :: geo\collision\cute_c2\case\mixed_c2Circle_c2Circle_ref_c2Manifold\ABm_to_void
+        c2CircletoPoly :: geo\collision\cute_c2\case\mixed_c2Circle_ref_const_c2Poly_ref_const_c2x\A_B_bx_to_int
+        c2CircletoPolyManifold :: geo\collision\cute_c2\case\mixed_c2Circle_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_B_bx_m_to_void
+        c2Clampv :: geo\collision\cute_c2\case\c2v_arguments\a_lo_hi
+        c2Clip :: C99SignatureData_bundles_extra_cute_c2\d_834da85ffdaf1342f77c
+        c2Collide :: geo\collision\cute_c2\case\mixed_const_void_ptr_ref_const_c2x_C2_TYPE_const_void_ptr_ref_const_3efc23192fc1\A_ax_typeA_B_bx_typeB_m_to_void
+        c2Collided :: geo\collision\cute_c2\case\mixed_const_void_ptr_ref_const_c2x_C2_TYPE_const_void_ptr_ref_const_c2x_C2_TYPE\A_ax_typeA_B_bx_typeB_to_int
+        c2D :: C99SignatureData_bundles_extra_cute_c2\d_b25dc9db06666ac7f986
+        c2Det2 :: geo\collision\cute_c2\case\c2v_arguments\ab_to_float
+        c2Dist :: geo\collision\cute_c2\case\mixed_c2h_c2v\hp_to_float
+        c2Div :: geo\collision\cute_c2\case\mixed_c2v_float\ab
+        c2Dot :: geo\collision\cute_c2\case\c2v_arguments\ab_to_float
+        c2Dual :: C99SignatureData_bundles_extra_cute_c2\d_a28a11258eb8037819b6
+        c2GJK :: geo\collision\cute_c2\case\mixed_const_void_ptr_C2_TYPE_ref_const_c2x_const_void_ptr_C2_TYPE_re_72fa6a570144\A_typeA_ax_ptr_B_typeB_bx_ptr_outA_outB_use_radius_iterations_cache_to_float
+        c2GJKSimplexMetric :: C99SignatureData_bundles_extra_cute_c2\d_b25dc9db06666ac7f986
+        c2Hmax :: geo\collision\cute_c2\case\c2v_arguments\a_to_float
+        c2Hmin :: geo\collision\cute_c2\case\c2v_arguments\a_to_float
+        c2Hull :: geo\collision\cute_c2\case\mixed_ref_c2v_int\verts_count_to_int
+        c2Incident :: C99SignatureData_bundles_extra_cute_c2\d_be477a2a5e8122604e93
+        c2Inflate :: geo\collision\cute_c2\case\mixed_ref__C2_TYPE_float\shape_type_skin_factor_to_void
+        c2InflatePoly :: C99SignatureData_bundles_extra_cute_c2\d_a28a11258eb8037819b6
+        c2Intersect :: geo\collision\cute_c2\case\mixed_c2v_c2v_float_float\a_b_da_db
+        c2KeepDeep :: C99SignatureData_bundles_extra_cute_c2\d_a1a73c6c4a007fdc90c9
+        c2L :: C99SignatureData_bundles_extra_cute_c2\d_b25dc9db06666ac7f986
+        c2Len :: geo\collision\cute_c2\case\c2v_arguments\a_to_float
+        c2Lerp :: geo\collision\cute_c2\case\mixed_c2v_c2v_float\abt
+        c2MakePoly :: geo\collision\cute_c2\case\ref_c2Poly\p_to_void
+        c2MakeProxy :: C99SignatureData_bundles_extra_cute_c2\d_dd34db9272190613eea5
+        c2Maxv :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2Minv :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2Mulmm :: geo\collision\cute_c2\case\c2m_arguments\ab
+        c2MulmmT :: geo\collision\cute_c2\case\c2m_arguments\ab
+        c2Mulmv :: geo\collision\cute_c2\case\mixed_c2m_c2v\ab_to_c2v
+        c2MulmvT :: geo\collision\cute_c2\case\mixed_c2m_c2v\ab_to_c2v
+        c2Mulrr :: geo\collision\cute_c2\case\c2r_arguments\ab
+        c2MulrrT :: geo\collision\cute_c2\case\c2r_arguments\ab
+        c2Mulrv :: geo\collision\cute_c2\case\mixed_c2r_c2v\ab_to_c2v
+        c2MulrvT :: geo\collision\cute_c2\case\mixed_c2r_c2v\ab_to_c2v
+        c2Mulvs :: geo\collision\cute_c2\case\mixed_c2v_float\ab
+        c2Mulvv :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2Mulxh :: geo\collision\cute_c2\case\mixed_c2x_c2h\ab_to_c2h
+        c2MulxhT :: geo\collision\cute_c2\case\mixed_c2x_c2h\ab_to_c2h
+        c2Mulxv :: geo\collision\cute_c2\case\mixed_c2x_c2v\ab_to_c2v
+        c2MulxvT :: geo\collision\cute_c2\case\mixed_c2x_c2v\ab_to_c2v
+        c2Mulxx :: geo\collision\cute_c2\case\c2x_arguments\ab
+        c2MulxxT :: geo\collision\cute_c2\case\c2x_arguments\ab
+        c2Neg :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Norm :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Norms :: geo\collision\cute_c2\case\mixed_ref_c2v_ref_c2v_int\verts_norms_count_to_void
+        c2Origin :: geo\collision\cute_c2\case\c2h_arguments\h_to_c2v
+        c2Parallel :: geo\collision\cute_c2\case\mixed_c2v_c2v_float\a_b_kTol_to_int
+        c2PlaneAt :: C99SignatureData_bundles_extra_cute_c2\d_fb376ace2f574f331083
+        c2PolytoPoly :: geo\collision\cute_c2\case\mixed_ref_const_c2Poly_ref_const_c2x_ref_const_c2Poly_ref_const_c2x\A_ax_B_bx_to_int
+        c2PolytoPolyManifold :: geo\collision\cute_c2\case\mixed_ref_const_c2Poly_ref_const_c2x_ref_const_c2Poly_ref_const_c2x_ref_c2Manifold\A_ax_B_bx_m_to_void
+        c2Project :: geo\collision\cute_c2\case\mixed_c2h_c2v\hp_to_c2v
+        c2RayToPlane_OneDimensional :: C99SignatureData_bundles_extra_cute_c2\d_055c45351d81c549530b
+        c2RaytoAABB :: geo\collision\cute_c2\case\mixed_c2Ray_c2AABB_ref_c2Raycast\A_B_out_to_int
+        c2RaytoCapsule :: geo\collision\cute_c2\case\mixed_c2Ray_c2Capsule_ref_c2Raycast\A_B_out_to_int
+        c2RaytoCircle :: geo\collision\cute_c2\case\mixed_c2Ray_c2Circle_ref_c2Raycast\A_B_out_to_int
+        c2RaytoPoly :: geo\collision\cute_c2\case\mixed_c2Ray_ref_const_c2Poly_ref_const_c2x_ref_c2Raycast\A_B_bx_ptr_out_to_int
+        c2Rot :: geo\collision\cute_c2\case\float\radians_to_c2r
+        c2RotIdentity :: geo\collision\cute_c2\case\none\empty_to_c2r
+        c2RotX :: geo\collision\cute_c2\case\c2r_arguments\r_to_c2v
+        c2RotY :: geo\collision\cute_c2\case\c2r_arguments\r_to_c2v
+        c2SafeNorm :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2SidePlanes :: C99SignatureData_bundles_extra_cute_c2\d_37def5155b90dbbab48e
+        c2SidePlanesFromPoly :: C99SignatureData_bundles_extra_cute_c2\d_7527dc829451b0cda535
+        c2SignedDistPointToPlane_OneDimensional :: C99SignatureData_bundles_extra_cute_c2\d_5cb6e4bf34e2ffcf4b18
+        c2SinCos :: geo\collision\cute_c2\case\mixed_float_ref_float_ref_float\radians_s_c_to_void
+        c2Skew :: geo\collision\cute_c2\case\c2v_arguments\a
+        c2Sub :: geo\collision\cute_c2\case\c2v_arguments\ab
+        c2Support :: C99SignatureData_bundles_extra_cute_c2\d_8255dd8154467a11edaf
+        c2TOI :: geo\collision\cute_c2\case\mixed_const_void_ptr_C2_TYPE_ref_const_c2x_c2v_const_void_ptr_C2_TYP_c2dadcd99db8\A_typeA_ax_ptr_vA_B_typeB_bx_ptr_vB_use_radius_to_c2TOIResult
+        c2Transform :: geo\collision\cute_c2\case\mixed_c2v_float\p_radians_to_c2x
+        c2V :: geo\collision\cute_c2\case\float\xy_to_c2v
+        c2Witness :: C99SignatureData_bundles_extra_cute_c2\d_b4752ec3f00c4acc3521
+        c2xIdentity :: geo\collision\cute_c2\case\none\empty_to_c2x
+
+C99SignatureIndex_bundles_extra_cute_c2:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "bundles_extra:cute_c2"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_007268d817d5405a :@ ("c2SidePlanesFromPoly";"static_header_function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2SidePlanesFromPoly";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_007268d817d5405a";"")
+        capi_055bc5d59d206cf4 :@ ("c2CastRay";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CastRay";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CastRay";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_055bc5d59d206cf4";"")
+        capi_05fcbf54452de098 :@ ("c2AABBtoPolyManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2AABBtoPolyManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AABBtoPolyManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_05fcbf54452de098";"")
+        capi_063a30acbef7ee8a :@ ("c2PlaneAt";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2PlaneAt";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_063a30acbef7ee8a";"")
+        capi_0905d734027bce8c :@ ("c2MakePoly";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MakePoly";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MakePoly";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_0905d734027bce8c";"")
+        capi_0ea98f9859ae4f14 :@ ("c2Mulvv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulvv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulvv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_0ea98f9859ae4f14";"")
+        capi_114e3c20083ecd0c :@ ("c2xIdentity";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2xIdentity";"C99Signatures_bundles_extra_cute_c2\\Native\\c2xIdentity";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_114e3c20083ecd0c";"")
+        capi_1179e64d6de84967 :@ ("c2Norm";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Norm";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Norm";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_1179e64d6de84967";"")
+        capi_12ddcb4e56d43fc9 :@ ("c2Dist";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Dist";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Dist";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_12ddcb4e56d43fc9";"")
+        capi_131a5aea0bf81ac8 :@ ("c2Mulvs";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulvs";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulvs";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_131a5aea0bf81ac8";"")
+        capi_17a42b77ed2e75aa :@ ("c2MulmmT";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MulmmT";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MulmmT";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_17a42b77ed2e75aa";"")
+        capi_1894ad112fcaaf21 :@ ("c2CircletoAABB";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoAABB";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoAABB";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_1894ad112fcaaf21";"")
+        capi_19b23585ba57aa69 :@ ("c2L";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2L";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_19b23585ba57aa69";"")
+        capi_1b7869f7eba89ded :@ ("c2BBVerts";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2BBVerts";"C99Signatures_bundles_extra_cute_c2\\Native\\c2BBVerts";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_1b7869f7eba89ded";"")
+        capi_1b96a912e50f5a2c :@ ("c2CapsuletoPoly";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CapsuletoPoly";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CapsuletoPoly";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_1b96a912e50f5a2c";"")
+        capi_1d00b18f9f17d0a9 :@ ("c2Origin";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Origin";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Origin";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_1d00b18f9f17d0a9";"")
+        capi_1f7619bffab42ace :@ ("c2AABBtoAABB";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2AABBtoAABB";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AABBtoAABB";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_1f7619bffab42ace";"")
+        capi_20647d2170f402ed :@ ("c2CheckFaces";"static_header_function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CheckFaces";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_20647d2170f402ed";"")
+        capi_208a01a5937e2dae :@ ("c2SinCos";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2SinCos";"C99Signatures_bundles_extra_cute_c2\\Native\\c2SinCos";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_208a01a5937e2dae";"")
+        capi_2164ef3867deaa90 :@ ("c2AABBtoCapsuleManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2AABBtoCapsuleManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AABBtoCapsuleManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_2164ef3867deaa90";"")
+        capi_22e87aaee1258a76 :@ ("c2RaytoCapsule";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2RaytoCapsule";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RaytoCapsule";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_22e87aaee1258a76";"")
+        capi_26270bc9116224df :@ ("c2MulxhT";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MulxhT";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MulxhT";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_26270bc9116224df";"")
+        capi_2a2e753ef9aa55f9 :@ ("c2Collided";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Collided";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Collided";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_2a2e753ef9aa55f9";"")
+        capi_2b4562bc06015fea :@ ("c2Sub";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Sub";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Sub";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_2b4562bc06015fea";"")
+        capi_306c0ae98c8c896a :@ ("c2Mulmv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulmv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulmv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_306c0ae98c8c896a";"")
+        capi_316a29dcf84e3ee7 :@ ("c2Mulrv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulrv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulrv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_316a29dcf84e3ee7";"")
+        capi_3197534763c03885 :@ ("c2Sin";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_3197534763c03885";"")
+        capi_33d5a41a6bf46097 :@ ("C2_BARY2";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_33d5a41a6bf46097";"")
+        capi_3bea752901c588eb :@ ("c2Mulrr";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulrr";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulrr";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_3bea752901c588eb";"")
+        capi_3cca7066ae2f56b0 :@ ("c2Norms";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Norms";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Norms";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_3cca7066ae2f56b0";"")
+        capi_3d34a69f4488171b :@ ("c2Dual";"function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Dual";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_3d34a69f4488171b";"")
+        capi_3e522ed6e3d77237 :@ ("c2Hull";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Hull";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Hull";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_3e522ed6e3d77237";"")
+        capi_3eaeb4232e4f10c3 :@ ("c2MulrvT";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MulrvT";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MulrvT";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_3eaeb4232e4f10c3";"")
+        capi_412aefdacdc31954 :@ ("c2CapsuleSupport";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CapsuleSupport";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_412aefdacdc31954";"")
+        capi_4448a7849196aca6 :@ ("c2CircletoPolyManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoPolyManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoPolyManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_4448a7849196aca6";"")
+        capi_4702357cd5335eb2 :@ ("c2TOI";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2TOI";"C99Signatures_bundles_extra_cute_c2\\Native\\c2TOI";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_4702357cd5335eb2";"")
+        capi_477e5f1a12b077c0 :@ ("C2_BARY3";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_477e5f1a12b077c0";"")
+        capi_47af7f8d7fd6c092 :@ ("c2Clip";"static_header_function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Clip";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_47af7f8d7fd6c092";"")
+        capi_47d8caef8e09a0e3 :@ ("c2RaytoAABB";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2RaytoAABB";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RaytoAABB";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_47d8caef8e09a0e3";"")
+        capi_49359d19b3e9c8d1 :@ ("c2Lerp";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Lerp";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Lerp";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_49359d19b3e9c8d1";"")
+        capi_4a5d68bcfe8eec3f :@ ("c2GJKSimplexMetric";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2GJKSimplexMetric";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_4a5d68bcfe8eec3f";"")
+        capi_4cf06185b197639d :@ ("c2MakeProxy";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MakeProxy";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_4cf06185b197639d";"")
+        capi_4d9fc477aaf8834d :@ ("c2Collide";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Collide";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Collide";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_4d9fc477aaf8834d";"")
+        capi_4eb65a04cb49c6d6 :@ ("c2Witness";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Witness";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_4eb65a04cb49c6d6";"")
+        capi_521b2a5c55901219 :@ ("c2SafeNorm";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2SafeNorm";"C99Signatures_bundles_extra_cute_c2\\Native\\c2SafeNorm";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_521b2a5c55901219";"")
+        capi_52b77997513b0e97 :@ ("c2CapsuletoCapsule";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CapsuletoCapsule";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CapsuletoCapsule";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_52b77997513b0e97";"")
+        capi_5427e5efaa9e3338 :@ ("c22";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c22";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_5427e5efaa9e3338";"")
+        capi_575119a38cc744af :@ ("c23";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c23";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_575119a38cc744af";"")
+        capi_576e713c2fcbef54 :@ ("c2CapsuletoCapsuleManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CapsuletoCapsuleManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CapsuletoCapsuleManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_576e713c2fcbef54";"")
+        capi_59ebb0a49ed95fdf :@ ("c2Min";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_59ebb0a49ed95fdf";"")
+        capi_5b04858576c94dd6 :@ ("c2MulxxT";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MulxxT";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MulxxT";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_5b04858576c94dd6";"")
+        capi_5ba1c9535dcd7c18 :@ ("c2Len";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Len";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Len";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_5ba1c9535dcd7c18";"")
+        capi_61ba49f01970b4b9 :@ ("c2CircletoCircleManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoCircleManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoCircleManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_61ba49f01970b4b9";"")
+        capi_63e02f002374c80d :@ ("c2RotIdentity";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2RotIdentity";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RotIdentity";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_63e02f002374c80d";"")
+        capi_641d7d6099c28a85 :@ ("c2MulrrT";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MulrrT";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MulrrT";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_641d7d6099c28a85";"")
+        capi_6ae29fa33ad71b6d :@ ("c2Project";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Project";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Project";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_6ae29fa33ad71b6d";"")
+        capi_6e06e5206151a291 :@ ("c2RaytoCircle";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2RaytoCircle";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RaytoCircle";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_6e06e5206151a291";"")
+        capi_6f1e5f969c539b50 :@ ("c2KeepDeep";"static_header_function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2KeepDeep";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_6f1e5f969c539b50";"")
+        capi_734348796b887bfd :@ ("c2RaytoPoly";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2RaytoPoly";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RaytoPoly";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_734348796b887bfd";"")
+        capi_7919335e68a0564b :@ ("c2CircletoPoly";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoPoly";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoPoly";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_7919335e68a0564b";"")
+        capi_7ac7997858a16472 :@ ("c2Det2";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Det2";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Det2";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_7ac7997858a16472";"")
+        capi_7bbfffe44f4281e6 :@ ("c2Cos";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_7bbfffe44f4281e6";"")
+        capi_7ceb1872dc84d7b0 :@ ("c2GJK";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2GJK";"C99Signatures_bundles_extra_cute_c2\\Native\\c2GJK";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_7ceb1872dc84d7b0";"")
+        capi_870fb96f32e3cd08 :@ ("c2Maxv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Maxv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Maxv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_870fb96f32e3cd08";"")
+        capi_88ea02d6ebf2df28 :@ ("c2Dot";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Dot";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Dot";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_88ea02d6ebf2df28";"")
+        capi_9906dc148100cb9c :@ ("c2CircletoCapsuleManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoCapsuleManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoCapsuleManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_9906dc148100cb9c";"")
+        capi_a050842712e1f701 :@ ("c2Parallel";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Parallel";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Parallel";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_a050842712e1f701";"")
+        capi_a31968e15b3df06d :@ ("c2PolytoPolyManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2PolytoPolyManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2PolytoPolyManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_a31968e15b3df06d";"")
+        capi_a3a0c33938ca43e7 :@ ("c2PolytoPoly";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2PolytoPoly";"C99Signatures_bundles_extra_cute_c2\\Native\\c2PolytoPoly";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_a3a0c33938ca43e7";"")
+        capi_a57e3a1f847aca53 :@ ("c2Transform";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Transform";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Transform";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_a57e3a1f847aca53";"")
+        capi_aa5e976caa7e111f :@ ("c2SidePlanes";"static_header_function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2SidePlanes";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_aa5e976caa7e111f";"")
+        capi_ac057be39c4fa7e4 :@ ("c2RayToPlane_OneDimensional";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RayToPlane_OneDimensional";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_ac057be39c4fa7e4";"")
+        capi_b021649bf645ab0c :@ ("c2Intersect";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Intersect";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Intersect";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b021649bf645ab0c";"")
+        capi_b0e6e39224bd9ad0 :@ ("c2Mulmm";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulmm";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulmm";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b0e6e39224bd9ad0";"")
+        capi_b2f7e81014b74b83 :@ ("c2Hmax";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Hmax";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Hmax";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b2f7e81014b74b83";"")
+        capi_b3f845fa4e051aa0 :@ ("c2Sqrt";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b3f845fa4e051aa0";"")
+        capi_b657b8a8fe666053 :@ ("C2_BARY";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b657b8a8fe666053";"")
+        capi_b95fa539a988f7bd :@ ("c2InflatePoly";"function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2InflatePoly";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b95fa539a988f7bd";"")
+        capi_b9a7de0b6dac141a :@ ("c2Absv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Absv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Absv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b9a7de0b6dac141a";"")
+        capi_b9f0e48a3ac21cd0 :@ ("c2AABBtoPoint";"function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AABBtoPoint";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_b9f0e48a3ac21cd0";"")
+        capi_bbb60a3c43e59532 :@ ("c2Max";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_bbb60a3c43e59532";"")
+        capi_bbeb0aef16e7b22b :@ ("c2Clampv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Clampv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Clampv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_bbeb0aef16e7b22b";"")
+        capi_be2125befcecddff :@ ("c2CCW90";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CCW90";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CCW90";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_be2125befcecddff";"")
+        capi_be428887cfa981cd :@ ("c2CircletoAABBManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoAABBManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoAABBManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_be428887cfa981cd";"")
+        capi_be6ea5534d175035 :@ ("c2Mulxv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulxv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulxv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_be6ea5534d175035";"")
+        capi_c0df0c76bf56769c :@ ("c2Support";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Support";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_c0df0c76bf56769c";"")
+        capi_c53f564f8928f7a7 :@ ("c2V";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2V";"C99Signatures_bundles_extra_cute_c2\\Native\\c2V";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_c53f564f8928f7a7";"")
+        capi_c6cde31c783ab631 :@ ("c2Hmin";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Hmin";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Hmin";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_c6cde31c783ab631";"")
+        capi_c7c06695b6a0cf60 :@ ("c2CircletoCircle";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoCircle";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoCircle";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_c7c06695b6a0cf60";"")
+        capi_c819d89ca70b8a41 :@ ("c2CircletoCapsule";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CircletoCapsule";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircletoCapsule";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_c819d89ca70b8a41";"")
+        capi_c81faf46273d02a5 :@ ("c2Div";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Div";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Div";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_c81faf46273d02a5";"")
+        capi_c8d948d0d4b2b826 :@ ("c2Rot";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Rot";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Rot";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_c8d948d0d4b2b826";"")
+        capi_ca6aa26a754ed7ef :@ ("c2Skew";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Skew";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Skew";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_ca6aa26a754ed7ef";"")
+        capi_ca799efe0a30c69f :@ ("c2Add";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Add";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Add";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_ca799efe0a30c69f";"")
+        capi_caac0f126563c0df :@ ("c2AABBtoCapsule";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2AABBtoCapsule";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AABBtoCapsule";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_caac0f126563c0df";"")
+        capi_cc3917f65799ab84 :@ ("c2MulmvT";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MulmvT";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MulmvT";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_cc3917f65799ab84";"")
+        capi_cd7217af35070468 :@ ("c2MulxvT";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2MulxvT";"C99Signatures_bundles_extra_cute_c2\\Native\\c2MulxvT";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_cd7217af35070468";"")
+        capi_cd9f49d9331ae0a9 :@ ("c2AntinormalFace";"static_header_function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AntinormalFace";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_cd9f49d9331ae0a9";"")
+        capi_cdc81af6b117d57a :@ ("c2Minv";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Minv";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Minv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_cdc81af6b117d57a";"")
+        capi_d3e4b43f5bf1ba24 :@ ("c2Neg";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Neg";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Neg";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_d3e4b43f5bf1ba24";"")
+        capi_d526249f0013c90c :@ ("c2Clamp";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_d526249f0013c90c";"")
+        capi_d52f7bfd922da158 :@ ("c2Incident";"static_header_function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Incident";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_d52f7bfd922da158";"")
+        capi_d7e47d1318d6199b :@ ("c2RotX";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2RotX";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RotX";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_d7e47d1318d6199b";"")
+        capi_d921ca823e7aac8a :@ ("c2Abs";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_d921ca823e7aac8a";"")
+        capi_e19f2804269d45a0 :@ ("c2AABBtoPoly";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2AABBtoPoly";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AABBtoPoly";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_e19f2804269d45a0";"")
+        capi_e243a2dbb850e17d :@ ("c2CapsuletoPolyManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2CapsuletoPolyManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CapsuletoPolyManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_e243a2dbb850e17d";"")
+        capi_e5eee9eaa2e8f2fd :@ ("c2SignedDistPointToPlane_OneDimensional";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2SignedDistPointToPlane_OneDimensional";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_e5eee9eaa2e8f2fd";"")
+        capi_eadfeede3e68a243 :@ ("c2Inflate";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Inflate";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Inflate";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_eadfeede3e68a243";"")
+        capi_ec543eb438f50f52 :@ ("c2Impact";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_ec543eb438f50f52";"")
+        capi_f12a6546fa806910 :@ ("c2D";"static_inline";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2D";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_f12a6546fa806910";"")
+        capi_f3fdfcd919f841f5 :@ ("c2Mulxx";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulxx";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulxx";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_f3fdfcd919f841f5";"")
+        capi_f7c8f917aa244f58 :@ ("c2AABBtoAABBManifold";"function";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2AABBtoAABBManifold";"C99Signatures_bundles_extra_cute_c2\\Native\\c2AABBtoAABBManifold";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_f7c8f917aa244f58";"")
+        capi_f865084132de49d5 :@ ("c2Mulxh";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2Mulxh";"C99Signatures_bundles_extra_cute_c2\\Native\\c2Mulxh";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_f865084132de49d5";"")
+        capi_f89ddde20ecd937b :@ ("c2CircleToPoint";"function";"";"C99Signatures_bundles_extra_cute_c2\\Native\\c2CircleToPoint";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_f89ddde20ecd937b";"")
+        capi_ff0c3e969c18d65a :@ ("c2Sign";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_ff0c3e969c18d65a";"")
+        capi_ffd0c710f631085c :@ ("c2RotY";"static_inline";"C99Signatures_bundles_extra_cute_c2\\Facades\\c2RotY";"C99Signatures_bundles_extra_cute_c2\\Native\\c2RotY";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_bundles_extra_cute_c2\\Entries\\capi_ffd0c710f631085c";"")

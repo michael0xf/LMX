@@ -1,0 +1,29 @@
+batch 09 receipt - helper - 20 файлов: computed_body_* (6), computed_data_* (12), dyn absent_head_* (2)
+
+Партия целиком карточки без текстов (класс B): семейство computed — вычисляемые тела prepared и их данные —
+маршруты правил 32/38 (B до приёмки сигнатур и вызова через типизированную ссылку), 18 (данные запуска,
+fncall), 30 (двухоперандный call), 36 (fn в CODE невозможно), 43 (типизированные ссылки Q). Два dyn-файла —
+строки с именованным входом 7 (правило 22: в этой правке на R0 не переводятся); их эталоны — коды выхода и
+строка отказа full-suite.tsv:141/142, файлов .expected нет; семантика отсутствующей головы (provenance :468-476)
+ждёт решения (вопрос вместе с правилом 22).
+
+Состав:
+- computed_body_*: mixed_refused, number_refused, privacy, reentry, unknown, write_refused — создание
+  вызываемого prepared (32/38), fn в ветви (36), формал-ссылка @: value Q (43).
+- computed_data_*: named, producer_kind_refused, producer_named, producer_reused, producer_shadow_callable,
+  producer_shadow_caller, producer_shadow_outer, producer_unknown_refused, reentry, refused, line_publishes,
+  self_refused — prepared в собственных данных, затенения уровней (29/32/38), call: Made Step (30),
+  публикации computed-строк (18/26).
+- absent_head_definition, absent_head_return_refused — правило 22 + отсутствующие головы; регистрация
+  full-suite.tsv:141 (runs, вход 7) и :142 (refuses: return value has incompatible type).
+
+Прогоны в партии нет: ни один текст не готовился (ни один маршрут не определён). Наброски областей и
+причины — в карточках;_hashes исходников в cards.tsv.
+
+Самопроверка: новых текстов нет; проверять нечего — grep по batches/09 пуст (каталог не создавался),
+cards.tsv дополнен 20 строками по 10 колонок.
+
+CLASSES batch 09: A 0 / B 20.
+Хэши (по буквам, после последней записи):
+cards.tsv, receipt_batch09.txt — в письме; questions.md без изменений (379b2817…).
+receipt_batch01..08 — без изменений к письмам (06 v2 61b50a6d…, 07 f97f4e8c…, 08 8beeba2b…).

@@ -1,0 +1,6 @@
+DoubleRate:
+    resampler :@audio\miniaudio\ma_resampler
+    return: audio\miniaudio\ma_result
+    run:
+        ratio :float 0.5
+        return: audio\miniaudio\ma_resampler_set_rate_ratio(resampler ratio)

@@ -1,0 +1,4 @@
+# fe_esc_ret_n: an escape sequence in another context.
+fn: fe_esc_ret_n () char
+    return: '\n'
+end: fe_esc_ret_n

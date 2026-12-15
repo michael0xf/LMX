@@ -1,0 +1,1125 @@
+# Explicit ordinary graph data for actor-context family publication.
+# Role, declared semantic family and full requirements select the same body.
+# Registration is in sys.operators; L2 native uses prepared addresses.
+
+PublishedFamilies:
+    types:
+        default:
+            call :@ @(RxTypes\types)
+            operand :@ StandardOperands\const\types
+    ---
+    names:
+        default:
+            call :@ @(RxNames\names)
+            operand :@ StandardOperands\const\names
+    ---
+    signature:
+        default:
+            call :@ @(RxSignature\signature)
+            operand :@ StandardOperands\const\signature
+    ---
+    `->`:
+        default:
+            call :@ @(FxToTokens\`->`)
+            operand :@ @(FxToOperand\`->`)
+    ---
+    curry:
+        default:
+            call :@ @(FxLambda\lambda)
+            operand :@ StandardOperands\const\curry
+    ---
+    apply:
+        default:
+            call :@ @(FxApply\apply)
+            operand :@ StandardOperands\const\apply
+    ---
+    partial:
+        default:
+            call :@ @(FxPartial\partial)
+            operand :@ StandardOperands\const\partial
+    ---
+    uncurry:
+        default:
+            call :@ @(FxUncurry\uncurry)
+            prepare :@ @(FxUncurry\uncurry)
+            template :lmx @(FxOperatorTemplates\binary)
+    ---
+    flip:
+        default:
+            call :@ @(FxFlip\flip)
+            operand :@ StandardOperands\const\flip
+    ---
+    compose:
+        default:
+            call :@ @(FxCompose\compose)
+            operand :@ StandardOperands\const\compose
+    ---
+    identity:
+        default:
+            call :@ @(FxIdentity\identity)
+            operand :@ @(FxIdentity\identity)
+    ---
+    map:
+        default:
+            call :@ @(FxMap\map)
+            operand :@ StandardOperands\const\map
+    ---
+    filter:
+        default:
+            call :@ @(FxFilter\filter)
+            operand :@ StandardOperands\const\filter
+    ---
+    foldl:
+        default:
+            call :@ @(FxFold\fold)
+            operand :@ StandardOperands\const\foldl
+    ---
+    zip:
+        default:
+            call :@ @(FxZip\zip)
+            operand :@ StandardOperands\const\zip
+    ---
+    zipWith:
+        default:
+            call :@ @(FxZipWith\zipWith)
+            operand :@ StandardOperands\const\zipWith
+    ---
+    scanl:
+        default:
+            call :@ @(FxScan\scan)
+            operand :@ StandardOperands\const\scanl
+    ---
+    bind:
+        Maybe:
+            call :@ @(FxBind\bind)
+            operand :@ @(FxMaybeBindOperand\bind)
+        Result:
+            call :@ @(FxBindResult\bind)
+            operand :@ @(FxResultBindOperand\bind)
+        Array:
+            call :@ @(FxListBind\bind)
+            operand :@ ArrayBinding\bind
+    ---
+    traverse:
+        default:
+            call :@ @(FxTraverse\traverse)
+            operand :@ StandardOperands\const\traverse
+    ---
+    memoize:
+        default:
+            call :@ @(FxMemo\memo)
+            operand :@ StandardOperands\const\memoize
+    ---
+    fix:
+        default:
+            call :@ @(FxFix\fix)
+            operand :@ StandardOperands\const\fix
+    ---
+    select:
+        default:
+            call :@ @(RxSelect\select)
+            operand :@ StandardOperands\const\select
+    ---
+    omit:
+        default:
+            call :@ @(RxOmit\omit)
+            operand :@ StandardOperands\const\omit
+    ---
+    rename:
+        default:
+            call :@ @(RxRename\rename)
+            operand :@ StandardOperands\const\rename
+    ---
+    reorder:
+        default:
+            call :@ @(RxReorder\reorder)
+            operand :@ StandardOperands\const\reorder
+    ---
+    project:
+        default:
+            call :@ @(RxProject\project)
+            operand :@ StandardOperands\const\project
+    ---
+    defaults:
+        default:
+            call :@ @(RxDefaults\defaults)
+            operand :@ StandardOperands\const\defaults
+    ---
+    diff:
+        default:
+            call :@ @(RxDiff\diff)
+            operand :@ StandardOperands\const\diff
+    ---
+    patch:
+        default:
+            call :@ @(RxPatch\patch)
+            operand :@ StandardOperands\const\patch
+    ---
+    bindFields:
+        default:
+            call :@ @(RxBindFields\bindFields)
+            operand :@ StandardOperands\const\bindFields
+    ---
+    derive:
+        default:
+            call :@ @(RxDerive\derive)
+            operand :@ StandardOperands\const\derive
+    ---
+    transpose:
+        default:
+            call :@ @(FxTranspose\transpose)
+            operand :@ StandardOperands\const\transpose
+    ---
+    groupBy:
+        default:
+            call :@ @(FxGroupBy\groupBy)
+            operand :@ StandardOperands\const\groupBy
+    ---
+    lazy:
+        default:
+            call :@ @(FxLazy\lazy)
+            operand :@ StandardOperands\const\lazy
+    ---
+    force:
+        default:
+            call :@ @(FxForce\force)
+            operand :@ StandardOperands\const\force
+    ---
+    once:
+        default:
+            call :@ @(FxOnce\once)
+            operand :@ StandardOperands\const\once
+    ---
+    repeat:
+        default:
+            call :@ @(FxRepeat\repeat)
+            operand :@ StandardOperands\const\repeat
+    ---
+    runUntil:
+        default:
+            call :@ @(FxUntil\runUntil)
+            operand :@ StandardOperands\const\runUntil
+    ---
+    retryCall:
+        default:
+            call :@ @(FxRetry\retryCall)
+            operand :@ StandardOperands\const\retryCall
+    ---
+    bracket:
+        default:
+            call :@ @(FxAround\around)
+            operand :@ StandardOperands\const\bracket
+    ---
+    recover:
+        default:
+            call :@ @(FxRecover\recover)
+            operand :@ StandardOperands\const\recover
+    ---
+    adapter:
+        default:
+            call :@ @(FxAdapter\adapter)
+            operand :@ StandardOperands\const\adapter
+    ---
+    permute:
+        default:
+            call :@ @(FxPermute\permute)
+            operand :@ StandardOperands\const\permute
+    ---
+    overload:
+        default:
+            call :@ @(FxOverload\overload)
+            operand :@ StandardOperands\const\overload
+    ---
+    predicate:
+        default:
+            call :@ @(FxPredicate\predicate)
+            operand :@ StandardOperands\const\predicate
+    ---
+    guard:
+        default:
+            call :@ @(FxGuard\guard)
+            operand :@ StandardOperands\const\guard
+    ---
+    trace:
+        default:
+            call :@ @(FxTrace\trace)
+            operand :@ StandardOperands\const\trace
+    ---
+    contract:
+        default:
+            call :@ @(FxContract\contract)
+            operand :@ StandardOperands\const\contract
+    ---
+    composeData:
+        default:
+            call :@ @(RxComposeData\composeData)
+            operand :@ StandardOperands\const\composeData
+    ---
+    record:
+        default:
+            call :@ @(FxRecordOperands\record)
+            operand :@ @(FxRecordOperands\record)
+    ---
+    some:
+        default:
+            call :@ @(FxSome\some)
+            operand :@ StandardOperands\const\some
+    ---
+    none:
+        default:
+            call :@ @(FxNone\none)
+            operand :@ StandardOperands\const\none
+    ---
+    ok:
+        default:
+            call :@ @(FxOk\ok)
+            operand :@ StandardOperands\const\ok
+    ---
+    err:
+        default:
+            call :@ @(FxErr\err)
+            operand :@ StandardOperands\const\err
+    ---
+    list:
+        default:
+            call :@ @(FxList\list)
+            operand :@ StandardOperands\const\list
+    ---
+    done:
+        default:
+            call :@ @(FxDone\done)
+            operand :@ StandardOperands\const\done
+    ---
+    more:
+        default:
+            call :@ @(FxMore\more)
+            operand :@ StandardOperands\const\more
+    ---
+    trampoline:
+        default:
+            call :@ @(FxTrampoline\trampoline)
+            operand :@ StandardOperands\const\trampoline
+    ---
+    range:
+        default:
+            call :@ @(FxSeqRange\range)
+            operand :@ StandardOperands\const\range_default
+        profile:
+            call :@ @(FxProfileRange\range)
+            operand :@ StandardOperands\const\range_profile
+    ---
+    slice:
+        default:
+            call :@ @(FxSeqSlice\slice)
+            operand :@ StandardOperands\const\slice
+    ---
+    reverse:
+        default:
+            call :@ @(FxSeqReverse\reverse)
+            operand :@ StandardOperands\const\reverse
+    ---
+    concat:
+        default:
+            call :@ @(FxSeqConcat\concat)
+            operand :@ StandardOperands\const\concat
+    ---
+    compress:
+        default:
+            call :@ @(FxSeqCompress\compress)
+            operand :@ StandardOperands\const\compress
+    ---
+    any:
+        default:
+            call :@ @(FxSeqAny\any)
+            operand :@ StandardOperands\const\any
+    ---
+    all:
+        default:
+            call :@ @(FxSeqAll\all)
+            operand :@ StandardOperands\const\all
+    ---
+    index:
+        default:
+            call :@ @(FxSeqIndex\index)
+            operand :@ StandardOperands\const\index
+    ---
+    count:
+        default:
+            call :@ @(FxSeqCount\count)
+            operand :@ StandardOperands\const\count
+    ---
+    replaceRange:
+        default:
+            call :@ @(FxSeqReplaceRange\replaceRange)
+            operand :@ StandardOperands\const\replaceRange
+    ---
+    splice:
+        default:
+            call :@ @(FxSeqSplice\splice)
+            operand :@ StandardOperands\const\splice
+    ---
+    append:
+        default:
+            call :@ @(FxSeqAppend\append)
+            operand :@ StandardOperands\const\append
+    ---
+    insert:
+        default:
+            call :@ @(FxSeqInsert\insert)
+            operand :@ StandardOperands\const\insert
+    ---
+    deleteAt:
+        default:
+            call :@ @(FxSeqDeleteAt\deleteAt)
+            operand :@ StandardOperands\const\deleteAt
+    ---
+    literal:
+        default:
+            call :@ @(RxLiteral\literal)
+            operand :@ StandardOperands\const\literal
+    ---
+    oneOf:
+        default:
+            call :@ @(RxMembers\oneOf)
+            operand :@ StandardOperands\const\oneOf
+    ---
+    noneOf:
+        default:
+            call :@ @(RxMembers\noneOf)
+            operand :@ StandardOperands\const\noneOf
+    ---
+    within:
+        default:
+            call :@ @(RxWithin\within)
+            operand :@ StandardOperands\const\within
+    ---
+    satisfy:
+        default:
+            call :@ @(RxSatisfy\satisfy)
+            operand :@ StandardOperands\const\satisfy
+    ---
+    boundaryOf:
+        default:
+            call :@ @(RxBoundaryOf\boundaryOf)
+            operand :@ StandardOperands\const\boundaryOf
+    ---
+    sameAs:
+        default:
+            call :@ @(RxSameAs\sameAs)
+            operand :@ StandardOperands\const\sameAs
+    ---
+    then:
+        Pattern:
+            call :@ @(RxSequence\then)
+            operand :@ @(RxThenOperand\then)
+    ---
+    choice:
+        default:
+            call :@ @(RxChoice\choice)
+            operand :@ StandardOperands\const\choice
+    ---
+    repeated:
+        default:
+            call :@ @(RxRepeated\repeated)
+            operand :@ StandardOperands\const\repeated
+    ---
+    atomic:
+        default:
+            call :@ @(RxAtomic\atomic)
+            operand :@ StandardOperands\const\atomic
+    ---
+    capture:
+        default:
+            call :@ @(RxCapture\capture)
+            operand :@ StandardOperands\const\capture
+    ---
+    ahead:
+        default:
+            call :@ @(RxAhead\ahead)
+            operand :@ StandardOperands\const\ahead
+    ---
+    notAhead:
+        default:
+            call :@ @(RxNotAhead\notAhead)
+            operand :@ StandardOperands\const\notAhead
+    ---
+    behind:
+        default:
+            call :@ @(RxBehind\behind)
+            operand :@ StandardOperands\const\behind
+    ---
+    notBehind:
+        default:
+            call :@ @(RxNotBehind\notBehind)
+            operand :@ StandardOperands\const\notBehind
+    ---
+    utf8Text:
+        default:
+            call :@ @(RxUtf8Text\utf8Text)
+            operand :@ StandardOperands\const\utf8Text
+    ---
+    byteText:
+        default:
+            call :@ @(RxByteText\byteText)
+            operand :@ StandardOperands\const\byteText
+    ---
+    matchAt:
+        default:
+            call :@ @(RxMatchAt\matchAt)
+            operand :@ StandardOperands\const\matchAt
+    ---
+    wholeMatch:
+        default:
+            call :@ @(RxWholeMatch\wholeMatch)
+            operand :@ StandardOperands\const\wholeMatch
+    ---
+    find:
+        default:
+            call :@ @(RxFind\find)
+            operand :@ StandardOperands\const\find
+    ---
+    eachMatch:
+        default:
+            call :@ @(RxEachMatch\eachMatch)
+            operand :@ StandardOperands\const\eachMatch
+    ---
+    contains:
+        default:
+            call :@ @(RxContains\contains)
+            operand :@ StandardOperands\const\contains
+    ---
+    hasPrefix:
+        default:
+            call :@ @(RxHasPrefix\hasPrefix)
+            operand :@ StandardOperands\const\hasPrefix
+    ---
+    hasSuffix:
+        default:
+            call :@ @(RxHasSuffix\hasSuffix)
+            operand :@ StandardOperands\const\hasSuffix
+    ---
+    matches:
+        default:
+            call :@ @(RxMatches\matches)
+            operand :@ StandardOperands\const\matches
+    ---
+    matchedSpan:
+        default:
+            call :@ @(RxMatchedSpan\matchedSpan)
+            operand :@ StandardOperands\const\matchedSpan
+    ---
+    matchedValue:
+        default:
+            call :@ @(RxMatchedValue\matchedValue)
+            operand :@ StandardOperands\const\matchedValue
+    ---
+    captureSpans:
+        default:
+            call :@ @(RxCaptureSpans\captureSpans)
+            operand :@ StandardOperands\const\captureSpans
+    ---
+    lastCapture:
+        default:
+            call :@ @(RxLastCapture\lastCapture)
+            operand :@ StandardOperands\const\lastCapture
+    ---
+    captureValue:
+        default:
+            call :@ @(RxCaptureValue\captureValue)
+            operand :@ StandardOperands\const\captureValue
+    ---
+    captureValues:
+        default:
+            call :@ @(RxCaptureValues\captureValues)
+            operand :@ StandardOperands\const\captureValues
+    ---
+    replaceFirst:
+        default:
+            call :@ @(RxReplaceFirst\replaceFirst)
+            prepare :@ @(RxReplaceFirst\replaceFirst)
+            template :lmx @(FxOperatorTemplates\binary)
+    ---
+    replace:
+        default:
+            call :@ @(RxReplace\replace)
+            prepare :@ @(RxReplace\replace)
+            template :lmx @(FxOperatorTemplates\binary)
+    ---
+    split:
+        default:
+            call :@ @(RxSplit\split)
+            operand :@ StandardOperands\const\split
+    ---
+    times:
+        default:
+            call :@ @(RxRepeatOperands\times)
+            operand :@ @(RxRepeatOperands\times)
+    ---
+    atLeast:
+        default:
+            call :@ @(RxRepeatOperands\atLeast)
+            operand :@ @(RxRepeatOperands\atLeast)
+    ---
+    atMost:
+        default:
+            call :@ @(RxRepeatOperands\atMost)
+            operand :@ @(RxRepeatOperands\atMost)
+    ---
+    optional:
+        default:
+            call :@ @(RxOptionalOperand\optional)
+            operand :@ @(RxOptionalOperand\optional)
+    ---
+    findFirst:
+        default:
+            call :@ @(FxFindFirst\findFirst)
+            operand :@ StandardOperands\const\findFirst
+    ---
+    allOf:
+        default:
+            call :@ @(FxAllOf\allOf)
+            operand :@ StandardOperands\const\allOf
+    ---
+    equalFields:
+        default:
+            call :@ @(FxEqualFields\equalFields)
+            operand :@ StandardOperands\const\equalFields
+    ---
+    retryPost:
+        default:
+            call :@ @(FxRetryPost\retryPost)
+            operand :@ StandardOperands\const\retryPost
+    ---
+    between:
+        default:
+            call :@ @(FxBetween\between)
+            operand :@ @(FxBetween\between)
+    ---
+    iterateUntilStop:
+        default:
+            call :@ @(FxIterateUntilStop\iterateUntilStop)
+            operand :@ @(FxIterateUntilStop\iterateUntilStop)
+    ---
+    sort:
+        default:
+            call :@ @(FxSort\sort)
+            operand :@ StandardOperands\const\sort
+    ---
+    unique:
+        default:
+            call :@ @(FxUnique\unique)
+            operand :@ StandardOperands\const\unique
+    ---
+    take:
+        default:
+            call :@ @(FxStdCut\take)
+            operand :@ StandardOperands\const\take
+    ---
+    drop:
+        default:
+            call :@ @(FxStdCut\drop)
+            operand :@ StandardOperands\const\drop
+    ---
+    splitAt:
+        default:
+            call :@ @(FxStdCut\splitAt)
+            operand :@ StandardOperands\const\splitAt
+    ---
+    takeWhile:
+        default:
+            call :@ @(FxStdPrefix\takeWhile)
+            operand :@ StandardOperands\const\takeWhile
+    ---
+    dropWhile:
+        default:
+            call :@ @(FxStdPrefix\dropWhile)
+            operand :@ StandardOperands\const\dropWhile
+    ---
+    span:
+        default:
+            call :@ @(FxStdPrefix\span)
+            operand :@ StandardOperands\const\span
+    ---
+    partition:
+        default:
+            call :@ @(FxStdPartition\partition)
+            operand :@ StandardOperands\const\partition
+    ---
+    enumerate:
+        default:
+            call :@ @(FxStdEnumerate\enumerate)
+            operand :@ StandardOperands\const\enumerate
+    ---
+    windows:
+        default:
+            call :@ @(FxStdWindows\windows)
+            operand :@ StandardOperands\const\windows
+    ---
+    chunks:
+        default:
+            call :@ @(FxStdChunks\chunks)
+            operand :@ StandardOperands\const\chunks
+    ---
+    intersperse:
+        default:
+            call :@ @(FxStdIntersperse\intersperse)
+            operand :@ StandardOperands\const\intersperse
+    ---
+    join:
+        Array:
+            call :@ @(FxStdJoin\join)
+            operand :@ StandardOperands\const\join_Array
+        text:
+            call :@ @(FxTextJoin\join)
+            operand :@ StandardOperands\const\join_text
+    ---
+    unzip:
+        default:
+            call :@ @(FxStdUnzip\unzip)
+            operand :@ StandardOperands\const\unzip
+    ---
+    foldr:
+        default:
+            call :@ @(FxStdRightFold\foldr)
+            operand :@ StandardOperands\const\foldr
+    ---
+    scanr:
+        default:
+            call :@ @(FxStdRightFold\scanr)
+            operand :@ StandardOperands\const\scanr
+    ---
+    filterMap:
+        default:
+            call :@ @(FxStdMaybeMap\filterMap)
+            operand :@ StandardOperands\const\filterMap
+    ---
+    mapWhile:
+        default:
+            call :@ @(FxStdMaybeMap\mapWhile)
+            operand :@ StandardOperands\const\mapWhile
+    ---
+    findMap:
+        default:
+            call :@ @(FxStdMaybeMap\findMap)
+            operand :@ StandardOperands\const\findMap
+    ---
+    mapAccumL:
+        default:
+            call :@ @(FxStdMapAccum\mapAccumL)
+            operand :@ StandardOperands\const\mapAccumL
+    ---
+    mapAccumR:
+        default:
+            call :@ @(FxStdMapAccum\mapAccumR)
+            operand :@ StandardOperands\const\mapAccumR
+    ---
+    groupAdjacent:
+        default:
+            call :@ @(FxStdGroupAdjacent\groupAdjacent)
+            operand :@ StandardOperands\const\groupAdjacent
+    ---
+    replicate:
+        default:
+            call :@ @(FxStdReplicate\replicate)
+            operand :@ StandardOperands\const\replicate
+    ---
+    cycle:
+        default:
+            call :@ @(FxStdCycle\cycle)
+            operand :@ StandardOperands\const\cycle_default
+        text:
+            call :@ @(FxTextCycle\cycle)
+            operand :@ StandardOperands\const\cycle_text
+    ---
+    starmap:
+        default:
+            call :@ @(FxStdStarMap\starmap)
+            operand :@ StandardOperands\const\starmap
+    ---
+    zipLongest:
+        default:
+            call :@ @(FxStdZipLongest\zipLongest)
+            operand :@ StandardOperands\const\zipLongest
+    ---
+    collect:
+        default:
+            call :@ @(FxStdCollect\collect)
+            operand :@ StandardOperands\const\collect
+    ---
+    includes:
+        default:
+            call :@ @(FxStdMembership\includes)
+            operand :@ StandardOperands\const\includes
+    ---
+    adjoin:
+        default:
+            call :@ @(FxStdAdjoin\adjoin)
+            operand :@ StandardOperands\const\adjoin
+    ---
+    union:
+        default:
+            call :@ @(FxStdSets\union)
+            operand :@ StandardOperands\const\union
+    ---
+    intersection:
+        default:
+            call :@ @(FxStdSets\intersection)
+            operand :@ StandardOperands\const\intersection
+    ---
+    difference:
+        default:
+            call :@ @(FxStdSets\difference)
+            operand :@ StandardOperands\const\difference
+    ---
+    symmetricDifference:
+        default:
+            call :@ @(FxStdSets\symmetricDifference)
+            operand :@ StandardOperands\const\symmetricDifference
+    ---
+    isSubset:
+        default:
+            call :@ @(FxStdSubset\isSubset)
+            operand :@ StandardOperands\const\isSubset
+    ---
+    mapOption:
+        default:
+            call :@ @(FxMapOption\mapOption)
+            operand :@ StandardOperands\const\mapOption
+    ---
+    filterOption:
+        default:
+            call :@ @(FxFilterOption\filterOption)
+            operand :@ StandardOperands\const\filterOption
+    ---
+    orElse:
+        default:
+            call :@ @(FxOrElse\orElse)
+            operand :@ StandardOperands\const\orElse
+    ---
+    orElseGet:
+        default:
+            call :@ @(FxOrElseGet\orElseGet)
+            operand :@ StandardOperands\const\orElseGet
+    ---
+    orElseOption:
+        default:
+            call :@ @(FxOrElseOption\orElseOption)
+            operand :@ StandardOperands\const\orElseOption
+    ---
+    foldOption:
+        default:
+            call :@ @(FxFoldOption\foldOption)
+            operand :@ StandardOperands\const\foldOption
+    ---
+    flattenOption:
+        default:
+            call :@ @(FxFlattenOption\flattenOption)
+            operand :@ StandardOperands\const\flattenOption
+    ---
+    mapResult:
+        default:
+            call :@ @(FxMapResult\mapResult)
+            operand :@ StandardOperands\const\mapResult
+    ---
+    mapErr:
+        default:
+            call :@ @(FxMapErr\mapErr)
+            operand :@ StandardOperands\const\mapErr
+    ---
+    orElseResult:
+        default:
+            call :@ @(FxOrElseResult\orElseResult)
+            operand :@ StandardOperands\const\orElseResult
+    ---
+    foldResult:
+        default:
+            call :@ @(FxFoldResult\foldResult)
+            operand :@ StandardOperands\const\foldResult
+    ---
+    attempt:
+        default:
+            call :@ @(FxAttemptResult\attempt)
+            operand :@ StandardOperands\const\attempt
+    ---
+    tap:
+        default:
+            call :@ @(FxTap\tap)
+            operand :@ StandardOperands\const\tap
+    ---
+    findField:
+        default:
+            call :@ @(FxFindField\findField)
+            operand :@ StandardOperands\const\findField
+    ---
+    hasField:
+        default:
+            call :@ @(FxHasField\hasField)
+            operand :@ StandardOperands\const\hasField
+    ---
+    getField:
+        default:
+            call :@ @(FxGetField\getField)
+            operand :@ StandardOperands\const\getField
+    ---
+    assoc:
+        default:
+            call :@ @(FxAssoc\assoc)
+            operand :@ StandardOperands\const\assoc
+    ---
+    pairlis:
+        default:
+            call :@ @(FxPairlis\pairlis)
+            operand :@ StandardOperands\const\pairlis
+    ---
+    getProperty:
+        default:
+            call :@ @(FxGetProperty\getProperty)
+            operand :@ StandardOperands\const\getProperty
+    ---
+    setProperty:
+        default:
+            call :@ @(FxSetProperty\setProperty)
+            operand :@ StandardOperands\const\setProperty
+    ---
+    removeProperty:
+        default:
+            call :@ @(FxRemoveProperty\removeProperty)
+            operand :@ StandardOperands\const\removeProperty
+    ---
+    getProperties:
+        default:
+            call :@ @(FxGetProperties\getProperties)
+            operand :@ StandardOperands\const\getProperties
+    ---
+    asOperand:
+        default:
+            call :@ @(FxAsOperand\asOperand)
+            operand :@ StandardOperands\const\asOperand
+    ---
+    mismatch:
+        default:
+            call :@ @(FxMismatch\mismatch)
+            operand :@ StandardOperands\const\mismatch
+    ---
+    searchSequence:
+        default:
+            call :@ @(FxSearchSequence\searchSequence)
+            operand :@ StandardOperands\const\searchSequence
+    ---
+    substitute:
+        default:
+            call :@ @(FxSubstitute\substitute)
+            operand :@ StandardOperands\const\substitute
+    ---
+    indexOf:
+        default:
+            call :@ @(FxIndexOf\indexOf)
+            operand :@ StandardOperands\const\indexOf
+    ---
+    lastIndexOf:
+        default:
+            call :@ @(FxLastIndexOf\lastIndexOf)
+            operand :@ StandardOperands\const\lastIndexOf
+    ---
+    compare:
+        default:
+            call :@ @(FxCompare\compare)
+            operand :@ StandardOperands\const\compare
+    ---
+    trim:
+        default:
+            call :@ @(FxTrim\trim)
+            operand :@ StandardOperands\const\trim_default
+        text:
+            call :@ @(FxTextTrim\trim)
+            operand :@ StandardOperands\const\trim_text
+    ---
+    trimStart:
+        default:
+            call :@ @(FxTrimStart\trim)
+            operand :@ StandardOperands\const\trimStart_default
+        text:
+            call :@ @(FxTextTrim\trimStart)
+            operand :@ StandardOperands\const\trimStart_text
+    ---
+    trimEnd:
+        default:
+            call :@ @(FxTrimEnd\trim)
+            operand :@ StandardOperands\const\trimEnd_default
+        text:
+            call :@ @(FxTextTrim\trimEnd)
+            operand :@ StandardOperands\const\trimEnd_text
+    ---
+    padLeft:
+        default:
+            call :@ @(FxPadLeft\pad)
+            operand :@ StandardOperands\const\padLeft_default
+        text:
+            call :@ @(FxTextPad\padLeft)
+            operand :@ StandardOperands\const\padLeft_text
+    ---
+    padRight:
+        default:
+            call :@ @(FxPadRight\pad)
+            operand :@ StandardOperands\const\padRight_default
+        text:
+            call :@ @(FxTextPad\padRight)
+            operand :@ StandardOperands\const\padRight_text
+    ---
+    translate:
+        default:
+            call :@ @(FxTranslate\translate)
+            operand :@ StandardOperands\const\translate
+    ---
+    format:
+        default:
+            call :@ @(FxFormat\format)
+            operand :@ StandardOperands\const\format_default
+        profile:
+            call :@ @(FxProfileFormat\format)
+            operand :@ StandardOperands\const\format_profile
+    ---
+    parse:
+        default:
+            call :@ @(FxParse\parse)
+            operand :@ StandardOperands\const\parse_default
+        profile:
+            call :@ @(FxProfileParse\parse)
+            operand :@ StandardOperands\const\parse_profile
+    ---
+    removePrefix:
+        default:
+            call :@ @(FxRemovePrefix\remove)
+            operand :@ StandardOperands\const\removePrefix
+    ---
+    removeSuffix:
+        default:
+            call :@ @(FxRemoveSuffix\remove)
+            operand :@ StandardOperands\const\removeSuffix
+    ---
+    sum:
+        default:
+            call :@ @(FxSum\sum)
+            operand :@ StandardOperands\const\sum
+    ---
+    product:
+        default:
+            call :@ @(FxProduct\product)
+            operand :@ StandardOperands\const\product
+    ---
+    minimum:
+        default:
+            call :@ @(FxMinimum\minimum)
+            operand :@ StandardOperands\const\minimum
+    ---
+    maximum:
+        default:
+            call :@ @(FxMaximum\maximum)
+            operand :@ StandardOperands\const\maximum
+    ---
+    argMin:
+        default:
+            call :@ @(FxArgMin\argMin)
+            operand :@ StandardOperands\const\argMin
+    ---
+    argMax:
+        default:
+            call :@ @(FxArgMax\argMax)
+            operand :@ StandardOperands\const\argMax
+    ---
+    extrema:
+        default:
+            call :@ @(FxExtrema\extrema)
+            operand :@ StandardOperands\const\extrema
+    ---
+    min:
+        default:
+            call :@ @(FxMin\min)
+            operand :@ StandardOperands\const\min
+    ---
+    max:
+        default:
+            call :@ @(FxMax\max)
+            operand :@ StandardOperands\const\max
+    ---
+    minMax:
+        default:
+            call :@ @(FxMinMax\minMax)
+            operand :@ StandardOperands\const\minMax
+    ---
+    clamp:
+        default:
+            call :@ @(FxClamp\clamp)
+            operand :@ StandardOperands\const\clamp
+    ---
+    sign:
+        default:
+            call :@ @(FxSign\sign)
+            operand :@ StandardOperands\const\sign
+    ---
+    gcd:
+        default:
+            call :@ @(FxGcd\gcd)
+            operand :@ StandardOperands\const\gcd
+    ---
+    lcm:
+        default:
+            call :@ @(FxLcm\lcm)
+            operand :@ StandardOperands\const\lcm
+    ---
+    divMod:
+        default:
+            call :@ @(FxDivMod\divMod)
+            operand :@ StandardOperands\const\divMod
+    ---
+    type:
+        default:
+            call :@ @(FxValueType\type)
+            operand :@ @(FxValueType\type)
+    ---
+    arrayView:
+        default:
+            call :@ @(RxArrayView\arrayView)
+            operand :@ StandardOperands\const\arrayView
+    ---
+    element:
+        default:
+            call :@ @(RxElement\element)
+            operand :@ StandardOperands\const\element
+    ---
+    equals:
+        default:
+            call :@ @(FxEquals\equals)
+            operand :@ StandardOperands\const\equals
+    ---
+    pipe:
+        default:
+            call :@ @(FxPipe\pipe)
+            prepare :@ @(FxPreparedPipeForms\make)
+            template :lmx @(FxOperatorTemplates\prefix)
+    ---
+    retry:
+        default:
+            call :@ @(FxRetryValue\retry)
+            prepare :@ @(FxPreparedRetryForms\make)
+            template :lmx @(FxOperatorTemplates\prefix)
+    ---
+    fill:
+        default:
+            call :@ @(FxArrayFill\fill)
+            operand :@ StandardOperands\const\fill
+    ---
+    lowerBound:
+        default:
+            call :@ @(FxLowerBound\lowerBound)
+            operand :@ StandardOperands\const\lowerBound
+    ---
+    last:
+        default:
+            call :@ @(FxSeqLast\last)
+            operand :@ StandardOperands\const\last
+    ---
+    mapMany:
+        default:
+            call :@ @(FxMapMany\mapMany)
+            operand :@ StandardOperands\const\mapMany

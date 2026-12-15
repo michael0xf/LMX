@@ -1,0 +1,48 @@
+Observed:
+    int: seen 0
+    int: order 0
+Axis:
+    return: int
+    first:
+        Observed\order := Observed\order * 10 + 1
+        return: 1
+    last:
+        Observed\order := Observed\order * 10 + 2
+        return: 0
+    end: last
+
+Case:
+    rank_two:
+        [2][2]int: a [7 3; 5 9]
+        Observed\seen := a[1][0]
+    rank_three:
+        [2][2][2]int: a [0 1 2 3 4 5 6 7]
+        Observed\seen := a[1][0][1]
+    linear:
+        [2][2][2]int: a [0 1 2 3 4 5 6 7]
+        Observed\seen := a[5]
+    residual:
+        [][2]int: a [7 3; 5 9]
+        Observed\seen := a[1][0]
+    write:
+        [2][2]int: a [7 3; 5 9]
+        a[1][0] := 8
+        Observed\seen := a[2]
+    effects:
+        [2][2]int: a [7 3; 5 9]
+        Observed\seen := a[Axis\first()][Axis\last()]
+    carry:
+        [2][2]int: a [7 3; 5 9]
+        Observed\seen := a[0][2]
+    negative:
+        [2][2]int: a [7 3; 5 9]
+        Observed\seen := a[0][-1]
+    cross_negative:
+        [2][2]int: a [7 3; 5 9]
+        Observed\seen := a[1][-1]
+    beyond:
+        [2][2]int: a [7 3; 5 9]
+        Observed\seen := a[2][0]
+    overflow:
+        [2][2]int: a [7 3; 5 9]
+        Observed\seen := a[18446744073709551615ULL][2]

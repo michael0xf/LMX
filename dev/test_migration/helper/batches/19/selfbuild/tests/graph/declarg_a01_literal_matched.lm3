@@ -1,0 +1,17 @@
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: GArea (
+    int: a 1
+    int: b 2
+    return: int
+    g(
+        return: a * 10 + b
+    )
+)
+
+Observed\seen := GArea\g(int: b 5)
+
+send: exit(exit_code: Observed\seen; stdout: ""; stderr: "")
+return

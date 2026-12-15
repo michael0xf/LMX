@@ -1,0 +1,17 @@
+@: Observed (
+    int: seen 0
+)
+@: square_case (
+    int(x)
+    int
+    square:
+    end: square
+)
+return: x * x
+int: seen square_case\square(6)
+@: main_case (
+    main:
+        Observed\seen := seen
+    end: main
+)
+main_case\main()

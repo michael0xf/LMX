@@ -1,0 +1,5 @@
+{color: red}
+{color: green}
+text
+{end: red}
+{end: green}

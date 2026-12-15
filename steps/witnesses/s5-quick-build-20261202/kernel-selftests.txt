@@ -1,0 +1,115 @@
+PASS graph_scalar_working native: built
+PASS graph_scalar_working native root0: gives 7
+PASS graph_scalar_working native root1: gives 7
+PASS graph_scalar_working forced: built
+PASS graph_scalar_working forced root0: gives 7
+PASS graph_scalar_working forced root1: gives 7
+PASS graph_leaf_rows native: built
+PASS graph_leaf_rows native root0: gives 7
+PASS graph_leaf_rows native root1: gives 7
+PASS graph_leaf_rows forced: built
+PASS graph_leaf_rows forced root0: gives 7
+PASS graph_leaf_rows forced root1: gives 7
+PASS graph_fn_data_typed native: built
+PASS graph_fn_data_typed native root0: gives 7
+PASS graph_fn_data_typed native root1: gives 7
+PASS graph_fn_data_typed forced: built
+PASS graph_fn_data_typed forced root0: gives 7
+PASS graph_fn_data_typed forced root1: gives 7
+PASS graph_dense_array native: built
+PASS graph_dense_array native root0: gives 7
+PASS graph_dense_array native root1: gives 7
+PASS graph_dense_array forced: built
+PASS graph_dense_array forced root0: gives 7
+PASS graph_dense_array forced root1: gives 7
+PASS graph_typed_terminal native: built
+PASS graph_typed_terminal native root0: gives 7
+PASS graph_typed_terminal native root1: gives 7
+PASS graph_typed_terminal forced: built
+PASS graph_typed_terminal forced root0: gives 7
+PASS graph_typed_terminal forced root1: gives 7
+PASS graph_call_frames native: built
+PASS graph_call_frames native root0: gives 7
+PASS graph_call_frames native root1: gives 7
+PASS graph_call_frames forced: built
+PASS graph_call_frames forced root0: gives 7
+PASS graph_call_frames forced root1: gives 7
+PASS graph_name_lifetime native: built
+PASS graph_name_lifetime native root0: gives 7
+PASS graph_name_lifetime native root1: gives 7
+PASS graph_name_lifetime forced: built
+PASS graph_name_lifetime forced root0: gives 7
+PASS graph_name_lifetime forced root1: gives 7
+PASS graph_call_values native: built
+PASS graph_call_values native root0: gives 7
+PASS graph_call_values native root1: gives 7
+PASS graph_call_values forced: built
+PASS graph_call_values forced root0: gives 7
+PASS graph_call_values forced root1: gives 7
+PASS graph_private_binding native: built
+PASS graph_private_binding native root0: gives 7
+PASS graph_private_binding native root1: gives 7
+PASS graph_private_binding forced: built
+PASS graph_private_binding forced root0: gives 7
+PASS graph_private_binding forced root1: gives 7
+PASS graph_place_owner native: built
+PASS graph_place_owner native root0: gives 7
+PASS graph_place_owner native root1: gives 7
+PASS graph_place_owner forced: built
+PASS graph_place_owner forced root0: gives 7
+PASS graph_place_owner forced root1: gives 7
+PASS graph_copy_names native: built
+PASS graph_copy_names native root0: gives 7
+PASS graph_copy_names native root1: gives 7
+PASS graph_copy_names forced: built
+PASS graph_copy_names forced root0: gives 7
+PASS graph_copy_names forced root1: gives 7
+PASS graph_merge_receivers native: built
+PASS graph_merge_receivers native root0: gives 7
+PASS graph_merge_receivers native root1: gives 7
+PASS graph_merge_receivers forced: built
+PASS graph_merge_receivers forced root0: gives 7
+PASS graph_merge_receivers forced root1: gives 7
+PASS graph_mutation native: built
+PASS graph_mutation native root0: gives 7
+PASS graph_mutation native root1: gives 7
+PASS graph_mutation forced: built
+PASS graph_mutation forced root0: gives 7
+PASS graph_mutation forced root1: gives 7
+PASS graph_call_word native: built
+PASS graph_call_word native root0: gives 7
+PASS graph_call_word native root1: gives 7
+PASS graph_call_word forced: built
+PASS graph_call_word forced root0: gives 7
+PASS graph_call_word forced root1: gives 7
+PASS graph_context_ownership native: built
+PASS graph_context_ownership native root0: gives 7
+PASS graph_context_ownership native root1: gives 7
+PASS graph_context_ownership forced: built
+PASS graph_context_ownership forced root0: gives 7
+PASS graph_context_ownership forced root1: gives 7
+PASS graph_structure_result native: built
+PASS graph_structure_result native root0: gives 7
+PASS graph_structure_result native root1: gives 7
+PASS graph_structure_result forced: built
+PASS graph_structure_result forced root0: gives 7
+PASS graph_structure_result forced root1: gives 7
+PASS arena_hot_subsequence native: built
+PASS arena_hot_subsequence native root0: gives 7
+PASS arena_hot_subsequence native root1: gives 7
+PASS arena_hot_subsequence forced: built
+PASS arena_hot_subsequence forced root0: gives 7
+PASS arena_hot_subsequence forced root1: gives 7
+PASS graph_input_pass native: built
+PASS graph_input_pass native root0: gives 7
+PASS graph_input_pass native root1: gives 7
+PASS graph_input_pass forced: built
+PASS graph_input_pass forced root0: gives 7
+PASS graph_input_pass forced root1: gives 7
+PASS graph_call_explicit_roots native: built
+PASS graph_call_explicit_roots native root0: gives 7
+PASS graph_call_explicit_roots native root1: gives 7
+PASS graph_call_explicit_roots forced: built
+PASS graph_call_explicit_roots forced root0: gives 7
+PASS graph_call_explicit_roots forced root1: gives 7
+SUITE 19 rows, 0 failures

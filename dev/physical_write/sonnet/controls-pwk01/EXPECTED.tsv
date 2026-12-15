@@ -1,0 +1,44 @@
+set	name	expected	graph	source
+controls	bare_name_frame	run 3	graph unchanged	CONTROLS-BASE.md, expected after the change
+controls	bound_array_twin	run 7		CONTROLS-BASE.md, expected after the change
+controls	bound_past	run 7		CONTROLS-BASE.md, expected after the change
+controls	emitted_store	exit 47		CONTROLS-BASE.md, expected after the change
+controls	emitted_store_zero	exit 40		CONTROLS-BASE.md, expected after the change
+controls	immutable_record	exit 47		CONTROLS-BASE.md, expected after the change
+controls	index_form	exit 47		CONTROLS-BASE.md, expected after the change
+controls	index_form_zero	exit 40		CONTROLS-BASE.md, expected after the change
+controls	name_over_fn	exit 47		CONTROLS-BASE.md, expected after the change
+controls	occurrence_last	exit 57		CONTROLS-BASE.md, expected after the change
+controls	pointer_field_int	exit 47	after ok	CONTROLS-BASE.md, expected after the change
+controls	pointer_field_zero	exit 40	after ok	CONTROLS-BASE.md, expected after the change
+controls	record_element	exit 47	after ok	CONTROLS-BASE.md, expected after the change
+controls	scalar_copy	exit 43		CONTROLS-BASE.md, expected after the change
+controls	through_record	exit 47		CONTROLS-BASE.md, expected after the change
+controls	through_record_zero	exit 40		CONTROLS-BASE.md, expected after the change
+twins	array_declared_only	exit 40		base value: the program has no write that the rule changes
+twins	array_int_inside	run 4		CONTROLS-BASE.md, rows that must not change
+twins	array_length	run 5		base value: the program has no write that the rule changes
+twins	array_pointer_initializer	build answered 2		base value: the program has no write that the rule changes
+twins	array_root	run 5		base value: the program has no write that the rule changes
+twins	bare_name_calls_inner	exit 47		base value: the program has no write that the rule changes
+twins	bare_name_replaced	exit 40		base value: the program has no write that the rule changes
+twins	bare_name_unknown	run 3		base value: the program has no write that the rule changes
+twins	emitted_chain_read	exit 41		base value: the program has no write that the rule changes
+twins	emitted_int_write	exit 47		a write: int over an int field gives the same value by the rule and today
+twins	name_int_write	exit 47		a write: int over an int field gives the same value by the rule and today
+twins	occurrence_read_only	exit 52		base value: the program has no write that the rule changes
+twins	past_removed	exit 40		base value: the program has no write that the rule changes
+twins	pointer_field_read_int	exit 45		base value: the program has no write that the rule changes
+twins	pointer_field_read_only	run 4		base value: the program has no write that the rule changes
+twins	pointer_int_write_only	exit 41		DIFFERS FROM THE BASE (run 4): by the rule 7 gives {int 7}, the write goes through
+twins	pointer_zero_write_only	exit 41		a write: {int 0} by the rule, the write also goes through today; the exit is 41
+twins	record_read	exit 41		base value: the program has no write that the rule changes
+twins	root_alias_named_structure	run 4		base value: the program has no write that the rule changes
+twins	scalar_index_by_local	exit 43		base value: the program has no write that the rule changes
+twins	scalar_nowrite	exit 41		base value: the program has no write that the rule changes
+twins	scalar_size_add	run 4		base value: the program has no write that the rule changes
+twins	scalar_size_assign	exit 41		base value: the program has no write that the rule changes
+twins	scalar_size_compare	run 4		base value: the program has no write that the rule changes
+twins	scalar_u8_assign	run 4		base value: the program has no write that the rule changes
+twins	scalar_u8_body	run 3		base value: the program has no write that the rule changes
+twins	scalar_u8_data	exit 41		base value: the program has no write that the rule changes

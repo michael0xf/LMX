@@ -1,0 +1,2346 @@
+{
+  "sources": [
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_EXPRESSIONS_299f09288d05.lmx",
+      "sha256": "299f09288d054cf0a8b46631d6f3c4750c837fba08f89d9756ccaf074ac53f17",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_EXPRESSIONS_350888a970f0.lmx",
+      "sha256": "350888a970f0acb1b02b9257a2de6c0972f59f1d30f31aab1894e219bca241ec",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_EXPRESSIONS_36d259b5b44a.lmx",
+      "sha256": "36d259b5b44af5b3735afa591c141d9f496a33593352e20bb78c36c27a54794d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_EXPRESSIONS_520ee61aeb57.lmx",
+      "sha256": "520ee61aeb575d422d531d0ba1906f5eb64326cb7aa4e6aa32618725242e8885",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_EXPRESSIONS_9a728eeb0a41.lmx",
+      "sha256": "9a728eeb0a41a0bf67a3c9d2d6e755aa5d4bfa95e160b3b0965ff82d451ae075",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_EXPRESSIONS_fc616fbba09e.lmx",
+      "sha256": "fc616fbba09e21e373d3f4bf8eb4857fd7f0515ebf96d4c1d2dcd366d1cd9d15",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_056718322c6a.lmx",
+      "sha256": "056718322c6aa5ecb1086d7e6fac5bb96020e60da041b3806c771d8aefe9c872",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_107fbb771021.lmx",
+      "sha256": "107fbb771021936df9841b75ceafbea15230485cc407ccab84249e8d529dcaed",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_145a21bfb614.lmx",
+      "sha256": "145a21bfb614f6548938a2729529b98473c8ac9ef851e145ee5b923565e0c847",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_2e5915321e67.lmx",
+      "sha256": "2e5915321e67702c29b0f07c83363bcdd9b397366ae1cfa8a5ee0284bd0ca94d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_413db1c14e12.lmx",
+      "sha256": "413db1c14e12e78f1c95f594d587c6724fc19f0cee67670be1797b0e0cf83891",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_499dfe426da8.lmx",
+      "sha256": "499dfe426da82f715070864a7961fb140b80adabd17aa6a912064214b40ddc43",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_5051638a3a59.lmx",
+      "sha256": "5051638a3a5961e0aee5e46837b2a4d55560d571bcd72a25685ddf9bac4da2ce",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_535264aa38be.lmx",
+      "sha256": "535264aa38becec203cfd84a45bba447f8e67e4d4c4ff462ffcbc223586702db",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_5ff746cf42ee.lmx",
+      "sha256": "5ff746cf42ee4591317cd00c7d788653ce9919ec90a7eedffa56136a4abc42bf",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_68e59130c039.lmx",
+      "sha256": "68e59130c0391f54b7046aec9dff96721459ea5c28b827e9f5b4cbc724c5d01f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_89ce41c2f663.lmx",
+      "sha256": "89ce41c2f663e658167913186f2ef26e4fddb675ba8474721e92693fee4e9eec",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_a6af26f916ba.lmx",
+      "sha256": "a6af26f916ba409ec1c93d6e7e077ba268fdfb0e00336e45064263902be9d6ae",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_a72043b467fd.lmx",
+      "sha256": "a72043b467fdac6bd4dc1ae0c2ccbe92ba3e968bd9c13caa592b79b545a12912",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_b3269f11727e.lmx",
+      "sha256": "b3269f11727ee27995f99cf642da4b5f22db8737f745425396c5cf17bd3b5d8d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_cb516202eea1.lmx",
+      "sha256": "cb516202eea1115a42514d3121ce082eef08290401393499943ba1b575a3d114",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_ce763c1a8fe9.lmx",
+      "sha256": "ce763c1a8fe9f36496a512c300a11e1b776966efdff9e8d6be81ebb728a9f1ff",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_f89aced97898.lmx",
+      "sha256": "f89aced9789876d290e6206b7e8932bc1fa7d8adb7dc3adca8e23b14f6ecfb18",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ARRAY_STORAGE_fb5a60dd0ba4.lmx",
+      "sha256": "fb5a60dd0ba41fdeec11a7035d7cbc517a7d6dbb9f8be98bc1eeedb9defe3373",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/BRACKET_SUBPARSER_7d2c7bb5050d.lmx",
+      "sha256": "7d2c7bb5050d65e03d17ae0efb269f28bd6878865aa81f4a24fe0eabcd5b090c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/CORE_SEQUENCES_REGEX_456b3873c6b6.lmx",
+      "sha256": "456b3873c6b6cf94aac92cac7234e010de1dda14c2ff891191df20d028f9e55d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/CORE_SEQUENCES_REGEX_46ca5b44433e.lmx",
+      "sha256": "46ca5b44433ee7ed755a674870e69ddbbbb9bbc40cf6151fa6845abe8d809546",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/CORE_SEQUENCES_REGEX_a513a6f23c54.lmx",
+      "sha256": "a513a6f23c54f0bc92a949fa3b530d3d877fb14546e8f7a199b73e76d3e97b50",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/CORE_SEQUENCES_REGEX_ff34ef144607.lmx",
+      "sha256": "ff34ef1446074bf11341d97693354e87138ceded4dd71610fcc22923924c9cdb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/EXPRESSION_ALGORITHM_e8641c596f9b.lmx",
+      "sha256": "e8641c596f9bc3df9e1080d32dd54aa9fbf2413f69bce59cb625290369aec982",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/FORMAT_af5da90a346c.lmx",
+      "sha256": "af5da90a346c6fd1c260ae7c2d94133963cebf197fc8308f8cefb1b6dc94661d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/FUSION_f3e4b67260ab.lmx",
+      "sha256": "f3e4b67260ab246ee4e062aff994d10fd2ca87443efa9a89c50ae76975c08e9b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/FUSION_f8327ea220c6.lmx",
+      "sha256": "f8327ea220c63225bdf2e211247f7467b5a52843bf6d0803bd77e46ba39306aa",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/GROUPED_ADAPTERS_bc07a04b4461.lm2",
+      "sha256": "bc07a04b446153c843475fd524be8cae16d1b9251a3d9b9c91dca42ef6ef82fe",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_121f05c20021.lm2",
+      "sha256": "121f05c20021596385b9de76edcdc9c78091566ceadb90325569bb202551d56a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_5e8ac117de57.lm2",
+      "sha256": "5e8ac117de574554dc46d00f87e64de2d60714b167f4536202818ac6355e1e8e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_644cf0a68647.lm2",
+      "sha256": "644cf0a68647d638c32f449eb0c7af1f74ae0c6d165e577d3cab008ad6c98e3a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_69d6fc6f9741.lm2",
+      "sha256": "69d6fc6f97415e385998a6847fc24e6a902444e3906104cce5d9eff838eb9cb4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_a188d5f35423.lm2",
+      "sha256": "a188d5f35423bbfc2426aff0e4f0d1902d37f764b93aaf13dd9efe99bcd5a5c2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_b701dc1a27ce.lm2",
+      "sha256": "b701dc1a27cef9ff374d5ec5a8e1447926ef5d434c68ec4cf2099e2e4208c754",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_L3_CODING_INSTRUCTION_ed9a6c397b31.lm2",
+      "sha256": "ed9a6c397b31748baae2e0529aa850730f2b5689194371878077cf1e264c5328",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/L2_spec_en_382fe2378b1d.lmx",
+      "sha256": "382fe2378b1da4fd094de5f868eff17850b567c869cc0a398d232793704c37c2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_grammar_383d88d93e8a.lmx",
+      "sha256": "383d88d93e8a4be7455c396122e42c3c925b6d5b9f9f24279077b8222e27d573",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_grammar_9290428480e7.lmx",
+      "sha256": "9290428480e735c1bf4e42125bdcbcebc78adaf324900f6992975d43d8cf4d8c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_grammar_ca18592faecc.lmx",
+      "sha256": "ca18592faeccb9f6c9c954fe1955e39ee15a201d9d33ec8a5fe1466292fe99e9",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_grammar_d39d7137872d.lmx",
+      "sha256": "d39d7137872d3b8f050001d932c68dfcc5108c363104a338a1104e08ed6ae26f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_grammar_f252feff0867.lmx",
+      "sha256": "f252feff0867aaadcdcce97d89950b4d4990b2aae59a3abd30548baa2a60114f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_grammar_f4f7507e6e4c.lmx",
+      "sha256": "f4f7507e6e4c3ff59c0ee1f1627cf1671153c838fe27ce03e9ca6007ce8b46ce",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_187c683105ab.lmx",
+      "sha256": "187c683105abe763722ee831dcfb20c42f691a13840fed94719f7f84446d2850",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_2a021a99db7a.lmx",
+      "sha256": "2a021a99db7ac192eb4508f4e1db9fb384ff673a5a31a4067be0314824e08264",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_387aa4bbeb94.lmx",
+      "sha256": "387aa4bbeb94bd505b48c58636df78018aee6730144f1772eec27af90aad8cb5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_39e111b6718e.lmx",
+      "sha256": "39e111b6718ebeef3320db9e545cf5f2721f6e4eef441e937b1ca4409c78a1b1",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_3a483a80cef5.lmx",
+      "sha256": "3a483a80cef5a6804cad7060255d8bb4ba0e6ab226017acd85ab2a96ac46a522",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_556d61670956.lmx",
+      "sha256": "556d61670956e3a3055f5db4deb30611d34bffb615def7ae283c9272be724dee",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_9ca0f01786ca.lmx",
+      "sha256": "9ca0f01786cae5fe1718257415b8fb14732dc26ae59ed16d8f47fd67bb2f5455",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_bd6bfa30cb21.lmx",
+      "sha256": "bd6bfa30cb211ca953cda7b285a9309585288ce2bd2ca2d05f1627b11927909e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_cac8644bfe22.lmx",
+      "sha256": "cac8644bfe228c5331a61c45fe1e6affe401ce7c69b3d29a8eb1ac8471fc08bb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_daa443c12cff.lmx",
+      "sha256": "daa443c12cffc6ac24040689ef14293d8705cbfcdb85bd0e6820d72d34f6c515",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_f8fa336949a9.lmx",
+      "sha256": "f8fa336949a9e60d3467279b22295b4fdf43446d9cbe81fdc8146d75fc2b2266",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_1434bf1df165.lmx",
+      "sha256": "1434bf1df1657326aa309b8053878afd89a75d2ef1ae580db6561ebba133e3bb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_2232537c3244.lmx",
+      "sha256": "2232537c324430e9c8625c3f4959041a9db668cb38fd3406cd042b2f8e77c8d6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_6337721bebd9.lmx",
+      "sha256": "6337721bebd9f06ed4ebb64a37b3c63f59385287a51cd6e782424802e24aa346",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_6a40f01229b7.lmx",
+      "sha256": "6a40f01229b7248c70086282d96ad87f9df90c1737324ba0de61e1bf218d5fc0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_7d23812f07d5.lmx",
+      "sha256": "7d23812f07d547e4bb7254e25f3a8bde466300d4fc11d37a93106ae3e064748c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_898642212e26.lmx",
+      "sha256": "898642212e26b2f4d7878c4caec86f7e225c7c481ca46c2b0822feea0d9adaf2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_9e8af9407302.lmx",
+      "sha256": "9e8af9407302b6e8bdfbaab130ae7b991fd69e9615b1e71b34365afefc6cf262",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/LMX_semantics_guide_ab9ad2d9df9b.lmx",
+      "sha256": "ab9ad2d9df9bf25897149fd4f1327f8ccbb18c3e39c858052e3e4a2fd5b2f40f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/OPERATION_FORMS_442cb43b2913.lmx",
+      "sha256": "442cb43b2913735a56eb6908253a9d7e3276ab7e2f2ee95c1e267743534c0a40",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/OPERATION_FORMS_aedfff99ab33.lmx",
+      "sha256": "aedfff99ab33572417389a34d8c5cbe0aa77c87b8f75a4feabed766447999ea1",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/OPERATOR_DEPTH_09fd8ac0bda6.lmx",
+      "sha256": "09fd8ac0bda6b604e9787746d601cbb39b12ea2ee393901b29a6c7ee8335ef0f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/OPERATOR_DEPTH_f7cf0e09df16.lmx",
+      "sha256": "f7cf0e09df16fb155e97f94627231ed62fcdd7a5605f5949accd81f5d26ddea9",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_05b4804c659d.lmx",
+      "sha256": "05b4804c659dba23f26ec6e4a03fa6184b714f19d615fdea3abda7b5798f7f4a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_092a7523eac1.lmx",
+      "sha256": "092a7523eac17e0fe8ba6924e949040ba01d2f85f66b4d8d0cbe1761674f93a0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_0dc9af206bb0.lmx",
+      "sha256": "0dc9af206bb0b00042aee012b51bf1660465ba925ea65f9ed303af228ae04963",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_0e2e199731c1.lmx",
+      "sha256": "0e2e199731c11e92b65a5fa2e998215b764cbc47f456e16a80c428d0a716d19e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_3210e9d17cf3.lmx",
+      "sha256": "3210e9d17cf3b03206ded84bc1a88f89a92e35abd10a67d4b1a7e3c9e7debbb6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_4167b467a1c7.lm2",
+      "sha256": "4167b467a1c785d7e56720c4a30036a7ad158ab505a2491733b51dfa2f03df6b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_96d38d3b3f83.lm2",
+      "sha256": "96d38d3b3f83342eac719b4142de248138ed425f0499c0e6015133af884cd5f1",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/README_c61b806e8e37.lm2",
+      "sha256": "c61b806e8e37fea3e3033fccd506944d68bc5d58ae07d9b34491950a55388132",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/SEMANTICS_5181a9e0a1b9.lmx",
+      "sha256": "5181a9e0a1b9eadb206c9b760d094206c26ab0ba075cc578a0f1089ad1592665",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/SEMANTICS_db3647035a18.lmx",
+      "sha256": "db3647035a18d5faad969089ef24369f378b7feab22a65c79d9ccb06410d2ba3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_046d0e0e1fa6.lmx",
+      "sha256": "046d0e0e1fa64f3bf3338f13215eb0d04a8736a4ded42bd196ba4e46cb24460d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_04d2456a0e99.lmx",
+      "sha256": "04d2456a0e9978c4fa468042607dc34c11ade9834e67e90781dc218ad4563ca4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_0be0fe902712.lmx",
+      "sha256": "0be0fe9027124d19780e107aef2439644a415e3e0cf6798f353fb1bc6b5fb03c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_1d425cdde380.lmx",
+      "sha256": "1d425cdde3809d2a8a9134bac429f69528ef4f1fd0bf600da8efa0ee7aeba724",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_26455038e715.lmx",
+      "sha256": "26455038e715457f428d3325fbed27b10098f2f37dcc0e46ff955dff833252c0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_271a9bdecb23.lmx",
+      "sha256": "271a9bdecb234d72c95168650e442e1ef653994d7cf6bae3a3b0eb995f5f82a7",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_327c8a94c2a8.lmx",
+      "sha256": "327c8a94c2a87db577631f01aead424bfbb195b508919c3d44d429411c30f6fb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_340467f85278.lmx",
+      "sha256": "340467f852783c19cb2a9315df46914fd092f2909d6948ae2703cce37706c162",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_370441fa399b.lmx",
+      "sha256": "370441fa399ba7100c2bbac0a240c24dcc780ce73eb9385fc78fa8bc0ca52123",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_3812705f8d6b.lmx",
+      "sha256": "3812705f8d6bdca80ab4a505c064f131b1ebb102a9f0df639a8eb10052873d37",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_3cac25dc549e.lmx",
+      "sha256": "3cac25dc549e33bb0e76b297cc7bebdcb09d42551b4370b56c9f50f44f23fc8f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_4539e04bce74.lmx",
+      "sha256": "4539e04bce740d305321bad866b6ffe06e4738619a1e82d0c3b7e76ad49f1afe",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_46dff8d6bd63.lmx",
+      "sha256": "46dff8d6bd63fe4a535d56444c79dd53976926e831bd2e1f118db243bf75d6b2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_499a337e5950.lmx",
+      "sha256": "499a337e5950d70aafbdf1203e722281c1ba13213ada5cef3acb1d634ae5c99a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_5302837f832b.lmx",
+      "sha256": "5302837f832b43a098442eac48f527c8902718ebb5a860789cb79077e217e876",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_5a242c201119.lmx",
+      "sha256": "5a242c2011193d39176a05b67e9016457d38429a762256a79164a58b2ed565f4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_5c26f75b131a.lmx",
+      "sha256": "5c26f75b131a37833405e7fdbe8d3e4671bfa39539cd10eab03d5c2b1d06db03",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_5e5d5e48906d.lmx",
+      "sha256": "5e5d5e48906d916a62ee95018f1c6d498c4852e0cef88a62652ba119bd434591",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_613ee8d72505.lmx",
+      "sha256": "613ee8d725057fc6ccd2aefd2456f48b1820fddbb576c0b3f293512700cf90d6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_637ca4571731.lmx",
+      "sha256": "637ca45717315cba5157194b7ae535ca2c7026c77fe2f526b1f932166898f413",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_6687b186dc7a.lmx",
+      "sha256": "6687b186dc7acdf7b19ab4b579c7ef3630fb929083f94fcae7e326fadb5633bc",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_688b1d783d64.lmx",
+      "sha256": "688b1d783d6442afe414b1ce3f58d27a9bfddee17ddb8bbd3e1836679e7ab8c5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_6c26121e54b1.lmx",
+      "sha256": "6c26121e54b122fbc35c0f3d00acf0442131f8d1ca6fb9468dd6ebb19c235085",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_6ca7e3c2f268.lmx",
+      "sha256": "6ca7e3c2f26890c484642fd5ba81148380fbdb8350a9440169c53792ef820bd7",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_71ab9c149bb2.lmx",
+      "sha256": "71ab9c149bb2b0085eaaa0ab2cbe05470be07adf94bf23edf28047c6f55f9d56",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_7434616f0678.lmx",
+      "sha256": "7434616f067880edb3eee105fa8546541e3380200cc90cca1436ad6a2a797832",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_7ae3b9d59dca.lmx",
+      "sha256": "7ae3b9d59dcacf347fe9b6632dedd4525ec11b234dde2b736640c97a78c2f2bb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_7cd110b9cf38.lmx",
+      "sha256": "7cd110b9cf38bd81d3b2389c56b35e551f509b3f96d038465e0e416d20271061",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_81879a2df155.lmx",
+      "sha256": "81879a2df155ff136d6237558b17e3faa131853552f9a3b37ef5d0d0404590b6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_81de4bf1c1d4.lmx",
+      "sha256": "81de4bf1c1d4192a5decc62593a61d32854ad16bf509db2f1bdd389bfe37fb82",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_8b7e0a70089e.lmx",
+      "sha256": "8b7e0a70089e2e78fa94edf118dd977d87cc7a8a307fdf5fec5b759f9ee58c79",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_8b8e263c9017.lmx",
+      "sha256": "8b8e263c9017f26c344c4bbda07efaf20cd519b55fa3bf811297e909a18e89e8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_99ea329f8ecd.lmx",
+      "sha256": "99ea329f8ecdc307bcb9d12471d706df9b19d35b32e257ac78dc73a6e5c24737",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_9ef928ed468d.lmx",
+      "sha256": "9ef928ed468dd25f23c48f5e543ff383e69ffab2345127300467309e6edef801",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_a1381395729c.lmx",
+      "sha256": "a1381395729c9248ed1e2f7a9e3296b0741d311364a2d4d59134ba6145bb80ec",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_a2ac894682c3.lmx",
+      "sha256": "a2ac894682c397383b0c95468e88d78a25dbef2fd9f7ddceb27ff43300d2ddfe",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_a3d36889d122.lmx",
+      "sha256": "a3d36889d1221401344212e01892ffee3fe00113dd9e1631ea7264bfe90e6f8c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_a8e289b4fa9a.lmx",
+      "sha256": "a8e289b4fa9ac7e1ef90631f383f0db2dbbd9323a0f161bbd43dd1816b944d26",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_c004a99d5cc6.lmx",
+      "sha256": "c004a99d5cc6afaeda77572b48aea63630c0b996e2b6ec9dffcb19f2206b4d25",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_c07877c80b62.lmx",
+      "sha256": "c07877c80b62ef5e02d3292b7217f8dddf4915119656070317e4694a0bf3a31f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_c20e1e7c2b64.lmx",
+      "sha256": "c20e1e7c2b64c9cf428950c31f34056b3ac54f117a54d637cc0bc7f9da52649b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_c218943a85eb.lmx",
+      "sha256": "c218943a85eb97133159209e70a032468185865afcffb999e0c9e92960d04025",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_c88e4394fc84.lmx",
+      "sha256": "c88e4394fc840cd29e373436777eaa3043189366dbd03a07190a7bc6eb297514",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_cab51dd3c686.lmx",
+      "sha256": "cab51dd3c686ac526145695b62b95f854034796fb0b03311cc22a4e12a86dd55",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_cefe74b6184f.lmx",
+      "sha256": "cefe74b6184fae7d63795fb8b10bd110f23d71509ddcce88a97117a47bb7ad29",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_d31be7b59b8c.lmx",
+      "sha256": "d31be7b59b8c99e00e6f7689a23f134182ed4b036fec27ef2cef5d3dc64eae5a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_d81df8ab3ffa.lmx",
+      "sha256": "d81df8ab3ffaee63958c9fce82376b8bc217131af5769f67ea2768d537d0870a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_dde34d149996.lmx",
+      "sha256": "dde34d149996240c7d691d9534c0d136ec72022064ba05287fb6336380efef15",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_eb926663ecd4.lmx",
+      "sha256": "eb926663ecd4d32f301322b80b1cd534764c31e6b010a8fe0398fe058ab45110",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_ebce4dce0c5f.lmx",
+      "sha256": "ebce4dce0c5f2c796688a1aa42eb6bdea2423aebdb572fa17f06460021f3b542",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TENSOR_EXPRESSIONS_f648c14ad238.lmx",
+      "sha256": "f648c14ad2387a9acfb76c57cab5bd0a2cbadb0fd969df0c689138ad08984782",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TERNARY_AND_SLICES_37544a0dca96.lmx",
+      "sha256": "37544a0dca968f647f4833a7c28fa6f6cb6ed103d0455f657e3aa330505019e0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TERNARY_AND_SLICES_6e309e5fe681.lmx",
+      "sha256": "6e309e5fe68170390f3258ed63c9935b9ccb1d4342a40df7feb8f0d5c5dc8352",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TERNARY_AND_SLICES_e729dccece4d.lmx",
+      "sha256": "e729dccece4d05c01ccb98f895d8dd8e8545c25a50e390a7d5dcea812bc511a2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_153177cac81f.lmx",
+      "sha256": "153177cac81f18d14c86d192e705b29589248917203de1c63f19097f074bfb8a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_1631dd132eed.lmx",
+      "sha256": "1631dd132eed85cd2efc717e63bb94efab794febb363dae2d6f0d6336fa86fa6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_178c5bd4db23.lmx",
+      "sha256": "178c5bd4db23b114b67f97f16e16ac3f32eb9cf8acfc90e5c23c809ed2b998d5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_72c69045e071.lmx",
+      "sha256": "72c69045e0711a1e662d13ab3e094a45daeab51c8e04d8e89c7d8dd200798f08",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_88306df85767.lmx",
+      "sha256": "88306df857670249ea0c80a49197a3530bbd5f6f05e921513ea7682afc3de76c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_89c7b278ef8e.lmx",
+      "sha256": "89c7b278ef8e67dcc1fbaa624e51c5e3dc780dd75f04314d58c6246be9ef00bb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_95f9270230df.lmx",
+      "sha256": "95f9270230df84ffc6c18caaf6fa92bdf2bfb9c851ecc60b8a86655f37ae267b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_ae31ccee1c57.lmx",
+      "sha256": "ae31ccee1c57bf0c12a9c5de30b396cc608bd7fbe02f4912d3251717d62c7065",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_c59dcf8f53ff.lmx",
+      "sha256": "c59dcf8f53ffd1457f6270b1a73711f2810ecabd1b2c1de702d4ebe0aa66ce05",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_DECLARATION_FORMS_d8758ff29fd4.lmx",
+      "sha256": "d8758ff29fd4f4779a0ad7a3668b1fc9205f963d13269737c4960e79ae045601",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_REFERENCES_4e1e6538f613.lmx",
+      "sha256": "4e1e6538f61354c2d7f525581b5a785c3e6d3f0d7b5904cdd067ee28910b66e2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_REFERENCES_954064c8137a.lmx",
+      "sha256": "954064c8137ab6fcdecb58f54ecc8d5c9fce90511e4ed02c3e774b36c61d927e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/TYPE_REFERENCES_f92ca7afdd74.lmx",
+      "sha256": "f92ca7afdd74ce7165e58d22d42e2e80cb3217dbe17b7adc74884d6ff24ae085",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--archives_07a6070360d7.lm3",
+      "sha256": "07a6070360d706440c40d111fff37a66faf6becb6d3040ebdb8ba91f7afc6150",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--archives_bef9cf08e5d2.lm3",
+      "sha256": "bef9cf08e5d2a17fd9442916ce0c046bd56740a6922ce08a99cc67157cea1ee9",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--archives_c251630c322d.lm3",
+      "sha256": "c251630c322d1b7ec1dca2d8421c564d7a869bb7e5cfce02f6af28bcdb54e9b5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--archives_e681f2e7b0a9.lm3",
+      "sha256": "e681f2e7b0a9aace5b959d4b268eb11a7bc3754ed40f492ee2fdc0c7c849ceef",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--checksums_f906723191ad.lm3",
+      "sha256": "f906723191ad386555057a46270551d0a5ca24926e6993f012b4e13ede0f9e7d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--compression_07435d50147a.lm3",
+      "sha256": "07435d50147a464e299fac11f29ae1d21fdf30c1cc2ecbbe485d1661e223ffa6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--compression_46f83326982f.lm3",
+      "sha256": "46f83326982fa789589d551678b696d8f82c004b215dc49908302e94f8dd8d36",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--compression_4ce5f3fa5a97.lm3",
+      "sha256": "4ce5f3fa5a974d7272a708edadc44564f80254d392313fad1549fdaebef27d46",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--compression_5b513afb1b98.lm3",
+      "sha256": "5b513afb1b98d6b5b88c1efbf3ac755ad196bf38d35c5597c0bbbcb934139ee3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--compression_8a1119d9ccf3.lm3",
+      "sha256": "8a1119d9ccf3008f67ec2fd12cef8c42d7b789b549185a587e95eb2fe62e2e9e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--compression_a54d09d8b9ef.lm3",
+      "sha256": "a54d09d8b9ef521c5707fa8320bb7290e737a054735b36c489b4bbaf32e7f590",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--compression_c4d076573622.lm3",
+      "sha256": "c4d076573622b9f588b9d40b971399f20be0b915af54574e269af9af8f7682b3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive--dictionaries_446e2381e88d.lm3",
+      "sha256": "446e2381e88d32ed49a6e17b5de6073429cec7f71e925289d8119699c2fbb33a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/archive_69f9c6e66375.lmx",
+      "sha256": "69f9c6e66375d082becbe34ddc75ea791800ae7c659fc95325c2a4d65b4d25b3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio--buffers_9ba917e2f664.lm3",
+      "sha256": "9ba917e2f6644939e36f1bab9b57deeb7bd835eed43ed58cc168597c935f2967",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio--decoding_21fe70225ba5.lm3",
+      "sha256": "21fe70225ba5073ffb2b5b803af54f158036778b7a25b2c17160f45d7d334ff6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio--decoding_252b54507b3b.lm3",
+      "sha256": "252b54507b3b0b90d5dfb0181e4f9c8587b0c2287eba83e5b7654247d824c3c5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio--decoding_b1cd90980dcc.lm3",
+      "sha256": "b1cd90980dcc065d097a963d3eb042dae0d5e8859e015d2e2d4a18b8bbaa9cbf",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio--decoding_baef4ebaecd4.lm3",
+      "sha256": "baef4ebaecd4e4137ab9e2cf4ef2edb0816ebd00d98b8a72ec78ccbf92d292d5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio--synthesis_be86f348c4b7.lm3",
+      "sha256": "be86f348c4b70d219b02ea734df6d8830990308932e9e2b20781e088c2a842a8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio-dsp--vector-math_a3b005b4ef1c.lm3",
+      "sha256": "a3b005b4ef1c4dc314e4cfa14c3f26e3140cc9471f178f6f1567a02037947d23",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio-modem_5d428c93290d.lm3",
+      "sha256": "5d428c93290d2bc309fadddc38032ea6cb9ae5bb4da0303f09fc28349570075a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio_eed39a332189.lm3",
+      "sha256": "eed39a3321891e64fa603ba0b6bae4c870269eecc80947c030e36043c9fb774c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/audio_f7f3a5032048.lm3",
+      "sha256": "f7f3a5032048161457a0e385f1d1c3086949e4a51f61ceb9146fe45da6adfd5d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/code-channel_93122d7a3a38.lm3",
+      "sha256": "93122d7a3a38b9c4ece5ac1247b362965b684e5b4e6a623e84f38717ec37be75",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/code-jit_cd1b37579cf3.lm3",
+      "sha256": "cd1b37579cf3f83c7847cffd5af7a7605af77d1af8ca809cd1b1f61af0353ffb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/control_17aaa20e61b7.lm3",
+      "sha256": "17aaa20e61b75566716112fd4db2daf47617a7387323bacdf2588d254ace6d8c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/crypto--aead_9b27b090da08.lm3",
+      "sha256": "9b27b090da08ac5d01d97838ec30092caa06b1e762fc22a2b4cde705a9dd3aad",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/crypto--configuration_6831b9367c2d.lm3",
+      "sha256": "6831b9367c2d6fba1b84f3a3917a1576808555d1d131495e7da7e8746b4ab10f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/crypto--encoding_35bd6d6e64ff.lm3",
+      "sha256": "35bd6d6e64ffd2b9cd80613a9ba501167f6a0d2797069ae07346a73fa17de6fe",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/crypto--hashing_a9a3800285df.lm3",
+      "sha256": "a9a3800285df8d61addb8c6957bb08e91a430f1cf9ac50031a1fca786a6738bc",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/crypto--key-exchange_befc715467f9.lm3",
+      "sha256": "befc715467f96546cbf85ea6c18a70752173ed23427db9fd8c7241e960e47ff5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/crypto--signatures_741195b25f29.lm3",
+      "sha256": "741195b25f29114f93ca555f3b7c201e20a95e267efa1e120d95653879eaef05",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/db-flash_e63d94db93a1.lm3",
+      "sha256": "e63d94db93a12962e209204d853b91d0b65acaec3092f04b02f8d7259ff880b3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/db-redis_eeddbe23b065.lm3",
+      "sha256": "eeddbe23b065b8ae5573ff0121cbe6db65231a5133319988be33cf20f7431a94",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/db-sql--connection_081ae656ce3e.lm3",
+      "sha256": "081ae656ce3e805e19ee8ec82afe9b15463b93476e8243ee7cf0b5e5f9d3988b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/db-sql--transactions_88fdcb4b4553.lm3",
+      "sha256": "88fdcb4b4553da434d586e1efd5b854ae8a0daefe94fd23f0cd70baf8ba19e00",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/db-sql--transactions_e1508c62728a.lm3",
+      "sha256": "e1508c62728acdeb75d9faabe94d07e5be5710406da64726b8ba453b7da8a83b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/db-sql-vector_7cc6d128f6c8.lm3",
+      "sha256": "7cc6d128f6c81931043e5684febb234344b881ab92e541d685de3da18089e642",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/db-sql_0aac8f17524b.lm3",
+      "sha256": "0aac8f17524bbac57b8d69b8e87652d5c7642209e41bc42e2e8a5d8fe83084ce",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-binary--values_9d57f2c8e842.lm3",
+      "sha256": "9d57f2c8e842a7d05a66eaa3d20dd1842f5f685cff0b6ff85ade852b452b3899",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-binary--write-01_6713b9675dd1.lm3",
+      "sha256": "6713b9675dd1ecef61572afed11c6e8b57cb96eb6dfa2136134d29a855e40e13",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-binary--write-01_7bfe11a23b35.lm3",
+      "sha256": "7bfe11a23b359a03286e59bcb60e759d878c6587d628853a6afe4f871f87df69",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-binary--write-01_ecaabfde862a.lm3",
+      "sha256": "ecaabfde862aae38ed5b8c1ece8dd009099175d8ab53cb29f3c34cd0d620a164",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-binary--write-02_d09809a163ce.lm3",
+      "sha256": "d09809a163cea64de800a5b2cf41b56da8032554dd46e75b529b04e5d6cdad87",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-binary--write-02_e2236e239504.lm3",
+      "sha256": "e2236e23950479be0edd71efba979fc0d7ea64152b6f2af28b74dbbae26f4d75",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-bson_ce404c6222d7.lm3",
+      "sha256": "ce404c6222d7aab1d54841733d3ba0e80d91b02a0b599e29b29899a4b39ff2d1",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-config_589e7a589854.lm3",
+      "sha256": "589e7a589854cc407acdb3cc5a1224fc1e0cce0d513e7ffc394fa8be31133930",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-config_6c188c5c7e9c.lm3",
+      "sha256": "6c188c5c7e9cab0d9fe14ae3c8893d89f08fa30bc3bc8647a1e2cf4242de39d9",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-config_711aa7b80a4e.lm3",
+      "sha256": "711aa7b80a4e110452e026269309246f522bb9473726f9e600eb3457ce74af28",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-config_9dd814feadd0.lm3",
+      "sha256": "9dd814feadd04092c84f7e6cbcee7bb45dfc8dbb1d19f75fa713bfb7511637c3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-config_bb85eb0c4702.lm3",
+      "sha256": "bb85eb0c4702b63663263695a30944cd97dff6b3990c2352148f01b068f549cf",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-css_76abe7c8cc3b.lm3",
+      "sha256": "76abe7c8cc3bfc16546ede4bebb7661835d7bc4634100a48db4be949bedeadee",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-hdf5--datasets_df8d0ddb5832.lm3",
+      "sha256": "df8d0ddb583298de1b31f4459464b56e6b90bba91f06270cb5119069d2e2060d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-html_4fe6a8820501.lm3",
+      "sha256": "4fe6a8820501b1dd1b8aa404f84c0a5ddf5290e874726aedbd18a5bf9ee8052e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-json_0b0dcce4c480.lm3",
+      "sha256": "0b0dcce4c480f68c5bdadfbcebb60619c3a6c5cba380eba856323d77ab608355",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-json_11a8aae0cd6f.lm3",
+      "sha256": "11a8aae0cd6f52439106f51ccb5fa19d4c744d7f3286be987077ef79f63f9937",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-json_5751e8bc2193.lm3",
+      "sha256": "5751e8bc2193dd9b83f214be8fda677bdbce6c2eab88b701f5cd53f328f747a3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-json_79d0c9b8fa77.lm3",
+      "sha256": "79d0c9b8fa778672fb1e1c1b6943295cead495848992264f65658dc7ace4c001",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-json_a996cb746347.lm3",
+      "sha256": "a996cb7463473a4780fc576d4295bfa4d87a29fdc710f7bf4a53c6c0a4a4c2d4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-json_d4745167651e.lm3",
+      "sha256": "d4745167651e706820ac6327cb9415f311be289cdb327a3cf42f6a60a1661297",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-map_5368e89bd84e.lm3",
+      "sha256": "5368e89bd84e4a86b98b850a6876cb715c304df201e098d935af2c1476d90b04",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-markup_2a6acf48d291.lm3",
+      "sha256": "2a6acf48d291f00ded78ce192a1973d41b4cde0381434725ff4f64a2cabd5d54",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-markup_342f634d7739.lm3",
+      "sha256": "342f634d7739a7ea8fe395cd04e8a88cf4a76668aed61aaa651bbf37d93f8fad",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-markup_5b4d472ce649.lm3",
+      "sha256": "5b4d472ce649c8ee1f4d46dd49f055a588385faa25d2f29136a5c31948b363c5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-markup_881fbca7f27f.lm3",
+      "sha256": "881fbca7f27f2518705708845caac5a76d6c75e17655525ebab35a3c94dbb7c8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-markup_a9ea69727372.lm3",
+      "sha256": "a9ea6972737227676f755008bc4a50099b21edf11c7b2495549ae09bea86e1a5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-matrix_1b13884dc3c3.lm3",
+      "sha256": "1b13884dc3c351b4ffcd3a4b21cef3f8f7b0fe7110170d4d396d77351c0e3be0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-pdf_6c74f90651b3.lm3",
+      "sha256": "6c74f90651b30687ca2419e62ae811bce09e31b7ac242c1f84e6b4342b9e9955",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-pdf_fc77f6d36f15.lm3",
+      "sha256": "fc77f6d36f15975bc8b684b271d5b87d221f12334f83bd913c66911f4f8a9395",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-sheet_0451dbe090f1.lm3",
+      "sha256": "0451dbe090f16c80f7c20f5e0958af839227c0e378b12b4d1fca1567b2863951",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-sheet_3319b8f6b19a.lm3",
+      "sha256": "3319b8f6b19a8b1d1dcf82ad08e12f1dfae2e24ef3d999ab51532e0c8d2889b2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/document-xml--parsing_8db015159b0c.lm3",
+      "sha256": "8db015159b0cf6cebd041021128ef02673f9cd1ded73d64614e0f0df9bf591e5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/field-name-keys_a772dbb59d1b.lmx",
+      "sha256": "a772dbb59d1b636a5a22b9a4c35ee72f099321d1307edbb6c6e9ee2dcfd70eca",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/fs_33264951b88c.lm3",
+      "sha256": "33264951b88caa63fc78acdc5c174dea7e720ea78362c7297ec67e08a75ba06e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/fs_3c078f7e6b2c.lm3",
+      "sha256": "3c078f7e6b2c95baf4ec981de1d60e24425030f972211a29e1570c7fcf5db0f7",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/fs_509c7868d427.lm3",
+      "sha256": "509c7868d427a285cb5a84a846027951be4c6507482c098f5bf5b043a76af2b2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo-collision_b8fa6ab05709.lm3",
+      "sha256": "b8fa6ab05709dcdb5497f15f529c60b251b4e8c46d4c628c670ca996eb4d5e09",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo-collision_d6a2112dc766.lm3",
+      "sha256": "d6a2112dc766b350765b9371a354946b01b67f51195b8ce7ffbfafd9c4397129",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo-tessellation_8b00897fa422.lm3",
+      "sha256": "8b00897fa4221d2fc0b952c0a9f125abf8b53bf45e4f2ab6844650c741941d98",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo_05b0156f4642.lm3",
+      "sha256": "05b0156f4642926c45542f117890c42f9c832d66d72d2e11672e120d5c3f2f96",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo_1d727afbd74a.lm3",
+      "sha256": "1d727afbd74a09ecaeca3672014f7ad13c588cebe14fbc655dfeeb987238a8bf",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo_72361e014fd8.lm3",
+      "sha256": "72361e014fd8c19f11972f92aca44620cec5617e57aa292fc1b43cf8daebd818",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo_9c62d7390f43.lm3",
+      "sha256": "9c62d7390f43d531d2cf6c67249c6d8f11a1f633638cf31d2442315e489037fc",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo_bebff94997af.lm3",
+      "sha256": "bebff94997afdf770e6c2b6ca7b3afc80685306a30c1568591efcfd831556e44",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/geo_d19bb8e6bc56.lm3",
+      "sha256": "d19bb8e6bc561e14cf250626a5f224d32707913b6a6553d631cbc577086b1e0a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/hash_528fdf411b9e.lm3",
+      "sha256": "528fdf411b9ee81583aa5bd6134b8ccbd08daff8ce0d0fc5dbec9dc8bf07a6cf",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/hash_7d7c7aeafd69.lm3",
+      "sha256": "7d7c7aeafd696acbb8342ce7c64c3fc9071cf1bb1865ba049913de00be26f7fd",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/hash_aeb363ebd59b.lm3",
+      "sha256": "aeb363ebd59ba9b685e93bdde290b6e4048673e222c257cac1f710e8f6e180b6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--animation_0f53222d59bc.lm3",
+      "sha256": "0f53222d59bc9f12f4155dcfb9a18b97cef1fced92b06519e4e3ecb5fdee4fe5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--animation_c378094f0c5b.lm3",
+      "sha256": "c378094f0c5b0f8b8b5890595bb831ba83f097af61a59ef1d4f32a665b7f433b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--colors_7dc26b42082c.lmx",
+      "sha256": "7dc26b42082ccd9921f935777aa5925bc7b32774f207fb809a7d67d56167cc7e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--colors_e8971cee7555.lm3",
+      "sha256": "e8971cee7555a0305a7012c2d1adc964423fdb3e7e35146c69441bb9d4fb10f4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--decoding_341e491457ff.lm3",
+      "sha256": "341e491457ff02a63fffd6dcc83da96c7de186f2df0bcccffae5767fad519ebb",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--decoding_8784a0aa674c.lm3",
+      "sha256": "8784a0aa674c0231ac5a69b5f16753d556047952da312c23ca7e0188f55b323e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--decoding_a791d529b453.lm3",
+      "sha256": "a791d529b453ca82adf779e535e85c64435b3d5aa706e03ff10ac57a197a1015",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--decoding_b25761947988.lm3",
+      "sha256": "b2576194798817f53aee467777ecfb123ef34ae1d8afcf80cb36699cb3a9918a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--decoding_db5f96b4abf3.lm3",
+      "sha256": "db5f96b4abf31344955189dad5cae696631fe0f939aa5782247cf755dba17743",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--encoding_3677fdeb3e32.lm3",
+      "sha256": "3677fdeb3e326447a90347331917bebab11a39d22c50861fbd8823bce1b764f5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--encoding_4859f7e03d70.lm3",
+      "sha256": "4859f7e03d70203d6ec30594f2dfb8cb894d9a2ab580600c69e396b90c1b3277",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--encoding_66fdc5802eb1.lm3",
+      "sha256": "66fdc5802eb1e7b44513d3bbc50f3045c4db0b840af1f3e63b378ad1b4b41dce",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--encoding_bda0c13783ff.lm3",
+      "sha256": "bda0c13783ffb5fba7327e482532da9f373b37aa79d2fd135c50a1600769b551",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--utilities_2a78d470518d.lm3",
+      "sha256": "2a78d470518d109c3fe71aec3b1a1ce83aaa57f04c388ba5ae39c99f1c2115c4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image--utilities_59e5ed160dfc.lm3",
+      "sha256": "59e5ed160dfc02c31f02c5c3a854d80177dc962ad3009b272253dc91c675c8e2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-barcode_a627973671f2.lm3",
+      "sha256": "a627973671f298c75d63cf934003a73425aab40b0839fcf913a7465ea681da0a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-code_382111061cde.lm3",
+      "sha256": "382111061cdec3c4893afa5b8d00a98ec785d773d84a27b286bfb8c50f261260",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-code_50091b141d5d.lm3",
+      "sha256": "50091b141d5d67a8a81cfb8ee3bb713ce61648666eec9e09e7590d5576d47d60",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-code_87fdc7447ed6.lm3",
+      "sha256": "87fdc7447ed6c2b3202ae9cbd7948f698febb73ab817a297c346cebfc057dafe",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-gpu--buffers_deb841629a38.lmx",
+      "sha256": "deb841629a382341e96bc1afa55ffd6cd76ed684ea6eb5a4d25ffd2aa0500598",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-gpu--drawing-01_86dd48f41439.lmx",
+      "sha256": "86dd48f41439c0dd1318ce8e4768ce3ef0db58390ce2857d7a986a00d9b9d323",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-gpu--shaders-02_c0925de94f4f.lmx",
+      "sha256": "c0925de94f4ff7ffd1cf9b2217de230d75b4a889736f3f098b49956e5143ac1b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-gpu--textures-01_3c9b70733fd5.lmx",
+      "sha256": "3c9b70733fd5befa584c888056a521e6dba600c3926586da91198db56420c326",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-gpu--transforms_fa6be915e988.lmx",
+      "sha256": "fa6be915e98809d2870769918d3fde91921e66ff84af05dff172853e6c09060d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-gpu--vertices-01_d728cf8a907e.lmx",
+      "sha256": "d728cf8a907e846389feb4c696b24fee66cea07acba6760d460532595ec0a36f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-gpu_aec20cf62ba5.lm3",
+      "sha256": "aec20cf62ba5babe29df4d8dc70e8393fb954fdc674d4447035cfea82d30e4c1",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-hdf5_a6c90ed1b2ab.lmx",
+      "sha256": "a6c90ed1b2abef75b9298c7930858082a419ea1436492bcf484ac8b86a41812c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-scene_99407d9ada53.lm3",
+      "sha256": "99407d9ada53d5d524e82838c7e19c232263e8be91025d943523b1946a040c64",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-scene_e2600b8f9e8f.lm3",
+      "sha256": "e2600b8f9e8f233a83a656d7c88406e9793cee77c6159963e59a25b9b567c812",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-sprite_21996f85a317.lm3",
+      "sha256": "21996f85a317a28bbe2e5d56e4517c2d30d6b71661a9d0eb38fb5675b2c612f1",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-sprite_cb996edc6a20.lm3",
+      "sha256": "cb996edc6a203a99458e6a75d49cfb9ea8fcf5d7419349bad6ea76e18c613ff3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-svg_785b37c2ff17.lm3",
+      "sha256": "785b37c2ff17b76e9ff6b42018c6cbb60dc1cb0f77e79b8e473a54ff57cf496e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image-tiff_4ab1ff2f640b.lm3",
+      "sha256": "4ab1ff2f640bab9f6ae7a549e02212b9b77bc30a7cd546034b880cb93cd9f712",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image_5e8da79a056c.lm3",
+      "sha256": "5e8da79a056c82bd32dc2ea0f15372cdca94765af28f08a7f43a91c77fd9e543",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image_bd35027d12f6.lmx",
+      "sha256": "bd35027d12f6fbe43b3b6ed1239f5ba2ccd100e19dc5022757406fb0ee3e7616",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/image_e56dd12f0b4e.lm3",
+      "sha256": "e56dd12f0b4e6e5359bc7e205deb9384530b8b85058ca37b504031a353a34f89",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-filter_f37477514e54.lm3",
+      "sha256": "f37477514e54cca1864e5fff966831728d9df786fb60e2d696e25f078bf1540a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-fit_0bf0a54c2a36.lm3",
+      "sha256": "0bf0a54c2a36eab9fcda13a32a5ee8928e07940154714e9e4f7a87e58a562e0d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-fit_7ef6d79dfda9.lm3",
+      "sha256": "7ef6d79dfda9713cdd030ae940770dd15596fc1ec605e98fd4f292ebe39e0a07",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-integrate_326087a7eb26.lm3",
+      "sha256": "326087a7eb26ecbde4e66ef99d5c21184247cdb82e6b21648cd8baa88f984eac",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-integrate_b2652e695385.lm3",
+      "sha256": "b2652e695385743d91cc0eb214a5cd9a75697329f3c68bdb78ddf1740c608309",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-integrate_e750300b9590.lm3",
+      "sha256": "e750300b9590044c36fdae7402b71884a3233bb28b782faf4eceedfca3343962",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-linear--matrices-02_66e2223813e9.lm3",
+      "sha256": "66e2223813e9330abd620c2f828a736426906c9d285e893e9f005b802551bd18",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-linear--quaternions_60686dae0b1d.lm3",
+      "sha256": "60686dae0b1d0644956fc1fed1f91cc1a43249cb3f97a41fc3830879738b96b9",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-linear--vectors-04_dc04ff8a694e.lm3",
+      "sha256": "dc04ff8a694e7ebeaae2193d3672f9c689304e3398c1a6bbf69565291a8fb09e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-linear--vectors-04_fa427d000566.lm3",
+      "sha256": "fa427d000566f54aba5d6e95eeba7874c9d1808b80dc1a5c69149f1f7af966d0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-linear_ecd98c6b0242.lm3",
+      "sha256": "ecd98c6b024226f81edbe016422de8445387761a68093591b6a748b83b24fd48",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-ode_ed41c4ad17c6.lm3",
+      "sha256": "ed41c4ad17c6614bbbb657bffc948907e454d208b03aca08e7740fb987b9772c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-optimize_759dc96cebc8.lm3",
+      "sha256": "759dc96cebc8fd0edb36df8e11dba3234985b62d979652e7483abaf5fc5ddd77",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-spline_a64e0b60f21c.lm3",
+      "sha256": "a64e0b60f21ce9f477369260b0e42e9127da891a4103a7dd2829d9187555b044",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-transform_02e2389db4d0.lm3",
+      "sha256": "02e2389db4d0820202a5ced64129d0f1e5a5bd13ff9e81418c047e235ce206b0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-transform_3ea3ed1775d0.lm3",
+      "sha256": "3ea3ed1775d0cce1b144936e47f32882b18f46461b1996c0332c733f7431ac40",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-transform_a0eb30a849cb.lm3",
+      "sha256": "a0eb30a849cb4383cd0324886d345ca4d7e7b12f458fa1dfc15e69398af1c109",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-transform_c57dbcd56643.lm3",
+      "sha256": "c57dbcd566435b8ac725ea5fa2762b7aaa9e4bbed058bb705421b3ebbe51beac",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math-transform_d0e031c0cd85.lm3",
+      "sha256": "d0e031c0cd85e10cddc054beea55e1551bbddb4b269e5f96c2b925c410fedee7",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math_22029aa67f08.lm3",
+      "sha256": "22029aa67f083017e82c5f2b3b9eef7940ae266bed202abe3094de34b844ccea",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math_63b6ebf9928a.lm3",
+      "sha256": "63b6ebf9928a9fb67938b8b9a2035f65ecdc93c620056fd5369372a147778ced",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/math_c6ebdbe318c4.lmx",
+      "sha256": "c6ebdbe318c47d8df333fb694a7d0ee671be351a37d8c3c6c1b944e7c0e47f29",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml-embedding_f3c7215f438f.lm3",
+      "sha256": "f3c7215f438fb1ac0fed1b1d9cd14f45ccb1752851733c79b230dd6ba8291fe0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml-nnabla_5ad81fa58c4e.lm3",
+      "sha256": "5ad81fa58c4e5d4384262d4102ca4893a2ceb2822753f32616aa3e182f24780f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml_181733e775c6.lm3",
+      "sha256": "181733e775c6d37c55a0cfa3ba3ed05a3b1361ec3eb77aa927cc0ba222047813",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml_460a0b4b7d57.lm3",
+      "sha256": "460a0b4b7d5729f3f5f08d1cf7286c6d9ee2d32f9a84a4b052d6e116e5ec9800",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml_4eb5df694a3b.lm3",
+      "sha256": "4eb5df694a3be6318207ab9fda0df68bc3ffbba078aadcd1dd3f68a7c7d836cd",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml_649e51393d2a.lm3",
+      "sha256": "649e51393d2a74458f6ac35d77ca4dc2f5eff97f2fbd779b9184127cf055b409",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml_6b9021024d0b.lm2",
+      "sha256": "6b9021024d0b53def8bf502792b0c5e46141306767e90e69c3543efbc72ba43b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml_90c903fbe27d.lm3",
+      "sha256": "90c903fbe27df325bc30c13ee587dc2439d97a6ff0012eb87f95dffe2812e781",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ml_9edeedfedc07.lm3",
+      "sha256": "9edeedfedc07b3dba3bbdbe53eec4ce5451608ec3a65d1003ddc211c08e29c88",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net--address_16749731e868.lm3",
+      "sha256": "16749731e868547a847a4c55953930d729df3ae9d11f87b470eb6781fceddbed",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net--address_8aa76ec8f5ff.lm3",
+      "sha256": "8aa76ec8f5ff7fc554684afc34a126907e8a2c85e0f448c35e1e1cc1dad0f0b2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net--http-transfer_13c7321bdf49.lm3",
+      "sha256": "13c7321bdf496cd7b4edc72761bb82dfc17319bc7043d11c3ffa60b69cc174b3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net--http-transfer_22e41bce1179.lm3",
+      "sha256": "22e41bce1179c07df23471250b4e04af8a0e5e9d8d86d9ef900e4fe8e1d8d0a2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net--ip_47e98f758428.lm3",
+      "sha256": "47e98f758428163349509bc91abfed50686411263d886fc23f18db7e621a3a38",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net--sockets_09819de4a57d.lm3",
+      "sha256": "09819de4a57dbdd7300440a70aa612a1278ef7a079f20f8ec5337958cfd2ac43",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-can_5533fbc0ed8d.lm3",
+      "sha256": "5533fbc0ed8d83ec9faf72d87d93dfcc2b64f31aa3a740ba1774a0bf0ab1298e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-discovery_7cfbe13fe98b.lm3",
+      "sha256": "7cfbe13fe98befbcaf43ae5ac1c73f98bd816821f15898029fc677f4cba7ecf2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-dns_8fc50f8b10f8.lm3",
+      "sha256": "8fc50f8b10f82c818b1a756b11eed5e8768937fdcff33cc5bd9bfdd5a67a78ae",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-event--buffers_b0cc13c94033.lm3",
+      "sha256": "b0cc13c940338e72c4401056d9f3b86205c511ab0f49c76d6b4cee6c9c088c90",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-http_117ce00a82a5.lm3",
+      "sha256": "117ce00a82a5f18196e36e526ec3bc456d9ac72c8b3df5ea0767f4fa1da25ed5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-http_88b8914ac7c7.lm3",
+      "sha256": "88b8914ac7c79eff1a9eb9b05c166ffdb916ab6457d3aaabb080d8653de3277f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-http_e68efa51fb69.lm3",
+      "sha256": "e68efa51fb6906237785faaf2907d8e868d59597f06d53c682582620df116a6b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-modbus_73cd42ca7367.lm3",
+      "sha256": "73cd42ca73677b790be3e0621cc1abc76789ee154a63694cb9506d0267142a69",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-mqtt_b242287a61aa.lm3",
+      "sha256": "b242287a61aaf2591b91c355e17ba3d0dbb91e910b3d530f7a08074950e45d70",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/net-ssh_c13602e56597.lm3",
+      "sha256": "c13602e56597b917bf0156d8ec82d7d7f4db6249269e34e771c73c04df2afb21",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/number-bigint_4ce8ec528d24.lm3",
+      "sha256": "4ce8ec528d2461be4324bf0b740873d9e0e5bb391e5e5602967b7978294f395b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/number-bigint_ec7b95df19c6.lm3",
+      "sha256": "ec7b95df19c672ac03c18c84e87b5197c769b3feb77b4be92ce6efe18c2c7c5e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/number-decimal--arithmetic_c15d2a48d655.lm3",
+      "sha256": "c15d2a48d6555c4aff6488aa7be6b6dc9d047f0cce9ba9ed7c02639707aac837",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/number-decimal_5ba919749edb.lm3",
+      "sha256": "5ba919749edbaeccfd6341842202dd468692b225ae668d857bb6732e55abd893",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/number-float_6fe3e1fb50d5.lm3",
+      "sha256": "6fe3e1fb50d5b36f47488792bc4de453319762923e0635466e3bc636c89e1b5a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/number-float_c36b3e7f34c9.lm3",
+      "sha256": "c36b3e7f34c9a447179d37b648432b8c44165ceec4e3a48f82057587c80c20c3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/number-real_5dbf5f7e6ded.lm3",
+      "sha256": "5dbf5f7e6ded0f7329df2a0728105216ff552e8e4b56e94af177f11aea6eb27d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/orbit_5b1e62c9636f.lm3",
+      "sha256": "5b1e62c9636f6c2963bef95f214759133d1b71204c56fd1e392b61da2cf44764",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os-memory_6c6fac893b9e.lm3",
+      "sha256": "6c6fac893b9e1151f7ce43dd92ea053d1964a6eaba235c7b15917de7c2f6c9c5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os-path_6e0f3a764fab.lm3",
+      "sha256": "6e0f3a764fab08c48a39688b90eabfe2bc572392616504ce64cf9055085fc088",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os-path_915d3353fbae.lm3",
+      "sha256": "915d3353fbae9d4ef74f89524bf5731753f4270d8152f2c4c94d3b2f0681d31e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os-path_d61657458d78.lm3",
+      "sha256": "d61657458d78d1ddefe01d97c2fefec442f6c302a73f35496e1d33c1ab05b3ad",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os-path_da1b30bbf59b.lm3",
+      "sha256": "da1b30bbf59bf596cf5c13812d617833f9054aa549285478f4162ccbade02685",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os-thread_0b6f571fe6a3.lm3",
+      "sha256": "0b6f571fe6a31b3741fca19159daaa155cb63696deeb13d718389c56224aa301",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os-thread_e568b261caf7.lm3",
+      "sha256": "e568b261caf7ddfe6372f8b568955aacea738b5c36ee46066799bb1cb7811006",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/os_502d05cbb8f7.lm3",
+      "sha256": "502d05cbb8f7444a0c7353d0566e458fe1d2761030fc7c0888306c58e7859411",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/random_2532f924e067.lm3",
+      "sha256": "2532f924e067f5e34c2a2ee1fe615d154683391aaf78e73f96d2c286fa198b89",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/random_28b4764cc1f5.lm2",
+      "sha256": "28b4764cc1f532e4f1745ecd0c8ad7a58068f37a333e342395caeeedb9bc2e95",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/random_62e58d1a2c1d.lm3",
+      "sha256": "62e58d1a2c1d92c4403e9f1e7e901f30a21f813e5fb3bc690dfb63895151208d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/random_7e32d01555e9.lm3",
+      "sha256": "7e32d01555e9eae3bf9e89481a9166f0849dcae3111b9acccab6b451d920b418",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/random_d34d8487a18f.lm3",
+      "sha256": "d34d8487a18fbfdb542466bda7f5160fd09dd349bc86e14071cdf697ee0e9893",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/sensor_cefb0e0eac92.lm3",
+      "sha256": "cefb0e0eac92ed2efbc1e5f503e3b1428b46f080853c7705ef415c0ca5b5075e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/seq--strings_7ca317a38010.lm3",
+      "sha256": "7ca317a38010ee7fac80eee4c72ef65f215aef4aafde37560467865bcb3f4ff8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/seq--strings_92ffd25b1122.lm3",
+      "sha256": "92ffd25b1122a2bf6ed1e8e72cc9693164fd4b150f0dde76ffdb382a8b9c9c64",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/sys_7add581ea011.lmx",
+      "sha256": "7add581ea01149c436e3d273cae8f9b1a973cacab95c6bd15dc79049dcb11760",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/sys_a8174cda2ed9.lmx",
+      "sha256": "a8174cda2ed9f2e1398b6b245c97ad488d9fdf3b5dcbcc3577b4a394bb18da23",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/tensor_4aef10fbfb88.lm3",
+      "sha256": "4aef10fbfb88fe88822643844e0b5f1dbef0aa9bc4424e401996fab8f8bce80e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/tensor_a2b025f49f3b.lm3",
+      "sha256": "a2b025f49f3bd19c990d389158f22772d0bfe69b544855328905c238a4aa7471",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text-regex_f49b062d8854.lm3",
+      "sha256": "f49b062d8854e2ccc18f8b740567982c59f9cb43657496f45ca6b16240b73d09",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text-search_153787e9768c.lm3",
+      "sha256": "153787e9768c2e77d583c4d0b9db94c3426968df6bbc18a170acd72439f0a816",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text-unicode_099ae0dd8148.lm3",
+      "sha256": "099ae0dd814832248892285d6a2d7c3b4c419363ceb311dc996347b4cfd8ee5d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text-unicode_0c5ab5b8ed26.lm3",
+      "sha256": "0c5ab5b8ed26669632d15112e8edb8d0162de3a4c0bcc20e2239d37b1d5fcd12",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_146248a93564.lm3",
+      "sha256": "146248a93564281e6f30e82244756a1083668f40da28792a29a81a9076fb1d26",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_2ca6b36b6c69.lm3",
+      "sha256": "2ca6b36b6c69c8224a5f8f79e8bbcbb4ca73bdb076a840aeb35f445cb0e126ab",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_4d9b95df0e2c.lm3",
+      "sha256": "4d9b95df0e2cd5d45bd7edff022dce43d820f87e1c39ac8c3cf93f5cdabd85e6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_55e26deb8522.lm3",
+      "sha256": "55e26deb852230d0326057b1f1634d8aa0d97deade3256d39288f79d99ba0403",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_65f05367ec40.lm3",
+      "sha256": "65f05367ec40b6501e735ebd19e66cc7df0fe26f05637b463977f3cde146ba58",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_91f3e568eb8b.lm3",
+      "sha256": "91f3e568eb8b88c19312b585189c7e888301ac914ea6bc7905267a6c36599605",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_bba4501ccdaa.lm3",
+      "sha256": "bba4501ccdaa41f13522498445bb512a4eaf095053f4a5b2740bb66e02d8ce6c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/text_f735a8527671.lm3",
+      "sha256": "f735a8527671119edf08153a62b9e9601abab3512eaf50d364575665e34ac368",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ui--text_2742a46b0aca.lm3",
+      "sha256": "2742a46b0acad8e1d316d47ac5e0c10bf3aba147a71b618f8f9396dd0ea709bc",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ui-terminal_273521e79764.lm3",
+      "sha256": "273521e797645eb4d6ace46df24f4da0c6ae53e9ea5b9ef7308bbf8f59088ee2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ui-terminal_eadff8c8e897.lm3",
+      "sha256": "eadff8c8e897b6432d0a85811860ecf8b741111e3152919e0c9703264ad14a43",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ui_c39bc6c8a546.lm3",
+      "sha256": "c39bc6c8a5464ad69d61f655e4ac8a54b8a3da487fa4551e9277dc5c51130754",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/ui_fcd6054c7e35.lm3",
+      "sha256": "fcd6054c7e35440c7c249b2a8d51cd7c586cdcc74db270cc9416d24f80209229",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/video_26b6c2256591.lm3",
+      "sha256": "26b6c2256591b2d2e3efb9ab68a03ad434dcb96c9921c46baad977051c824074",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/video_37156595e509.lm3",
+      "sha256": "37156595e5095471743185f96753fc0f013aa30beab27cf1e47bb533c87494bf",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/video_7eae4bd37f1f.lm3",
+      "sha256": "7eae4bd37f1fbefa53ae99de93968c0f699d41ecc41feba3d225a89d32aa0370",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/video_8c94071176c5.lm3",
+      "sha256": "8c94071176c52001631bc7d20ee11f588d146fd59d412838c70cbb90ee7e2a82",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/fragments/video_8e99c9523fa2.lm3",
+      "sha256": "8e99c9523fa227cfb5c3ec5874bbb526cebb0c08ed2a7d20d666cd74a1dd6fe9",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_0326d22b42f5.lmx",
+      "sha256": "0326d22b42f50dd3330603429c33adfc1fd14f5dcbaef2b54a6373e40299e654",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_0f8da0ff65d1.lmx",
+      "sha256": "0f8da0ff65d113e72a5e5b645246ef4af9e1e9de02e8dba5c416b5d2a9afc379",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_1ccdd0ebc0d2.lmx",
+      "sha256": "1ccdd0ebc0d20b499e000b1a8f7d090211477cfd08eee45393433fe2f713e22a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_2a40d0d8260f.lmx",
+      "sha256": "2a40d0d8260fbd57deccf553955c404bdf823e70ed7a40e3a2a37d20bd63048f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_3e01b62b2e05.lmx",
+      "sha256": "3e01b62b2e0565e551770d83412c3a85ee318eb5835f0f670fc80b2d8c070bed",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_484679ee6316.lmx",
+      "sha256": "484679ee6316210943e456439758cd313ef7b7c7a6d49ba8dd94124d51d54a24",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_51e98555604e.lmx",
+      "sha256": "51e98555604e365bf692bfa13cba226307384a00dd2fc89d4c6d9509a139b11e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_58d8b35028df.lmx",
+      "sha256": "58d8b35028df1af8c6ab4baa78a1918e69b6bf22c78caffd4704b8682c32df89",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_59ba39cae48b.lmx",
+      "sha256": "59ba39cae48bc2bcfa0682e87c8fb92d79986627c0112328a5d7ec78507a890d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_72194ebcd7e1.lmx",
+      "sha256": "72194ebcd7e14c93552eb57943b43aeb9b61f4a08c91752e19081883155ea1f0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_87f03e4a52e3.lmx",
+      "sha256": "87f03e4a52e38fb27a40ec0fd0a5aa6de6b124228888f931dbfd069cc1c0a518",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_9697326a4967.lmx",
+      "sha256": "9697326a4967dbeb098ffa9fd0113576983f8ace236728526b804ed2ff01421b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_a4b98fce6bc6.lmx",
+      "sha256": "a4b98fce6bc6088766f1f39cb87d341bf5f248ed187ce2dbbd9c11cc4799f90b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_a8ffa656437c.lmx",
+      "sha256": "a8ffa656437cb9ec52a5b0f1fa6641c5e89ec23cc958c7a81788307ff1caf87d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_a9c69107b4ef.lmx",
+      "sha256": "a9c69107b4efb64b5b7d38f3ad96fa343a6e7d1be3dfa6a01f9a3d679d34acd6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_c6cab93854cc.lmx",
+      "sha256": "c6cab93854ccf52f5c1c3ab523a4a7f1bba43fb8e78883786a150ca7f7cc4a2e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_d5f5f22cd814.lmx",
+      "sha256": "d5f5f22cd8140e0f2a845dd06283b8db1b66b7c033815ba37807e92298459fa8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_d94d494997f4.lmx",
+      "sha256": "d94d494997f432254894b3b3ad45e147b966b247ebc20b94f43442219d3f8b4d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_d9ff1ee22c5d.lmx",
+      "sha256": "d9ff1ee22c5d53812ea1a10d1d2dc5c84ee7de460a108eb16c940d76ea0711d3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_dce6831622ca.lmx",
+      "sha256": "dce6831622cafaa853e480bbdb0020d42f565a751de12e0452044cd73b212c14",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_e0645ace6af7.lmx",
+      "sha256": "e0645ace6af74a67c1e2c30cdcbc0ae8225cd0b7f77b61a280ba74354592ceb8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_e0a4535f2d71.lmx",
+      "sha256": "e0a4535f2d71f5dcadac6973c4da20f416a8da5f9c5bbd6898bfdf4c7801bbf1",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_e15e04c1e516.lmx",
+      "sha256": "e15e04c1e5163b0c5b58e55f68be35a8c76358d8ff54161ca36e39354dd6b360",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_grammar_f7b3727ead1d.lmx",
+      "sha256": "f7b3727ead1dd35438a03e1fb60a1b9b7d3468d563abf69ec9f922ff7e08eab6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_07aa02609354.lmx",
+      "sha256": "07aa02609354208e7976d9fad832fc9edf7b60fde4a27adeb46c5a0c7bd4ac3e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_0f3d9ddf6fa0.lmx",
+      "sha256": "0f3d9ddf6fa0a69756ab94c43eda13dba5becbd879891c5ed679e4ce202aea70",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_19e802a43d36.lmx",
+      "sha256": "19e802a43d368a424266e0e3e40b151836891af27dba761e8d44a5f676c3555d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_1f5a3281e81b.lmx",
+      "sha256": "1f5a3281e81b6c4718f617609c279bb1d9c0da64d5e71206f446d9d6dab58bc6",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_228156a34f3b.lmx",
+      "sha256": "228156a34f3bc6eafdf7819df7b78199bc436c76b302cfc35254dedf145ead0b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_229e38992cff.lmx",
+      "sha256": "229e38992cff6c7688c862070b17faa569a7ca0cf748efbb72d169d7aa31654c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_26b8d675025c.lmx",
+      "sha256": "26b8d675025cc43ad2503178aacd72cde813c4fe4a112a306433f0b33e8469bd",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_2abbdd3e14f2.lmx",
+      "sha256": "2abbdd3e14f2f5fb6d3b995a7d4c42b1b14146a021015f150acd991266f86e8e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_2e8d108479a1.lmx",
+      "sha256": "2e8d108479a148e352976c68489047bd48bd1c2728388637500c6889ad7b6412",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_410e926da753.lmx",
+      "sha256": "410e926da75316d31054c2a32f2b2ea0b26998985f36ca77bada76e600a02db5",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_4f6f17c8c6d5.lmx",
+      "sha256": "4f6f17c8c6d5634eb530bdbee77b21b3fdfebd840a4214a7385ed2e6d2af6f32",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_50afc213e5ab.lmx",
+      "sha256": "50afc213e5abc1c1216f007b72f5fc8228fdb138576722159369c2d110e9afec",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_526cf2dc1678.lmx",
+      "sha256": "526cf2dc16781214a4caf8bcecf5cc9213a53f2c660f447486c9a5982cbdbf3b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_52e913b5d807.lmx",
+      "sha256": "52e913b5d807798bb8140ceb04744662365e3b20e83cfc44b144dff9a19ef2fa",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_5ea0f026677b.lmx",
+      "sha256": "5ea0f026677b363b76d37824fbb3e08a62caccb399f64310cea58981d401f15e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_64c944aeeb3f.lmx",
+      "sha256": "64c944aeeb3f2fde67677d96f5f93591e95e3931de42b08c050c1dcb00905336",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_6dc0c2e48aab.lmx",
+      "sha256": "6dc0c2e48aab9d3b8c51ae2e1ebf63cb88403f9c786132451bd6170b471efe57",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_6eb0cde0daea.lmx",
+      "sha256": "6eb0cde0daea6674e1afa2bb950362851db44e707054122622ff5eac37d21012",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_6fb5e042bc4f.lmx",
+      "sha256": "6fb5e042bc4f45a2fc3b5aa8c136232a6d3d2a49d599325641b795159fefdfb2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_83338759c0f8.lmx",
+      "sha256": "83338759c0f829200c3ab8e5e564040ed1cbf60b38c2c9c7e531653d468e17b3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_8a2b29297287.lmx",
+      "sha256": "8a2b29297287783bd9c1037d3c85c1b8c8daf6613bae6a86b9f1c02069a17f3f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_8e1ec193a9f9.lmx",
+      "sha256": "8e1ec193a9f9af37a4db291728be02c8771f419aff6f9398de16b4e8a1a07a69",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_904327f579df.lmx",
+      "sha256": "904327f579dfe28761c90a6d8fa887b9d6d23a7fb2e1713927348e290f061060",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_9408c26abd0b.lmx",
+      "sha256": "9408c26abd0bc62b3007d3d26d4c441e6166f999c0bb731b0886944cdbeaaf38",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_941b41ed25e1.lmx",
+      "sha256": "941b41ed25e148afc21ba5fb8bba69b3cd3955be6f7bfd4ea4fb444a1578b8de",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_9d1de3d53491.lmx",
+      "sha256": "9d1de3d5349103733c3df254a9d838e2ac26eceb1f4db3fef79bbf8243bf31ab",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_9f854ae2f43f.lmx",
+      "sha256": "9f854ae2f43f5aa553a1b0fc6756d0bea0cdd2c41199c8dde2ab4e4d0b4178c9",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_a4dfcd9ac7e6.lmx",
+      "sha256": "a4dfcd9ac7e69d945ed4d4eb87de60f8fec744f05bcd27c5f60a9251a583f975",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_b0c7c6bed1f2.lmx",
+      "sha256": "b0c7c6bed1f27d34086b2b2dbd4697f90fa69d3f294ba1cfa57fdc148234d446",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_b66ff2f7b77f.lmx",
+      "sha256": "b66ff2f7b77ff5516c2b5997436a168551e9e70f2262e8314fe0e9fa55257b30",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_c9d2c72f288d.lmx",
+      "sha256": "c9d2c72f288de3774de892f2883c13296956bd50180a9f76c4f16972fde3b4cd",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_d504c487d60a.lmx",
+      "sha256": "d504c487d60ab2f1791150fd1e99e2c98bc9b3c2bde0019e231c4bf09010e8d7",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_d9a326ed6c74.lmx",
+      "sha256": "d9a326ed6c74814c2de5ad472ffd98148bd05d9b80c66ef94f4911dd0bb04ce8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_da1d96b04acb.lmx",
+      "sha256": "da1d96b04acbe8a58abb3143f0e98b82e3bef8a7857accc17d6bf4f4072f09d8",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_dd51dea294c9.lmx",
+      "sha256": "dd51dea294c9104ad484b7a14e551f87809b7a3e73b0af4b06c4529e768e672c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_dfcc548cd38d.lmx",
+      "sha256": "dfcc548cd38de5b3b7d7767318787ad2403d51d8512492f5f1de145981ffdaab",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_e1ee8c7e4581.lmx",
+      "sha256": "e1ee8c7e458130480196d0aab3d445be53b77e0f2a9813737897c794e9ff59ab",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_e833451466c1.lmx",
+      "sha256": "e833451466c1130c73ccf5d86bcc8056f18f001e59ca89d6121779ca5bbea85d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_ee9e11361937.lmx",
+      "sha256": "ee9e11361937ff3838b942c75040d772640a3c3c8c4f7e877b224166437778ac",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_ff9344acf199.lmx",
+      "sha256": "ff9344acf1998cf7cd50b8b3f1df32210b5f0b2358d4a84a2239450f5c196a0d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_066f5d6282ab.lmx",
+      "sha256": "066f5d6282ab22e550eb8dfb854bf5c8d7c9c8a23abc7155d68be334fea2567f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_0732468b5340.lmx",
+      "sha256": "0732468b53405f5abf01d9ed3f32740d1b282b2af4df8548d5228ddb3ad24123",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_13cfa2f1de3e.lmx",
+      "sha256": "13cfa2f1de3e2a7f05202fc6859cb1a467a406485e81bd1a8ebc9615bcaa7db2",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_36888ee1f2ee.lmx",
+      "sha256": "36888ee1f2eedff08a024e7421ffc6d951cdcbf9a97142dd4d7597637f8e0a2c",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_3ef51ce54d71.lmx",
+      "sha256": "3ef51ce54d71d8dcc559c717feaeb93f94e017e6ec189c5932d52dfcf3931db3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_444240e37058.lmx",
+      "sha256": "444240e37058f7c1a25d8eea8d25fa9ad0f372fba556038aa44481df731c6b12",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_4c2d75c1a68f.lmx",
+      "sha256": "4c2d75c1a68f8197365c7aae3dd1ed8580fd6bd6f2a0db26c5c9874d4854da87",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_4c8465a71c74.lmx",
+      "sha256": "4c8465a71c741972b4f17468087f6d9dd95b10d7c600994878504f844b8d2623",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_4ce6908d4b66.lmx",
+      "sha256": "4ce6908d4b664502116e27f341fd5f3cef23ccc102b31fb9205d28d095992ec3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_6a2f5575528f.lmx",
+      "sha256": "6a2f5575528fc428ba477fafdae87f4ac0992fbf34a31b6cfacc227673e5074f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_6b24f8b4b420.lmx",
+      "sha256": "6b24f8b4b420d76aafdf6eaa8f885b4a95d24f0b89e3891fb434ec86331ec98b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_71106a95b210.lmx",
+      "sha256": "71106a95b210199ca57ad9de4c4701322c47c111a9ea0759bf9ee5b1f7e34985",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_75899a684220.lmx",
+      "sha256": "75899a68422087b61350b5853562c31a57ece459753e29a53c38799591d31731",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_785f701cb161.lmx",
+      "sha256": "785f701cb161b4ab31f77f0919e4522384736d6adca50e22728bdf0ced1da58e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_78cda83d4b8b.lmx",
+      "sha256": "78cda83d4b8b67eb6afd148bd74866c6b140384a1ceb05a92a25f2f2d550ad3d",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_79bbd7417c66.lmx",
+      "sha256": "79bbd7417c66d78091ac71c54ced9c87300c6efc40eaa0d79bcd478aff58d232",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_7c31303135cb.lmx",
+      "sha256": "7c31303135cb49f610e462ed892f13d1cb955a6d02d2ca31c0c570c0069b8f2f",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_7ce48001c8df.lmx",
+      "sha256": "7ce48001c8dfacb8e11cc878d9aa27d91df81d270d6b5c0dac51c48479fe8c7e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_7ec8a3066b89.lmx",
+      "sha256": "7ec8a3066b8983351bd256393950f080d8c8e7bbb1b4cebb83f2341dcc236f3a",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_8c6512bc2679.lmx",
+      "sha256": "8c6512bc2679580849759a584b9a5593ffa28792946f72f977910a5b226a51df",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_93b5f2e72fa4.lmx",
+      "sha256": "93b5f2e72fa4993c22d0ef99e348d336e8ff3f7c580b9f569dcdd26bd5d5b76b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_b0630532b0c2.lmx",
+      "sha256": "b0630532b0c2f1d7da7318616b77e2e671ba862e67c2ad9671780a5c4c717f8e",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_bbfd30a9b233.lmx",
+      "sha256": "bbfd30a9b23349f4d8a7c401bcaa43bfe821253bc11b6167c77941848790a5d4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_c47d5167ed3c.lmx",
+      "sha256": "c47d5167ed3c35cdd8f20e324421a0726834c6a62abe84f39791a293d97787e4",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_d03045b55f24.lmx",
+      "sha256": "d03045b55f24c63ddcf8ebce39dfbd7622518d23fd86419b18b4da539bd7aa35",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_d0d5ea4b2751.lmx",
+      "sha256": "d0d5ea4b2751274f2a4eb4a81897f4f4bab6c5e00e190a984ee588334d312049",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_d0eca41fb3b3.lmx",
+      "sha256": "d0eca41fb3b3fd90bc4ee38ade5c5499fc4faf112ced11b15ca5e6786fa91a43",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_d4ba1c66ab44.lmx",
+      "sha256": "d4ba1c66ab44521afec3618270f69d72d65926babddd2cefcd2ad8658d9af100",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_dd63bcce848b.lmx",
+      "sha256": "dd63bcce848b5fd746c78f44ab8802b0beea75b10bc54065425aa85dfdd7cac0",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_ee9bb445fa2c.lmx",
+      "sha256": "ee9bb445fa2cd8dbb1a421ce99443bf9c9db98cc002a5b0dc1a960beb3a984bc",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_f35a976c5bde.lmx",
+      "sha256": "f35a976c5bde4e9a26e2e82e6c3a3623084a65b1ecf530bd5b8a708180283948",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_fc201b0bcdd2.lmx",
+      "sha256": "fc201b0bcdd223a7144bb2762e1d109c824acb684362cf272b6272d10cf8d0f3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/LMX_semantics_guide_fc3e6a6cb8ab.lmx",
+      "sha256": "fc3e6a6cb8ab2070c56e8f26b161c4305f3c90dda4de3c9375790928b8f7daa3",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    },
+    {
+      "path": "tests/doc_examples/site/language/introduction_ed87c435d6b1.lmx",
+      "sha256": "ed87c435d6b198db465a4caa5a03e66e605642e0f48680a05e7fb186955a1a5b",
+      "reason": "No current documentation occurrence selects this generated mirror."
+    }
+  ],
+  "schema": "lmx-site-generated-retirements-v1",
+  "scope": "Historical generated mirrors; no current execution claims."
+}

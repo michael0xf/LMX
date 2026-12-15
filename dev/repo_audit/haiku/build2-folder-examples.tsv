@@ -1,0 +1,120 @@
+376743	sonnet-ports-20261129	sonnet-ports-20261129/buildsrc-history.txt sonnet-ports-20261129/clean-3b24a802b/docs/spec/ARRAY_EXPRESSIONS.en.md 
+313409	helper-ports-20261129	helper-ports-20261129/p05/build/register_operator_depth_examples.lm2 helper-ports-20261129/p05/build/src/l2src/convert.lm2 
+186770	codex_fix250generationchain01	codex_fix250generationchain01/cold-candidate48/full48/bootstrap.txt codex_fix250generationchain01/cold-candidate48/full48/g1/child/record.txt 
+103729	opus-followup-20261203	opus-followup-20261203/active-data-canonical-01/baseline/active_001_explicit_actual_over_shared_data.lm3 opus-followup-20261203/active-data-canonical-01/baseline/active_001_outer_write.lm3 
+39794	haiku-ports-20261129	haiku-ports-20261129/p01/app/build-run.txt haiku-ports-20261129/p01/app/src/l2src/convert.lm2 
+19733	sol-scope-audit-6mQIUJ7R	sol-scope-audit-6mQIUJ7R/actual-writes-v2-regressions/call-segments/results.tsv sol-scope-audit-6mQIUJ7R/actual-writes-v2-regressions/expression/results.tsv 
+8139	sol-grammar-base-taj2874w	sol-grammar-base-taj2874w/active-examples-depth-tokens-p0.tsv sol-grammar-base-taj2874w/active-examples-initial-p0.tsv 
+7400	lmx_dev	lmx_dev/ASTRA-LMX-DEV-HAIKU-20261124-01.txt lmx_dev/launcher-probe/capture.py 
+7074	opus-docreview-20261126	opus-docreview-20261126/clarifications_kept.py opus-docreview-20261126/closers_summary.py 
+6837	opus-followup-20261202	opus-followup-20261202/address-01/overlay/src/l2src/lmx_graph.lm2 opus-followup-20261202/address-01/tree/src/l2src/convert_impl.lm2 
+4169	astra-tensor-20261127	astra-tensor-20261127/align.py astra-tensor-20261127/capture_provenance.py 
+3996	opus-lw	opus-lw/a2a/selftests-run/selftests/arena_hot_subsequence-machine/owner.lm2 opus-lw/a2a/selftests-run/selftests/failures.tsv 
+2618	coder-grammar-20261127	coder-grammar-20261127/build-HEAD.lm2 coder-grammar-20261127/coder-tools-20261129/a1_checks.sh 
+2531	opus-pf-dry	opus-pf-dry/l2src/convert.lm2 opus-pf-dry/l2src/convert_impl.lm2 
+2531	haiku-pf-novalue-dry	haiku-pf-novalue-dry/l2src/convert.lm2 haiku-pf-novalue-dry/l2src/convert_impl.lm2 
+2531	haiku-pf-dry	haiku-pf-dry/l2src/convert.lm2 haiku-pf-dry/l2src/convert_impl.lm2 
+2351	docs-unified-20261203-codex	docs-unified-20261203-codex/catalogue-base-2597/docs/spec/ARROW_EXAMPLES.md docs-unified-20261203-codex/catalogue-base-2597/docs/spec/patterns/01_iterator_comparison.md 
+2262	astra-doc-review-20261126	astra-doc-review-20261126/final/example-package/doc_examples/index.tsv astra-doc-review-20261126/final/example-package/doc_examples/places.tsv 
+2256	sonnet-callable-20261129	sonnet-callable-20261129/forms/repr/forms.p0.txt sonnet-callable-20261129/forms/run01/h01_empty.expected 
+2161	sol-address-array-type-20261127	sol-address-array-type-20261127/accept.py sol-address-array-type-20261127/add_type_enum.py 
+1247	sonnet-double-20261129	sonnet-double-20261129/render/docs/spec/ARRAY_EXPRESSIONS.en.md sonnet-double-20261129/render/docs/spec/ARRAY_EXPRESSIONS.ru.md 
+978	application-script-sandbox	application-script-sandbox/l3-io-e3429fedb/boundaries.py application-script-sandbox/l3-io-e3429fedb/compile-graph.py 
+498	opus-s2	opus-s2/base01/call2_args.run.txt opus-s2/base01/p1_path_no_field.run.txt 
+496	sonnet-s1base	sonnet-s1base/ambig/a_b_not_read.lm3 sonnet-s1base/ambig/b_three_actuals.lm3 
+394	sol-integration-preflight-djRJAE1t	sol-integration-preflight-djRJAE1t/archive/dev/leaf_writer/haiku/l1_3/SELFTEST-TABLE-SONNET-HAIKU-L13-SELFTESTS-20261130-01.md sol-integration-preflight-djRJAE1t/archive/dev/leaf_writer/haiku/l1_3/SELFTEST-TABLE-SONNET-HAIKU-L13-SELFTESTS-20261130-01.tsv 
+360	sol-published-scope-TJScd7	sol-published-scope-TJScd7/base/dev/leaf_writer/haiku/l1_3/SELFTEST-TABLE-SONNET-HAIKU-L13-SELFTESTS-20261130-01.md sol-published-scope-TJScd7/base/dev/leaf_writer/haiku/l1_3/SELFTEST-TABLE-SONNET-HAIKU-L13-SELFTESTS-20261130-01.tsv 
+242	sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc	sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc/archive/dev/leaf_writer/haiku/l1_3/SELFTEST-TABLE-SONNET-HAIKU-L13-SELFTESTS-20261130-01.md sol-integration-preflight-0a831e2c2c23f3a97219bde0ae9a273ef5114bdc/archive/dev/leaf_writer/haiku/l1_3/SELFTEST-TABLE-SONNET-HAIKU-L13-SELFTESTS-20261130-01.tsv 
+185	sol-opened-admission-haiku	sol-opened-admission-haiku/expected-before.tsv sol-opened-admission-haiku/index.md 
+159	opus-s1	opus-s1/base01/a1_short_before.run.txt opus-s1/base01/a2_path_before.run.txt 
+157	sonnet-physw	sonnet-physw/base-01.txt sonnet-physw/base-02.txt 
+157	scope-replay-r9l7CY	scope-replay-r9l7CY/overlay/src/l2src/l2_graph_build.lm2 scope-replay-r9l7CY/overlay/src/l2src/l2_graph_tool.lm2 
+157	scope-replay-ouZ1QI	scope-replay-ouZ1QI/overlay/src/l2src/l2_graph_build.lm2 scope-replay-ouZ1QI/overlay/src/l2src/l2_graph_tool.lm2 
+157	scope-replay-VqXhzx	scope-replay-VqXhzx/overlay/src/l2src/l2_graph_build.lm2 scope-replay-VqXhzx/overlay/src/l2src/l2_graph_tool.lm2 
+156	sol-published-admission-L3HWMO	sol-published-admission-L3HWMO/archive/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 sol-published-admission-L3HWMO/archive/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2 
+156	sol-expression-update-sonnet	sol-expression-update-sonnet/apply_update.py sol-expression-update-sonnet/baseline-forms.txt 
+156	scope-replay-pU9OQm	scope-replay-pU9OQm/overlay/src/l2src/l2_graph_build.lm2 scope-replay-pU9OQm/overlay/src/l2src/l2_graph_tool.lm2 
+153	sol-published-model-head-rfgpDJ	sol-published-model-head-rfgpDJ/archive/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 sol-published-model-head-rfgpDJ/overlay/src/l2src/lmx_graph_run.lm2 
+152	sol-call-segments-20261203-191835	sol-call-segments-20261203-191835/overlay/src/l2src/lmx_graph_run.lm2 sol-call-segments-20261203-191835/tree/src/l2src/convert_impl.lm2 
+151	opus-2912-replay-wYLYth	opus-2912-replay-wYLYth/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 opus-2912-replay-wYLYth/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2 
+151	opus-2912-replay-AaI839	opus-2912-replay-AaI839/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 opus-2912-replay-AaI839/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2 
+109	sol-typed-updates-sonnet	sol-typed-updates-sonnet/apply_typed.py sol-typed-updates-sonnet/cases-extra.txt 
+96	sol-ternary-builder-sonnet	sol-ternary-builder-sonnet/apply_ternary.py sol-ternary-builder-sonnet/bad-comma-split.lm3 
+88	sonnet-s2	sonnet-s2/launch-01/summary.txt sonnet-s2/launch-01/trace.py 
+87	sol-machine-call-assign-20261129	sol-machine-call-assign-20261129/assign_formal_if.lm2 sol-machine-call-assign-20261129/assign_formal_top.lm2 
+84	test_migration	test_migration/check-01/check.tsv test_migration/check-02/check.tsv 
+82	sol-static-admission-haiku	sol-static-admission-haiku/expected-before.tsv sol-static-admission-haiku/index.md 
+79	astra-eight-inputs-deogh5sp	astra-eight-inputs-deogh5sp/deferred_reference_head_refused/comma/deferred_reference_head_refused.lm3 astra-eight-inputs-deogh5sp/deferred_reference_head_refused/comma/expected.diff 
+76	static-check-build	static-check-build/src/l2src/convert.lm2 static-check-build/src/l2src/l1_backend_emit.lm2 
+76	reg-slices-build2	reg-slices-build2/register_expression_slices_examples.lm2 reg-slices-build2/src/l2src/convert.lm2 
+76	reg-slices-build	reg-slices-build/register_expression_slices_examples.lm2 reg-slices-build/src/l2src/convert.lm2 
+76	p0-oracle-build	p0-oracle-build/p0_host_oracle.lm2 p0-oracle-build/src/l2src/convert.lm2 
+76	check-lmx-build	check-lmx-build/check_lmx_sources.lm2 check-lmx-build/src/l2src/convert.lm2 
+76	check-coverage-build	check-coverage-build/check_coverage.lm2 check-coverage-build/src/l2src/convert.lm2 
+75	sonnet-cdouble-20261129	sonnet-cdouble-20261129/src/l2src/convert.lm2 sonnet-cdouble-20261129/src/l2src/l1_backend_emit.lm2 
+66	sol-comma-probes-sonnet	sol-comma-probes-sonnet/after-call-fix-01/adjacent/check/record.txt sol-comma-probes-sonnet/after-call-fix-01/adjacent/command.txt 
+66	sol-c-operators-sonnet	sol-c-operators-sonnet/apply_ops.py sol-c-operators-sonnet/baseline.txt 
+59	sonnet-s0	sonnet-s0/b01fix-01/bridge_calls_structure.lm3 sonnet-s0/b01fix-01/bridge_fn_dispatch.lm3 
+39	sol-sys-operand-sonnet	sol-sys-operand-sonnet/emit_checks.py sol-sys-operand-sonnet/logs/check.log.command.txt 
+35	sol-signature-sonnet	sol-signature-sonnet/compact.lm3 sol-signature-sonnet/e2e.lm3 
+32	sol-declaration-controls-haiku	sol-declaration-controls-haiku/expected-before.tsv sol-declaration-controls-haiku/index.md 
+29	sol-required-actual-sonnet	sol-required-actual-sonnet/apply_required.py sol-required-actual-sonnet/assignment-actual-order.lm3 
+29	sol-expression-compact-update-haiku	sol-expression-compact-update-haiku/apply_compact_head.py sol-expression-compact-update-haiku/compact-head.diff 
+29	opus-pw	opus-pw/pwc02/selftests-run/selftests/arena_hot_subsequence-machine/owner.lm2 opus-pw/pwc02/selftests-run/selftests/failures.tsv 
+27	sol-compile-diagnostics-haiku	sol-compile-diagnostics-haiku/collector-on-bad-run.txt sol-compile-diagnostics-haiku/expected-before.tsv 
+26	sol-compiled-compound-haiku	sol-compiled-compound-haiku/control_int_computed_default.lm3 sol-compiled-compound-haiku/EXPECTED.md 
+25	sol-typed-expression-tree-sonnet	sol-typed-expression-tree-sonnet/apply_leaves.py sol-typed-expression-tree-sonnet/baseline.txt 
+23	sol-dense-literal-haiku	sol-dense-literal-haiku/expected-before.tsv sol-dense-literal-haiku/index.md 
+22	sol-sys-compile-haiku	sol-sys-compile-haiku/expected.tsv sol-sys-compile-haiku/index.md 
+20	sol-scope-inert-sonnet	sol-scope-inert-sonnet/apply_inert.py sol-scope-inert-sonnet/base/src/l2src/lmx_graph.lm2 
+18	sol-opened-admission-sonnet	sol-opened-admission-sonnet/apply_universal.py sol-opened-admission-sonnet/C9-ABI-INTERFACE.md 
+14	sol-s5-expression-20261203-191432-acceptance	sol-s5-expression-20261203-191432-acceptance/baseline-parser-bounds/report.tsv sol-s5-expression-20261203-191432-acceptance/baseline-parser-suite/report.tsv 
+14	sol-assignment-result-sonnet	sol-assignment-result-sonnet/actual_compound.lm3 sol-assignment-result-sonnet/assign_twice.lm3 
+12	codex-s2k01-final-trace-i4q42zko	codex-s2k01-final-trace-i4q42zko/c1_detached.gdb codex-s2k01-final-trace-i4q42zko/c1_detached.trace.txt 
+11	sol-call-argument-three-modes	sol-call-argument-three-modes/baseline/comma/record.txt sol-call-argument-three-modes/baseline/semicolon/record.txt 
+11	codex-s2k01-verify-otclk1pm	codex-s2k01-verify-otclk1pm/c1_detached.gdb codex-s2k01-verify-otclk1pm/c1_detached.trace.txt 
+11	codex-s1k04-verify-uqq1go01	codex-s1k04-verify-uqq1go01/a1_short_before.gdb codex-s1k04-verify-uqq1go01/a1_short_before.trace.txt 
+10	sol-structural-writes-haiku	sol-structural-writes-haiku/expected-before.tsv sol-structural-writes-haiku/README.md 
+10	codex-s1-caller-lookup-xd2f3unb	codex-s1-caller-lookup-xd2f3unb/bare-from-r0.lm2 codex-s1-caller-lookup-xd2f3unb/bare-from-r0.run.txt 
+9	sol-expression-update-haiku	sol-expression-update-haiku/baseline-run/check.py sol-expression-update-haiku/cases/boundary_plus.lm3 
+9	sol-call-segments-fixed-numeric	sol-call-segments-fixed-numeric/comma_literals.lm3 sol-call-segments-fixed-numeric/comma_producers.lm3 
+8	sonnet-diag-20261129	sonnet-diag-20261129/base/selfbuild/src/l2src/l2_frontend_core.lm2 sonnet-diag-20261129/base/selfbuild/src/l2src/l2_frontend_emit.lm2 
+8	sol-p0-selfbuild-haiku	sol-p0-selfbuild-haiku/apply_lexical.py sol-p0-selfbuild-haiku/overlay-vs-selfbuild-parser.diff 
+8	sol-compiled-signature-haiku	sol-compiled-signature-haiku/abi-draft/runs/before_again/stderr.txt sol-compiled-signature-haiku/abi-draft/runs/before_again/stdout.txt 
+8	sol-arrow-haiku	sol-arrow-haiku/arrow-token.patch sol-arrow-haiku/cases/arrow_compact.lmx 
+7	sonnet-ptr	sonnet-ptr/probe/p1.lm3 sonnet-ptr/probe/p2.lm3 
+7	sonnet-p12	sonnet-p12/dry/selfbuild/src/l2src/lmx_graph_run.lm2 sonnet-p12/dry/selfbuild/src/l2src/lmx_types.lm2 
+7	sol-typed-updates-haiku	sol-typed-updates-haiku/expected.tsv sol-typed-updates-haiku/index.md 
+7	sol-sys-lexical-sonnet	sol-sys-lexical-sonnet/apply_sys_space.py sol-sys-lexical-sonnet/expected.tsv 
+7	sol-sys-compile-sonnet	sol-sys-compile-sonnet/apply_sys.py sol-sys-compile-sonnet/expected.tsv 
+6	sonnet-s3-20261129	sonnet-s3-20261129/a/selfbuild/tools/build.lm2 sonnet-s3-20261129/a/selfbuild/tools/lmxtool_methods.lm2 
+6	sol-typed-operand-paths-sonnet	sol-typed-operand-paths-sonnet/apply_paths.py sol-typed-operand-paths-sonnet/expected.tsv 
+6	sol-static-admission-sonnet	sol-static-admission-sonnet/apply_static.py sol-static-admission-sonnet/expected.tsv 
+6	sol-dense-literal-sonnet	sol-dense-literal-sonnet/apply_dense.py sol-dense-literal-sonnet/dense.lm3 
+6	astra-explicit-refs-20261203-04	astra-explicit-refs-20261203-04/documentation-paths.txt astra-explicit-refs-20261203-04/haiku-index.md 
+5	sonnet-traces-20261129	sonnet-traces-20261129/fn_below.sandbox.txt sonnet-traces-20261129/fn_below.trace.txt 
+5	sol-joined-actual-review-sonnet	sol-joined-actual-review-sonnet/expected.tsv sol-joined-actual-review-sonnet/joined-review.lm3 
+5	sol-declaration-scope-sonnet	sol-declaration-scope-sonnet/apply_scope.py sol-declaration-scope-sonnet/expected.tsv 
+5	sol-compiled-carry-haiku	sol-compiled-carry-haiku/carry_grouped_multi_negative.lm3 sol-compiled-carry-haiku/carry_grouped_nested_single.lm3 
+4	sol-sys-operand-haiku	sol-sys-operand-haiku/group_t_s.lm3 sol-sys-operand-haiku/index.md 
+4	sol-p0-goldens-RrnVHcxk	sol-p0-goldens-RrnVHcxk/exact-candidate/report.tsv sol-p0-goldens-RrnVHcxk/tests/parser/current/assign_group_call_semicolon.lmx 
+4	sol-declaration-native-sonnet	sol-declaration-native-sonnet/apply_decl.py sol-declaration-native-sonnet/decl.patch 
+4	sol-assignment-plan-haiku	sol-assignment-plan-haiku/index.md sol-assignment-plan-haiku/inputs/D03_first_formal_two_actuals.lm3 
+4	p12-baseline-355ez89v	p12-baseline-355ez89v/flat-direct-length.lm3 p12-baseline-355ez89v/flat-to-matrix-formal.lm3 
+2	sol-compiled-carry-sonnet	sol-compiled-carry-sonnet/carry.lm3 sol-compiled-carry-sonnet/NOTES.md 
+2	sol-compiled-args-haiku	sol-compiled-args-haiku/arg_rename_probe.lm3 sol-compiled-args-haiku/README.md 
+2	opus-s3	opus-s3/s3-01/accept/f1_literal/record.txt opus-s3/s3-01/accept/f6_arithmetic/record.txt 
+2	codex-s2-null-parent-actual-lmqe93un	codex-s2-null-parent-actual-lmqe93un/named-actual.lm2 codex-s2-null-parent-actual-lmqe93un/no-actual.lm2 
+1	sol-scope-haiku-compile.md	
+1	sol-scope-existing-l1-recheck	sol-scope-existing-l1-recheck/results.tsv 
+1	sol-native-aot-haiku.md	
+1	sol-docmerge-20261129	sol-docmerge-20261129/paths.txt 
+1	sol-compiled-compound-sonnet	sol-compiled-compound-sonnet/notes.md 
+1	sol-compiled-args-sonnet	sol-compiled-args-sonnet/DEFAULTS.md 
+1	sol-comma-check-sol-comma-20261203-185208	sol-comma-check-sol-comma-20261203-185208/results.tsv 
+1	sol-call-segments-fixed	sol-call-segments-fixed/results.tsv 
+1	sol-call-segments-baseline	sol-call-segments-baseline/results.tsv 
+1	opus-pf-lines.tsv	
+1	helper-28nov2-audit-20261128	helper-28nov2-audit-20261128/report.md 
+1	haiku-pf-novalue-lines.tsv	
+1	haiku-pf-lines.tsv	

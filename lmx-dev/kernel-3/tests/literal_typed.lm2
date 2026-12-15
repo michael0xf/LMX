@@ -1,0 +1,83 @@
+# The digits of a number are read for the TYPE of the place that takes them (work_plan, kernel 3, queue item 1, step 1).
+# Only Literal is asked here: no parser, builder or printer. The source is current; its execution waits for the native
+# kernel-3 run of the gate that takes this step.
+LiteralTypedCheck:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(1024U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        single :@KernelLmx Literal\arena_spelled\system(arena "float")
+        twice :@KernelLmx Literal\arena_spelled\system(arena "double")
+        longer :@KernelLmx Literal\arena_spelled\system(arena "ldouble")
+        whole :@KernelLmx Literal\arena_spelled\system(arena "int")
+        if: single = 0 || twice = 0 || longer = 0 || whole = 0 || single = twice || twice = longer
+            return: 2
+        # the chosen reader: the same digits for three places, each read with the precision of its own place
+        as_float :@byte Literal\arena_type_text_count_negate\written(arena single "0.1" 3U 0)
+        if: as_float = 0 || Records\value\type_of(as_float) != single || (cast: (@float) as_float)@ != 0.1f
+            return: 10
+        as_double :@byte Literal\arena_type_text_count_negate\written(arena twice "0.1" 3U 0)
+        if: as_double = 0 || Records\value\type_of(as_double) != twice || (cast: (@double) as_double)@ != 0.1
+            return: 11
+        as_ldouble :@byte Literal\arena_type_text_count_negate\written(arena longer "0.1" 3U 0)
+        if: as_ldouble = 0 || Records\value\type_of(as_ldouble) != longer || (cast: (@ldouble) as_ldouble)@ != 0.1L
+            return: 12
+        # the value address: each reading is a record of its own, and the digits stay the name of that address
+        again :@byte Literal\arena_type_text_count_negate\written(arena longer "0.1" 3U 0)
+        if: again = 0 || again = as_ldouble || as_float = as_double || as_double = as_ldouble
+            return: 13
+        spelling :@KernelLmx Names\arena_bytes_count\intern(arena "0.1" 3U)
+        if: spelling = 0 || Names\arena_address_record\bind(arena as_ldouble spelling) != 0 || Names\arena_address\lookup(arena as_ldouble) != spelling
+            return: 14
+        # no double stands between the digits and an ldouble: where the ldouble is wider, 0.1 is not the widened double
+        narrow :double 0.1
+        widened :ldouble (cast: (ldouble) narrow)
+        if: widened != 0.1L && (cast: (@ldouble) as_ldouble)@ = widened
+            return: 15
+        # the sign is applied to the value that was read
+        negated :@byte Literal\arena_type_text_count_negate\written(arena longer "0.1" 3U 1)
+        if: negated = 0 || (cast: (@ldouble) negated)@ != -0.1L
+            return: 16
+        # a written suffix names the TYPE of the literal; the place takes that value as it takes any value of the TYPE
+        with_f :@byte Literal\arena_type_text_count_negate\written(arena longer "0.1f" 4U 0)
+        if: with_f = 0 || (cast: (@ldouble) with_f)@ != (cast: (ldouble) 0.1f)
+            return: 17
+        with_l :@byte Literal\arena_type_text_count_negate\written(arena twice "0.1L" 4U 0)
+        if: with_l = 0 || (cast: (@double) with_l)@ != (cast: (double) 0.1L)
+            return: 18
+        # an exponent and a hexadecimal fraction
+        thousand :@byte Literal\arena_type_text_count_negate\written(arena single "1e3" 3U 0)
+        if: thousand = 0 || (cast: (@float) thousand)@ != 1000.0f
+            return: 19
+        hex_double :@byte Literal\arena_type_text_count_negate\written(arena twice "0x1.8p1" 7U 0)
+        if: hex_double = 0 || (cast: (@double) hex_double)@ != 3.0
+            return: 20
+        hex_ldouble :@byte Literal\arena_type_text_count_negate\written(arena longer "0x1.8p1" 7U 0)
+        if: hex_ldouble = 0 || (cast: (@ldouble) hex_ldouble)@ != 3.0L
+            return: 21
+        # a value the place cannot hold, or a spelling that is none, is no record
+        if: Literal\arena_type_text_count_negate\written(arena twice "1e999" 5U 0) != 0
+            return: 22
+        if: Literal\arena_type_text_count_negate\written(arena single "1e39" 4U 0) != 0
+            return: 23
+        if: Literal\arena_type_text_count_negate\written(arena longer "1e99999" 7U 0) != 0
+            return: 24
+        if: Literal\arena_type_text_count_negate\written(arena twice "0x1.8" 5U 0) != 0
+            return: 25
+        # what the place does not decide stays the old path: an integer for any place, a whole floating number for an integer
+        five :@byte Literal\arena_type_text_count_negate\written(arena whole "5" 1U 0)
+        if: five = 0 || Records\value\type_of(five) != whole || (cast: (@int) five)@ != 5
+            return: 26
+        five_ldouble :@byte Literal\arena_type_text_count_negate\written(arena longer "5" 1U 0)
+        if: five_ldouble = 0 || Records\value\type_of(five_ldouble) != longer || (cast: (@ldouble) five_ldouble)@ != 5.0L
+            return: 27
+        two :@byte Literal\arena_type_text_count_negate\written(arena whole "2.0" 3U 0)
+        if: two = 0 || Records\value\type_of(two) != whole || (cast: (@int) two)@ != 2
+            return: 28
+        if: Literal\arena_type_text_count_negate\written(arena whole "2.5" 3U 0) != 0
+            return: 29
+        if: Literal\arena_type_text_count_negate\written(arena twice "abc" 3U 0) != 0 || Literal\arena_type_text_count_negate\written(arena twice "" 0U 0) != 0
+            return: 30
+        Arena\arena\release(arena)
+        return: 0

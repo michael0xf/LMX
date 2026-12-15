@@ -1,0 +1,42 @@
+include: "../db.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "hiredis.h"
+
+HiredisNative:
+    Reply:
+        lmxType :[]char "Reply"
+        cType :[]char "redisReply"
+        cRole :[]char "any"
+        header :[]char "hiredis.h"
+        binding :[]char "native_alias"
+        component :[]char "databases:hiredis"
+        target :[]char "LMX::hiredis"
+        source :[]char "third_party/lmx_c99_compact/vendor/hiredis/hiredis.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    REDIS_OKCall:
+        return: int
+        run:
+            return: c.REDIS_OK
+    ---
+    REDIS_OKCallSignature :: REDIS_OKCall
+    REDIS_OK :@REDIS_OKCallSignature @(REDIS_OKCall\run)
+    REDIS_REPLY_ARRAYCall:
+        return: int
+        run:
+            return: c.REDIS_REPLY_ARRAY
+    ---
+    REDIS_REPLY_ARRAYCallSignature :: REDIS_REPLY_ARRAYCall
+    REDIS_REPLY_ARRAY :@REDIS_REPLY_ARRAYCallSignature @(REDIS_REPLY_ARRAYCall\run)
+    REDIS_REPLY_INTEGERCall:
+        return: int
+        run:
+            return: c.REDIS_REPLY_INTEGER
+    ---
+    REDIS_REPLY_INTEGERCallSignature :: REDIS_REPLY_INTEGERCall
+    REDIS_REPLY_INTEGER :@REDIS_REPLY_INTEGERCallSignature @(REDIS_REPLY_INTEGERCall\run)
+    REDIS_REPLY_STRINGCall:
+        return: int
+        run:
+            return: c.REDIS_REPLY_STRING
+    ---
+    REDIS_REPLY_STRINGCallSignature :: REDIS_REPLY_STRINGCall
+    REDIS_REPLY_STRING :@REDIS_REPLY_STRINGCallSignature @(REDIS_REPLY_STRINGCall\run)

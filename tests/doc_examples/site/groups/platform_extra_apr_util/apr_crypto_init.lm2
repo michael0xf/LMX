@@ -1,0 +1,2 @@
+observed :crypto\apr_util\apr_status_t crypto\apr_util\crypto_init(pool)
+matched :int (observed = expectedStatus)

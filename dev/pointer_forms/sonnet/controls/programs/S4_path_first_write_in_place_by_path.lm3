@@ -1,0 +1,11 @@
+# S4_path_first_write_in_place_by_path: the address of the graph's p is taken by its path before its first write: the write is in place (the path step opens the record with the room of its value), so the read through the early pointer sees the value
+# Form: @(data\p) taken before the first path write
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: i 5
+    @int: p
+    run:
+        @@int: early @(data\p)
+        data\p := @(data\i)
+        data\seen := \(\early) + 37

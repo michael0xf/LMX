@@ -1,0 +1,29 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/trailer_return_fn_empty.inbody.lm3 
+Observed:
+    int: terminal 5
+    int: indented 5
+end: Observed
+add_terminal_case:
+    int: a
+    int: b
+    return: int
+    add_terminal:
+        return: ((a + b))
+    end: add_terminal
+end: add_terminal_case
+add_indented_case:
+    int: a
+    int: b
+    return: int
+    add_indented:
+        return: ((a + b))
+    end: add_indented
+end: add_indented_case
+int: terminal add_terminal_case\add_terminal(2; 3)
+int: indented add_indented_case\add_indented(2; 3)
+main_case:
+    main: (:= (Observed \ terminal) terminal) (:= (Observed \ indented) indented)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-1330

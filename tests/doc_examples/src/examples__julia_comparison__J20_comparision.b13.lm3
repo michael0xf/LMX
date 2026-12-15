@@ -1,0 +1,17 @@
+Order:
+    @: first second
+    return: int
+    compare:
+        return: (first\key > second\key) - (first\key < second\key)
+
+Example:
+    items :@
+    capacity :int
+    return: @
+    run:
+        throws: copy(@(sort\throws)) copy(@(slice\throws))
+        ordered :@ sort(items, @(Order\compare))
+        count :int length(ordered)
+        if: capacity < count
+            count := capacity
+        return: slice(ordered 0 count)

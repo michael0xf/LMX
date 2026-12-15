@@ -1,0 +1,3 @@
+int:
+    status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+    succeeded := status = 0

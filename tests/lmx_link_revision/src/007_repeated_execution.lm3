@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        i :int 0
+        total :int 0
+        while: i < 3
+            current :int (i + 1)
+            total += current
+            i += 1
+        return: total

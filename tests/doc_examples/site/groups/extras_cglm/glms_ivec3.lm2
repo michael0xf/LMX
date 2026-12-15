@@ -1,0 +1,5 @@
+ReadGlmsIvec3:
+    v4 :math\linear\cglm\ivec4s
+    return: math\linear\cglm\ivec3s
+    run:
+        return: math\linear\cglm\glms_ivec3(v4)

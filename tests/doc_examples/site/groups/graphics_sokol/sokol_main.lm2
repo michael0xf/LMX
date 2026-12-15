@@ -1,0 +1,6 @@
+ReadSokolMain:
+    argc :int
+    argv :@[]@char
+    return: image\gpu\sokol\sapp_desc
+    run:
+        return: image\gpu\sokol\sokol_main(argc argv)

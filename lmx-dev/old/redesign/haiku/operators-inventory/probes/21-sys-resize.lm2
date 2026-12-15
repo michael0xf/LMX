@@ -1,0 +1,3 @@
+probe:
+    run:
+        sys\resize(probe 4)

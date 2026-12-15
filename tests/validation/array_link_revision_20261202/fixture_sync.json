@@ -1,0 +1,187 @@
+{
+  "schema": "lmx-final-fixture-sync-v1",
+  "status": "PASS",
+  "scope": "Exact source/mirror synchronization and host provenance checks only; no production LMX parser, translator, compiler or runtime execution.",
+  "root": "/workspace/scratch/440a6671cc93/revision_20261202_v3/work/LMX",
+  "baseline": "/workspace/scratch/440a6671cc93/revision_20261202_v3/baseline/LMX",
+  "commands": [
+    "python -B tests/doc_examples/tools/author/merge_doc_examples.py . --baseline /workspace/scratch/440a6671cc93/revision_20261202_v3/baseline/LMX --revision 2026-12-02",
+    "python -B tests/doc_examples/tools/author/merge_doc_examples.py . --baseline /workspace/scratch/440a6671cc93/revision_20261202_v3/baseline/LMX --revision 2026-12-02 --check",
+    "python -B tests/doc_examples/tools/author/audit_merged_catalogue.py . --output /workspace/scratch/440a6671cc93/revision_20261202_v3/audits/doc_fixture_catalogue_audit.json",
+    "python -B tests/spec_revision_examples/sync_from_sources.py --baseline /workspace/scratch/440a6671cc93/revision_20261202_v3/baseline/LMX --revision 2026-12-02",
+    "python -B tests/spec_revision_examples/check_sync.py --output /workspace/scratch/440a6671cc93/revision_20261202_v3/audits/spec_fixture_check.json",
+    "python -B tests/spec_revision_examples/sync_from_sources.py --baseline /workspace/scratch/440a6671cc93/revision_20261202_v3/baseline/LMX --revision 2026-12-02 --check",
+    "python -B tests/spec_revision_examples/sync_from_sources_test.py",
+    "python -B docs/spec/tools/register_operator_depth_examples.py --check",
+    "python -B docs/spec/validation/expression_grouping_reference_test.py",
+    "python -B /workspace/scratch/440a6671cc93/revision_20261202_v3/editing/audit_changed_markdown.py"
+  ],
+  "doc_examples": {
+    "merge": {
+      "active_texts": 487,
+      "active_places": 927,
+      "file_places": 358,
+      "block_places": 569,
+      "unchanged_baseline_texts": 476,
+      "new_active_texts_since_baseline": 11,
+      "retired_baseline_texts": 466,
+      "retired_texts_all_known_revisions": 469,
+      "new_ids_ever_allocated_since_baseline": 14,
+      "p0_recorded_not_rerun": {
+        "-": 363,
+        "0": 124
+      },
+      "classes": {
+        "не проверен": 363,
+        "-": 120,
+        "fixed": 2,
+        "parser-debt:21.5": 1,
+        "parser-debt:21.7": 1
+      },
+      "kinds": {
+        "fragment": 481,
+        "program": 6
+      },
+      "traceability_rows": 2103,
+      "new_ids_allocated_this_run": 0
+    },
+    "check": {
+      "status": "PASS",
+      "errors": [],
+      "active_texts": 487,
+      "active_places": 927,
+      "file_places": 358,
+      "block_places": 569,
+      "retired_texts": 469,
+      "parser_or_runtime_executed": false,
+      "snapshot_sha256": "e02bc53aa1b66c61ebf72d14df3cdad73bf7abe2c3cff26b930bdcb219cf73a2"
+    },
+    "catalogue_audit_summary": {
+      "index_texts": 487,
+      "src_files": 487,
+      "distinct_src_texts": 487,
+      "places": 927,
+      "listed_place_kinds": {
+        "block": 569,
+        "file": 358
+      },
+      "discovered_lmx_fenced_blocks": 569,
+      "markdown_files_scanned": 425,
+      "all_lmx_source_files_under_spec": 655,
+      "discovered_in_scope_source_files": 358,
+      "excluded_package_lmx_files": 113,
+      "verified_places": 927,
+      "bytewise_matches_after_normalization": 927,
+      "issue_count": 0,
+      "issue_kinds": {}
+    }
+  },
+  "spec_revision_examples": {
+    "sync": {
+      "status": "PASS",
+      "distinct_fixtures": 30,
+      "source_places": 36,
+      "retired_fixtures": 19,
+      "fixture_kinds": {
+        "fragment": 22,
+        "implementation_listing": 4,
+        "complete_example": 4
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN"
+    },
+    "check": {
+      "fixtures": 30,
+      "source_places": 36,
+      "fixture_kinds": {
+        "fragment": 22,
+        "implementation_listing": 4,
+        "complete_example": 4
+      },
+      "retired_fixtures": 19,
+      "issues": 0
+    },
+    "idempotence": {
+      "status": "PASS",
+      "distinct_fixtures": 30,
+      "source_places": 36,
+      "retired_fixtures": 19,
+      "fixture_kinds": {
+        "fragment": 22,
+        "implementation_listing": 4,
+        "complete_example": 4
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "changed": [],
+      "removed_active_or_retired_copies": []
+    }
+  },
+  "operator_depth": {
+    "status": "PASS",
+    "examples": 5,
+    "changed": [],
+    "production_execution": "NOT_RUN",
+    "source_places": 10
+  },
+  "identity_preservation": {
+    "status": "PASS",
+    "baseline_doc_ids": 942,
+    "baseline_spec_ids": 45,
+    "new_doc_ids": 14,
+    "new_spec_ids": 4,
+    "new_text_execution_policy": "All new IDs have parser/build/runtime NOT_RUN; no old runtime observations or results copied to changed text.",
+    "all_baseline_ids_unchanged": true,
+    "history_files_unchanged": 15,
+    "identity_issues": [],
+    "history_issues": []
+  },
+  "host_tests": {
+    "fixture_provenance": {
+      "status": "PASS",
+      "tests": 7,
+      "log": "spec_fixture_tests.log"
+    },
+    "expression_grouping": {
+      "status": "PASS",
+      "tests": 29,
+      "scope": "Python reference contracts; includes distinct lmx-link/address result and producer-once checks. No production acceptance."
+    }
+  },
+  "markdown_audit": {
+    "schema": "baseline-relative-markdown-audit-v1",
+    "status": "PASS",
+    "scope": "Changed/new Markdown only; code fences excluded from link checks; no external fetch or LMX parsing. New issues compared by kind/target to immutable baseline.",
+    "checked_documents": 121,
+    "new_issues": []
+  },
+  "type_source_spelling": {
+    "status": "PASS",
+    "report": "type_declaration_source_check.json",
+    "stdout": "{\"status\": \"SOURCE_FORMAT_CHECK_PASS\", \"carriers_checked\": 1732, \"issues\": 0}",
+    "report_written_outside_source_tree": true
+  },
+  "json_parse": {
+    "status": "PASS",
+    "checked_files": 43,
+    "issues": []
+  },
+  "whitespace": {
+    "status": "PASS",
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--check"
+    ],
+    "returncode": 0,
+    "output": "",
+    "crlf_policy": "cr-at-eol respects preserved publication CSV CRLF line endings."
+  },
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN"
+}

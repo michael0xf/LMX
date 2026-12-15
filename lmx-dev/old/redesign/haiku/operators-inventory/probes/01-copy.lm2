@@ -1,0 +1,3 @@
+probe:
+    run:
+        @: copied (copy(@probe))

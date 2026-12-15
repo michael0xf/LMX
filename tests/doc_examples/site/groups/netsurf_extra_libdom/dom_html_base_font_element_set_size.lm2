@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_base_font_element_set_size(element size)
+matched :int (observed = expectedStatus)

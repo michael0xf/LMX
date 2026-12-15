@@ -1,0 +1,16 @@
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    S:
+        int: x 11
+        int: y 22
+    int: done 0
+    data\done := 1
+)
+main()
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := main\data\done
+observe()

@@ -1,0 +1,8 @@
+# q8_independent_declare_only
+independent:
+    Lone:
+        int: a 2
+        int: b 3
+    end: Lone
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

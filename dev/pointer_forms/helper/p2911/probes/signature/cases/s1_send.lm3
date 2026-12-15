@@ -1,0 +1,9 @@
+# s1_send, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the word `send` used as a receiver (a minimal call `send: int 5`); the kernel block walk has a
+# `send` arm (lmx_graph_send), a letter receiver for messages.
+# Norm: docs/spec (send builds and posts a letter).
+Case:
+    int: seen 0
+    run:
+        send: int 5
+        data\seen := 42

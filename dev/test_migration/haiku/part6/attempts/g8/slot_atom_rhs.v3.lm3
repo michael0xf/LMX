@@ -1,0 +1,15 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+(
+    Observed:
+        int: calls 0
+        int: seen 0
+)
+int: calls 0
+int: seen 0
+@: Holder (A(int: value 1); B(int: value 7); C(int: value 9); Choices((int: value 7)); Slots(A))
+fn: rhs () int
+    return: 0
+
+sub: main ()
+    @: shared node[0]
+main()

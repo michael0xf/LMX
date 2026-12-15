@@ -1,0 +1,21 @@
+Glyphs:
+    kind :int
+    return: @
+    immutable: thin: width :int 2
+    immutable: thick: width :int 3
+    get:
+        if: kind = 0
+            return: @thin
+        return: @thick
+    drawing:
+        glyph :@
+        position :int
+        return: int
+        render:
+            return: glyph\width * 10 + position
+        demo:
+            @:
+                first := get(0)
+                second := get(0)
+                third := get(1)
+            return: render(first, -1) + render(second 4) + render(third 2)

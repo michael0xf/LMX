@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sokol\scb_submit(cb)
+    calls += 1

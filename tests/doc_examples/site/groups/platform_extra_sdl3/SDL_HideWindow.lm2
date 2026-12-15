@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool ui\window\sdl\HideWindow(window)
+if: flag
+    matches += 1

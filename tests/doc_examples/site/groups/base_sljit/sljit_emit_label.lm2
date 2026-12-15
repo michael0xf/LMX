@@ -1,0 +1,2 @@
+address :@code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label code\jit\sljit\sljit_emit_label(compiler)
+hasAddress :int (address != 0)

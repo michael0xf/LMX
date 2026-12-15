@@ -1,0 +1,24 @@
+# a1: the short name SumContext in Before, written above const: in the DATA of D. No binding is visible yet (the
+# author: the walker with its namespace never sees ahead): a refusal of the name, no entry into sum. Built as a2;
+# only the access to SumContext differs.
+@: D (
+    @: base 0
+    return: int
+    Before(
+        return: SumContext\sum(first := 2; second := 3)
+    )
+    const:
+        SumContext:
+            int: first 0
+            int: second 0
+            return: int
+            sum:
+                return: first + second
+            end: sum
+        end: SumContext
+    end: const
+)
+int: a 0
+a := D\Before(base := D)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,2 @@
+const: address :@char db\document\mongo_c_driver\mongoc_get_version()
+hasAddress :int (address != 0)

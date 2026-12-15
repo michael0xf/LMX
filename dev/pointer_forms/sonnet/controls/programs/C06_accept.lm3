@@ -1,0 +1,8 @@
+# C06_accept: the declaration is accepted
+# Form: [][][]int: arr
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    run:
+        [][][]int: arr
+        data\seen := 42

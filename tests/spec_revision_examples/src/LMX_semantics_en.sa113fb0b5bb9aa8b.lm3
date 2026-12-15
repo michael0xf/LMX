@@ -1,0 +1,15 @@
+Library:
+    PrioritiesTemplate:
+        name :[]char
+        return: int
+    PrioritySignature :: @PrioritiesTemplate
+    Priorities:
+        name :[]char
+        return: int
+        lookup:
+            return: sys.priority(name)
+    end: Priorities
+    selected :@PrioritySignature @(Priorities\lookup)
+
+Use:
+    import: @Library

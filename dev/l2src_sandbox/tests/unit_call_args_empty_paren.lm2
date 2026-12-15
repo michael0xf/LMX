@@ -1,0 +1,7 @@
+fn: mytest () int
+    return: 7
+end: mytest
+int: r 0
+r: mytest: ()
+sendMessage: exit(exit_code: r; stdout: ""; stderr: "")
+return

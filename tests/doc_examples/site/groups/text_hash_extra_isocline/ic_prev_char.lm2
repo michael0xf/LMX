@@ -1,0 +1,2 @@
+observed :long ui\terminal\isocline\ic_prev_char(s pos)
+matches :int (observed = expected)

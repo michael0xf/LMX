@@ -1,0 +1,12 @@
+# D-97 pair call-valued row: cast: @int f() -- the observable of the walk seeing the call:
+# the value is a call to the module fn f/h/g; when the walk sees it, the free-name pass
+# takes the callee (the translate answers about f/h/g's type position), when it does not,
+# the callee is never resolved and the unit translates as if the call did not exist.
+predef: "l2src/lmx.h.lm1"
+fn: f () int
+    return: 1
+fn: g () int
+    return: 2
+fn: probe () int
+    int: y (cast: @int f())
+    return: 0

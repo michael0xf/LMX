@@ -1,0 +1,25 @@
+set pagination off
+set confirm off
+break lmx_graph_admit_field
+commands
+silent
+set $g = $rcx
+set $formal = ((void*(*)(void*,void*,unsigned long))lmx_graph_formal_raw)($g, $r8, $r9)
+set $actual = *(void**)($rsp + 0x28)
+printf "ADMIT_FIELD formal=%p formal_kind=%d own_kind=%d actual=%p actual_kind=%d\n", $formal, ((int(*)(void*,void*))lmx_graph_kind)($g, $formal), ((int(*)(void*,void*))lmx_graph_own_kind)($g, $formal), $actual, ((int(*)(void*,void*))lmx_graph_kind)($g, $actual)
+continue
+end
+break lmx_graph_formal_model
+commands
+silent
+printf "FORMAL_MODEL\n"
+continue
+end
+break lmx_graph_admit_paths
+commands
+silent
+printf "ADMIT_PATHS\n"
+continue
+end
+run
+quit

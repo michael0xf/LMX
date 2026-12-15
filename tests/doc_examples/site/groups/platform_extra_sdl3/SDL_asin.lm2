@@ -1,0 +1,5 @@
+ElevationAngle:
+    return: double
+    run:
+        ratio :double 0.5
+        return: math\sdl\asin(ratio)

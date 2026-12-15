@@ -1,0 +1,14 @@
+# Control of post_error: the same loop with the division fixed (1 / 1): the until ends after one pass, count 1.
+@: bad_case (
+    int: count 0
+    return: int
+    bad:
+        ---
+            count := count + 1
+        until: 1 / 1
+        return: count
+    end: bad
+)
+int: result bad_case\bad()
+send: exit(exit_code: result; stdout: ""; stderr: "")
+return

@@ -1,0 +1,12 @@
+fn: used () int
+    return: 7
+end: used
+fn: unused () int
+    return: 13
+end: unused
+Case:
+    int: seen 0
+    keep:
+        data\seen := 42
+    take:
+        data\seen := used()

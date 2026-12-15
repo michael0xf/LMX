@@ -1,0 +1,8 @@
+ReadTIFFReadRawStrip:
+    tif :@image\tiff\libtiff\TIFF
+    strip :uint32_t
+    buf :@
+    size :image\tiff\libtiff\tmsize_t
+    return: image\tiff\libtiff\tmsize_t
+    run:
+        return: image\tiff\libtiff\TIFFReadRawStrip(tif strip buf size)

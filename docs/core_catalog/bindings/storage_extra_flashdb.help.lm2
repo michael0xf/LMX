@@ -1,0 +1,111 @@
+C99Help_storage_extra_flashdb:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "storage_extra:flashdb"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "db.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/storage_extra_flashdb.lmx"
+    methodGuide :[]char "help/storage_extra_flashdb.md#method-capi_53cb14645e095a52"
+    Brief:
+        title :[]char "FlashDB: incremental record CRC"
+        summary :[]char "Embedded key/value and time-series storage with CRC protection for persisted records."
+        operation :[]char "Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero."
+        nativeSymbol :[]char "fdb_calc_crc32"
+        cDeclaration :[]char "uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )"
+        nativeResult :[]char "uint32_t"
+        resultModel :[]char "uint32_t"
+        adapterResult :[]char "uint32_t"
+        version :[]char "2.2.99 header version at pinned snapshot"
+        license :[]char "Apache-2.0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "FlashDB — пошаговый CRC записи"
+            summary :[]char "Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей."
+            operation :[]char "Вычисление стандартной CRC-32 девяти ASCII-байтов 123456789 с начальным значением 0."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The input is borrowed read-only; CRC calculation does not open or change a FlashDB database."
+    ---
+    Fixture:
+        entry :[]char "capi_53cb14645e095a52"
+        adapter :[]char "db\\flash\\fdb_calc_crc32"
+        call :[]char "db\\flash\\fdb_calc_crc32"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "crc"
+            meaning :[]char "Initial CRC value for the first call."
+            valueNotation :[]char "0"
+        argument01:
+            name :[]char "buf"
+            meaning :[]char "An admitted readable nine-byte buffer containing ASCII 123456789."
+        argument02:
+            name :[]char "size"
+            meaning :[]char "Byte count excluding the source terminator."
+            valueNotation :[]char "9"
+    ---
+    Examples:
+        usage:
+            crc :uint32_t
+            const: buf :@
+            size :size_t
+            return: uint32_t
+            run:
+                return: db\flash\fdb_calc_crc32(crc buf size)
+    ---
+    Tests:
+        file :[]char "storage_extra_flashdb.help.lm2"
+        entry :[]char "C99Help_storage_extra_flashdb\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_storage_extra_flashdb\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero."
+        behavior:
+            crc :uint32_t
+            const: buf :@
+            size :size_t
+            return: int
+            check:
+                input00_00 :uint32_t crc
+                const: input00_01 :@ buf
+                input00_02 :size_t size
+                actual00 :uint32_t C99Help_storage_extra_flashdb\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (3421780262)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            line :int 74
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for fdb_calc_crc32."
+            sha256 :[]char "9acc8d35fa9124af2c4a0de30e8c387fa6dcedc7239040da3ddb321a468680f2"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/flashdb/src/fdb_utils.c"
+            line :int 77
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Xors the accumulator before and after the reflected CRC update; the first-call CRC is documented as zero."
+            sha256 :[]char "9932b0da91487d744718796164724f1bbe865a7be8e7d5458ca956364eaa3a00"
+        upstream000:
+            url :[]char "https://github.com/armink/FlashDB"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/armink/FlashDB/commit/6c722f169f27f99f96670ee00c27b2f59b1505e2"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://codeload.github.com/armink/FlashDB/tar.gz/6c722f169f27f99f96670ee00c27b2f59b1505e2"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/flashdb/src/fdb_utils.c"
+            line :int 77
+            kind :[]char "c_source"
+            symbol :[]char "fdb_calc_crc32"
+            sha256 :[]char "9932b0da91487d744718796164724f1bbe865a7be8e7d5458ca956364eaa3a00"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-77"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=ru#line-77"

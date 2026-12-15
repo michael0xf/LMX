@@ -1,0 +1,12 @@
+# p1_path_no_field: as z1_bare_const, Call returns D\Inner(); D has no direct field Inner (Inner stands under const:): a refusal at the path step, before a body is chosen (the author, S2).
+@: D (
+    return: int
+    const:
+        Inner(return: 7)
+    end: const
+    Call(return: D\Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

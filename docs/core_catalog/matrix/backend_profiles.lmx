@@ -1,0 +1,291 @@
+# Each profile needs a managed MatrixNativeCallAPI matching its exact catalogue entry.
+# Presence does not admit a build, implement a converter, or promise runtime support.
+# Source-specific limits and arithmetic admission are normative in README.ru.md.
+# The native path in the comment names the direct C adapter. Its DATA differs from the managed request.
+MatrixBackendProfiles:
+    liquidFloatMul:
+        # audio\dsp\liquid_dsp\matrixf_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_87521c170ed40a54
+        operation :[]char "M004 dense matrix product"
+        limits :[]char "float; rank2; contiguous row-major; disjoint output"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidDoubleMul:
+        # audio\dsp\liquid_dsp\matrix_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_f7da86d9a23845db
+        operation :[]char "M004 dense matrix product"
+        limits :[]char "double; rank2; contiguous row-major; disjoint output"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidComplexFloatMul:
+        # audio\dsp\liquid_dsp\matrixcf_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_edcdcde08c9ff7da
+        operation :[]char "M004 bilinear complex matrix product; no implicit conjugation"
+        limits :[]char "float complex; rank2; row-major; complex ABI conversion; disjoint output"
+        converters :[]char "tensorLayout tensorBackend complexBackend numericNarrow"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidComplexDoubleMul:
+        # audio\dsp\liquid_dsp\matrixc_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_67d2368662684c08
+        operation :[]char "M004 bilinear complex matrix product; no implicit conjugation"
+        limits :[]char "double complex; rank2; row-major; complex ABI conversion; disjoint output"
+        converters :[]char "tensorLayout tensorBackend complexBackend numericNarrow"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidComplexFloatTranspose:
+        # audio\dsp\liquid_dsp\matrixcf_hermitian
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_d8dd7fe3c46e2d91
+        operation :[]char "M011 transpose WITHOUT conjugation; pinned upstream naming differs"
+        limits :[]char "float complex; rank2; row-major; mutable native scratch; shape swaps"
+        converters :[]char "tensorLayout tensorBackend complexBackend"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidComplexFloatAdjoint:
+        # audio\dsp\liquid_dsp\matrixcf_trans
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_e7fb3578f2bf1f43
+        operation :[]char "M012 conjugate transpose; pinned upstream naming differs"
+        limits :[]char "float complex; rank2; row-major; mutable native scratch; shape swaps"
+        converters :[]char "tensorLayout tensorBackend complexBackend"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    linmathMul4:
+        # math\linear\linmath\mat4x4_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_base_linmath
+        entry :@ C99Catalog_base_linmath\Entries\capi_7597625fb04e8871
+        operation :[]char "M004 fixed matrix product"
+        limits :[]char "float; 4x4; column-major; exact alias accepted by native temp"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    linmathTranspose4:
+        # math\linear\linmath\mat4x4_transpose
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_base_linmath
+        entry :@ C99Catalog_base_linmath\Entries\capi_8468552a2a3fa44b
+        operation :[]char "M011 fixed transpose"
+        limits :[]char "float; 4x4; column-major; source and destination disjoint"
+        converters :[]char "tensorLayout tensorBackend"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    cglmMul4:
+        # math\linear\cglm\mat4_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_extras_cglm
+        entry :@ C99Catalog_extras_cglm\Entries\capi_a4cc7e27221a3f88
+        operation :[]char "M004 fixed matrix product"
+        limits :[]char "float; 4x4; column-major; build-specific alignment and SIMD profile"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    fixedMul:
+        # math\linear\libfixmatrix\mf16_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_libfixmatrix
+        entry :@ C99Catalog_numeric_extra_libfixmatrix\Entries\capi_6cf9b89544559a6a
+        operation :[]char "M004 bounded fixed-point matrix product"
+        limits :[]char "Q16.16; rank2; mf16 padded row-major; inspect errors"
+        converters :[]char "tensorLayout tensorBackend fixedPoint"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    fixedQr:
+        # math\linear\libfixmatrix\mf16_qr_decomposition
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_libfixmatrix
+        entry :@ C99Catalog_numeric_extra_libfixmatrix\Entries\capi_430c6b6cd34a0b11
+        operation :[]char "M034 bounded full-column-rank economy QR"
+        limits :[]char "Q16.16; m>=n>0; explicit reorthogonalize; inspect BOTH Q/R errors"
+        converters :[]char "tensorLayout tensorBackend fixedPoint"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    fixedSolveQr:
+        # math\linear\libfixmatrix\mf16_solve
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_libfixmatrix
+        entry :@ C99Catalog_numeric_extra_libfixmatrix\Entries\capi_3ad3cbe1f15c479f
+        operation :[]char "Solve using existing Q,R,B; not raw A,B"
+        limits :[]char "Q16.16; QR contract; multiple RHS; output must not alias R"
+        converters :[]char "tensorLayout tensorBackend fixedPoint"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    fixedCholesky:
+        # math\linear\libfixmatrix\mf16_cholesky
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_libfixmatrix
+        entry :@ C99Catalog_numeric_extra_libfixmatrix\Entries\capi_eeddb47ff9c38534
+        operation :[]char "cholesky bounded fixed-point candidate"
+        limits :[]char "Q16.16; square; validate symmetry/SPD and diagonal; inspect errors"
+        converters :[]char "tensorLayout tensorBackend fixedPoint"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    mintMatmul2:
+        # tensor\mint\mt_matmul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_tensors_mint
+        entry :@ C99Catalog_tensors_mint\Entries\capi_0a4443a4477ca02f
+        operation :[]char "M004 rank2 dense product only"
+        limits :[]char "verified mt_float=float build; row-major; native output mt_tensor_free"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    utensilMatmul2:
+        # tensor\utensil\ut_matmul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_tensors_utensil
+        entry :@ C99Catalog_tensors_utensil\Entries\capi_e277d14a04d4b4e4
+        operation :[]char "M004 rank2 dense product"
+        limits :[]char "float; row-major; explicit CPU/device policy; ut_free ownership"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    utensilMatmul3:
+        # tensor\utensil\ut_matmul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_tensors_utensil
+        entry :@ C99Catalog_tensors_utensil\Entries\capi_e277d14a04d4b4e4
+        operation :[]char "M004 equal-batch rank3 product; no broadcasting"
+        limits :[]char "float; [B,M,K] and [B,K,N]; contiguous; int products checked; ut_free"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    cminpackQr:
+        # math\fit\cminpack\qrfac
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_cminpack
+        entry :@ C99Catalog_numeric_extra_cminpack\Entries\capi_a50d792843e5bdbb
+        operation :[]char "M034 compact Householder QR with optional column pivoting"
+        limits :[]char "catalogued double profile; column-major lda>=m; native int; 1-based ipvt"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    cminpackQform:
+        # math\fit\cminpack\qform
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_cminpack
+        entry :@ C99Catalog_numeric_extra_cminpack\Entries\capi_c2c36b97ffc4f9f5
+        operation :[]char "Form Q from MINPACK Householder representation"
+        limits :[]char "catalogued double; column-major; ldq and storage for requested full Q"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    cminpackQrSolve:
+        # math\fit\cminpack\qrsolv
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_cminpack
+        entry :@ C99Catalog_numeric_extra_cminpack\Entries\capi_1c4b0c1a60bf29d9
+        operation :[]char "Least squares with diagonal regularizer using R,P,Qtb"
+        limits :[]char "catalogued double; n>0; not general A,B solve; modifies lower R"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    cminpackEuclideanNorm:
+        # math\fit\cminpack\enorm
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_numeric_extra_cminpack
+        entry :@ C99Catalog_numeric_extra_cminpack\Entries\capi_a3b86c2a6774e584
+        operation :[]char "M016 vector Euclidean norm; not matrix spectral norm"
+        limits :[]char "catalogued double; contiguous vector; native int count"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "UPSTREAM_REVIEWED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidSparseFloatMul:
+        # audio\dsp\liquid_dsp\smatrixf_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_5beb434ac33243f9
+        operation :[]char "M004 sparse float matrix product candidate"
+        limits :[]char "opaque native handles; ushort coordinate range; fresh output; no CSR cast"
+        converters :[]char "sparseMatrixBackend numericNarrow resource"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidSparseFloatMatvec:
+        # audio\dsp\liquid_dsp\smatrixf_vmul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_4e5f89fc45fc3e7f
+        operation :[]char "M004 sparse float matrix-vector product candidate"
+        limits :[]char "opaque matrix; dense contiguous float vectors; disjoint output"
+        converters :[]char "sparseMatrixBackend tensorLayout tensorBackend resource"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    klibSymmetricEigen:
+        # seq\klib\ke_eigen_sd
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_base_klib
+        entry :@ C99Catalog_base_klib\Entries\capi_dfbe229775c63c57
+        operation :[]char "eig real symmetric candidate; not general complex eig"
+        limits :[]char "double; square n>0; row-major scratch; eps with 1+eps>1; positive iteration limit; unchecked internal malloc blocks managed-failure guarantee; sort outputs explicitly"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    liquidComplexFloatGramColumns:
+        # audio\dsp\liquid_dsp\matrixcf_transpose_mul
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_acoustic_liquid_dsp
+        entry :@ C99Catalog_acoustic_liquid_dsp\Entries\capi_72fb0d8a790e98cd
+        operation :[]char "M004/M012/M031 explicit A^H A; complex float; not bilinear A^T A"
+        limits :[]char "rank 2 m-by-n; n-by-n output disjoint from input; checked unsigned dimensions; conjugation in float only; empty shapes before native call"
+        converters :[]char "tensorLayout tensorBackend complexBackend numericNarrow"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    klibSymmetricTridiagonal:
+        # seq\klib\ke_core_strq
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_base_klib
+        entry :@ C99Catalog_base_klib\Entries\capi_151dd692a6911762
+        operation :[]char "M051 real symmetric A=Q T Q^T; ordinary managed factor result"
+        limits :[]char "double n>0; checked int n*n; destructive row-major scratch; n-element diagonal and subdiagonal scratch with terminal zero; void return requires finite/residual validation"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#
+    klibTridiagonalEigen:
+        # seq\klib\ke_core_sstq
+        call :@MatrixNativeCallAPI
+        catalog :@ @C99Catalog_base_klib
+        entry :@ C99Catalog_base_klib\Entries\capi_bb652c4c124466ac
+        operation :[]char "M041/M043 symmetric eigenvalues from prepared tridiagonal factors; cal_ev explicitly 0 or 1"
+        limits :[]char "double n>0; owned diagonal/subdiagonal and n*n Q scratch even when cal_ev=0; explicit eps and iteration limit; inspect convergence; stable sort values and paired vectors before publication"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        status :[]char "LIMITED_BRIDGE_UNBOUND"
+        runtime :[]char "NOT_RUN"
+#

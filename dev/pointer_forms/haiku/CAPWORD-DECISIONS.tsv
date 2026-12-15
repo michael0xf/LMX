@@ -1,0 +1,101 @@
+path	word	decision	flagged_uses	basis	declaration_line	first_flagged_line	comment_line
+selfbuild/tests/dyn/callable_place_fields.lm2	Callables	type	2	formal type (a formal holds no value); declared in the file	3	69	
+selfbuild/tests/dyn/code_write_words.lm2	S1	type	1	type before a value; declared in the file	36	79	69
+selfbuild/tests/dyn/held_structure_places.lm2	Node	type	2	type before a value; declared in the file	30	35	
+selfbuild/tests/dyn/held_structure_places.lm2	LinkCode	type	1	type-only declaration (no value follows); declared in the file	33	45	
+selfbuild/tests/dyn/immutable_reached_write.lm2	OnlyWrites	type	1	type-only declaration (no value follows); declared in the file	129	158	
+selfbuild/tests/dyn/immutable_reached_write.lm2	WritesC	type	1	type-only declaration (no value follows); declared in the file	135	159	
+selfbuild/tests/dyn/immutable_reached_write.lm2	WritesSlot	type	1	type-only declaration (no value follows); declared in the file	149	160	
+selfbuild/tests/dyn/immutable_reached_write.lm2	Data	type	3	formal type (a formal holds no value); declared in the file	117	176	
+selfbuild/tests/dyn/immutable_reached_write.lm2	SlotData	type	1	formal type (a formal holds no value); declared in the file	141	200	
+selfbuild/tests/dyn/map_chain.lm2	I	type	1	formal type (a formal holds no value); declared in the file	7	98	
+selfbuild/tests/dyn/map_chain.lm2	Far	type	2	type before a value; declared in the file	19	114	
+selfbuild/tests/dyn/map_chain.lm2	Near	type	1	type before a value; declared in the file	24	115	4
+selfbuild/tests/dyn/place_map.lm2	Near	type	2	formal type (a formal holds no value); declared in the file	28	152	
+selfbuild/tests/dyn/place_map.lm2	First	type	2	formal type (a formal holds no value); declared in the file	37	171	
+selfbuild/tests/dyn/source_occurrences.lm2	M	type	1	formal type (a formal holds no value); declared in the file	48	96	
+selfbuild/tests/dyn/source_occurrences.lm2	N	type	2	formal type (a formal holds no value); declared in the file	99	102	3
+selfbuild/tests/dyn/source_occurrences.lm2	Empty	type	6	type before a value; declared in the file	58	117	
+selfbuild/tests/dyn/source_occurrences.lm2	HeldTwo	type	1	type before a value; declared in the file	126	135	
+selfbuild/tests/dyn/source_occurrences.lm2	ReqNested	type	1	formal type (a formal holds no value); declared in the file	148	153	
+selfbuild/tests/dyn/source_occurrences.lm2	Note1	type	1	type before a value; declared in the file	35	318	
+selfbuild/tests/dyn/source_occurrences.lm2	Note2	type	1	type before a value; declared in the file	38	322	
+selfbuild/tests/dyn/source_occurrences.lm2	Branch	type	2	type before a value; declared in the file	42	326	
+selfbuild/tests/dyn/split_selected_code.lm2	First	type	1	type-only declaration (no value follows); declared in the file	2	17	
+selfbuild/tests/dyn/split_selected_code.lm2	Second	type	1	type-only declaration (no value follows); declared in the file	7	23	
+selfbuild/tests/dyn/struct_call_selected.lm2	First	type	1	type-only declaration (no value follows); declared in the file	10	20	
+selfbuild/tests/dyn/struct_call_selected.lm2	Second	type	1	type-only declaration (no value follows); declared in the file	13	28	
+selfbuild/tests/dyn/structure_path_write.lm2	BoxFormal	type	1	formal type (a formal holds no value); declared in the file	21	60	
+selfbuild/tests/dyn/structure_path_write.lm2	Second	type	1	type before a value; declared in the file	34	69	
+selfbuild/tests/dyn/structure_path_write.lm2	Empty	type	1	formal type (a formal holds no value); declared in the file	46	99	
+selfbuild/tests/dyn/structure_slot_write.lm2	Inner2	type	2	type-only declaration (no value follows); declared in the file	35	41	
+selfbuild/tests/dyn/structure_slot_write.lm2	AltRead	type	3	formal type (a formal holds no value); declared in the file	92	117	
+selfbuild/tests/dyn/structure_slot_write.lm2	FullRead	type	4	formal type (a formal holds no value); declared in the file	136	148	
+selfbuild/tests/dyn/structure_slot_write.lm2	TwoRead	type	1	formal type (a formal holds no value); declared in the file	198	207	
+selfbuild/tests/dyn/structure_slot_write.lm2	NullBox	type	1	formal type (a formal holds no value); declared in the file	216	221	
+selfbuild/tests/dyn/structure_slot_write.lm2	RefBox	type	2	type before a value; declared in the file	278	283	
+selfbuild/tests/dyn/structure_slot_write.lm2	RefHolder	type	4	formal type (a formal holds no value); declared in the file	282	298	
+selfbuild/tests/dyn/unary_data_selection.lm2	NoData	type	2	type-only declaration (no value follows); declared in the file	5	34	
+selfbuild/tests/dyn/unary_data_selection.lm2	FreeOnly	type	1	type-only declaration (no value follows); declared in the file	8	51	
+selfbuild/tests/dyn/written_form.lm2	Formed	type	2	formal type (a formal holds no value); declared in the file	103	112	
+selfbuild/tests/dyn/written_form.lm2	Has	type	1	formal type (a formal holds no value); declared in the file	193	196	
+selfbuild/tests/dyn/written_form.lm2	OccNothing	type	1	type before a value; declared in the file	327	330	
+selfbuild/tests/dyn/written_form.lm2	OccModel	type	1	formal type (a formal holds no value); declared in the file	314	338	
+selfbuild/tests/dyn/written_form.lm2	OccRead	type	1	type before a value; declared in the file	318	343	
+selfbuild/tests/dyn/written_path_form.lm2	Read	type	1	type before a value; declared in the file	6	19	
+selfbuild/tests/graph/bind_place_chain_reference_pass.lm3	Mark	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/construction_shape_path_group.lm3	Empty	type	1	formal type (a formal holds no value); declared in the file	6	10	
+selfbuild/tests/graph/declared_model_interface.lm3	FactModel	type	1	type before a value; declared in the file	6	6	
+selfbuild/tests/graph/declared_model_missing.lm3	FactModel	type	1	type before a value; declared in the file	2	4	
+selfbuild/tests/graph/declarg_a03c_absent_computed_alone.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a03c_absent_computed_then_positional.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a03c_then_named_own_position.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a03m_absent_literal_alone.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a03m_absent_literal_then_positional.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a03n_literal_and_computed_forms_same_kind.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	12	13	
+selfbuild/tests/graph/declarg_a03r_reference_declaration_absent_name.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a05c_outer_named_computed.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a05m_outer_named_literal.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a07c_form_after_off_position.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a08c_reversed_with_form.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_no_position_left.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	12	13	
+selfbuild/tests/graph/declarg_outer_name_literal_length.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	14	15	
+selfbuild/tests/graph/declarg_outer_name_same_inner.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	13	14	
+selfbuild/tests/graph/declarg_same_name_by_position.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	13	14	
+selfbuild/tests/graph/declarg_same_name_then_positional.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	13	14	
+selfbuild/tests/graph/declsel_both_readings.lm2	Any	type	2	formal type (a formal holds no value); declared in the file	12	13	5
+selfbuild/tests/graph/declsel_c02.lm3	C	type	1	type-only declaration (no value follows); declared in the file	12	12	
+selfbuild/tests/graph/declsel_c03.lm3	C	type	1	type-only declaration (no value follows); declared in the file	9	9	
+selfbuild/tests/graph/declsel_g04.lm3	M	type	1	formal type (a formal holds no value); declared in the file	11	13	3
+selfbuild/tests/graph/declsel_t02.lm3	M	type	1	formal type (a formal holds no value); declared in the file	12	14	
+selfbuild/tests/graph/declsel_t04.lm3	M	type	1	formal type (a formal holds no value); declared in the file	12	14	
+selfbuild/tests/graph/declsel_t05.lm3	M1	type	1	formal type (a formal holds no value); declared in the file	12	14	
+selfbuild/tests/graph/declsel_t06.lm3	M1	type	1	formal type (a formal holds no value); declared in the file	9	11	
+selfbuild/tests/graph/declsel_t08.lm3	M	type	1	formal type (a formal holds no value); declared in the file	12	14	
+selfbuild/tests/graph/declsel_t09.lm3	M	type	1	formal type (a formal holds no value); declared in the file	12	14	
+selfbuild/tests/graph/declsel_t10.lm3	M	type	1	formal type (a formal holds no value); declared in the file	9	11	
+selfbuild/tests/graph/deferred_numeric_type_refused.lm3	Target	type	1	type-only declaration (no value follows); declared in the file	19	22	4
+selfbuild/tests/graph/deferred_reference_places.lm3	Missing	value	1	declared nowhere in the visible tree and not in the file: a value (Opus (4))		43	
+selfbuild/tests/graph/deferred_reference_places.lm3	Target	type	1	type-only declaration (no value follows); declared in the file	39	48	
+selfbuild/tests/graph/deferred_reference_read_refused.lm3	Missing	value	1	declared nowhere in the visible tree and not in the file: a value (Opus (4))		10	
+selfbuild/tests/graph/frame_computed_description.lm3	Observed	type	1	type-only declaration (no value follows); declared in the file	11	22	
+selfbuild/tests/graph/nested_expressions.lm3	Flat	type	1	formal type (a formal holds no value); declared in the file	27	38	2
+selfbuild/tests/graph/physical_reference_int_refused.lm3	Missing	value	1	declared nowhere in the visible tree and not in the file: a value (Opus (4))		21	
+selfbuild/tests/graph/place_reference_launch.lm3	Add	type	1	type-only declaration (no value follows); declared in the file	7	12	
+selfbuild/tests/graph/received_structure_values.lm3	Missing	value	1	declared nowhere in the visible tree and not in the file: a value (Opus (4))		22	
+selfbuild/tests/graph/receiving_group_roles.lm2	Any	type	2	formal type (a formal holds no value); declared in the file	20	21	26
+selfbuild/tests/graph/receiving_group_roles.lm2	Fielded	type	1	formal type (a formal holds no value); declared in the file	28	29	25
+selfbuild/tests/lib/lib_m.lm2	Node	type	1	type before a value; declared in the file	6	13	2
+selfbuild/tests/lib/lib_owner.lm2	Leaf	type	1	type before a value; declared in the file	39	48	13
+selfbuild/tests/lib/lib_owner.lm2	LibC	type	1	type before a value; declared in the file	35	83	9
+selfbuild/tests/lib/lib_owner.lm2	LibM	type	4	type before a value; declared in the file	68	90	
+selfbuild/tests/lib/lib_owner.lm2	LibA	type	2	type before a value; declared in the file	27	125	
+selfbuild/tests/lib/lib_owner.lm2	LibB	type	1	type before a value; declared in the file	31	127	
+selfbuild/tests/dyn/callable_place_fields.lm2	Other2	type	1	type-only declaration (no value follows); declared in the file as a structure (Other2: at line 106, end: Other2 at line 109): a type, the word after the name Hv (Opus (c), 1 Dec)	106	125	
+selfbuild/tests/dyn/callable_place_fields.lm2	Other3	type	1	type-only declaration (no value follows); declared in the file as a structure (Other3: at line 128, end: Other3 at line 131): a type, the word after the name Hv (Opus (c), 1 Dec)	128	147	
+selfbuild/tests/dyn/callable_place_fields.lm2	OverVar	type	1	type-only declaration (no value follows); declared in the file as a structure (OverVar: at line 177, end: OverVar at line 180): a type, the word after the name Hv (Opus (c), 1 Dec)	177	198	
+selfbuild/tests/dyn/callable_place_fields.lm2	NoData	type	1	type-only declaration (no value follows); declared in the file as a structure (NoData: at line 181, end: NoData at line 183): a type, the word after the name Hv (Opus (c), 1 Dec)	181	202	
+selfbuild/tests/dyn/callable_place_fields.lm2	Occurs	type	1	type-only declaration (no value follows); declared in the file as a structure (Occurs: at line 150, end: Occurs at line 156): a type, the word after the name Ho (Opus (c), 1 Dec)	150	218	
+selfbuild/tests/dyn/callable_place_signature.lm2	Places	type	1	type-only declaration (no value follows); declared in the file as a structure (Places: at line 43, end: Places at line 47): a type, the word after the name Hq (Opus (c), 1 Dec)	43	213	
+selfbuild/tests/dyn/place_struct_root_input.lm2	OverVar	type	1	type-only declaration (no value follows); declared in the file as a structure (OverVar: at line 4; its body holds int: i 5 and node\var_seen := i, with no end line before Places4 at line 7): a type, the word after the name Hv (Opus (c), 1 Dec)	4	16	
+selfbuild/tests/dyn/place_write_form.lm2	HiddenBox	type	1	type-only declaration (no value follows); declared in the file as a structure (HiddenBox: at line 104, end: HiddenBox at line 109): a type, the word after the name Hb (Opus (c), 1 Dec)	104	111	

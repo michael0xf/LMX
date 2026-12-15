@@ -1,0 +1,2 @@
+address :@char image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+hasAddress :int (address != 0)

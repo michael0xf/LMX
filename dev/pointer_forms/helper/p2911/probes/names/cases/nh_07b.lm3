@@ -1,0 +1,12 @@
+# nh_07b — check 7, sys\priority selects the bare operation key (projects/graph-input.md :30) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/LMX_semantics.ru.md #expression-priority :966-968 (sys\priority("+") selects the bare
+# operation; the string 60 2B 60 requests a separate name by the ordinary resolution).
+# Expected by the norm: sys\priority("+") answers the addition's priority (an int); the probe records the value
+# or the refusal if the receiver is not available on this route.
+Observed:
+    int: seen 0
+Case:
+    int: seen 0
+    run:
+        data\seen := sys\priority("+")

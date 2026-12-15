@@ -1,0 +1,23 @@
+Integer:
+    value :int 0
+
+Extra:
+    more :int 2
+
+Check:
+    return: int
+    run:
+        b :@ (immutable: (merge(@Integer, (value :int 7))))
+        if: b\value != 7
+            return: 81
+        c :@ (merge(b, @Extra))
+        c\value := 8
+        if: c\value * 10 + c\more != 82 || b\value != 7
+            return: 82
+        d :@ (immutable: (merge(@Integer, (value :int 9))))
+        if: d\value != 9
+            return: 83
+        e :@ (const: immutable: (merge(@Integer, (value :int 4))))
+        if: e\value != 4
+            return: 84
+        return: 7

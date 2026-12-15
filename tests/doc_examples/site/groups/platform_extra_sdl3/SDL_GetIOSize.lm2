@@ -1,0 +1,6 @@
+HasHeader:
+    stream :@io\sdl\SDL_IOStream
+    return: int
+    run:
+        bytes :io\sdl\Sint64 io\sdl\GetIOSize(stream)
+        return: bytes >= 12

@@ -1,0 +1,6 @@
+# a4: the short name in the sequential CODE of R0 before any SumContext is written: an ordinary refusal.
+int: a 0
+a := SumContext\sum(first := 2; second := 3)
+@: D (return: int; const: SumContext(int: first 0; int: second 0; return: int; sum(return: first + second)))
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

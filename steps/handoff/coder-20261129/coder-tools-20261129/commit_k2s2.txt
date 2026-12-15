@@ -1,0 +1,36 @@
+[coder] Let a structural call take written actuals by the norm (K2, S2)
+
+C(args) of an ordinary Structure C goes through one entry, lmx_graph_eval_structural:
+C runs over parent(C); the written actuals bind to the inputs of that data before any
+value is read (lmx_graph_bind_inputs: a positional actual takes the input of its
+position among the inputs, a named one the input of its outer name); the readings W
+(lmx_graph_pair_structural) and E (lmx_graph_pair_structural_opened) are weighed as the
+selection weighs them -- exactly one admitted pair is the call, more than one is 3,
+none after a pair reached admission is 4, none by form is 5; a consumed value with no
+described result is refused before any effect; each actual is evaluated once, in written
+order, in the scope of the caller; the launch runs under the same execution roots.
+
+- A reference input, a universal reference place of kinds 6 and 9, receives a Structure;
+  the branch is shared with the path of a callable.
+- A Structure declared inside fn or sub keeps the former reading for a record with
+  actuals too (lmx_graph_eval_launch_given).
+- The native emitter emits lmx_graph_eval_structural for a statement with actuals on an
+  ordinary Structure (export 92): no data is substituted in the image any more.
+- 16 rows struct_actual_* (the example of the book 12 / x 5; two inputs 128; an input
+  after a neighbouring Structure and after return; the opened reading; a reference in
+  five kinds; a suppressed initializer; two occurrences and an alias; refusals 5 and 4)
+  and 7 former rows pass in interp, native and forced; the expectations were written
+  before the runs.
+- Checks: kernel self-tests -- the same four graph_call_frames lines; the full list of
+  235 rows -- 52 failures, line by line equal to S1; the graph fixture set of 665 rows --
+  655 equal, 10 changed: nine red rows turned green (five declarg rows, declsel_b02,
+  declsel_g01..g03 -- the common admission of reference places without a written
+  requirement; steps 21.8 (a) and 21.9 (a) are not closed by it), computed_body_ordinary
+  answers 5 instead of 4 (a changed historical row); the repeat of the set on the final
+  candidate is line by line equal. Manifest of 1866 files. Docs check 306.
+
+Open, reported to Sol: a caller place written by its bare name from the body of an
+ordinary Structure is refused with 3 (a separate defect, localized after this commit);
+the requirement of a typed head Model@: p is a separate slice of step 21.8.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

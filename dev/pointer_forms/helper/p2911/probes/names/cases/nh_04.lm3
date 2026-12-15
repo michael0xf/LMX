@@ -1,0 +1,23 @@
+# nh_04 — acceptance check 4, external names (projects/graph-input.md #names-acceptance :27) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/reference/field-name-keys.md :20, :27 of projects/graph-input.md (fields with bytes
+# 61 2B 62 and 60 61 2B 62 60 in one owner are different places; a name with a space, a name with one literal
+# backquote byte, a name with the path separator; the search by their text selects the whole field).
+# Expected by the norm: `a+b` (5 written bytes), `a b`, `a``b` (inner pair kept) and `a\b` are four distinct
+# writable declarations; the 3-byte name 61 2B 62 is reachable only through the string-key creation
+# (docs/spec/LMX_semantics.ru.md #field-name-keys :328) — no written identifier carries it.
+# Today (section F): the frontend refuses every one of these as a binding name (lower.lm2:595); the string-key
+# creation mechanism is absent -> the written part records the refusal, the 3-byte part is not executable.
+Observed:
+    int: seen 0
+Case:
+    int: seen 0
+    run:
+        data\seen := 42
+    end: run
+end: Case
+M:
+    int: `a+b` 7
+    int: `a b` 8
+    int: `a``b` 9
+    int: `a\b` 10

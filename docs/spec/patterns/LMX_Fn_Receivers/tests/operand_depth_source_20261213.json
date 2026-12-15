@@ -1,0 +1,1424 @@
+{
+  "status": "PASS",
+  "kind": "limited_source_and_metadata_checks",
+  "checks": 273,
+  "failed": [],
+  "production_parser": "NOT_RUN",
+  "translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN",
+  "dependent_result_provider": "PD01_REQUIRED_NOT_IMPLEMENTED",
+  "source_sha256": {
+    "src/adapter_frames.lmx": "8bf1719e754a383913465b5a337453be4fe24697025e9f03171e21b4af98eb6b",
+    "src/array_expression_ops.lmx": "a37fe62090012484641eccdeb790a0dfbbcf963bd31dc53b5c239f001522ccba",
+    "src/collections.lmx": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
+    "src/containers.lmx": "066258a9fadec7df892264c1e396778027ed9246f0c564bd7b98d641c3288d61",
+    "src/coreComparisonExamples.lmx": "a8e35409a265429b0b2732bce8235ec7d8101785251a6f5d24bac348bf834a13",
+    "src/coreComparisonGroups.lmx": "5e2e6068a3364efabee4648aafbf4973d4b13aa5b4b1de96e1dd97bd4a462c1c",
+    "src/coreGenericOperations.lmx": "3024f838a7bed1d456a4e922bb4d02a14c5f4b394868f48700acc52252ab874c",
+    "src/corePerlExamples.lmx": "8d431e6e9557e1351b5d007206e46f3835d4d6fc930894a3453a78cecbe42b2f",
+    "src/coreStandardFunctional.lmx": "1964f478cf2931ab8d8f86f0c4f24039948d8d236c9f90764f10bcd8ba906787",
+    "src/coreStandardLisp.lmx": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
+    "src/coreStandardNumeric.lmx": "4632197a3a77bb40189a9b75df35618478a69284ea59ba2b1520a9da848bad7d",
+    "src/coreStandardObjects.lmx": "71de8d73ed72abdd21406e079e89ed66a5dac428455981b38912b57070f1e225",
+    "src/coreStandardText.lmx": "5017fa88137cad04ef5fb023fb06cb93a96a819cfe440a6f05ba872702121c65",
+    "src/failures.lmx": "d72418dac5c8ec5d6bfd30713ce538323d0c0b6e1e9d5bd75bc5db7aed5baee3",
+    "src/fill.lmx": "7c5961e9575a4c96f24e3717baf487e85c9c61b5ce4b44f35c6ec4057118fbdf",
+    "src/fn_operand.lmx": "9830220cee39d97fd53c83423319ed7827231aaacb0efafe1692d428558203d4",
+    "src/generic_combinators.lmx": "f32dc0ebc58f4aee1afad497865027460ca9189f545e00546c48163bad1eeb82",
+    "src/generic_functions.lmx": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
+    "src/generic_runtime.lmx": "e73fd11201af514445c3ba5e6be0354529724f0234bac9195b1a023a988cf98a",
+    "src/generic_wrappers.lmx": "8232df0b6c3f41cd56bb475a1a082aaf9b33be9232d5ae06b0c35b00d03faaac",
+    "src/kernel_contracts.lmx": "85ce5e7705f59fb14cbcb33b4de50601fbe784d806ccbcd2929e8fdc52055679",
+    "src/last.lmx": "56ee18681b7864ee55fe2f3d235c024311c7b8d36209eb6dbdff4288bd094d82",
+    "src/lowerBound.lmx": "de381aa682538fb80057d5fee4cd8cd1adb9fd8fc72deddb5c848e2b2193eeb4",
+    "src/monadic_forms.lmx": "c8b586c31c28af64c72f798431bc9dca88ef93d6216d8b749438396adcef5f72",
+    "src/operation_forms.lmx": "fbb7bd8cae93f80d5fee9e968649e380471807f4f3d23e40ae4bcb748f010b75",
+    "src/public.lmx": "ab42a7c320da1104ae3867615080198bcdd848579a94fc9685258edf57def2c8",
+    "src/public_families.lmx": "53b184c7f492f7619026f12b0bdae91b42c740b576ba1e7d8770963e8d2ff2a7",
+    "src/public_operands.lmx": "5e791bd0e673244aee5db1e428f3c1e3f86bd48d7bceb77b38364395ffccdd1c",
+    "src/reflection.lmx": "29944f851916311ad5f29913487e5fa09b301838828ec3433f353f828756b8dc",
+    "src/reflection_bridges.lmx": "e01796fb185b3ab88718f73579a8e63748c13bc3c582baaec838cbcbbe64d199",
+    "src/regex/combinators.lmx": "3992eabe84a7377bddfbb41ef50884a4317f091c680b3260a7ded0ad2972cb09",
+    "src/regex/operands.lmx": "f433ec0daead37c6957ee1952ac98357e4baf0addd91d87c17c56e6d49de3afb",
+    "src/regex/operations.lmx": "66f0979f6cc8fdf4d27b3ad7b0ce16a32bbd1ba83a9baf2b8c0aa78c64d03261",
+    "src/regex/primitives.lmx": "55f2694051dcb78bab4e927de747aa2e7e6e299793b73d1ecc3dab7a5ac4b41a",
+    "src/regex/source.lmx": "66b982cc6b1ea5ca891587877ef28e2273473902c7329e6e74f075b6c992eae3",
+    "src/regex/support.lmx": "4eefd1594dd1790f5f45c9ab829f8f05e1b5a713865d05a850b074e2ab3d36bb",
+    "src/regex/text.lmx": "c55ff37709c1504e2be398f60dc6f2f1dca225ab6a8c1ec3f89f4153bd00524f",
+    "src/regex/values.lmx": "ce487e43abf2ff00b1ec635aade8b757dd0b6293ca99b014ce390d3c0a4481a3",
+    "src/sequence_profiles.lmx": "c2a10476f81a5ada0e18d564d97da9fe657595c66ac6412c24e02c10f6605f5c",
+    "src/sequences.lmx": "7829aacb6eeb0e8401b240887d3b114e838f9181a91106fc31c1c659e6bbc3b7",
+    "src/sequences_core.lmx": "d195b20da493248782b173a6fcc4b1eb8603efad3909e85bfa8d3f3db430e0ed",
+    "src/sequences_mutation.lmx": "13f58fa9446fa9d887e3d07e5c6134ba778cebfb2f45936e992cbd062d9e2239",
+    "src/sequences_selection.lmx": "50e79f2cdf5cac0a30ffce5bbaad93c39574ed51ffa2571634bc5322a4a5eeae",
+    "src/structures.lmx": "850d943a04017393c660bd40517d698e6b2c6cb29166141743612060d469a31e"
+  },
+  "metadata_sha256": "cc52bd5f2e42c9debc1088504f45c4dbbc6592557042ac7a530e2c8f422bdf9c",
+  "results": [
+    {
+      "name": "FxPreparedOperands input order",
+      "passed": true,
+      "evidence": "src/generic_functions.lmx"
+    },
+    {
+      "name": "FxBetween input order",
+      "passed": true,
+      "evidence": "src/coreComparisonExamples.lmx"
+    },
+    {
+      "name": "RxThenOperand input order",
+      "passed": true,
+      "evidence": "src/regex/operands.lmx"
+    },
+    {
+      "name": "RxRepeatOperands input order",
+      "passed": true,
+      "evidence": "src/regex/operands.lmx"
+    },
+    {
+      "name": "bind tail separates typed left and right",
+      "passed": true,
+      "evidence": "src/monadic_forms.lmx"
+    },
+    {
+      "name": "the two forms of type share an implementation",
+      "passed": true,
+      "evidence": "src/operation_forms.lmx"
+    },
+    {
+      "name": "pattern combinations reuse the ordinary algorithms",
+      "passed": true,
+      "evidence": "src/regex/operands.lmx"
+    },
+    {
+      "name": "bind delegates to the normal methods",
+      "passed": true,
+      "evidence": "src/monadic_forms.lmx"
+    },
+    {
+      "name": "builder separates sides and places optional depth last",
+      "passed": true,
+      "evidence": "src/coreStandardLisp.lmx"
+    },
+    {
+      "name": "source result remains exact",
+      "passed": true,
+      "evidence": "FxWrap projects the selected public R/void, engine @ is internal transport"
+    },
+    {
+      "name": "dependent result policy is explicit",
+      "passed": true,
+      "evidence": "PD01 integration contract; this check does not implement the provider"
+    },
+    {
+      "name": "type first, then declared sides, then depth",
+      "passed": true,
+      "evidence": "Right/depth indexes 1/2 or left/right/depth indexes 1/2/3"
+    },
+    {
+      "name": "right is one occurrence, consumed by arity",
+      "passed": true,
+      "evidence": "Only the selected adapter consumes a group for a multi-input source"
+    },
+    {
+      "name": "ordinary source never receives depth",
+      "passed": true,
+      "evidence": "Only logical args reach the original callable"
+    },
+    {
+      "name": "explicit depth including zero shares Array executor",
+      "passed": true,
+      "evidence": "One lifting body, no per-dot aliases"
+    },
+    {
+      "name": "FxRecordOperands left side only",
+      "passed": true,
+      "evidence": "The common type precedes the only operand"
+    },
+    {
+      "name": "RxOptionalOperand left side only",
+      "passed": true,
+      "evidence": "The common type precedes the only operand"
+    },
+    {
+      "name": "empty TYPE right group is diagnosed",
+      "passed": true,
+      "evidence": "src/fn_operand.lmx"
+    },
+    {
+      "name": "FxRecordOperands no invented depth exception",
+      "passed": true,
+      "evidence": "src/generic_functions.lmx"
+    },
+    {
+      "name": "FxSignatureOperand no invented depth exception",
+      "passed": true,
+      "evidence": "src/fn_operand.lmx"
+    },
+    {
+      "name": "FxToOperand no invented depth exception",
+      "passed": true,
+      "evidence": "src/fn_operand.lmx"
+    },
+    {
+      "name": "FxValueType no invented depth exception",
+      "passed": true,
+      "evidence": "src/operation_forms.lmx"
+    },
+    {
+      "name": "FxMaybeBindOperand no invented depth exception",
+      "passed": true,
+      "evidence": "src/monadic_forms.lmx"
+    },
+    {
+      "name": "FxResultBindOperand no invented depth exception",
+      "passed": true,
+      "evidence": "src/monadic_forms.lmx"
+    },
+    {
+      "name": "RxThenOperand no invented depth exception",
+      "passed": true,
+      "evidence": "src/regex/operands.lmx"
+    },
+    {
+      "name": "RxRepeatOperands no invented depth exception",
+      "passed": true,
+      "evidence": "src/regex/operands.lmx"
+    },
+    {
+      "name": "FxBetween no invented depth exception",
+      "passed": true,
+      "evidence": "src/coreComparisonExamples.lmx"
+    },
+    {
+      "name": "PipeLibrary no invented depth exception",
+      "passed": true,
+      "evidence": "src/coreComparisonGroups.lmx"
+    },
+    {
+      "name": "FindLibrary no invented depth exception",
+      "passed": true,
+      "evidence": "src/coreComparisonGroups.lmx"
+    },
+    {
+      "name": "SpecificationLibrary no invented depth exception",
+      "passed": true,
+      "evidence": "src/coreComparisonGroups.lmx"
+    },
+    {
+      "name": "MoneyLibrary no invented depth exception",
+      "passed": true,
+      "evidence": "src/coreComparisonGroups.lmx"
+    },
+    {
+      "name": "RetryLibrary no invented depth exception",
+      "passed": true,
+      "evidence": "src/coreComparisonGroups.lmx"
+    },
+    {
+      "name": "catalogue uses the same type method and no fictitious right input",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "metadata input order and priority separator",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "one template with a singular right and fresh omission",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "explicit depth uses round modifier syntax",
+      "passed": true,
+      "evidence": "The .( sequence starts an operator/function modifier; Array/type brackets are unchanged"
+    },
+    {
+      "name": "metadata uses explicit outer depth and maximum zero",
+      "passed": true,
+      "evidence": "Positive d counts leading axes, zero is maximum; selected base does not implicitly remap"
+    },
+    {
+      "name": "Structure participates and reference indexing stays ordinary",
+      "passed": true,
+      "evidence": "lmx-link, its target pointer and direct typed array payloads retain distinct roles"
+    },
+    {
+      "name": "optional depth tested before demand",
+      "passed": true,
+      "evidence": "Missing modifier is not unconditional zero or dynamic autofill"
+    },
+    {
+      "name": "zero depth has no whole-call bypass",
+      "passed": true,
+      "evidence": "Explicit zero selects scalar cells"
+    },
+    {
+      "name": "stop precedes the next term evaluation",
+      "passed": true,
+      "evidence": "A stopped reduction must not invoke later kernels"
+    },
+    {
+      "name": "minimal fuse has no implicit streaming store",
+      "passed": true,
+      "evidence": "External assignment follows the fresh final result"
+    },
+    {
+      "name": "types/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "names/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "signature/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "->/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "curry/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "apply/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "partial/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "uncurry/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "flip/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "compose/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "identity/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "map/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "filter/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "foldl/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "zip/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "zipWith/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "scanl/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "bind/Maybe policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "bind/Result policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "bind/Array policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "traverse/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "memoize/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "fix/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "select/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "omit/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "rename/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "reorder/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "project/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "defaults/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "diff/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "patch/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "bindFields/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "derive/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "transpose/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "groupBy/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "lazy/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "force/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "once/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "repeat/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "runUntil/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "retryCall/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "bracket/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "recover/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "adapter/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "permute/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "overload/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "predicate/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "guard/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trace/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "contract/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "composeData/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "record/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "some/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "none/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "ok/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "err/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "list/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "done/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "more/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trampoline/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "range/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "range/profile policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "slice/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "reverse/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "concat/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "compress/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "any/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "all/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "index/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "count/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "replaceRange/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "splice/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "append/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "insert/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "deleteAt/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "literal/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "oneOf/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "noneOf/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "within/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "satisfy/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "boundaryOf/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "sameAs/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "then/Pattern policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "choice/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "repeated/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "atomic/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "capture/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "ahead/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "notAhead/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "behind/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "notBehind/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "utf8Text/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "byteText/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "matchAt/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "wholeMatch/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "find/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "eachMatch/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "contains/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "hasPrefix/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "hasSuffix/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "matches/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "matchedSpan/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "matchedValue/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "captureSpans/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "lastCapture/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "captureValue/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "captureValues/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "replaceFirst/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "replace/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "split/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "times/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "atLeast/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "atMost/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "optional/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "findFirst/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "allOf/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "equalFields/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "retryPost/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "between/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "iterateUntilStop/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "sort/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "unique/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "take/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "drop/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "splitAt/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "takeWhile/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "dropWhile/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "span/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "partition/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "enumerate/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "windows/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "chunks/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "intersperse/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "join/Array policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "join/text policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "unzip/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "foldr/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "scanr/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "filterMap/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mapWhile/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "findMap/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mapAccumL/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mapAccumR/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "groupAdjacent/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "replicate/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "cycle/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "cycle/text policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "starmap/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "zipLongest/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "collect/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "includes/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "adjoin/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "union/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "intersection/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "difference/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "symmetricDifference/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "isSubset/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mapOption/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "filterOption/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "orElse/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "orElseGet/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "orElseOption/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "foldOption/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "flattenOption/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mapResult/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mapErr/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "orElseResult/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "foldResult/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "attempt/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "tap/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "findField/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "hasField/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "getField/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "assoc/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "pairlis/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "getProperty/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "setProperty/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "removeProperty/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "getProperties/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "asOperand/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mismatch/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "searchSequence/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "substitute/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "indexOf/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "lastIndexOf/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "compare/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trim/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trim/text policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trimStart/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trimStart/text policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trimEnd/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "trimEnd/text policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "padLeft/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "padLeft/text policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "padRight/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "padRight/text policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "translate/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "format/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "format/profile policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "parse/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "parse/profile policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "removePrefix/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "removeSuffix/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "sum/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "product/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "minimum/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "maximum/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "argMin/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "argMax/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "extrema/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "min/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "max/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "minMax/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "clamp/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "sign/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "gcd/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "lcm/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "divMod/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "type/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "arrayView/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "element/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "equals/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "pipe/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "retry/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "fill/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "lowerBound/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "last/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "mapMany/default policy",
+      "passed": true,
+      "evidence": "operation_definitions.json"
+    },
+    {
+      "name": "no fabricated system template object",
+      "passed": true,
+      "evidence": "Actual DATA fields are supplied by ordinary source composition"
+    },
+    {
+      "name": "no generated dotted operation aliases",
+      "passed": true,
+      "evidence": "Canonical public names remain base names"
+    },
+    {
+      "name": "publication contract follows outer depth and optional presence",
+      "passed": true,
+      "evidence": "The authored guide retains the source transport and selection contract"
+    }
+  ]
+}

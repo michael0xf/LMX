@@ -1,0 +1,19 @@
+observer:
+    int: last := 0, total := 0
+    return: int
+    events:
+        value :int
+        @:
+            first := @remember
+            second := @accumulate
+        remember:
+            last := value
+        accumulate:
+            total += value
+        notify:
+            first(value)
+            second(value)
+    demo:
+        events\notify(3)
+        events\notify(8)
+        return: total

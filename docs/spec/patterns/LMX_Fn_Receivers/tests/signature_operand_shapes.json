@@ -1,0 +1,70 @@
+{
+  "revision": "2026-12-13",
+  "scope": "pending signature extraction and one-right-argument expectations",
+  "runtime_executed": false,
+  "operand": "::",
+  "architecture": {
+    "grouper": "Select one occurrence on each supplied side without execution; preserve groups and original context.",
+    "application_adapter": "The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.",
+    "consumer": "The selected operation consumes value/place/unevaluated source and may inspect one whole group under its own contract.",
+    "lmx": "Any obtained nonoperator lmx expands at the current position, including computed results; resume first inserted element, with no replay. Anonymous groups are not lmx.",
+    "target": "Choose same-named structures explicitly by index; never choose a target by alternative actual readings.",
+    "runtime_status": "NOT_RUN"
+  },
+  "cases": [
+    {
+      "source": "Name :: (int: a; int: b; return: int)",
+      "right_actual_count": 1,
+      "input_types": [
+        "int",
+        "int"
+      ],
+      "result_type": "int"
+    },
+    {
+      "source": "Name :: (int: x source(); Extra: 1 2; return: int)",
+      "right_actual_count": 1,
+      "input_types": [
+        "int"
+      ],
+      "result_type": "int",
+      "initializer_executions": 0,
+      "ignored": "ordinary Extra structure definition"
+    },
+    {
+      "source": "Name :: int -> (double int)",
+      "right_actual_count": 1,
+      "input_types": [
+        "int",
+        "double"
+      ],
+      "result_type": "int"
+    },
+    {
+      "source": "Name :: int -> (int -> int)",
+      "right_actual_count": 1,
+      "input_types": [
+        "int"
+      ],
+      "result_type": "one callable TYPE int -> int"
+    },
+    {
+      "source": "Name :: int double",
+      "expected": "no implicit multi-right signature; explicit grouping required"
+    },
+    {
+      "source": "Built :: @Description",
+      "right_actual_count": 1,
+      "expected": "consume explicit description pointer under DATA contract without initializer execution"
+    }
+  ],
+  "requirements": [
+    "Extract frame-variable types, not arbitrary structural child definitions",
+    "Names and initializers do not affect signature identity",
+    "int:x f() retains int input without running f",
+    "No duplicate same-level variables",
+    "TYPE consumer reads explicit group; complete nested callable type remains one TYPE",
+    "Public -> preserves input types first and result type last",
+    "No special mode field or local RHS executor for ::"
+  ]
+}

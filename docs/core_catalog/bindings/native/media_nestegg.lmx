@@ -1,0 +1,575 @@
+C99Native_media_nestegg:
+    component :[]char "media:nestegg"
+    Types:
+        lmx_media_nestegg_uint32_t_const_c9f8aa697f:
+            source :[]char "uint32_t const * *"
+            role :[]char "parameter"
+        lmx_media_nestegg_unsigned_char_const_8f1b2a25b8:
+            source :[]char "unsigned char const *"
+            role :[]char "parameter"
+        lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb:
+            source :[]char "unsigned char const * *"
+            role :[]char "parameter"
+        lmx_media_nestegg_unsigned_char_d965891725:
+            source :[]char "unsigned char * *"
+            role :[]char "parameter"
+        lmx_media_nestegg_unsigned_int_c3e88591f6:
+            source :[]char "unsigned int *"
+            role :[]char "parameter"
+    Entries:
+        capi_bf627c39be5dfc64:
+            symbol :[]char "nestegg_destroy"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "void nestegg_destroy ( nestegg * context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 233
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_bf4e76c6c116bd73:
+            symbol :[]char "nestegg_duration"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_duration ( nestegg * context , uint64_t * duration )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 240
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_143237ad0fb250a4:
+            symbol :[]char "nestegg_free_packet"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "void nestegg_free_packet ( nestegg_packet * packet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 423
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_9d7e3bfa6b458193:
+            symbol :[]char "nestegg_get_cue_point"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64_t max_offset , int64_t * start_pos , int64_t * end_pos , uint64_t * tstamp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 268
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_17acc50677033048:
+            symbol :[]char "nestegg_has_cues"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_has_cues ( nestegg * context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 552
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_e5ab1d9446f52ebb:
+            symbol :[]char "nestegg_init"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , int64_t max_offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 229
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_b8c46b23489e6e1d:
+            symbol :[]char "nestegg_offset_seek"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_offset_seek ( nestegg * context , uint64_t offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 279
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_9def6d9d2205e8dc:
+            symbol :[]char "nestegg_packet_additional_data"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id , unsigned char * * data , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 482
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_char_d965891725"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_4c74fcf8cb812ce7:
+            symbol :[]char "nestegg_packet_count"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 459
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_int_c3e88591f6"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_737b85f7fb38af76:
+            symbol :[]char "nestegg_packet_data"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned char * * data , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 469
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_char_d965891725"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_d49d119ea0ff5c8e:
+            symbol :[]char "nestegg_packet_discard_padding"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard_padding )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 490
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_78230c810cfe533b:
+            symbol :[]char "nestegg_packet_duration"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 452
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_fb7e74564808676f:
+            symbol :[]char "nestegg_packet_encryption"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_encryption ( nestegg_packet * packet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 504
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_2a6d5f4302b3a832:
+            symbol :[]char "nestegg_packet_end_offset"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 546
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_f1fc0486dabc6791:
+            symbol :[]char "nestegg_packet_has_keyframe"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_has_keyframe ( nestegg_packet * packet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 431
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_c4695af0858ffc8b:
+            symbol :[]char "nestegg_packet_iv"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 515
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_8d69ba33acb9ce16:
+            symbol :[]char "nestegg_packet_offsets"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partition_offsets , uint8_t * num_offsets )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 526
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_uint32_t_const_c9f8aa697f"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_423ff4390deb92b0:
+            symbol :[]char "nestegg_packet_reference_block"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * reference_block )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 535
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_e53b4d7e411647eb:
+            symbol :[]char "nestegg_packet_track"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 438
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_int_c3e88591f6"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_7340c45ae49c9152:
+            symbol :[]char "nestegg_packet_tstamp"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 445
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_84009f994768b882:
+            symbol :[]char "nestegg_read_last_packet"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_packet * * packet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 409
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_18b563ab2e1eae7f:
+            symbol :[]char "nestegg_read_packet"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 401
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_e6da36f56a9a2c5a:
+            symbol :[]char "nestegg_read_reset"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_read_reset ( nestegg * context )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 390
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_2aefd2c70e0dc63b:
+            symbol :[]char "nestegg_read_total_frames_count"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 419
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_66f52b7e9b1664f1:
+            symbol :[]char "nestegg_sniff_mkv"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 566
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_char_const_8f1b2a25b8"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_10edd758cdb5fa82:
+            symbol :[]char "nestegg_sniff_webm"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 559
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_char_const_8f1b2a25b8"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_0d9c77ab854a72e4:
+            symbol :[]char "nestegg_track_audio_params"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_audio_params ( nestegg * context , unsigned int track , nestegg_audio_params * params )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 351
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_0026c79e2638eb9e:
+            symbol :[]char "nestegg_track_codec_data"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned int item , unsigned char * * data , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 333
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_char_d965891725"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_671b2b4e6b37e393:
+            symbol :[]char "nestegg_track_codec_data_count"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , unsigned int * count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 320
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_int_c3e88591f6"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_78dc994acee1cd41:
+            symbol :[]char "nestegg_track_codec_id"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_codec_id ( nestegg * context , unsigned int track )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 310
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_539a23147bacaa97:
+            symbol :[]char "nestegg_track_content_enc_key_id"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , unsigned char const * * content_enc_key_id , size_t * content_enc_key_id_length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 372
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_733291c55bf38748:
+            symbol :[]char "nestegg_track_count"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_count ( nestegg * context , unsigned int * tracks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 256
+            Aliases:
+                item0 :[]char "lmx_media_nestegg_unsigned_int_c3e88591f6"
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_7822adac378c2a23:
+            symbol :[]char "nestegg_track_default_duration"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_default_duration ( nestegg * context , unsigned int track , uint64_t * duration )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 383
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_2841089fd82ca616:
+            symbol :[]char "nestegg_track_encoding"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_encoding ( nestegg * context , unsigned int track )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 361
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_3e7869317e00aff3:
+            symbol :[]char "nestegg_track_seek"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstamp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 289
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_8c60cd4a03dcbfe9:
+            symbol :[]char "nestegg_track_type"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_type ( nestegg * context , unsigned int track )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 298
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_086d87a73a2b1579:
+            symbol :[]char "nestegg_track_video_params"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_track_video_params ( nestegg * context , unsigned int track , nestegg_video_params * params )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 342
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"
+        capi_e8192bcbe59db5ff:
+            symbol :[]char "nestegg_tstamp_scale"
+            header :[]char "nestegg/nestegg.h"
+            signature :[]char "int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 249
+            Conditions:
+                item0 :[]char "if !defined(NESTEGG_671cac2a_365d_ed69_d7a3_4491d3538d79)"
+            Targets:
+                item0 :[]char "LMX::nestegg"

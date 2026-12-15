@@ -1,0 +1,16 @@
+# Both groups of the fn header are one input data (the author 2026-11-15): x is declared there twice -- the formal
+# and `int: x 100` -- and the call refuses 3; the root computed declarations stay their records in the graph.
+# Migration (K4, coder 4 Dec 2026): a repeated declaration of one variable on one level is refused at construction (plan 29.11 step 1, accepted on r1a); the answer is 2.
+fn: declaration (int: x) int (int: x 100)
+    int: x 2
+    return: x
+end: declaration
+fn: bare (int: x) int (int: x 100)
+    x := 2
+    return: x
+end: bare
+int: caller 7
+int: declared_result declaration(caller)
+int: declared_data declaration\data\x
+int: bare_result bare(caller)
+int: bare_data bare\data\x

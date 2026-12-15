@@ -1,0 +1,347 @@
+l2src/graph_trans_dry.c: In function 'lm_own_arena_add_lazy_edge':
+l2src/graph_trans_dry.c:409:75: warning: unused parameter 'l2_p21_1_source' [-Wunused-parameter]
+  409 | int lm_own_arena_add_lazy_edge(LmOwnArena * l2_p21_0_target, LmOwnArena * l2_p21_1_source, const void * l2_p21_2_source_ptr, size_t l2_p21_3_size, const void ** l2_p21_4_patch_slot)
+      |                                                              ~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_document_owners_belong_to_actor':
+l2src/graph_trans_dry.c:2631:64: warning: unused parameter 'l2_p1_0_document' [-Wunused-parameter]
+ 2631 | int lm_p0_document_owners_belong_to_actor(const LmP0Document * l2_p1_0_document)
+      |                                           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_scan_layout_prefix':
+l2src/graph_trans_dry.c:4375:9: warning: variable 'l2_t9' set but not used [-Wunused-but-set-variable]
+ 4375 |     int l2_t9;
+      |         ^~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_layout_scan_start':
+l2src/graph_trans_dry.c:5428:43: warning: unused parameter 'l2_p80_0_source' [-Wunused-parameter]
+ 5428 | void lm_p0_layout_scan_start(const char * l2_p80_0_source, size_t l2_p80_1_byte_count, LmP0LayoutScan * l2_p80_2_scan, size_t l2_p80_3_start, int l2_p80_4_has_prefix, size_t l2_p80_5_prefix_indent, size_t l2_p80_6_prefix_dots)
+      |                              ~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:5428:67: warning: unused parameter 'l2_p80_1_byte_count' [-Wunused-parameter]
+ 5428 | void lm_p0_layout_scan_start(const char * l2_p80_0_source, size_t l2_p80_1_byte_count, LmP0LayoutScan * l2_p80_2_scan, size_t l2_p80_3_start, int l2_p80_4_has_prefix, size_t l2_p80_5_prefix_indent, size_t l2_p80_6_prefix_dots)
+      |                                                            ~~~~~~~^~~~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_find_layout_line_end_from':
+l2src/graph_trans_dry.c:6300:9: warning: variable 'l2_t11' set but not used [-Wunused-but-set-variable]
+ 6300 |     int l2_t11;
+      |         ^~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_append_compact_atom_pieces':
+l2src/graph_trans_dry.c:9334:12: warning: variable 'l2_t37' set but not used [-Wunused-but-set-variable]
+ 9334 |     size_t l2_t37;
+      |            ^~~~~~
+l2src/graph_trans_dry.c:9426:12: warning: variable 'l2_t83' set but not used [-Wunused-but-set-variable]
+ 9426 |     size_t l2_t83;
+      |            ^~~~~~
+l2src/graph_trans_dry.c:9473:12: warning: variable 'l2_t113' set but not used [-Wunused-but-set-variable]
+ 9473 |     size_t l2_t113;
+      |            ^~~~~~~
+l2src/graph_trans_dry.c:9242:12: warning: unused variable 'l2_q224_inner_index' [-Wunused-variable]
+ 9242 |     size_t l2_q224_inner_index = 0;
+      |            ^~~~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_parse_fields_until_with_layout':
+l2src/graph_trans_dry.c:13398:12: warning: variable 'l2_t354' set but not used [-Wunused-but-set-variable]
+13398 |     size_t l2_t354;
+      |            ^~~~~~~
+l2src/graph_trans_dry.c:13921:12: warning: variable 'l2_t639' set but not used [-Wunused-but-set-variable]
+13921 |     size_t l2_t639;
+      |            ^~~~~~~
+l2src/graph_trans_dry.c:14140:12: warning: variable 'l2_t772' set but not used [-Wunused-but-set-variable]
+14140 |     size_t l2_t772;
+      |            ^~~~~~~
+l2src/graph_trans_dry.c:15033:12: warning: variable 'l2_t1257' set but not used [-Wunused-but-set-variable]
+15033 |     size_t l2_t1257;
+      |            ^~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_probe_mark':
+l2src/graph_trans_dry.c:22360:12: warning: variable 'l2_t18' set but not used [-Wunused-but-set-variable]
+22360 |     size_t l2_t18;
+      |            ^~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_parse_end':
+l2src/graph_trans_dry.c:22458:9: warning: variable 'l2_t10' set but not used [-Wunused-but-set-variable]
+22458 |     int l2_t10;
+      |         ^~~~~~
+l2src/graph_trans_dry.c: In function 'lm_p0_lower_types_structure':
+l2src/graph_trans_dry.c:23893:17: warning: variable 'l2_q729_last_live' set but not used [-Wunused-but-set-variable]
+23893 |     LmP0Field * l2_q729_last_live = 0;
+      |                 ^~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_rt_put_at':
+l2src/graph_trans_dry.c:30612:9: warning: variable 'l2_t6' set but not used [-Wunused-but-set-variable]
+30612 |     int l2_t6;
+      |         ^~~~~
+l2src/graph_trans_dry.c: In function 'lm_rt_record':
+l2src/graph_trans_dry.c:31139:9: warning: variable 'l2_t104' set but not used [-Wunused-but-set-variable]
+31139 |     int l2_t104;
+      |         ^~~~~~~
+l2src/graph_trans_dry.c:31169:9: warning: variable 'l2_t125' set but not used [-Wunused-but-set-variable]
+31169 |     int l2_t125;
+      |         ^~~~~~~
+l2src/graph_trans_dry.c:31163:9: warning: variable 'l2_t120' set but not used [-Wunused-but-set-variable]
+31163 |     int l2_t120;
+      |         ^~~~~~~
+l2src/graph_trans_dry.c:31157:9: warning: variable 'l2_t115' set but not used [-Wunused-but-set-variable]
+31157 |     int l2_t115;
+      |         ^~~~~~~
+l2src/graph_trans_dry.c:31177:9: warning: variable 'l2_t130' set but not used [-Wunused-but-set-variable]
+31177 |     int l2_t130;
+      |         ^~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_graph_emit_value':
+l2src/graph_trans_dry.c:32558:71: warning: unused parameter 'l2_p5_2_source' [-Wunused-parameter]
+32558 | int lm_graph_emit_value(LmxGraph * l2_p5_0_g, FILE * l2_p5_1_f, Lmx * l2_p5_2_source, void * l2_p5_3_value, char * l2_p5_4_holder, size_t l2_p5_5_k, LmxCopyMap * l2_p5_6_map, size_t * l2_p5_7_next)
+      |                                                                 ~~~~~~^~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_graph_emit_operand':
+l2src/graph_trans_dry.c:33394:12: warning: variable 'l2_q73_slot' set but not used [-Wunused-but-set-variable]
+33394 |     size_t l2_q73_slot = 0;
+      |            ^~~~~~~~~~~
+l2src/graph_trans_dry.c:33391:11: warning: variable 'l2_q70_args' set but not used [-Wunused-but-set-variable]
+33391 |     Lmx * l2_q70_args = 0;
+      |           ^~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_graph_emit_number':
+l2src/graph_trans_dry.c:34059:9: warning: variable 'l2_q97_finish' set but not used [-Wunused-but-set-variable]
+34059 |     int l2_q97_finish = 0;
+      |         ^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:34053:12: warning: variable 'l2_q91_slot' set but not used [-Wunused-but-set-variable]
+34053 |     size_t l2_q91_slot = 0;
+      |            ^~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_graph_emit_block':
+l2src/graph_trans_dry.c:38029:9: warning: variable 'l2_q291_finish' set but not used [-Wunused-but-set-variable]
+38029 |     int l2_q291_finish = 0;
+      |         ^~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:38010:12: warning: variable 'l2_q272_name' set but not used [-Wunused-but-set-variable]
+38010 |     char * l2_q272_name = 0;
+      |            ^~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'lm_graph_p0_same_reading':
+l2src/graph_trans_dry.c:42801:162: warning: unused parameter 'l2_p102_4_probe' [-Wunused-parameter]
+42801 | int lm_graph_p0_same_reading(LmP0Document * l2_p102_0_whole, int l2_p102_1_whole_status, LmP0Document * l2_p102_2_doc, int l2_p102_3_status, LmP0BoundaryProbe * l2_p102_4_probe, LmP0BoundaryProbe * l2_p102_5_probe_parts, int l2_p102_6_compare_rows)
+      |                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'l2_program_qualified_at':
+l2src/graph_trans_dry.c:46554:38: warning: unused parameter 'index' [-Wunused-parameter]
+46554 | Lmx * l2_program_qualified_at(size_t index)
+      |                               ~~~~~~~^~~~~
+l2src/graph_trans_dry.c: In function 'l2_m0':
+l2src/graph_trans_dry.c:46594:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+46594 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/graph_trans_dry.c:46593:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+46593 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/graph_trans_dry.c:46592:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+46592 |     void ** l2_xp = 0;
+      |             ^~~~~
+l2src/graph_trans_dry.c:46573:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+46573 |     Lmx * l2_program_unit = node;
+      |           ^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:46563:29: warning: unused parameter 'self' [-Wunused-parameter]
+46563 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                       ~~~~~~^~~~
+l2src/graph_trans_dry.c:46563:89: warning: unused parameter 'l2_input_refs' [-Wunused-parameter]
+46563 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                 ~~~~~~~~^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:46563:119: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+46563 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:46563:151: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+46563 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'l2_m1':
+l2src/graph_trans_dry.c:47931:11: warning: unused variable 'l2_path175_model0' [-Wunused-variable]
+47931 |     Lmx * l2_path175_model0 = lmx_walk_slot_model(l2_program_arena, self, 4U);
+      |           ^~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:47930:11: warning: unused variable 'l2_path175_host0' [-Wunused-variable]
+47930 |     Lmx * l2_path175_host0 = l2_pst;
+      |           ^~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:47693:12: warning: variable 'l2_t136' set but not used [-Wunused-but-set-variable]
+47693 |     char * l2_t136 = 0;
+      |            ^~~~~~~
+l2src/graph_trans_dry.c:47515:11: warning: unused variable 'l2_path105_model0' [-Wunused-variable]
+47515 |     Lmx * l2_path105_model0 = lmx_walk_slot_model(l2_program_arena, self, 4U);
+      |           ^~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:47514:11: warning: unused variable 'l2_path105_host0' [-Wunused-variable]
+47514 |     Lmx * l2_path105_host0 = l2_pst;
+      |           ^~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:48346:12: warning: unused variable 'l2_t246' [-Wunused-variable]
+48346 |     size_t l2_t246 = l2_q3_n;
+      |            ^~~~~~~
+l2src/graph_trans_dry.c:47279:13: warning: variable 'l2_t73' set but not used [-Wunused-but-set-variable]
+47279 |     char ** l2_t73 = 0;
+      |             ^~~~~~
+l2src/graph_trans_dry.c:46813:11: warning: unused variable 'l2_t2' [-Wunused-variable]
+46813 |     Lmx * l2_t2 = (((Lmx *)(& (l2_cv2)) -> ref));
+      |           ^~~~~
+l2src/graph_trans_dry.c:46796:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+46796 |     void ** l2_xp = 0;
+      |             ^~~~~
+l2src/graph_trans_dry.c:46691:11: warning: unused variable 'l2_h3' [-Wunused-variable]
+46691 |     Lmx * l2_h3 = l2_gp70;
+      |           ^~~~~
+l2src/graph_trans_dry.c:46690:11: warning: unused variable 'l2_h2' [-Wunused-variable]
+46690 |     Lmx * l2_h2 = l2_gp74;
+      |           ^~~~~
+l2src/graph_trans_dry.c:46689:11: warning: unused variable 'l2_h1' [-Wunused-variable]
+46689 |     Lmx * l2_h1 = l2_gp76;
+      |           ^~~~~
+l2src/graph_trans_dry.c:46688:11: warning: unused variable 'l2_h0' [-Wunused-variable]
+46688 |     Lmx * l2_h0 = l2_gp72;
+      |           ^~~~~
+l2src/graph_trans_dry.c:46633:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+46633 |     Lmx * l2_program_unit = self;
+      |           ^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:46627:11: warning: unused variable 'l2_mqleaves' [-Wunused-variable]
+46627 |     Lmx * l2_mqleaves[1];
+      |           ^~~~~~~~~~~
+l2src/graph_trans_dry.c:46626:9: warning: unused variable 'l2_mqopaque' [-Wunused-variable]
+46626 |     int l2_mqopaque[7];
+      |         ^~~~~~~~~~~
+l2src/graph_trans_dry.c:46625:16: warning: unused variable 'l2_mqpending' [-Wunused-variable]
+46625 |     LmxCopyMap l2_mqpending;
+      |                ^~~~~~~~~~~~
+l2src/graph_trans_dry.c:46624:11: warning: unused variable 'l2_mqcopy' [-Wunused-variable]
+46624 |     Lmx * l2_mqcopy = 0;
+      |           ^~~~~~~~~
+l2src/graph_trans_dry.c:46623:11: warning: unused variable 'l2_mqhold' [-Wunused-variable]
+46623 |     Lmx * l2_mqhold = 0;
+      |           ^~~~~~~~~
+l2src/graph_trans_dry.c:46622:11: warning: unused variable 'l2_mqprofile' [-Wunused-variable]
+46622 |     Lmx * l2_mqprofile = 0;
+      |           ^~~~~~~~~~~~
+l2src/graph_trans_dry.c:46621:11: warning: unused variable 'l2_margs' [-Wunused-variable]
+46621 |     Lmx * l2_margs = 0;
+      |           ^~~~~~~~
+l2src/graph_trans_dry.c:46620:13: warning: unused variable 'l2_mxp' [-Wunused-variable]
+46620 |     void ** l2_mxp = 0;
+      |             ^~~~~~
+l2src/graph_trans_dry.c:46619:11: warning: unused variable 'l2_mbody' [-Wunused-variable]
+46619 |     Lmx * l2_mbody = 0;
+      |           ^~~~~~~~
+l2src/graph_trans_dry.c:46618:11: warning: unused variable 'l2_mresult' [-Wunused-variable]
+46618 |     Lmx * l2_mresult = 0;
+      |           ^~~~~~~~~~
+l2src/graph_trans_dry.c:46617:9: warning: unused variable 'l2_mstatus' [-Wunused-variable]
+46617 |     int l2_mstatus = 0;
+      |         ^~~~~~~~~~
+l2src/graph_trans_dry.c:46616:11: warning: unused variable 'l2_mprofiles' [-Wunused-variable]
+46616 |     Lmx * l2_mprofiles[0];
+      |           ^~~~~~~~~~~~
+l2src/graph_trans_dry.c:46615:11: warning: unused variable 'l2_mops' [-Wunused-variable]
+46615 |     Lmx * l2_mops[0];
+      |           ^~~~~~~
+l2src/graph_trans_dry.c:46608:17: warning: unused parameter 'node' [-Wunused-parameter]
+46608 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |           ~~~~~~^~~~
+l2src/graph_trans_dry.c:46608:89: warning: unused parameter 'l2_input_refs' [-Wunused-parameter]
+46608 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                 ~~~~~~~~^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:46608:119: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+46608 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:46608:151: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+46608 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'l2_m0_tr':
+l2src/graph_trans_dry.c:48516:15: warning: comparison of unsigned expression in '< 0' is always false [-Wtype-limits]
+48516 |     if (nargs < 0U || nargs > 0U || out == 0) {
+      |               ^
+l2src/graph_trans_dry.c:48513:63: warning: unused parameter 'dest' [-Wunused-parameter]
+48513 | int l2_m0_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                        ~~~~~~~^~~~
+l2src/graph_trans_dry.c: In function 'l2_m1_tr':
+l2src/graph_trans_dry.c:48547:15: warning: comparison of unsigned expression in '< 0' is always false [-Wtype-limits]
+48547 |     if (nargs < 0U || nargs > 0U || out == 0) {
+      |               ^
+l2src/graph_trans_dry.c:48544:63: warning: unused parameter 'dest' [-Wunused-parameter]
+48544 | int l2_m1_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                        ~~~~~~~^~~~
+l2src/graph_trans_dry.c: In function 'l2_msend0':
+l2src/graph_trans_dry.c:48584:22: warning: unused parameter 'owner' [-Wunused-parameter]
+48584 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |               ~~~~~~~^~~~~
+l2src/graph_trans_dry.c:48584:64: warning: unused parameter 'dest' [-Wunused-parameter]
+48584 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                         ~~~~~~~^~~~
+l2src/graph_trans_dry.c:48584:78: warning: unused parameter 'out' [-Wunused-parameter]
+48584 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                      ~~~~~~~~^~~
+l2src/graph_trans_dry.c:48584:116: warning: unused parameter 'lmx_call_code' [-Wunused-parameter]
+48584 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                              ~~~~~~^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:48584:146: warning: unused parameter 'lmx_input_values' [-Wunused-parameter]
+48584 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                   ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:48584:179: warning: unused parameter 'lmx_result_context' [-Wunused-parameter]
+48584 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'l2_u4A9D144A0C2D4B73_frames0':
+l2src/graph_trans_dry.c:48657:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+48657 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/graph_trans_dry.c:48656:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+48656 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/graph_trans_dry.c:48655:11: warning: unused variable 'l2_fkid' [-Wunused-variable]
+48655 |     Lmx * l2_fkid = 0;
+      |           ^~~~~~~
+l2src/graph_trans_dry.c:48654:13: warning: unused variable 'l2_entry_slot' [-Wunused-variable]
+48654 |     void ** l2_entry_slot = 0;
+      |             ^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:48653:11: warning: unused variable 'l2_entry_leaf' [-Wunused-variable]
+48653 |     Lmx * l2_entry_leaf = 0;
+      |           ^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:48651:69: warning: unused parameter 'l2_entry_unit' [-Wunused-parameter]
+48651 | int l2_u4A9D144A0C2D4B73_frames0(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc0)
+      |                                                               ~~~~~~^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:48651:91: warning: unused parameter 'l2_nsp' [-Wunused-parameter]
+48651 | int l2_u4A9D144A0C2D4B73_frames0(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc0)
+      |                                                                                    ~~~~~~~^~~~~~
+l2src/graph_trans_dry.c: In function 'l2_u4A9D144A0C2D4B73_frames1':
+l2src/graph_trans_dry.c:48676:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+48676 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/graph_trans_dry.c:48675:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+48675 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/graph_trans_dry.c:48674:11: warning: unused variable 'l2_fkid' [-Wunused-variable]
+48674 |     Lmx * l2_fkid = 0;
+      |           ^~~~~~~
+l2src/graph_trans_dry.c:48672:11: warning: unused variable 'l2_entry_leaf' [-Wunused-variable]
+48672 |     Lmx * l2_entry_leaf = 0;
+      |           ^~~~~~~~~~~~~
+l2src/graph_trans_dry.c:48670:69: warning: unused parameter 'l2_entry_unit' [-Wunused-parameter]
+48670 | int l2_u4A9D144A0C2D4B73_frames1(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc1, Lmx * l2_sc2, Lmx * l2_sc3, Lmx * l2_sc4, Lmx * l2_sc5)
+      |                                                               ~~~~~~^~~~~~~~~~~~~
+l2src/graph_trans_dry.c: In function 'l2_program_build':
+l2src/graph_trans_dry.c:50775:11: warning: variable 'l2_b3' set but not used [-Wunused-but-set-variable]
+50775 |     Lmx * l2_b3 = 0;
+      |           ^~~~~
+l2src/graph_trans_dry.c:50774:11: warning: variable 'l2_b2' set but not used [-Wunused-but-set-variable]
+50774 |     Lmx * l2_b2 = 0;
+      |           ^~~~~
+l2src/graph_trans_dry.c:50773:11: warning: variable 'l2_b1' set but not used [-Wunused-but-set-variable]
+50773 |     Lmx * l2_b1 = 0;
+      |           ^~~~~
+l2src/graph_trans_dry.c:50772:11: warning: variable 'l2_b0' set but not used [-Wunused-but-set-variable]
+50772 |     Lmx * l2_b0 = 0;
+      |           ^~~~~
+l2src/graph_trans_dry.c:50771:9: warning: unused variable 'l2_qual_status' [-Wunused-variable]
+50771 |     int l2_qual_status = 0;
+      |         ^~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:50770:19: warning: unused variable 'l2_ulong_probe' [-Wunused-variable]
+50770 |     unsigned long l2_ulong_probe = 0U;
+      |                   ^~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:50769:12: warning: unused variable 'l2_profile_char' [-Wunused-variable]
+50769 |     char * l2_profile_char = 0;
+      |            ^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:50768:16: warning: unused variable 'l2_profile_array' [-Wunused-variable]
+50768 |     LmxArray * l2_profile_array = 0;
+      |                ^~~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:50767:12: warning: unused variable 'l2_profile_refs' [-Wunused-variable]
+50767 |     void * l2_profile_refs = 0;
+      |            ^~~~~~~~~~~~~~~
+l2src/graph_trans_dry.c:50763:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+50763 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/graph_trans_dry.c:50762:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+50762 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/graph_trans_dry.c:50761:11: warning: unused variable 'l2_fkid' [-Wunused-variable]
+50761 |     Lmx * l2_fkid = 0;
+      |           ^~~~~~~
+l2src/graph_trans_dry.c:50760:11: warning: unused variable 'l2_ebr' [-Wunused-variable]
+50760 |     Lmx * l2_ebr = 0;
+      |           ^~~~~~
+l2src/graph_trans_dry.c:50755:59: warning: unused parameter 'settings' [-Wunused-parameter]
+50755 | int l2_program_build(LmxArena * arena, Lmx * graph, Lmx * settings)
+      |                                                     ~~~~~~^~~~~~~~

@@ -1,0 +1,17 @@
+@: Observed (
+    int: seen 0
+)
+@: fails_case (
+    int: count 0
+    fails:
+        finally:
+            count := count + 10
+        end: finally
+        count := 2
+        count := 1 / 0
+    end: fails
+)
+finally:
+    Observed\seen := fails_case\count
+end: finally
+fails_case\fails()

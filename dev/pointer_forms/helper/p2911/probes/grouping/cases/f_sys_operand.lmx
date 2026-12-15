@@ -1,0 +1,5 @@
+# f_sys_operand: `sys\operand` -- the layer the comment at lmx_graph.lm2:6470 names; is there any code behind it?
+Case:
+    int: seen 0
+    run:
+        data\seen := sys\operand(myOp)

@@ -1,0 +1,2 @@
+observed :uint32_t number\fixed\libfixmath\uint32_log2(inVal)
+matches :int (observed = expected)

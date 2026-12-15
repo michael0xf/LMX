@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool net\cute_net\cn_server_is_client_connected(server client_index)
+if: flag
+    matches += 1

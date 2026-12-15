@@ -1,0 +1,3 @@
+fn: probe (@: x) int
+    [][]int: a
+    return: 42

@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glViewportSwizzleNV(index swizzlex swizzley swizzlez swizzlew)
+    calls += 1

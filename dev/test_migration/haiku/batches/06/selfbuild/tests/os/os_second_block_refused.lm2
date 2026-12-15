@@ -1,0 +1,35 @@
+# A program with two os blocks: the program reads one os block (several blocks are OPEN).
+os:
+    win:
+        @: os_one_case (
+            return: int
+            os_one:
+                return: 1
+            end: os_one
+        )
+    default:
+        @: os_one_case (
+            return: int
+            os_one:
+                return: 1
+            end: os_one
+        )
+end: os
+os:
+    win:
+        @: os_two_case (
+            return: int
+            os_two:
+                return: 2
+            end: os_two
+        )
+    default:
+        @: os_two_case (
+            return: int
+            os_two:
+                return: 2
+            end: os_two
+        )
+end: os
+send: exit(exit_code: os_one_case\os_one(); stdout: ""; stderr: "")
+return

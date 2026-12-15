@@ -1,0 +1,16 @@
+# L2 spec #fn-signature, the call through the constrained reference: 5.
+SumSignature :: (int: a; int: b; return: int)
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+Main:
+    @SumSignature: sumPtr SumContext\sum
+    Observed\seen := sumPtr(a := 2; b := 3)

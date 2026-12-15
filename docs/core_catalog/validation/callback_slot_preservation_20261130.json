@@ -1,0 +1,1451 @@
+{
+  "status": "CALLBACK_PLAN_PRESERVATION_PASS",
+  "changed_parameters": 73,
+  "components": 17,
+  "component_counts": [
+    {
+      "component": "acoustic:jansson",
+      "changed_parameters": 5,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "base:klib",
+      "changed_parameters": 1,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "base:mbedtls",
+      "changed_parameters": 1,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "base:sqlite3",
+      "changed_parameters": 1,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "bundles_extra:gb",
+      "changed_parameters": 2,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "databases:mongo_c_driver",
+      "changed_parameters": 2,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "documents:tomlc99",
+      "changed_parameters": 1,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "geospatial:rtree",
+      "changed_parameters": 1,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "knowledge_extra:pcre2",
+      "changed_parameters": 6,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "network_extra:cares",
+      "changed_parameters": 2,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "network_extra:libevent",
+      "changed_parameters": 9,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "nnabla_c_runtime:nnabla_c_runtime",
+      "changed_parameters": 2,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "platform_extra:apr",
+      "changed_parameters": 1,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "platform_extra:sdl3",
+      "changed_parameters": 10,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "scientific_formats:hdf5",
+      "changed_parameters": 9,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "scientific_formats:libxml2",
+      "changed_parameters": 18,
+      "source_abi_other_fields": "PRESERVED"
+    },
+    {
+      "component": "text_paths:utf8",
+      "changed_parameters": 2,
+      "source_abi_other_fields": "PRESERVED"
+    }
+  ],
+  "baseline": "LMX_runtime_adapter_audit_2026-11-30_full.patch",
+  "all_other_plan_fields": "BYTE_VALUE_IDENTICAL",
+  "unrelated_abi_evidence": "PRESERVED",
+  "lmx_runtime": "NOT_RUN",
+  "baseline_sha256": "072fce44c69cb67d74cfc512330822047cb422b3db921ab72f256591c05a17e6",
+  "source_headers_sha256": {
+    "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h": "899dc9038f70430e7c5fc6d76cfc85bd0bd7dab04e600ef8be882e097838c627",
+    "third_party/lmx_c99_compact/vendor/klib/kthread.h": "a77fba1b476313f0932c9a1c65d6590c1579ab9b13058c810423dadc8f8226c7",
+    "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h": "e6e1edc99d90698acf751d5d837c9b59898d7277deb993bcbf7473172b7a3523",
+    "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+    "third_party/lmx_c99_compact/vendor/gb/gb.h": "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c",
+    "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-log-private.h": "10fb495217666a65cf493ec81ce7439af8d5bfc3d0b2bfde016f2925e09adb79",
+    "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-log.h": "bad5491c5e2f1cfabc7b049b371b6e9b83a67770a10e7c3b2958e1d0988e17ab",
+    "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-structured-log-private.h": "d4da072dd130ca69b19517fa9bab75506c207c448d420ff735f7c5bb1b09ffbf",
+    "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-structured-log.h": "c273292d2613b60026d2f2441dee96a278941e48763d2416c7fcf2d4ce944e66",
+    "third_party/lmx_c99_compact/vendor/tomlc99/toml.h": "54743ee323a09a99f53e409de0e14890db0bd5afcd5ac7f0b867e6e238eb594a",
+    "third_party/lmx_c99_compact/vendor/rtree/rtree.h": "7e4cf4e35f8417cec157b9cefb1a613076f4622b6e8d37a1d1ecad3086b1babc",
+    "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in": "ed8e124d5da46dffcac87e260e3462fc59ed76beefb621f6a11667b1b237a812",
+    "third_party/lmx_c99_compact/vendor/cares/include/ares.h": "25a857a3ee9c683b6d1243df37704602cbc3a049808aa1d61a84594472433544",
+    "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h": "8f2094670cc294b29b947339741ed65787118359fae4aeb00ad38108836f64e6",
+    "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h": "a93b3346f3f653236a45799c2f67dabe0f5fe71612130d3e512efe53bfc2e2e6",
+    "third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h": "8eae9570fe42f81d8821b827c79b450fa41b8f6490c59187854ba6ef074c8be7",
+    "third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h": "477d073a8d7f0fdf202dd820fea62d0f9cf4be44decbca58f32e82e9d4a7e24c",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h": "a81e6a014471d1b0a1808d30bce6ebe03e409a6a6c87d5e3ae2712c12eef0b20",
+    "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h": "57644c8606c865c23a4b7edd7f029b6c9023458a220a06384e24bf9f1a7af3eb",
+    "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h": "df509bcdb9fb84ad82ebfbd3d77eb8176e0c34ed5dc54044f8e20e97e72214f7",
+    "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h": "15f28418f4fe636b41f78541bd73217c32ec0e11a2ef0f39c2ba8033fc3702cf",
+    "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h": "e0d5fca5b28872c2bb67daed0d4c3ad38d349a5a790b85193f02b917f941ce35",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h": "70168ab449008078850d94c56d239650fbab2a9f99bb26249ee3732b276878f0",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h": "e6dfe9a918971e991f43d2c8bcea941b30bbcf086ba1cb01f3ce27d958630a7f",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h": "13860060aa698e76b0ca8c18578b9d2575bcdae618f737daf212dcee14132525",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Lpublic.h": "faf1421ee8fd9ea9fb9d3571a935228f180b5cc181a301c02e65247c479dc715",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Opublic.h": "69a8f522282a85fda6cd89494e3b17cc2b7ae1534c1ba863dfdb3b75ccc3335c",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h": "5a0378b221744b7cd21818412bdb60d57700248777e6dc2b947b2562a85bf06f",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h": "7638a0441f19fe1a9494e901ec13f413c4531d9623422e844c56ec45d74bc21f",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5MMpublic.h": "246e373fedc30f80e502491b131d17d2834f47f93fbab690bc6fb121c7394696",
+    "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h": "b8a8addf9376aa9bee7d3f5b6f8b58d2af4c2c284921bd418da5b27b70fe1085",
+    "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h": "7d46056b24c572f8a656637cb287fe462e880c7a1fbcd32d5ca7e618f838564c",
+    "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h": "0e4eeabaa87ede8e7deb65e25078bfd0caa1ddfe5c7c9a98a043f2b870fa10fd",
+    "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h": "11fd34156675d65c73bfa83c69c8dda3d87a56553df92a5ab713bd95ab525c16",
+    "third_party/lmx_c99_compact/vendor/utf8/utf8.h": "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+  },
+  "source_declaration_evidence": [
+    {
+      "id": "capi_50943e125e697b05",
+      "position": 0,
+      "source": {
+        "line": 409,
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 404,
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+          },
+          "c_signature": "typedef void * ( * json_malloc_t ) ( size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_50943e125e697b05",
+      "position": 1,
+      "source": {
+        "line": 409,
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 406,
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+          },
+          "c_signature": "typedef void ( * json_free_t ) ( void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_26df8d67bd5428e0",
+      "position": 0,
+      "source": {
+        "line": 413,
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 404,
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+          },
+          "c_signature": "typedef void * ( * json_malloc_t ) ( size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_26df8d67bd5428e0",
+      "position": 1,
+      "source": {
+        "line": 413,
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 405,
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+          },
+          "c_signature": "typedef void * ( * json_realloc_t ) ( void * , size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_26df8d67bd5428e0",
+      "position": 2,
+      "source": {
+        "line": 413,
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 406,
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+          },
+          "c_signature": "typedef void ( * json_free_t ) ( void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_8efff6fdce9faf4f",
+      "position": 1,
+      "source": {
+        "line": 9,
+        "path": "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 9,
+            "path": "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+          },
+          "c_signature": "void * ( * func ) ( void * , int , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_249e120be9073bff",
+      "position": 0,
+      "source": {
+        "line": 160,
+        "path": "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 160,
+            "path": "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h"
+          },
+          "c_signature": "void * ( * calloc_func ) ( size_t , size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_646450854ffc94d6",
+      "position": 3,
+      "source": {
+        "line": 7763,
+        "path": "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 7763,
+            "path": "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h"
+          },
+          "c_signature": "void ( * * pxFunc ) ( sqlite3_context * , int , sqlite3_value * * )",
+          "pointer_depth": 2
+        }
+      ]
+    },
+    {
+      "id": "capi_8ae96ca26bebe47f",
+      "position": 0,
+      "source": {
+        "line": 2369,
+        "path": "third_party/lmx_c99_compact/vendor/gb/gb.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 2369,
+            "path": "third_party/lmx_c99_compact/vendor/gb/gb.h"
+          },
+          "c_signature": "typedef unsigned long __stdcall gbXInputGetStateProc ( unsigned long dwUserIndex , XINPUT_STATE * pState )",
+          "pointer_depth": 0
+        }
+      ]
+    },
+    {
+      "id": "capi_89a1fe5c79e3efc2",
+      "position": 0,
+      "source": {
+        "line": 2372,
+        "path": "third_party/lmx_c99_compact/vendor/gb/gb.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 2372,
+            "path": "third_party/lmx_c99_compact/vendor/gb/gb.h"
+          },
+          "c_signature": "typedef unsigned long __stdcall gbXInputSetStateProc ( unsigned long dwUserIndex , XINPUT_VIBRATION * pVibration )",
+          "pointer_depth": 0
+        }
+      ]
+    },
+    {
+      "id": "capi_ea1a89931bcc7e41",
+      "position": 0,
+      "source": {
+        "line": 30,
+        "path": "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-log-private.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 64,
+            "path": "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-log.h"
+          },
+          "c_signature": "typedef void ( BSON_CALL * mongoc_log_func_t ) ( mongoc_log_level_t log_level , const char * log_domain , const char * message , void * user_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_e015e2810ce9408f",
+      "position": 1,
+      "source": {
+        "line": 431,
+        "path": "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-structured-log-private.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 51,
+            "path": "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-structured-log.h"
+          },
+          "c_signature": "typedef void ( BSON_CALL * mongoc_structured_log_func_t ) ( const mongoc_structured_log_entry_t * entry , void * user_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_6addb3a4df304d5a",
+      "position": 0,
+      "source": {
+        "line": 158,
+        "path": "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 158,
+            "path": "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+          },
+          "c_signature": "void * ( * xxmalloc ) ( size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_5fe0027fb179e342",
+      "position": 0,
+      "source": {
+        "line": 20,
+        "path": "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 20,
+            "path": "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+          },
+          "c_signature": "void * ( * malloc ) ( size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_48301d6027a1abf6",
+      "position": 0,
+      "source": {
+        "line": 1026,
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1026,
+            "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+          },
+          "c_signature": "void * ( * ) ( size_t , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_a466018561340e4a",
+      "position": 0,
+      "source": {
+        "line": 1030,
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1030,
+            "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+          },
+          "c_signature": "void * ( * ) ( size_t , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_226c8e13d8ae6367",
+      "position": 0,
+      "source": {
+        "line": 1022,
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1022,
+            "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+          },
+          "c_signature": "void * ( * ) ( size_t , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_168593367d986178",
+      "position": 1,
+      "source": {
+        "line": 1026,
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1026,
+            "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+          },
+          "c_signature": "void * ( * ) ( size_t , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_a0809e546af8625a",
+      "position": 1,
+      "source": {
+        "line": 1030,
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1030,
+            "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+          },
+          "c_signature": "void * ( * ) ( size_t , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_554cb32a7f1ecb2d",
+      "position": 1,
+      "source": {
+        "line": 1022,
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1022,
+            "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in"
+          },
+          "c_signature": "void * ( * ) ( size_t , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_fc92568cc42f1100",
+      "position": 1,
+      "source": {
+        "line": 475,
+        "path": "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 475,
+            "path": "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+          },
+          "c_signature": "void * ( * amalloc ) ( size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_fc92568cc42f1100",
+      "position": 3,
+      "source": {
+        "line": 475,
+        "path": "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 475,
+            "path": "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+          },
+          "c_signature": "void * ( * arealloc ) ( void * ptr , size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ffccff559e52d5d3",
+      "position": 1,
+      "source": {
+        "line": 342,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 135,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h"
+          },
+          "c_signature": "typedef void ( * bufferevent_data_cb ) ( struct bufferevent * bev , void * ctx )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ffccff559e52d5d3",
+      "position": 2,
+      "source": {
+        "line": 342,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 135,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h"
+          },
+          "c_signature": "typedef void ( * bufferevent_data_cb ) ( struct bufferevent * bev , void * ctx )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ffccff559e52d5d3",
+      "position": 3,
+      "source": {
+        "line": 342,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 154,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h"
+          },
+          "c_signature": "typedef void ( * bufferevent_event_cb ) ( struct bufferevent * bev , short what , void * ctx )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_b312bc72d410bb17",
+      "position": 4,
+      "source": {
+        "line": 1387,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1014,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h"
+          },
+          "c_signature": "typedef void ( * event_callback_fn ) ( evutil_socket_t , short , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_3581fd1e57f8cde2",
+      "position": 0,
+      "source": {
+        "line": 1539,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1539,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h"
+          },
+          "c_signature": "void * ( * malloc_fn ) ( size_t sz )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_3581fd1e57f8cde2",
+      "position": 1,
+      "source": {
+        "line": 1539,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1539,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h"
+          },
+          "c_signature": "void * ( * realloc_fn ) ( void * ptr , size_t sz )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_a859ef4368d5f671",
+      "position": 1,
+      "source": {
+        "line": 298,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 298,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h"
+          },
+          "c_signature": "struct bufferevent * ( * cb ) ( struct event_base * , void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_0a99ff060da2fda4",
+      "position": 4,
+      "source": {
+        "line": 603,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 603,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h"
+          },
+          "c_signature": "void * ( * req_new ) ( void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_0a99ff060da2fda4",
+      "position": 8,
+      "source": {
+        "line": 603,
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 603,
+            "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h"
+          },
+          "c_signature": "void * ( * rpl_new ) ( void * )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_c43222506a7d1d2f",
+      "position": 0,
+      "source": {
+        "line": 307,
+        "path": "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 307,
+            "path": "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+          },
+          "c_signature": "void * ( * user_malloc ) ( size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_dd8fe2de86e79c30",
+      "position": 0,
+      "source": {
+        "line": 299,
+        "path": "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 299,
+            "path": "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h"
+          },
+          "c_signature": "void * ( * user_malloc ) ( size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_54ec0da7d783f923",
+      "position": 3,
+      "source": {
+        "line": 231,
+        "path": "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 231,
+            "path": "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+          },
+          "c_signature": "void * ( * merger ) ( apr_pool_t * p , const void * key , apr_ssize_t klen , const void * h1_val , const void * h2_val , const void * data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_3c9c003237eaa239",
+      "position": 0,
+      "source": {
+        "line": 1482,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1419,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
+          },
+          "c_signature": "typedef bool ( SDLCALL * SDL_EventFilter ) ( void * userdata , SDL_Event * event )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_c49dc98dcd21b67e",
+      "position": 0,
+      "source": {
+        "line": 517,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 485,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h"
+          },
+          "c_signature": "typedef void ( SDLCALL * SDL_LogOutputFunction ) ( void * userdata , int category , SDL_LogPriority priority , const char * message )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "position": 0,
+      "source": {
+        "line": 1547,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1446,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void * ( SDLCALL * SDL_malloc_func ) ( size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "position": 1,
+      "source": {
+        "line": 1547,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1467,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void * ( SDLCALL * SDL_calloc_func ) ( size_t nmemb , size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "position": 2,
+      "source": {
+        "line": 1547,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1488,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void * ( SDLCALL * SDL_realloc_func ) ( void * mem , size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "position": 3,
+      "source": {
+        "line": 1547,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1506,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void ( SDLCALL * SDL_free_func ) ( void * mem )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "position": 0,
+      "source": {
+        "line": 1525,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1446,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void * ( SDLCALL * SDL_malloc_func ) ( size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "position": 1,
+      "source": {
+        "line": 1525,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1467,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void * ( SDLCALL * SDL_calloc_func ) ( size_t nmemb , size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "position": 2,
+      "source": {
+        "line": 1525,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1488,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void * ( SDLCALL * SDL_realloc_func ) ( void * mem , size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "position": 3,
+      "source": {
+        "line": 1525,
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 1506,
+            "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+          },
+          "c_signature": "typedef void ( SDLCALL * SDL_free_func ) ( void * mem )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_bd68fd34e273e400",
+      "position": 0,
+      "source": {
+        "line": 853,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 785,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h"
+          },
+          "c_signature": "typedef herr_t ( * H5E_auto1_t ) ( void * client_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_2f76230a9ef96c97",
+      "position": 1,
+      "source": {
+        "line": 605,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 191,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h"
+          },
+          "c_signature": "typedef herr_t ( * H5E_auto2_t ) ( hid_t estack , void * client_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_78bc168b870d169e",
+      "position": 3,
+      "source": {
+        "line": 7341,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 159,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h"
+          },
+          "c_signature": "typedef herr_t ( * H5D_append_cb_t ) ( hid_t dataset_id , hsize_t * cur_dims , void * op_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_fd05ed523443128c",
+      "position": 1,
+      "source": {
+        "line": 9436,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 100,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Lpublic.h"
+          },
+          "c_signature": "typedef herr_t ( * H5L_elink_traverse_t ) ( const char * parent_file_name , const char * parent_group_name , const char * child_file_name , const char * child_object_name , unsigned * acc_flags , hid_t fapl_id , void * op_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_564b0df34feea6b3",
+      "position": 1,
+      "source": {
+        "line": 9938,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 220,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Opublic.h"
+          },
+          "c_signature": "typedef H5O_mcdt_search_ret_t ( * H5O_mcdt_search_cb_t ) ( void * op_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_9aebb393ab673dec",
+      "position": 1,
+      "source": {
+        "line": 4097,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 238,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h"
+          },
+          "c_signature": "typedef herr_t ( * H5F_flush_cb_t ) ( hid_t object_id , void * udata )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_b5bc4c8f1acfa77b",
+      "position": 1,
+      "source": {
+        "line": 8043,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 241,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h"
+          },
+          "c_signature": "typedef H5T_conv_ret_t ( * H5T_conv_except_func_t ) ( H5T_conv_except_t except_type , hid_t src_id , hid_t dst_id , void * src_buf , void * dst_buf , void * user_data )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_f4dd76efb5a2cfdc",
+      "position": 1,
+      "source": {
+        "line": 8068,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 29,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5MMpublic.h"
+          },
+          "c_signature": "typedef void * ( * H5MM_allocate_t ) ( size_t size , void * alloc_info )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_f4dd76efb5a2cfdc",
+      "position": 3,
+      "source": {
+        "line": 8068,
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 33,
+            "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5MMpublic.h"
+          },
+          "c_signature": "typedef void ( * H5MM_free_t ) ( void * mem , void * free_info )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "position": 0,
+      "source": {
+        "line": 137,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 33,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef void ( * xmlFreeFunc ) ( void * mem )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "position": 1,
+      "source": {
+        "line": 137,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 40,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef void * ( * xmlMallocFunc ) ( size_t size ) LIBXML_ATTR_ALLOC_SIZE ( 1 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "position": 2,
+      "source": {
+        "line": 137,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 40,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef void * ( * xmlMallocFunc ) ( size_t size ) LIBXML_ATTR_ALLOC_SIZE ( 1 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "position": 3,
+      "source": {
+        "line": 137,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 49,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef void * ( * xmlReallocFunc ) ( void * mem , size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "position": 4,
+      "source": {
+        "line": 137,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 57,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef char * ( * xmlStrdupFunc ) ( const char * str )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "position": 0,
+      "source": {
+        "line": 124,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 33,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef void ( * xmlFreeFunc ) ( void * mem )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "position": 1,
+      "source": {
+        "line": 124,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 40,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef void * ( * xmlMallocFunc ) ( size_t size ) LIBXML_ATTR_ALLOC_SIZE ( 1 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "position": 2,
+      "source": {
+        "line": 124,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 49,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef void * ( * xmlReallocFunc ) ( void * mem , size_t size )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "position": 3,
+      "source": {
+        "line": 124,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 57,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h"
+          },
+          "c_signature": "typedef char * ( * xmlStrdupFunc ) ( const char * str )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_8db008324cb2a3c0",
+      "position": 1,
+      "source": {
+        "line": 151,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 40,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+          },
+          "c_signature": "typedef void ( * xmlRelaxNGValidityErrorFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_8db008324cb2a3c0",
+      "position": 2,
+      "source": {
+        "line": 151,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 51,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+          },
+          "c_signature": "typedef void ( * xmlRelaxNGValidityWarningFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_7207404a2bf91253",
+      "position": 1,
+      "source": {
+        "line": 187,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 40,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+          },
+          "c_signature": "typedef void ( * xmlRelaxNGValidityErrorFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_7207404a2bf91253",
+      "position": 2,
+      "source": {
+        "line": 187,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 51,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h"
+          },
+          "c_signature": "typedef void ( * xmlRelaxNGValidityWarningFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ea587561a2aedd12",
+      "position": 1,
+      "source": {
+        "line": 154,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 97,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+          },
+          "c_signature": "typedef void ( * xmlSchemaValidityErrorFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_ea587561a2aedd12",
+      "position": 2,
+      "source": {
+        "line": 154,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 107,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+          },
+          "c_signature": "typedef void ( * xmlSchemaValidityWarningFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_dc4f26d91f52dad5",
+      "position": 1,
+      "source": {
+        "line": 187,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 97,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+          },
+          "c_signature": "typedef void ( * xmlSchemaValidityErrorFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_dc4f26d91f52dad5",
+      "position": 2,
+      "source": {
+        "line": 187,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 107,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h"
+          },
+          "c_signature": "typedef void ( * xmlSchemaValidityWarningFunc ) ( void * ctx , const char * msg , ... ) LIBXML_ATTR_FORMAT ( 2 , 3 )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_c0644a8d8e81f2ab",
+      "position": 1,
+      "source": {
+        "line": 434,
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 417,
+            "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h"
+          },
+          "c_signature": "typedef void ( * xmlTextReaderErrorFunc ) ( void * arg , const char * msg , xmlParserSeverities severity , xmlTextReaderLocatorPtr locator )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_bf9266591a899e9c",
+      "position": 1,
+      "source": {
+        "line": 304,
+        "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 304,
+            "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+          },
+          "c_signature": "utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    },
+    {
+      "id": "capi_f049d65b26e393db",
+      "position": 2,
+      "source": {
+        "line": 313,
+        "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+      },
+      "callback_declarations": [
+        {
+          "source": {
+            "line": 313,
+            "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+          },
+          "c_signature": "utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t )",
+          "pointer_depth": 1
+        }
+      ]
+    }
+  ],
+  "native_probe": "callback_slot_adapters_20261130.json; Jansson C99 only; no LMX execution"
+}

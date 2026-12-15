@@ -1,0 +1,93 @@
+C99Help_base_zlib:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:zlib"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "archive.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_zlib.lmx"
+    methodGuide :[]char "help/base_zlib.md#method-capi_c96172ff21b7735e"
+    Brief:
+        title :[]char "zlib DEFLATE"
+        summary :[]char "DEFLATE/zlib compression with checksums and streaming state. Caller-provided output buffers must satisfy the documented bounds and final sizes."
+        operation :[]char "Compute the conservative output capacity for 100 source bytes."
+        nativeSymbol :[]char "compressBound"
+        cDeclaration :[]char "ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )"
+        nativeResult :[]char "uLong"
+        resultModel :[]char "uLong"
+        adapterResult :[]char "uLong"
+        version :[]char "1.4"
+        license :[]char "zlib; LICENSE retained"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "Keep input and output capacities distinct from produced byte counts."
+        upstreamNote01 :[]char "A streaming encoder needs more output space when avail_out reaches zero; release initialized stream state with its matching end function."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "zlib — DEFLATE"
+            summary :[]char "Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. Размеры выходных буферов вызывающего должны учитывать документированные границы и итоговый объём данных."
+            operation :[]char "Вычисление гарантированно достаточной выходной ёмкости для 100 исходных байтов."
+            upstreamNote00 :[]char "Различайте ёмкости входного и выходного буферов и фактическое число полученных байтов."
+            upstreamNote01 :[]char "Когда avail_out достигает нуля, потоковому кодеру нужно дополнительное место для вывода. Инициализированное состояние потока освобождается соответствующей функцией end."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_c96172ff21b7735e"
+        adapter :[]char "archive\\zlib\\compressBound"
+        call :[]char "archive\\zlib\\compressBound"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "sourceLen"
+            meaning :[]char "The source length in bytes."
+            valueNotation :[]char "100"
+    ---
+    Examples:
+        usage:
+            sourceLen :archive\zlib\uLong
+            return: archive\zlib\uLong
+            run:
+                return: archive\zlib\compressBound(sourceLen)
+    ---
+    Tests:
+        file :[]char "base_zlib.help.lm2"
+        entry :[]char "C99Help_base_zlib\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_zlib\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the conservative output capacity for 100 source bytes."
+        behavior:
+            sourceLen :archive\zlib\uLong
+            return: int
+            check:
+                archive\zlib\uLong:
+                    input00_00 := sourceLen
+                    actual00 := C99Help_base_zlib\Examples\usage\run(input00_00)
+                if: actual00 != (113)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/zlib/compress.c"
+            line :int 91
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "compressBound_z adds shifted size terms and 13; all shifts are zero for 100."
+            sha256 :[]char "5366b48da2beadd0bde7f476ed3b0adcf31a3b7f8ad6b616b32d5212cdca0980"
+        upstream000:
+            url :[]char "https://www.zlib.net/manual.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://zlib.net/fossils/zlib-1.4.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/zlib/compress.c"
+            line :int 96
+            kind :[]char "c_source"
+            symbol :[]char "compressBound"
+            sha256 :[]char "5366b48da2beadd0bde7f476ed3b0adcf31a3b7f8ad6b616b32d5212cdca0980"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-96"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=ru#line-96"

@@ -1,0 +1,25 @@
+# Witness c6_one_decl_refused -- f(tick()) with the one declaration f(@: s): refusal 4, seen 0
+# Norm: fable R102/R103 — вызов с одним объявлением есть частный случай выбора: пара судится по описанию до
+# вычисления
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    @: s
+    return: int
+    f(
+        return: 1
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick())
+    )
+)
+MainArea\main()

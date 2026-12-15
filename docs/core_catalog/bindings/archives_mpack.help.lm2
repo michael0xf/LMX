@@ -1,0 +1,88 @@
+C99Help_archives_mpack:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "archives:mpack"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/archives_mpack.lmx"
+    methodGuide :[]char "help/archives_mpack.md#method-capi_16462462601c975c"
+    Brief:
+        title :[]char "MPack MessagePack"
+        summary :[]char "MessagePack readers, writers, tags and trees. Tags are value descriptors; reader/tree storage follows the corresponding destroy contract."
+        operation :[]char "Read the element count from a valid array tag."
+        nativeSymbol :[]char "mpack_tag_array_count"
+        cDeclaration :[]char "MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )"
+        nativeResult :[]char "uint32_t"
+        resultModel :[]char "uint32_t"
+        adapterResult :[]char "uint32_t"
+        version :[]char "v1.1.1"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "MPack — MessagePack"
+            summary :[]char "Чтение и запись MessagePack, теги и деревья. Тег описывает значение; память объектов чтения и деревьев освобождается соответствующей операцией destroy."
+            operation :[]char "Чтение числа элементов из корректного тега массива."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Admit the exact tag layout; the function asserts the array tag kind, so a different tag kind is not a valid fixture."
+    ---
+    Fixture:
+        entry :[]char "capi_16462462601c975c"
+        adapter :[]char "document\\binary\\mpack_tag_array_count"
+        call :[]char "document\\binary\\mpack_tag_array_count"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "tag"
+            meaning :[]char "An mpack_tag_t made by mpack_tag_array(3), with type mpack_type_array."
+    ---
+    Examples:
+        usage:
+            tag :@document\binary\mpack\mpack_tag_t
+            return: uint32_t
+            run:
+                return: document\binary\mpack_tag_array_count(tag)
+    ---
+    Tests:
+        file :[]char "archives_mpack.help.lm2"
+        entry :[]char "C99Help_archives_mpack\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_archives_mpack\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read the element count from a valid array tag."
+        behavior:
+            tag :@document\binary\mpack\mpack_tag_t
+            return: int
+            check:
+                input00_00 :@document\binary\mpack\mpack_tag_t tag
+                actual00 :uint32_t C99Help_archives_mpack\Examples\usage\run(input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-common.h"
+            line :int 536
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The accessor asserts array type and returns tag->v.n."
+            sha256 :[]char "f0854ffb018fcd5148afaaeda1207d8c744af8b200ebf97ec01a3c44724e5b3c"
+        upstream000:
+            url :[]char "https://codeload.github.com/ludocode/mpack/tar.gz/v1.1.1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/ludocode/mpack/releases/tag/v1.1.1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-common.h"
+            line :int 536
+            kind :[]char "header_inline"
+            symbol :[]char "mpack_tag_array_count"
+            sha256 :[]char "f0854ffb018fcd5148afaaeda1207d8c744af8b200ebf97ec01a3c44724e5b3c"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-536"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-536"

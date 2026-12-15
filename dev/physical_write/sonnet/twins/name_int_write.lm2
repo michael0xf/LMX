@@ -1,0 +1,14 @@
+# The name_over_fn program with an int field read: the base writes it.
+(
+    @: S (
+        int: read 3
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\S\read := 7
+    return: 40 + shared\S\read
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

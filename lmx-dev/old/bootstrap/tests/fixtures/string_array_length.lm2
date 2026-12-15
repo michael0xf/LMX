@@ -1,0 +1,6 @@
+probe:
+    Seen:
+        size_t: count 0U
+    run:
+        []char: text "abc"
+        Seen\count := length(text)

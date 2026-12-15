@@ -1,0 +1,9 @@
+# schar_print: the declarations are printed from type, value and name (schar).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    schar: x -3
+    schar: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

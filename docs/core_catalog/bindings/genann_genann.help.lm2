@@ -1,0 +1,108 @@
+C99Help_genann_genann:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "genann:genann"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ml.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/genann_genann.lmx"
+    methodGuide :[]char "help/genann_genann.md#method-capi_44616543c9845426"
+    Brief:
+        title :[]char "Neural-network activation"
+        summary :[]char "genann implements small fully connected neural networks with selectable activation callbacks."
+        operation :[]char "The linear activation preserves 3.25 exactly."
+        nativeSymbol :[]char "genann_act_linear"
+        cDeclaration :[]char "double genann_act_linear ( const genann * ann , double a )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "1.1.1"
+        license :[]char "Zlib"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "genann_run returns output storage owned by the network; consume it before another operation reuses that storage."
+        upstreamNote01 :[]char "The retained serialization example restores the custom linear output activation after loading."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Активация нейронной сети"
+            summary :[]char "genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации."
+            operation :[]char "Линейная активация точно сохраняет значение 3.25."
+            upstreamNote00 :[]char "genann_run возвращает буфер результата, принадлежащий сети. Используйте результат до того, как другая операция перезапишет этот буфер."
+            upstreamNote01 :[]char "В сохранённом примере сериализации после загрузки восстанавливается пользовательская линейная функция активации выхода."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_44616543c9845426"
+        adapter :[]char "ml\\genann_act_linear"
+        call :[]char "ml\\genann_act_linear"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "ann"
+            meaning :[]char "Borrowed pointer to a live genann fixture. The linear activation ignores this argument; no ownership is transferred."
+        argument01:
+            name :[]char "a"
+            meaning :[]char "Activation input."
+            valueNotation :[]char "3.25"
+    ---
+    Examples:
+        usage:
+            const: ann :@ml\genann\genann
+            a :double
+            return: double
+            run:
+                return: ml\genann_act_linear(ann a)
+    ---
+    Tests:
+        file :[]char "genann_genann.help.lm2"
+        entry :[]char "C99Help_genann_genann\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_genann_genann\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "The linear activation preserves 3.25 exactly."
+        behavior:
+            const: ann :@ml\genann\genann
+            a :double
+            return: int
+            check:
+                const: input00_00 :@ml\genann\genann ann
+                double:
+                    input00_01 := a
+                    actual00 := C99Help_genann_genann\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (3.25)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/genann/genann.c"
+            line :int 88
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "genann_act_linear returns a unchanged."
+            sha256 :[]char "82b7da1dbc0bebd8bb22a08f1e794904aa5de9d9df355a679cd24c60a1266027"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/collection/genann_regression.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "73d358b8ef20dc8436705e85e04272c9793faacfee817b242a5904918f78d8ee"
+        upstream000:
+            url :[]char "https://github.com/codeplea/genann"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://codeload.github.com/codeplea/genann/tar.gz/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/codeplea/genann/releases/tag/v1.1.1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/genann/genann.c"
+            line :int 88
+            kind :[]char "c_source"
+            symbol :[]char "genann_act_linear"
+            sha256 :[]char "82b7da1dbc0bebd8bb22a08f1e794904aa5de9d9df355a679cd24c60a1266027"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-88"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-88"

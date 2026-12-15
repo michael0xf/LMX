@@ -1,0 +1,5 @@
+ReadSqlite3sessionChangesetSize:
+    pSession :@db\sql\sqlite3\sqlite3_session
+    return: db\sql\sqlite3\sqlite3_int64
+    run:
+        return: db\sql\sqlite3\sqlite3session_changeset_size(pSession)

@@ -1,0 +1,2 @@
+measured :size_t ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+atLeast16 :int (measured >= 16)

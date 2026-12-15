@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-14",
+  "command": "python tools/run_parser.py --profile current --parser /usr/bin/false --output /tmp/lmx-parser-pending-20261214",
+  "exit": 2,
+  "status": "GUARD_PASS",
+  "passed_native_cases": 0,
+  "failed_native_cases": 0,
+  "pending_cases": 1101,
+  "native_parser_invocations": 0,
+  "scope": "Runner control flow only; no LMX producer or runtime was executed."
+}

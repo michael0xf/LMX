@@ -1,0 +1,29 @@
+Router:
+    value :int
+    trace :int 0
+    lmx:
+        first := @negative
+        second := @even
+    return: int
+    negative:
+        \trace := \trace * 10 + 1
+        if: value < 0
+            return: 1
+        return: 0
+    even:
+        \trace := \trace * 10 + 2
+        if: value % 2 = 0
+            return: 2
+        return: 0
+    dispatch:
+        result :int first(value)
+        if: result
+            return: result
+        return: second(value)
+    demo:
+        \trace := 0
+        int:
+            a := dispatch(-6)
+            b := dispatch(-6, first := @even, second := @negative)
+            c := dispatch(7)
+        return: a * 100 + b * 10 + c

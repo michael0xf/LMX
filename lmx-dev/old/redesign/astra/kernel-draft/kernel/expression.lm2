@@ -1,0 +1,1434 @@
+include: "<stddef.h>"
+
+# The grouping of the expressions (design/stage-3-translator/P4-EXPRESSIONS.md). A walk of Binding logged each list it read, and for
+# each field of it what stands before the next field once it was read: an Operand class. Here the fields of each list are grouped
+# into expressions, by the priorities of the signs, the built-in syntax and the classes of their arguments (Operand): a value
+# after a value begins the next expression, a sign that has no argument on one side but a value on the other is unary on that side
+# when that side is available, and an assignment is an operation like any other. The tree of an expression is made of nodes, in
+# a table of the walk, and its root is one of the roots of the list. The step \ of a path is a sign of the priority of a suffix, and a
+# free square after a value indexes it. A question mark and the colon that closes it make a conditional, as a colon closes the nearest
+# question mark that still waits for it in the same list; a colon that closes none separates the parts of a slice, in a square. Where a
+# sign cannot consume the available arguments, the grouping refuses (E7), where a question mark has no colon (E1), no
+# condition (E2), no first arm (E3) or no second arm (E4), or a colon no question mark (E5), where a slice has a third separator (E6),
+# and a depth modifier with no operation after it is refused (E9). What the field that opened a list requires of it is checked once
+# the list is grouped: the actuals of a call are matched with the inputs of what it calls (E10 to E13), a cast takes two expressions,
+# a sizeof and a length one, a return one at most, a declaration its NAME and one initializer, and an index one or the parts of a
+# slice (E17).
+Expression:
+    # how a node of the tree of an expression is formed
+    forms:
+        int:
+            operand := 1
+            infix := 2
+            prefix := 3
+            suffix := 4
+            subscript := 5
+            conditional := 6
+            separator := 7
+            head := 8
+    ---
+    # what a sign types as: an arithmetic operation takes the usual arithmetic conversions, a bitwise one too, a shift the promotion of its
+    # left side, a comparison or a logical one is an int, an assignment is what its left side is, the step of a path selects a member, and
+    # the sign @ takes an address
+    kinds:
+        int:
+            arithmetic := 1
+            bitwise := 2
+            shift := 3
+            comparison := 4
+            logical := 5
+            assignment := 6
+            step := 7
+            address := 8
+            increment := 9
+            other := 10
+            word := 11
+    ---
+    # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
+    sorts:
+        int: value := 1, type := 2
+    ---
+    binding_to_ref_walk:
+        @BindingWalk: binding
+        return: @ExpressionWalk
+        # the context of the grouping of what a walk of Binding read: the table of the signs of the language, which the priority and the
+        # direction of every operation of C, and of LMX beyond it, are read from (EXPRESSION_ALGORITHM section 4, the semantics 6.1); the
+        # rows of the words that name an operation are made by Expression\walk_words_to_int\priorities before the grouping. 0 where
+        # memory is short; it is freed with Expression\walk_to_int\release
+        make:
+            @ExpressionWalk: walk := (cast: (@ExpressionWalk) Memory\count_size\allocate(1U sizeof(ExpressionWalk)))
+            if: walk = 0
+                return: 0
+            walk\binding := binding
+            walk\signs := (cast: (@ExpressionSign) Memory\count_size\allocate(64U sizeof(ExpressionSign)))
+            if: walk\signs = 0
+                Expression\walk_to_int\release(walk)
+                return: 0
+            @KernelArena: arena := binding\arena
+            walk\question := Names\arena_bytes_count\intern(arena "?" 1U)
+            walk\colon := Names\arena_bytes_count\intern(arena ":" 1U)
+            walk\twice := Names\arena_bytes_count\intern(arena "::" 2U)
+            walk\assign := Names\arena_bytes_count\intern(arena ":=" 2U)
+            walk\depth_word := Names\arena_bytes_count\intern(arena "depth" 5U)
+            if: walk\question = 0 || walk\colon = 0 || walk\twice = 0 || walk\assign = 0 || walk\depth_word = 0
+                Expression\walk_to_int\release(walk)
+                return: 0
+            int: refused := 0
+            # the assignments and the alias, which bind to the right below all the rest
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\uses\infix 10 1 0 Expression\kinds\assignment)
+            # the conditional binds to the right above the assignments, and its colon is a sign that takes no argument of its own
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "?" Operand\uses\infix 15 1 0 Expression\kinds\other)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk ":" 0 15 0 0 Expression\kinds\other)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "||" Operand\uses\infix 20 0 0 Expression\kinds\logical)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "&&" Operand\uses\infix 30 0 0 Expression\kinds\logical)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "|" Operand\uses\infix 40 0 0 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "^" Operand\uses\infix 50 0 0 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "&" Operand\uses\infix 60 0 0 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "= !=" Operand\uses\infix 70 0 0 Expression\kinds\comparison)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "< <= > >=" Operand\uses\infix 80 0 0 Expression\kinds\comparison)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "<< >>" Operand\uses\infix 90 0 0 Expression\kinds\shift)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "->" Operand\uses\infix 100 0 0 Expression\kinds\other)
+            # plus and minus take two arguments or one after them, whose argument holds what binds as tight as unary minus does
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "+ -" Operand\uses\infix | Operand\uses\prefix 100 0 130 Expression\kinds\arithmetic)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "* / %" Operand\uses\infix 110 0 0 Expression\kinds\arithmetic)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "**" Operand\uses\infix 131 1 0 Expression\kinds\other)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "~" Operand\uses\prefix 0 0 130 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "!" Operand\uses\prefix 0 0 140 Expression\kinds\logical)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\uses\prefix 0 0 140 Expression\kinds\address)
+            # the step of a path, and the dereference of what follows it, bind as the suffixes do, and tighter than every prefix
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140 Expression\kinds\step)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "++ --" Operand\uses\prefix | Operand\uses\suffix 150 0 140 Expression\kinds\increment)
+            if: refused != 0
+                Expression\walk_to_int\release(walk)
+                return: 0
+            return: walk
+    ---
+    walk_text_uses_priority_rightward_threshold_kind_to_int:
+        @ExpressionWalk: walk
+        @char: text
+        int: uses priority rightward threshold kind
+        return: int
+        # the rows of the table of signs for the words of text, separated by one space, each with its syntactic uses, the priority, the
+        # direction and the threshold given: 0, or 1 where memory is short
+        rows:
+            @KernelArena: arena := walk\binding\arena
+            size_t: at := 0U
+            while: text[at] != 0
+                size_t: end := at
+                while: text[end] != 0 && text[end] != ' '
+                    end := end + 1U
+                @lmx: name := Names\arena_bytes_count\intern(arena text + at end - at)
+                if: name = 0
+                    return: 1
+                @ExpressionSign: row := walk\signs + walk\sign_count
+                row\name := name
+                row\uses := uses
+                row\priority := priority
+                row\rightward := rightward
+                row\threshold := threshold
+                row\kind := kind
+                walk\sign_count := walk\sign_count + 1U
+                at := end
+                if: text[at] = ' '
+                    at := at + 1U
+            return: 0
+    ---
+    walk_slot_to_ref_sign:
+        @ExpressionWalk: walk
+        @@: slot
+        return: @ExpressionSign
+        # the row of the table of signs of the atom at a slot where it is a sign, the row of the words where it is a word that names an
+        # operation; 0 where it is a sign the table does not hold
+        of:
+            @KernelArena: arena := walk\binding\arena
+            if: Printer\arena_place\field(arena slot) = Printer\field\square
+                return: squared()
+            if: Printer\arena_place\operator(arena slot) = 0
+                return: Expression\walk_slot_to_ref_word\row(walk slot)
+            @lmx: name := Names\arena_slot\lookup(arena slot)
+            size_t: i := 0U
+            while: i < walk\sign_count
+                if: walk\signs[i]\name = name
+                    return: walk\signs + i
+                i := i + 1U
+            return: 0
+        # the row of the operation that a free square at a slot names: that of the sign it begins with, the row of the words where it
+        # begins with a word that names a matrix operator, one priority for them all until P4e; 0 where it names none
+        squared:
+            @KernelArena: arena := walk\binding\arena
+            @BindingWalk: binding := walk\binding
+            size_t: at := 0U
+            while: at < binding\list_count && binding\lists[at]\opener != slot
+                at := at + 1U
+            if: at >= binding\list_count || binding\lists[at]\operation = 0
+                return: 0
+            @BindingList: row := binding\lists + at
+            size_t: k := 0U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k >= row\count
+                return: 0
+            @lmx: name := Names\arena_slot\lookup(arena binding\fields[row\first + k]\slot)
+            if: Binding\arena_name_to_int\operation_sign(arena name) = 0
+                return: Expression\walk_slot_to_ref_word\row(walk binding\fields[row\first + k]\slot)
+            size_t: i := 0U
+            while: i < walk\sign_count
+                if: walk\signs[i]\name = name
+                    return: walk\signs + i
+                i := i + 1U
+            return: 0
+    ---
+    walk_slot_to_ref_word:
+        @ExpressionWalk: walk
+        @@: slot
+        return: @ExpressionSign
+        # the row of a word that names an operation: that of the Structure it names, resolved from its operatorPriority; 0 where
+        # there is none (a driver that groups without making them)
+        row:
+            @BindingWalk: binding := walk\binding
+            @BindingResult: result := Binding\walk_slot_to_ref_result\result(binding slot)
+            if: result = 0
+                return: 0
+            size_t: i := 0U
+            while: i < walk\word_count
+                if: walk\words[i]\bound\target = result\target
+                    return: walk\words + i
+                i := i + 1U
+            return: 0
+    ---
+    walk_queries_to_int:
+        @ExpressionWalk: walk
+        @BindingRefusal: refusal
+        return: int
+        # the names that sys\priority is asked for: the string of a call of it that names no sign is B10 at the string (L2, the queries of
+        # priority: "Unknown or ambiguous operands produce ordinary resolution errors, never an invented priority"). A word of the program
+        # is resolved by its visibility, which the binding does not do yet; until it does, a name that is no sign is refused as well.
+        # 0, or 1 where one is refused
+        queried:
+            walk\refusal := refusal
+            @KernelArena: arena := walk\binding\arena
+            @BindingWalk: binding := walk\binding
+            size_t: index := 0U
+            while: index < binding\list_count
+                @BindingList: row := binding\lists + index
+                index := index + 1U
+                if: row\count = 0U || row\opener = 0 || Printer\arena_place\field(arena row\opener) != Printer\field\frame
+                    continue
+                @lmx: head := Names\arena_slot\lookup(arena row\opener)
+                if: head = 0 || Printer\arena_name_word\equals(arena head "priority") = 0 || Binding\walk_name_to_int\evaluated(binding head) = 0
+                    continue
+                size_t: at := 0U
+                while: at < row\count && binding\fields[row\first + at]\class = Binding\fields\skipped
+                    at := at + 1U
+                if: at >= row\count
+                    continue
+                @@: given := binding\fields[row\first + at]\slot
+                if: Printer\arena_place\field(arena given) != Printer\field\literal
+                    continue
+                @lmx: text := Types\arena_record_to_ref_lmx\characters(arena (cast: (@byte) \given))
+                if: text = 0
+                    continue
+                if: Expression\walk_name_to_int\sign(walk Names\arena_bytes_count\intern(arena (cast: (@char) text\storage) length(text))) = 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "B10" given)
+            return: 0
+    ---
+    walk_name_to_int:
+        @ExpressionWalk: walk
+        @lmx: name
+        return: int
+        # the priority of the sign that a name spells, as the table of signs has it: of the operation the sign is between two values or
+        # after one (sys\priority("-") is that of the subtraction, a unary role does not change it); -1 where the table has no such sign,
+        # and for one that is only a prefix, whose table has the threshold of its argument and no priority (! ~ @)
+        priority:
+            size_t: i := 0U
+            while: i < walk\sign_count
+                if: walk\signs[i]\name = name
+                    if: walk\signs[i]\uses = Operand\uses\prefix
+                        return: -1
+                    return: walk\signs[i]\priority
+                i := i + 1U
+            return: -1
+        # whether the table has a sign that a name spells: 1 where it has
+        sign:
+            size_t: i := 0U
+            while: i < walk\sign_count
+                if: walk\signs[i]\name = name
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    walk_words_to_int:
+        @ExpressionWalk: walk
+        @BindingRefusal: refusal
+        return: int
+        # A bound word uses the same DATA as an ordinary call. The separator
+        # holds either a sign spelling, or a constant expression read by
+        # the existing static evaluator. Its input begins at slot zero.
+        priorities:
+            walk\refusal := refusal
+            if: Expression\walk_queries_to_int\queried(walk refusal) != 0
+                return: 1
+            @BindingWalk: binding := walk\binding
+            @KernelArena: arena := binding\arena
+            walk\words := (cast: (@ExpressionSign) Memory\count_size\allocate(binding\result_count + 1U sizeof(ExpressionSign)))
+            @StaticValue: found := (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: walk\words = 0 || found = 0
+                Memory\address\free(found)
+                return: -1
+            walk\word_count := 0U
+            size_t: i := 0U
+            while: i < binding\result_count
+                @BindingResult: result := binding\results + i
+                i := i + 1U
+                if: result\kind != Binding\denotes\operator || result\target = 0
+                    continue
+                size_t: at := 0U
+                while: at < walk\word_count && walk\words[at]\bound\target != result\target
+                    at := at + 1U
+                if: at < walk\word_count
+                    continue
+                found\state := Static\states\none
+                found\rule := 0
+                @lmx: data := Binding\walk_result_to_lmx\data(binding result)
+                @ExpressionSign: row := walk\words + walk\word_count
+                row\bound := result
+                if: Operand\walk_data_row_to_int\read(binding data row) != 1
+                    Memory\address\free(found)
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E19" result\key)
+                @@: declared := row\marker
+                @lmx: body := (cast: (@lmx) \declared), text := 0
+                if: length(body) = 1U
+                    @@: held := (cast: (@@) body\storage)
+                    if: Printer\arena_place\field(arena held) = Printer\field\literal
+                        text := Types\arena_record_to_ref_lmx\characters(arena (cast: (@byte) \held))
+                    ---
+                if: text != 0
+                    @lmx: spelled := Names\arena_bytes_count\intern(arena (cast: (@char) text\storage) length(text))
+                    int: level := Expression\walk_name_to_int\priority(walk spelled)
+                    if: level >= 0
+                        found\state := Static\states\known
+                        found\negative := 0
+                        found\magnitude := (cast: (ulonglong) level)
+                    ---
+                else:
+                    Extent\arena_square_first_result_to_int\evaluate(arena body 0U found)
+                    if: found\state = Static\states\undefined
+                        @char: rule := "E18"
+                        @@: where := declared
+                        if: found\rule != 0
+                            rule := found\rule
+                            where := found\slot
+                        Memory\address\free(found)
+                        return: Expression\walk_rule_slot_to_int\refused(walk rule where)
+                if: found\state != Static\states\known || (found\negative = 0 && found\magnitude > 2147483647ULL) || (found\negative != 0 && found\magnitude > 2147483648ULL)
+                    Memory\address\free(found)
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E19" result\key)
+                longlong: level := (cast: (longlong) found\magnitude)
+                if: found\negative != 0
+                    level := 0LL - level
+                row\priority := (cast: (int) level)
+                # the argument of a prefix operation that is a word binds as that of the unary + and - does
+                row\threshold := 130
+                row\kind := Expression\kinds\word
+                walk\word_count := walk\word_count + 1U
+            Memory\address\free(found)
+            return: 0
+    ---
+    walk_slot_to_int:
+        @ExpressionWalk: walk
+        @@: slot
+        return: int
+        allowed:
+            return: Operand\row_to_int\allowed(Expression\walk_slot_to_ref_sign\of(walk slot))
+    ---
+    walk_from_to_size_t:
+        @ExpressionWalk: walk
+        size_t: from
+        return: size_t
+        # the number of the first field of the list being grouped, from there on, that is neither skipped, nor a word or a step that only
+        # qualifies an operation, nor a depth modifier, which belongs to the operation after it: the length of the list where there is none
+        next:
+            size_t: i := from
+            while: i < walk\row\count && (walk\fields[i]\class = Binding\fields\skipped || walk\fields[i]\class = Binding\fields\depth || walk\fields[i]\class = Binding\fields\qualifier)
+                i := i + 1U
+            return: i
+    ---
+    walk_from_to_int:
+        @ExpressionWalk: walk
+        size_t: from
+        return: int
+        # the class of the argument that begins at the first field from there on that is none of the skipped, as Operand reads it: absent
+        # where there is none, the class of the field where it is no operation, and for an operation that can stand before its operand
+        # value where what follows the run of such operations is a value, and operation where it is not (a prefix operation that has
+        # no argument gives no value)
+        ahead:
+            size_t: first := Expression\walk_from_to_size_t\next(walk from), at := first
+            while: at < walk\row\count && walk\fields[at]\class = Operand\class\operation && (Expression\walk_slot_to_int\allowed(walk walk\fields[at]\slot) & Operand\uses\prefix) != 0
+                at := Expression\walk_from_to_size_t\next(walk at + 1U)
+            if: at = first
+                if: first >= walk\row\count
+                    return: Operand\class\absent
+                return: walk\fields[first]\class
+            if: at < walk\row\count && walk\fields[at]\class = Operand\class\value
+                return: Operand\class\value
+            return: Operand\class\operation
+    ---
+    walk_rule_slot_to_int:
+        @ExpressionWalk: walk
+        @char: rule
+        @@: slot
+        return: int
+        # the refusal of the grouping: the rule and the slot of the field it starts at; 1
+        refused:
+            walk\refusal\rule := rule
+            walk\refusal\slot := slot
+            return: 1
+    ---
+    walk_slot_form_to_size_t:
+        @ExpressionWalk: walk
+        @@: slot
+        int: form
+        return: size_t
+        # a node of the form for the field being read, at slot, which takes the depth modifier that waits for an operation: its number
+        made:
+            @ExpressionNode: made := walk\nodes + walk\node_count
+            made\slot := slot
+            made\form := form
+            made\depth := walk\depth
+            walk\depth := 0
+            walk\node_count := walk\node_count + 1U
+            # the list that the field opened belongs to the node, and the node to the list
+            size_t: opens := walk\fields[walk\here]\opens
+            made\opens := opens
+            if: opens != 0U
+                walk\lists[opens - 1U]\owner := walk\node_count
+            # what the node is as an argument: a TYPE written as an operand, or a value; the typing refines it
+            int: class := walk\fields[walk\here]\class
+            if: class = Operand\class\type
+                made\sort := Expression\sorts\type
+            if: class = Operand\class\value
+                made\sort := Expression\sorts\value
+            return: walk\node_count
+    ---
+    walk_slot_form_strength_to_int:
+        @ExpressionWalk: walk
+        @@: slot
+        int: form strength
+        return: int
+        # an operation that waits for its argument: its node, and a step of that strength on the stack
+        pushed:
+            @ExpressionStep: step := walk\steps + walk\step_count
+            step\number := Expression\walk_slot_form_to_size_t\made(walk slot form)
+            step\strength := strength
+            step\open := 0
+            step\base := 0U
+            walk\step_count := walk\step_count + 1U
+            return: 0
+    ---
+    walk_slot_form_to_int:
+        @ExpressionWalk: walk
+        @@: slot
+        int: form
+        return: int
+        # an operation of the form that takes the operand before it as its argument: its node, and in its place on the stack of
+        # operands; 1 where there is no operand
+        wrapped:
+            if: walk\operand_count = 0U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E7" slot)
+            size_t: number := Expression\walk_slot_form_to_size_t\made(walk slot form)
+            walk\operand_count := walk\operand_count - 1U
+            walk\nodes[number - 1U]\left := walk\operands[walk\operand_count]
+            walk\operands[walk\operand_count] := number
+            walk\operand_count := walk\operand_count + 1U
+            return: 0
+    ---
+    walk_priority_rightward_to_int:
+        @ExpressionWalk: walk
+        longlong: priority
+        int: rightward
+        return: int
+        # reduces what waits on the stack for its argument and binds tighter than an operation of priority, or as tight where that one
+        # binds to the left: a prefix operation holds its argument by its threshold, and so it is reduced only by a priority below it.
+        # The priority is compared in a wider type than the int the priorities are, so that the least int, which an operatorPriority may be, has a
+        # priority below it to reduce by (the one of a suffix is one less). 0, or 1 where one is refused
+        reduced:
+            while: walk\step_count != 0U
+                @ExpressionStep: top := walk\steps + (walk\step_count - 1U)
+                int: pop := 0
+                # a question mark that waits for its colon is reduced by that colon alone
+                if: top\open != 0
+                    break
+                if: top\strength > priority
+                    pop := 1
+                if: top\strength = priority && rightward = 0 && walk\nodes[top\number - 1U]\form = Expression\forms\infix
+                    pop := 1
+                if: pop = 0
+                    break
+                if: Expression\walk_to_int\reduce(walk) != 0
+                    return: 1
+            return: 0
+    ---
+    walk_to_int:
+        @ExpressionWalk: walk
+        return: int
+        # the operation on the top of the stack gets its arguments from the operands, and becomes one of them: 0, or 1 where they are
+        # not there
+        reduce:
+            walk\step_count := walk\step_count - 1U
+            @ExpressionStep: step := walk\steps + walk\step_count
+            @ExpressionNode: made := walk\nodes + (step\number - 1U)
+            # a question mark that no colon closed
+            if: step\open != 0
+                return: Expression\walk_rule_slot_to_int\refused(walk "E1" made\slot)
+            # a conditional takes its second arm from above the operands that stood before it and its first arm
+            if: made\form = Expression\forms\conditional
+                if: walk\operand_count <= step\base
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E4" made\slot)
+                walk\operand_count := walk\operand_count - 1U
+                made\second := walk\operands[walk\operand_count]
+            size_t: needed := 1U
+            if: made\form = Expression\forms\infix
+                needed := 2U
+            if: walk\operand_count < needed
+                return: Expression\walk_rule_slot_to_int\refused(walk "E7" made\slot)
+            if: made\form = Expression\forms\infix
+                walk\operand_count := walk\operand_count - 1U
+                made\right := walk\operands[walk\operand_count]
+            walk\operand_count := walk\operand_count - 1U
+            made\left := walk\operands[walk\operand_count]
+            walk\operands[walk\operand_count] := step\number
+            walk\operand_count := walk\operand_count + 1U
+            return: 0
+        # the tables and the walk, freed
+        release:
+            Memory\address\free(walk\signs)
+            Memory\address\free(walk\words)
+            Memory\address\free(walk\nodes)
+            Memory\address\free(walk\values)
+            Memory\address\free(walk\roots)
+            Memory\address\free(walk\actuals)
+            Memory\address\free(walk\formals)
+            Memory\address\free(walk\lists)
+            Memory\address\free(walk\operands)
+            Memory\address\free(walk\steps)
+            Memory\address\free(walk)
+            return: 0
+    ---
+    walk_size_t_to_int:
+        @ExpressionWalk: walk
+        size_t: count
+        return: int
+        # room in the table of the inputs of the call being matched for count of them: 0, or 1 where memory is short
+        reserved:
+            if: count <= walk\formal_room
+                return: 0
+            size_t: room := count + 8U
+            @ExpressionFormal: grown := (cast: (@ExpressionFormal) Memory\count_size\allocate(room sizeof(ExpressionFormal)))
+            if: grown = 0
+                return: 1
+            Memory\address\free(walk\formals)
+            walk\formals := grown
+            walk\formal_room := room
+            return: 0
+    ---
+    walk_name_total_to_size_t:
+        @ExpressionWalk: walk
+        @lmx: name
+        size_t: total
+        return: size_t
+        # the position, 1 and up, of the first of the first total inputs of the call being matched that name is the name of; 0 where
+        # none is
+        input:
+            size_t: at := 0U
+            while: at < total
+                if: walk\formals[at]\name = name
+                    return: at + 1U
+                at := at + 1U
+            return: 0U
+    ---
+    walk_refusal_to_int:
+        @ExpressionWalk: walk
+        @BindingRefusal: refusal
+        return: int
+        # groups the expressions of every list the walk of Binding read, in the order they were opened; where one is refused the
+        # refusal names the rule and the slot of the field. The tables are sized by what was read: no list holds more fields than the
+        # widest, and no field makes more than two nodes (a :: is two separators). 0 where all are grouped, 1 where one is refused, -1
+        # where memory is short
+        group:
+            walk\refusal := refusal
+            @BindingWalk: binding := walk\binding
+            size_t:
+                count := binding\list_count
+                widest := 0U
+                i := 0U
+            while: i < count
+                if: binding\lists[i]\count > widest
+                    widest := binding\lists[i]\count
+                i := i + 1U
+            walk\nodes := (cast: (@ExpressionNode) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(ExpressionNode)))
+            walk\values := (cast: (@StaticValue) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(StaticValue)))
+            walk\roots := (cast: (@size_t) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(size_t)))
+            walk\actuals := (cast: (@ExpressionActual) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(ExpressionActual)))
+            walk\lists := (cast: (@ExpressionRoots) Memory\count_size\allocate(count + 1U sizeof(ExpressionRoots)))
+            walk\operands := (cast: (@size_t) Memory\count_size\allocate(widest + 1U sizeof(size_t)))
+            walk\steps := (cast: (@ExpressionStep) Memory\count_size\allocate(widest + 1U sizeof(ExpressionStep)))
+            if: walk\nodes = 0 || walk\values = 0 || walk\roots = 0 || walk\actuals = 0 || walk\lists = 0 || walk\operands = 0 || walk\steps = 0
+                return: -1
+            walk\node_count := 0U
+            walk\root_count := 0U
+            i := 0U
+            while: i < count
+                int: outcome := Expression\walk_index_to_int\list(walk i)
+                if: outcome != 0
+                    return: outcome
+                i := i + 1U
+            # what the fields that opened the lists require of them, once all the lists are grouped: the first refused of the lists in the
+            # order they were opened
+            i := 0U
+            while: i < count
+                int: required := Expression\walk_index_to_int\contract(walk i)
+                if: required != 0
+                    return: required
+                i := i + 1U
+            return: 0
+    ---
+    walk_result_to_int:
+        @ExpressionWalk: walk
+        @BindingResult: result
+        return: int
+        # The inputs and their names are those of a call. Clear the
+        # supplied bits for every occurrence, even for the same target.
+        prepare:
+            @BindingWalk: binding := walk\binding
+            @KernelArena: arena := binding\arena
+            int: known := Binding\walk_result_to_int\formals(binding result)
+            if: known < 0
+                return: -1
+            size_t: total := (cast: (size_t) known)
+            if: Expression\walk_size_t_to_int\reserved(walk total) != 0
+                return: -2
+            size_t: position := 0U
+            while: position < total
+                @@: declared := Binding\walk_result_size_t_to_ref\formal(binding result position)
+                @ExpressionFormal: row := walk\formals + position
+                row\filled := 0
+                row\name := 0
+                if: declared != 0
+                    row\name := Binding\walk_container_at_to_lmx\declared(binding binding\container Binding\arena_list_slot_to_size_t\index(arena binding\container declared))
+                position := position + 1U
+            return: known
+    ---
+    walk_total_name_slot_to_int:
+        @ExpressionWalk: walk
+        size_t: total
+        @lmx: name
+        @@: slot
+        return: int
+        # One named actual of a call, a side or depth.
+        give:
+            size_t: place := Expression\walk_name_total_to_size_t\input(walk name total)
+            if: place = 0U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E10" slot)
+            if: walk\formals[place - 1U]\filled != 0
+                return: Expression\walk_rule_slot_to_int\refused(walk "E11" slot)
+            walk\formals[place - 1U]\filled := 1
+            return: 0
+    ---
+    walk_result_total_slot_depth_to_int:
+        @ExpressionWalk: walk
+        @BindingResult: result
+        size_t: total
+        @@: slot depth
+        return: int
+        # Depth, when supplied, is the final named actual. Required in
+        # DATA checks presence after matching. A numeric zero is present.
+        finish:
+            if: depth != 0
+                if: Expression\walk_total_name_slot_to_int\give(walk total walk\depth_word depth) != 0
+                    return: 1
+                ---
+            @KernelArena: arena := walk\binding\arena
+            @lmx: data := Binding\walk_result_to_lmx\data(walk\binding result)
+            if: data = 0
+                return: 0
+            @@: slots := (cast: (@@) data\storage)
+            size_t: i := 0U
+            while: i < length(data)
+                @@: declaration := slots + i
+                i += 1U
+                if: Printer\arena_place\field(arena declaration) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena declaration) "required") = 0
+                    continue
+                @lmx: names := (cast: (@lmx) \declaration)
+                @@: fields := (cast: (@@) names\storage)
+                size_t: at := Binding\arena_list_at_to_size_t\after(arena names 0U)
+                while: at < length(names)
+                    @lmx: name := Names\arena_slot\lookup(arena fields + at)
+                    size_t: place := Expression\walk_name_total_to_size_t\input(walk name total)
+                    if: place = 0U
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E10" fields + at)
+                    if: walk\formals[place - 1U]\filled = 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E22" slot)
+                    at := Binding\arena_list_at_to_size_t\after(arena names at + 1U)
+                ---
+            return: 0
+    ---
+    walk_sign_usage_slot_to_int:
+        @ExpressionWalk: walk
+        @ExpressionSign: sign
+        int: usage
+        @@: slot
+        return: int
+        # Reserve the common TYPE first. No source operand was consumed.
+        # Match only actual sides. A prefix input still goes to the right.
+        inputs:
+            int: known := Expression\walk_result_to_int\prepare(walk sign\bound)
+            if: known < 1 || walk\formals[0]\name != sign\descriptor
+                return: Expression\walk_rule_slot_to_int\refused(walk "E19" slot)
+            size_t: total := (cast: (size_t) known)
+            walk\formals[0]\filled := 1
+            if: usage != Operand\uses\prefix && Expression\walk_total_name_slot_to_int\give(walk total sign\before slot) != 0
+                return: 1
+            if: usage != Operand\uses\suffix && Expression\walk_total_name_slot_to_int\give(walk total sign\after slot) != 0
+                return: 1
+            return: Expression\walk_result_total_slot_depth_to_int\finish(walk sign\bound total slot walk\depth)
+    ---
+    walk_index_to_int:
+        @ExpressionWalk: walk
+        size_t: index
+        return: int
+        # groups the expressions of the list at index in the table of lists of Binding, field by field, and puts their roots in the table
+        # of roots: 0 where they are grouped, 1 where one is refused
+        list:
+            @BindingWalk: binding := walk\binding
+            walk\row := binding\lists + index
+            walk\fields := binding\fields + walk\row\first
+            walk\step_count := 0U
+            walk\operand_count := 0U
+            walk\have := 0
+            walk\held := Operand\class\absent
+            walk\depth := 0
+            walk\separators := 0U
+            @ExpressionRoots: roots := walk\lists + index
+            roots\first := walk\root_count
+            # the square that names an operation holds its sign and its arguments, which the operator reads, and a list of
+            # arguments is the same: neither is a list of expressions
+            if: walk\row\operation != 0 || walk\row\class = Binding\classes\args
+                roots\count := 0U
+                return: 0
+            walk\here := 0U
+            while: walk\here < walk\row\count
+                size_t: at := walk\here
+                int: class := walk\fields[at]\class
+                if: class = Binding\fields\depth
+                    walk\depth := walk\fields[at]\slot
+                if: class != Binding\fields\skipped && class != Binding\fields\depth && class != Binding\fields\qualifier
+                    int: outcome := 0
+                    if: class = Operand\class\operation
+                        outcome := operation()
+                    else:
+                        outcome := operand()
+                    if: outcome != 0
+                        return: outcome
+                walk\here := at + 1U
+            if: walk\depth != 0
+                return: Expression\walk_rule_slot_to_int\refused(walk "E9" walk\depth)
+            if: finish() != 0
+                return: 1
+            roots\count := walk\root_count - roots\first
+            return: 0
+        # the list was opened by the field of a node, and the node requires something of what it holds, which is grouped by now, the
+        # groups that wrap one expression among it: a cast a TYPE and a value, a sizeof and a length one expression, a return one at
+        # most, a declaration its NAME and one initializer (E17), a call actuals that its inputs take (E10 to E13), a square the shape
+        # of an index, of a slice or of an Array literal. 0, or 1 where it is refused
+        contract:
+            # the square of a head holds the extent of one axis: it is read as any square is, and what the place asks of it, one value and
+            # no slice, is checked after, the slot being the Frame the head belongs to
+            @BindingList: heading := walk\binding\lists + index
+            if: heading\opening = Binding\openings\head
+                return: squared()
+            size_t: number := walk\lists[index]\owner
+            if: number = 0U
+                return: 0
+            @KernelArena: arena := walk\binding\arena
+            @ExpressionNode: owner := walk\nodes + (number - 1U)
+            int: field := Printer\arena_place\field(arena owner\slot)
+            if: field = Printer\field\square
+                return: squared()
+            if: field != Printer\field\frame
+                return: 0
+            @BindingList: row := walk\binding\lists + index
+            @lmx: head := Names\arena_slot\lookup(arena owner\slot)
+            if: head = 0
+                return: 0
+            size_t: count := walk\lists[index]\count
+            if: row\class = Binding\classes\actuals
+                return: actuals()
+            if: row\class = Binding\classes\typed
+                size_t: wanted := 1U
+                if: Printer\arena_name_word\equals(arena head "cast") != 0
+                    wanted := 2U
+                if: count != wanted
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            if: row\class = Binding\classes\declaring && count > 2U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            if: row\class = Binding\classes\plain
+                if: Printer\arena_name_word\equals(arena head "length") != 0 && count != 1U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+                if: Printer\arena_name_word\equals(arena head "return") != 0 && count > 1U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            return: 0
+        # the body of a square: an index of what stands before it, or of a word it is glued to, holds one expression, or the parts of a
+        # slice, one at most in each, with the colons between them; an Array literal holds elements and no colon (E17, E5). A Frame in the
+        # body whose head is a value is read as the head, the colon and the body it holds, again for the Frame that body ends with
+        # (grammar 5.7): values[lo:hi:step] is the three parts lo, hi and step. The parts of an index or a slice are kept with its list
+        squared:
+            @KernelArena: arena := walk\binding\arena
+            @BindingWalk: binding := walk\binding
+            if: binding\lists[index]\operation != 0
+                return: 0
+            # a square of a head is read as the square of an index is; the node whose field opened it is the Frame of the head, which
+            # no node holds, so that the slot of the Frame stands for it
+            int: heading := (cast: (int) (binding\lists[index]\opening = Binding\openings\head))
+            @@: where := binding\lists[index]\opener
+            int: indexed := 1
+            if: heading = 0
+                @ExpressionNode: owner := walk\nodes + (walk\lists[index]\owner - 1U)
+                where := owner\slot
+                @lmx: name := Names\arena_slot\lookup(arena where)
+                indexed := (cast: (int) ((name != 0 && length(name) > 1U) || owner\form = Expression\forms\subscript))
+            size_t:
+                current := index
+                parts := 1U
+                held := 0U
+                partial := 0U
+                stopped := 0U
+                stepped := 0U
+            while: 1
+                size_t:
+                    first := walk\lists[current]\first
+                    count := walk\lists[current]\count
+                    following := 0U
+                    at := 0U
+                while: at < count
+                    size_t: root := walk\roots[first + at]
+                    @ExpressionNode: item := walk\nodes + (root - 1U)
+                    if: item\form = Expression\forms\separator
+                        if: indexed = 0
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E5" item\slot)
+                        parts := parts + 1U
+                        if: parts > 3U
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E6" item\slot)
+                        held := 0U
+                    else:
+                        held := held + 1U
+                        if: held > 1U && indexed != 0
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E17" where)
+                        # the part is the expression, which a Frame whose head is a value ends with the head of
+                        if: parts = 1U
+                            partial := root
+                        if: parts = 2U
+                            stopped := root
+                        if: parts = 3U
+                            stepped := root
+                        size_t: leaf := Expression\walk_node_to_size_t\rightmost(walk root)
+                        if: Expression\walk_node_to_int\starts(walk leaf) != 0
+                            @ExpressionNode: frame := walk\nodes + (leaf - 1U)
+                            if: indexed = 0
+                                return: Expression\walk_rule_slot_to_int\refused(walk "E5" frame\slot)
+                            frame\form := Expression\forms\head
+                            parts := parts + 1U
+                            if: parts > 3U
+                                return: Expression\walk_rule_slot_to_int\refused(walk "E6" frame\slot)
+                            held := 0U
+                            following := frame\opens
+                    at := at + 1U
+                if: following = 0U
+                    break
+                current := following - 1U
+            # an index holds an expression; a square of a head with none leaves the extent unwritten, as []@lmx: names does
+            if: heading = 0 && indexed != 0 && parts = 1U && held = 0U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E17" where)
+            # the extent of an axis is one value, and a slice is none (E21)
+            if: heading != 0 && parts > 1U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E21" where)
+            walk\lists[index]\parts := parts
+            walk\lists[index]\start := partial
+            walk\lists[index]\stop := stopped
+            walk\lists[index]\step := stepped
+            return: 0
+        # the actuals of a call, matched with the inputs of what it calls by the counter of positions (semantics 7.6): an actual written
+        # a := value fills the input a, and any other fills the next position while no other position was named. The counter goes on
+        # where the position named is the next one, and is lost where it is another. A name that is no input is E10, an input filled
+        # twice E11, an actual beyond the inputs E12, and one that is not named after another position was is E13. A depth modifier of
+        # the call is the actual depth := value after them. What is called is known where the walk of Binding gave the head a result
+        # that has inputs; of any other call nothing is said
+        actuals:
+            @KernelArena: arena := walk\binding\arena
+            @BindingWalk: binding := walk\binding
+            @ExpressionNode: owner := walk\nodes + (walk\lists[index]\owner - 1U)
+            @BindingResult: result := Binding\walk_slot_to_ref_result\result(binding owner\slot)
+            if: result = 0
+                return: 0
+            # a Frame in a square is a call where it names a method
+            if: result\noun != Binding\nouns\call && (result\noun != Binding\nouns\sliced || result\kind != Binding\denotes\method)
+                return: 0
+            int: known := Expression\walk_result_to_int\prepare(walk result)
+            if: known < 0
+                return: known = -2
+            size_t: total := (cast: (size_t) known)
+            size_t:
+                first := walk\lists[index]\first
+                count := walk\lists[index]\count
+                counter := 0U
+            int: lost := 0
+            size_t: at := 0U
+            while: at < count
+                size_t:
+                    written := walk\roots[first + at]
+                    root := Expression\walk_node_to_size_t\unwrapped(walk written)
+                @ExpressionActual: given := walk\actuals + (first + at)
+                @@: label := Expression\walk_node_to_ref\labelled(walk root)
+                if: label != 0
+                    @lmx: name := Names\arena_slot\lookup(arena label)
+                    if: Expression\walk_total_name_slot_to_int\give(walk total name label) != 0
+                        return: 1
+                    size_t: place := Expression\walk_name_total_to_size_t\input(walk name total)
+                    if: lost = 0 && place - 1U = counter
+                        counter := counter + 1U
+                    else:
+                        lost := 1
+                    given\place := place
+                    given\label := label
+                else:
+                    @@: start := Expression\walk_node_to_ref\first(walk written)
+                    if: lost != 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E13" start)
+                    if: counter >= total
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E12" start)
+                    walk\formals[counter]\filled := 1
+                    given\place := counter + 1U
+                    counter := counter + 1U
+                at := at + 1U
+            return: Expression\walk_result_total_slot_depth_to_int\finish(walk result total owner\slot owner\depth)
+        # an operation, the sign or the word at the field being read: its form at this occurrence, by the classes of
+        # what stands before it and what comes after it (Operand); a bilateral one reduces what binds tighter and waits for its right
+        # argument, a prefix one begins an expression, which a value before it ends, and a suffix one takes the operand before it
+        operation:
+            @KernelArena: arena := walk\binding\arena
+            @@: slot := walk\fields[walk\here]\slot
+            @lmx: word := Names\arena_slot\lookup(arena slot)
+            if: word = walk\question
+                return: question()
+            if: word = walk\colon
+                return: colon()
+            # in a square a :: is two colons, the first of which may close a question mark
+            if: word = walk\twice && walk\row\squared != 0
+                if: colon() != 0
+                    return: 1
+                return: colon()
+            @ExpressionSign: sign := Expression\walk_slot_to_ref_sign\of(walk slot)
+            int: allowed := Operand\row_to_int\allowed(sign), left := walk\held
+            if: walk\have = 0
+                left := Operand\class\absent
+                if: walk\step_count != 0U
+                    left := Operand\class\operation
+            int:
+                right := Expression\walk_from_to_int\ahead(walk walk\here + 1U)
+                usage := Operand\left_right_allowed_to_int\usage(left right allowed)
+            if: usage = 0 || sign = 0
+                return: Expression\walk_rule_slot_to_int\refused(walk "E7" slot)
+            if: sign\kind = Expression\kinds\word
+                int: checked := Expression\walk_sign_usage_slot_to_int\inputs(walk sign usage slot)
+                if: checked != 0
+                    return: checked
+                ---
+            if: usage = Operand\uses\infix
+                if: Expression\walk_priority_rightward_to_int\reduced(walk (cast: (longlong) sign\priority) sign\rightward) != 0
+                    return: 1
+                Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\infix sign\priority)
+                walk\have := 0
+                return: 0
+            if: usage = Operand\uses\prefix
+                if: walk\have != 0 && finish() != 0
+                    return: 1
+                Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\prefix sign\threshold)
+                walk\have := 0
+                return: 0
+            if: Expression\walk_priority_rightward_to_int\reduced(walk (cast: (longlong) sign\priority) - 1 1) != 0
+                return: 1
+            if: Expression\walk_slot_form_to_int\wrapped(walk slot Expression\forms\suffix) != 0
+                return: 1
+            walk\have := 1
+            walk\held := Operand\class\value
+            return: 0
+        # a question mark: the condition is the value before it, and what binds tighter than a conditional is reduced into it. It waits
+        # open for its colon, which alone reduces it; no condition is E2
+        question:
+            @@: slot := walk\fields[walk\here]\slot
+            if: walk\have = 0 || walk\held != Operand\class\value
+                return: Expression\walk_rule_slot_to_int\refused(walk "E2" slot)
+            if: Expression\walk_priority_rightward_to_int\reduced(walk 15 1) != 0
+                return: 1
+            Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\conditional 15)
+            @ExpressionStep: step := walk\steps + (walk\step_count - 1U)
+            step\open := 1
+            step\base := walk\operand_count
+            walk\have := 0
+            return: 0
+        # a colon: it closes the nearest question mark that still waits for it, and what stands above that one is reduced into its
+        # first arm, which is an expression that is not empty (E3); with none waiting, in a square it separates the parts of a slice
+        # and anywhere else it is refused (E5)
+        colon:
+            @@: slot := walk\fields[walk\here]\slot
+            size_t: at := walk\step_count
+            while: at != 0U && walk\steps[at - 1U]\open = 0
+                at := at - 1U
+            if: at = 0U
+                if: walk\row\squared = 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E5" slot)
+                return: separated()
+            while: walk\step_count > at
+                if: Expression\walk_to_int\reduce(walk) != 0
+                    return: 1
+            @ExpressionStep: step := walk\steps + (at - 1U)
+            @ExpressionNode: made := walk\nodes + (step\number - 1U)
+            if: walk\operand_count <= step\base
+                return: Expression\walk_rule_slot_to_int\refused(walk "E3" made\slot)
+            walk\operand_count := walk\operand_count - 1U
+            made\right := walk\operands[walk\operand_count]
+            step\open := 0
+            walk\have := 0
+            return: 0
+        # a colon of a square that closes no question mark: the part before it ends, and the colon is a root of its own between the
+        # parts; a third separator is E6
+        separated:
+            @@: slot := walk\fields[walk\here]\slot
+            if: finish() != 0
+                return: 1
+            walk\separators := walk\separators + 1U
+            if: walk\separators > 2U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E6" slot)
+            walk\roots[walk\root_count] := Expression\walk_slot_form_to_size_t\made(walk slot Expression\forms\separator)
+            walk\root_count := walk\root_count + 1U
+            return: 0
+        # an operand, the field being read, which no operation takes: where an operand stands before it, a second expression begins,
+        # but for a free square after a value, which indexes it. What stands before the next field is what the operand leaves, which for
+        # a Frame that is called as a member of a path, and gives no value, is nothing
+        operand:
+            @KernelArena: arena := walk\binding\arena
+            @@: slot := walk\fields[walk\here]\slot
+            int: field := Printer\arena_place\field(arena slot)
+            if: walk\have != 0 && walk\held = Operand\class\value && field = Printer\field\square
+                @lmx: name := Names\arena_slot\lookup(arena slot)
+                if: name != 0 && length(name) = 1U
+                    if: Expression\walk_priority_rightward_to_int\reduced(walk 149 1) != 0
+                        return: 1
+                    return: Expression\walk_slot_form_to_int\wrapped(walk slot Expression\forms\subscript)
+            if: walk\have != 0 && finish() != 0
+                return: 1
+            # a depth modifier belongs to an operation or to a call
+            if: walk\depth != 0 && field != Printer\field\frame
+                return: Expression\walk_rule_slot_to_int\refused(walk "E9" walk\depth)
+            walk\operands[walk\operand_count] := Expression\walk_slot_form_to_size_t\made(walk slot Expression\forms\operand)
+            walk\operand_count := walk\operand_count + 1U
+            walk\have := 1
+            walk\held := walk\fields[walk\here]\after
+            return: 0
+        # the expression ends: what waits for its argument is reduced, and the operand left is a root; 0, or 1 where one is refused
+        finish:
+            while: walk\step_count != 0U
+                if: Expression\walk_to_int\reduce(walk) != 0
+                    return: 1
+            if: walk\operand_count = 1U
+                walk\roots[walk\root_count] := walk\operands[0]
+                walk\root_count := walk\root_count + 1U
+            walk\operand_count := 0U
+            walk\have := 0
+            walk\held := Operand\class\absent
+            return: 0
+    ---
+    walk_to_size_t:
+        @ExpressionWalk: walk
+        return: size_t
+        # how many nodes the grouping made, and how many of them are of a TYPE that is known: a description of P1, or a Structure of the
+        # program
+        nodes:
+            return: walk\node_count
+        known:
+            size_t: count := 0U, at := 0U
+            while: at < walk\node_count
+                if: walk\nodes[at]\type != 0 || walk\nodes[at]\owner != 0
+                    count := count + 1U
+                at := at + 1U
+            return: count
+        # how many actuals of the calls grouped fill an input of what they call
+        matched:
+            size_t: count := 0U, at := 0U
+            while: at < walk\root_count
+                if: walk\actuals[at]\place != 0U
+                    count := count + 1U
+                at := at + 1U
+            return: count
+    ---
+    walk_index_to_size_t:
+        @ExpressionWalk: walk
+        size_t: index
+        return: size_t
+        # how many expressions the list at index in the table of lists of Binding holds
+        roots:
+            return: walk\lists[index]\count
+        # the node whose field opened the list at index, 0 for the CODE of a method and a depth modifier
+        owner:
+            return: walk\lists[index]\owner
+    ---
+    walk_index_number_to_size_t:
+        @ExpressionWalk: walk
+        size_t: index number
+        return: size_t
+        # the root of the expression at number of the list at index: a node, 1 and up
+        root:
+            return: walk\roots[walk\lists[index]\first + number]
+    ---
+    walk_stack_size_t_to_size_t:
+        @ExpressionWalk: walk
+        @size_t: stack top
+        return: size_t
+        # the next node to do in the walk over the nodes of an expression, post-order, from the stack of what waits for its arguments (the
+        # root put on it, top its height): the number of a node that is not done and whose arguments all are, 0 where the walk is over. The
+        # nodes a node waits for are put on the stack. The caller does the node, marks it done and asks again; the step holds no state
+        # of its own, so that Typing and Extent, one of which is called from inside the other's, walk the same way
+        next:
+            while: \top != 0U
+                size_t: number := stack[\top - 1U]
+                if: walk\nodes[number - 1U]\done != 0
+                    \top := \top - 1U
+                    continue
+                size_t: pending := 0U, which := 0U
+                while: which < 3U
+                    size_t: child := Expression\walk_number_index_to_size_t\child(walk number which)
+                    if: child != 0U && walk\nodes[child - 1U]\done = 0
+                        \top := \top + 1U
+                        stack[\top - 1U] := child
+                        pending := pending + 1U
+                    which := which + 1U
+                if: pending = 0U
+                    return: number
+            return: 0U
+    ---
+    walk_number_index_to_size_t:
+        @ExpressionWalk: walk
+        size_t: number index
+        return: size_t
+        # the node that a node waits for at index, whose TYPE and static integer it is made of: the arguments of an operation, the arms of a
+        # conditional, the expression a group wraps, the TYPE of a cast and the expression it takes, the argument of a sizeof and of an
+        # alignof; 0 where there is none
+        child:
+            @KernelArena: arena := walk\binding\arena
+            @ExpressionNode: made := walk\nodes + (number - 1U)
+            if: made\form = Expression\forms\infix
+                if: index = 0U
+                    return: made\left
+                if: index = 1U
+                    return: made\right
+                return: 0U
+            if: made\form = Expression\forms\prefix || made\form = Expression\forms\suffix || made\form = Expression\forms\subscript
+                if: index = 0U
+                    return: made\left
+                return: 0U
+            if: made\form = Expression\forms\conditional
+                if: index = 0U
+                    return: made\left
+                if: index = 1U
+                    return: made\right
+                return: made\second
+            if: made\form != Expression\forms\operand || index > 1U
+                return: 0U
+            int: field := Printer\arena_place\field(arena made\slot)
+            if: field = Printer\field\group && index = 0U
+                return: Expression\walk_node_to_size_t\inner(walk number)
+            if: field = Printer\field\frame && made\opens != 0U && walk\lists[made\opens - 1U]\count != 0U
+                @lmx: head := Names\arena_slot\lookup(arena made\slot)
+                if: head = 0
+                    return: 0U
+                size_t: first := walk\lists[made\opens - 1U]\first
+                if: index = 0U && (Printer\arena_name_word\equals(arena head "cast") != 0 || Printer\arena_name_word\equals(arena head "zero") != 0 || Printer\arena_name_word\equals(arena head "sizeof") != 0 || Printer\arena_name_word\equals(arena head "alignof") != 0)
+                    return: walk\roots[first]
+                if: index = 1U && walk\lists[made\opens - 1U]\count > 1U && Printer\arena_name_word\equals(arena head "cast") != 0
+                    return: walk\roots[first + 1U]
+            return: 0U
+    ---
+    walk_node_to_int:
+        @ExpressionWalk: walk
+        size_t: number
+        return: int
+        # how the node at number is formed (Expression forms)
+        form:
+            return: walk\nodes[number - 1U]\form
+        # whether the value of a node is a static integer (Static states): none, known, or a constant expression whose evaluation is not
+        # defined; and where it is known, whether it is below zero. The typing gives it, after the TYPE
+        state:
+            return: walk\values[number - 1U]\state
+        negative:
+            return: walk\values[number - 1U]\negative
+        # whether a node is a Frame in a square whose head is a value, with which a slice starts, and which the colon after it and the
+        # rest of the square go on from
+        starts:
+            @KernelArena: arena := walk\binding\arena
+            @ExpressionNode: made := walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\operand || Printer\arena_place\field(arena made\slot) != Printer\field\frame
+                return: 0
+            @BindingResult: result := Binding\walk_slot_to_ref_result\result(walk\binding made\slot)
+            if: result = 0
+                return: 0
+            return: (cast: (int) (result\noun = Binding\nouns\sliced && result\kind = Binding\denotes\variable))
+        # how the operation that a free square names is written: 1 a sign or a word alone, 2 with the group of its arguments after it, 3
+        # a Frame, which the settings of the operation may follow; 0 for any other node
+        written:
+            @KernelArena: arena := walk\binding\arena
+            @BindingWalk: binding := walk\binding
+            size_t: opens := walk\nodes[number - 1U]\opens
+            if: opens = 0U || binding\lists[opens - 1U]\operation = 0
+                return: 0
+            @BindingList: row := binding\lists + (opens - 1U)
+            size_t: k := 0U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k >= row\count
+                return: 0
+            if: Printer\arena_place\field(arena binding\fields[row\first + k]\slot) = Printer\field\frame
+                return: 3
+            k := k + 1U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k < row\count
+                return: 2
+            return: 1
+        # what a typed node is: a value (Expression sorts), a TYPE written as an operand, or 0 where nothing is known of it
+        sort:
+            return: walk\nodes[number - 1U]\sort
+        # the priority of the operation of a node: that of a bilateral or a suffix one, the threshold of the argument of a prefix one; 0
+        # for an operand
+        priority:
+            @ExpressionNode: made := walk\nodes + (number - 1U)
+            if: made\form = Expression\forms\operand
+                return: 0
+            @ExpressionSign: sign := Expression\walk_slot_to_ref_sign\of(walk made\slot)
+            if: sign = 0
+                return: 0
+            if: made\form = Expression\forms\prefix
+                return: sign\threshold
+            return: sign\priority
+        # whether the operation of a node binds to the right
+        rightward:
+            @ExpressionNode: made := walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\infix
+                return: 0
+            @ExpressionSign: sign := Expression\walk_slot_to_ref_sign\of(walk made\slot)
+            if: sign = 0
+                return: 0
+            return: sign\rightward
+    ---
+    walk_node_to_size_t:
+        @ExpressionWalk: walk
+        size_t: number
+        return: size_t
+        # the left argument of a node, or the argument of a prefix and of a suffix, as a node; 0 where it has none
+        left:
+            return: walk\nodes[number - 1U]\left
+        # the right argument of a node, the first arm of a conditional
+        right:
+            return: walk\nodes[number - 1U]\right
+        # the second arm of a conditional
+        second:
+            return: walk\nodes[number - 1U]\second
+        # how many levels of pointers there are over the Structure that a node is of
+        levels:
+            return: walk\nodes[number - 1U]\levels
+        # the list that the field of a node opened, as its number in the table of lists of Binding plus one: the actuals of a call, the
+        # body of a square, the fields of a group; 0 where it opened none
+        opened:
+            return: walk\nodes[number - 1U]\opens
+        # how many actuals the call of a node has: the expressions of the list its field opened
+        actuals:
+            size_t: opens := walk\nodes[number - 1U]\opens
+            if: opens = 0U
+                return: 0U
+            return: walk\lists[opens - 1U]\count
+        # the expression that a group wraps, the root of the list of a group that holds one expression, as a comma makes one of an
+        # expression of several fields; 0 for any other node, and for a group of none or of several
+        inner:
+            @KernelArena: arena := walk\binding\arena
+            @ExpressionNode: made := walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\operand || made\opens = 0U
+                return: 0U
+            if: Printer\arena_place\field(arena made\slot) != Printer\field\group
+                return: 0U
+            if: walk\lists[made\opens - 1U]\count != 1U
+                return: 0U
+            return: walk\roots[walk\lists[made\opens - 1U]\first]
+        # the node of the last operand of the expression a node is the root of, which what an operation takes last is: the right side of a
+        # bilateral one, the argument of a prefix one, the second arm of a conditional; the node itself where it is none of them
+        rightmost:
+            size_t: at := number
+            while: 1
+                @ExpressionNode: here := walk\nodes + (at - 1U)
+                size_t: inside := 0U
+                if: here\form = Expression\forms\infix
+                    inside := here\right
+                if: here\form = Expression\forms\prefix
+                    inside := here\left
+                if: here\form = Expression\forms\conditional
+                    inside := here\second
+                if: inside = 0U
+                    break
+                at := inside
+            return: at
+        # how many parts the index or the slice that the square of a node holds has: one for an index, two or three for a slice; 0 where
+        # the node is no square
+        parts:
+            size_t: opens := walk\nodes[number - 1U]\opens
+            if: opens = 0U
+                return: 0U
+            return: walk\lists[opens - 1U]\parts
+        # the node a node stands for once the groups that wrap one expression are taken off it, as many as there are
+        unwrapped:
+            size_t: at := number
+            while: 1
+                size_t: inside := Expression\walk_node_to_size_t\inner(walk at)
+                if: inside = 0U
+                    break
+                at := inside
+            return: at
+    ---
+    walk_node_to_ulonglong:
+        @ExpressionWalk: walk
+        size_t: number
+        return: ulonglong
+        # the magnitude of the static integer of a node, where its state is known
+        magnitude:
+            return: walk\values[number - 1U]\magnitude
+    ---
+    walk_node_to_lmx:
+        @ExpressionWalk: walk
+        size_t: number
+        return: @lmx
+        # the TYPE of the value of a node as P1 describes it, 0 where it is none, or not known, or where a Structure of the program holds it
+        type:
+            return: walk\nodes[number - 1U]\type
+        # the Structure of the program, or the record of a layout, that the value of a node is, or points to, with the levels of pointers
+        # (Expression\walk_node_to_size_t\levels) over it; 0 where it is none
+        owner:
+            return: walk\nodes[number - 1U]\owner
+    ---
+    walk_node_to_ref:
+        @ExpressionWalk: walk
+        size_t: number
+        return: @@
+        # the slot of the field a node comes from
+        slot:
+            return: walk\nodes[number - 1U]\slot
+        # the slot of the depth modifier the operation of a node takes; 0 where it takes none
+        depth:
+            return: walk\nodes[number - 1U]\depth
+        # the slot of the field that names the operation a free square is, its sign, its Frame or its word; 0 for any other node
+        matrix:
+            @BindingWalk: binding := walk\binding
+            size_t: opens := walk\nodes[number - 1U]\opens
+            if: opens = 0U || binding\lists[opens - 1U]\operation = 0
+                return: 0
+            @BindingList: row := binding\lists + (opens - 1U)
+            size_t: k := 0U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k >= row\count
+                return: 0
+            return: binding\fields[row\first + k]\slot
+        # the slot of the word that labels an actual whose root is the node, which is written a := value with a word on the left of
+        # the :=; 0 for any other
+        labelled:
+            @KernelArena: arena := walk\binding\arena
+            @ExpressionNode: made := walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\infix || made\left = 0U
+                return: 0
+            if: Names\arena_slot\lookup(arena made\slot) != walk\assign
+                return: 0
+            @ExpressionNode: word := walk\nodes + (made\left - 1U)
+            if: word\form != Expression\forms\operand
+                return: 0
+            if: Printer\arena_place\field(arena word\slot) != Printer\field\atom || Printer\arena_place\operator(arena word\slot) != 0
+                return: 0
+            @lmx: name := Names\arena_slot\lookup(arena word\slot)
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            return: word\slot
+        # the slot of the field an expression starts at, the one the node at its root is written from: the field of its leftmost operand
+        first:
+            size_t: at := number
+            while: 1
+                @ExpressionNode: here := walk\nodes + (at - 1U)
+                if: here\left = 0U
+                    break
+                if: here\form != Expression\forms\infix && here\form != Expression\forms\suffix && here\form != Expression\forms\subscript && here\form != Expression\forms\conditional
+                    break
+                at := here\left
+            return: walk\nodes[at - 1U]\slot
+    ---
+    walk_owner_at_to_size_t:
+        @ExpressionWalk: walk
+        size_t: owner at
+        return: size_t
+        # what the actual written at at (from 0) in the call of a node is, among the expressions of the list its field opened: its
+        # value, which is the root with the groups that wrap one expression taken off, or the right side of it where it is written
+        # a := value
+        actual:
+            size_t:
+                slot := walk\lists[walk\nodes[owner - 1U]\opens - 1U]\first + at
+                root := Expression\walk_node_to_size_t\unwrapped(walk walk\roots[slot])
+            if: walk\actuals[slot]\label != 0
+                return: walk\nodes[root - 1U]\right
+            return: root
+        # the node of the part at at (0 the start, 1 the stop, 2 the step) of the index or the slice that the square of a node holds; 0
+        # where that part is left out
+        part:
+            @ExpressionRoots: kept := walk\lists + (walk\nodes[owner - 1U]\opens - 1U)
+            if: at = 0U
+                return: kept\start
+            if: at = 1U
+                return: kept\stop
+            return: kept\step
+        # the position, 1 and up in the order of their declaration, of the input that the actual written at at fills; 0 where it
+        # fills none, as where nothing is known of what is called
+        place:
+            return: walk\actuals[walk\lists[walk\nodes[owner - 1U]\opens - 1U]\first + at]\place
+    ---
+    walk_owner_at_to_ref:
+        @ExpressionWalk: walk
+        size_t: owner at
+        return: @@
+        # the slot of the word that labels the actual written at at, 0 where it is not written a := value
+        label:
+            return: walk\actuals[walk\lists[walk\nodes[owner - 1U]\opens - 1U]\first + at]\label
+        # the slot of the declaration of the input that the actual written at at fills, in the DATA of what is called; 0 where it
+        # fills none
+        formal:
+            size_t: place := Expression\walk_owner_at_to_size_t\place(walk owner at)
+            if: place = 0U
+                return: 0
+            @BindingWalk: binding := walk\binding
+            @BindingResult: result := Binding\walk_slot_to_ref_result\result(binding walk\nodes[owner - 1U]\slot)
+            if: result = 0
+                return: 0
+            return: Binding\walk_result_size_t_to_ref\formal(binding result place - 1U)
+    ---
+    walk_owner_at_to_lmx:
+        @ExpressionWalk: walk
+        size_t: owner at
+        return: @lmx
+        # the name of the input that the actual written at at fills; 0 where it fills none
+        formal:
+            @@: declared := Expression\walk_owner_at_to_ref\formal(walk owner at)
+            if: declared = 0
+                return: 0
+            @BindingWalk: binding := walk\binding
+            @KernelArena: arena := binding\arena
+            return: Binding\walk_container_at_to_lmx\declared(binding binding\container Binding\arena_list_slot_to_size_t\index(arena binding\container declared))

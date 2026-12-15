@@ -1,0 +1,26 @@
+Ops:
+    left :int
+    right :lmx
+    return: int
+    weighted:
+        return: left * 100 + right[0] * 10 + right[1]
+
+BinaryOperatorTemplate:
+    left :int 1
+    right :int 1
+
+OperatorRegistration:
+    operation :@ @(Ops\weighted)
+    template :lmx @BinaryOperatorTemplate
+
+# Run install before translating Probe; a group remains one right operand.
+OperatorSetup:
+    install:
+        position :size_t length(sys.operators)
+        sys.resize(sys.operators, position + 1)
+        sys.operators[position] := @OperatorRegistration
+
+Probe:
+    return: int
+    run:
+        return: 2 Ops\weighted (3 4)

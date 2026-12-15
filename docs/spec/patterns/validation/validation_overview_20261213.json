@@ -1,0 +1,143 @@
+{
+  "edition": "2026-12-13",
+  "status": "PASS",
+  "scope": "Current source/document/publication evidence only; not language execution.",
+  "source_model_sha256": "e5e2b1290b93a32923531a375b9bfc5f0bd6c3f3af125cbe1fd8abc44869bf5b",
+  "source_packet": {
+    "receipt": "validation/current_revision_checks_20261213.json",
+    "status": "PASS",
+    "sha256": "45e37a34a25146a551aae192548523f4f56bb0fbcf652d70a630253bb008cec0",
+    "scope": "Resolution of local Markdown paths and anchors in patterns and comparision. Source checks only."
+  },
+  "source_and_publication_status": "PASS",
+  "evidence": {
+    "recount": {
+      "receipt": "validation/recount_report.json",
+      "status": "PASS",
+      "sha256": "0c76fc5122ca004e9aa3d4381020354c17ec4566efdb7993a4028cf3361755b7"
+    },
+    "publication": {
+      "receipt": "validation/publication_checks.json",
+      "status": "PASS",
+      "sha256": "3fdb7d80d31f203de94cf04f4c3b06515b59704b907431d44f70b7d94f660989"
+    },
+    "core": {
+      "receipt": "LMX_Fn_Receivers/tests/STATIC_REPORT.json",
+      "status": "PASS",
+      "sha256": "08bbe1c581eb66d2b56b7882d8b4d3cc3f7f17af882e73883c7d72538fa791df"
+    },
+    "visual_review": {
+      "receipt": "validation/visual_review_20261213.json",
+      "status": "PASS",
+      "sha256": "dd36d4e284b7bf73bca09cb3d1bee630d18e48b30248aaa3078279efd09ff991",
+      "automated_receipt_refreshed_since_review": false
+    },
+    "operand_depth": {
+      "receipt": "LMX_Fn_Receivers/tests/operand_depth_source_20261213.json",
+      "status": "PASS",
+      "sha256": "bd67119076289a4a18ae5190df42e7766710c859ae274d96308c18a288dea092"
+    },
+    "julia": {
+      "receipt": "../comparision/julia_comparison/validation/check_report.json",
+      "status": "PASS",
+      "sha256": "372ecdbf190f7cf772ce131beaf951a7bf5fc15d709ff09b58d9e47695002fe5"
+    },
+    "haskell": {
+      "receipt": "../comparision/haskell_comparision/validation/check_receipt.json",
+      "status": "PASS",
+      "sha256": "42d999a8dce5269851a1e75e76a8dc4e9899a555558556750f5b5a5466568abc"
+    },
+    "sbcl": {
+      "receipt": "../comparision/SBCL_comparison/validation/workflow_source_checks.json",
+      "status": "PASS",
+      "sha256": "b623a8d976f87d569ce69d7878d103c9bdbb71e6324f3ec691d05dcaebcd6f75"
+    },
+    "perl": {
+      "receipt": "../comparision/perl_comparison/validation/final_consistency.json",
+      "status": "PASS",
+      "sha256": "6de63db4744690fefc8195c0df9c2a11b9c8dd46da0aae2bec939b04e91128c2"
+    }
+  },
+  "artifacts": [
+    {
+      "receipt": "validation/pdf_generation_20261213.json",
+      "status": "PASS",
+      "sha256": "a2575c2779d230c303685b4a435be3d7508d17552c6b08dd6ea2a6d7dd5bab9b",
+      "files": 21,
+      "errors": [],
+      "current_edition_files": 21
+    },
+    {
+      "receipt": "validation/workbook_publication_20261213.json",
+      "status": "PASS",
+      "sha256": "687ad0021762f199ac1fa67cb8dc75e274ea0330db0dc992be38586cb24e246a",
+      "files": 21,
+      "errors": [],
+      "current_edition_files": 21
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "documents": 20,
+    "mirrors": 1,
+    "pdf_files": 21,
+    "xlsx_files": 21,
+    "lmx_style_clients": 112,
+    "lmx_style_listings": 224,
+    "examples": {
+      "lmx_examples": 99,
+      "lmx_style_listings": 198,
+      "unique_lmx_client_sources": 175,
+      "complete_pairs": 83,
+      "implementation_comparisons": 24,
+      "source_files": 350
+    }
+  },
+  "current_execution": {
+    "lmx_parser": "NOT_RUN",
+    "lmx_translator": "NOT_RUN",
+    "lmx_runtime": "NOT_RUN",
+    "pd01_production_integration": "NOT_RUN",
+    "julia": "NOT_RUN",
+    "haskell": "NOT_RUN",
+    "sbcl": "NOT_RUN",
+    "perl": "NOT_RUN",
+    "native_excel": "NOT_RUN"
+  },
+  "previous_receipts": [
+    {
+      "receipt": "../comparision/perl_comparison/validation/client_tests.json",
+      "sha256": "22c42af2bc6b43760cf71a1d6c5f3496bbbaba7cfb172e8c4a06ac740262541c",
+      "recorded_status": "PASS",
+      "use": "Prior recorded execution only; not re-executed or promoted to current runtime PASS."
+    },
+    {
+      "receipt": "../comparision/SBCL_comparison/validation/common_lisp.json",
+      "sha256": "793a42e5ec47ef30e77e722251f24a0bc9526772121500af928f870195c148f7",
+      "recorded_status": "NOT_RUN",
+      "use": "Prior recorded execution only; not re-executed or promoted to current runtime PASS."
+    },
+    {
+      "receipt": "../comparision/SBCL_comparison/validation/implementation_execution.json",
+      "sha256": "465758814d6e61bad9e3e29e88cdc729f6456a2a9a353cfff85751f5671796c6",
+      "recorded_status": "PASS",
+      "use": "Prior recorded execution only; not re-executed or promoted to current runtime PASS."
+    },
+    {
+      "receipt": "10_algorithms/tests/validation.json",
+      "sha256": "4a8219132a684b2cbe7778bc83b37abc8d981a707d7b5777744ecb74b5dfa95d",
+      "recorded_status": "PASS",
+      "use": "Prior recorded execution only; not re-executed or promoted to current runtime PASS."
+    },
+    {
+      "receipt": "11_state_and_simulation_patterns/tests/validation_results.json",
+      "sha256": "8a6c28c7037fbf55c2d56ff3c3385b23a6e83370f47c4797b8d90c8c16620058",
+      "recorded_status": "PARTIAL",
+      "use": "Prior recorded execution only; not re-executed or promoted to current runtime PASS."
+    }
+  ],
+  "dynamic_type_prefix": {
+    "production_acceptance": "NOT_RUN"
+  },
+  "execution_note": "This summary generator invokes no compiler, interpreter, language harness or publication exporter. Historical executions retain only their recorded scope."
+}

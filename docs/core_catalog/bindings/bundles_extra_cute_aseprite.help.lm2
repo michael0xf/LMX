@@ -1,0 +1,95 @@
+C99Help_bundles_extra_cute_aseprite:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "bundles_extra:cute_aseprite"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/bundles_extra_cute_aseprite.lmx"
+    methodGuide :[]char "help/bundles_extra_cute_aseprite.md#method-capi_b2567857a78fadec"
+    Brief:
+        title :[]char "cute_aseprite sprite assets"
+        summary :[]char "Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. Release successfully loaded documents with cute_aseprite_free."
+        operation :[]char "Verify that a guaranteed absent input file returns a native null document."
+        nativeSymbol :[]char "cute_aseprite_load_from_file"
+        cDeclaration :[]char "ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )"
+        nativeResult :[]char "ase_t *"
+        resultModel :[]char "@ase_t"
+        adapterResult :[]char "@ase_t"
+        version :[]char "1.04"
+        license :[]char "zlib (selected alternative; public-domain alternative also retained)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "cute_aseprite — анимация спрайтов"
+            summary :[]char "Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. Успешно загруженный документ освобождается через cute_aseprite_free."
+            operation :[]char "Проверка, что загрузка заведомо отсутствующего файла возвращает нулевой нативный указатель на документ."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use a fixture directory where the named file is known not to exist; do not feed malformed memory to this loader because its parser contains assertions."
+    ---
+    Fixture:
+        entry :[]char "capi_b2567857a78fadec"
+        adapter :[]char "image\\sprite\\cute_aseprite_load_from_file"
+        call :[]char "image\\sprite\\cute_aseprite_load_from_file"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "path"
+            meaning :[]char "A zero-terminated path absent from an isolated fixture directory, for example fixture/absent.aseprite."
+        argument01:
+            name :[]char "mem_ctx"
+            meaning :[]char "Native null allocation context using the default allocator."
+            valueNotation :[]char "0"
+    ---
+    Examples:
+        usage:
+            const: path :@char
+            mem_ctx :@
+            return: @image\sprite\cute_aseprite\ase_t
+            run:
+                return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
+    ---
+    Tests:
+        file :[]char "bundles_extra_cute_aseprite.help.lm2"
+        entry :[]char "C99Help_bundles_extra_cute_aseprite\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_bundles_extra_cute_aseprite\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Verify that a guaranteed absent input file returns a native null document."
+        behavior:
+            const: path :@char
+            mem_ctx :@
+            return: int
+            check:
+                const: input00_00 :@char path
+                input00_01 :@ mem_ctx
+                actual00 :@image\sprite\cute_aseprite\ase_t C99Help_bundles_extra_cute_aseprite\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h"
+            line :int 866
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Failure to open the file returns NULL before parsing; invalid magic instead asserts at line 951."
+            sha256 :[]char "7a089cd519ec07ad0a19b17a431e4d42eebf33ba29805c2a0d674e36fa4383fe"
+        upstream000:
+            url :[]char "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h"
+            line :int 866
+            kind :[]char "header_implementation"
+            symbol :[]char "cute_aseprite_load_from_file"
+            sha256 :[]char "7a089cd519ec07ad0a19b17a431e4d42eebf33ba29805c2a0d674e36fa4383fe"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-866"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-866"

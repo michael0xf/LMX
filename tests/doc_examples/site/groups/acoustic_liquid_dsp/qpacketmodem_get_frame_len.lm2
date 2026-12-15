@@ -1,0 +1,2 @@
+measured :uint audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
+atLeast16 :int (measured >= 16)

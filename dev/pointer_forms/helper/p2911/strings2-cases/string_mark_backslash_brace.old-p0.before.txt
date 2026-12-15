@@ -1,0 +1,6 @@
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a\{b}c""
+      MIX at 3 structure fields=1
+        atom "b"
+l2_eternal_driver: 42 checks, 0 roots

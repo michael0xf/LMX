@@ -1,0 +1,20 @@
+# book #selection-examples: W and E fit one declaration with one formal: a one-field S whose field is a Structure is two
+# candidates, ambiguity; opening is no longer only an attempt after W (the book, #declaration-selection, #selection-examples).
+# Migration (K13, coder 4 Dec 2026): the header's ambiguity is history -- the removed W/E reading; refusal 3 is the several
+# declarations of one call name (К2, the author 4 Dec 2026; book :1584, :1598), and one declaration fits here: f(S) passes
+# one actual by the chosen place's contract (book :1599) and runs -- seen 1.
+(
+    Observed:
+        int: seen 0
+)
+@: Model ()
+fn: f (@: s Model) int
+    @: shared node[0]
+    shared\Observed\seen := 1
+    return: 1
+sub: main () (
+    A(int: x 1)
+    S(@: s A)
+)
+    f(S)
+main()

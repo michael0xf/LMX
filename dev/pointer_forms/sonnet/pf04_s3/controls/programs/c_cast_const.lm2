@@ -1,0 +1,4 @@
+fn: ctl_const (@: x) int
+    @char: q 0
+    q := (cast: (@char) (cast: (const: @char) x))
+    return: 42

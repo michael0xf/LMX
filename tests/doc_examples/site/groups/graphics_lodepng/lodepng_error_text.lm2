@@ -1,0 +1,2 @@
+const: address :@char image\lodepng\lodepng_error_text(code)
+hasAddress :int (address != 0)

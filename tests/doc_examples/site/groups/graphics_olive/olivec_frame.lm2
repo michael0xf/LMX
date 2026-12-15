@@ -1,0 +1,3 @@
+if: hasItem
+    image\olive\olivec_frame(oc x y w h thiccness color)
+    calls += 1

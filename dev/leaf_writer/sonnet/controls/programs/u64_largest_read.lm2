@@ -1,0 +1,10 @@
+# u64_largest_read: a path reads the largest value (u64).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    u64: x 18446744073709551615U
+)
+int: a 41
+if: S\x = 18446744073709551615U
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

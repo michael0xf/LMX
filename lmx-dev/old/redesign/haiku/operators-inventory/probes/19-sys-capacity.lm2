@@ -1,0 +1,3 @@
+probe:
+    run:
+        size_t: c sys\capacity(probe)

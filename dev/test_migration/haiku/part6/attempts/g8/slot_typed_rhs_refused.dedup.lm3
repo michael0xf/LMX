@@ -1,0 +1,29 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: calls 0
+    int: before 0
+    int: after 0
+)
+int: before 0
+int: after 0
+@: Holder (A(int: value 1); @: p A; Target(int: value 7))
+@: rhs_case (
+    return: int
+    rhs:
+        Observed\calls := Observed\calls + 1
+        return: 1
+    end: rhs
+)
+before := 1
+Holder\Target[0] := Holder[rhs_case\rhs()]
+after := 1
+
+@: main_case (
+    main:
+        Observed\calls := Observed\calls
+        Observed\before := before
+        Observed\after := after
+    end: main
+)
+main_case\main()
+

@@ -1,0 +1,17 @@
+# name_over_fn: a path write over a declaration fn: read stores the value under the name of the last step, read (design section 3.1, the name of the new record).
+# Expected after the change: the read of S\read gives 7; the exit is 47.
+# Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
+(
+    @: S (
+        fn: read () int
+            return: 1
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\S\read := 7
+    return: 40 + shared\S\read
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

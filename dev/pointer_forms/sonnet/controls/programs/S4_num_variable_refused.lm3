@@ -1,0 +1,11 @@
+# S4_num_variable_refused: an int variable is a numeric row: its number 5 is the address candidate, unknown: refused 4
+# Form: p := i
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        int: i 5
+        int: j 5
+        @int: p @j
+        p := i
+        data\seen := 1

@@ -1,0 +1,2 @@
+observed :size_t net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+matches :int (observed = expected)

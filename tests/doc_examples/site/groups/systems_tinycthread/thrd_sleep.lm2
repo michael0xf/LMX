@@ -1,0 +1,3 @@
+int:
+    observed := os\thread\tinycthread\thrd_sleep(time_point remaining)
+    matches := observed = expected

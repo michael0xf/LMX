@@ -1,0 +1,8 @@
+# Known case (Codex): `[]unsigned: items [3U]`. Norm (TYPE_DECLARATION_FORMS, initializer literals): the left requirement gives the element
+# type; representable literals initialize unsigned elements directly. Expected: first = 3. Entry Trial\read (accepted shape of index.lm3).
+[]unsigned: items [3U]
+Observed:
+    unsigned: first 0U
+Trial:
+    read:
+        Observed\first := items[0]

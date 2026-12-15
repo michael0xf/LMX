@@ -1,0 +1,7 @@
+"hello"
+"line one\nline two"
+"quote: \" and backslash: \\"
+"octal A: \101; hex A: \x41; lambda: \u03BB"
+"grinning face: \U0001F600"
+L"wide text"
+'a'

@@ -1,0 +1,10 @@
+Holder:
+    loaded :int 0
+    value :int 0
+    load :@
+    return: int
+    get:
+        if: !\loaded
+            \value := \load()
+            \loaded := 1
+        return: \value

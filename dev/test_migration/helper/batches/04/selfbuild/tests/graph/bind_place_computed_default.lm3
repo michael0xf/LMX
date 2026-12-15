@@ -1,0 +1,31 @@
+# A computed default replaced by an actual, or not used, does not run (the book, #binding-autofill, #callable-observations).
+@: Observed (int: ticks 0; int: seen 0; int: unused 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\ticks := Observed\ticks + 1
+        return: 40
+    )
+)
+@: CalleeArea (
+    int: x TickArea\tick()
+    return: int
+    callee(
+        return: x
+    )
+)
+@: IdleArea (
+    int: x TickArea\tick()
+    return: int
+    idle(
+        return: 1
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CalleeArea\callee(3)
+        Observed\unused := IdleArea\idle()
+    )
+)
+MainArea\main()

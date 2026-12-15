@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_set_meta_block_size(size)
+    succeeded := status = 0

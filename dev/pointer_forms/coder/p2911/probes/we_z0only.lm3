@@ -1,0 +1,16 @@
+# whole_empty, 4 Dec 2026: one line only -- `int: z0 zero()`, a call with no actuals as a root initializer.
+# Norm: docs/spec/LMX_semantics.ru.md #structural-call (:1212 `C()` -- empty sequence of actuals).
+# Expected by the norm: z0 = 7.
+(
+    Observed:
+        int: z0 0
+)
+fn: zero () int
+    return: 7
+end: zero
+int: z0 zero()
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\z0 := z0
+main()

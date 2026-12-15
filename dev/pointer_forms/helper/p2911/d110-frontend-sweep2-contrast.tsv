@@ -1,0 +1,7 @@
+frontend	unit	route	rc	verdict	detail
+stage-linux-str11	lmx_graph	fullargv	0	PASS	out=e2f8e9a8b8fc20e0 bytes=732203 9s
+stage-linux-str11	lmx_graph_run	fullargv	0	PASS	out=1bf9f89997df1f7c bytes=2075545 78s
+stage-linux-s5-15	lmx_graph	fullargv	0	PASS	out=e2f8e9a8b8fc20e0 bytes=732203 9s
+stage-linux-s5-15	lmx_graph_run	fullargv	0	PASS	out=1bf9f89997df1f7c bytes=2075545 78s
+seed-feh01-path-test	lmx_graph	fullargv(seed-argv0)	0	PASS	out=e2f8e9a8b8fc20e0 bytes=732203 11s
+seed-feh01-path-test	lmx_graph_run	fullargv(seed-argv0)	0	PASS	out=1bf9f89997df1f7c bytes=2075545 92s

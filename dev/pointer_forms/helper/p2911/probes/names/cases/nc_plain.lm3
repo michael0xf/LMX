@@ -1,0 +1,7 @@
+# nc_plain: CONTROL -- the same shape with a bare name, no backquotes; shows the probe shape itself is sound.
+Case:
+    int: seen 0
+    outer:
+        int: probe 7
+    run:
+        data\seen := outer\probe

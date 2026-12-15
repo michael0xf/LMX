@@ -1,0 +1,11 @@
+batch 01 receipt v6 - helper - review 08 applied (rule 25): A 3, B 15, C 2
+
+selfbuild/tests/graph/bridge_calls_structure.lm3 712da2ad9374c395ed4d8ff129a7ba5d7e47dde22402e37a6d8d1abe3d4790d5
+selfbuild/tests/graph/bridge_fn_dispatch.lm3 40902a5f91f4c9b6cf8fec2de3296ca13945de478c03d85aaa5b636f3952f377
+selfbuild/tests/graph/call_in_fn.lm3 c06c40e41d01938c75ef6f0941023f1ca27930f9b062b2b9dc206f67c81ef097
+
+bridge_*: rule 25 Observed variant - const: Observed int: r 0; the former Main action in R0 code writes Observed\r; observation place change named in cards; expectations 8 (10) + D seen 1 marked pre-run.
+call_in_fn: rules comment removed from the text (rule 15), first line states the current entry form; one role named for @: Log/Host/Pick (declaring records with data, confirmed by usages).
+Root-slot/Main-call-checking lines in future batches -> preparation rows with that question. Batch 02 cards follow.
+
+RUN VERIFICATION (sonnet runner run_texts.py, commit 3add9ac8d; logs build2/test_migration/run-03): bridge_calls_structure exit 0, r 8, seen 1; bridge_fn_dispatch exit 0, r 10, seen 1; call_in_fn exit 0, made 2, seen 7, after 1; callable_over_given_data (batches/02) exit 0, seen 6, x 5, y 6. All four PASS. Parties 01+02 accepted as drafts by sonnet (-19).

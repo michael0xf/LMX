@@ -1,0 +1,68 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_base_sobol:
+    Facades:
+        lmx_sobol_i4_bit_hi1 :: random\sobol\case\int\n
+        lmx_sobol_i4_bit_lo0 :: random\sobol\case\int\n
+        lmx_sobol_i4_sobol :: random\sobol\case\mixed_int_ref_int_float_array_parameter\dim_num_seed_quasi_to_void
+        lmx_sobol_i4_sobol_generate :: random\sobol\case\int\m_n_skip_to_ref_float
+        lmx_sobol_i4_uniform :: random\sobol\case\mixed_int_int_ref_int\b_c_seed
+        lmx_sobol_i8_bit_hi1 :: random\sobol\case\longlong\n_to_int
+        lmx_sobol_i8_bit_lo0 :: random\sobol\case\longlong\n_to_int
+        lmx_sobol_i8_max :: random\sobol\case\longlong\i1_i2
+        lmx_sobol_i8_min :: random\sobol\case\longlong\i1_i2
+        lmx_sobol_i8_sobol :: random\sobol\case\mixed_int_ref_longlong_double_array_parameter\dim_num_seed_quasi_to_void
+        lmx_sobol_i8_sobol_generate :: random\sobol\case\int\m_n_skip_to_ref_double
+        lmx_sobol_i8_uniform :: random\sobol\case\mixed_longlong_longlong_ref_int\b_c_seed
+        lmx_sobol_r4_nint :: random\sobol\case\float\x_to_int
+        lmx_sobol_r4_uniform_01 :: random\sobol\case\ref_int\seed_to_float
+        lmx_sobol_r8_nint :: random\sobol\case\double\x_to_int
+        lmx_sobol_r8_uniform_01 :: random\sobol\case\ref_int\seed_to_double
+        lmx_sobol_r8mat_write :: random\sobol\case\mixed_const_char_ptr_int_int_double_array_parameter\output_filename_m_n_table_to_void
+        lmx_sobol_tau_sobol :: random\sobol\case\int\dim_num
+    Native:
+        lmx_sobol_i4_bit_hi1 :: random\sobol\case\int\n
+        lmx_sobol_i4_bit_lo0 :: random\sobol\case\int\n
+        lmx_sobol_i4_sobol :: random\sobol\case\mixed_int_ref_int_float_array_parameter\dim_num_seed_quasi_to_void
+        lmx_sobol_i4_sobol_generate :: random\sobol\case\int\m_n_skip_to_ref_float
+        lmx_sobol_i4_uniform :: random\sobol\case\mixed_int_int_ref_int\b_c_seed
+        lmx_sobol_i8_bit_hi1 :: random\sobol\case\longlong\n_to_int
+        lmx_sobol_i8_bit_lo0 :: random\sobol\case\longlong\n_to_int
+        lmx_sobol_i8_max :: random\sobol\case\longlong\i1_i2
+        lmx_sobol_i8_min :: random\sobol\case\longlong\i1_i2
+        lmx_sobol_i8_sobol :: random\sobol\case\mixed_int_ref_longlong_double_array_parameter\dim_num_seed_quasi_to_void
+        lmx_sobol_i8_sobol_generate :: random\sobol\case\int\m_n_skip_to_ref_double
+        lmx_sobol_i8_uniform :: random\sobol\case\mixed_longlong_longlong_ref_int\b_c_seed
+        lmx_sobol_r4_nint :: random\sobol\case\float\x_to_int
+        lmx_sobol_r4_uniform_01 :: random\sobol\case\ref_int\seed_to_float
+        lmx_sobol_r8_nint :: random\sobol\case\double\x_to_int
+        lmx_sobol_r8_uniform_01 :: random\sobol\case\ref_int\seed_to_double
+        lmx_sobol_r8mat_write :: random\sobol\case\mixed_const_char_ptr_int_int_double_array_parameter\output_filename_m_n_table_to_void
+        lmx_sobol_tau_sobol :: random\sobol\case\int\dim_num
+
+C99SignatureIndex_base_sobol:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "base:sobol"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_0de5ce3d6c26ad63 :@ ("lmx_sobol_r8_uniform_01";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_r8_uniform_01";"C99Signatures_base_sobol\\Native\\lmx_sobol_r8_uniform_01";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_0de5ce3d6c26ad63";"")
+        capi_1bb9e7eb8ef21eb4 :@ ("lmx_sobol_i4_uniform";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i4_uniform";"C99Signatures_base_sobol\\Native\\lmx_sobol_i4_uniform";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_1bb9e7eb8ef21eb4";"")
+        capi_1fb22e8da2737599 :@ ("lmx_sobol_i8_uniform";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i8_uniform";"C99Signatures_base_sobol\\Native\\lmx_sobol_i8_uniform";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_1fb22e8da2737599";"")
+        capi_21a3a5887bf50a42 :@ ("lmx_sobol_i4_sobol";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i4_sobol";"C99Signatures_base_sobol\\Native\\lmx_sobol_i4_sobol";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_21a3a5887bf50a42";"")
+        capi_31fbb99a05d7ccf8 :@ ("lmx_sobol_r8mat_write";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_r8mat_write";"C99Signatures_base_sobol\\Native\\lmx_sobol_r8mat_write";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_31fbb99a05d7ccf8";"")
+        capi_336debb95638c716 :@ ("lmx_sobol_tau_sobol";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_tau_sobol";"C99Signatures_base_sobol\\Native\\lmx_sobol_tau_sobol";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_336debb95638c716";"")
+        capi_4293619bb2990ed0 :@ ("lmx_sobol_i4_bit_lo0";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i4_bit_lo0";"C99Signatures_base_sobol\\Native\\lmx_sobol_i4_bit_lo0";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_4293619bb2990ed0";"")
+        capi_4bf5803722066863 :@ ("lmx_sobol_i8_bit_hi1";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i8_bit_hi1";"C99Signatures_base_sobol\\Native\\lmx_sobol_i8_bit_hi1";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_4bf5803722066863";"")
+        capi_5d89d35b53330372 :@ ("lmx_sobol_i8_max";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i8_max";"C99Signatures_base_sobol\\Native\\lmx_sobol_i8_max";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_5d89d35b53330372";"")
+        capi_6aec9f78144493d4 :@ ("lmx_sobol_i8_bit_lo0";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i8_bit_lo0";"C99Signatures_base_sobol\\Native\\lmx_sobol_i8_bit_lo0";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_6aec9f78144493d4";"")
+        capi_7b372a982e3c3a3b :@ ("lmx_sobol_r4_uniform_01";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_r4_uniform_01";"C99Signatures_base_sobol\\Native\\lmx_sobol_r4_uniform_01";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_7b372a982e3c3a3b";"")
+        capi_9703ea58babe1d68 :@ ("lmx_sobol_r8_nint";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_r8_nint";"C99Signatures_base_sobol\\Native\\lmx_sobol_r8_nint";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_9703ea58babe1d68";"")
+        capi_a3d3f56dd0689856 :@ ("lmx_sobol_i8_sobol_generate";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i8_sobol_generate";"C99Signatures_base_sobol\\Native\\lmx_sobol_i8_sobol_generate";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_a3d3f56dd0689856";"")
+        capi_c7432dabe4d0b62b :@ ("lmx_sobol_i8_min";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i8_min";"C99Signatures_base_sobol\\Native\\lmx_sobol_i8_min";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_c7432dabe4d0b62b";"")
+        capi_e2f2b23ce8df5e52 :@ ("lmx_sobol_i4_bit_hi1";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i4_bit_hi1";"C99Signatures_base_sobol\\Native\\lmx_sobol_i4_bit_hi1";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_e2f2b23ce8df5e52";"")
+        capi_eaecd999e5c8238f :@ ("lmx_sobol_i4_sobol_generate";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i4_sobol_generate";"C99Signatures_base_sobol\\Native\\lmx_sobol_i4_sobol_generate";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_eaecd999e5c8238f";"")
+        capi_ecc1af41f18c7ad4 :@ ("lmx_sobol_i8_sobol";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_i8_sobol";"C99Signatures_base_sobol\\Native\\lmx_sobol_i8_sobol";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_ecc1af41f18c7ad4";"")
+        capi_ee6516435c4caafb :@ ("lmx_sobol_r4_nint";"function";"C99Signatures_base_sobol\\Facades\\lmx_sobol_r4_nint";"C99Signatures_base_sobol\\Native\\lmx_sobol_r4_nint";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_sobol\\Entries\\capi_ee6516435c4caafb";"")

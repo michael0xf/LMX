@@ -1,0 +1,12 @@
+# probe d -- the same call written at the root (battery-s521 item 5 diagnostic): no entry given.
+Cases:
+    return: int
+    five:
+        return: 5
+end: Cases
+Root:
+    int: r Cases\five()
+    Observed:
+        int: seen 0
+    end: Observed
+    (Observed\seen := r)

@@ -1,0 +1,267 @@
+include: "<stddef.h>"
+
+# A development probe of the lowering (not a check): for each source of lower-dump-reference.txt, the nodes of the grouping of its method run,
+# one line each: the number, the form, the kind of field it comes from, its name, what Binding says it is (noun, kind, place), the nodes it holds,
+# the list it opens, and its TYPE. It is what the writer of Lower is read against when a form is added.
+LowerDumpCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 5
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 6
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 7
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 8
+        Thread\item\make_current(thread)
+        int: result LowerDumpCheck\arena_to_int\sources(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 9
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        sources:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                return: 1
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/lower-dump-reference.txt" @count)
+            if: reference = 0
+                return: 2
+            size_t: at 0U
+            while: at < count
+                # == name source-bytes
+                size_t: space at + 3U
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t: next space + 1U
+                size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
+                reference[space] := 0
+                Platform\text\line("=====")
+                Platform\text\line(reference + at + 3U)
+                int: kind 0
+                if: Memory\left_right_count\compare(reference + at + 3U "shape_" 6U) = 0
+                    kind := 1
+                if: Memory\left_right_count\compare(reference + at + 3U "root_" 5U) = 0
+                    kind := 2
+                if: kind = 1
+                    reference[next + source_bytes - 1U] := 0
+                if: kind = 1
+                    LowerDumpCheck\arena_source_count_to_int\shape(arena reference + next source_bytes)
+                if: kind = 2
+                    LowerDumpCheck\arena_source_count_to_int\root(arena reference + next source_bytes)
+                if: kind = 0
+                    LowerDumpCheck\arena_source_count_to_int\dump(arena reference + next source_bytes)
+                at := next + source_bytes
+            Memory\address\free(reference)
+            return: 0
+    ---
+    # the text of a name as a line of the output, or - where there is none
+    arena_lmx_to_int:
+        @KernelArena: arena
+        @lmx: name
+        return: int
+        say:
+            if: name = 0
+                Platform\text\line("-")
+                return: 0
+            @char: spelled (cast: (@char) Memory\count_size\allocate(length(name) + 1U 1U))
+            if: spelled = 0
+                return: 1
+            Memory\destination_source_count\copy(spelled name\storage length(name))
+            Platform\text\line(spelled)
+            Memory\address\free(spelled)
+            return: 0
+    ---
+    # the graph an L1 text is read as: each cell with its name, its kind of field and how many fields it holds, down to the depth asked
+    arena_lmx_size_t_to_int:
+        @KernelArena: arena
+        @lmx: root
+        size_t: depth
+        return: int
+        shape:
+            @@: nodes (cast: (@@) Memory\count_size\allocate(depth + 2U sizeof(@)))
+            @size_t: next (cast: (@size_t) Memory\count_size\allocate(depth + 2U sizeof(size_t)))
+            if: nodes = 0 || next = 0
+                return: 1
+            size_t: height 1U
+            nodes[0] := (cast: (@) root)
+            next[0] := 0U
+            while: height != 0U
+                @lmx: here (cast: (@lmx) nodes[height - 1U])
+                size_t: child next[height - 1U]
+                if: child >= length(here)
+                    height := height - 1U
+                    continue
+                next[height - 1U] := child + 1U
+                @@: cells (cast: (@@) here\storage)
+                Platform\text_code\line("cell at depth" (cast: (int) height))
+                LowerDumpCheck\arena_lmx_to_int\say(arena Names\arena_slot\lookup(arena cells + child))
+                Platform\text_code\line("  field" Printer\arena_place\field(arena cells + child))
+                if: Records\value\type_of((cast: (@byte) cells[child])) = Types\arena_to_ref_lmx\structure(arena)
+                    @lmx: below (cast: (@lmx) cells[child])
+                    Platform\text_code\line("  holds" (cast: (int) length(below)))
+                    if: height < depth
+                        nodes[height] := (cast: (@) below)
+                        next[height] := 0U
+                        height := height + 1U
+                else:
+                    @lmx: kind_type Records\value\type_of((cast: (@byte) cells[child]))
+                    if: kind_type != 0
+                        @KernelTypeFields: kind_fields (cast: (@KernelTypeFields) kind_type\storage)
+                        Platform\text\line("  value type")
+                        LowerDumpCheck\arena_lmx_to_int\say(arena Types\arena_type_to_ref_lmx\system_name(arena kind_type))
+                        Platform\text_code\line("  is characters root" (cast: (int) (kind_type = Types\arena_to_ref_lmx\characters(arena))))
+                        Platform\text_code\line("  family pointer" (cast: (int) (kind_fields\family = Types\arena_to_ref_lmx\pointer(arena))))
+                        Platform\text_code\line("  family quoted" (cast: (int) (kind_fields\family = Types\arena_to_ref_lmx\quoted(arena))))
+                        Platform\text_code\line("  family character" (cast: (int) (kind_fields\family = Types\arena_to_ref_lmx\character(arena))))
+                        Platform\text_code\line("  family integer" (cast: (int) (kind_fields\family = Types\arena_to_ref_lmx\integer(arena))))
+                        Platform\text_code\line("  family characters" (cast: (int) (kind_fields\family = Types\arena_to_ref_lmx\characters(arena))))
+                        Platform\text_code\line("  bytes" (cast: (int) Types\item\bytes(kind_type)))
+            Memory\address\free(nodes)
+            Memory\address\free(next)
+            return: 0
+    ---
+    arena_source_count_to_int:
+        @KernelArena: arena
+        @char: source
+        size_t: count
+        return: int
+        shape:
+            @lmx: graph L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+            if: graph = 0
+                Platform\text\line("not read")
+                return: 1
+            return: LowerDumpCheck\arena_lmx_size_t_to_int\shape(arena graph 4U)
+        # the root of the module an L2 source is built as: its items with their names, kinds of fields and how many fields each holds, to the depth of 4
+        root:
+            @KernelArena: made Arena\chunk_size\create(4096U)
+            if: made = 0 || Types\arena_to_int\start(made) != 0
+                return: 1
+            @P0Document: document Parser\arena_source_count\parse(made source count)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(made document\root) != 0
+                Platform\text\line("not built")
+                return: 1
+            int: shown LowerDumpCheck\arena_lmx_size_t_to_int\shape(made document\root 4U)
+            Parser\document\close(document)
+            Arena\arena\release(made)
+            return: shown
+        dump:
+            @KernelArena: made Arena\chunk_size\create(4096U)
+            if: made = 0 || Types\arena_to_int\start(made) != 0
+                return: 1
+            @P0Document: document Parser\arena_source_count\parse(made source count)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(made document\root) != 0
+                Platform\text\line("not built")
+                return: 1
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @lmx: roots Graph\arena_parent_count\create(made 0 1U)
+            if: refusal = 0 || work = 0 || roots = 0
+                return: 1
+            @@: held (cast: (@@) roots\storage)
+            held[0] := (cast: (@) document\root)
+            if: BindingDraftCheck\arena_root_work\entries(made document\root work) != 0
+                return: 1
+            size_t: next 0U
+            while: next < work\count
+                @lmx: item (cast: (@lmx) work\items[next])
+                next := next + 1U
+                refusal\rule := 0
+                @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(made roots 0)
+                int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context item\parent item refusal work)
+                if: outcome = 0
+                    @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
+                    outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                    if: outcome = 0
+                        outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                    if: outcome = 0
+                        outcome := Typing\walk_to_int\analyse(grouping)
+                    if: outcome = 0
+                        LowerDumpCheck\arena_grouping_to_int\nodes(made grouping)
+                        LowerDumpCheck\arena_walk_to_int\places(made context item\parent)
+                    Expression\walk_to_int\release(grouping)
+                if: outcome != 0
+                    Platform\text\line("refused:")
+                    if: refusal\rule != 0
+                        Platform\text\line(refusal\rule)
+                Binding\walk_to_int\release(context)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            Memory\address\free(work\items)
+            Memory\address\free(work)
+            Parser\document\close(document)
+            Arena\arena\release(made)
+            return: 0
+    ---
+    # the places of the DATA of a group: each one's name, what P3 says its TYPE is (shape, levels of pointer, the signature alias it names) and what stands before it in its list
+    arena_walk_to_int:
+        @KernelArena: arena
+        @BindingWalk: walk
+        @lmx: data
+        return: int
+        places:
+            @@: fields (cast: (@@) data\storage)
+            size_t: i 0U
+            while: i < length(data)
+                if: Printer\arena_place\field(arena fields + i) = Printer\field\frame
+                    Platform\text\line("place")
+                    LowerDumpCheck\arena_lmx_to_int\say(arena Names\arena_slot\lookup(arena fields + i))
+                    walk\container := 0
+                    int: shaped Binding\walk_slot_to_int\shape(walk fields + i)
+                    Platform\text_code\line("  shape" walk\shape)
+                    Platform\text_code\line("  pointers" (cast: (int) walk\pointers))
+                    Platform\text_code\line("  shaped" shaped)
+                    if: walk\alias != 0
+                        Platform\text\line("  alias")
+                        LowerDumpCheck\arena_lmx_to_int\say(arena Names\arena_slot\lookup(arena walk\alias))
+                    if: i > 0U
+                        Platform\text_code\line("  before_backslash" Binding\arena_place_to_int\backslash(arena fields + (i - 1U)))
+                i := i + 1U
+            return: 0
+    ---
+    arena_grouping_to_int:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        return: int
+        nodes:
+            @BindingWalk: binding grouping\binding
+            size_t: number 1U
+            while: number <= grouping\node_count
+                @ExpressionNode: here grouping\nodes + (number - 1U)
+                Platform\text_code\line("node" (cast: (int) number))
+                Platform\text_code\line("  form" here\form)
+                Platform\text_code\line("  field" Printer\arena_place\field(arena here\slot))
+                Platform\text\line("  name")
+                LowerDumpCheck\arena_lmx_to_int\say(arena Names\arena_slot\lookup(arena here\slot))
+                @BindingResult: result Binding\walk_slot_to_ref_result\result(binding here\slot)
+                if: result != 0
+                    Platform\text_code\line("  noun" result\noun)
+                    Platform\text_code\line("  kind" result\kind)
+                    Platform\text_code\line("  place" result\place)
+                    if: result\target != 0
+                        Platform\text\line("  target")
+                        LowerDumpCheck\arena_lmx_to_int\say(arena Names\arena_slot\lookup(arena result\target))
+                    if: result\container != 0
+                        Platform\text\line("  container")
+                        LowerDumpCheck\arena_lmx_to_int\say(arena Lower\arena_structure_to_lmx\named(arena result\container))
+                Platform\text_code\line("  left" (cast: (int) here\left))
+                Platform\text_code\line("  right" (cast: (int) here\right))
+                Platform\text_code\line("  opens" (cast: (int) here\opens))
+                if: here\type != 0
+                    Platform\text\line("  type")
+                    LowerDumpCheck\arena_lmx_to_int\say(arena Types\arena_type_to_ref_lmx\system_name(arena here\type))
+                if: here\owner != 0
+                    Platform\text\line("  owner")
+                    LowerDumpCheck\arena_lmx_to_int\say(arena Lower\arena_structure_to_lmx\named(arena here\owner))
+                    Platform\text_code\line("  levels" (cast: (int) here\levels))
+                number := number + 1U
+            return: 0
+    ---

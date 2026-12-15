@@ -1,0 +1,5 @@
+ReadSgMakeImage:
+    const: desc :@image\gpu\sokol\sg_image_desc
+    return: image\gpu\sokol\sg_image
+    run:
+        return: image\gpu\sokol\sg_make_image(desc)

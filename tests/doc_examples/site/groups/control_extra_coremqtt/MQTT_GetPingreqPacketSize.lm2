@@ -1,0 +1,2 @@
+observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
+matched :int (observed = expectedStatus)

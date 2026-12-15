@@ -1,0 +1,4 @@
+ReadAresThreadsafety:
+    return: net\dns\cares\ares_bool_t
+    run:
+        return: net\dns\cares\ares_threadsafety()

@@ -1,0 +1,3 @@
+if: releasePending
+    net\tls\mbedtls\mbedtls_ssl_cache_free(cache)
+    releasePending := 0

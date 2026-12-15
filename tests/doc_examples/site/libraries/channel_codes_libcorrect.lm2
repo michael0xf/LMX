@@ -1,0 +1,5 @@
+OddBitCount:
+    return: int
+    run:
+        word :uint 7
+        return: code\channel\libcorrect\parity(word)

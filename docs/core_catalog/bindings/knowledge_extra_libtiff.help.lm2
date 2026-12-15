@@ -1,0 +1,84 @@
+C99Help_knowledge_extra_libtiff:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "knowledge_extra:libtiff"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/knowledge_extra_libtiff.lmx"
+    methodGuide :[]char "help/knowledge_extra_libtiff.md#method-capi_a5bc24f63861b7ce"
+    Brief:
+        title :[]char "LogL luminance decoding"
+        summary :[]char "Read and write TIFF data and use its color-space conversion helpers."
+        operation :[]char "The reserved zero LogL10 sample converts to zero luminance."
+        nativeSymbol :[]char "LogL10toY"
+        cDeclaration :[]char "extern double LogL10toY ( int )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "4.7.2"
+        license :[]char "TIFF permissive license and Berkeley permissive notices with acknowledgment requirement for LZW; port/getopt BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Декодирование яркости LogL"
+            summary :[]char "Чтение и запись TIFF и вспомогательные преобразования цветовых пространств."
+            operation :[]char "Зарезервированный нулевой отсчёт LogL10 преобразуется в нулевую яркость."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        condition00 :[]char "Admit a build with the public LogLuv helper exported; a static internal-only configuration cannot satisfy this binding."
+    ---
+    Fixture:
+        entry :[]char "capi_a5bc24f63861b7ce"
+        adapter :[]char "image\\tiff\\LogL10toY"
+        call :[]char "image\\tiff\\LogL10toY"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "arg1"
+            meaning :[]char "Encoded ten-bit luminance sample."
+            valueNotation :[]char "0"
+    ---
+    Examples:
+        usage:
+            arg1 :int 0
+            return: double
+            run:
+                return: image\tiff\LogL10toY(arg1)
+    ---
+    Tests:
+        file :[]char "knowledge_extra_libtiff.help.lm2"
+        entry :[]char "C99Help_knowledge_extra_libtiff\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_knowledge_extra_libtiff\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "The reserved zero LogL10 sample converts to zero luminance."
+        behavior:
+            return: int
+            check:
+                input00_00 :int 0
+                actual00 :double C99Help_knowledge_extra_libtiff\Examples\usage\run(input00_00)
+                if: actual00 != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c"
+            line :int 875
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "LogL10toY is exported when LOGLUV_PUBLIC is enabled; its p10==0 branch returns 0."
+            sha256 :[]char "21144d655c24e7ef0aea38db8852ec90130b55a003a2f2a0ab54c7f5c5787fa6"
+        upstream000:
+            url :[]char "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c"
+            line :int 878
+            kind :[]char "c_source"
+            symbol :[]char "LogL10toY"
+            sha256 :[]char "21144d655c24e7ef0aea38db8852ec90130b55a003a2f2a0ab54c7f5c5787fa6"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-878"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-878"

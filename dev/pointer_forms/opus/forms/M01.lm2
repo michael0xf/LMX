@@ -1,0 +1,6 @@
+fn: pf_m01 (@int: values; size_t: n) int
+    @int: p 0
+    if: n = 0U
+        return: 0
+    return: 1
+end: pf_m01

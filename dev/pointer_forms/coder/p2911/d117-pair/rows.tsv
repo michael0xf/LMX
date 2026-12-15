@@ -1,0 +1,11 @@
+a1_bare_positional	Wrap\five	-	Seen	value
+a2_bare_named	Wrap\five	-	Seen	value
+a3_group_reference	Wrap\five	-	Seen	value
+c1_bare_reference	Wrap\five	-	Seen	value
+c2_named_reference	Wrap\five	-	Seen	value
+c3_group_declaration	Wrap\five	-	Seen	value
+c4_group_declaration_named	Wrap\five	-	Seen	value
+d1_bare_positional_no_field	Wrap\five	-	Seen	value
+d2_bare_named_no_field	Wrap\five	-	Seen	value
+d3_group_reference_no_field	Wrap\five	-	Seen	value
+e1_named_value_formal_no_read	Wrap\five	-	Seen	value

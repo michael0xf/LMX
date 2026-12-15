@@ -1,0 +1,26 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g8/struct_launch_literal.lm3 
+Observed:
+    int: seen 8
+    int: after 12
+end: Observed
+Total:
+    int: sum 12
+end: Total
+Host:
+    int: v 0
+    Add: (:= (Total \ sum) ((Total \ sum) + v))
+end: Host
+f_case:
+    return: int
+    f:
+        Host\Add(((int v 5)))
+        Host\Add(((int v 3)))
+        return: (Total \ sum)
+    end: f
+end: f_case
+main_case:
+    main: (:= (Observed \ seen) f_case\f()) Host\Add(((int v 4))) (:= (Observed \ after) (Total \ sum))
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-1230

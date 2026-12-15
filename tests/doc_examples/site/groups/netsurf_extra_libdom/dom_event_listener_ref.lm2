@@ -1,0 +1,3 @@
+if: hasItem
+    document\dom\libdom\dom_event_listener_ref(listener)
+    calls += 1

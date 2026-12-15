@@ -1,0 +1,59 @@
+RunningLane:
+    schedule:
+        schedule :@KernelLmx
+        return: int
+        ended:
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || (slot\lane)@ = 0
+                return: 1
+            return: RunningWork\item\running((cast: (@KernelLmx) (slot\lane)@)) = 0
+        reap:
+            if: ended() = 0
+                return: Manager\status\ok
+            return: join()
+        join:
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || (slot\lane)@ = 0
+                return: Manager\status\ok
+            outcome :int RunningWork\item\join((cast: (@KernelLmx) (slot\lane)@))
+            if: outcome != 0
+                return: Manager\status\invalid
+            (slot\lane)@ := 0
+            return: Manager\status\ok
+        ---
+    arena_schedule:
+        arena :@KernelArena
+        schedule :@KernelLmx
+        return: int
+        start:
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || (slot\owner)@ = 0 || (slot\arena)@ != arena
+                return: Manager\status\invalid
+            if: (slot\lane)@ != 0
+                return: Manager\status\ok
+            owner :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
+            if: Thread\item_to_int\running(owner) = 0
+                return: Manager\status\ok
+            lane :@KernelLmx RunningWork\arena_entry_argument\prepare(arena @(payload\begin) schedule)
+            if: lane = 0
+                return: Manager\status\invalid
+            (slot\lane)@ := lane
+            if: RunningWork\item\launch(lane) != 0
+                (slot\lane)@ := 0
+                return: Manager\status\invalid
+            return: Manager\status\ok
+        ---
+    payload:
+        payload :@
+        return: int
+        begin:
+            schedule :@KernelLmx
+            schedule := (cast: (@KernelLmx) payload)
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || (slot\owner)@ = 0
+                return: Manager\status\invalid
+            owner :@KernelLmx (cast: (@KernelLmx) (slot\owner)@)
+            while: Thread\item_to_int\running(owner) != 0 && Schedule\item_to_int\read(schedule) = Schedule\state\waiting
+                Thread\item_ticks_now\step(owner 1U Clock\ulong\now())
+                Platform\ms\milliseconds(1U)
+            return: Manager\status\ok

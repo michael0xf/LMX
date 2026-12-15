@@ -1,0 +1,379 @@
+C99Native_media_minimp3:
+    component :[]char "media:minimp3"
+    Types:
+        lmx_media_minimp3_readonly_char_b18aa9be8f:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_media_minimp3_readonly_float_437e0ff7a9:
+            source :[]char "const float *"
+            role :[]char "parameter"
+        lmx_media_minimp3_readonly_uint8_t_1a2725103c:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a:
+            source :[]char "const wchar_t *"
+            role :[]char "parameter"
+    Entries:
+        capi_78e4e0e0ed659329:
+            symbol :[]char "mp3dec_decode_frame"
+            header :[]char "minimp3.h"
+            signature :[]char "int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes , mp3d_sample_t * pcm , mp3dec_frame_info_t * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 36
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_uint8_t_1a2725103c"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_b313b25441d4e1f5:
+            symbol :[]char "mp3dec_detect"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_detect ( const char * file_name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 129
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_char_b18aa9be8f"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_7e39e65659d399ff:
+            symbol :[]char "mp3dec_detect_buf"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 112
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_uint8_t_1a2725103c"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_b5821f136a1da6ac:
+            symbol :[]char "mp3dec_detect_cb"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 113
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_4dc354e12a705be6:
+            symbol :[]char "mp3dec_detect_w"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_detect_w ( const wchar_t * file_name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 134
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+                item2 :[]char "ifdef _WIN32"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_e09c6536df236407:
+            symbol :[]char "mp3dec_ex_close"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "void mp3dec_ex_close ( mp3dec_ex_t * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 123
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_52d2135103a491db:
+            symbol :[]char "mp3dec_ex_open"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 132
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_char_b18aa9be8f"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_bbb82ed76de042e8:
+            symbol :[]char "mp3dec_ex_open_buf"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_size , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 121
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_uint8_t_1a2725103c"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_56c1d346c362e5a7:
+            symbol :[]char "mp3dec_ex_open_cb"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 122
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_9bc6cfce8e6365db:
+            symbol :[]char "mp3dec_ex_open_w"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 137
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+                item2 :[]char "ifdef _WIN32"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_d90207d202d0351e:
+            symbol :[]char "mp3dec_ex_read"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 126
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_b27b07194f0c01b3:
+            symbol :[]char "mp3dec_ex_read_frame"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec_frame_info_t * frame_info , size_t max_samples )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 125
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_006e1e36ac88decf:
+            symbol :[]char "mp3dec_ex_seek"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 124
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_688dd86b048a6b71:
+            symbol :[]char "mp3dec_f32_to_s16"
+            header :[]char "minimp3.h"
+            signature :[]char "void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 34
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_float_437e0ff7a9"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_H"
+                item1 :[]char "else /* MINIMP3_FLOAT_OUTPUT */"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_826d8c880af3e96c:
+            symbol :[]char "mp3dec_init"
+            header :[]char "minimp3.h"
+            signature :[]char "void mp3dec_init ( mp3dec_t * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 29
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_48960870eab676e3:
+            symbol :[]char "mp3dec_iterate"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 131
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_char_b18aa9be8f"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_5c23372f0261e08c:
+            symbol :[]char "mp3dec_iterate_buf"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 118
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_uint8_t_1a2725103c"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_e2a7abe504114a0c:
+            symbol :[]char "mp3dec_iterate_cb"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 119
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_49daa7512a1cc6a1:
+            symbol :[]char "mp3dec_iterate_w"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 136
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+                item2 :[]char "ifdef _WIN32"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_412788c6a4131acd:
+            symbol :[]char "mp3dec_load"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 130
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_char_b18aa9be8f"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_d1c3fc89c8031670:
+            symbol :[]char "mp3dec_load_buf"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_uint8_t_1a2725103c"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_b387f78a758f511f:
+            symbol :[]char "mp3dec_load_cb"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 116
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+            Targets:
+                item0 :[]char "LMX::minimp3"
+        capi_09ef368158620a73:
+            symbol :[]char "mp3dec_load_w"
+            header :[]char "minimp3_ex.h"
+            signature :[]char "int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 135
+            Aliases:
+                item0 :[]char "lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a"
+            Conditions:
+                item0 :[]char "ifndef MINIMP3_EXT_H"
+                item1 :[]char "ifndef MINIMP3_NO_STDIO"
+                item2 :[]char "ifdef _WIN32"
+            Targets:
+                item0 :[]char "LMX::minimp3"

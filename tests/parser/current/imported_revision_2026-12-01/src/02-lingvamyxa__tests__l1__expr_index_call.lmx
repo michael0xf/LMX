@@ -1,0 +1,29 @@
+hits :int 0
+pick:
+    i :int
+    return: int
+    run:
+        hits := hits + 1
+        return: i
+---
+add:
+    a :int
+    b :int
+    return: int
+    run:
+        return: a + b
+---
+external:
+    main:
+        return: int
+        run:
+            xs :[]int []
+            sys.resize(xs; 2)
+            xs[0] := 4
+            xs[1] := 5
+            if: add\run(xs[pick\run(1)], 1) != 6
+                return: 1
+            if: hits != 1
+                return: 2
+            return: 0
+end: external

@@ -1,0 +1,21 @@
+Actions:
+    context: value :int
+    Methods:
+        change:
+            value += 3
+        transit:
+            change()
+        connected:
+            observed :int value
+            change()
+
+Checks:
+    return: int
+    through_fallback:
+        value :int 5
+        Actions\Methods\transit()
+        return: value
+    through_place:
+        context: value :int 5
+        Actions\Methods\connected()
+        return: value

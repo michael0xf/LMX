@@ -1,0 +1,14 @@
+L2:
+    include: "<stdint.h>"
+    external:
+        main:
+            return: int
+            run:
+                u32:
+                    v (1
+                        +
+                        1)
+                    * 3
+                return: v != 6
+    end: external
+end: L2

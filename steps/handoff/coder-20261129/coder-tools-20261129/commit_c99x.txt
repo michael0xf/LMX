@@ -1,0 +1,33 @@
+[coder] Drop the orphaned exception of the docs check for the C99 bundle (the bundle is gone)
+
+The author removed third_party/lmx_c99_bundle in f91bd6089. What served that
+bundle alone is removed; the three files are again byte for byte what they
+were before its restore (6fbc30fd4):
+
+- .gitattributes: the rule third_party/lmx_c99_bundle/** -text.
+- tools/check_docs.py: C99_CMD and its branch in check_eol.
+- selfbuild/tools/docs_check_eol.lm2: ce_five, its branch in ce_endings and
+  the two attribute offsets (eol=crlf, text=false).
+
+The general rules stay: only the explicit -text attribute exempts a path; a
+CRLF or mixed working copy of any other tracked file is a finding; the
+control-byte check is unchanged. inputs.sha256: one line, 1788 inputs.
+
+Checks, measured on 82d60622b plus this change (before the author's commits
+443350e0e and 538c7511d): python tools/check_docs.py OK (39 999 tracked
+files); a CRLF copy of an ordinary tracked file is reported by the Python
+rule; the tool with the L2 gate rebuilt (docs check index 292 OK; the same
+CRLF control, index 293, is reported); the runtime built by the new frontend
+is byte-equal to the runtime built by the accepted one. No row lists were
+run: only the tool changed.
+
+State of main after the author's commits: third_party/lmx_c99_compact is in
+the tree (4 543 tracked paths) and the docs check is red by the general rule
+alone: four i/-text findings, binaries of the new bundle without -text. This
+commit does not change that state; it is a question to Sol
+(CODER-THIRDPARTY-COMPACT-20261125-01).
+
+Decision of Sol: CODER-THIRDPARTY-REMOVED-20261125-01-ANSWER. Records: plan
+29.5, checklist, current, the C99 witness (a new section).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

@@ -1,0 +1,2 @@
+observed :net\lwip\err_t net\lwip\tcpip_callbackmsg_trycallback(msg)
+matched :int (observed = expectedStatus)

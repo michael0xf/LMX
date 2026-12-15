@@ -1,0 +1,26 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "yaml.h"
+
+YamlNative:
+    YAML_SCALAR_NODECall:
+        return: int
+        run:
+            return: c.YAML_SCALAR_NODE
+    ---
+    YAML_SCALAR_NODECallSignature :: YAML_SCALAR_NODECall
+    YAML_SCALAR_NODE :@YAML_SCALAR_NODECallSignature @(YAML_SCALAR_NODECall\run)
+    YAML_SEQUENCE_NODECall:
+        return: int
+        run:
+            return: c.YAML_SEQUENCE_NODE
+    ---
+    YAML_SEQUENCE_NODECallSignature :: YAML_SEQUENCE_NODECall
+    YAML_SEQUENCE_NODE :@YAML_SEQUENCE_NODECallSignature @(YAML_SEQUENCE_NODECall\run)
+    SequenceLengthCall:
+        node :@document\config\libyaml\yaml_node_t
+        return: ptrdiff_t
+        run:
+            return: \data\sequence\items\top - \data\sequence\items\start
+    ---
+    SequenceLengthCallSignature :: SequenceLengthCall
+    sequenceLength :@SequenceLengthCallSignature @(SequenceLengthCall\run)

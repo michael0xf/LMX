@@ -1,0 +1,23 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+(
+    Observed:
+        int: seen 0
+        int: kept 0
+)
+sub: main () (
+    int: hits 4
+    D(int: hits 100)
+    Bump:
+        node\hits := hits + 1
+)
+    call(D; Bump)
+main()
+int: seen main\data\hits
+int: kept main\data\D\hits
+
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\seen := seen
+    shared\Observed\kept := kept
+observe()

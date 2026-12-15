@@ -1,0 +1,45 @@
+[coder] Give the prefix of a layout line one resumable step and move the wait for a CR to its boundary (the follow-up of the slice P0/MIX A2)
+
+The prefix of a layout line -- its indent and its level dots -- is read by
+one step from the record of the scan: each arrived byte once, at its two
+places (the prefix of the line a scan starts on and the look at the next
+line), and a whole input goes through the same step by a wrapper. A dot
+that is the last arrived byte stays undecided until the next byte; at the
+true end of the source it is a level dot. The wait for a CR stands where the
+width of its line break is consumed, no longer at the head of the step: a
+line whose end is known is applied before the wait. One read-only query
+tells the place of a wait. The tool mode `p0 FILE parts HOW` gets the words
+`waits` and `deep`.
+
+- p0_parser.lm2: lm_p0_prefix_scan_step, lm_p0_layout_scan_prefix (the two
+  places), lm_p0_scan_layout_prefix (the wrapper), lm_p0_break_provisional,
+  lm_p0_stream_wait_place; the provisional-break test at every place that
+  consumes a width.
+- build.lm2: five fields of LmP0LayoutScan (prefix_from, prefix_offset,
+  prefix_indent, prefix_dots, prefix_stage); the name of the query.
+- l2_graph_tool.lm2: the words `waits` (a WAIT line with the tree built so
+  far after every `need more`) and `deep` (a fingerprint of the tree, of the
+  rows of the observation and of the diagnostic before and after a repeated
+  continue).
+- suite.lm2: the value of the property `parts` is split at spaces.
+- tests/parser: 10 sources `resume_*`, 33 cases, 23 prints; the paragraphs
+  of the two READMEs.
+- steps: the witness p0-prefix-step-20261128 and the paragraph of
+  steps/current.md.
+
+Candidate coder-p0a2f02 against the base coder-p0a303: PARSER-SUITE 697/0
+(the base 664/0); PARSER-BOUNDS 507/545/0 both; the corpus by its sources
+(1896 readings), the own sources with the parser corpus (2067) and the
+sources under docs (2702) read whole give the trees and the refusals of the
+base with no shift; the paired control equals its expected output; the
+corpus of tests/parser in parts 0 differing; the probes, the ledgers and
+the hosted sweep as the base. Every source under selfbuild/tools,
+selfbuild/src, tests/parser, selfbuild/tests and docs read in parts
+equals its reading whole (4769 files, 94697 readings, 0
+differing). Under gdb the step of the prefix reads 1208 bytes when a
+fixture with a prefix of 300 spaces is read by bytes (604 whole, 1208 by
+lines); the one-shot scan of the base read 46961: the growth per append is
+removed, and the number of visits by lines and by bytes is not the number
+of visits of the whole input.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

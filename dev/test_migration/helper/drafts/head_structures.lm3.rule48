@@ -1,0 +1,40 @@
+# Witness: Table (Code, Self, Data, `Kept[x]`); Table\Self() дважды (x 1+2+2), Table\Code(Table\Data) (+1); kept_value читается по индексу.
+# Перевод (правило 48): Table с вложенными областями; запуски по путям сохранены.
+@: Observed (
+    int: self_value 0
+    int: given_value 0
+    int: kept_value 0
+)
+@: main_case (
+    @: Table (
+        @: Code (
+            return: int
+            Code(
+                data\x := data\x + 1
+            )
+        )
+        @: Self (
+            int: x 1
+            return: int
+            Self(
+                data\x := data\x + 2
+            )
+        )
+        @: Data (
+            int: x 10
+        )
+        @: `Kept[x]` (
+            int: value 3
+        )
+    )
+    main:
+        int: k 0
+        Table\Self()
+        Table\Self()
+        Table\Code(Table\Data)
+        Observed\self_value := Table\Self\x
+        Observed\given_value := Table\Data\x
+        Observed\kept_value := Table\`Kept[x]`\value
+    end: main
+)
+main_case\main()

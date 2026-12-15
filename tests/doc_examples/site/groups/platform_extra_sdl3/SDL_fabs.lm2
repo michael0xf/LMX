@@ -1,0 +1,5 @@
+DistanceFromZero:
+    return: double
+    run:
+        coordinate :double -2.75
+        return: math\sdl\fabs(coordinate)

@@ -1,0 +1,23 @@
+# Счётчик — через Observed (правило 25); opaque с c.FILE и вызов через held сохранены (правила 33/6).
+@: Observed (
+    int: effects 0
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 7
+    )
+)
+@: OpaqueArea (
+    int: value
+    return: c.FILE
+    opaque(
+        return: 0
+    )
+)
+@: held OpaqueArea\opaque
+
+before := 1
+held(TouchArea\touch())
+after := 2

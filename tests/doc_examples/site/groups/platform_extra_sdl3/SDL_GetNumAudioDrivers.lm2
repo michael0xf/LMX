@@ -1,0 +1,5 @@
+HasAudioDriver:
+    return: int
+    run:
+        count :int audio\sdl\GetNumAudioDrivers()
+        return: count > 0

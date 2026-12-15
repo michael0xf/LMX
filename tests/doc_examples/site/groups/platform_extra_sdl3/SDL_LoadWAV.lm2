@@ -1,0 +1,8 @@
+LoadChime:
+    const: filename :@char
+    format :@audio\sdl\SDL_AudioSpec
+    data :@@audio\sdl\Uint8
+    bytes :@audio\sdl\Uint32
+    return: native_bool
+    run:
+        return: audio\sdl\LoadWAV(filename format data bytes)

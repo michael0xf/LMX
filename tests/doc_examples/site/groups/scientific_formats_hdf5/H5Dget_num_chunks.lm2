@@ -1,0 +1,2 @@
+status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
+failed :int (status < 0)

@@ -1,0 +1,23 @@
+# RunningWork step 3 (i): the work item is the graph of a message in a donor arena. The donor is a fresh arena of the canonical
+# arena (it has no owner yet). Each failing check returns its own code.
+RunningMessageCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 1
+        @KernelArena: donor Message\canonical_chunk_size\open(canonical 8192U)
+        if: donor = 0
+            return: 2
+        @lmx: work RunningWork\arena_entry_argument\prepare(donor 0 0)
+        if: work = 0
+            return: 3
+        @lmx: message Message\arena_graph\plain(donor work)
+        if: message = 0
+            return: 4
+        @MessageFields: fields Message\item_to_ref_MessageFields\fields(message)
+        if: fields = 0 || \fields\graph != work
+            return: 5
+        if: RunningWork\item\join(work) != 0
+            return: 6
+        return: 0

@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_fnmatch_function(easy match)
+matcherReady :int (status = 0)

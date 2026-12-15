@@ -1,0 +1,20 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_profile_coverage
+run
+set $k = 0
+while $k < 4
+  printf "\nCOVERAGE CALL %d: root %p rootprofile %p table len %lu\n", $k, l2_p51_1_root, lmx_range_profile(l2_p51_0_arena, l2_p51_1_root), l2_p51_0_arena->native_calls.len
+  set $n = 0
+  while $n < l2_p51_0_arena->native_calls.len
+    set $row = &l2_p51_0_arena->native_calls.rows[$n]
+    if $row->code
+      printf "  row %d code %p codeprofile %p desc %p descprofile %p\n", $n, $row->code, lmx_range_profile(l2_p51_0_arena, $row->code), $row->descriptor, ($row->descriptor ? lmx_range_profile(l2_p51_0_arena, $row->descriptor) : 0)
+    end
+    set $n = $n + 1
+  end
+  set $k = $k + 1
+  continue
+end
+kill

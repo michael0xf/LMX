@@ -1,0 +1,1 @@
+double: unitPrice := document\json\cjson\GetNumberValue(item), total := 3.0 * unitPrice

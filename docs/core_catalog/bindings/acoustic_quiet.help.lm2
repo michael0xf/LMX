@@ -1,0 +1,88 @@
+C99Help_acoustic_quiet:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "acoustic:quiet"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "audio.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/acoustic_quiet.lmx"
+    methodGuide :[]char "help/acoustic_quiet.md#method-capi_c3ffab0581b752ae"
+    Brief:
+        title :[]char "Quiet data over audio"
+        summary :[]char "Encode and decode data frames as audio samples using configurable modem profiles. Encoder and decoder resources own DSP state and must be destroyed after use."
+        operation :[]char "Inspect the configured payload length of a prepared encoder."
+        nativeSymbol :[]char "quiet_encoder_get_frame_len"
+        cDeclaration :[]char "size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "pinned snapshot 2019-11-15"
+        license :[]char "BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Quiet — передача данных через звук"
+            summary :[]char "Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. Кодер и декодер владеют состоянием DSP и уничтожаются после использования."
+            operation :[]char "Чтение настроенной длины полезных данных подготовленного кодера."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Prepare and own a valid encoder with frame_len = 64; use no audio device or PortAudio stream. Keep it alive until the query returns."
+    ---
+    Fixture:
+        entry :[]char "capi_c3ffab0581b752ae"
+        adapter :[]char "audio\\modem\\quiet_encoder_get_frame_len"
+        call :[]char "audio\\modem\\quiet_encoder_get_frame_len"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "e"
+            meaning :[]char "A live quiet_encoder created from a valid profile with frame_len set to 64; no clamp operation has run."
+    ---
+    Examples:
+        usage:
+            const: e :@audio\modem\quiet\quiet_encoder
+            return: size_t
+            run:
+                return: audio\modem\quiet_encoder_get_frame_len(e)
+    ---
+    Tests:
+        file :[]char "acoustic_quiet.help.lm2"
+        entry :[]char "C99Help_acoustic_quiet\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_acoustic_quiet\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Inspect the configured payload length of a prepared encoder."
+        behavior:
+            const: e :@audio\modem\quiet\quiet_encoder
+            return: int
+            check:
+                const: input00_00 :@audio\modem\quiet\quiet_encoder e
+                actual00 :size_t C99Help_acoustic_quiet\Examples\usage\run(input00_00)
+                if: actual00 != (64)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/quiet/src/encoder.c"
+            line :int 139
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The accessor returns e->opt.frame_len exactly."
+            sha256 :[]char "114486c9b7ebc2591e458047fe9785c833f809a2888ca79cfc5adc12331b9b74"
+        upstream000:
+            url :[]char "https://github.com/quiet/quiet"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/quiet/quiet/tar.gz/b64a058ed40a49a8ff777bfb526f2989480eb1ec"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/quiet/src/encoder.c"
+            line :int 139
+            kind :[]char "c_source"
+            symbol :[]char "quiet_encoder_get_frame_len"
+            sha256 :[]char "114486c9b7ebc2591e458047fe9785c833f809a2888ca79cfc5adc12331b9b74"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-139"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-139"

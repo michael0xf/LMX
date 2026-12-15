@@ -1,0 +1,11 @@
+# V8e_neighbour: the write at index 1 leaves the elements at 0 and 2
+# Form: a[1] := 4.5
+# Norm: ARRAY_STORAGE 2.4 and 3; TYPE_DECLARATION_FORMS #initializer-literals; ARRAY-ELEMENT-ROW
+Case:
+    int: seen 0
+    run:
+        [3]double: a [1.5 2.5 3.5]
+        a[1] := 4.5
+        if: a[0] = 1.5
+            if: a[2] = 3.5
+                data\seen := 42

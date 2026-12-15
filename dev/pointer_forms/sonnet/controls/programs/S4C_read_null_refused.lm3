@@ -1,0 +1,11 @@
+# S4C_read_null_refused: a null pointer has no referent: refused (an absent or null target supplies no place)
+# Form: k := \p, p null
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        int: i 5
+        @int: p 0
+        int: k 0
+        k := \p
+        data\seen := 1

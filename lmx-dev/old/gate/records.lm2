@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+
+# The records of the form gate: a token, a source with its tokens, the ban list and one run of the gate.
+layout:
+    GateToken:
+        size_t: at
+        size_t: length
+        size_t: line
+        size_t: column
+        int: kind
+        int: spaced
+    GateBan:
+        @char: word
+        size_t: length
+        int: prefix
+    GateBans:
+        @GateBan: entries
+        size_t: count
+        size_t: capacity
+    GateSource:
+        @char: path
+        @char: text
+        size_t: bytes
+        @GateToken: tokens
+        size_t: count
+        size_t: capacity
+        size_t: open_line
+        @GateBans: bans
+        size_t: findings
+    GateNames:
+        @@char: items
+        size_t: count
+        size_t: capacity
+    GateRun:
+        @GateBans: bans
+        size_t: findings
+        int: unchecked
+end: layout
+sys\c\layout:

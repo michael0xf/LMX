@@ -1,0 +1,17 @@
+# v4t_caller_other_data_before (Fable, FABLE-OPUS-S2-V2-ROUTE-20261129-01): the twin of v4_caller_other_data with
+# Later(return: 7) written above the const: record. The route works: expected 7.
+@: D (
+    return: int
+    Later(return: 7)
+    const:
+        Inner(return: Later())
+    end: const
+    Box(
+        return: int
+        Call(return: Inner())
+    )
+)
+int: a 0
+a := D\Box\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

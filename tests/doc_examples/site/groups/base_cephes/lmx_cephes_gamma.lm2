@@ -1,0 +1,5 @@
+Permutations:
+    return: double
+    run:
+        argument :double 6.0
+        return: math\cephes\gamma(argument)

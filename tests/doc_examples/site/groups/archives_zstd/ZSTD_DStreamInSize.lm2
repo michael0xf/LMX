@@ -1,0 +1,2 @@
+measured :size_t archive\zstd\DStreamInSize()
+atLeast16 :int (measured >= 16)

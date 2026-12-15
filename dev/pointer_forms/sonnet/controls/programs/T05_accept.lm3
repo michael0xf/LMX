@@ -1,0 +1,10 @@
+# T05_accept: the declaration is accepted
+# Form: []Model: arr [Model Model]
+# Norm: TYPE_DECLARATION_FORMS section 1
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        []Model: arr [Model Model]
+        data\seen := 42

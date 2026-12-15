@@ -1,0 +1,6 @@
+SmallerImage:
+    return: double
+    run:
+        width :double 640.0
+        exponent :int -2
+        return: math\sdl\scalbn(width exponent)

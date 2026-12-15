@@ -1,0 +1,2 @@
+observed :uint8_t random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
+matches :int (observed = expected)

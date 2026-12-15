@@ -1,0 +1,3 @@
+int:
+    status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+    succeeded := status = 0

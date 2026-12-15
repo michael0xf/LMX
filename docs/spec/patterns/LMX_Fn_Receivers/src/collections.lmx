@@ -1,0 +1,276 @@
+# UNIVERSAL SEQUENTIAL COLLECTIONS.
+# items/source/rows are direct @ references to any admitted Array: dense []T
+# or the ordinary graph view or []@. FxSeqRead uses the actual layout, never void**
+# reinterpretation. One selected element is one prepared actual, including a
+# whole Structure. Callbacks retain their own defaults, required/receiving context and R.
+# Calls are ordered in one Message. A callback must not change source slots or
+# length. Result construction does not execute code fields or alter parent.
+
+# Check every source, even after an empty one. The caller can then return
+# an empty result before reading its callback.
+FxMapOutput:
+    columns :@
+    return: @
+    make:
+        throws: copy(@(FxThrows\sequence))
+        int: count := 0, j := 0
+        while: j < length(columns)
+            source :@ columns[j]
+            FxSeqInfo\get(source)
+            available :int length(source)
+            if: j = 0 || available < count
+                count := available
+            j += 1
+        return: FxSeqAllocate\make([]@, count)
+
+# Keep the current traversal in CODE locals across nested callback calls.
+FxMapRows:
+    @: columns output transform
+    return: @
+    fill:
+        throws: copy(@(FxThrows\traversal))
+        @:
+            inputs := columns
+            result := output
+            callback := transform
+        int: width := length(inputs), i := 0
+        while: i < length(result)
+            args :@ FxSeqAllocate\make([]@, width)
+            j :int 0
+            while: j < width
+                args[j] := FxSeqRead\read(inputs[j], i)
+                j += 1
+            result[i] := FxApply\apply(callback args)
+            i += 1
+        return: result
+
+FxMapMany:
+    @: sources transform
+    return: @
+    mapMany:
+        throws: copy(@(FxThrows\traversal)) FxArity
+        columns :@ FxSeqRecords\make(sources)
+        if: length(columns) = 0
+            throw: FxArity()
+        result :@ FxMapOutput\make(columns)
+        if: length(result) = 0
+            return: result
+        return: FxMapRows\fill(columns result transform)
+
+FxMap:
+    @: items transform
+    return: @
+    map:
+        throws: copy(@(FxThrows\traversal))
+        @: columns := FxOne\make(items), result := FxMapOutput\make(columns)
+        if: length(result) = 0
+            return: result
+        return: FxMapRows\fill(columns result transform)
+
+FxFilter:
+    @: items accepts
+    return: @
+    filter:
+        throws: copy(@(FxThrows\traversal))
+        @: sourceItems := items, info := FxSeqInfo\get(sourceItems)
+        count :int length(sourceItems)
+        result :@ FxSeqAllocate\make(info\arrayType count)
+        used :int 0
+        if: count = 0
+            return: result
+        callback :@ accepts
+        i :int 0
+        while: i < count
+            @:
+                item := FxSeqRead\read(sourceItems i)
+                flagRecord := FxApply\apply(callback, FxOne\make(item))
+            # Keep filter's established ordinary int-result admission channel.
+            flag :int flagRecord@
+            if: flag != 0
+                FxKernel\arrayWrite(target := result, index := used, value := item)
+                used += 1
+            i += 1
+        sys.resize(result used)
+        return: result
+
+FxFold:
+    @: items seed step
+    return: @
+    fold:
+        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
+        sourceItems :@ items
+        FxSeqInfo\get(sourceItems)
+        count :int length(sourceItems)
+        accumulator :@ seed
+        if: count = 0
+            return: accumulator
+        callback :@ step
+        i :int 0
+        while: i < count
+            item :@ FxSeqRead\read(sourceItems i)
+            accumulator := FxApply\apply(callback, FxTwo\make(accumulator item))
+            i += 1
+        return: accumulator
+
+FxPair:
+    first :@ 0
+    second :@ 0
+
+FxZip:
+    @: first second
+    return: @
+    zip:
+        throws: copy(@(FxThrows\sequence))
+        FxSeqInfo\get(first)
+        FxSeqInfo\get(second)
+        count :int length(first)
+        if: length(second) < count
+            count := length(second)
+        result :@ FxSeqAllocate\make([]@, count)
+        i :int 0
+        while: i < count
+            pair :@ (merge(@FxPair, ()))
+            pair\first := FxSeqRead\read(first i)
+            pair\second := FxSeqRead\read(second i)
+            result[i] := pair
+            i += 1
+        return: result
+
+FxZipWith:
+    @: first second combine
+    return: @
+    zipWith:
+        throws: copy(@(FxThrows\traversal))
+        @: columns := FxTwo\make(first second), result := FxMapOutput\make(columns)
+        if: length(result) = 0
+            return: result
+        return: FxMapRows\fill(columns result combine)
+
+FxScan:
+    @: items seed step
+    return: @
+    scan:
+        throws: copy(@(FxThrows\traversal))
+        sourceItems :@ items
+        FxSeqInfo\get(sourceItems)
+        count :int length(sourceItems)
+        @: result := FxSeqAllocate\make([]@, 0), info := FxSeqInfo\get(result)
+        total :int FxSeqSize\sum(count 1 info\maxLength)
+        sys.resize(result total)
+        accumulator :@ seed
+        result[0] := accumulator
+        if: count = 0
+            return: result
+        callback :@ step
+        i :int 0
+        while: i < count
+            item :@ FxSeqRead\read(sourceItems i)
+            accumulator := FxApply\apply(callback, FxTwo\make(accumulator item))
+            result[i + 1] := accumulator
+            i += 1
+        return: result
+
+FxTraverse:
+    @: items next
+    return: @
+    traverse:
+        throws: copy(@(FxThrows\traversal))
+        sourceItems :@ items
+        FxSeqInfo\get(sourceItems)
+        count :int length(sourceItems)
+        result :@ FxSeqAllocate\make([]@, count)
+        if: count = 0
+            return: FxSome\some(value := result)
+        callback :@ next
+        i :int 0
+        while: i < count
+            @:
+                item := FxSeqRead\read(sourceItems i)
+                record := FxApply\apply(callback, FxOne\make(item))
+            answer :@FxMaybe record
+            if: answer\present = 0
+                return: answer
+            result[i] := answer\value
+            i += 1
+        return: FxSome\some(value := result)
+
+# Rectangularity is checked before columns are constructed. Each selected row
+# is one sequence value; dense and reference rows can be freely mixed.
+FxTranspose:
+    rows :@
+    return: @
+    transpose:
+        throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
+        FxSeqInfo\get(rows)
+        height :int length(rows)
+        result :@ FxSeqAllocate\make([]@, 0)
+        if: height = 0
+            return: result
+        first :@ FxSeqRead\read(rows 0)
+        FxSeqInfo\get(first)
+        int: width := length(first), i := 0
+        while: i < height
+            row :@ FxSeqRead\read(rows i)
+            FxSeqInfo\get(row)
+            if: length(row) != width
+                throw: FxShape()
+            i += 1
+        resultInfo :@ FxSeqInfo\get(result)
+        FxSeqSize\sum(0 width resultInfo\maxLength)
+        sys.resize(result width)
+        j :int 0
+        while: j < width
+            column :@ FxSeqAllocate\make([]@, height)
+            i := 0
+            while: i < height
+                row :@ FxSeqRead\read(rows i)
+                column[i] := FxSeqRead\read(row j)
+                i += 1
+            result[j] := column
+            j += 1
+        return: result
+
+FxGroup:
+    key :@ 0
+    items :@ 0
+
+FxGroupBy:
+    @:
+        items
+        keyOf := 0
+        sameKey := 0
+    return: @
+    groupBy:
+        throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
+        sourceItems :@ items
+        FxSeqInfo\get(sourceItems)
+        count :int length(sourceItems)
+        result :@ FxSeqAllocate\make([]@, 0)
+        if: count = 0
+            return: result
+        @: projectKey := keyOf, equalKey := 0
+        if: count > 1
+            equalKey := sameKey
+        i :int 0
+        while: i < count
+            @:
+                item := FxSeqRead\read(sourceItems i)
+                key := FxProjectValue\get(item projectKey)
+                group := 0
+            j :int 0
+            while: j < length(result)
+                candidate :@FxGroup result[j]
+                flag :int FxValueSame\test(candidate\key key equalKey)
+                if: flag != 0
+                    group := candidate
+                    break
+                j += 1
+            if: group = 0
+                freshGroup :@ (merge(@FxGroup, ()))
+                group := freshGroup
+                group\key := key
+                group\items := FxSeqAllocate\make([]@, 0)
+                FxSeqPush\append(result group)
+            FxSeqPush\append(group\items item)
+            i += 1
+        return: result

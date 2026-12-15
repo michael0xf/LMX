@@ -1,0 +1,16 @@
+explicit_positional	0 1 0	answer=0	entered=1	value=	FORM_DIFF	rc=0
+explicit_named	0 1 0	answer=0	entered=1	value=	FORM_DIFF	rc=0
+explicit_expression	0 1 0	answer=0	entered=1	value=	FORM_DIFF	rc=0
+explicit_copy	0 1 0	answer=3	entered=0	value=	FORM_DIFF	rc=1
+inline_override	0 1 0	answer=0	entered=1	value=	FORM_DIFF	rc=0
+data_default_missing	1 1 5	answer=5	entered=0	value=	FORM_DIFF	rc=1
+inline_default_missing	1 1 5	answer=5	entered=0	value=	FORM_DIFF	rc=1
+code_default_missing	1 1 5	answer=5	entered=0	value=	FORM_DIFF	rc=1
+caller_visible_missing	1 1 5	answer=5	entered=0	value=	FORM_DIFF	rc=1
+retained_missing	1 1 5	answer=5	entered=1	value=	FORM_DIFF	rc=1
+recursive_missing	1 1 5	answer=5	entered=1	value=	FORM_DIFF	rc=1
+recursive_supplied	0 1 0	answer=0	entered=4	value=	FORM_DIFF	rc=0
+ordinary_lexical_retained	0 1 0	answer=0	entered=0	value=	FORM_DIFF	rc=0
+explicit_absent_read	1 1 5	answer=5	entered=0	value=	FORM_DIFF	rc=1
+explicit_wrong_type	1 1 4	answer=0	entered=1	value=	FORM_DIFF	rc=0
+explicit_null	0 1 0	answer=0	entered=0	value=	FORM_DIFF	rc=0

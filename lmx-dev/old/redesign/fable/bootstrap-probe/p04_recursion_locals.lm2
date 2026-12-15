@@ -1,0 +1,25 @@
+# Legacy bootstrap probe, syntax and observed behavior of 6 December 2026.
+# New target: kept 120, shared 120. The caller retains its own n after recursion.
+# See REPORT.md for the version comparison.
+probe:
+    math:
+        n:
+            int: n
+            return: int
+            kept:
+                int: mine n
+                if: mine <= 1
+                    return: 1
+                return: mine * kept(mine - 1)
+            shared:
+                if: n <= 1
+                    return: 1
+                int: below shared(n - 1)
+                return: below * n
+    ---
+    Seen:
+        int: kept 0
+        int: shared 0
+    run:
+        Seen\kept := math\n\kept(5)
+        Seen\shared := math\n\shared(5)

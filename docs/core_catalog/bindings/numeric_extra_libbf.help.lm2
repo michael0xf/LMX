@@ -1,0 +1,103 @@
+C99Help_numeric_extra_libbf:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "numeric_extra:libbf"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "number.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/numeric_extra_libbf.lmx"
+    methodGuide :[]char "help/numeric_extra_libbf.md#method-capi_da0b7b16007e4fd2"
+    Brief:
+        title :[]char "LibBF: finite-value comparison"
+        summary :[]char "Arbitrary-precision binary floating-point arithmetic. Values belong to an initialized bf_context_t and use explicit lifetime management."
+        operation :[]char "Compare finite LibBF values 2 and 3."
+        nativeSymbol :[]char "bf_cmp"
+        cDeclaration :[]char "int bf_cmp ( const bf_t * a , const bf_t * b )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "2025-06-03"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "LibBF — сравнение конечных значений"
+            summary :[]char "Двоичная арифметика с плавающей точкой произвольной точности. Значения принадлежат инициализированному bf_context_t и имеют явное время жизни."
+            operation :[]char "Сравнение конечных значений LibBF 2 и 3."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The fixture checks both initializations and setters; the values contain neither NaN nor infinity."
+        condition01 :[]char "The comparison borrows both values. Call bf_delete for each before ending its owning context."
+    ---
+    Fixture:
+        entry :[]char "capi_da0b7b16007e4fd2"
+        adapter :[]char "number\\real\\cmp"
+        call :[]char "number\\real\\cmp"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "a"
+            meaning :[]char "A live bf_t set exactly to 2 with bf_set_ui after bf_init."
+        argument01:
+            name :[]char "b"
+            meaning :[]char "A live bf_t in the same valid allocation context, set exactly to 3."
+    ---
+    Examples:
+        usage:
+            const: @number\real\libbf\bf_t: a b
+            return: int
+            run:
+                return: number\real\cmp(a b)
+    ---
+    Tests:
+        file :[]char "numeric_extra_libbf.help.lm2"
+        entry :[]char "C99Help_numeric_extra_libbf\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_numeric_extra_libbf\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compare finite LibBF values 2 and 3."
+        behavior:
+            const: @number\real\libbf\bf_t: a b
+            return: int
+            check:
+                const: @number\real\libbf\bf_t:
+                    input00_00 := a
+                    input00_01 := b
+                actual00 :int C99Help_numeric_extra_libbf\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (-1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libbf/libbf.h"
+            line :int 266
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for bf_cmp."
+            sha256 :[]char "6376f2965cef49ad9e1351ff99e3dce4c6e9961d9e59e75de45aad63a1724c8a"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libbf/libbf.c"
+            line :int 806
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The documented comparison returns -1, 0, 1 for ordered operands and 2 for NaN."
+            sha256 :[]char "8abc36c9feaeaeb04729e3494c6b693611a518442d11c6546c86bc08b30a1228"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libbf/libbf.c"
+            line :int 756
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The magnitude comparison orders smaller positive values before larger ones."
+            sha256 :[]char "8abc36c9feaeaeb04729e3494c6b693611a518442d11c6546c86bc08b30a1228"
+        upstream000:
+            url :[]char "https://bellard.org/libbf/libbf-2025-06-03.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libbf/libbf.c"
+            line :int 806
+            kind :[]char "c_source"
+            symbol :[]char "bf_cmp"
+            sha256 :[]char "8abc36c9feaeaeb04729e3494c6b693611a518442d11c6546c86bc08b30a1228"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-806"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-806"

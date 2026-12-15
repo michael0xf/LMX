@@ -1,0 +1,54 @@
+# The grouper chooses occurrences without executing them. A consuming operation
+# obtains each required VALUE once, or retains its PLACE/unevaluated occurrence.
+# Infix has one left and one right; neither side is a variadic transport vector.
+RxThenOperand:
+    @: left right
+    required: left right
+    return: @
+    then:
+        throws: copy(@(FxThrows\pattern))
+        return: RxSequence\then(patterns := FxTwo\make(left right))
+
+RxRepeatOperands:
+    @: left right
+    required: left right
+    return: @
+    times:
+        throws: copy(@(FxThrows\pattern))
+        count :int right@
+        return: RxRepeated\repeated(pattern := left, minimum := count, maximum := right)
+    atLeast:
+        throws: copy(@(FxThrows\pattern))
+        count :int right@
+        return: RxRepeated\repeated(pattern := left, minimum := count)
+    atMost:
+        throws: copy(@(FxThrows\pattern))
+        # RxRepeated checks both endpoints, including a negative maximum.
+        return: RxRepeated\repeated(pattern := left, maximum := right)
+
+# A single required left input permits suffix use.
+RxOptionalOperand:
+    left :@
+    required: left
+    return: @
+    optional:
+        throws: copy(@(FxThrows\pattern))
+        return: RxRepeated\repeated(pattern := left, maximum := 1)
+
+RxAlternativeDispatchResult:
+    handled :int 0
+    value :@ 0
+
+# Called inside the existing binary | body. A non-Pattern branch keeps that
+# body's original inputs, properties and VALUE/PLACE/RAW consumer contract.
+RxAlternativeDispatch:
+    @: left right
+    return: @
+    probe:
+        throws: copy(@(FxThrows\pattern))
+        out :@ (merge(@RxAlternativeDispatchResult, ()))
+        if: RxIsPattern\test(value := left) = 0 && RxIsPattern\test(value := right) = 0
+            return: out
+        out\value := RxChoice\choice(patterns := FxTwo\make(left right))
+        out\handled := 1
+        return: out

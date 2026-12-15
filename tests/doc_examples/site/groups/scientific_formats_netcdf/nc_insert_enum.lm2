@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+    succeeded := status = 0

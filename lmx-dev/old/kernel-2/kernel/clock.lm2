@@ -1,0 +1,57 @@
+Clock:
+    ulong:
+        return: ulong
+        now:
+            return: (cast: (ulong) Platform\uint64_t\read())
+        ---
+    size_t:
+        return: size_t
+        now:
+            return: (cast: (size_t) Platform\uint64_t\read())
+        half:
+            size_t: zero := 0U
+            return: (zero - 1U) / 2U + 1U
+        ---
+    start_now:
+        uint64_t: start now
+        return: uint64_t
+        between:
+            if: now < start
+                return: 0U
+            return: now - start
+        ---
+    start:
+        uint64_t: start
+        return: uint64_t
+        uint64_t:
+            return: uint64_t
+            now:
+                return: Platform\uint64_t\read()
+            ---
+        read:
+            return: start_now\between(start uint64_t\now())
+        ---
+    # The age of a stamp at a reading. A stamp the reading has not reached -- its side read the clock later, as a child
+    # on its own lane does -- has no age yet; the half of the range keeps the comparison across the wrap of the counter.
+    stamp_now:
+        ulong: stamp now
+        return: ulong
+        read:
+            ulong: age := now - stamp
+            if: age > (cast: (ulong) -1) / 2U
+                return: 0U
+            return: age
+        ---
+    deadline_now_to_int:
+        size_t: deadline now
+        return: int
+        passed:
+            return: now - deadline < size_t\half()
+        ---
+    deadline_now_to_size_t:
+        size_t: deadline now
+        return: size_t
+        milliseconds:
+            if: Clock\deadline_now_to_int\passed(deadline now) != 0
+                return: 0U
+            return: deadline - now

@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
+matched :int (observed = expectedStatus)

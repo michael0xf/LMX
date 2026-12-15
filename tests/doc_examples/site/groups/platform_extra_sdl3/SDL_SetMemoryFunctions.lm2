@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
+if: flag
+    matches += 1

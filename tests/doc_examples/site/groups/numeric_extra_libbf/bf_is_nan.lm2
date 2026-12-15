@@ -1,0 +1,1 @@
+int: observed := number\real\libbf\is_nan(a), matches := observed = expected

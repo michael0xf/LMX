@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool net\cute_net\cn_server_pop_event(server event)
+if: flag
+    matches += 1

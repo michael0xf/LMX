@@ -1,0 +1,94 @@
+C99Help_base_sparse_grid_hw:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:sparse_grid_hw"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_sparse_grid_hw.lmx"
+    methodGuide :[]char "help/base_sparse_grid_hw.md#method-capi_3f328afa80aba66f"
+    Brief:
+        title :[]char "Sparse-grid quadrature"
+        summary :[]char "Clenshaw-Curtis and other sparse-grid rules for multivariate quadrature. Rule levels and dimensionality must satisfy the published domain."
+        operation :[]char "Compute the Clenshaw-Curtis exponential rule order at level 3."
+        nativeSymbol :[]char "lmx_sparse_cce_order"
+        cDeclaration :[]char "int lmx_sparse_cce_order ( int l )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "upstream-snapshot-2026-11-25"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Квадратуры на разреженных сетках"
+            summary :[]char "Правила Кленшоу — Кёртиса и другие разреженные сетки для многомерного интегрирования. Уровень правила и размерность должны входить в допустимую область."
+            operation :[]char "Вычисление порядка экспоненциального правила Кленшоу — Кёртиса для уровня 3."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_3f328afa80aba66f"
+        adapter :[]char "math\\integrate\\lmx_sparse_cce_order"
+        call :[]char "math\\integrate\\lmx_sparse_cce_order"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            l :int 3
+            return: int
+            run:
+                return: math\integrate\lmx_sparse_cce_order(l)
+    ---
+    Tests:
+        file :[]char "base_sparse_grid_hw.help.lm2"
+        entry :[]char "C99Help_base_sparse_grid_hw\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_sparse_grid_hw\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the Clenshaw-Curtis exponential rule order at level 3."
+        behavior:
+            return: int
+            check:
+                int:
+                    input00_00 := 3
+                    actual00 := C99Help_base_sparse_grid_hw\Examples\usage\run(input00_00)
+                if: actual00 != (5)
+                    return: 0
+                int:
+                    input01_00 := 1
+                    actual01 := C99Help_base_sparse_grid_hw\Examples\usage\run(input01_00)
+                if: actual01 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c"
+            line :int 10
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "For level > 1 the order is 2^(level-1)+1; level 1 yields 1."
+            sha256 :[]char "3df031662b9f661fb45c06e6a04729b29740926d325acc9d148aa568e06bc7ac"
+        upstream000:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.h"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.sh"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c"
+            line :int 10
+            kind :[]char "c_source"
+            symbol :[]char "cce_order"
+            sha256 :[]char "3df031662b9f661fb45c06e6a04729b29740926d325acc9d148aa568e06bc7ac"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-10"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-10"

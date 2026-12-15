@@ -1,0 +1,21 @@
+# g1: independent over a chain of modifiers, in both builder forms: the written Structures Box (the colon chain) and
+# Cell (the block chain, const: outside) have parent 0, while the records independent and const keep the parents of
+# their places (design S1, the builder rule; checked by trace). Read reads both by their names: 3 * 10 + 4 = 34.
+@: D (
+    return: int
+    independent: const: Box(int: n 3)
+    const:
+        independent:
+            Cell:
+                int: m 4
+            end: Cell
+        end: independent
+    end: const
+    Read(
+        return: Box\n * 10 + Cell\m
+    )
+)
+int: a 0
+a := D\Read()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,14 @@
+# later_sibling: the code of an earlier method calls a sibling described later in the same DATA by its short name.
+# FABLE-OPUS-VISIBILITY-AT-CALL-20261130-01, the book #declaration-visibility.
+# Expected by the rule: exit 7. D is declared by @: D (...), the declaring form in R0.
+@: D (
+    return: int
+    first:
+        return: second()
+    second:
+        return: 7
+    end: second
+)
+int: a D\first()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

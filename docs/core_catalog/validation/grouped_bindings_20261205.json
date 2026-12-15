@@ -1,0 +1,37 @@
+{
+  "format": "lmx.grouped-bindings.v1",
+  "status": "GROUPED_SOURCES_GENERATED",
+  "mode": "bindings-only",
+  "components": 181,
+  "counts": {
+    "entries": 54970,
+    "callable": 33256,
+    "parameters": 141770,
+    "typed_facades": 32155,
+    "direct_scalar": 1101
+  },
+  "grouping": {
+    "entries": 33256,
+    "data_groups": 14864,
+    "package_files": 26,
+    "default_choices": 84
+  },
+  "source_header_scan": "NOT_RUN",
+  "typed_plans": "ABI_FACTS_PRESERVED_BINDING_ADDRESSES_UPDATED",
+  "runtime": "NOT_RUN",
+  "native_abi_coverage": "NOT_PROVED_BY_METADATA",
+  "generator_inputs": {
+    "tools/build_adapter_drafts.py": "fc096569db6805de2979bd4865ea8e4f4a6e9a9513826ee4968108057d399972",
+    "tools/build_c_catalog.py": "5ec5e133a05e82b7a7a6c0f67df9ba62746084e16930399ffd5c7c651fc07436",
+    "tools/extract_inventory.py": "0f25a175069f77e4d4950d4477a999bc983645dcec327bf83eba3ca889cdbb69",
+    "types/c_abi_types.py": "39324988adad51d959a0e35b656bd2976c0c50ea0b6afa2797f5fa63076292dd",
+    "tools/signature_callbacks.py": "8e1532540ecc20dfad1df5d5fd530ffb3738652d2491f64f0d7a99eb3cf54297"
+  },
+  "verification": {
+    "source_reproduction": "PASS",
+    "preserved_plan_fields": "PASS: only binding and preparedBinding addresses changed in 33256 rows; all other bytes unchanged",
+    "consistency_report": "validation/grouped_adapters_check_20261205.json",
+    "source_reproduction_report": "grouping-reproduction.json in the patch delivery archive",
+    "preserved_facts_report": "preserved-facts.json in the patch delivery archive"
+  }
+}

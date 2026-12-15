@@ -1,0 +1,7 @@
+# Source acceptance fixture, NOT an executed test report.
+# Expected: the same array type, with no array allocation or Pattern invocation.
+lmx:
+    firstType := []Pattern
+    secondType := []Pattern
+    pointerArrayType := []@
+(firstType = secondType; type(firstType) = lmx; pointerArrayType)

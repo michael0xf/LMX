@@ -1,0 +1,8 @@
+ReadTsBsplineEval:
+    const: spline :@math\spline\tinyspline\tsBSpline
+    knot :math\spline\tinyspline\tsReal
+    net :@math\spline\tinyspline\tsDeBoorNet
+    status :@math\spline\tinyspline\tsStatus
+    return: math\spline\tinyspline\tsError
+    run:
+        return: math\spline\tinyspline\ts_bspline_eval(spline knot net status)

@@ -1,0 +1,47 @@
+case	source	entry	expected_answer	answer	expected	actual	verdict
+one	assignment-value-controls	Trial\one	ok	ok	(7, 7, 0, 0)	(7, 7, 0, 0)	PASS
+chained	assignment-value-controls	Trial\chained	ok	ok	(7, 707, 0, 0)	(7, 707, 0, 0)	PASS
+two_writes	assignment-value-controls	Trial\two_writes	ok	ok	(79, 9, 0, 0)	(79, 9, 0, 0)	PASS
+field	assignment-value-controls	Trial\field	ok	ok	(38, 37, 0, 0)	(38, 37, 0, 0)	PASS
+index	assignment-value-controls	Trial\index	ok	ok	(9, 8, 1, 0)	(9, 8, 1, 0)	PASS
+pointer	assignment-value-controls	Trial\pointer	ok	ok	(9, 8, 0, 0)	(9, 8, 0, 0)	PASS
+skipped	assignment-value-controls	Trial\skipped	ok	ok	(1, 5, 0, 0)	(1, 5, 0, 0)	PASS
+looping	assignment-value-controls	Trial\looping	ok	ok	(0, -1, 3, 2)	(0, -1, 3, 2)	PASS
+adjacent	assignment-actual-shapes	Trial\adjacent	ok	ok	(6005, 88, 0)	(6005, 88, 0)	PASS
+enclosed	assignment-actual-shapes	Trial\enclosed	ok	ok	(6002, 88, 0)	(6002, 88, 0)	PASS
+compose	assignment-actual-shapes	Trial\compose	ok	ok	(50005, 88, 0)	(50005, 88, 0)	PASS
+demanded	assignment-actual-shapes	Trial\demanded	ok	ok	(8007, 88, 1)	(8007, 88, 1)	PASS
+skipped_actual	assignment-actual-shapes	Trial\skipped_actual	ok	ok	(1100, 88, 0)	(1100, 88, 0)	PASS
+later_actual	assignment-actual-order	Trial\later_actual	ok	ok	(3005, 88)	(3005, 88)	PASS
+later_write	assignment-actual-order	Trial\later_write	ok	ok	(3002, 88)	(3002, 88)	PASS
+required_write	assignment-actual-order	Trial\required_write	ok	ok	(4003, 88)	(4003, 88)	PASS
+compound_default	assignment-actual-order	Trial\compound_default	ok	ok	(103102, 88)	(103102, 88)	PASS
+compound_prior	assignment-actual-order	Trial\compound_prior	ok	ok	(7006, 88)	(7006, 88)	PASS
+named_in_place	assignment-actual-order	Trial\named_in_place	ok	ok	(56, 88)	(56, 88)	PASS
+uninitialized_formal	assignment-actual-order	Trial\uninitialized_formal	ok	ok	(6005, 88)	(6005, 88)	PASS
+required_skipped	assignment-actual-order	Trial\required_skipped	run-5	run-5	(0, 0)	(0, 0)	PASS
+named_out_of_place	assignment-actual-order	Trial\named_out_of_place	run-5	run-5	(0, 0)	(0, 0)	PASS
+computed	assignment-actual-default	Trial\computed	ok	ok	(104103, 1, 100, 88)	(104103, 1, 100, 88)	PASS
+index_update	assignment-actual-unary-place	Trial\index_update	ok	ok	(20001, 21, 88)	(20001, 21, 88)	PASS
+index_read	assignment-actual-unary-place	Trial\index_read	ok	ok	(20001, 20, 88)	(20001, 20, 88)	PASS
+negation	assignment-actual-unary-place	Trial\negation	ok	ok	(-2997, 0, 88)	(-2997, 0, 88)	PASS
+postfix	assignment-actual-unary-place	Trial\postfix	ok	ok	(100101, 0, 88)	(100101, 0, 88)	PASS
+prefix	assignment-actual-unary-place	Trial\prefix	ok	ok	(101101, 0, 88)	(101101, 0, 88)	PASS
+inc_with_other	assignment-actual-effects	Trial\inc_with_other	ok	ok	(101101, 88, 0)	(101101, 88, 0)	PASS
+compound_all_pure	assignment-actual-effects	Trial\compound_all_pure	ok	ok	(103007102, 88, 0)	(103007102, 88, 0)	PASS
+compound_beside_effect	assignment-actual-effects	Trial\compound_beside_effect	ok	ok	(103001102, 88, 1)	(103001102, 88, 1)	PASS
+plain_beside_effect	assignment-actual-effects	Trial\plain_beside_effect	ok	ok	(90001, 89, 1)	(90001, 89, 1)	PASS
+prefix_beside_effect	assignment-actual-effects	Trial\prefix_beside_effect	ok	ok	(101001101, 88, 1)	(101001101, 88, 1)	PASS
+postfix_beside_effect	assignment-actual-effects	Trial\postfix_beside_effect	ok	ok	(100001101, 88, 1)	(100001101, 88, 1)	PASS
+nested_selection	assignment-actual-effects	Trial\nested_selection	ok	ok	(103001112, 88, 1)	(103001112, 88, 1)	PASS
+ordinary	assignment-structural-actuals	Trial\ordinary	ok	ok	(6002, 11, 88)	(6002, 11, 88)	PASS
+explicit	assignment-structural-actuals	Trial\explicit	ok	ok	(6002, 11, 88)	(6002, 11, 88)	PASS
+and_reached	assignment-required-effects	Trial\and_reached	ok	ok	(1003, 88, 0, 1)	(1003, 88, 0, 1)	PASS
+grouped_deep	assignment-required-effects	Trial\grouped_deep	ok	ok	(9004, 88, 0, 1)	(9004, 88, 0, 1)	PASS
+effect_then_skipped	assignment-required-effects	Trial\effect_then_skipped	run-5	run-5	(0, 0, 1, 0)	(0, 0, 1, 0)	PASS
+other_name	assignment-required-effects	Trial\other_name	run-5	run-5	(0, 0, 0, 0)	(0, 0, 0, 0)	PASS
+inner_call	assignment-required-effects	Trial\inner_call	run-5	run-5	(0, 0, 0, 0)	(0, 0, 0, 0)	PASS
+index_free	assignment-required-effects	Trial\index_free	run-5	run-5	(0, 0, 0, 0)	(0, 0, 0, 0)	PASS
+method_value	assignment-value-method		ok	ok	(79, 9, 38, 37, 3, -1, 2)	(79, 9, 38, 37, 3, -1, 2)	PASS
+method_actual	assignment-actual-method		ok	ok	(6005, 6002, 88)	(6005, 6002, 88)	PASS
+method_required	assignment-required-method		ok	ok	(4003, 88, 1)	(4003, 88, 1)	PASS

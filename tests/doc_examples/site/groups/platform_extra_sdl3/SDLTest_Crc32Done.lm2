@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool code\test\sdl\SDLTest_Crc32Done(crcContext)
+if: flag
+    matches += 1

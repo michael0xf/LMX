@@ -1,0 +1,14 @@
+predef: "l2src/lmx_process_deadline.h.lm1"
+predef: "l2src/lmx_platform.lm1"
+
+# One operation owns this watchdog record and both handles. The native door
+# fixes the wait before thread creation; disarm signals and joins, never kills.
+# These portable entry points retain the clean-graph translation route.
+fn: lmx_process_deadline_arm (@: d c.LmxProcessDeadline; size_t: deadline) int
+    return: c.lmx_platform_deadline_arm(d, deadline)
+
+fn: lmx_process_deadline_disarm (@: d c.LmxProcessDeadline) int
+    return: c.lmx_platform_deadline_disarm(d)
+
+fn: lmx_process_deadline_body (@: arg void) ulong
+    return: (cast: (ulong) c.lmx_platform_deadline_body(arg))

@@ -1,0 +1,9 @@
+# bound_past without the write.
+@: D (
+    const:
+        Inner(return: 7)
+    end: const
+)
+int: a 40
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

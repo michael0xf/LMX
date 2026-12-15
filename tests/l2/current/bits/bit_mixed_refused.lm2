@@ -1,0 +1,8 @@
+Check:
+    return: int
+    run:
+        a :unsigned 12U
+        b :int 10
+        if: (a & b) != 8U
+            return: 1
+        return: 7

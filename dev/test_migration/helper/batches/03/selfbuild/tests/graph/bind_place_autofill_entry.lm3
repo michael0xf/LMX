@@ -1,0 +1,31 @@
+# Autofill happens at entry (Р110 item 5): the caller's computed x is computed once though neither side reads
+# it.
+@: Observed (int: ticks 0; int: seen 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\ticks := Observed\ticks + 1
+        return: 40
+    )
+)
+@: CalleeArea (
+    int: x
+    return: int
+    callee(
+        return: 1
+    )
+)
+@: CallerArea (
+    int: x TickArea\tick()
+    return: int
+    caller(
+        return: CalleeArea\callee()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

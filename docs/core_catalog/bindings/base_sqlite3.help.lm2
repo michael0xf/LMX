@@ -1,0 +1,99 @@
+C99Help_base_sqlite3:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:sqlite3"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "db.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_sqlite3.lmx"
+    methodGuide :[]char "help/base_sqlite3.md#method-capi_606884d65faa1050"
+    Brief:
+        title :[]char "SQLite database engine"
+        summary :[]char "Embedded SQL databases, statements, transactions and extension APIs. Finalize statements and close database handles after dependent resources are released."
+        operation :[]char "Read the exact version number of this SQLite snapshot."
+        nativeSymbol :[]char "sqlite3_libversion_number"
+        cDeclaration :[]char "SQLITE_API int sqlite3_libversion_number ( void )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "3.54.1"
+        license :[]char "Public-Domain"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "Finalize every prepared statement, including error paths; finalization can report the last evaluation error."
+        upstreamNote01 :[]char "A finalized statement must never be used again. Finalizing a null statement is allowed."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "SQLite — базы данных"
+            summary :[]char "Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. Объекты подготовленных запросов освобождают, а дескрипторы баз закрывают после освобождения зависимых ресурсов."
+            operation :[]char "Чтение точного номера версии SQLite."
+            upstreamNote00 :[]char "Освобождайте каждый подготовленный запрос, в том числе при ошибках. Финализация может вернуть последнюю ошибку выполнения."
+            upstreamNote01 :[]char "После финализации запрос использовать нельзя. Передать нулевой указатель запроса на финализацию допустимо."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_606884d65faa1050"
+        adapter :[]char "db\\sql\\libversion_number"
+        call :[]char "db\\sql\\libversion_number"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: db\sql\libversion_number()
+    ---
+    Tests:
+        file :[]char "base_sqlite3.help.lm2"
+        entry :[]char "C99Help_base_sqlite3\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_sqlite3\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read the exact version number of this SQLite snapshot."
+        behavior:
+            return: int
+            check:
+                actual00 :int C99Help_base_sqlite3\Examples\usage\run()
+                if: actual00 != (3054001)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h"
+            line :int 150
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "SQLITE_VERSION_NUMBER is 3054001 and the runtime version API must match it."
+            sha256 :[]char "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/collection/sqlite_memory.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "a3d4a853f944f288ee8f515b4949bf922143922af86ef80d1e26263dcbdcc4a6"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/checks/network/sqlite3_memory.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "9380820c6070dcd082129a780ef268f7e1ee4c6733788a22a33f00faa9268025"
+        upstream000:
+            url :[]char "https://www.sqlite.org/c3ref/finalize.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://www.sqlite.org/copyright.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
+            line :int 188462
+            kind :[]char "c_source"
+            symbol :[]char "sqlite3_libversion_number"
+            sha256 :[]char "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188462"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188462"

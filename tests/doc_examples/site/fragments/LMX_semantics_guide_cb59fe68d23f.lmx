@@ -1,0 +1,4 @@
+Sample:
+    step :int (2 + 2)
+    run:
+        show(step + (2 + 2))

@@ -1,0 +1,2 @@
+measured :uint seq\apr_util\queue_size(queue)
+atLeast16 :int (measured >= 16)

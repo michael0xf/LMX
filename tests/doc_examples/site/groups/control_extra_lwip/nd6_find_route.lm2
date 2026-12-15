@@ -1,0 +1,2 @@
+address :@net\lwip\struct_netif net\lwip\nd6_find_route(ip6addr)
+hasAddress :int (address != 0)

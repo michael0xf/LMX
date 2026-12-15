@@ -1,0 +1,2 @@
+observed :net\apr\apr_status_t net\apr\mcast_loopback(sock opt)
+matched :int (observed = expectedStatus)

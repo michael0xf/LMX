@@ -1,0 +1,575 @@
+{
+  "status": "ADAPTER_ADMISSION_REGRESSION_PASS",
+  "cases": [
+    {
+      "case": "C99_f_empty_is_never_direct_scalar",
+      "pass": true
+    },
+    {
+      "case": "C99_f_void_retains_known_zero_arity",
+      "pass": true
+    },
+    {
+      "case": "unavailable_without_extra_disposition_still_refuses",
+      "pass": true
+    },
+    {
+      "case": "unpublished_function_keeps_unavailable_evidence",
+      "pass": true
+    },
+    {
+      "case": "valid_plan_matches_census",
+      "pass": true
+    },
+    {
+      "case": "wrong_prepared_target",
+      "pass": true
+    },
+    {
+      "case": "wrong_native_symbol",
+      "pass": true
+    },
+    {
+      "case": "stale_direct_mode",
+      "pass": true
+    },
+    {
+      "case": "stale_profile_targets",
+      "pass": true
+    },
+    {
+      "case": "stale_profile_native_gate_status",
+      "pass": true
+    },
+    {
+      "case": "stale_profile_parameter_contract",
+      "pass": true
+    },
+    {
+      "case": "callback_flag_cannot_be_silently_reclassified",
+      "pass": true
+    },
+    {
+      "case": "context_formal_collision_is_rejected",
+      "pass": true
+    },
+    {
+      "case": "pinned_census_has_unproven_regression_cases",
+      "pass": true
+    },
+    {
+      "case": "all_unproven_routes_use_prepared_refusal",
+      "pass": true
+    },
+    {
+      "case": "primary_plan_roundtrip",
+      "pass": true
+    },
+    {
+      "case": "negative_argument_reference",
+      "pass": true
+    },
+    {
+      "case": "negative_return_reference",
+      "pass": true
+    },
+    {
+      "case": "negative_profile_reference",
+      "pass": true
+    },
+    {
+      "case": "negative_parameter_type_reference",
+      "pass": true
+    },
+    {
+      "case": "negative_return_type_reference",
+      "pass": true
+    },
+    {
+      "case": "unknown_plan_version",
+      "pass": true
+    },
+    {
+      "case": "missing_column_schema",
+      "pass": true
+    },
+    {
+      "case": "duplicate_entry_identity",
+      "pass": true
+    },
+    {
+      "case": "bindings_only_rejects_redirect_before_any_write",
+      "pass": true
+    },
+    {
+      "case": "enabled_macros_cannot_call_unproven_native_functions",
+      "pass": true
+    }
+  ],
+  "unspecified_c99_declarations": 42,
+  "native_probe": {
+    "gates": 43,
+    "failures": 0
+  },
+  "unspecified_entries": [
+    {
+      "id": "capi_f5b5409f92039cc4",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "dsssframe64gen_create",
+      "signature": "dsssframe64gen dsssframe64gen_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 6648
+      }
+    },
+    {
+      "id": "capi_93eda03a1eacaa7a",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "framegen64_create",
+      "signature": "framegen64 framegen64_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 6065
+      }
+    },
+    {
+      "id": "capi_59ff1994caa455be",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "fskframegen_create",
+      "signature": "fskframegen fskframegen_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 6415
+      }
+    },
+    {
+      "id": "capi_0f3abeb49679e027",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "gmskframegen_create",
+      "signature": "gmskframegen gmskframegen_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 6502
+      }
+    },
+    {
+      "id": "capi_32a3f9c0da9f80a6",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "liquid_logger_create",
+      "signature": "liquid_logger liquid_logger_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 395
+      }
+    },
+    {
+      "id": "capi_97f9520b3698b835",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "liquid_print_crc_schemes",
+      "signature": "int liquid_print_crc_schemes ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 1712
+      }
+    },
+    {
+      "id": "capi_b43fe4f35a5fc51d",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "liquid_print_fec_schemes",
+      "signature": "int liquid_print_fec_schemes ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 1803
+      }
+    },
+    {
+      "id": "capi_b9fbf0659f08df5b",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "liquid_print_modulation_schemes",
+      "signature": "int liquid_print_modulation_schemes ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8802
+      }
+    },
+    {
+      "id": "capi_03b36de7089a5633",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "liquid_print_windows",
+      "signature": "int liquid_print_windows ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7890
+      }
+    },
+    {
+      "id": "capi_2e419a2780e328a3",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "qpacketmodem_create",
+      "signature": "qpacketmodem qpacketmodem_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 5953
+      }
+    },
+    {
+      "id": "capi_fd8bb2080fccb3a0",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "randf",
+      "signature": "float randf ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 10482
+      }
+    },
+    {
+      "id": "capi_f693373e764aca09",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "randnf",
+      "signature": "float randnf ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 10498
+      }
+    },
+    {
+      "id": "capi_b7992053410e7438",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "symtrack_cccf_create_default",
+      "signature": "symtrack_cccf symtrack_cccf_create_default ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7792
+      }
+    },
+    {
+      "id": "capi_f190add9301b3fa2",
+      "component": "acoustic:liquid_dsp",
+      "symbol": "symtrack_rrrf_create_default",
+      "signature": "symtrack_rrrf symtrack_rrrf_create_default ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      }
+    },
+    {
+      "id": "capi_f56657d99d0acccc",
+      "component": "acoustic:quiet",
+      "symbol": "quiet_get_last_error",
+      "signature": "quiet_error quiet_get_last_error ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+        "line": 39
+      }
+    },
+    {
+      "id": "capi_d2635788711bcae8",
+      "component": "base:klib",
+      "symbol": "knet_win32_destroy",
+      "signature": "void knet_win32_destroy ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/klib/knetfile.h",
+        "line": 48
+      }
+    },
+    {
+      "id": "capi_55800a160677fdd8",
+      "component": "base:klib",
+      "symbol": "knet_win32_init",
+      "signature": "int knet_win32_init ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/klib/knetfile.h",
+        "line": 47
+      }
+    },
+    {
+      "id": "capi_fcfea6b32cc1ad85",
+      "component": "bundles_extra:cute_net",
+      "symbol": "cn_crypto_generate_key",
+      "signature": "cn_crypto_key_t cn_crypto_generate_key ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h",
+        "line": 290
+      }
+    },
+    {
+      "id": "capi_a8e5ffa270ef66d6",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_get_context_ptr",
+      "signature": "void * cs_get_context_ptr ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 218
+      }
+    },
+    {
+      "id": "capi_47bce27fc57079dd",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_get_global_context",
+      "signature": "void * cs_get_global_context ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 344
+      }
+    },
+    {
+      "id": "capi_b2c2a06f20113d85",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_get_global_user_allocator_context",
+      "signature": "void * cs_get_global_user_allocator_context ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 347
+      }
+    },
+    {
+      "id": "capi_e48951ff974beadc",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_music_get_time",
+      "signature": "double cs_music_get_time ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 286
+      }
+    },
+    {
+      "id": "capi_7dc688770ee49b7b",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_music_pause",
+      "signature": "void cs_music_pause ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 279
+      }
+    },
+    {
+      "id": "capi_3ea1f11521777fe6",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_music_resume",
+      "signature": "void cs_music_resume ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 280
+      }
+    },
+    {
+      "id": "capi_fb6989d73ee1817e",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_shutdown",
+      "signature": "void cs_shutdown ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 205
+      }
+    },
+    {
+      "id": "capi_c6f877a128719520",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_sound_params_default",
+      "signature": "cs_sound_params_t cs_sound_params_default ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 305
+      }
+    },
+    {
+      "id": "capi_5a40d38de1f7933b",
+      "component": "bundles_extra:cute_sound",
+      "symbol": "cs_stop_all_playing_sounds",
+      "signature": "void cs_stop_all_playing_sounds ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h",
+        "line": 339
+      }
+    },
+    {
+      "id": "capi_093da2395376c214",
+      "component": "bundles_extra:cute_sync",
+      "symbol": "cute_cacheline_size",
+      "signature": "int cute_cacheline_size ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+        "line": 180
+      }
+    },
+    {
+      "id": "capi_1e5cf3e629de3a08",
+      "component": "bundles_extra:cute_sync",
+      "symbol": "cute_core_count",
+      "signature": "int cute_core_count ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+        "line": 175
+      }
+    },
+    {
+      "id": "capi_4db5a852c15c5a59",
+      "component": "bundles_extra:cute_sync",
+      "symbol": "cute_cv_create",
+      "signature": "cute_cv_t cute_cv_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+        "line": 102
+      }
+    },
+    {
+      "id": "capi_976e1f48c0ed3e12",
+      "component": "bundles_extra:cute_sync",
+      "symbol": "cute_mutex_create",
+      "signature": "cute_mutex_t cute_mutex_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+        "line": 80
+      }
+    },
+    {
+      "id": "capi_60b26145a6d4b5f6",
+      "component": "bundles_extra:cute_sync",
+      "symbol": "cute_ram_size",
+      "signature": "int cute_ram_size ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+        "line": 185
+      }
+    },
+    {
+      "id": "capi_5c534ed27f6792c0",
+      "component": "bundles_extra:cute_sync",
+      "symbol": "cute_rw_lock_create",
+      "signature": "cute_rw_lock_t cute_rw_lock_create ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+        "line": 237
+      }
+    },
+    {
+      "id": "capi_9c76f3f12ee1686d",
+      "component": "bundles_extra:cute_sync",
+      "symbol": "cute_thread_id",
+      "signature": "cute_thread_id_t cute_thread_id ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+        "line": 161
+      }
+    },
+    {
+      "id": "capi_5951aef988d939ad",
+      "component": "media:h264bsd",
+      "symbol": "h264bsdAlloc",
+      "signature": "storage_t * h264bsdAlloc ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h",
+        "line": 88
+      }
+    },
+    {
+      "id": "capi_9c5dbab43042a659",
+      "component": "numeric_extra:pffft",
+      "symbol": "pffastconv_simd_size",
+      "signature": "PFFASTCONV_EXPORT int pffastconv_simd_size ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffastconv.h",
+        "line": 180
+      }
+    },
+    {
+      "id": "capi_781b5fb639d7cc5f",
+      "component": "numeric_extra:pffft",
+      "symbol": "pffftd_simd_arch",
+      "signature": "PFFFT_EXPORT const char * pffftd_simd_arch ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h",
+        "line": 278
+      }
+    },
+    {
+      "id": "capi_08308df63450de47",
+      "component": "numeric_extra:pffft",
+      "symbol": "pffftd_simd_size",
+      "signature": "PFFFT_EXPORT int pffftd_simd_size ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h",
+        "line": 275
+      }
+    },
+    {
+      "id": "capi_186995b9895bbc05",
+      "component": "science_extra:liblsoda",
+      "symbol": "lsoda_create_ctx",
+      "signature": "struct lsoda_context_t * lsoda_create_ctx ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h",
+        "line": 43
+      }
+    },
+    {
+      "id": "capi_989a0dc62724e5e0",
+      "component": "science_extra:liblsoda",
+      "symbol": "lsoda_create_opt",
+      "signature": "struct lsoda_opt_t * lsoda_create_opt ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h",
+        "line": 44
+      }
+    },
+    {
+      "id": "capi_1c4ef32bf739d583",
+      "component": "xlsxio:xlsxio",
+      "symbol": "xlsxioread_get_version_string",
+      "signature": "DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h",
+        "line": 92
+      }
+    },
+    {
+      "id": "capi_17dde5691e77b755",
+      "component": "xlsxio:xlsxio",
+      "symbol": "xlsxiowrite_get_version_string",
+      "signature": "DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h",
+        "line": 77
+      }
+    }
+  ],
+  "emitted_probe_sha256": "ba1132267425245d131be084c473b2e71f347c1163c359855c034502af282b44",
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c99",
+        "-pedantic",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "${CATALOG}/bridge",
+        "${BUILD}/refusing_shims.c",
+        "${CATALOG}/bridge/lmx_catalog_bridge.c",
+        "-o",
+        "${BUILD}/refusing_shims"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "${BUILD}/refusing_shims"
+      ],
+      "returncode": 0,
+      "stdout": "{\"gates\":43,\"failures\":0}\n",
+      "stderr": ""
+    }
+  ],
+  "LMX_runtime": "NOT_RUN",
+  "enabled_foreign_ABI": "NOT_PROVED",
+  "inputs_sha256": {
+    "tools/check_adapter_admission.py": "3f59dc65e8492d59e4462e379a3f1374aec0c1c5087a0108190836e878839a30",
+    "tools/build_c_catalog.py": "fa3fcb94e9f95aa26fc24cb4fb501cad63477329234e8f7120f48f54961380d1",
+    "tools/build_adapter_drafts.py": "212b8a9f793ace125c63180f16cc0ca10839f7ee7639212ff93225a68f90a710",
+    "bridge/lmx_catalog_bridge.c": "50c0d9cae50c36ecd05a6a6bf9f2ecd34d98a0405b492ba3900eea69300f97d2",
+    "bridge/lmx_catalog_bridge.h": "d94bb21cff01ef1da2aae27a067c7bb68bb71cfe0f792d6b7f210e90bfb1c53c"
+  }
+}

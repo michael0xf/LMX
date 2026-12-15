@@ -1,0 +1,32 @@
+C99Native_control_extra_pid:
+    component :[]char "control_extra:pid"
+    Types:
+    Entries:
+        capi_3b81ddd5a532c191:
+            symbol :[]char "PIDController_Init"
+            header :[]char "PID.h"
+            signature :[]char "void PIDController_Init ( PIDController * pid )"
+            source :[]char "third_party/lmx_c99_compact/vendor/pid/PID.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 36
+            Conditions:
+                item0 :[]char "ifndef PID_CONTROLLER_H"
+            Targets:
+                item0 :[]char "LMX::pid"
+        capi_939f3e869425716a:
+            symbol :[]char "PIDController_Update"
+            header :[]char "PID.h"
+            signature :[]char "float PIDController_Update ( PIDController * pid , float setpoint , float measurement )"
+            source :[]char "third_party/lmx_c99_compact/vendor/pid/PID.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float"
+            line :size_t 37
+            Conditions:
+                item0 :[]char "ifndef PID_CONTROLLER_H"
+            Targets:
+                item0 :[]char "LMX::pid"

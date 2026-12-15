@@ -1,0 +1,26 @@
+Observed:
+    int: seen 0
+Holder:
+    Model: unknown_word
+Case:
+    missing:
+        Observed\seen := 1
+        unknown_word
+        Observed\seen := 2
+    known:
+        int: local 7
+        local
+        Observed\seen := local
+    skipped:
+        if: 0
+            unknown_word
+        Observed\seen := 3
+    inspect_data:
+        Observed\seen := length(Holder\Model)
+    invoke_inner:
+        Observed\seen := 4
+        Holder\Model()
+        Observed\seen := 5
+    literal:
+        "sample"
+        Observed\seen := 6

@@ -1,0 +1,4 @@
+uint32_t:
+    seats := 12
+    index := random\libsodium\randombytes_uniform(seats)
+    seat := index + 1

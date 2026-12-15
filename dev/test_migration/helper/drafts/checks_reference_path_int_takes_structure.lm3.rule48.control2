@@ -1,0 +1,14 @@
+# CONTROL for checks_reference_path_int_takes_structure (вариант 2): привязанная ссылка @: q int @x; запись @x — passes.
+@: Observed (
+    int: seen 0
+    @: q int @x
+)
+@: main_case (
+    int: x 5
+    main:
+        int: kk 0
+        Observed\q := @x
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

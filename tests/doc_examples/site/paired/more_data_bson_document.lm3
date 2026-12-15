@@ -1,0 +1,19 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+
+BsonDocument:
+    return: int
+    run:
+        sensorDocument :@document\bson\mongo_c_driver\bson_t document\bson\bson_new()
+        field :document\bson\mongo_c_driver\bson_iter_t
+        length :uint32_t
+        Standard\assert(sensorDocument != 0)
+        Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+        Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
+        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
+        const: name :@char document\bson\bson_iter_utf8(@field, @length)
+        Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
+        document\bson\bson_destroy(sensorDocument)
+        Standard\puts("BSON sensor north: rate 42")
+        return: 0

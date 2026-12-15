@@ -1,0 +1,7 @@
+# b_overlap_dot: `values[:] .: values[0:1]` -- the norm: the overlapping RHS is snapshotted before writes.
+Case:
+    []int: values [1 2 3 4]
+    int: seen 0
+    run:
+        values[:] .: values[0:1]
+        data\seen := values[3]

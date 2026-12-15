@@ -1,0 +1,3 @@
+int:
+    observed := crypto\mbedtls\mbedtls_asn1_write_len(p start len)
+    matches := observed = expected

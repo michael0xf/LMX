@@ -1,0 +1,14 @@
+include: "<stdint.h>"
+probe:
+    Seen:
+        int: raw_pointer 0
+        int: typed_pointers 0
+        int: arrays 0
+        int: unevaluated_place 0
+    run:
+        @int: unset
+        []int: array [1 2 3]
+        probe\Seen\raw_pointer := sizeof(@) = sizeof(uintptr_t)
+        probe\Seen\typed_pointers := sizeof(@byte) = sizeof(@) && sizeof(@@byte) = sizeof(@) && sizeof(@(5)byte) = sizeof(@) && sizeof(@[]int) = sizeof(@)
+        probe\Seen\arrays := sizeof([]int) = sizeof(array) && sizeof([2][]@int) = sizeof(array) && sizeof([](3)byte) = sizeof(array)
+        probe\Seen\unevaluated_place := sizeof(@unset) = sizeof(@)

@@ -1,0 +1,8 @@
+# b_slice_dot_scalar: `values[:] .: 0` -- broadcasting fill of a slice (TERNARY_AND_SLICES 4, 9.2).
+# Norm: the scalar RHS fills the slice; `.:` is its own assignment contract.
+Case:
+    []int: values [1 2 3 4]
+    int: seen 0
+    run:
+        values[:] .: 0
+        data\seen := values[2]

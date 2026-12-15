@@ -1,0 +1,47 @@
+# 012. Event Sourcing
+
+Если сохранять каждое изменение как событие, текущее состояние можно восстановить, применив события в исходном порядке.
+
+## Пример
+
+Журнал содержит дельты 100,20,-5. Восстановить баланс, затем добавить 10 с ожидаемой версией 3 и восстановить заново.
+
+**Результат** — баланс 115, затем 125. Append со старой версией отвергается; replay не отправляет повторные внешние платежи.
+
+Листинг использует один поток событий без snapshots и schema evolution. Crash durability, checksums и transaction log реализует store. HTTP admission не означает durable append.
+
+## LMX
+
+{{listing:LMX}}
+
+EventMessage владеет обработкой команд. store.read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
+
+[Отдельный листинг](examples/lmx/012_event_sourcing.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/012_event_sourcing.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/012_event_sourcing.go)
+
+## Сопоставление
+
+Во всех языках состояние является результатом одного fold над журналом. Message сериализует собственные обращения, а version check защищает журнал и от других клиентов.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Martin Fowler — Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) — Определение, механизм и границы гарантий.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

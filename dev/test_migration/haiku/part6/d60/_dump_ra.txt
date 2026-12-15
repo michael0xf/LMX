@@ -1,0 +1,36 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d60/reference_alias.v60.lm3 
+Observed:
+    int: r1 21
+    int: r2 33
+    int: c1 3
+    int: c2 3
+    int: m_a 7
+end: Observed
+f1_case:
+    int: a
+    int: calls 3
+    return: int
+    f1:
+        :=: (f1_case \ calls) ((f1_case \ calls) + 1)
+        return: ((a * 10) + (f1_case \ calls))
+    end: f1
+end: f1_case
+main_case:
+    @: h f1_case
+    M:
+        int: a 7
+    end: M
+    @: P M
+    main: (:= (Observed \ r1) h\f1(2)) h\f1(5) (:= (Observed \ r2) f1_case\f1(3)) (:= (Observed \ c1) (f1_case \ calls)) (:= (Observed \ c2) (h \ calls)) (:= (P \ a) 7) (:= (Observed \ m_a) (M \ a))
+end: main_case
+main_case\main()
+int: r1 (Observed \ r1)
+int: r2 (Observed \ r2)
+int: c1 (Observed \ c1)
+int: c2 (Observed \ c2)
+int: m_a (Observed \ m_a)
+int: p_a ((main_case \ P) \ a)
+@: observed_h (main_case \ h)
+@: observed_P (main_case \ P)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2176

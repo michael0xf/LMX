@@ -1,0 +1,20 @@
+Recursion:
+    visits :int 0
+    return: int
+    Sum:
+        n :int
+        return: int
+        step:
+            visits := visits + 1
+            savedN :int n
+            if: savedN = 0
+                return: 0
+            tail :int step(savedN - 1)
+            if: n != savedN
+                return: 80
+            return: n + tail
+        end: step
+    end: Sum
+    run:
+        total :int Sum\step(3)
+        return: total * 10 + visits

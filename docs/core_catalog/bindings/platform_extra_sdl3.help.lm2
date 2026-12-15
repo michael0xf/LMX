@@ -1,0 +1,97 @@
+C99Help_platform_extra_sdl3:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "platform_extra:sdl3"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/platform_extra_sdl3.lmx"
+    methodGuide :[]char "help/platform_extra_sdl3.md#method-capi_7cd9ed001749fd0e"
+    Brief:
+        title :[]char "SDL3: offline math utility"
+        summary :[]char "SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities."
+        operation :[]char "Compute the square root of 81 without initializing a display or an audio device."
+        nativeSymbol :[]char "SDL_sqrt"
+        cDeclaration :[]char "extern SDL_DECLSPEC double SDLCALL SDL_sqrt ( double x )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "3.4.20"
+        license :[]char "Zlib; bundled permissive notices retained"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "SDL3 SDL_Init returns a boolean: true means success and false means failure; this differs from common SDL2 checks."
+        upstreamNote01 :[]char "Subsystem initialization is reference-counted. Respect main-thread requirements and pair acquired subsystem references with shutdown."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "SDL3 — математическая операция"
+            summary :[]char "Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки."
+            operation :[]char "Вычисление квадратного корня из 81 без инициализации экрана или аудиоустройства."
+            upstreamNote00 :[]char "В SDL3 SDL_Init возвращает логическое значение: true означает успех, false — ошибку. Это отличается от обычных проверок SDL2."
+            upstreamNote01 :[]char "Инициализация подсистем учитывает число ссылок. Соблюдайте требования к главному потоку и освобождайте каждую полученную ссылку соответствующим вызовом завершения работы подсистемы."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        condition00 :[]char "SDL_sqrt is a utility function and does not require SDL_Init; the native library must still be admitted for the selected platform profile."
+    ---
+    Fixture:
+        entry :[]char "capi_7cd9ed001749fd0e"
+        adapter :[]char "math\\sqrt"
+        call :[]char "math\\sqrt"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            x :double 81.0
+            return: double
+            run:
+                return: math\sqrt(x)
+    ---
+    Tests:
+        file :[]char "platform_extra_sdl3.help.lm2"
+        entry :[]char "C99Help_platform_extra_sdl3\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_platform_extra_sdl3\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the square root of 81 without initializing a display or an audio device."
+        behavior:
+            return: int
+            check:
+                double:
+                    input00_00 := 81.0
+                    actual00 := C99Help_platform_extra_sdl3\Examples\usage\run(input00_00)
+                if: actual00 != (9.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+            line :int 5720
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for SDL_sqrt."
+            sha256 :[]char "e0d5fca5b28872c2bb67daed0d4c3ad38d349a5a790b85193f02b917f941ce35"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_stdlib.c"
+            line :int 466
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Uses the host sqrt or SDL's bundled fallback, both returning 9 for the exact square 81."
+            sha256 :[]char "3347bc2be1fc0f07807a02a12286fd04419166b3ae447749a3acf00dbd7d2a91"
+        upstream000:
+            url :[]char "https://wiki.libsdl.org/SDL3/SDL_Init"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://www.libsdl.org/release/SDL3-3.4.20.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://www.libsdl.org/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_stdlib.c"
+            line :int 466
+            kind :[]char "c_source"
+            symbol :[]char "SDL_sqrt"
+            sha256 :[]char "3347bc2be1fc0f07807a02a12286fd04419166b3ae447749a3acf00dbd7d2a91"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-466"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-466"

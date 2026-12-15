@@ -1,0 +1,9 @@
+# char_print: the declarations are printed from type, value and name (char).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    char: x 'a'
+    char: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

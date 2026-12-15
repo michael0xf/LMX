@@ -1,0 +1,1 @@
+double: observed := astro\erfa\eraFad03(t), difference := observed - reference

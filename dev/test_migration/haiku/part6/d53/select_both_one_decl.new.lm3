@@ -1,0 +1,9 @@
+@: f_case (
+    f:
+)
+@: main_case (
+    S(@: s A; @: t B)
+    main:
+        f_case\f(S)
+)
+main_case\main()

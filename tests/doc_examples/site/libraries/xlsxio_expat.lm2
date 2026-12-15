@@ -1,0 +1,5 @@
+XmlLine:
+    parser :document\markup\expat\XML_Parser
+    return: uint64_t
+    run:
+        return: document\markup\expat\XML_GetCurrentLineNumber64(parser)

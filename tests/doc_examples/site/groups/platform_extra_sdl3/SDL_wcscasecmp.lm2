@@ -1,0 +1,1 @@
+int: order := text\unicode\sdl\wcscasecmp(typed command), recognized := order = 0

@@ -1,0 +1,26 @@
+# The selected branch declares a method twice: said by the translation as any duplicate definition is (the same in
+# an unselected branch is never read: os_unselected_invalid.lm2).
+os:
+    win:
+        @: os_one_case (
+            return: int
+            os_one:
+                return: 1
+            end: os_one
+        )
+        @: os_one_case (
+            return: int
+            os_one:
+                return: 2
+            end: os_one
+        )
+    default:
+        @: os_one_case (
+            return: int
+            os_one:
+                return: 1
+            end: os_one
+        )
+end: os
+send: exit(exit_code: os_one_case\os_one(); stdout: ""; stderr: "")
+return

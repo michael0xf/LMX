@@ -1,0 +1,65 @@
+marks	ranges open,close,next (bytes of the root)	tree lines of the marks (the character of the atom, the child document)	by lines: readings/equal	by each cut: readings/equal	path
+1	8,19,20	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/prepared/tests/parser/current/graph_mix_nested.lmx
+1	3,14,15	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/prepared/tests/parser/current/mix_mark_plain.lmx
+3	6,11,12 20,22,23 31,33,34	MIX at 2 structure fields=1 | MIX at 3 structure fields=1 | MIX at 3 structure fields=1	1/1	8/8	C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/prepared/tests/parser/current/mix_marks_chars.lmx
+1	1063509,1063511,1063512	MIX at 36 structure fields=1	1/1	60/60	C:/Nyasha_Planet/LMX/selfbuild/src/l2src/l2_frontend_emit.lm2
+10	49671,49681,49682 57462,57476,57477 61344,61366,61367 65208,65231,65232 68533,68543,68544 68568,68579,68580 141386,141416,141417 216984,217005,217006 256993,257014,257015 334799,334820,334821	MIX at 187 structure fields=2 | MIX at 369 structure fields=2 | MIX at 546 structure fields=3 | MIX at 32 structure fields=5 | MIX at 114 structure fields=2 | MIX at 149 structure fields=2 | MIX at 173 structure fields=4 | MIX at 748 structure fields=2 | MIX at 1047 structure fields=2 | MIX at 889 structure fields=3	1/1	60/60	C:/Nyasha_Planet/LMX/selfbuild/tools/build.lm2
+1	0,43,44	MIX structure fields=2	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/blank_10_mix_two_blocks.lmx
+1	0,27,28	MIX structure fields=2	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/blank_10b_mix_two_blocks_at_column_zero.lmx
+1	0,5,6	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/blank_14_mix_only_then_blank_then_declaration.lmx
+1	3,5,6	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/blank_14b_pending_mix_then_blank_then_indent.lmx
+1	6,8,9	MIX at 3 structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/depth_kept_mix_in_string.lmx
+1	3,14,15	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/depth_kept_mix_plain.lmx
+2	6,15,16 17,20,21	MIX at 14 structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/depth_line_quiet_call_control.lmx
+2	6,11,12 13,16,17	MIX at 10 structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/depth_line_quiet_depth_mark.lmx
+1	6,10,11		1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/depth_mix_in_string_dotted_kept.lmx
+3	6,11,12 13,17,18 19,25,26	MIX at 3 structure fields=1 | MIX at 16 structure fields=1	1/1	6/6	C:/Nyasha_Planet/LMX/tests/parser/current/depth_mix_in_string_neighbors_kept.lmx
+1	0,65,66	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/group_in_mark.lmx
+1	5,8,9	MIX structure fields=0	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/mark_comment_ends_at_brace.lmx
+1	7,10,11	MIX structure fields=0	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/mark_comment_in_call.lmx
+1	5,15,16	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/mark_comment_multiline.lmx
+2	3,13,14 6,10,11	MIX structure fields=3 | MIX structure fields=0	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/mark_comment_nested.lmx
+1	0,31,32	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/mark_inline_body_wrapped_once.lmx
+1	0,12,13	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/mark_sole_structure_read_once.lmx
+1	3,5,6	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/mix_brace_keeps_structure.lmx
+4	56,61,62 94,99,100 109,111,112 157,159,160	MIX structure fields=1 | MIX at 6 structure fields=1 | MIX at 21 structure fields=1 | MIX at 2 structure fields=1	1/1	11/11	C:/Nyasha_Planet/LMX/tests/parser/current/parts_constructs.lmx
+1	33,38,39	MIX structure fields=1	1/1	16/16	C:/Nyasha_Planet/LMX/tests/parser/current/parts_crlf.lmx
+2	3,15,16 17,34,35	MIX structure fields=1 | MIX structure fields=4	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/parts_marks_multiline.lmx
+1	3,5,6	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/parts_mix_pending.lmx
+2	18,20,21 31,33,34	MIX at 3 structure fields=1 | MIX at 5 structure fields=1	1/1	16/16	C:/Nyasha_Planet/LMX/tests/parser/current/parts_tokens.lmx
+1	6,8,9	MIX at 3 structure fields=1	1/1	3/3	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_backslash_brace.lmx
+2	15,20,21 30,32,33	MIX at 6 structure fields=1 | MIX at 21 structure fields=1	1/1	5/5	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_block.lmx
+1	7,9,10	MIX at 4 structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_c_prefix.lmx
+1	16,18,19	MIX at 7 structure fields=1	1/1	8/8	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_character_number.lmx
+1	5,8,9	MIX at 2 structure fields=0	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_comment.lmx
+1	5,6,7	MIX at 2 structure fields=0	1/1	1/1	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_empty.lmx
+2	4,12,13 14,16,17	MIX at 11 structure fields=1	1/1	6/6	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_error_passed_whole.lmx
+1	14,16,17	MIX at 2 structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_in_group.lmx
+2	3,13,14 9,11,12	MIX structure fields=1 | MIX at 2 structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_in_mark.lmx
+2	5,13,14 8,10,11	MIX at 2 structure fields=3 | MIX structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_nested.lmx
+1	8,10,11	MIX at 2 structure fields=1	1/1	5/5	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_non_bmp_character.lmx
+2	8,10,11 15,19,20	MIX at 12 structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_tree.lmx
+1	7,9,10	MIX at 4 structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_triple.lmx
+1	11,17,18	MIX at 8 structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_triple_multiline.lmx
+2	4,6,7 7,12,13	MIX at 1 structure fields=1 | MIX at 4 structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_two.lmx
+1	6,8,9	MIX at 3 structure fields=1	1/1	3/3	C:/Nyasha_Planet/LMX/tests/parser/current/string_mark_unclosed_then_closed.lmx
+1	6,8,9	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/t233_d14_group_with_mix.lmx
+1	9,17,18	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/t236_d07_mix_mark.lmx
+1	2,4,5	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/current/t237_a14_flags_mark.lmx
+1	10,41,42	MIX structure fields=1	1/1	3/3	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_block_string_payload.lmx
+1	13,36,37	MIX structure fields=2	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_inline_multiline_tail.lmx
+1	17,26,27	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_margin_next_indent.lmx
+2	6,15,16 17,26,27	MIX structure fields=1 | MIX structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_margin_run_next_indent.lmx
+2	10,29,30 17,23,24	MIX structure fields=3 | MIX structure fields=1	1/1	4/4	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_nested.lmx
+1	6,15,16	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_prefix_dotted_indent.lmx
+1	6,15,16	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_prefix_eats_indent.lmx
+1	10,21,22	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_prefix_indent.lmx
+1	13,27,28	MIX structure fields=1	1/1	3/3	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_quoted_close.lmx
+1	22,27,28	MIX at 6 structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx
+1	22,33,34	MIX structure fields=1	1/1	2/2	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/brace_mark_tail_line.lmx
+1	232,254,255	MIX structure fields=1	1/1	28/28	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/parser_c_char_literals.lmx
+13	4,18,19 55,68,69 78,90,91 141,153,154 184,195,196 226,236,237 373,386,387 482,494,495 522,533,534 542,546,547 602,612,613 1054,1065,1066 1080,1092,1093	MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX at 14 structure fields=1 | MIX at 34 structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1	1/1	42/42	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/t0.lmx
+15	3,17,18 46,59,60 61,66,67 109,121,122 144,155,156 178,188,189 313,319,320 434,438,439 447,451,452 624,635,636 651,656,657 726,731,732 801,806,807 876,881,882 976,988,989	MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX at 14 structure fields=1 | MIX at 27 structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1 | MIX structure fields=1	1/1	40/40	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/test4.lmx
+1	58,71,72	MIX at 50 structure fields=1	1/1	6/6	C:/Nyasha_Planet/LMX/tests/parser/imported/01-old-worked/tests/trans_l2_table_module_c_surface_prefix_collision.lm2
+4	0,30,31 228,256,257 327,340,341 505,518,519	MIX structure fields=1 | MIX structure fields=1 | MIX at 6 structure fields=1 | MIX at 6 structure fields=1	1/1	20/20	C:/Nyasha_Planet/LMX/tests/parser/imported/02-lingvamyxa/tests/l1/expr_mix_anchor.lm1
+2	10,53,54 75,88,89	MIX structure fields=1 | MIX at 6 structure fields=1	1/1	11/11	C:/Nyasha_Planet/LMX/tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx

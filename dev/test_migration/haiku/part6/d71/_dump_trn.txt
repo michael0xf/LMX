@@ -1,0 +1,15 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/trailer_return_named.v71.lm3 
+Observed:
+    int: y 7
+end: Observed
+Point_case:
+    int: x 3
+    int: y 7
+    Point: (:= (Point_case \ y) (x + 4))
+end: Point_case
+main_case:
+    main: Point_case\Point() (:= (Observed \ y) (Point_case \ y))
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2957

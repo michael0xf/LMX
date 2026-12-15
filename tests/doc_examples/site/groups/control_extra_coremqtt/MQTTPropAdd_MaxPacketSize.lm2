@@ -1,0 +1,2 @@
+observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
+matched :int (observed = expectedStatus)

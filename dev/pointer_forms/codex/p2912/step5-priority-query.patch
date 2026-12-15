@@ -1,0 +1,231 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -5826,7 +5826,7 @@
+     if: kind != 4
+         return: c.LMX_WALK_OK
+     head := c.lmx_graph_name_of(g, raw)
+-    if: c.lmx_graph_declaration_receiver(head) = 0
++    if: c.lmx_graph_declaration_receiver(head) = 0 && c.lmx_graph_record_class(g, raw) != c.LMX_TYPE_CTOR_DECLARATION
+         if: lmx_graph_language_word(state, head) != 0 || c.lmx_graph_method(g, (cast: (c.Lmx@) raw)) != 0
+             out\executable := 1
+             out\declared := 2
+@@ -5852,15 +5852,21 @@
+         ---
+         out\declared_type := leaf_description
+     else:
+-        if: kind != 4 || c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, leaf)) != 1
+-            return: c.LMX_WALK_OK
+-        out\declared_type := c.lmx_graph_primitive_description(c.lmx_graph_name_of(g, leaf))
++        # A computed initializer changes the value's readiness. Its physical
++        # declaration already holds the exact TYPE required by interface matching.
++        if: kind = 4 && c.lmx_graph_record_class(g, leaf) = c.LMX_TYPE_CTOR_DECLARATION && model != 0
++            out\declared_type := model
++        else:
++            if: kind != 4 || c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, leaf)) != 1
++                return: c.LMX_WALK_OK
++            out\declared_type := c.lmx_graph_primitive_description(c.lmx_graph_name_of(g, leaf))
++        ---
+     if: out\declared_type = 0
+         return: c.LMX_WALK_OK
+     current := raw
+     while: current != leaf
+         current := c.lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U)
+-        if: c.lmx_graph_kind(g, current) = 4 && c.lmx_graph_name_of(g, current) = 0
++        if: current != leaf && c.lmx_graph_kind(g, current) = 4 && c.lmx_graph_name_of(g, current) = 0 && c.lmx_graph_count((cast: (c.Lmx@) current)) = 1U
+             current := c.lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U)
+         depth := depth + 1U
+     if: depth > (cast: (size_t) -1) / c.sizeof(c.size_t)
+@@ -5876,7 +5882,7 @@
+     while: i < depth
+         out\declared_chain[i] := (cast: (size_t) c.lmx_graph_name_of(g, current))
+         current := c.lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U)
+-        if: c.lmx_graph_kind(g, current) = 4 && c.lmx_graph_name_of(g, current) = 0
++        if: current != leaf && c.lmx_graph_kind(g, current) = 4 && c.lmx_graph_name_of(g, current) = 0 && c.lmx_graph_count((cast: (c.Lmx@) current)) = 1U
+             current := c.lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U)
+         i := i + 1U
+     out\declared_count := depth
+@@ -10161,9 +10167,116 @@
+     return: status
+ end: lmx_graph_operator_template
+
++# The sys service uses the formed selector and the ordinary actuals. A name quoted
++# as one physical word and an application with another owner are distinct heads.
++fn: lmx_graph_sys_member (c.LmxGraph@: g; @: head) char@
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: path (cast: (c.Lmx@) head)
++    if: state = 0 || c.lmx_graph_kind(g, head) != 4 || c.lmx_graph_name_of(g, head) != 0 || c.lmx_graph_count(path) != 3U
++        return: 0
++    if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, path, 1U)) != state\w_deref || c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, path, 0U)) != c.lmx_graph_intern("sys", 3U)
++        return: 0
++    return: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, path, 2U))
++end: lmx_graph_sys_member
++
++# One []char key. The source of an already-ready property may use a literal key
++# without running a producer. Actual execution receives the key value exactly once.
++fn: lmx_graph_priority_key (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: args; int: ready; char@@: out) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    @: raw void 0
++    @: chars void 0
++    c.LmxArray@: array 0
++    c.VoidArray@: payload 0
++    int: status 0
++    out[0] := 0
++    if: c.lmx_graph_count(args) != 1U
++        return: 5
++    raw := c.lmx_graph_get_in(g, args, 0U)
++    if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign
++        if: c.lmx_graph_count((cast: (c.Lmx@) raw)) != 3U || c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U)) != c.lmx_graph_intern("name", 4U)
++            return: 5
++        raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
++    ---
++    raw := lmx_graph_ungroup(g, raw)
++    if: lmx_graph_string_literal(g, raw) != 0
++        out[0] := lmx_graph_string_value(g, raw)
++        if: out[0] = 0
++            return: 3
++        return: 0
++    if: ready != 0
++        return: 4
++    status := lmx_graph_eval_value(g, scope, raw, @ chars)
++    if: status != 0
++        return: status
++    if: c.lmx_range_type_of(g\arena, chars) != c.LMX_TYPE_ARRAY_OF_CHAR
++        return: 4
++    array := (cast: (c.LmxArray@) chars)
++    payload := @ array\array
++    if: payload\size = 0U || c.memchr((cast: (const: @) payload\data), 0, payload\size) != 0
++        return: 3
++    out[0] := c.lmx_graph_intern((cast: (const: char@) payload\data), payload\size)
++    if: out[0] = 0
++        return: 4
++    return: 0
++end: lmx_graph_priority_key
++
++fn: lmx_graph_priority_lookup (c.LmxGraph@: g; c.Lmx@: scope; char@: key; c.LmxGraphActualSource@: prior; int@: out) int
++    c.Lmx@@: candidates 0
++    size_t: count 0U
++    @: target void 0
++    int: sides 0
++    int: infix 0
++    int: unary 0
++    int: lazy 0
++    int: argument 0
++    int: status lmx_graph_call_candidates(g, scope, key, @ candidates, @ count)
++    if: status != 0
++        return: status
++    if: count > 1U
++        c.free((cast: (@) candidates))
++        return: 3
++    target := c.lmx_graph_target(g, lmx_graph_resolve(g, scope, key))
++    if: target = 0 && count = 1U
++        target := (cast: (@) candidates[0U])
++    c.free((cast: (@) candidates))
++    if: target != 0
++        if: c.lmx_graph_kind(g, target) != 4
++            return: 4
++        status := lmx_graph_operator_role_in(g, (cast: (c.Lmx@) target), @ sides, out, prior)
++        if: status = 0 && sides = 0
++            return: 4
++        return: status
++    if: c.lmx_expr_row(key, out, @ infix, @ unary, @ lazy, @ argument) = 0
++        return: 3
++    return: 0
++end: lmx_graph_priority_lookup
++
++# Inspect the declared constant's value. A written static priority query can be
++# resolved without executing the operand, its arguments or a key producer.
++fn: lmx_graph_ready_priority (c.LmxGraph@: g; c.Lmx@: data; @: raw; c.LmxGraphActualSource@: prior; int@: priority) int
++    c.Lmx@: leaf 0
++    c.Lmx@: model 0
++    c.Lmx@: candidate 0
++    c.Lmx@: args 0
++    @: head void 0
++    char@: key 0
++    int: present 0
++    int: known 0
++    if: c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ present, @ known) != c.lmx_graph_intern("PRIORITY", 8U) || known = 0 || present != 1
++        return: 4
++    if: c.lmx_graph_int_value(g, (cast: (@) leaf), priority) = 0
++        return: 0
++    if: candidate = 0 || c.lmx_graph_application_parts(g, (cast: (@) candidate), 0, @ head, @ args) = 0 || lmx_graph_sys_member(g, head) != c.lmx_graph_intern("priority", 8U)
++        return: 4
++    int: status lmx_graph_priority_key(g, data, args, 1, @ key)
++    if: status != 0
++        return: status
++    return: lmx_graph_priority_lookup(g, data, key, prior, priority)
++end: lmx_graph_ready_priority
++
+ # Test bilateral, right-only and left-only in that order. Unknown field facts
+ # do not prove a shape. Priority comes from the existing ready constant.
+-fn: lmx_graph_operator_role (c.LmxGraph@: g; c.Lmx@: target; int@: sides; int@: priority) int
++fn: lmx_graph_operator_role_in (c.LmxGraph@: g; c.Lmx@: target; int@: sides; int@: priority; c.LmxGraphActualSource@: prior) int
+     c.Lmx@: data lmx_graph_callee_data(g, target, 0)
+     c.LmxExecutionRoots: target_root
+     c.LmxExecutionRoots: model_root
+@@ -10171,17 +10284,24 @@
+     c.LmxExecutionRoots@: mark 0
+     c.Lmx@: model 0
+     @: raw void 0
+-    @: leaf void 0
+     size_t: count c.lmx_graph_count(data)
+     size_t: slot c.lmx_graph_named(g, data, c.lmx_graph_intern("PRIORITY", 8U))
+     size_t: width 3U
+     int: available 0
+     int: mask 3
+     int: answer 0
+-    int: modifier 0
+     int: status 0
++    c.LmxGraphActualSource: current
++    c.LmxGraphActualSource@: ancestor prior
+     sides[0] := 0
+     priority[0] := 0
++    while: ancestor != 0
++        if: ancestor\target = target
++            return: 4
++        ancestor := ancestor\prior
++    ---
++    current\target := target
++    current\prior := prior
+     if: slot >= count || c.lmx_graph_named(g, data, c.lmx_graph_intern("depth", 5U)) >= count
+         return: 0
+     ---
+@@ -10214,9 +10334,8 @@
+                 ---
+                 if: status = 0 && answer = c.LMX_IMPLEMENTS_YES
+                     raw := c.lmx_graph_get_in(g, data, slot)
+-                    if: c.lmx_graph_receiving_view(g, raw, @ leaf, @ modifier) != 0 || c.lmx_graph_int_value(g, leaf, priority) != 0
+-                        status := 4
+-                    else:
++                    status := lmx_graph_ready_priority(g, data, raw, @ current, priority)
++                    if: status = 0
+                         sides[0] := mask
+                     ---
+                 ---
+@@ -10227,6 +10346,10 @@
+     ---
+     c.lmx_execution_roots_restore(g\arena, outer)
+     return: status
++end: lmx_graph_operator_role_in
++
++fn: lmx_graph_operator_role (c.LmxGraph@: g; c.Lmx@: target; int@: sides; int@: priority) int
++    return: lmx_graph_operator_role_in(g, target, sides, priority, 0)
+ end: lmx_graph_operator_role
+
+ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; @: raw; c.LmxGraphActuals@: actuals; c.LmxGraphActualSource@: path; char@@: pending) int
+@@ -10394,6 +10517,16 @@
+     int: status 0
+     if: c.lmx_graph_application_parts(g, (cast: (@) application), @ name, @ head, @ args) = 0
+         return: 2
++    if: lmx_graph_sys_member(g, head) = c.lmx_graph_intern("priority", 8U)
++        char@: key 0
++        int: priority 0
++        status := lmx_graph_priority_key(g, scope, args, 0, @ key)
++        if: status = 0
++            status := lmx_graph_priority_lookup(g, scope, key, 0, @ priority)
++        if: status != 0 || want_result = 0
++            return: status
++        return: c.lmx_expr_make_int(priority, out)
++    ---
+     if: name != 0
+         status := lmx_graph_eval_selected(g, scope, name, args, want_result, out)
+         if: status != -1

@@ -1,0 +1,98 @@
+C99Help_numeric_extra_libfixmath:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "numeric_extra:libfixmath"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "number.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/numeric_extra_libfixmath.lmx"
+    methodGuide :[]char "help/numeric_extra_libfixmath.md#method-capi_1dd2bf772f44f74d"
+    Brief:
+        title :[]char "libfixmath: Q16.16 conversion"
+        summary :[]char "Signed 16.16 fixed-point arithmetic. One numeric unit has the integer encoding 65536."
+        operation :[]char "Convert the fixed-point encoding 98304 to the exactly representable float 1.5."
+        nativeSymbol :[]char "fix16_to_float"
+        cDeclaration :[]char "static inline float fix16_to_float ( fix16_t a )"
+        nativeResult :[]char "float"
+        resultModel :[]char "float"
+        adapterResult :[]char "float"
+        version :[]char "snapshot aa19cbf9142c"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "libfixmath — преобразование Q16.16"
+            summary :[]char "Знаковая арифметика с фиксированной точкой 16.16. Единица кодируется целым 65536."
+            operation :[]char "Преобразование кода 98304 в точно представимое float 1.5."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use fix16_t from the pinned native header; its value uses signed Q16.16 representation."
+    ---
+    Fixture:
+        entry :[]char "capi_1dd2bf772f44f74d"
+        adapter :[]char "number\\fixed\\fix16_to_float"
+        call :[]char "number\\fixed\\fix16_to_float"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "a"
+            meaning :[]char "An admitted fix16_t with raw signed int32_t value 98304, representing 1.5."
+            valueNotation :[]char "98304"
+    ---
+    Examples:
+        usage:
+            a :number\fixed\libfixmath\fix16_t
+            return: float
+            run:
+                return: number\fixed\fix16_to_float(a)
+    ---
+    Tests:
+        file :[]char "numeric_extra_libfixmath.help.lm2"
+        entry :[]char "C99Help_numeric_extra_libfixmath\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_numeric_extra_libfixmath\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Convert the fixed-point encoding 98304 to the exactly representable float 1.5."
+        behavior:
+            a :number\fixed\libfixmath\fix16_t
+            return: int
+            check:
+                input00_00 :number\fixed\libfixmath\fix16_t a
+                actual00 :float C99Help_numeric_extra_libfixmath\Examples\usage\run(input00_00)
+                if: actual00 != (1.5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            line :int 58
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for fix16_to_float."
+            sha256 :[]char "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            line :int 37
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The underlying fixed-point representation is signed int32_t."
+            sha256 :[]char "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            line :int 58
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Divides by fix16_one, whose raw value is 0x00010000."
+            sha256 :[]char "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1"
+        upstream000:
+            url :[]char "https://codeload.github.com/PetteriAimonen/libfixmath/tar.gz/aa19cbf9142cc41344608bd2dec07fa12e35b55a"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            line :int 58
+            kind :[]char "header_inline"
+            symbol :[]char "fix16_to_float"
+            sha256 :[]char "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-58"

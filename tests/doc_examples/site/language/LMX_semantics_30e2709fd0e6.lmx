@@ -1,0 +1,6 @@
+Context:
+    n :int
+    return: int
+    put:
+        return: n
+    Batch(put: 7)

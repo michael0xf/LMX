@@ -1,0 +1,5 @@
+ReadLlhttpFinish:
+    parser :@net\http\llhttp\llhttp_t
+    return: net\http\llhttp\llhttp_errno_t
+    run:
+        return: net\http\llhttp\llhttp_finish(parser)

@@ -1,0 +1,3 @@
+int:
+    observed := image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
+    matches := observed = expected

@@ -1,0 +1,2 @@
+address :@audio\modem\quiet\quiet_encoder_options audio\modem\quiet\quiet_encoder_profile_filename(fname profilename)
+hasAddress :int (address != 0)

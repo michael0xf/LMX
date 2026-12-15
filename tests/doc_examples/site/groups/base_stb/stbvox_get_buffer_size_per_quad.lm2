@@ -1,0 +1,6 @@
+ReadStbvoxGetBufferSizePerQuad:
+    mm :@image\stb\stbvox_mesh_maker
+    slot :int
+    return: image\stb\STBVXDEC_int
+    run:
+        return: image\stb\stbvox_get_buffer_size_per_quad(mm slot)

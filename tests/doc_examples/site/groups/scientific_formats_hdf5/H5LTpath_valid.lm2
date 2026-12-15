@@ -1,0 +1,7 @@
+ReadH5LTpathValid:
+    loc_id :document\hdf5\hdf5\hid_t
+    const: path :@char
+    check_object_valid :native_bool
+    return: document\hdf5\hdf5\H5HL_DLL_htri_t
+    run:
+        return: document\hdf5\hdf5\H5LTpath_valid(loc_id path check_object_valid)

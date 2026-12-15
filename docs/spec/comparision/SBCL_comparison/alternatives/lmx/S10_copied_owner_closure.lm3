@@ -1,0 +1,22 @@
+AdderPrototype:
+    saved :int 0
+    Add:
+        second :int
+        return: int
+        add:
+            owner :@ parent()
+            return: owner\saved + second
+
+MakeAdder:
+    first :int
+    return: @
+    make:
+        owner :@ (merge(@AdderPrototype, (saved :int first)))
+        return: @(owner\Add\add)
+
+Example:
+    value :int
+    return: int
+    run:
+        add5 :@ MakeAdder\make(5)
+        return: add5(value)

@@ -1,0 +1,29 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -6103,6 +6103,7 @@
+     int: status 0
+     c.Lmx@: pointer_type lmx_graph_formal_pointer_type(g, formal)
+     int: branch 0
++    int: ctor 0
+     if: actual = 0 || out = 0
+         return: 5
+     if: actual\present = 0
+@@ -6143,6 +6144,8 @@
+         # Keep the source context even when the caller supplies the same buffer for actual and out.
+         c.LmxWalkValue: converted
+         @: made void 0
++        if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), pointer_type, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_LINK
++            return: c.lmx_graph_receive_link((cast: (c.LmxArena@) g\arena), actual, out)
+         status := c.lmx_graph_leaf_with_value(g, pointer_type, actual, @ made)
+         if: status != 0
+             return: status
+@@ -6180,6 +6183,9 @@
+         if: c.lmx_graph_leaf_absent(held_description) != 0
+             held_description := c.lmx_types_absent_of(held_description)
+         ---
++        # The formal explicitly receives a link. Validate the Structure target at the same boundary as a local link.
++        if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), held_description, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_LINK
++            return: c.lmx_graph_receive_link((cast: (c.LmxArena@) g\arena), actual, out)
+         # Fable 18/#binding-omitted-actual: the admission never writes the declaration leaf nor
+         # the launch's data. The value is received into a new leaf of the formal's row, and the
+         # walk of that leaf goes to the frame: the evaluator's NUMBER of the row, the row's

@@ -1,0 +1,2 @@
+info :@os\apr_util\apr_ldap_err_t
+int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0

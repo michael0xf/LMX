@@ -1,0 +1,14 @@
+Observed:
+    int: seen 4
+end: Observed
+D:
+    Inner:
+        int: x 4
+    end: Inner
+    int: y 4
+    Code:
+        int: y
+        :=: (data \ y) (Inner \ x)
+    end: Code
+end: D
+Main: D\Code() (:= (Observed \ seen) (D \ y))

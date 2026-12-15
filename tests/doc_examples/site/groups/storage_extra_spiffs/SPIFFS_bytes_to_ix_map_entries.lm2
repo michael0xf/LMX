@@ -1,0 +1,3 @@
+byteCount :fs\spiffs\u32_t 4096
+entries :fs\spiffs\s32_t fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+fits :int (entries > 0 && entries <= 32)

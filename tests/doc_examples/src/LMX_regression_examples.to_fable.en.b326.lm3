@@ -1,0 +1,17 @@
+Requests:
+    value :int
+    real_calls :int 0
+    return: int
+    real:
+        \real_calls += 1
+        return: value * 2
+    proxy:
+        if: value < 0
+            return: 0
+        return: real(value)
+    demo:
+        \real_calls := 0
+        request :lmx @proxy
+        int: denied := request(-4), allowed := request(6)
+        request := @real
+        return: denied + allowed + request(-4)

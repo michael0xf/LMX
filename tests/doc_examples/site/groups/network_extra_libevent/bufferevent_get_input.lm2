@@ -1,0 +1,2 @@
+address :@net\event\libevent\struct_evbuffer net\event\libevent\bufferevent_get_input(bufev)
+hasAddress :int (address != 0)

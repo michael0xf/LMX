@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool ui\sdl\GetTrayEntryChecked(entry)
+if: flag
+    matches += 1

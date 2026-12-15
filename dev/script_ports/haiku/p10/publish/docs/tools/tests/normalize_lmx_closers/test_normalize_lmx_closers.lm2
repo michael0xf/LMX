@@ -1,0 +1,474 @@
+# test_normalize_lmx_closers.lm2: the test program. The shared core is normalize_lmx_closers_core.lm2.
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<direct.h>" "<errno.h>"
+
+# ---- test driver: the checks of docs/tools/test_normalize_lmx_closers.py ----
+# Each case is an input file <name>.in, the expected output <name>.out and the expected count of removed closers
+# (999999 when the test file asserts no count). The driver runs the core of the port on the input and compares the
+# count, the projection status, the output bytes and a second pass (it must change nothing).
+
+# Reads a whole file into data and its length into len. Returns 0 when the file cannot be read; an empty file reads
+# as length 0.
+fn: tc_read (char@: path; size_t@: len; char@@: data) int
+    size_t: stg 0U
+    size_t: rcode 0U
+    char@: umsg 0
+    char@: buf p4_read_text(path, len, @ stg, @ rcode, @ umsg)
+    if: stg != 0U
+        return: 0
+    ---
+    data[0] := buf
+    return: 1
+end: tc_read
+
+# Equal bytes of two texts: the lengths first, then the bytes.
+fn: tc_same (char@: a; size_t: an; char@: b; size_t: bn) int
+    if: an != bn
+        return: 0
+    ---
+    if: an = 0U
+        return: 1
+    ---
+    if: c.memcmp(a, b, an) != 0
+        return: 0
+    ---
+    return: 1
+end: tc_same
+
+# One case: kind 0 is a .lmx source (normalize_text), kind 1 is a Markdown source (normalize_markdown).
+# Returns 0 when the case holds; 2 when a file cannot be read; 1 for any other failure (the first one stops the run).
+fn: tc_case (char@: dir; char@: name; int: kind; int: expect) int
+    char@: base txt_cat(dir, "/")
+    char@: inpath txt_cat(base, txt_cat(name, ".in"))
+    char@: expath txt_cat(base, txt_cat(name, ".out"))
+    char@: inb 0
+    size_t: inn 0U
+    if: tc_read(inpath, @ inn, @ inb) = 0
+        c.fprintf(c.stderr, "FAIL %s: input cannot be read: %s\n", name, inpath)
+        return: 2
+    ---
+    char@: exb 0
+    size_t: exn 0U
+    if: tc_read(expath, @ exn, @ exb) = 0
+        c.fprintf(c.stderr, "FAIL %s: expected output cannot be read: %s\n", name, expath)
+        return: 2
+    ---
+    char@: rxb 0
+    size_t: rxn 0U
+    if: tc_read(txt_cat(base, txt_cat(name, ".records")), @ rxn, @ rxb) = 0
+        c.fprintf(c.stderr, "FAIL %s: expected records cannot be read\n", name)
+        return: 2
+    ---
+    char@: wxb 0
+    size_t: wxn 0U
+    if: tc_read(txt_cat(base, txt_cat(name, ".warnings")), @ wxn, @ wxb) = 0
+        c.fprintf(c.stderr, "FAIL %s: expected warnings cannot be read\n", name)
+        return: 2
+    ---
+    char@: out 0
+    size_t: outn 0U
+    size_t: outc 0U
+    int: st 0
+    if: kind = 0
+        size_t: cap inn + 2U
+        size_t@: rl c.calloc(cap, c.sizeof(c.size_t))
+        char@@: rc c.calloc(cap, c.sizeof(c.size_t))
+        int@: rr c.calloc(cap, 4U)
+        char@@: wl 0
+        size_t: nwl 0U
+        size_t: cwl 0U
+        size_t: nrec 0U
+        int: early 0
+        int: proj 0
+        st := p10_norm_text(inb, inn, 0U, @ out, @ outn, rl, rc, rr, @ nrec, @ wl, @ nwl, @ cwl, @ early, @ proj)
+        if: st = 2
+            c.fprintf(c.stderr, "FAIL %s: retained projection changed\n", name)
+            return: 1
+        ---
+        if: expect != 999999 && nrec != (cast: (size_t) expect)
+            c.fprintf(c.stderr, "FAIL %s: removed %zu closers, expected %d\n", name, nrec, expect)
+            return: 1
+        ---
+        if: proj != 1
+            c.fprintf(c.stderr, "FAIL %s: projection_equal is false\n", name)
+            return: 1
+        ---
+        char@: rb 0
+        size_t: rbl 0U
+        size_t: rbc 0U
+        p10_put_records(@ rb, @ rbl, @ rbc, 8U, rl, rc, rr, nrec)
+        char@: wb 0
+        size_t: wbl 0U
+        size_t: wbc 0U
+        p10_put_strs(@ wb, @ wbl, @ wbc, 8U, wl, nwl)
+        if: tc_same(rb, rbl, rxb, rxn) = 0
+            c.fprintf(c.stderr, "FAIL %s: removed closers differ from the expected records\n", name)
+            return: 1
+        ---
+        if: tc_same(wb, wbl, wxb, wxn) = 0
+            c.fprintf(c.stderr, "FAIL %s: preserved code units differ from the expected warnings\n", name)
+            return: 1
+        ---
+        char@: out2 0
+        size_t: outn2 0U
+        size_t: cap2 outn + 2U
+        size_t@: rl2 c.calloc(cap2, c.sizeof(c.size_t))
+        char@@: rc2 c.calloc(cap2, c.sizeof(c.size_t))
+        int@: rr2 c.calloc(cap2, 4U)
+        char@@: wl2 0
+        size_t: nwl2 0U
+        size_t: cwl2 0U
+        size_t: nrec2 0U
+        int: early2 0
+        int: proj2 0
+        st := p10_norm_text(out, outn, 0U, @ out2, @ outn2, rl2, rc2, rr2, @ nrec2, @ wl2, @ nwl2, @ cwl2, @ early2, @ proj2)
+        if: nrec2 != 0U || tc_same(out2, outn2, out, outn) = 0
+            c.fprintf(c.stderr, "FAIL %s: a second pass changes the text\n", name)
+            return: 1
+        ---
+    else:
+        char@: ub 0
+        size_t: ubl 0U
+        size_t: ubc 0U
+        char@: tr 0
+        size_t: trl 0U
+        size_t: trc 0U
+        char@: tp 0
+        size_t: tpl 0U
+        size_t: tpc 0U
+        int: pa 1
+        size_t: nra 0U
+        size_t: nwa 0U
+        st := p10_markdown(inb, inn, @ out, @ outn, @ outc, @ ub, @ ubl, @ ubc, @ tr, @ trl, @ trc, @ tp, @ tpl, @ tpc, @ pa, @ nra, @ nwa)
+        if: st = 2
+            c.fprintf(c.stderr, "FAIL %s: retained projection changed\n", name)
+            return: 1
+        ---
+        if: expect != 999999 && nra != (cast: (size_t) expect)
+            c.fprintf(c.stderr, "FAIL %s: removed %zu closers, expected %d\n", name, nra, expect)
+            return: 1
+        ---
+        if: pa != 1
+            c.fprintf(c.stderr, "FAIL %s: projection_equal is false\n", name)
+            return: 1
+        ---
+        if: tc_same(tr, trl, rxb, rxn) = 0
+            c.fprintf(c.stderr, "FAIL %s: removed closers differ from the expected records\n", name)
+            return: 1
+        ---
+        if: tc_same(tp, tpl, wxb, wxn) = 0
+            c.fprintf(c.stderr, "FAIL %s: preserved code units differ from the expected warnings\n", name)
+            return: 1
+        ---
+    ---
+    if: tc_same(out, outn, exb, exn) = 0
+        c.fprintf(c.stderr, "FAIL %s: output differs from %s\n", name, expath)
+        return: 1
+    ---
+    return: 0
+end: tc_case
+
+# All cases in the order of the test file (table in 31_test_cases.lm2). Stops at the first failure.
+# The table function is generated by p10_gen_cases.py and defines tc_run_all.
+
+# The command line: one argument, the directory of the cases. Exit 0 when every case holds, 2 when the directory or
+# a case file cannot be read, 1 for a failing case (its name is on stderr).
+fn: tc_main (int: argc; char@@: argv) int
+    if: argc != 2
+        c.fprintf(c.stderr, "usage: test_normalize_lmx_closers.exe <cases directory>\n")
+        return: 2
+    ---
+    int: rc tc_run_all(argv[1])
+    if: rc = 2
+        return: 2
+    ---
+    if: rc != 0
+        return: 1
+    ---
+    return: 0
+end: tc_main
+
+# Generated by p10_gen_cases.py from the 44 checks of docs/tools/test_normalize_lmx_closers.py. Do not edit by hand.
+fn: tc_run_all (char@: dir) int
+    int: rc 0
+    rc := tc_case(dir, "01_one_level", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "02_multilevel_cut_stays", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "03_anonymous_group_marker_stays", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "04_eof_closes", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "05_blank_closes", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "06_blank_line_n_t", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "07_blank_line_n_xa0", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "08_blank_line_n_x85", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "09_blank_line_n_u2028", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "10_blank_line_n_x0c", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "11_blank_line_r_t", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "12_blank_line_r_xa0", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "13_blank_line_r_x85", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "14_blank_line_r_u2028", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "15_blank_line_r_x0c", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "16_blank_line_r_n_t", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "17_blank_line_r_n_xa0", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "18_blank_line_r_n_x85", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "19_blank_line_r_n_u2028", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "20_blank_line_r_n_x0c", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "21_unicode_separator_payload", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "22_unicode_separator_markdown", 1, 999999)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "23_root_cutter_one_blank_with_comments", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "24_root_cutter_with_comments_before_eof", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "25_root_comment_without_blank", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "26_checked_named_close", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "27_unknown_end_target_stays", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "28_literals_payload_1", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "29_literals_payload_2", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "30_literals_payload_3", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "31_raw_block_payload", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "32_star_block_payload", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "33_comment_survives", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "34_cascaded_eof", 0, 2)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "35_multilevel_named_cut_stays", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "36_paired_form_conservatively_preserved", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "37_comment_is_not_blank_boundary", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "38_crlf_preserved", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "39_mix_left_to_real_parser", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "40_column_zero_joined_dot_token_1", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "41_column_zero_joined_dot_token_2", 0, 0)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "42_canonical_dotted_cut", 0, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "43_markdown_rule_and_other_languages", 1, 1)
+    if: rc != 0
+        return: rc
+    ---
+    rc := tc_case(dir, "44_markdown_non_lmx_outer_fence", 1, 999999)
+    if: rc != 0
+        return: rc
+    ---
+    c.fprintf(c.stdout, "normalize_lmx_closers: 44 cases passed\n")
+    return: 0
+end: tc_run_all
+
+os:
+    win:
+        include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
+        fn: os_from_native (c.void@: pointer) char@
+            c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
+            char@: text 0
+            if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
+                return: 0
+            return: text
+        end: os_from_native
+        fn: os_cwd () char@
+            unsigned: count c.GetCurrentDirectoryW(0U, 0)
+            if: count = 0U
+                return: 0
+            c.WCHAR@: wide c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+            if: wide = 0
+                return: 0
+            unsigned: got c.GetCurrentDirectoryW(count, wide)
+            char@: text 0
+            if: got != 0U && got < count
+                text := os_from_native((cast: (@) wide))
+            c.free(wide)
+            return: text
+        end: os_cwd
+        fn: os_self () char@
+            unsigned: cap 260U
+            unsigned: n 0U
+            c.WCHAR@: w 0
+            char@: s 0
+            while: cap < 65536U
+                w := c.calloc((cast: (size_t) cap), c.sizeof(c.WCHAR))
+                if: w = 0
+                    return: 0
+                ---
+                n := c.GetModuleFileNameW(0, w, cap)
+                if: n > 0U && n < cap
+                    s := os_from_native((cast: (@) w))
+                    c.free(w)
+                    return: s
+                ---
+                c.free(w)
+                if: n = 0U
+                    return: 0
+                ---
+                cap := 2U * cap
+            return: 0
+        end: os_self
+        fn: os_filetime () size_t
+            char@: raw c.malloc(16U)
+            if: raw = 0
+                return: 0U
+            ---
+            c.GetSystemTimeAsFileTime((cast: (@) raw))
+            size_t: v 0U
+            size_t: k 8U
+            while: k > 0U
+                k := k - 1U
+                v := v * 256U + (cast: (size_t) byte_at(raw, k))
+            ---
+            c.free(raw)
+            return: v
+        end: os_filetime
+        fn: main (int: ansi_count; char@@: ansi_args) int
+            int: argc 0
+            c.WCHAR@@: wide c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
+            if: wide = 0 || argc < 1
+                return: 1
+            char@@: argv c.calloc((cast: (size_t) argc), sizeof(char@))
+            if: argv = 0
+                c.LocalFree(wide)
+                return: 1
+            int: i 0
+            while: i < argc
+                if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
+                    break
+                i := i + 1
+            ---
+            int: rc 1
+            if: i = argc
+                rc := tc_main(argc, argv)
+            while: i > 0
+                i := i - 1
+                c.free(argv[i])
+            ---
+            c.free(argv)
+            c.LocalFree(wide)
+            return: rc
+        end: main
+    default:
+        fn: os_cwd () char@
+            return: fp_posix_cwd()
+        end: os_cwd
+        fn: os_self () char@
+            return: 0
+        end: os_self
+        fn: os_filetime () size_t
+            return: 0U
+        end: os_filetime
+        fn: main (int: argc; char@@: argv) int
+            return: tc_main(argc, argv)
+        end: main
+end: os

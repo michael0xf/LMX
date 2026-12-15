@@ -1,0 +1,1 @@
+float: observed := ui\nuklear\nk_window_get_width(ctx), difference := observed - reference

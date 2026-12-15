@@ -1,0 +1,2 @@
+measured :uint audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
+atLeast16 :int (measured >= 16)

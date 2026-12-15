@@ -1,0 +1,143 @@
+include: "<stddef.h>"
+
+# The refusal codes name a stage only. The squeezed cases do not establish that every refusal at either stage is OOM.
+ArraySnapshotReasonCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(32768U)
+        if: canonical = 0
+            return: 1
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 32768U)
+        @KernelArena: scratch Message\canonical_chunk_size\open(canonical 32768U)
+        if: arena = 0 || scratch = 0
+            Ownership\arena\release(scratch)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 1
+        int: result ArraySnapshotReasonCheck\arena_scratch_to_int\check(arena scratch)
+        int: cleanup Ownership\arena\release(scratch)
+        cleanup := cleanup + Ownership\arena\release(arena)
+        cleanup := cleanup + Ownership\arena\release(canonical)
+        if: cleanup != 0
+            return: 2
+        return: result
+    ---
+    arena_scratch_to_int:
+        @KernelArena: arena
+        @KernelArena: scratch
+        return: int
+        check:
+            @lmx: source RuntimeRecords\arena_parent_count\create_array(arena 0 8192U)
+            @lmx: not_array Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: foreign RuntimeRecords\arena_parent_count\create_array(scratch 0 1U)
+            @lmx: empty RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+            if: source = 0 || not_array = 0 || foreign = 0 || empty = 0 || source\storage = 0
+                return: 10
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @: prior \roots\execution_roots
+            @lmx: snapshot source
+            @lmx: token source
+            int: invalid ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena not_array @snapshot @token)
+            if: invalid != ArraySnapshot\status\invalid || snapshot != 0 || token != 0 || \roots\execution_roots != prior
+                return: 11
+            snapshot := source,
+            token := source
+            invalid := ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena foreign @snapshot @token)
+            if: invalid != ArraySnapshot\status\invalid || snapshot != 0 || token != 0 || \roots\execution_roots != prior
+                return: 21
+            @: storage source\storage
+            source\storage := 0
+            snapshot := source,
+            token := source
+            invalid := ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token)
+            source\storage := storage
+            if: invalid != ArraySnapshot\status\invalid || snapshot != 0 || token != 0 || \roots\execution_roots != prior
+                return: 12
+            snapshot := source,
+            token := source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena not_array @snapshot @token) != 1 || snapshot != 0 || token != 0 || \roots\execution_roots != prior
+                return: 13
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token) != ArraySnapshot\status\ok || snapshot = 0 || token = 0
+                return: 14
+            if: snapshot = source || snapshot\storage = source\storage || length(snapshot) != length(source)
+                ArraySnapshot\arena_token_to_int\release(arena token)
+                return: 15
+            if: ArraySnapshot\arena_token_to_int\release(arena token) != 0 || \roots\execution_roots != prior
+                return: 16
+            snapshot := source,
+            token := source
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena empty @snapshot @token) != ArraySnapshot\status\ok || snapshot = 0 || token = 0
+                return: 22
+            if: length(snapshot) != 0U || snapshot\storage != 0
+                ArraySnapshot\arena_token_to_int\release(arena token)
+                return: 23
+            if: ArraySnapshot\arena_token_to_int\release(arena token) != 0 || \roots\execution_roots != prior
+                return: 24
+            @byte: space Arena\arena_count_alignment\allocate(arena 16384U sys\alignof(@))
+            if: space = 0
+                return: 17
+            @KernelChunk: tail arena\last
+            size_t: top tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used < 8192U
+                space := Arena\arena_count_alignment\allocate(arena 16384U sys\alignof(@))
+                if: space = 0
+                    return: 18
+                tail := arena\last,
+                top := tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used < 8192U || tail\next != 0
+                return: 19
+            size_t: old_size OwnershipCheck\arena_room_to_size_t\squeeze(arena 4096U)
+            int: result ArraySnapshotReasonCheck\arena_scratch_source_tail_to_int\copy_stage(arena scratch source tail)
+            arena\chunk_size := old_size
+            if: result != 0
+                return: result
+            old_size := OwnershipCheck\arena_room_to_size_t\squeeze(arena 0U)
+            snapshot := source,
+            token := source
+            int: outcome ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token)
+            arena\chunk_size := old_size
+            if: token != 0
+                ArraySnapshot\arena_token_to_int\release(arena token)
+            if: outcome != ArraySnapshot\status\retain_refused || snapshot != 0 || token != 0 || \roots\execution_roots != prior
+                return: 20
+            return: 0
+    ---
+    arena_scratch_source_tail_to_int:
+        @KernelArena: arena
+        @KernelArena: scratch
+        @lmx: source
+        @KernelChunk: tail
+        return: int
+        copy_stage:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @: prior \roots\execution_roots
+            size_t: before tail\used
+            size_t: owned tail\owned
+            @lmx: point Checkpoint\scratch_arena\mark(scratch arena)
+            if: point = 0
+                return: 30
+            @lmx: trial ExecutionRoots\arena_value\retain(arena (cast: (@byte) source))
+            if: trial = 0
+                return: 31
+            @lmx: description Records\value\type_of((cast: (@byte) source))
+            @byte: header Records\arena_description_source\write(arena description 0)
+            int: calibrated 0
+            if: header = 0 || arena\last != tail || tail\next != 0
+                calibrated := 32
+            size_t: top tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top <= tail\used || top - tail\used >= length(source) * sizeof(@)
+                calibrated := 33
+            if: ExecutionRoots\arena_token\release(arena trial) != 0 || Checkpoint\arena_point\revert(arena point) != 0
+                return: 34
+            if: calibrated != 0
+                return: calibrated
+            if: arena\last != tail || tail\next != 0 || tail\used != before || tail\owned != owned || \roots\execution_roots != prior
+                return: 35
+            @lmx: snapshot source
+            @lmx: token source
+            int: outcome ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token)
+            if: token != 0
+                ArraySnapshot\arena_token_to_int\release(arena token)
+            if: outcome != ArraySnapshot\status\copy_refused || snapshot != 0 || token != 0 || \roots\execution_roots != prior
+                return: 36
+            return: 0

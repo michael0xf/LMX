@@ -1,0 +1,6 @@
+# c_reduce_unary_sum: the unary reduction `[+ axis:]` (TENSOR 13.3: `[+ axis:]` sums).
+Case:
+    []int: values [1 2 3 4]
+    int: seen 0
+    run:
+        data\seen := values[+ axis:]

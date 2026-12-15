@@ -1,0 +1,10 @@
+# S4E_path_head_holder_record: the head of the path in the written value of q is a bare name, resolved backwards from the holder: Box stands before q; the step x after the `\` is free of order
+# Form: @int: q @(Box\x), the head Box a record of the holder
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    Box:
+        int: x 5
+    @int: q @(Box\x)
+    run:
+        Case\seen := \(Case\q) + 37

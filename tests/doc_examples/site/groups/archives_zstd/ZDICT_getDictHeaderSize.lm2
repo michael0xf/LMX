@@ -1,0 +1,4 @@
+headerBytes :size_t archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
+failed :uint archive\zstd\ZDICT_isError(headerBytes)
+if: failed = 0
+    contentBytes :size_t (dictionaryBytes - headerBytes)

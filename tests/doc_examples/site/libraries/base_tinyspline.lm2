@@ -1,0 +1,6 @@
+SplineOrder:
+    const: spline :@math\spline\tinyspline\tsBSpline
+    return: size_t
+    run:
+        degree :size_t math\spline\tinyspline\ts_bspline_degree(spline)
+        return: degree + 1

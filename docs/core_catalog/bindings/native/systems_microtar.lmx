@@ -1,0 +1,226 @@
+C99Native_systems_microtar:
+    component :[]char "systems:microtar"
+    Types:
+        lmx_systems_microtar_readonly_char_22a332ebed:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_systems_microtar_readonly_char_2bd54a6f3c:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_systems_microtar_readonly_mtar_header_t_3c79f01fbe:
+            source :[]char "const mtar_header_t *"
+            role :[]char "parameter"
+        lmx_systems_microtar_readonly_void_c89180ec7e:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_cca171f37c2023c0:
+            symbol :[]char "mtar_close"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_close ( mtar_t * tar )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 66
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_111876a16fbcacac:
+            symbol :[]char "mtar_finalize"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_finalize ( mtar_t * tar )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 79
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_11a12f4594220cea:
+            symbol :[]char "mtar_find"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 71
+            Aliases:
+                item0 :[]char "lmx_systems_microtar_readonly_char_2bd54a6f3c"
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_d1ae9b003cb45e02:
+            symbol :[]char "mtar_next"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_next ( mtar_t * tar )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 70
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_0ee291788cf66b28:
+            symbol :[]char "mtar_open"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_open ( mtar_t * tar , const char * filename , const char * mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_systems_microtar_readonly_char_2bd54a6f3c"
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_423c7d59fa1ed388:
+            symbol :[]char "mtar_read_data"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 73
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_77ed8f2eca2347c3:
+            symbol :[]char "mtar_read_header"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_read_header ( mtar_t * tar , mtar_header_t * h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 72
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_06b4c6c00e0ad7a1:
+            symbol :[]char "mtar_rewind"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_rewind ( mtar_t * tar )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 69
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_a978d58cd6b21922:
+            symbol :[]char "mtar_seek"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_seek ( mtar_t * tar , unsigned pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 68
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_e87b93434283606d:
+            symbol :[]char "mtar_strerror"
+            header :[]char "microtar.h"
+            signature :[]char "const char * mtar_strerror ( int err )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 63
+            Aliases:
+                item0 :[]char "lmx_systems_microtar_readonly_char_22a332ebed"
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_a77791e16179c5fb:
+            symbol :[]char "mtar_write_data"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 78
+            Aliases:
+                item0 :[]char "lmx_systems_microtar_readonly_void_c89180ec7e"
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_5d1c70396ff66794:
+            symbol :[]char "mtar_write_dir_header"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_write_dir_header ( mtar_t * tar , const char * name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 77
+            Aliases:
+                item0 :[]char "lmx_systems_microtar_readonly_char_2bd54a6f3c"
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_b20585f4eb9815a5:
+            symbol :[]char "mtar_write_file_header"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 76
+            Aliases:
+                item0 :[]char "lmx_systems_microtar_readonly_char_2bd54a6f3c"
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"
+        capi_6d312216e6c118e2:
+            symbol :[]char "mtar_write_header"
+            header :[]char "microtar.h"
+            signature :[]char "int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 75
+            Aliases:
+                item0 :[]char "lmx_systems_microtar_readonly_mtar_header_t_3c79f01fbe"
+            Conditions:
+                item0 :[]char "ifndef MICROTAR_H"
+            Targets:
+                item0 :[]char "LMX::microtar"

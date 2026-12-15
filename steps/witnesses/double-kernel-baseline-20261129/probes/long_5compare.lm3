@@ -1,0 +1,3 @@
+@: O (long: x 1L; long: r 1L; int: k 0)
+if: O\x < 2L
+    O\k := 1

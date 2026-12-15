@@ -1,0 +1,2 @@
+address :@archive\lz4\LZ4_stream_t archive\lz4\createStream()
+hasAddress :int (address != 0)

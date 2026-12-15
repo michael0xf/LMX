@@ -1,0 +1,12 @@
+L2:
+    ---
+        Observed:
+            int: seen 1
+        end: Observed
+    ---
+    fn: two () int
+        return: 2
+    end: two
+    int: base 3
+    :=: ((shared \ Observed) \ seen) (base - (two))
+end: L2

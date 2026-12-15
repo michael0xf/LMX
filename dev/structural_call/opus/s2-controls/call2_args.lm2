@@ -1,0 +1,17 @@
+# call2_args: the call with two arguments passes actuals, it does not replace the DATA (the author: «ошибся я. Там
+# второй аргумент это передаваемые аргументы»). The material Args gives x 5 to the input x of Sum; the input y (20) and
+# the result description are still read from the parent of the target, D: Sum returns 5 + 20 = 25. The supplied actual
+# fills the place of the call, so D keeps x 1. Exit a * 10 + D\x = 251.
+@: D (
+    int: x 1
+    int: y 20
+    return: int
+    Sum(return: x + y)
+)
+@: Args (int: x 5)
+int: a 0
+int: b 0
+a := call(Args D\Sum)
+b := D\x
+send: exit(exit_code: a * 10 + b; stdout: ""; stderr: "")
+return

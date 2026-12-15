@@ -1,0 +1,11 @@
+name	kind	source	pin	entry
+bind_place_required_autofilled	graph	tests/graph/bind_place_required_autofilled.lm3	0 1 0	
+bind_place_required_computed	graph	tests/graph/bind_place_required_computed.lm3	0 1 0	
+bind_place_required_connected	graph	tests/graph/bind_place_required_connected.lm3	0 1 0	
+bind_place_required_uninit	graph	tests/graph/bind_place_required_uninit.lm3	1 1 5	
+bind_place_required_absent	graph	tests/graph/bind_place_required_absent.lm3	1 1 3	
+bind_place_required_inline	graph	tests/graph/bind_place_required_inline.lm3	1 1 5	
+marks_required_code	graph	tests/graph/marks_required_code.lm3	0 1 0	
+marks_required_data	graph	tests/graph/marks_required_data.lm3	0 1 0	
+marks_required_supplied	graph	tests/graph/marks_required_supplied.lm3	0 1 0	
+select_required_default	graph	tests/graph/select_required_default.lm3	0 1 0	

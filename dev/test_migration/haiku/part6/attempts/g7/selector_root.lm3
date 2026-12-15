@@ -1,0 +1,31 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: before 0
+    int: after 0
+    int: indexed 0
+    int: called 0
+)
+@: inc_case (
+    int: x
+    return: x + 1
+    return: int
+    inc:
+    end: inc
+)
+@: `R\Q` (Cell(int: value 11); inc)
+int: before `R\Q`\Cell\value
+`R\Q`\Cell\value := 12
+int: after `R\Q`\Cell\value
+int: indexed `R\Q`[0]\value
+int: called `R\Q`\inc(5)
+
+@: main_case (
+    main:
+        Observed\before := before
+        Observed\after := after
+        Observed\indexed := indexed
+        Observed\called := called
+    end: main
+)
+main_case\main()
+

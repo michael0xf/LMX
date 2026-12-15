@@ -1,0 +1,1632 @@
+{
+  "status": "SOURCE_AUDIT_COMPLETE",
+  "scope": "Count direct C type spellings in the pinned canonical source catalogue.\n\nThese are primary return/parameter positions, not all typedef expansions or\nall conditional variants. The per-adapter source resolver supplies those.",
+  "entries": 54261,
+  "primary_type_positions": 177136,
+  "direct_standard_type_positions": 76905,
+  "kernel_primitive_names": [
+    "None",
+    "void",
+    "char",
+    "schar",
+    "short",
+    "int",
+    "long",
+    "llong",
+    "float",
+    "double",
+    "flong",
+    "signed",
+    "uchar",
+    "ushort",
+    "unsigned",
+    "uint",
+    "ulong",
+    "ullong",
+    "size_t",
+    "Boolean",
+    "bool",
+    "_Bool",
+    "u8",
+    "uint8",
+    "u16",
+    "u32",
+    "u64",
+    "i8",
+    "int8",
+    "i16",
+    "i32",
+    "i64",
+    "f32",
+    "f64",
+    "FILE"
+  ],
+  "missing_simple_aliases": [
+    "ptrdiff_t",
+    "intmax_t",
+    "uintmax_t",
+    "intptr_t",
+    "uintptr_t",
+    "wchar_t",
+    "wint_t",
+    "va_list",
+    "time_t",
+    "clock_t"
+  ],
+  "normative_machine_contract": "docs/spec/L2_spec_en.md#lowlevel-scope",
+  "normative_type_identity": "docs/spec/TYPE_REFERENCES.md",
+  "legacy_table_review": [
+    "char row has signed=1; normative L2 contract uses actual target C char signedness",
+    "bool row says fixed8 while _Bool row says profile; C ABI adapters select _Bool and actual sizeof",
+    "f32/f64 spelling alone does not prove IEEE encoding; target admission remains required",
+    "FILE recognition is not permission to copy a live FILE object by value"
+  ],
+  "types": [
+    {
+      "c_spelling": "FILE",
+      "positions": 164,
+      "examples": [
+        {
+          "id": "capi_1fde950fe44ebfe5",
+          "component": "acoustic:jansson",
+          "symbol": "json_dumpf",
+          "position": "argument:1",
+          "c_spelling": "FILE *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 396
+          }
+        },
+        {
+          "id": "capi_e3b35f6ca70aec5d",
+          "component": "acoustic:jansson",
+          "symbol": "json_loadf",
+          "position": "argument:0",
+          "c_spelling": "FILE *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 370
+          }
+        },
+        {
+          "id": "capi_38d0f7fd4dd6071a",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_logger_add_file",
+          "position": "argument:1",
+          "c_spelling": "FILE *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 446
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "_Bool",
+      "positions": 2587,
+      "examples": [
+        {
+          "id": "capi_144760aa3d4c9f93",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_keywords_subset",
+          "position": "return",
+          "c_spelling": "_Bool",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 11014
+          }
+        },
+        {
+          "id": "capi_e38f27c7853fe360",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_decoder_frame_in_progress",
+          "position": "return",
+          "c_spelling": "bool",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 1045
+          }
+        },
+        {
+          "id": "capi_3cd48b2be2d8226b",
+          "component": "acoustic:quiet",
+          "symbol": "ring_is_closed",
+          "position": "return",
+          "c_spelling": "bool",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet/ring.h",
+            "line": 21
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "char",
+      "positions": 6571,
+      "examples": [
+        {
+          "id": "capi_6219d15ac036be8f",
+          "component": "acoustic:jansson",
+          "symbol": "jansson_version_str",
+          "position": "return",
+          "c_spelling": "const char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 418
+          }
+        },
+        {
+          "id": "capi_f9c1d55a12124b87",
+          "component": "acoustic:jansson",
+          "symbol": "json_dump_callback_t",
+          "position": "argument:0",
+          "c_spelling": "const char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 392
+          }
+        },
+        {
+          "id": "capi_ef98f85adcfbd30b",
+          "component": "acoustic:jansson",
+          "symbol": "json_dump_file",
+          "position": "argument:1",
+          "c_spelling": "const char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 398
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "div_t",
+      "positions": 1,
+      "examples": [
+        {
+          "id": "capi_7a9c6b5ec7388ce2",
+          "component": "bundles_extra:ea_libc",
+          "symbol": "lmx_ea_div",
+          "position": "return",
+          "c_spelling": "div_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h",
+            "line": 68
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "double",
+      "positions": 4391,
+      "examples": [
+        {
+          "id": "capi_d3554a9c0c990f82",
+          "component": "acoustic:jansson",
+          "symbol": "json_number_value",
+          "position": "return",
+          "c_spelling": "double",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 315
+          }
+        },
+        {
+          "id": "capi_e4e86c2173006d3f",
+          "component": "acoustic:jansson",
+          "symbol": "json_real",
+          "position": "argument:0",
+          "c_spelling": "double",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 102
+          }
+        },
+        {
+          "id": "capi_9c55e11a69a4709e",
+          "component": "acoustic:jansson",
+          "symbol": "json_real_set",
+          "position": "argument:1",
+          "c_spelling": "double",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 322
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "float",
+      "positions": 5496,
+      "examples": [
+        {
+          "id": "capi_e71a3978acaf919a",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "LIQUID_AGC_DEFINE_API",
+          "position": "argument:1",
+          "c_spelling": "float",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 835
+          }
+        },
+        {
+          "id": "capi_e71a3978acaf919a",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "LIQUID_AGC_DEFINE_API",
+          "position": "argument:2",
+          "c_spelling": "float",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 835
+          }
+        },
+        {
+          "id": "capi_59a1b280c4ca397a",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "LIQUID_CPFSKDEM_DEFINE_API",
+          "position": "argument:1",
+          "c_spelling": "float",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 9202
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "float _Complex",
+      "positions": 3,
+      "examples": [
+        {
+          "id": "capi_3c19bf963eba24b6",
+          "component": "acoustic:quiet",
+          "symbol": "demodulator_flush",
+          "position": "argument:1",
+          "c_spelling": "float complex *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet/demodulator.h",
+            "line": 8
+          }
+        },
+        {
+          "id": "capi_9eef1bfd920a1ec3",
+          "component": "acoustic:quiet",
+          "symbol": "demodulator_recv",
+          "position": "argument:3",
+          "c_spelling": "float complex *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet/demodulator.h",
+            "line": 6
+          }
+        },
+        {
+          "id": "capi_45da342ff200580f",
+          "component": "acoustic:quiet",
+          "symbol": "modulator_emit",
+          "position": "argument:1",
+          "c_spelling": "const float complex *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet/modulator.h",
+            "line": 9
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int",
+      "positions": 20923,
+      "examples": [
+        {
+          "id": "capi_49f65f3906c14e7d",
+          "component": "acoustic:jansson",
+          "symbol": "jansson_version_cmp",
+          "position": "return",
+          "c_spelling": "int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 419
+          }
+        },
+        {
+          "id": "capi_49f65f3906c14e7d",
+          "component": "acoustic:jansson",
+          "symbol": "jansson_version_cmp",
+          "position": "argument:0",
+          "c_spelling": "int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 419
+          }
+        },
+        {
+          "id": "capi_49f65f3906c14e7d",
+          "component": "acoustic:jansson",
+          "symbol": "jansson_version_cmp",
+          "position": "argument:1",
+          "c_spelling": "int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 419
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int16_t",
+      "positions": 70,
+      "examples": [
+        {
+          "id": "capi_d654b1afb8f02b91",
+          "component": "archives:cmp",
+          "symbol": "cmp_object_as_short",
+          "position": "argument:1",
+          "c_spelling": "int16_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 532
+          }
+        },
+        {
+          "id": "capi_27a175e70d4ebdf1",
+          "component": "archives:cmp",
+          "symbol": "cmp_read_s16",
+          "position": "argument:1",
+          "c_spelling": "int16_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 472
+          }
+        },
+        {
+          "id": "capi_d523b9e2044b9340",
+          "component": "archives:cmp",
+          "symbol": "cmp_read_short",
+          "position": "argument:1",
+          "c_spelling": "int16_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 250
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int32_t",
+      "positions": 429,
+      "examples": [
+        {
+          "id": "capi_d80f076aa2057ba9",
+          "component": "archives:cmp",
+          "symbol": "cmp_object_as_int",
+          "position": "argument:1",
+          "c_spelling": "int32_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 533
+          }
+        },
+        {
+          "id": "capi_3514fd0c28e1008c",
+          "component": "archives:cmp",
+          "symbol": "cmp_read_int",
+          "position": "argument:1",
+          "c_spelling": "int32_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 253
+          }
+        },
+        {
+          "id": "capi_cbc8f9742152c0c4",
+          "component": "archives:cmp",
+          "symbol": "cmp_read_s32",
+          "position": "argument:1",
+          "c_spelling": "int32_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 473
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int64_t",
+      "positions": 448,
+      "examples": [
+        {
+          "id": "capi_0fc31368ad0faa54",
+          "component": "archives:cmp",
+          "symbol": "cmp_object_as_long",
+          "position": "argument:1",
+          "c_spelling": "int64_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 534
+          }
+        },
+        {
+          "id": "capi_442eb744dfa1c7d2",
+          "component": "archives:cmp",
+          "symbol": "cmp_object_as_sinteger",
+          "position": "argument:1",
+          "c_spelling": "int64_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 535
+          }
+        },
+        {
+          "id": "capi_1b54c8c3fd10a8d6",
+          "component": "archives:cmp",
+          "symbol": "cmp_read_integer",
+          "position": "argument:1",
+          "c_spelling": "int64_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 259
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int8_t",
+      "positions": 79,
+      "examples": [
+        {
+          "id": "capi_b55fc75e15ec4e10",
+          "component": "archives:cmp",
+          "symbol": "cmp_object_as_char",
+          "position": "argument:1",
+          "c_spelling": "int8_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 531
+          }
+        },
+        {
+          "id": "capi_099616cade140962",
+          "component": "archives:cmp",
+          "symbol": "cmp_object_as_ext",
+          "position": "argument:1",
+          "c_spelling": "int8_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 548
+          }
+        },
+        {
+          "id": "capi_10dc3be6cc15a17a",
+          "component": "archives:cmp",
+          "symbol": "cmp_read_char",
+          "position": "argument:1",
+          "c_spelling": "int8_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 247
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int_fast32_t",
+      "positions": 14,
+      "examples": [
+        {
+          "id": "capi_1f2b0b61dd1bb3d5",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_i32",
+          "position": "return",
+          "c_spelling": "int_fast32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 281
+          }
+        },
+        {
+          "id": "capi_479160f805fe7565",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_i32_r_minMag",
+          "position": "return",
+          "c_spelling": "int_fast32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 285
+          }
+        },
+        {
+          "id": "capi_7e49cbd5044ea73e",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80_to_i32",
+          "position": "return",
+          "c_spelling": "int_fast32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 254
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int_fast64_t",
+      "positions": 14,
+      "examples": [
+        {
+          "id": "capi_3494e5a8f4002ac5",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_i64",
+          "position": "return",
+          "c_spelling": "int_fast64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 282
+          }
+        },
+        {
+          "id": "capi_9fbbe1d1c470c333",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_i64_r_minMag",
+          "position": "return",
+          "c_spelling": "int_fast64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 286
+          }
+        },
+        {
+          "id": "capi_4af99881e5570623",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80_to_i64",
+          "position": "return",
+          "c_spelling": "int_fast64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 255
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "int_least32_t",
+      "positions": 2,
+      "examples": [
+        {
+          "id": "capi_2c74ad8341cd0418",
+          "component": "geospatial:minmea",
+          "symbol": "minmea_rescale",
+          "position": "return",
+          "c_spelling": "int_least32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/minmea/minmea.h",
+            "line": 266
+          }
+        },
+        {
+          "id": "capi_2c74ad8341cd0418",
+          "component": "geospatial:minmea",
+          "symbol": "minmea_rescale",
+          "position": "argument:1",
+          "c_spelling": "int_least32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/minmea/minmea.h",
+            "line": 266
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "intmax_t",
+      "positions": 4,
+      "examples": [
+        {
+          "id": "capi_d2948e57fe591eb2",
+          "component": "bundles_extra:ea_libc",
+          "symbol": "lmx_ea_imaxabs",
+          "position": "return",
+          "c_spelling": "intmax_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h",
+            "line": 67
+          }
+        },
+        {
+          "id": "capi_d2948e57fe591eb2",
+          "component": "bundles_extra:ea_libc",
+          "symbol": "lmx_ea_imaxabs",
+          "position": "argument:0",
+          "c_spelling": "intmax_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h",
+            "line": 67
+          }
+        },
+        {
+          "id": "capi_23d06dff8a7bf394",
+          "component": "bundles_extra:ea_libc",
+          "symbol": "lmx_ea_imaxdiv",
+          "position": "argument:0",
+          "c_spelling": "intmax_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h",
+            "line": 71
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "ldiv_t",
+      "positions": 1,
+      "examples": [
+        {
+          "id": "capi_5988ffbe970a835a",
+          "component": "bundles_extra:ea_libc",
+          "symbol": "lmx_ea_ldiv",
+          "position": "return",
+          "c_spelling": "ldiv_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h",
+            "line": 69
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "lldiv_t",
+      "positions": 1,
+      "examples": [
+        {
+          "id": "capi_8d958d9728488890",
+          "component": "bundles_extra:ea_libc",
+          "symbol": "lmx_ea_lldiv",
+          "position": "return",
+          "c_spelling": "lldiv_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h",
+            "line": 70
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "long",
+      "positions": 226,
+      "examples": [
+        {
+          "id": "capi_a069770c8eb9942b",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_decoder_set_blocking",
+          "position": "argument:2",
+          "c_spelling": "long",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 994
+          }
+        },
+        {
+          "id": "capi_0ba3cb5deca45c8a",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_decoder_set_stats_blocking",
+          "position": "argument:2",
+          "c_spelling": "long",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 1133
+          }
+        },
+        {
+          "id": "capi_d0957d499448584d",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_encoder_set_blocking",
+          "position": "argument:2",
+          "c_spelling": "long",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 774
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "long long",
+      "positions": 110,
+      "examples": [
+        {
+          "id": "capi_599af3be7720a827",
+          "component": "base:libtommath",
+          "symbol": "mp_init_ll",
+          "position": "argument:1",
+          "c_spelling": "long long",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/libtommath/tommath.h",
+            "line": 343
+          }
+        },
+        {
+          "id": "capi_fca3e4b3bec760a3",
+          "component": "base:libtommath",
+          "symbol": "mp_set_ll",
+          "position": "argument:1",
+          "c_spelling": "long long",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/libtommath/tommath.h",
+            "line": 342
+          }
+        },
+        {
+          "id": "capi_4bf5803722066863",
+          "component": "base:sobol",
+          "symbol": "lmx_sobol_i8_bit_hi1",
+          "position": "argument:0",
+          "c_spelling": "long long int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/include/lmx_sobol.h",
+            "line": 14
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "ptrdiff_t",
+      "positions": 137,
+      "examples": [
+        {
+          "id": "capi_e9ff426a21def729",
+          "component": "base:stb",
+          "symbol": "stbds_hm_find_slot",
+          "position": "return",
+          "c_spelling": "ptrdiff_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_ds.h",
+            "line": 1289
+          }
+        },
+        {
+          "id": "capi_5ddb6bd12218d75c",
+          "component": "base:stb",
+          "symbol": "stbds_hmget_key_ts",
+          "position": "argument:4",
+          "c_spelling": "ptrdiff_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_ds.h",
+            "line": 538
+          }
+        },
+        {
+          "id": "capi_3335b6591ce4d522",
+          "component": "base:stb",
+          "symbol": "stbds_hmget_key_ts_wrapper",
+          "position": "argument:4",
+          "c_spelling": "ptrdiff_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_ds.h",
+            "line": 752
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "short",
+      "positions": 150,
+      "examples": [
+        {
+          "id": "capi_3ca74b94f7684e58",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "smatrixi_create_array",
+          "position": "argument:0",
+          "c_spelling": "short int *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 8701
+          }
+        },
+        {
+          "id": "capi_99ceefbb75ec262c",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "smatrixi_get",
+          "position": "return",
+          "c_spelling": "short int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 8701
+          }
+        },
+        {
+          "id": "capi_30f725042406ed90",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "smatrixi_insert",
+          "position": "argument:3",
+          "c_spelling": "short int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 8701
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "signed char",
+      "positions": 83,
+      "examples": [
+        {
+          "id": "capi_e031e60c2d8c164f",
+          "component": "base:stb",
+          "symbol": "stbhw__choose_tile",
+          "position": "argument:2",
+          "c_spelling": "signed char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h",
+            "line": 604
+          }
+        },
+        {
+          "id": "capi_e031e60c2d8c164f",
+          "component": "base:stb",
+          "symbol": "stbhw__choose_tile",
+          "position": "argument:3",
+          "c_spelling": "signed char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h",
+            "line": 604
+          }
+        },
+        {
+          "id": "capi_e031e60c2d8c164f",
+          "component": "base:stb",
+          "symbol": "stbhw__choose_tile",
+          "position": "argument:4",
+          "c_spelling": "signed char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_herringbone_wang_tile.h",
+            "line": 604
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "size_t",
+      "positions": 5033,
+      "examples": [
+        {
+          "id": "capi_0fdd7fd9f7c002e2",
+          "component": "acoustic:jansson",
+          "symbol": "json_array_get",
+          "position": "argument:1",
+          "c_spelling": "size_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 290
+          }
+        },
+        {
+          "id": "capi_e746b9dd76031947",
+          "component": "acoustic:jansson",
+          "symbol": "json_array_insert",
+          "position": "argument:1",
+          "c_spelling": "size_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 307
+          }
+        },
+        {
+          "id": "capi_91fadc09aa8bb619",
+          "component": "acoustic:jansson",
+          "symbol": "json_array_insert_new",
+          "position": "argument:1",
+          "c_spelling": "size_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 294
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "time_t",
+      "positions": 25,
+      "examples": [
+        {
+          "id": "capi_a069770c8eb9942b",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_decoder_set_blocking",
+          "position": "argument:1",
+          "c_spelling": "time_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 994
+          }
+        },
+        {
+          "id": "capi_0ba3cb5deca45c8a",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_decoder_set_stats_blocking",
+          "position": "argument:1",
+          "c_spelling": "time_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 1133
+          }
+        },
+        {
+          "id": "capi_d0957d499448584d",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_encoder_set_blocking",
+          "position": "argument:1",
+          "c_spelling": "time_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 774
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint16_t",
+      "positions": 768,
+      "examples": [
+        {
+          "id": "capi_18630e5c9d395cf2",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_bdotprod_uint16",
+          "position": "argument:0",
+          "c_spelling": "uint16_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10902
+          }
+        },
+        {
+          "id": "capi_18630e5c9d395cf2",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_bdotprod_uint16",
+          "position": "argument:1",
+          "c_spelling": "uint16_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10902
+          }
+        },
+        {
+          "id": "capi_247482bf00fbdcff",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_count_ones_mod2_uint16",
+          "position": "argument:0",
+          "c_spelling": "uint16_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10886
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint32_t",
+      "positions": 1580,
+      "examples": [
+        {
+          "id": "capi_e52df5fd3a811ba8",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_bdotprod_uint32",
+          "position": "argument:0",
+          "c_spelling": "uint32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10905
+          }
+        },
+        {
+          "id": "capi_e52df5fd3a811ba8",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_bdotprod_uint32",
+          "position": "argument:1",
+          "c_spelling": "uint32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10905
+          }
+        },
+        {
+          "id": "capi_cc81ece23ac317df",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_count_ones_mod2_uint32",
+          "position": "argument:0",
+          "c_spelling": "uint32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10889
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint64_t",
+      "positions": 426,
+      "examples": [
+        {
+          "id": "capi_45f4c7fb46b5b621",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "spwaterfallcf_get_num_samples_total",
+          "position": "return",
+          "c_spelling": "uint64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 2563
+          }
+        },
+        {
+          "id": "capi_09bce4a3982425ab",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "spwaterfallf_get_num_samples_total",
+          "position": "return",
+          "c_spelling": "uint64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 2568
+          }
+        },
+        {
+          "id": "capi_fdcd079d931ab1d3",
+          "component": "archives:cmp",
+          "symbol": "cmp_object_as_uinteger",
+          "position": "argument:1",
+          "c_spelling": "uint64_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.h",
+            "line": 540
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint8_t",
+      "positions": 1660,
+      "examples": [
+        {
+          "id": "capi_865ac4845101a6c2",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_bdotprod_uint8",
+          "position": "argument:0",
+          "c_spelling": "uint8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10899
+          }
+        },
+        {
+          "id": "capi_865ac4845101a6c2",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "liquid_bdotprod_uint8",
+          "position": "argument:1",
+          "c_spelling": "uint8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 10899
+          }
+        },
+        {
+          "id": "capi_25304eb5bd013e0e",
+          "component": "acoustic:quiet",
+          "symbol": "quiet_decoder_recv",
+          "position": "argument:1",
+          "c_spelling": "uint8_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+            "line": 974
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint_fast32_t",
+      "positions": 14,
+      "examples": [
+        {
+          "id": "capi_dc14c34e1eedc9d0",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_ui32",
+          "position": "return",
+          "c_spelling": "uint_fast32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 279
+          }
+        },
+        {
+          "id": "capi_f3bdf9cfce9935cb",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_ui32_r_minMag",
+          "position": "return",
+          "c_spelling": "uint_fast32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 283
+          }
+        },
+        {
+          "id": "capi_7be9f46360556049",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80_to_ui32",
+          "position": "return",
+          "c_spelling": "uint_fast32_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 252
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint_fast64_t",
+      "positions": 14,
+      "examples": [
+        {
+          "id": "capi_f610bb96bf8609d0",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_ui64",
+          "position": "return",
+          "c_spelling": "uint_fast64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 280
+          }
+        },
+        {
+          "id": "capi_951a27482d72f6be",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80M_to_ui64_r_minMag",
+          "position": "return",
+          "c_spelling": "uint_fast64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 284
+          }
+        },
+        {
+          "id": "capi_5c42ca9c97b4b34e",
+          "component": "numeric_extra:softfloat",
+          "symbol": "extF80_to_ui64",
+          "position": "return",
+          "c_spelling": "uint_fast64_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h",
+            "line": 253
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint_fast8_t",
+      "positions": 48,
+      "examples": [
+        {
+          "id": "capi_803c25066ae04fc5",
+          "component": "control_extra:fixkalman",
+          "symbol": "kalman_filter_initialize",
+          "position": "argument:1",
+          "c_spelling": "uint_fast8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h",
+            "line": 165
+          }
+        },
+        {
+          "id": "capi_803c25066ae04fc5",
+          "component": "control_extra:fixkalman",
+          "symbol": "kalman_filter_initialize",
+          "position": "argument:2",
+          "c_spelling": "uint_fast8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h",
+            "line": 165
+          }
+        },
+        {
+          "id": "capi_406ef932083b3559",
+          "component": "control_extra:fixkalman",
+          "symbol": "kalman_filter_initialize_uc",
+          "position": "argument:1",
+          "c_spelling": "uint_fast8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h",
+            "line": 399
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uint_least8_t",
+      "positions": 27,
+      "examples": [
+        {
+          "id": "capi_458b5233f44f5823",
+          "component": "control_extra:libcanard",
+          "symbol": "canard_ingest_frame",
+          "position": "argument:2",
+          "c_spelling": "const uint_least8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h",
+            "line": 429
+          }
+        },
+        {
+          "id": "capi_0429dec83766e5b5",
+          "component": "control_extra:libcanard",
+          "symbol": "canard_kind_version",
+          "position": "return",
+          "c_spelling": "uint_least8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h",
+            "line": 107
+          }
+        },
+        {
+          "id": "capi_076a70152a96d111",
+          "component": "control_extra:libcanard",
+          "symbol": "canard_new",
+          "position": "argument:3",
+          "c_spelling": "const uint_least8_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h",
+            "line": 391
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "uintptr_t",
+      "positions": 21,
+      "examples": [
+        {
+          "id": "capi_6978dad60671b81e",
+          "component": "base:mbedtls",
+          "symbol": "mbedtls_ssl_conf_get_user_data_n",
+          "position": "return",
+          "c_spelling": "uintptr_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h",
+            "line": 2906
+          }
+        },
+        {
+          "id": "capi_ab04621720bcbf2c",
+          "component": "base:mbedtls",
+          "symbol": "mbedtls_ssl_conf_set_user_data_n",
+          "position": "argument:1",
+          "c_spelling": "uintptr_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h",
+            "line": 2873
+          }
+        },
+        {
+          "id": "capi_5a1425638fdc2ff2",
+          "component": "base:mbedtls",
+          "symbol": "mbedtls_ssl_get_user_data_n",
+          "position": "return",
+          "c_spelling": "uintptr_t",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h",
+            "line": 2969
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "unsigned char",
+      "positions": 2274,
+      "examples": [
+        {
+          "id": "capi_133af82249948e60",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "bpacketgen_encode",
+          "position": "argument:1",
+          "c_spelling": "unsigned char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 6354
+          }
+        },
+        {
+          "id": "capi_133af82249948e60",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "bpacketgen_encode",
+          "position": "argument:2",
+          "c_spelling": "unsigned char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 6354
+          }
+        },
+        {
+          "id": "capi_367e7d83b3fb9e4f",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "bpacketsync_callback",
+          "position": "argument:0",
+          "c_spelling": "unsigned char *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 6362
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "unsigned int",
+      "positions": 2590,
+      "examples": [
+        {
+          "id": "capi_9a05cad31cc69bc2",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "agc_crcf_execute_block",
+          "position": "argument:2",
+          "c_spelling": "unsigned int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 834
+          }
+        },
+        {
+          "id": "capi_2c15cd95a849daef",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "agc_crcf_init",
+          "position": "argument:2",
+          "c_spelling": "unsigned int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 834
+          }
+        },
+        {
+          "id": "capi_ef1fd705c3d6ff35",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "agc_crcf_squelch_get_timeout",
+          "position": "return",
+          "c_spelling": "unsigned int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 834
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "unsigned long",
+      "positions": 72,
+      "examples": [
+        {
+          "id": "capi_f2eae4716152e4fe",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "msourcecf_get_num_samples_source",
+          "position": "argument:2",
+          "c_spelling": "unsigned long int *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 7661
+          }
+        },
+        {
+          "id": "capi_a6314ba5ae92574a",
+          "component": "base:libtommath",
+          "symbol": "ltm_rng",
+          "position": "return",
+          "c_spelling": "unsigned long",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/libtommath/tommath.h",
+            "line": 438
+          }
+        },
+        {
+          "id": "capi_a6314ba5ae92574a",
+          "component": "base:libtommath",
+          "symbol": "ltm_rng",
+          "position": "argument:1",
+          "c_spelling": "unsigned long",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/libtommath/tommath.h",
+            "line": 438
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "unsigned long long",
+      "positions": 360,
+      "examples": [
+        {
+          "id": "capi_2152903379d67d4d",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "msourcecf_get_num_samples",
+          "position": "return",
+          "c_spelling": "unsigned long long int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 7661
+          }
+        },
+        {
+          "id": "capi_c3ca41acb082e711",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "spgramcf_get_num_samples",
+          "position": "return",
+          "c_spelling": "unsigned long long int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 2333
+          }
+        },
+        {
+          "id": "capi_d2bfac8ac4004515",
+          "component": "acoustic:liquid_dsp",
+          "symbol": "spgramcf_get_num_samples_total",
+          "position": "return",
+          "c_spelling": "unsigned long long int",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+            "line": 2333
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "unsigned short",
+      "positions": 125,
+      "examples": [
+        {
+          "id": "capi_050606d152d4e2cd",
+          "component": "base:stb",
+          "symbol": "stb__As16Bit",
+          "position": "return",
+          "c_spelling": "unsigned short",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_dxt.h",
+            "line": 185
+          }
+        },
+        {
+          "id": "capi_f5daff88a42b31d6",
+          "component": "base:stb",
+          "symbol": "stb__EvalColors",
+          "position": "argument:1",
+          "c_spelling": "unsigned short",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_dxt.h",
+            "line": 213
+          }
+        },
+        {
+          "id": "capi_f5daff88a42b31d6",
+          "component": "base:stb",
+          "symbol": "stb__EvalColors",
+          "position": "argument:2",
+          "c_spelling": "unsigned short",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_dxt.h",
+            "line": 213
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "va_list",
+      "positions": 88,
+      "examples": [
+        {
+          "id": "capi_f55b97655a34bc95",
+          "component": "acoustic:jansson",
+          "symbol": "json_vpack_ex",
+          "position": "argument:3",
+          "c_spelling": "va_list",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 329
+          }
+        },
+        {
+          "id": "capi_7f75ac2d2c3ad6b4",
+          "component": "acoustic:jansson",
+          "symbol": "json_vsprintf",
+          "position": "argument:1",
+          "c_spelling": "va_list",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 344
+          }
+        },
+        {
+          "id": "capi_2f16ad575d7351f6",
+          "component": "acoustic:jansson",
+          "symbol": "json_vunpack_ex",
+          "position": "argument:4",
+          "c_spelling": "va_list",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 337
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "void",
+      "positions": 19683,
+      "examples": [
+        {
+          "id": "capi_67f111ced3c6be18",
+          "component": "acoustic:jansson",
+          "symbol": "json_delete",
+          "position": "return",
+          "c_spelling": "void",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 129
+          }
+        },
+        {
+          "id": "capi_af4b923613ae09d9",
+          "component": "acoustic:jansson",
+          "symbol": "json_dump_callback",
+          "position": "argument:2",
+          "c_spelling": "void *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 399
+          }
+        },
+        {
+          "id": "capi_f9c1d55a12124b87",
+          "component": "acoustic:jansson",
+          "symbol": "json_dump_callback_t",
+          "position": "argument:2",
+          "c_spelling": "void *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+            "line": 392
+          }
+        }
+      ]
+    },
+    {
+      "c_spelling": "wchar_t",
+      "positions": 193,
+      "examples": [
+        {
+          "id": "capi_7513aa25e657ebfc",
+          "component": "base:stb",
+          "symbol": "MultiByteToWideChar",
+          "position": "argument:4",
+          "c_spelling": "wchar_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_image.h",
+            "line": 1384
+          }
+        },
+        {
+          "id": "capi_7543d7024cc2a13e",
+          "component": "base:stb",
+          "symbol": "WideCharToMultiByte",
+          "position": "argument:2",
+          "c_spelling": "const wchar_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_image.h",
+            "line": 1385
+          }
+        },
+        {
+          "id": "capi_da7cb34b0f3634d0",
+          "component": "base:stb",
+          "symbol": "stbi_convert_wchar_to_utf8",
+          "position": "argument:2",
+          "c_spelling": "const wchar_t *",
+          "source": {
+            "path": "third_party/lmx_c99_compact/vendor/stb/stb_image.h",
+            "line": 479
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "selfbuild/src/l2src/primitive.lm2": "43b60dbed533bfdd17546442ff2cd6fd90736b012f3bde54dbe29c52aa18cb4d",
+    "docs/core_catalog/catalog/schema.lmx": "d86f88fc2ea36d6b85fd12aa6d24f965d64477b73fbba4cdf2a5ef1f1e66cc1f"
+  },
+  "execution_claim": "No LMX, native target library, or production kernel execution is inferred"
+}

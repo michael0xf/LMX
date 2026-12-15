@@ -1,0 +1,3 @@
+if: settingsChanged
+    io\input\sdl\SetEventEnabled(givenType enabled)
+    settingsChanged := 0

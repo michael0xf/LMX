@@ -1,0 +1,4 @@
+int:
+    blockBytes := 65536
+    bufferBytes := archive\lz4\decoderRingBufferSize(blockBytes)
+    usable := bufferBytes > 0

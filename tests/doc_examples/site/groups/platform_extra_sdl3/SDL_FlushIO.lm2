@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool io\sdl\FlushIO(context)
+if: flag
+    matches += 1

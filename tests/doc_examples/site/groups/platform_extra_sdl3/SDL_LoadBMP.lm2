@@ -1,0 +1,2 @@
+address :@image\sdl\SDL_Surface image\sdl\LoadBMP(file)
+hasAddress :int (address != 0)

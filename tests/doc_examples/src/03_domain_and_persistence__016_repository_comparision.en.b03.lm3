@@ -1,0 +1,15 @@
+Repository:
+    rows :[]@
+    id :int
+    return: @
+    Match:
+        row :@
+        return: int
+        accepts:
+            return: row\id = id
+    find:
+        throws: copy(@(FxThrows\predicate))
+        found :@ findFirst(rows @(Match\accepts))
+        if: found\present
+            return: (found\value)@
+        return: 0

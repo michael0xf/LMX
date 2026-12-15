@@ -1,0 +1,5 @@
+ReadOrdfiltRrrfCopy:
+    _q :audio\dsp\liquid_dsp\ordfilt_rrrf
+    return: audio\dsp\liquid_dsp\ordfilt_rrrf
+    run:
+        return: audio\dsp\liquid_dsp\ordfilt_rrrf_copy(_q)

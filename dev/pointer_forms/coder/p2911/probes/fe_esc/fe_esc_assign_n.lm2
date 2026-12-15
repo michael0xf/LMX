@@ -1,0 +1,9 @@
+# fe_esc_assign_n: an escape sequence in another context.
+fn: fe_esc_assign_n () int
+    char: c 0
+    c := '\n'
+    if: c = 10
+        return: 1
+    ---
+    return: 0
+end: fe_esc_assign_n

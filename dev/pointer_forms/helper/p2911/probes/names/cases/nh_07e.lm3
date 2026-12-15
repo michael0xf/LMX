@@ -1,0 +1,16 @@
+# nh_07e — check 7, sys\name does not run the same-named method (projects/graph-input.md :30) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/LMX_semantics.ru.md #string-identifier :959, :961 (the value, the initializer and the
+# same-named method are not executed; the call counter stays zero).
+# Expected by the norm: sys\name(x) answers 1 byte while Observed\called stays 0.
+Observed:
+    int: seen 0
+    int: called 0
+fn: x () int
+    Observed\called := 1
+    return: 5
+end: x
+Case:
+    int: seen 0
+    run:
+        data\seen := length(sys\name(x))

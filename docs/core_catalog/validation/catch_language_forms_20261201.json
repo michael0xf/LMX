@@ -1,0 +1,26 @@
+{
+  "schema": "lmx-language-form-catch-sync-v1",
+  "revision": "2026-12-01",
+  "status": "SOURCE_SYNC_AND_BOUNDED_STATIC_PASS",
+  "source": "docs/spec/OPERATION_FORMS.md",
+  "sourceLine": 178,
+  "source_sha256": "7da331bdc5c3e67f8ef4a06eb6f9cc059c390df431d152b83b15fe863b6009a9",
+  "output": "docs/core_catalog/core/language_forms.lmx",
+  "output_sha256": "5b777d80af7e771bf0c2f1b1cc057b9b4520719dfe097d3e4e98e3ced9d45bf6",
+  "baseline_output_sha256": "9e947ec5f5b49ec5fb5aa795ecbe4e23dad766870a97c7498750b45df944e4e5",
+  "changed_entry": "entry0014",
+  "changed_field": "contract",
+  "sourceLine_unchanged": true,
+  "all_role_matrix_records_equal_source": true,
+  "role_matrix_records_checked": 35,
+  "static_check": {
+    "file": "docs/core_catalog/core/language_forms.lmx",
+    "errors": [],
+    "unsupported": [],
+    "c_tokens": 0
+  },
+  "generator_changed": false,
+  "production_parser": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "production_runtime": "NOT_RUN"
+}

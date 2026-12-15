@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_element_get_rows(element rows)
+matched :int (observed = expectedStatus)

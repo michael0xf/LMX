@@ -1,0 +1,18 @@
+probe:
+    Seen:
+        int: square 0
+        int: calls 0
+        int: after 0
+    Square:
+        int: x
+        return: int
+        square:
+            return: x * x
+    Plain:
+        action:
+            probe\Seen\calls += 1
+        return: probe\Seen\calls += 100
+    run:
+        probe\Seen\square := Square\square(7)
+        Plain\action()
+        probe\Seen\after := probe\Seen\calls

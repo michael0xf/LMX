@@ -1,0 +1,10 @@
+# v7_unit_structure: exit code Counter steps + 20.
+Counter:
+    int: steps 0
+end: Counter
+Bump:
+    Counter\steps := Counter\steps + 5
+end: Bump
+Bump()
+send: exit(exit_code: Counter\steps + 20; stdout: ""; stderr: "")
+return

@@ -1,0 +1,471 @@
+# The function emission of phase P2 (stage 3, P2-C-BODIES section 7n). A CODE method, a Structure of its own fields inside its
+# DATA parent, is printed as one C function: its signature (L1EmitDecl signature_text: the declarations of DATA in order are the
+# parameters, and the return: declaration is the result), its name, and its body (L1EmitStmt block_text, indented 4). A method
+# that is not exported is named by the path rule of section 7n, l_ + readable + _ + the FNV-1a 64-bit hash of the full path in
+# 16 lowercase hexadecimal digits, and takes the static prefix. An exported method keeps its written name and takes no prefix.
+# The names given in one unit are kept, and two different paths with one name are refused. No header cell or G cell is read.
+L1EmitFn:
+    arena :@KernelArena
+    # the names given in this unit, one row for each (growable; unit_begin frees them)
+    names :@L1FnName 0
+    size_t: name_count := 0U, name_capacity := 0U
+    out :@char 0
+    size_t: used := 0U, room := 0U
+    failed :int 0
+    refused_rule :@@char 0
+    refused_node :@@KernelLmx 0
+    # the inputs of the flat entries, given by the caller as named actuals: function_* for one method (function_text), unit_body
+    # for a unit (unit_text)
+    @KernelLmx:
+        function_data := 0
+        function_code := 0
+        function_method := 0
+    function_path :@char 0
+    function_exported :int 0
+    unit_body :@KernelLmx 0
+    # the finished walk of the binding of the unit (section 7q): the calls of a body are written by the C names of their methods;
+    # 0 where no binding is given
+    calls :@BindingWalk 0
+    # the declarations of the unit, given by the unit writer: a head that names a Structure declared there is a record TYPE (see L1EmitStmt)
+    @KernelLmx: unit_declarations := 0, tls_registry := 0
+    c_uses :@L1CUses 0
+    # the work of the binding of the unit (section 7q): every entry and every Structure the entries call is a function of the unit;
+    # 0 where no work is given, and then only the exported members of the external groups are functions
+    work :@BindingWork 0
+    # the stack of the walk over the groups of the unit, and its size and room
+    stack :@@ 0
+    size_t: stack_count := 0U, stack_room := 0U
+    # 1 makes unit_text print the prototype of each CODE method of unit_body (its static part, section 7p) instead of its function
+    prototypes :int 0
+    return: @char
+    # the texts of the rules a refusal names
+    rule:
+        return: @char
+        c_name_collision:
+            return: "two different paths give one C name (P2-C-BODIES section 7n)"
+        ---
+        unit_group:
+            return: "a unit holds a group with no name, or a group whose value is no Structure"
+        ---
+        unit_member:
+            return: "a member of a unit group has no name (a unit group holds declarations and CODE methods, each named)"
+        ---
+        memory:
+            return: "out of memory for a function text"
+        ---
+    ---
+    # a refusal: the rule and the graph name of the node it refuses, written into the caller's records while they are empty
+    refusal:
+        message :@char
+        named :@KernelLmx
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && refused_rule@ = 0
+                refused_rule@ := message
+            if: refused_node != 0 && named != 0 && refused_node@ = 0
+                refused_node@ := named
+            failed := 1
+            return: 1
+    ---
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                refusal\refuse(rule\memory(), 0)
+                return: 0
+            out[0] := 0
+            return: out
+        ---
+    ---
+    grow:
+        extra :size_t
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            wider :size_t ((used + extra + 1U) * 2U)
+            grown :@char (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: refusal\refuse(rule\memory(), 0)
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    bytes:
+        text :@char
+        size :size_t
+        return: int
+        add:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    word:
+        text :@char
+        return: int
+        add:
+            return: bytes\add(text Memory\text\measure(text))
+    ---
+    # the bytes of two texts are equal over count bytes: 1 when they are, 0 when they are not
+    bytes_equal:
+        @char: first second
+        count :size_t
+        return: int
+        same:
+            k :size_t 0U
+            while: k < count
+                if: (cast: (int) ((cast: (@byte) first)[k])) != (cast: (int) ((cast: (@byte) second)[k]))
+                    return: 0
+                k := k + 1U
+            return: 1
+    ---
+    # a C name given for a path in this unit: the same name for the same path is kept, and the same name for another path is
+    # refused (c_name_collision); otherwise the name and the path are kept as copies until the unit ends
+    remember:
+        name :@char
+        name_size :size_t
+        path :@char
+        path_size :size_t
+        return: int
+        check:
+            k :size_t 0U
+            while: k < name_count
+                row :@L1FnName (names + k)
+                if: row\name_size = name_size && bytes_equal\same(row\name name name_size) != 0
+                    if: row\path_size = path_size && bytes_equal\same(row\path path path_size) != 0
+                        return: 0
+                    return: refusal\refuse(rule\c_name_collision(), 0)
+                k := k + 1U
+            if: name_count = name_capacity
+                wider :size_t (2U * name_capacity + 16U)
+                grown :@L1FnName (cast: (@L1FnName) Memory\count_size\allocate(wider sizeof(L1FnName)))
+                if: grown = 0
+                    return: refusal\refuse(rule\memory(), 0)
+                if: name_count != 0U
+                    Memory\destination_source_count\copy(grown names name_count * sizeof(L1FnName))
+                if: names != 0
+                    Memory\address\free(names)
+                names := grown
+                name_capacity := wider
+            @char:
+                kept_name := (cast: (@char) Memory\count_size\allocate(name_size + 1U 1U))
+                kept_path := (cast: (@char) Memory\count_size\allocate(path_size + 1U 1U))
+            if: kept_name = 0 || kept_path = 0
+                return: refusal\refuse(rule\memory(), 0)
+            Memory\destination_source_count\copy(kept_name name name_size)
+            Memory\destination_source_count\copy(kept_path path path_size)
+            kept_name[name_size] := 0
+            kept_path[path_size] := 0
+            fresh :@L1FnName (names + name_count)
+            fresh\name := kept_name
+            fresh\name_size := name_size
+            fresh\path := kept_path
+            fresh\path_size := path_size
+            name_count := name_count + 1U
+            return: 0
+    ---
+    # the names of a unit end: their copies are freed, and the next unit starts with no name given and no failure
+    unit_reset:
+        return: @char
+        run:
+            k :size_t 0U
+            while: k < name_count
+                row :@L1FnName (names + k)
+                Memory\address\free(row\name)
+                Memory\address\free(row\path)
+                k := k + 1U
+            if: names != 0
+                Memory\address\free(names)
+            names := 0
+            name_count := 0U
+            name_capacity := 0U
+            failed := 0
+            if: stack != 0
+                Memory\address\free(stack)
+            stack := 0
+            stack_count := 0U
+            stack_room := 0U
+            return: 0
+        ---
+    ---
+    unit_begin:
+        return: unit_reset\run()
+    ---
+    # one CODE method as one C function (section 7n): data is its DATA parent, code its own Structure, and name the name it is
+    # printed with (its written name when exported, else its path name). An exported method takes no static prefix; the text is
+    # 0 when a part is refused
+    method_text:
+        arena :@KernelArena
+        @KernelLmx: data code name
+        exported :int
+        return: @char
+        text:
+            signature :@char L1EmitDecl\signature_text(arena := arena, body := data, signature_name := name, refused_rule := refused_rule, refused_node := refused_node)
+            if: signature = 0
+                return: 0
+            count :size_t L1Graph\slots\count(code)
+            body :@char 0
+            if: count != 0U
+                body := L1EmitStmt\block_text(arena := arena, list := code, first := 0U, last := count - 1U, indent := 4U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := unit_body, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses)
+                if: body = 0
+                    Memory\address\free(signature)
+                    return: 0
+            if: buffer_start\begin() = 0
+                Memory\address\free(signature)
+                return: 0
+            if: exported = 0 && word\add("static ") != 0
+                return: 0
+            if: word\add(signature) != 0 || word\add("\n{\n") != 0
+                return: 0
+            if: body != 0 && word\add(body) != 0
+                return: 0
+            if: word\add("}\n") != 0
+                return: 0
+            Memory\address\free(signature)
+            if: body != 0
+                Memory\address\free(body)
+            return: out
+    ---
+    # the prototype of one CODE method, as a new text (section 7p): static unless exported, then the signature of the method under
+    # name and a semicolon; the text is 0 when the signature is refused
+    prototype_of:
+        arena :@KernelArena
+        @KernelLmx: data name
+        exported :int
+        return: @char
+        text:
+            signature :@char L1EmitDecl\signature_text(arena := arena, body := data, signature_name := name, refused_rule := refused_rule, refused_node := refused_node)
+            if: signature = 0
+                return: 0
+            prefix :size_t 0U
+            if: exported = 0
+                prefix := 7U
+            size_t:
+                signature_size := Memory\text\measure(signature)
+                total := prefix + signature_size + 2U
+            proto :@char (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+            if: proto = 0
+                Memory\address\free(signature)
+                return: 0
+            at :size_t 0U
+            if: prefix != 0U
+                Memory\destination_source_count\copy(proto "static " prefix)
+                at := prefix
+            Memory\destination_source_count\copy(proto + at signature signature_size)
+            at := at + signature_size
+            Memory\destination_source_count\copy(proto + at ";\n" 2U)
+            proto[total] := 0
+            Memory\address\free(signature)
+            return: proto
+        ---
+    ---
+    # the C name of function_path, as a new text (section 7n)
+    c_name_of:
+        return: L1CName\name(path := function_path, path_count := Memory\text\measure(function_path))
+    ---
+    # one CODE method as its C function text (section 7n): function_data is its DATA parent, function_code its own Structure,
+    # function_method its written name and function_path its path. An exported method (function_exported not 0) keeps its
+    # written name; a static one takes its path name, as a method alone in its unit
+    function_text:
+        if: function_exported != 0
+            return: method_text\text(arena := arena, data := function_data, code := function_code, name := function_method, exported := 1)
+        c_text :@char L1CName\name(path := function_path, path_count := Memory\text\measure(function_path))
+        if: c_text = 0
+            return: 0
+        interned :@KernelLmx Names\arena_bytes_count\intern(arena c_text Memory\text\measure(c_text))
+        Memory\address\free(c_text)
+        if: interned = 0
+            return: 0
+        return: method_text\text(arena := arena, data := function_data, code := function_code, name := interned, exported := 0)
+    ---
+    # the functions of a unit (section 7q): a Structure listed by the work of the binding is a function, and so is a member of a
+    # top-level group named external, which exports it under its written name (section 21). The work holds the entries of the unit
+    # and every Structure they call; a Structure that no entry and no call reaches is data, and is not written
+    listed:
+        fnode :@KernelLmx
+        return: int
+        test:
+            if: work = 0
+                return: 0
+            k :size_t 0U
+            while: k < work\count
+                if: (cast: (@KernelLmx) work\items[k]) = fnode
+                    return: 1
+                k := k + 1U
+            return: 0
+    ---
+    # a member of a top-level group named external (section 21)
+    exported_by:
+        fnode :@KernelLmx
+        return: int
+        test:
+            group :@KernelLmx fnode\parent
+            if: group = 0 || (cast: (@byte) group\parent) != (cast: (@byte) unit_body)
+                return: 0
+            group_name :@KernelLmx in_parent\name(group)
+            if: group_name = 0 || L1Headers\heads\same(arena group_name "external" 8U) = 0
+                return: 0
+            return: 1
+    ---
+    # the name of the cell that holds a Structure in its container: 0 where there is none
+    in_parent:
+        holder :@KernelLmx
+        return: @KernelLmx
+        name:
+            container :@KernelLmx holder\parent
+            if: container = 0
+                return: 0
+            size_t: i := 0U, count := L1Graph\slots\count(container)
+            while: i < count
+                cell :@@ L1Graph\slot_at\address(container i)
+                value :@KernelLmx cell@
+                if: value != 0 && (cast: (@byte) value) = (cast: (@byte) holder)
+                    return: L1Graph\cell_name\lookup(arena cell)
+                i := i + 1U
+            return: 0
+    ---
+    # the stack of the walk: a Structure is pushed on top, and the stack grows by doubling
+    stacked:
+        value :@KernelLmx
+        return: int
+        push:
+            if: stack_count = stack_room
+                wider :size_t (2U * stack_room + 16U)
+                grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                if: grown = 0
+                    refusal\refuse(rule\memory(), 0)
+                    return: 1
+                if: stack_count != 0U
+                    Memory\destination_source_count\copy(grown stack stack_count * sizeof(@))
+                if: stack != 0
+                    Memory\address\free(stack)
+                stack := grown
+                stack_room := wider
+            stack[stack_count] := (cast: (@) value)
+            stack_count := stack_count + 1U
+            return: 0
+    ---
+    # the members of a group are pushed last to first, so the first member is walked first. A member of a top-level group must have
+    # a name (refused otherwise, unit_member); deeper, an unnamed child is a statement or a value and is passed over
+    pushing:
+        fnode :@KernelLmx
+        return: int
+        children:
+            top_level :int 0
+            if: fnode\parent != 0 && (cast: (@byte) fnode\parent) = (cast: (@byte) unit_body)
+                top_level := 1
+            size_t: count := L1Graph\slots\count(fnode), c := count
+            while: c != 0U
+                c := c - 1U
+                member :@@ L1Graph\slot_at\address(fnode c)
+                member_name :@KernelLmx L1Graph\cell_name\lookup(arena member)
+                if: member_name = 0 || length(member_name) = 0U
+                    if: top_level != 0
+                        refusal\refuse(rule\unit_member(), fnode)
+                        return: 1
+                else:
+                    if: L1EmitDecl\code_child\check(arena member) != 0 && L1Headers\heads\same(arena member_name "prototype" 9U) = 0
+                        value :@KernelLmx member@
+                        if: stacked\push(value) != 0
+                            return: 1
+            return: 0
+    ---
+    # the C text of the functions of unit_body (section 7n, section 7q): the functions in source order, depth first. Each one is written
+    # as its prototype (prototypes 1: the statics) or as its function. A static function takes the C name of its full path (L1Path,
+    # L1CName), refused on a collision; an exported one keeps its written name and takes no static prefix. A nested text is made in
+    # its own buffer, so the unit's buffer is held while it is made. The text is 0 when a part is refused
+    unit_text:
+        if: buffer_start\begin() = 0
+            return: 0
+        stack_count := 0U
+        size_t: top := L1Graph\slots\count(unit_body), t := top
+        while: t != 0U
+            t := t - 1U
+            top_cell :@@ L1Graph\slot_at\address(unit_body t)
+            @KernelLmx: top_value := top_cell@, top_name := L1Graph\cell_name\lookup(arena top_cell)
+            if: top_name = 0 || top_value = 0 || Records\value\type_of((cast: (@byte) top_value)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\unit_group(), top_name)
+                unit_reset\run()
+                return: 0
+            if: L1Headers\heads\same(arena top_name "prototype" 9U) = 0
+                if: stacked\push(top_value) != 0
+                    unit_reset\run()
+                    return: 0
+        while: stack_count != 0U
+            stack_count := stack_count - 1U
+            fnode :@KernelLmx (cast: (@KernelLmx) stack[stack_count])
+            is_exported :int exported_by\test(fnode)
+            if: is_exported != 0 || listed\test(fnode) != 0
+                @KernelLmx: fn_parent := fnode\parent, text_name := 0
+                if: is_exported != 0
+                    text_name := in_parent\name(fnode)
+                    if: text_name = 0
+                        refusal\refuse(rule\unit_member(), fnode)
+                        unit_reset\run()
+                        return: 0
+                else:
+                    path :@char L1Path\of(arena := arena, unit_body := unit_body, structure := fnode, refused_rule := refused_rule, refused_node := refused_node)
+                    if: path = 0
+                        unit_reset\run()
+                        return: 0
+                    path_size :size_t Memory\text\measure(path)
+                    held_out :@char out
+                    size_t: held_used := used, held_room := room
+                    c_text :@char L1CName\name(path := path, path_count := path_size)
+                    out := held_out
+                    used := held_used
+                    room := held_room
+                    if: c_text = 0
+                        Memory\address\free(path)
+                        unit_reset\run()
+                        return: 0
+                    c_size :size_t Memory\text\measure(c_text)
+                    if: remember\check(name := c_text, name_size := c_size, path := path, path_size := path_size) != 0
+                        Memory\address\free(path)
+                        Memory\address\free(c_text)
+                        unit_reset\run()
+                        return: 0
+                    interned :@KernelLmx Names\arena_bytes_count\intern(arena c_text c_size)
+                    Memory\address\free(c_text)
+                    Memory\address\free(path)
+                    if: interned = 0
+                        unit_reset\run()
+                        return: 0
+                    text_name := interned
+                held_out_again :@char out
+                size_t: held_used_again := used, held_room_again := room
+                piece :@char 0
+                if: prototypes != 0
+                    piece := prototype_of\text(arena := arena, data := fn_parent, name := text_name, exported := is_exported)
+                else:
+                    piece := method_text\text(arena := arena, data := fn_parent, code := fnode, name := text_name, exported := is_exported)
+                out := held_out_again
+                used := held_used_again
+                room := held_room_again
+                if: piece = 0
+                    # a refusal that names no node of its own (a literal, which is a record and no Structure) is named by the function it stands in
+                    refusal\refuse(0, text_name)
+                    unit_reset\run()
+                    return: 0
+                if: word\add(piece) != 0
+                    Memory\address\free(piece)
+                    unit_reset\run()
+                    return: 0
+                Memory\address\free(piece)
+            else:
+                if: pushing\children(fnode) != 0
+                    unit_reset\run()
+                    return: 0
+        unit_reset\run()
+        return: out
+    ---
+---

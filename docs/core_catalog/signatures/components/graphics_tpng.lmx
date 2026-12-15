@@ -1,0 +1,17 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_graphics_tpng:
+    Facades:
+        tpng_get_rgba :: image\tpng\case\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\rawData_rawSize_w_h_to_ref_uint8_t
+    Native:
+        tpng_get_rgba :: image\tpng\case\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\rawData_rawSize_w_h_to_ref_uint8_t
+
+C99SignatureIndex_graphics_tpng:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "graphics:tpng"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_fccffc9fb2add23b :@ ("tpng_get_rgba";"function";"C99Signatures_graphics_tpng\\Facades\\tpng_get_rgba";"C99Signatures_graphics_tpng\\Native\\tpng_get_rgba";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_graphics_tpng\\Entries\\capi_fccffc9fb2add23b";"")

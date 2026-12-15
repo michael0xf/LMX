@@ -1,0 +1,19 @@
+# Witness: лишний конец (stray trailer: кадр выше уже закрыт) — отказ 2.
+# Перевод. Негативный.
+@: Observed (
+    int: hits 0
+)
+@: BumpArea (
+    return: int
+    bump(
+        hits := hits + 1
+        end: Point
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        BumpArea\bump()
+    end: main
+)
+main_case\main()

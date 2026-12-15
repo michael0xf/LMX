@@ -1,0 +1,1846 @@
+{
+  "status": "SOURCE_SURFACES_PASS",
+  "scope": "Current manifest membership, expanded declared API source surfaces, and byte fingerprints",
+  "source_manifest_sha256": "3dd48a8ea69fb3fedd8b5de8943084900002e955e6d365e5222c8c7849502fd0",
+  "counts": {
+    "manifest_components": 180,
+    "catalog_components": 180,
+    "declared_surface_component_paths": 1592,
+    "census_surface_component_paths": 1592,
+    "unique_census_source_files": 1592,
+    "fingerprints_checked": 1592,
+    "changed_files": 0,
+    "missing_files": 0,
+    "uncovered_declared_surfaces": 0,
+    "problems": 0,
+    "retained_collection_files": 13771,
+    "retained_h_files": 4075,
+    "retained_c_files": 7187
+  },
+  "components": [
+    {
+      "component": "base:curl",
+      "patterns": [
+        "vendor/curl/include/curl/*.h"
+      ],
+      "source_files": 12
+    },
+    {
+      "component": "base:mbedtls",
+      "patterns": [
+        "vendor/mbedtls/include/mbedtls/*.h",
+        "vendor/mbedtls/include/psa/*.h"
+      ],
+      "source_files": 97
+    },
+    {
+      "component": "base:zlib",
+      "patterns": [
+        "vendor/zlib/zlib.h",
+        "vendor/zlib/zconf.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "base:sqlite3",
+      "patterns": [
+        "vendor/sqlite3/sqlite3.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:stb",
+      "patterns": [
+        "vendor/stb/*.h"
+      ],
+      "source_files": 20
+    },
+    {
+      "component": "base:klib",
+      "patterns": [
+        "vendor/klib/*.h",
+        "vendor/klib/lmx/*.h"
+      ],
+      "source_files": 32
+    },
+    {
+      "component": "base:stc",
+      "patterns": [
+        "vendor/stc/include/stc/*.h",
+        "vendor/stc/include/stc/priv/*.h"
+      ],
+      "source_files": 34
+    },
+    {
+      "component": "base:decnumber",
+      "patterns": [
+        "vendor/decnumber/*.h"
+      ],
+      "source_files": 11
+    },
+    {
+      "component": "base:libsodium",
+      "patterns": [
+        "vendor/libsodium/src/libsodium/include/sodium.h",
+        "vendor/libsodium/src/libsodium/include/sodium/*.h"
+      ],
+      "source_files": 76
+    },
+    {
+      "component": "base:sljit",
+      "patterns": [
+        "vendor/sljit/sljit_src/sljitLir.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:linmath",
+      "patterns": [
+        "vendor/linmath/linmath.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:kissfft",
+      "patterns": [
+        "vendor/kissfft/kiss_fft.h",
+        "vendor/kissfft/kiss_fftr.h",
+        "vendor/kissfft/kiss_fftnd.h",
+        "vendor/kissfft/kiss_fftndr.h",
+        "vendor/kissfft/kfc.h"
+      ],
+      "source_files": 5
+    },
+    {
+      "component": "base:tinyspline",
+      "patterns": [
+        "vendor/tinyspline/src/tinyspline.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:wavelib",
+      "patterns": [
+        "vendor/wavelib/header/*.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "base:cephes",
+      "patterns": [
+        "include/lmx_cephes.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:cmpfit",
+      "patterns": [
+        "vendor/cmpfit/mpfit.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:xoshiro",
+      "patterns": [
+        "include/lmx_rng.h",
+        "include/c99_gsl.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "base:libtommath",
+      "patterns": [
+        "vendor/libtommath/tommath.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:mpdecimal",
+      "patterns": [
+        "vendor/mpdecimal/libmpdec/mpdecimal.h.in"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "base:cquadpack",
+      "patterns": [
+        "include/lmx_quadpack.h",
+        "include/c99_quad.h",
+        "vendor/cquadpack/include/cquadpack.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "base:stroud_rule",
+      "patterns": [
+        "include/lmx_stroud.h",
+        "vendor/stroud_rule/stroud_rule.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "base:sparse_grid_hw",
+      "patterns": [
+        "include/lmx_sparse_grid_hw.h",
+        "vendor/sparse_grid_hw/sparse_grid_hw.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "base:sobol",
+      "patterns": [
+        "include/lmx_sobol.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "systems:dyad",
+      "patterns": [
+        "vendor/dyad/src/dyad.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "systems:enet",
+      "patterns": [
+        "vendor/enet/include/enet/*.h"
+      ],
+      "source_files": 9
+    },
+    {
+      "component": "systems:libssh2",
+      "patterns": [
+        "vendor/libssh2/include/*.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "systems:monocypher",
+      "patterns": [
+        "vendor/monocypher/src/monocypher.h",
+        "vendor/monocypher/src/optional/monocypher-ed25519.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "systems:miniz",
+      "patterns": [
+        "vendor/miniz/*.h"
+      ],
+      "source_files": 5
+    },
+    {
+      "component": "systems:lz4",
+      "patterns": [
+        "vendor/lz4/lib/*.h"
+      ],
+      "source_files": 6
+    },
+    {
+      "component": "systems:microtar",
+      "patterns": [
+        "vendor/microtar/src/microtar.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "systems:jsmn",
+      "patterns": [
+        "vendor/jsmn/jsmn.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "systems:cjson",
+      "patterns": [
+        "vendor/cjson/cJSON.h",
+        "vendor/cjson/cJSON_Utils.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "systems:tinydir",
+      "patterns": [
+        "vendor/tinydir/tinydir.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "systems:tinycthread",
+      "patterns": [
+        "vendor/tinycthread/source/tinycthread.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "systems:libvterm",
+      "patterns": [
+        "vendor/libvterm/include/*.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "http_parser:llhttp",
+      "patterns": [
+        "vendor/llhttp/include/llhttp.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:sokol",
+      "patterns": [
+        "vendor/sokol/*.h",
+        "vendor/sokol/util/*.h",
+        "extensions/graphics/include/lmx_sokol_backend.h"
+      ],
+      "source_files": 16
+    },
+    {
+      "component": "graphics:nuklear",
+      "patterns": [
+        "vendor/nuklear/nuklear.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:microui",
+      "patterns": [
+        "vendor/microui/src/microui.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:olive",
+      "patterns": [
+        "vendor/olive/olive.c"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:qoi",
+      "patterns": [
+        "vendor/qoi/qoi.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:lodepng",
+      "patterns": [
+        "vendor/lodepng/lodepng.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:libspng",
+      "patterns": [
+        "vendor/libspng/spng/spng.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:tpng",
+      "patterns": [
+        "vendor/tpng/tpng.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:tjpgdec",
+      "patterns": [
+        "vendor/tjpgdec/src/tjpgd.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:nanojpeg",
+      "patterns": [
+        "extensions/graphics/include/lmx_nanojpeg.h",
+        "vendor/nanojpeg/nanojpeg.c"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "graphics:gifdec",
+      "patterns": [
+        "vendor/gifdec/gifdec.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "graphics:msf_gif",
+      "patterns": [
+        "vendor/msf_gif/msf_gif.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:miniaudio",
+      "patterns": [
+        "vendor/miniaudio/miniaudio.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:dr_wav",
+      "patterns": [
+        "vendor/dr_libs/dr_wav.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:dr_mp3",
+      "patterns": [
+        "vendor/dr_libs/dr_mp3.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:dr_flac",
+      "patterns": [
+        "vendor/dr_libs/dr_flac.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:minimp3",
+      "patterns": [
+        "vendor/minimp3/minimp3.h",
+        "vendor/minimp3/minimp3_ex.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "media:TinySoundFont",
+      "patterns": [
+        "vendor/tinysoundfont/tsf.h",
+        "vendor/tinysoundfont/tml.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "media:pl_mpeg",
+      "patterns": [
+        "vendor/pl_mpeg/pl_mpeg.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:jo_mpeg",
+      "patterns": [
+        "vendor/jo_mpeg/jo_mpeg.cpp"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:jo_gif",
+      "patterns": [
+        "vendor/jo_gif/jo_gif.cpp"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:jo_mp1",
+      "patterns": [
+        "vendor/jo_mp1/jo_mp1.cpp"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:minih264",
+      "patterns": [
+        "vendor/minih264/minih264e.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:nestegg",
+      "patterns": [
+        "vendor/nestegg/include/nestegg/nestegg.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "media:h264bsd",
+      "patterns": [
+        "vendor/h264bsd/src/*.h"
+      ],
+      "source_files": 29
+    },
+    {
+      "component": "media:libwebp",
+      "patterns": [
+        "vendor/libwebp/src/webp/*.h",
+        "vendor/libwebp/sharpyuv/sharpyuv.h",
+        "vendor/libwebp/sharpyuv/sharpyuv_csp.h"
+      ],
+      "source_files": 9
+    },
+    {
+      "component": "documents:pdfgen",
+      "patterns": [
+        "vendor/pdfgen/pdfgen.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "documents:md4c",
+      "patterns": [
+        "vendor/md4c/src/md4c.h",
+        "vendor/md4c/src/md4c-html.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "documents:gumbo",
+      "patterns": [
+        "vendor/gumbo/src/gumbo.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "documents:yxml",
+      "patterns": [
+        "vendor/yxml/yxml.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "documents:ezxml",
+      "patterns": [
+        "vendor/ezxml/ezxml.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "documents:tomlc99",
+      "patterns": [
+        "vendor/tomlc99/toml.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "documents:libyaml",
+      "patterns": [
+        "vendor/libyaml/include/yaml.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "documents:cgltf",
+      "patterns": [
+        "vendor/cgltf/cgltf.h",
+        "vendor/cgltf/cgltf_write.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "documents:fast_obj",
+      "patterns": [
+        "vendor/fast_obj/fast_obj.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "archives:kuba_zip",
+      "patterns": [
+        "vendor/kuba_zip/src/zip.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "archives:zstd",
+      "patterns": [
+        "vendor/zstd/lib/*.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "archives:lzma_sdk",
+      "patterns": [
+        "vendor/lzma_sdk/C/*.h"
+      ],
+      "source_files": 39
+    },
+    {
+      "component": "archives:cmp",
+      "patterns": [
+        "vendor/cmp/cmp.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "archives:mpack",
+      "patterns": [
+        "vendor/mpack/src/mpack/*.h"
+      ],
+      "source_files": 7
+    },
+    {
+      "component": "archives:nanopb",
+      "patterns": [
+        "vendor/nanopb/*.h"
+      ],
+      "source_files": 4
+    },
+    {
+      "component": "xlsxio:xlsxio",
+      "patterns": [
+        "vendor/xlsxio/include/*.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "xlsxio:expat",
+      "patterns": [
+        "vendor/expat/lib/expat.h",
+        "vendor/expat/lib/expat_external.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "xlsxio:minizip",
+      "patterns": [
+        "vendor/zlib/contrib/minizip/zip.h",
+        "vendor/zlib/contrib/minizip/unzip.h",
+        "vendor/zlib/contrib/minizip/ioapi.h",
+        "vendor/zlib/contrib/minizip/mztools.h"
+      ],
+      "source_files": 4
+    },
+    {
+      "component": "databases:hiredis",
+      "patterns": [
+        "vendor/hiredis/*.h",
+        "vendor/hiredis/adapters/*.h"
+      ],
+      "source_files": 26
+    },
+    {
+      "component": "databases:mongo_c_driver",
+      "patterns": [
+        "vendor/mongo_c_driver/src/libbson/src/bson/*.h",
+        "vendor/mongo_c_driver/src/libmongoc/src/mongoc/*.h",
+        "vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h"
+      ],
+      "source_files": 195
+    },
+    {
+      "component": "postgresql:postgresql-libpq",
+      "patterns": [
+        "vendor/postgresql/src/interfaces/libpq/libpq-fe.h",
+        "vendor/postgresql/src/interfaces/libpq/libpq-events.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "sqlite_vec:sqlite_vec",
+      "patterns": [
+        "vendor/sqlite_vec_amalgamation/sqlite-vec.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "extras:tinyfiledialogs",
+      "patterns": [
+        "vendor/tinyfiledialogs/tinyfiledialogs.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "extras:whereami",
+      "patterns": [
+        "vendor/whereami/src/whereami.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "extras:cglm",
+      "patterns": [
+        "vendor/cglm/include/cglm/**/*.h",
+        "vendor/cglm/include/cglm/*.h"
+      ],
+      "source_files": 187
+    },
+    {
+      "component": "extras:quirc",
+      "patterns": [
+        "vendor/quirc/lib/quirc.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "extras:qrcodegen",
+      "patterns": [
+        "vendor/qrcodegen/c/qrcodegen.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "extras:tiny_regex_c",
+      "patterns": [
+        "vendor/tiny_regex_c/re.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "geospatial:geodesic",
+      "patterns": [
+        "vendor/geodesic/src/geodesic.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "geospatial:h3",
+      "patterns": [
+        "vendor/h3/src/h3lib/include/h3api.h.in"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "geospatial:rtree",
+      "patterns": [
+        "vendor/rtree/rtree.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "geospatial:shapelib",
+      "patterns": [
+        "vendor/shapelib/shapefil.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "geospatial:minmea",
+      "patterns": [
+        "vendor/minmea/minmea.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "core_helpers:ryu",
+      "patterns": [
+        "vendor/ryu/ryu/ryu.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "core_helpers:tlsf",
+      "patterns": [
+        "vendor/tlsf/tlsf.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "genann:genann",
+      "patterns": [
+        "vendor/genann/genann.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "kann:kann",
+      "patterns": [
+        "vendor/kann/kann.h",
+        "vendor/kann/kautodiff.h",
+        "vendor/kann/kann_extra/kann_data.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "patterns": [
+        "vendor/liquid_dsp/include/liquid.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "acoustic:quiet",
+      "patterns": [
+        "vendor/quiet/include/quiet.h",
+        "vendor/quiet/include/quiet/*.h"
+      ],
+      "source_files": 14
+    },
+    {
+      "component": "acoustic:jansson",
+      "patterns": [
+        "vendor/jansson/src/jansson.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "orbits:sgp4",
+      "patterns": [
+        "vendor/sgp4/src/c/*.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "tensors:utensil",
+      "patterns": [
+        "vendor/utensil/utensil.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "tensors:mint",
+      "patterns": [
+        "vendor/mint/mint.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "text_paths:cwalk",
+      "patterns": [
+        "vendor/cwalk/include/cwalk.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "text_paths:utf8",
+      "patterns": [
+        "vendor/utf8/utf8.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "micro_mlp:tinn",
+      "patterns": [
+        "vendor/tinn/Tinn.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "micro_mlp:afan_neural_network",
+      "patterns": [
+        "vendor/afan_neural_network/neural_network.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "nnom:nnom",
+      "patterns": [
+        "vendor/nnom/inc/*.h",
+        "vendor/nnom/inc/layers/*.h"
+      ],
+      "source_files": 30
+    },
+    {
+      "component": "embeddings:static_embeddings",
+      "patterns": [
+        "extensions/embeddings/include/lmx_static_embeddings.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "channel_codes:libcorrect",
+      "patterns": [
+        "vendor/libcorrect/include/correct.h",
+        "vendor/libcorrect/include/correct-sse.h",
+        "vendor/libcorrect/include/fec_shim.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "numeric_extra:libbf",
+      "patterns": [
+        "vendor/libbf/libbf.h",
+        "vendor/libbf/cutils.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "numeric_extra:softfloat",
+      "patterns": [
+        "vendor/softfloat/source/include/softfloat.h",
+        "vendor/softfloat/source/include/softfloat_types.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "numeric_extra:libfixmath",
+      "patterns": [
+        "vendor/libfixmath/libfixmath/fix16.h",
+        "vendor/libfixmath/libfixmath/fract32.h",
+        "vendor/libfixmath/libfixmath/uint32.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "numeric_extra:libfixmatrix",
+      "patterns": [
+        "vendor/libfixmatrix/fixmatrix.h",
+        "vendor/libfixmatrix/fixquat.h",
+        "vendor/libfixmatrix/fixvector2d.h",
+        "vendor/libfixmatrix/fixvector3d.h",
+        "vendor/libfixmatrix/fixarray.h",
+        "vendor/libfixmatrix/fixstring.h"
+      ],
+      "source_files": 6
+    },
+    {
+      "component": "numeric_extra:fp16",
+      "patterns": [
+        "vendor/fp16/include/fp16.h",
+        "vendor/fp16/include/fp16/fp16.h",
+        "extensions/numeric_extra/include/lmx_fp16.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "numeric_extra:cminpack",
+      "patterns": [
+        "vendor/cminpack/include/cminpack.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "numeric_extra:imath",
+      "patterns": [
+        "vendor/imath/imath.h",
+        "vendor/imath/imrat.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "numeric_extra:pffft",
+      "patterns": [
+        "vendor/pffft/include/pffft/pffft.h",
+        "vendor/pffft/include/pffft/pffft_double.h",
+        "vendor/pffft/include/pffft/pffastconv.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "numeric_extra:pcg-c",
+      "patterns": [
+        "vendor/pcg-c/include/pcg_variants.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "numeric_extra:libtomfloat",
+      "patterns": [
+        "vendor/libtomfloat/tomfloat.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "text_hash_extra:libdivsufsort",
+      "patterns": [
+        "extensions/text_hash_extra/include/divsufsort.h",
+        "extensions/text_hash_extra/include/divsufsort64.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "text_hash_extra:libtess2",
+      "patterns": [
+        "vendor/libtess2/Include/tesselator.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "text_hash_extra:libccd",
+      "patterns": [
+        "vendor/libccd/src/ccd/ccd.h",
+        "vendor/libccd/src/ccd/vec3.h",
+        "vendor/libccd/src/ccd/quat.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "text_hash_extra:inih",
+      "patterns": [
+        "vendor/inih/ini.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "text_hash_extra:isocline",
+      "patterns": [
+        "vendor/isocline/include/isocline.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "text_hash_extra:libunibreak",
+      "patterns": [
+        "vendor/libunibreak/src/unibreakbase.h",
+        "vendor/libunibreak/src/unibreakdef.h",
+        "vendor/libunibreak/src/linebreak.h",
+        "vendor/libunibreak/src/wordbreak.h",
+        "vendor/libunibreak/src/graphemebreak.h"
+      ],
+      "source_files": 5
+    },
+    {
+      "component": "text_hash_extra:xxhash_modern",
+      "patterns": [
+        "vendor/xxhash/xxhash.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "network_extra:cares",
+      "patterns": [
+        "vendor/cares/include/ares.h",
+        "vendor/cares/include/ares_dns.h",
+        "vendor/cares/include/ares_dns_record.h",
+        "vendor/cares/include/ares_nameser.h",
+        "vendor/cares/include/ares_version.h"
+      ],
+      "source_files": 5
+    },
+    {
+      "component": "network_extra:libevent",
+      "patterns": [
+        "vendor/libevent/include/event2/*.h",
+        "vendor/libevent/include/event.h",
+        "vendor/libevent/include/evhttp.h",
+        "vendor/libevent/include/evdns.h",
+        "vendor/libevent/include/evrpc.h",
+        "vendor/libevent/include/evutil.h"
+      ],
+      "source_files": 30
+    },
+    {
+      "component": "network_extra:mdns",
+      "patterns": [
+        "vendor/mdns/mdns.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "storage_extra:littlefs",
+      "patterns": [
+        "vendor/littlefs/lfs.h",
+        "vendor/littlefs/lfs_util.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "storage_extra:fatfs",
+      "patterns": [
+        "vendor/fatfs/source/ff.h",
+        "vendor/fatfs/source/diskio.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "storage_extra:spiffs",
+      "patterns": [
+        "vendor/spiffs/src/spiffs.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "storage_extra:heatshrink",
+      "patterns": [
+        "vendor/heatshrink/heatshrink_encoder.h",
+        "vendor/heatshrink/heatshrink_decoder.h",
+        "vendor/heatshrink/heatshrink_common.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "storage_extra:qcbor",
+      "patterns": [
+        "vendor/qcbor/inc/qcbor/qcbor.h",
+        "vendor/qcbor/inc/qcbor/UsefulBuf.h",
+        "vendor/qcbor/inc/qcbor/qcbor_common.h",
+        "vendor/qcbor/inc/qcbor/qcbor_encode.h",
+        "vendor/qcbor/inc/qcbor/qcbor_decode.h",
+        "vendor/qcbor/inc/qcbor/qcbor_spiffy_decode.h"
+      ],
+      "source_files": 6
+    },
+    {
+      "component": "storage_extra:tinycbor",
+      "patterns": [
+        "vendor/tinycbor/src/cbor.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "storage_extra:flashdb",
+      "patterns": [
+        "vendor/flashdb/inc/flashdb.h",
+        "vendor/flashdb/inc/fdb_def.h",
+        "extensions/storage_extra/config/lmx_flashdb_callbacks.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "control_extra:fusion",
+      "patterns": [
+        "vendor/fusion/Fusion/Fusion.h",
+        "vendor/fusion/Fusion/FusionAhrs.h",
+        "vendor/fusion/Fusion/FusionBias.h",
+        "vendor/fusion/Fusion/FusionCompass.h",
+        "vendor/fusion/Fusion/FusionConfig.h",
+        "vendor/fusion/Fusion/FusionConvention.h",
+        "vendor/fusion/Fusion/FusionInline.h",
+        "vendor/fusion/Fusion/FusionMath.h",
+        "vendor/fusion/Fusion/FusionModel.h",
+        "vendor/fusion/Fusion/FusionRemap.h"
+      ],
+      "source_files": 10
+    },
+    {
+      "component": "control_extra:fixkalman",
+      "patterns": [
+        "vendor/fixkalman/fixkalman.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "control_extra:pid",
+      "patterns": [
+        "vendor/pid/PID.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "control_extra:libcanard",
+      "patterns": [
+        "vendor/libcanard/libcanard/canard.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "control_extra:nanomodbus",
+      "patterns": [
+        "vendor/nanomodbus/nanomodbus.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "control_extra:coremqtt",
+      "patterns": [
+        "vendor/coremqtt/source/include/core_mqtt.h",
+        "vendor/coremqtt/source/include/core_mqtt_serializer.h",
+        "vendor/coremqtt/source/include/core_mqtt_state.h",
+        "vendor/coremqtt/source/interface/transport_interface.h"
+      ],
+      "source_files": 4
+    },
+    {
+      "component": "control_extra:lwip",
+      "patterns": [
+        "vendor/lwip/src/include/lwip/acd.h",
+        "vendor/lwip/src/include/lwip/altcp.h",
+        "vendor/lwip/src/include/lwip/altcp_tcp.h",
+        "vendor/lwip/src/include/lwip/altcp_tls.h",
+        "vendor/lwip/src/include/lwip/api.h",
+        "vendor/lwip/src/include/lwip/arch.h",
+        "vendor/lwip/src/include/lwip/autoip.h",
+        "vendor/lwip/src/include/lwip/debug.h",
+        "vendor/lwip/src/include/lwip/def.h",
+        "vendor/lwip/src/include/lwip/dhcp.h",
+        "vendor/lwip/src/include/lwip/dhcp6.h",
+        "vendor/lwip/src/include/lwip/dns.h",
+        "vendor/lwip/src/include/lwip/err.h",
+        "vendor/lwip/src/include/lwip/errno.h",
+        "vendor/lwip/src/include/lwip/etharp.h",
+        "vendor/lwip/src/include/lwip/ethip6.h",
+        "vendor/lwip/src/include/lwip/icmp.h",
+        "vendor/lwip/src/include/lwip/icmp6.h",
+        "vendor/lwip/src/include/lwip/if_api.h",
+        "vendor/lwip/src/include/lwip/igmp.h",
+        "vendor/lwip/src/include/lwip/inet.h",
+        "vendor/lwip/src/include/lwip/inet_chksum.h",
+        "vendor/lwip/src/include/lwip/init.h",
+        "vendor/lwip/src/include/lwip/ip.h",
+        "vendor/lwip/src/include/lwip/ip4.h",
+        "vendor/lwip/src/include/lwip/ip4_addr.h",
+        "vendor/lwip/src/include/lwip/ip4_frag.h",
+        "vendor/lwip/src/include/lwip/ip6.h",
+        "vendor/lwip/src/include/lwip/ip6_addr.h",
+        "vendor/lwip/src/include/lwip/ip6_frag.h",
+        "vendor/lwip/src/include/lwip/ip6_zone.h",
+        "vendor/lwip/src/include/lwip/ip_addr.h",
+        "vendor/lwip/src/include/lwip/mem.h",
+        "vendor/lwip/src/include/lwip/memp.h",
+        "vendor/lwip/src/include/lwip/mld6.h",
+        "vendor/lwip/src/include/lwip/nd6.h",
+        "vendor/lwip/src/include/lwip/netbuf.h",
+        "vendor/lwip/src/include/lwip/netdb.h",
+        "vendor/lwip/src/include/lwip/netif.h",
+        "vendor/lwip/src/include/lwip/netifapi.h",
+        "vendor/lwip/src/include/lwip/opt.h",
+        "vendor/lwip/src/include/lwip/pbuf.h",
+        "vendor/lwip/src/include/lwip/raw.h",
+        "vendor/lwip/src/include/lwip/sio.h",
+        "vendor/lwip/src/include/lwip/snmp.h",
+        "vendor/lwip/src/include/lwip/sockets.h",
+        "vendor/lwip/src/include/lwip/stats.h",
+        "vendor/lwip/src/include/lwip/sys.h",
+        "vendor/lwip/src/include/lwip/tcp.h",
+        "vendor/lwip/src/include/lwip/tcpbase.h",
+        "vendor/lwip/src/include/lwip/tcpip.h",
+        "vendor/lwip/src/include/lwip/timeouts.h",
+        "vendor/lwip/src/include/lwip/udp.h"
+      ],
+      "source_files": 53
+    },
+    {
+      "component": "knowledge_extra:pcre2",
+      "patterns": [
+        "vendor/pcre2/src/pcre2.h.in",
+        "vendor/pcre2/src/pcre2posix.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "knowledge_extra:liblbfgs",
+      "patterns": [
+        "vendor/liblbfgs/include/lbfgs.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "knowledge_extra:libdmtx",
+      "patterns": [
+        "vendor/libdmtx/dmtx.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "knowledge_extra:libtiff",
+      "patterns": [
+        "vendor/libtiff/libtiff/tiffio.h",
+        "vendor/libtiff/libtiff/tiff.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "knowledge_extra:libxls",
+      "patterns": [
+        "vendor/libxls/include/xls.h",
+        "vendor/libxls/include/libxls/xlsstruct.h",
+        "vendor/libxls/include/libxls/xlstypes.h",
+        "vendor/libxls/include/libxls/xlstool.h"
+      ],
+      "source_files": 4
+    },
+    {
+      "component": "knowledge_extra:matio",
+      "patterns": [
+        "vendor/matio/src/matio.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "science_extra:liblsoda",
+      "patterns": [
+        "vendor/liblsoda/src/lsoda.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "science_extra:erfa",
+      "patterns": [
+        "vendor/erfa/src/erfa.h",
+        "vendor/erfa/src/erfam.h",
+        "vendor/erfa/src/erfaextra.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "pdf_extra:pdfio",
+      "patterns": [
+        "vendor/pdfio/pdfio.h",
+        "vendor/pdfio/pdfio-content.h",
+        "vendor/pdfio/ttf.h"
+      ],
+      "source_files": 3
+    },
+    {
+      "component": "netsurf_extra:libwapcaplet",
+      "patterns": [
+        "vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "netsurf_extra:libparserutils",
+      "patterns": [
+        "vendor/libparserutils/include/parserutils/charset/codec.h",
+        "vendor/libparserutils/include/parserutils/charset/mibenum.h",
+        "vendor/libparserutils/include/parserutils/charset/utf16.h",
+        "vendor/libparserutils/include/parserutils/charset/utf8.h",
+        "vendor/libparserutils/include/parserutils/errors.h",
+        "vendor/libparserutils/include/parserutils/functypes.h",
+        "vendor/libparserutils/include/parserutils/input/inputstream.h",
+        "vendor/libparserutils/include/parserutils/parserutils.h",
+        "vendor/libparserutils/include/parserutils/types.h",
+        "vendor/libparserutils/include/parserutils/utils/buffer.h",
+        "vendor/libparserutils/include/parserutils/utils/stack.h",
+        "vendor/libparserutils/include/parserutils/utils/vector.h"
+      ],
+      "source_files": 12
+    },
+    {
+      "component": "netsurf_extra:libhubbub",
+      "patterns": [
+        "vendor/libhubbub/include/hubbub/errors.h",
+        "vendor/libhubbub/include/hubbub/functypes.h",
+        "vendor/libhubbub/include/hubbub/hubbub.h",
+        "vendor/libhubbub/include/hubbub/parser.h",
+        "vendor/libhubbub/include/hubbub/tree.h",
+        "vendor/libhubbub/include/hubbub/types.h"
+      ],
+      "source_files": 6
+    },
+    {
+      "component": "netsurf_extra:libdom",
+      "patterns": [
+        "vendor/libdom/include/dom/core/attr.h",
+        "vendor/libdom/include/dom/core/cdatasection.h",
+        "vendor/libdom/include/dom/core/characterdata.h",
+        "vendor/libdom/include/dom/core/comment.h",
+        "vendor/libdom/include/dom/core/doc_fragment.h",
+        "vendor/libdom/include/dom/core/document.h",
+        "vendor/libdom/include/dom/core/document_type.h",
+        "vendor/libdom/include/dom/core/element.h",
+        "vendor/libdom/include/dom/core/entity_ref.h",
+        "vendor/libdom/include/dom/core/exceptions.h",
+        "vendor/libdom/include/dom/core/implementation.h",
+        "vendor/libdom/include/dom/core/namednodemap.h",
+        "vendor/libdom/include/dom/core/node.h",
+        "vendor/libdom/include/dom/core/nodelist.h",
+        "vendor/libdom/include/dom/core/pi.h",
+        "vendor/libdom/include/dom/core/string.h",
+        "vendor/libdom/include/dom/core/text.h",
+        "vendor/libdom/include/dom/core/tokenlist.h",
+        "vendor/libdom/include/dom/core/typeinfo.h",
+        "vendor/libdom/include/dom/dom.h",
+        "vendor/libdom/include/dom/events/custom_event.h",
+        "vendor/libdom/include/dom/events/document_event.h",
+        "vendor/libdom/include/dom/events/event.h",
+        "vendor/libdom/include/dom/events/event_listener.h",
+        "vendor/libdom/include/dom/events/event_target.h",
+        "vendor/libdom/include/dom/events/events.h",
+        "vendor/libdom/include/dom/events/keyboard_event.h",
+        "vendor/libdom/include/dom/events/mouse_event.h",
+        "vendor/libdom/include/dom/events/mouse_multi_wheel_event.h",
+        "vendor/libdom/include/dom/events/mouse_wheel_event.h",
+        "vendor/libdom/include/dom/events/mutation_event.h",
+        "vendor/libdom/include/dom/events/mutation_name_event.h",
+        "vendor/libdom/include/dom/events/text_event.h",
+        "vendor/libdom/include/dom/events/ui_event.h",
+        "vendor/libdom/include/dom/functypes.h",
+        "vendor/libdom/include/dom/html/html_anchor_element.h",
+        "vendor/libdom/include/dom/html/html_applet_element.h",
+        "vendor/libdom/include/dom/html/html_area_element.h",
+        "vendor/libdom/include/dom/html/html_base_element.h",
+        "vendor/libdom/include/dom/html/html_basefont_element.h",
+        "vendor/libdom/include/dom/html/html_body_element.h",
+        "vendor/libdom/include/dom/html/html_br_element.h",
+        "vendor/libdom/include/dom/html/html_button_element.h",
+        "vendor/libdom/include/dom/html/html_canvas_element.h",
+        "vendor/libdom/include/dom/html/html_collection.h",
+        "vendor/libdom/include/dom/html/html_directory_element.h",
+        "vendor/libdom/include/dom/html/html_div_element.h",
+        "vendor/libdom/include/dom/html/html_dlist_element.h",
+        "vendor/libdom/include/dom/html/html_document.h",
+        "vendor/libdom/include/dom/html/html_element.h",
+        "vendor/libdom/include/dom/html/html_elements.h",
+        "vendor/libdom/include/dom/html/html_fieldset_element.h",
+        "vendor/libdom/include/dom/html/html_font_element.h",
+        "vendor/libdom/include/dom/html/html_form_element.h",
+        "vendor/libdom/include/dom/html/html_frame_element.h",
+        "vendor/libdom/include/dom/html/html_frameset_element.h",
+        "vendor/libdom/include/dom/html/html_head_element.h",
+        "vendor/libdom/include/dom/html/html_heading_element.h",
+        "vendor/libdom/include/dom/html/html_hr_element.h",
+        "vendor/libdom/include/dom/html/html_html_element.h",
+        "vendor/libdom/include/dom/html/html_iframe_element.h",
+        "vendor/libdom/include/dom/html/html_image_element.h",
+        "vendor/libdom/include/dom/html/html_input_element.h",
+        "vendor/libdom/include/dom/html/html_isindex_element.h",
+        "vendor/libdom/include/dom/html/html_label_element.h",
+        "vendor/libdom/include/dom/html/html_legend_element.h",
+        "vendor/libdom/include/dom/html/html_li_element.h",
+        "vendor/libdom/include/dom/html/html_link_element.h",
+        "vendor/libdom/include/dom/html/html_map_element.h",
+        "vendor/libdom/include/dom/html/html_menu_element.h",
+        "vendor/libdom/include/dom/html/html_meta_element.h",
+        "vendor/libdom/include/dom/html/html_mod_element.h",
+        "vendor/libdom/include/dom/html/html_object_element.h",
+        "vendor/libdom/include/dom/html/html_olist_element.h",
+        "vendor/libdom/include/dom/html/html_opt_group_element.h",
+        "vendor/libdom/include/dom/html/html_option_element.h",
+        "vendor/libdom/include/dom/html/html_options_collection.h",
+        "vendor/libdom/include/dom/html/html_paragraph_element.h",
+        "vendor/libdom/include/dom/html/html_param_element.h",
+        "vendor/libdom/include/dom/html/html_pre_element.h",
+        "vendor/libdom/include/dom/html/html_quote_element.h",
+        "vendor/libdom/include/dom/html/html_script_element.h",
+        "vendor/libdom/include/dom/html/html_select_element.h",
+        "vendor/libdom/include/dom/html/html_style_element.h",
+        "vendor/libdom/include/dom/html/html_table_element.h",
+        "vendor/libdom/include/dom/html/html_tablecaption_element.h",
+        "vendor/libdom/include/dom/html/html_tablecell_element.h",
+        "vendor/libdom/include/dom/html/html_tablecol_element.h",
+        "vendor/libdom/include/dom/html/html_tablerow_element.h",
+        "vendor/libdom/include/dom/html/html_tablesection_element.h",
+        "vendor/libdom/include/dom/html/html_text_area_element.h",
+        "vendor/libdom/include/dom/html/html_title_element.h",
+        "vendor/libdom/include/dom/html/html_ulist_element.h",
+        "vendor/libdom/include/dom/inttypes.h",
+        "vendor/libdom/include/dom/walk.h",
+        "vendor/libdom/bindings/hubbub/errors.h",
+        "vendor/libdom/bindings/hubbub/parser.h",
+        "vendor/libdom/bindings/hubbub/utils.h",
+        "vendor/libdom/bindings/xml/utils.h",
+        "vendor/libdom/bindings/xml/xmlerror.h",
+        "vendor/libdom/bindings/xml/xmlparser.h"
+      ],
+      "source_files": 101
+    },
+    {
+      "component": "netsurf_extra:libcss",
+      "patterns": [
+        "vendor/libcss/include/libcss/computed.h",
+        "vendor/libcss/include/libcss/errors.h",
+        "vendor/libcss/include/libcss/font_face.h",
+        "vendor/libcss/include/libcss/fpmath.h",
+        "vendor/libcss/include/libcss/functypes.h",
+        "vendor/libcss/include/libcss/hint.h",
+        "vendor/libcss/include/libcss/libcss.h",
+        "vendor/libcss/include/libcss/properties.h",
+        "vendor/libcss/include/libcss/select.h",
+        "vendor/libcss/include/libcss/stylesheet.h",
+        "vendor/libcss/include/libcss/types.h",
+        "vendor/libcss/include/libcss/unit.h"
+      ],
+      "source_files": 12
+    },
+    {
+      "component": "netsurf_extra:libsvgtiny",
+      "patterns": [
+        "vendor/libsvgtiny/include/svgtiny.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "netsurf_extra:libnsbmp",
+      "patterns": [
+        "vendor/libnsbmp/include/libnsbmp.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "netsurf_extra:libnsgif",
+      "patterns": [
+        "vendor/libnsgif/include/nsgif.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:gb",
+      "patterns": [
+        "vendor/gb/gb.h",
+        "vendor/gb/gb_ini.h"
+      ],
+      "source_files": 2
+    },
+    {
+      "component": "bundles_extra:cute_c2",
+      "patterns": [
+        "vendor/cute_headers/cute_c2.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:cute_tiled",
+      "patterns": [
+        "vendor/cute_headers/cute_tiled.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:cute_aseprite",
+      "patterns": [
+        "vendor/cute_headers/cute_aseprite.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:cute_png",
+      "patterns": [
+        "vendor/cute_headers/cute_png.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:cute_spritebatch",
+      "patterns": [
+        "vendor/cute_headers/cute_spritebatch.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:cute_sync",
+      "patterns": [
+        "vendor/cute_headers/cute_sync.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:cute_net",
+      "patterns": [
+        "vendor/cute_headers/cute_net.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:ea_libc",
+      "patterns": [
+        "extensions/bundles_extra/include/lmx_ea_libc.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "bundles_extra:cute_sound",
+      "patterns": [
+        "vendor/cute_headers/cute_sound.h"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "platform_extra:apr",
+      "patterns": [
+        "vendor/apr/include/apr_allocator.h",
+        "vendor/apr/include/apr_atomic.h",
+        "vendor/apr/include/apr_cstr.h",
+        "vendor/apr/include/apr_dso.h",
+        "vendor/apr/include/apr_encode.h",
+        "vendor/apr/include/apr_env.h",
+        "vendor/apr/include/apr_errno.h",
+        "vendor/apr/include/apr_escape.h",
+        "vendor/apr/include/apr_file_info.h",
+        "vendor/apr/include/apr_file_io.h",
+        "vendor/apr/include/apr_fnmatch.h",
+        "vendor/apr/include/apr_general.h",
+        "vendor/apr/include/apr_getopt.h",
+        "vendor/apr/include/apr_global_mutex.h",
+        "vendor/apr/include/apr_hash.h",
+        "vendor/apr/include/apr_inherit.h",
+        "vendor/apr/include/apr_lib.h",
+        "vendor/apr/include/apr_mmap.h",
+        "vendor/apr/include/apr_network_io.h",
+        "vendor/apr/include/apr_perms_set.h",
+        "vendor/apr/include/apr_poll.h",
+        "vendor/apr/include/apr_pools.h",
+        "vendor/apr/include/apr_portable.h",
+        "vendor/apr/include/apr_proc_mutex.h",
+        "vendor/apr/include/apr_random.h",
+        "vendor/apr/include/apr_ring.h",
+        "vendor/apr/include/apr_shm.h",
+        "vendor/apr/include/apr_signal.h",
+        "vendor/apr/include/apr_skiplist.h",
+        "vendor/apr/include/apr_strings.h",
+        "vendor/apr/include/apr_support.h",
+        "vendor/apr/include/apr_tables.h",
+        "vendor/apr/include/apr_thread_cond.h",
+        "vendor/apr/include/apr_thread_mutex.h",
+        "vendor/apr/include/apr_thread_proc.h",
+        "vendor/apr/include/apr_thread_rwlock.h",
+        "vendor/apr/include/apr_time.h",
+        "vendor/apr/include/apr_user.h",
+        "vendor/apr/include/apr_version.h",
+        "vendor/apr/include/apr_want.h"
+      ],
+      "source_files": 40
+    },
+    {
+      "component": "platform_extra:apr_util",
+      "patterns": [
+        "vendor/apr-util/include/apr_anylock.h",
+        "vendor/apr-util/include/apr_base64.h",
+        "vendor/apr-util/include/apr_buckets.h",
+        "vendor/apr-util/include/apr_crypto.h",
+        "vendor/apr-util/include/apr_date.h",
+        "vendor/apr-util/include/apr_dbd.h",
+        "vendor/apr-util/include/apr_dbm.h",
+        "vendor/apr-util/include/apr_hooks.h",
+        "vendor/apr-util/include/apr_ldap_init.h",
+        "vendor/apr-util/include/apr_ldap_option.h",
+        "vendor/apr-util/include/apr_ldap_rebind.h",
+        "vendor/apr-util/include/apr_ldap_url.h",
+        "vendor/apr-util/include/apr_md4.h",
+        "vendor/apr-util/include/apr_md5.h",
+        "vendor/apr-util/include/apr_memcache.h",
+        "vendor/apr-util/include/apr_optional.h",
+        "vendor/apr-util/include/apr_optional_hooks.h",
+        "vendor/apr-util/include/apr_queue.h",
+        "vendor/apr-util/include/apr_redis.h",
+        "vendor/apr-util/include/apr_reslist.h",
+        "vendor/apr-util/include/apr_rmm.h",
+        "vendor/apr-util/include/apr_sdbm.h",
+        "vendor/apr-util/include/apr_sha1.h",
+        "vendor/apr-util/include/apr_siphash.h",
+        "vendor/apr-util/include/apr_strmatch.h",
+        "vendor/apr-util/include/apr_thread_pool.h",
+        "vendor/apr-util/include/apr_uri.h",
+        "vendor/apr-util/include/apr_uuid.h",
+        "vendor/apr-util/include/apr_xlate.h",
+        "vendor/apr-util/include/apr_xml.h",
+        "vendor/apr-util/include/apu_errno.h",
+        "vendor/apr-util/include/apu_version.h"
+      ],
+      "source_files": 32
+    },
+    {
+      "component": "platform_extra:sdl3",
+      "patterns": [
+        "vendor/sdl3/include/SDL3/SDL.h",
+        "vendor/sdl3/include/SDL3/SDL_assert.h",
+        "vendor/sdl3/include/SDL3/SDL_asyncio.h",
+        "vendor/sdl3/include/SDL3/SDL_atomic.h",
+        "vendor/sdl3/include/SDL3/SDL_audio.h",
+        "vendor/sdl3/include/SDL3/SDL_begin_code.h",
+        "vendor/sdl3/include/SDL3/SDL_bits.h",
+        "vendor/sdl3/include/SDL3/SDL_blendmode.h",
+        "vendor/sdl3/include/SDL3/SDL_camera.h",
+        "vendor/sdl3/include/SDL3/SDL_clipboard.h",
+        "vendor/sdl3/include/SDL3/SDL_close_code.h",
+        "vendor/sdl3/include/SDL3/SDL_copying.h",
+        "vendor/sdl3/include/SDL3/SDL_cpuinfo.h",
+        "vendor/sdl3/include/SDL3/SDL_dialog.h",
+        "vendor/sdl3/include/SDL3/SDL_dlopennote.h",
+        "vendor/sdl3/include/SDL3/SDL_egl.h",
+        "vendor/sdl3/include/SDL3/SDL_endian.h",
+        "vendor/sdl3/include/SDL3/SDL_error.h",
+        "vendor/sdl3/include/SDL3/SDL_events.h",
+        "vendor/sdl3/include/SDL3/SDL_filesystem.h",
+        "vendor/sdl3/include/SDL3/SDL_gamepad.h",
+        "vendor/sdl3/include/SDL3/SDL_gpu.h",
+        "vendor/sdl3/include/SDL3/SDL_guid.h",
+        "vendor/sdl3/include/SDL3/SDL_haptic.h",
+        "vendor/sdl3/include/SDL3/SDL_hidapi.h",
+        "vendor/sdl3/include/SDL3/SDL_hints.h",
+        "vendor/sdl3/include/SDL3/SDL_init.h",
+        "vendor/sdl3/include/SDL3/SDL_intrin.h",
+        "vendor/sdl3/include/SDL3/SDL_iostream.h",
+        "vendor/sdl3/include/SDL3/SDL_joystick.h",
+        "vendor/sdl3/include/SDL3/SDL_keyboard.h",
+        "vendor/sdl3/include/SDL3/SDL_keycode.h",
+        "vendor/sdl3/include/SDL3/SDL_loadso.h",
+        "vendor/sdl3/include/SDL3/SDL_locale.h",
+        "vendor/sdl3/include/SDL3/SDL_log.h",
+        "vendor/sdl3/include/SDL3/SDL_main.h",
+        "vendor/sdl3/include/SDL3/SDL_main_impl.h",
+        "vendor/sdl3/include/SDL3/SDL_messagebox.h",
+        "vendor/sdl3/include/SDL3/SDL_metal.h",
+        "vendor/sdl3/include/SDL3/SDL_misc.h",
+        "vendor/sdl3/include/SDL3/SDL_mouse.h",
+        "vendor/sdl3/include/SDL3/SDL_mutex.h",
+        "vendor/sdl3/include/SDL3/SDL_oldnames.h",
+        "vendor/sdl3/include/SDL3/SDL_opengl.h",
+        "vendor/sdl3/include/SDL3/SDL_opengl_glext.h",
+        "vendor/sdl3/include/SDL3/SDL_opengles.h",
+        "vendor/sdl3/include/SDL3/SDL_opengles2.h",
+        "vendor/sdl3/include/SDL3/SDL_opengles2_gl2.h",
+        "vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h",
+        "vendor/sdl3/include/SDL3/SDL_opengles2_gl2platform.h",
+        "vendor/sdl3/include/SDL3/SDL_opengles2_khrplatform.h",
+        "vendor/sdl3/include/SDL3/SDL_pen.h",
+        "vendor/sdl3/include/SDL3/SDL_pixels.h",
+        "vendor/sdl3/include/SDL3/SDL_platform.h",
+        "vendor/sdl3/include/SDL3/SDL_platform_defines.h",
+        "vendor/sdl3/include/SDL3/SDL_power.h",
+        "vendor/sdl3/include/SDL3/SDL_process.h",
+        "vendor/sdl3/include/SDL3/SDL_properties.h",
+        "vendor/sdl3/include/SDL3/SDL_rect.h",
+        "vendor/sdl3/include/SDL3/SDL_render.h",
+        "vendor/sdl3/include/SDL3/SDL_revision.h",
+        "vendor/sdl3/include/SDL3/SDL_scancode.h",
+        "vendor/sdl3/include/SDL3/SDL_sensor.h",
+        "vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "vendor/sdl3/include/SDL3/SDL_storage.h",
+        "vendor/sdl3/include/SDL3/SDL_surface.h",
+        "vendor/sdl3/include/SDL3/SDL_system.h",
+        "vendor/sdl3/include/SDL3/SDL_test.h",
+        "vendor/sdl3/include/SDL3/SDL_test_assert.h",
+        "vendor/sdl3/include/SDL3/SDL_test_common.h",
+        "vendor/sdl3/include/SDL3/SDL_test_compare.h",
+        "vendor/sdl3/include/SDL3/SDL_test_crc32.h",
+        "vendor/sdl3/include/SDL3/SDL_test_font.h",
+        "vendor/sdl3/include/SDL3/SDL_test_fuzzer.h",
+        "vendor/sdl3/include/SDL3/SDL_test_harness.h",
+        "vendor/sdl3/include/SDL3/SDL_test_log.h",
+        "vendor/sdl3/include/SDL3/SDL_test_md5.h",
+        "vendor/sdl3/include/SDL3/SDL_test_memory.h",
+        "vendor/sdl3/include/SDL3/SDL_thread.h",
+        "vendor/sdl3/include/SDL3/SDL_time.h",
+        "vendor/sdl3/include/SDL3/SDL_timer.h",
+        "vendor/sdl3/include/SDL3/SDL_touch.h",
+        "vendor/sdl3/include/SDL3/SDL_tray.h",
+        "vendor/sdl3/include/SDL3/SDL_version.h",
+        "vendor/sdl3/include/SDL3/SDL_video.h",
+        "vendor/sdl3/include/SDL3/SDL_vulkan.h"
+      ],
+      "source_files": 86
+    },
+    {
+      "component": "scientific_formats:hdf5",
+      "patterns": [
+        "vendor/hdf5/src/H5ACpublic.h",
+        "vendor/hdf5/src/H5Apublic.h",
+        "vendor/hdf5/src/H5Cpublic.h",
+        "vendor/hdf5/hl/src/H5DOpublic.h",
+        "vendor/hdf5/hl/src/H5DSpublic.h",
+        "vendor/hdf5/src/H5Dpublic.h",
+        "vendor/hdf5/src/H5ESdevelop.h",
+        "vendor/hdf5/src/H5ESpublic.h",
+        "vendor/hdf5/src/H5Epubgen.h",
+        "vendor/hdf5/src/H5Epublic.h",
+        "vendor/hdf5/src/H5FDcore.h",
+        "vendor/hdf5/src/H5FDdevelop.h",
+        "vendor/hdf5/src/H5FDdirect.h",
+        "vendor/hdf5/src/H5FDfamily.h",
+        "vendor/hdf5/src/H5FDhdfs.h",
+        "vendor/hdf5/src/H5FDsubfiling/H5FDioc.h",
+        "vendor/hdf5/src/H5FDlog.h",
+        "vendor/hdf5/src/H5FDmirror.h",
+        "vendor/hdf5/src/H5FDmpi.h",
+        "vendor/hdf5/src/H5FDmpio.h",
+        "vendor/hdf5/src/H5FDmulti.h",
+        "vendor/hdf5/src/H5FDonion.h",
+        "vendor/hdf5/src/H5FDpublic.h",
+        "vendor/hdf5/src/H5FDros3.h",
+        "vendor/hdf5/src/H5FDsec2.h",
+        "vendor/hdf5/src/H5FDsplitter.h",
+        "vendor/hdf5/src/H5FDstdio.h",
+        "vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.h",
+        "vendor/hdf5/src/H5FDwindows.h",
+        "vendor/hdf5/src/H5Fpublic.h",
+        "vendor/hdf5/src/H5Gpublic.h",
+        "vendor/hdf5/hl/src/H5IMpublic.h",
+        "vendor/hdf5/src/H5Idevelop.h",
+        "vendor/hdf5/src/H5Ipublic.h",
+        "vendor/hdf5/hl/src/H5LDpublic.h",
+        "vendor/hdf5/hl/src/H5LTpublic.h",
+        "vendor/hdf5/src/H5Ldevelop.h",
+        "vendor/hdf5/src/H5Lpublic.h",
+        "vendor/hdf5/src/H5MMpublic.h",
+        "vendor/hdf5/src/H5Mpublic.h",
+        "vendor/hdf5/src/H5Opublic.h",
+        "vendor/hdf5/src/H5PLextern.h",
+        "vendor/hdf5/src/H5PLpublic.h",
+        "vendor/hdf5/hl/src/H5PTpublic.h",
+        "vendor/hdf5/src/H5Ppublic.h",
+        "vendor/hdf5/src/H5Rpublic.h",
+        "vendor/hdf5/src/H5Spublic.h",
+        "vendor/hdf5/hl/src/H5TBpublic.h",
+        "vendor/hdf5/src/H5TSdevelop.h",
+        "vendor/hdf5/src/H5TSpublic.h",
+        "vendor/hdf5/src/H5Tdevelop.h",
+        "vendor/hdf5/src/H5Tpublic.h",
+        "vendor/hdf5/src/H5VLconnector.h",
+        "vendor/hdf5/src/H5VLconnector_passthru.h",
+        "vendor/hdf5/src/H5VLnative.h",
+        "vendor/hdf5/src/H5VLpassthru.h",
+        "vendor/hdf5/src/H5VLpublic.h",
+        "vendor/hdf5/src/H5Zdevelop.h",
+        "vendor/hdf5/src/H5Zpublic.h",
+        "vendor/hdf5/src/H5api_adpt.h",
+        "vendor/hdf5/src/H5overflow.h",
+        "vendor/hdf5/src/H5public.h",
+        "vendor/hdf5/src/H5version.h",
+        "vendor/hdf5/src/hdf5.h",
+        "vendor/hdf5/hl/src/hdf5_hl.h"
+      ],
+      "source_files": 65
+    },
+    {
+      "component": "scientific_formats:pnetcdf",
+      "patterns": [
+        "vendor/pnetcdf/src/include/pnetcdf.h.in"
+      ],
+      "source_files": 1
+    },
+    {
+      "component": "scientific_formats:libxml2",
+      "patterns": [
+        "vendor/libxml2/include/libxml/HTMLparser.h",
+        "vendor/libxml2/include/libxml/HTMLtree.h",
+        "vendor/libxml2/include/libxml/SAX.h",
+        "vendor/libxml2/include/libxml/SAX2.h",
+        "vendor/libxml2/include/libxml/c14n.h",
+        "vendor/libxml2/include/libxml/catalog.h",
+        "vendor/libxml2/include/libxml/chvalid.h",
+        "vendor/libxml2/include/libxml/debugXML.h",
+        "vendor/libxml2/include/libxml/dict.h",
+        "vendor/libxml2/include/libxml/encoding.h",
+        "vendor/libxml2/include/libxml/entities.h",
+        "vendor/libxml2/include/libxml/globals.h",
+        "vendor/libxml2/include/libxml/hash.h",
+        "vendor/libxml2/include/libxml/list.h",
+        "vendor/libxml2/include/libxml/nanoftp.h",
+        "vendor/libxml2/include/libxml/nanohttp.h",
+        "vendor/libxml2/include/libxml/parser.h",
+        "vendor/libxml2/include/libxml/parserInternals.h",
+        "vendor/libxml2/include/libxml/pattern.h",
+        "vendor/libxml2/include/libxml/relaxng.h",
+        "vendor/libxml2/include/libxml/schemasInternals.h",
+        "vendor/libxml2/include/libxml/schematron.h",
+        "vendor/libxml2/include/libxml/threads.h",
+        "vendor/libxml2/include/libxml/tree.h",
+        "vendor/libxml2/include/libxml/uri.h",
+        "vendor/libxml2/include/libxml/valid.h",
+        "vendor/libxml2/include/libxml/xinclude.h",
+        "vendor/libxml2/include/libxml/xlink.h",
+        "vendor/libxml2/include/libxml/xmlIO.h",
+        "vendor/libxml2/include/libxml/xmlautomata.h",
+        "vendor/libxml2/include/libxml/xmlerror.h",
+        "vendor/libxml2/include/libxml/xmlexports.h",
+        "vendor/libxml2/include/libxml/xmlmemory.h",
+        "vendor/libxml2/include/libxml/xmlmodule.h",
+        "vendor/libxml2/include/libxml/xmlreader.h",
+        "vendor/libxml2/include/libxml/xmlregexp.h",
+        "vendor/libxml2/include/libxml/xmlsave.h",
+        "vendor/libxml2/include/libxml/xmlschemas.h",
+        "vendor/libxml2/include/libxml/xmlschemastypes.h",
+        "vendor/libxml2/include/libxml/xmlstring.h",
+        "vendor/libxml2/include/libxml/xmlunicode.h",
+        "vendor/libxml2/include/libxml/xmlwriter.h",
+        "vendor/libxml2/include/libxml/xpath.h",
+        "vendor/libxml2/include/libxml/xpathInternals.h",
+        "vendor/libxml2/include/libxml/xpointer.h",
+        "vendor/libxml2/include/libxml/xmlversion.h.in"
+      ],
+      "source_files": 46
+    },
+    {
+      "component": "scientific_formats:netcdf",
+      "patterns": [
+        "vendor/netcdf/include/netcdf.h",
+        "vendor/netcdf/include/netcdf_mem.h",
+        "vendor/netcdf/include/netcdf_aux.h",
+        "vendor/netcdf/include/netcdf_filter.h",
+        "vendor/netcdf/include/netcdf_filter_build.h",
+        "vendor/netcdf/include/netcdf_vutils.h",
+        "vendor/netcdf/include/netcdf_par.h",
+        "vendor/netcdf/include/netcdf_dispatch.h.in",
+        "vendor/netcdf/include/netcdf_meta.h.in",
+        "vendor/netcdf/include/ncjson.h",
+        "vendor/netcdf/include/ncproplist.h"
+      ],
+      "source_files": 11
+    }
+  ],
+  "additional_generated_or_isolated_surfaces": [],
+  "problems": [],
+  "limitations": [
+    "The source extractor is a balanced-declarator census with selected preprocessing, not a full C compiler AST.",
+    "All functions means the declared callable API census; private implementation helpers, tests and examples are not public exports.",
+    "A declaration, static helper, macro, callback type or unavailable profile is not evidence of a linkable native function.",
+    "No LMX parser, type checker, interpreter, cross-platform build or native ABI is validated here."
+  ]
+}

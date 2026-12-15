@@ -1,0 +1,55 @@
+bind_inline_new_local	PW-INT-EVAL 5
+bind_place_autofill_absent	PW-INT-EVAL 5
+bind_place_autofill_kind_read	PW-INT-EVAL 5
+bind_place_autofill_private	PW-INT-EVAL 5
+bind_place_autofill_receiver_private	PW-INT-EVAL 5
+bind_place_code_autofill_kind	PW-INT-EVAL 5
+bind_place_code_autofill_private	PW-INT-EVAL 5
+bind_place_code_autofill_source_private	PW-INT-EVAL 5
+bind_place_const	PW-INT-EVAL 4
+bind_place_const_fallback	PW-INT-EVAL 4
+bind_place_owner_refusal	PW-INT-EVAL 3
+bind_place_owner_refusal_own	PW-INT-EVAL 3
+bind_place_required_absent	PW-INT-EVAL 3
+bind_place_required_inline	PW-INT-EVAL 5
+bind_place_required_uninit	PW-INT-EVAL 5
+checks_reference_path_int_takes_structure	PW-R11
+checks_reference_path_structure_takes_int	PW-R11
+codebody_own	PW-INT-EVAL 5
+declarg_a01_literal_matched	PW-INT-EVAL 4
+declarg_a02_a04_unread	PW-INT-EVAL 4
+declarg_a06_named_on_own_position	PW-INT-EVAL 4
+declarg_a07_named_off_position_then_unnamed	PW-INT-EVAL 5
+declarg_a07c_form_after_off_position	PW-INT-EVAL 5
+declarg_int_by_outer_name	PW-INT-EVAL 4
+declarg_no_position_left	PW-INT-EVAL 5
+declsel_b01b	PW-INT-EVAL 3
+declsel_b06	PW-INT-EVAL 5
+declsel_b07	PW-INT-EVAL 4
+declsel_b08	PW-INT-EVAL 4
+declsel_both_readings	PW-INT-EVAL 3
+declsel_fncall_self_measure	PW-INT-EVAL 4
+declsel_g01	PW-INT-EVAL 3
+declsel_g02	PW-INT-EVAL 3
+declsel_t02c	PW-INT-EVAL 4
+declsel_t02d	PW-INT-EVAL 4
+declsel_t13	PW-INT-EVAL 5
+declsel_t14	PW-INT-EVAL 3
+marks_code_dynamic_private	PW-INT-EVAL 3
+marks_data_dynamic_private	PW-INT-EVAL 3
+marks_ref_code_undeclared_read	PW-INT-EVAL 3
+path_write_double_field	PW-KIND; PW-L3-KIND
+private_path_write	PW-DESCENT
+received_assignment_snapshots	PW-CONTRACT2
+received_structure_values	PW-CONTRACT2
+sc_result_at_name_data	PW-INT-EVAL 5
+sc_result_bare_return	PW-INT-EVAL 5
+sc_result_end_without_return	PW-INT-EVAL 5
+sc_result_missing_contract	PW-INT-EVAL 5
+sc_result_return_at_code	PW-INT-EVAL 2
+sc_result_type_mismatch	PW-INT-EVAL 4
+select_computed_opened	PW-INT-EVAL 4
+select_nested_inner_ambiguous	PW-INT-EVAL 3
+select_receiver_sole_ref	PW-INT-EVAL 3
+select_required_none	PW-INT-EVAL 5
+uninit_reference_visibility	PW-REF-NUMBER checked

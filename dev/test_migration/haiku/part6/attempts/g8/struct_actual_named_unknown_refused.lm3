@@ -1,0 +1,33 @@
+# Entry Main. A named actual that names no input of the data admits no form: the structural call is refused with 5
+# before the value of the actual is read (step 21.7 K2). `Step\add(data := bump())`: the inputs of `Step` are `x`
+# alone, there is no input `data`, and a call cannot supply a replacement parent. `bump` counts its calls: BEFORE is
+# written, calls stays 0, AFTER is not.
+# Norm: the book #structural-call (the names of the members of the actuals denote inputs of the data; a call cannot
+# supply a replacement parent); #declaration-selection (an actual that binds no formal fails the pair).
+@: Observed (
+    int: before 0
+    int: calls 0
+    int: after 0
+)
+@: bump_case (
+    return: int
+    bump:
+        Observed\calls := Observed\calls + 1
+        return: 7
+    end: bump
+)
+@: Box (
+    int: q 1
+)
+@: Step (
+    int: x 5
+    add(Box\q := x)
+)
+@: main_case (
+    main:
+        Observed\before := 1
+        Step\add(data := bump_case\bump())
+        Observed\after := 2
+    end: main
+)
+main_case\main()

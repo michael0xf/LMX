@@ -1,0 +1,40 @@
+248c248
+< FAIL tests/parser/current/t236_c04_cast_bare.lmx: /home/mtk/bats517/item1/suite/247
+---
+> FAIL tests/parser/current/t236_c04_cast_bare.lmx: C:/Nyasha_Planet/LMX/build2/coder-probes/win-battery-logs/item1-suite/247
+260,261c260,261
+< FAIL tests/parser/current/t236_i03_sizeof_bare.lmx: /home/mtk/bats517/item1/suite/259
+< FAIL tests/parser/current/t236_i04_const_bare.lmx: /home/mtk/bats517/item1/suite/260
+---
+> FAIL tests/parser/current/t236_i03_sizeof_bare.lmx: C:/Nyasha_Planet/LMX/build2/coder-probes/win-battery-logs/item1-suite/259
+> FAIL tests/parser/current/t236_i04_const_bare.lmx: C:/Nyasha_Planet/LMX/build2/coder-probes/win-battery-logs/item1-suite/260
+287c287
+< FAIL tests/parser/current/prefix_type_pointer_lowering.lmx: /home/mtk/bats517/item1/suite/286
+---
+> FAIL tests/parser/current/prefix_type_pointer_lowering.lmx: C:/Nyasha_Planet/LMX/build2/coder-probes/win-battery-logs/item1-suite/286
+290c290
+< FAIL tests/parser/current/prefix_type_pointer_cast.lmx: /home/mtk/bats517/item1/suite/289
+---
+> FAIL tests/parser/current/prefix_type_pointer_cast.lmx: C:/Nyasha_Planet/LMX/build2/coder-probes/win-battery-logs/item1-suite/289
+295c295
+< FAIL tests/parser/current/prefix_type_literal_count_lowering.lmx: /home/mtk/bats517/item1/suite/294
+---
+> FAIL tests/parser/current/prefix_type_literal_count_lowering.lmx: C:/Nyasha_Planet/LMX/build2/coder-probes/win-battery-logs/item1-suite/294
+489c489
+< FAIL tests/parser/current/resume_escaped_crlf.lmx: /home/mtk/bats517/item1/suite/488
+---
+> PASS tests/parser/current/resume_escaped_crlf.lmx
+505,506c505,506
+< FAIL tests/parser/current/resume_escaped_crlf.lmx: /home/mtk/bats517/item1/suite/504
+< FAIL tests/parser/current/resume_escaped_crlf.lmx: /home/mtk/bats517/item1/suite/505
+---
+> PASS tests/parser/current/resume_escaped_crlf.lmx
+> PASS tests/parser/current/resume_escaped_crlf.lmx
+557c557
+< PARSER-SUITE 556 cases, 9 failed
+---
+> PARSER-SUITE 556 cases, 6 failed
+559c559
+< l2_eternal_driver: exit 9, expected 0
+---
+> l2_eternal_driver: exit 6, expected 0

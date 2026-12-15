@@ -1,0 +1,3 @@
+int:
+    measured := db\sql\sqlite3\value_bytes(inputSqlite3Value1)
+    atLeast16 := measured >= 16

@@ -1,0 +1,2 @@
+measured :uint64_t image\tiff\libtiff\TIFFTileSize64(tif)
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,5 @@
+ReadI32ToF16:
+    inputInt32T1 :int32_t
+    return: number\float\softfloat\float16_t
+    run:
+        return: number\float\softfloat\i32_to_f16(inputInt32T1)

@@ -1,0 +1,47 @@
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
+# Method submit is nonblocking. The physical blocking call belongs to native L2.
+BlockingClientMessage:
+    value :int
+    token :i64
+    ok :int
+    @: native selfAddress lifecycle events
+    phase :int 0
+    active :int 0
+    next :i64 0
+    current :i64 0
+    submit:
+        if: \phase != 0 || \active = 1
+            events\rejected(1)
+            return
+        if: \next = 9223372036854775807
+            events\rejected(2)
+            return
+        \next += 1
+        \current := \next
+        \active := 1
+        admitted :int native\submit(\current value selfAddress)
+        if: admitted != 1
+            \active := 0
+            events\rejected(3)
+    completed:
+        if: \active = 0 || token != \current
+            return
+        \active := 0
+        events\finished(token ok value)
+        if: \phase = 1
+            finishClose()
+    beginClose:
+        if: \phase != 0
+            return
+        \phase := 1
+        if: \active = 0
+            finishClose()
+    finishClose:
+        if: \phase != 1 || \active != 0
+            return
+        native\releaseIdle()
+        \phase := 2
+        events\closed()
+        lifecycle\requestOwnerClose()
+    query:
+        events\status(\phase \active)

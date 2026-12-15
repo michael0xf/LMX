@@ -1,0 +1,3 @@
+float:
+    observed := audio\dsp\liquid_dsp\fec_get_rate(_scheme)
+    difference := observed - reference

@@ -1,0 +1,5 @@
+value :int 7
+T :lmx type(value)
+same :T value
+numbers :[]int [1 2 3]
+numbersType :lmx type(numbers)

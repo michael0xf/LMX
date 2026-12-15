@@ -1,0 +1,4 @@
+coefficients :[]double [-1.0, 0.0, 1.0]
+roots :[2]double_complex
+count :uint 3
+status :int audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)

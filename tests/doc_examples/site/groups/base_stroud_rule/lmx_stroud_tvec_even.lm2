@@ -1,0 +1,2 @@
+address :@double math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+hasAddress :int (address != 0)

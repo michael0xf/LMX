@@ -1,0 +1,44 @@
+Observed:
+    int: seen 0
+    int: x 6
+    int: y 2
+    int: calls 0
+Tick:
+    return: int
+    value:
+        Observed\calls := Observed\calls + 1
+        Observed\x := 70
+        return: 5
+    end: value
+
+Case:
+    local:
+        int: a 6
+        a += 3
+        Observed\seen := a
+    through_pointer:
+        @int: p @Observed\x
+        \p += 3
+        Observed\seen := Observed\x
+    old_value:
+        Observed\x += Tick\value()
+        Observed\seen := Observed\x
+    result:
+        Observed\seen := 1 + (Observed\x += 3)
+    immediate:
+        Observed\seen := 1 + Observed\x += 3
+    right:
+        Observed\x += Observed\y *= 3
+        Observed\seen := Observed\x
+    skipped:
+        Observed\seen := 0 && (Observed\x += Tick\value())
+    unknown:
+        missing += Tick\value()
+    failed:
+        Observed\x /= 0
+    overflow:
+        Observed\x := 2147483647
+        Observed\x += 1
+    operation:
+        Observed\x += 3
+        Observed\seen := Observed\x

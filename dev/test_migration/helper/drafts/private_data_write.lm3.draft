@@ -1,0 +1,47 @@
+(
+    # The field marker must survive the ordinary GraphTool image. Its value is readable lexically and explicitly;
+    # no dynamic source takes it, and where a method sees it lexically no dynamic source replaces it (book #binding-decisions).
+    # Rule 20: the private wrapper is removed; the live part is the lexical read and the explicit Library\x path.
+    Library:
+        int: x 10
+        read:
+            return: x
+    Observed:
+        int: private_result 0
+        int: public_result 0
+        int: library_source 0
+        int: header_result 0
+)
+const:
+    CodePrivate:
+        return: int
+        CodePrivate:
+            @: shared node[0]
+            int: x 20
+            x := 21
+            return: x * 100 + shared\Library\read()
+const:
+    CodePublic:
+        return: int
+        CodePublic:
+            @: shared node[0]
+            int: x 20
+            x := 21
+            return: x * 100 + shared\Library\read()
+const:
+    DataPrivate:
+        int: x 20
+        return: int
+        DataPrivate:
+            @: shared node[0]
+            x := 21
+            return: x * 100 + shared\Library\read()
+const:
+    Main:
+        main:
+            @: shared node[0]
+            shared\Observed\private_result := CodePrivate\CodePrivate()
+            shared\Observed\public_result := CodePublic\CodePublic()
+            shared\Observed\library_source := shared\Library\x
+            shared\Observed\header_result := DataPrivate\DataPrivate()
+Main\main()

@@ -1,0 +1,29 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d69/uninit_reference_visibility.v69.lm3 
+Observed:
+    int: before_write 1001028
+    int: after_set 1001025
+    int: after_null 1001025
+    int: seen 7
+end: Observed
+build_case:
+    D:
+        @: p int 0
+    end: D
+    int: i 7
+    int: before_write 1001028
+    int: after_set 1001025
+    int: after_null 1001025
+    int: seen 7
+    build: (:= (build_case \ before_write) (typeof (D [] 0))) (:= (D \ p) (@ (build_case \ i))) (:= (build_case \ after_set) (typeof (D [] 0))) (:= (build_case \ seen) (\ (D \ p))) (:= (D \ p) 0) (:= (build_case \ after_null) (typeof (D [] 0)))
+end: build_case
+build_case\build()
+main_case:
+    main: (:= (Observed \ before_write) (build_case \ before_write)) (:= (Observed \ after_set) (build_case \ after_set)) (:= (Observed \ after_null) (build_case \ after_null)) (:= (Observed \ seen) (build_case \ seen))
+end: main_case
+main_case\main()
+int: before_write (Observed \ before_write)
+int: after_set (Observed \ after_set)
+int: after_null (Observed \ after_null)
+int: seen (Observed \ seen)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2937

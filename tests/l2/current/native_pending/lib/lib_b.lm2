@@ -1,0 +1,7 @@
+# S8.1 witness, library B (translated with `--library --construct lib_b_new`): another library, its own instance
+# state, started one higher than A's.
+count :int 41
+return: int
+lib_b_next:
+    \count := \count + 1
+    return: \count

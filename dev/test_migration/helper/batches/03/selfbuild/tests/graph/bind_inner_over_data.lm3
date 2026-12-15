@@ -1,0 +1,21 @@
+# Вложенное объявление имени формала создаёт своё место; формал x = 5 цел: внутри 9, после блока 5, seen 95.
+# Норма: книга, #shadowing-levels (владелец места и действующая видимость).
+@: Observed (int: seen 0)
+@: FArea (
+    int: x
+    return: int
+    f(
+        int: inner 0
+        if: 1
+            int: x 9
+            inner := x
+        return: inner * 10 + x
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f(5)
+    )
+)
+MainArea\main()

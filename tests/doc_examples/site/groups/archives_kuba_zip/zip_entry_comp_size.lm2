@@ -1,0 +1,2 @@
+measured :ulonglong archive\kuba_zip\zip_entry_comp_size(zip)
+atLeast16 :int (measured >= 16)

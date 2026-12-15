@@ -1,0 +1,7 @@
+ReadGlObjectPurgeableAPPLE:
+    objectType :image\gpu\sdl\GLenum
+    name :image\gpu\sdl\GLuint
+    option :image\gpu\sdl\GLenum
+    return: image\gpu\sdl\GLAPI_GLenum_APIENTRY
+    run:
+        return: image\gpu\sdl\glObjectPurgeableAPPLE(objectType name option)

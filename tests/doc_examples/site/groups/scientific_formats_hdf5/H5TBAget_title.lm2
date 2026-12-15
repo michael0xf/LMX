@@ -1,0 +1,2 @@
+status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBAget_title(loc_id table_title)
+failed :int (status < 0)

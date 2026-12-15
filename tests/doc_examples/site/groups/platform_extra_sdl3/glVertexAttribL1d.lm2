@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glVertexAttribL1d(index x)
+    calls += 1

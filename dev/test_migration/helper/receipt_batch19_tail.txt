@@ -1,0 +1,42 @@
+receipt chunk (хвост партии 19, 24 файла) - helper - declaration_site_* (5), declare_place_* (2),
+declared_model_interface, declarg_* (16 частично: a01-a06)
+
+CLASSES: A 13 / B 11.
+
+A (13):
+- declaration_site_auto: база жива (выход 0); перевод (run-2116) --exit 0 PASS: Observed result 2 (объявление
+  int: x 2 в CODE присваивает существующее место формала).
+- declaration_site_overlap: база 3 = черновик 3 (run-2132) — отказ двойного входа (формал + int: x 100) воспроизведён.
+- declaration_site_reference: база 3 = черновик 3 (run-2132) — формы @: p int сохранены (правило 48).
+- declare_place_body: база 8 = черновик 8 (run-2130) — colon-форма n: a + 1 на известном месте отказывает; calls 1.
+- declare_place_call: база 8 = черновик 8 (run-2133) — i: f() отказывает до вычисления хвоста; calls 0 (f не вызван).
+- declared_model_interface: база жива; перевод (run-2131) --exit 0 PASS: effects 0 (интерфейс без запуска Model/default).
+- declarg_a01_literal_matched: база 4 = черновик 4 (run-2153) — Р158 отказ, seen 0.
+- declarg_a02_a04_unread: база 4 = черновик 4 (run-2180) — producer не запущен, seen 0, calls 0.
+- declarg_a03_absent_name_alone: база 0 (не исполняется); перевод (run-2157) --exit 6 PASS: seen 6, calls 0 = .expected ТОЧНО.
+- declarg_a03c_absent_computed_alone: база 0; перевод (run-2157) --exit 6 PASS: seen 6, calls 0 = .expected.
+- declarg_a03_absent_name_then_positional: база 0; перевод (run-2178) --exit 0 PASS: seen 4, calls 0 = .expected.
+- declarg_a03c_absent_computed_untyped: база 0; перевод (run-2178) --exit 0 PASS: seen 6, calls 0 = .expected.
+- declarg_a05_outer_named_inner_name: база 0; перевод (run-2178) --exit 0 PASS: seen 4, calls 0 = .expected.
+
+B (11):
+- declaration_site_missing: база 3 -> черновик 5 (run-2124); именованный запуск call(args := Args; code := D\Code) —
+  правило 30/45. drafts/.
+- declaration_site_wrong_type: база 3 -> черновик 8 (run-2132); форма x(int: y 1) в обёртке данных. drafts/.
+- 9 declarg расширенных форм (a03c_then_positional, a03c_then_named, a03m_alone, a03m_then_positional, a03n,
+  a03r, a05c, a05m + a06 уже A): допуск объявления-аргумента в расширенных формах отказывает (4/2 против живых
+  баз с золотыми 4/6/2); переводы в drafts/.
+
+Значения по всем записям конечного графа (-50): calls/calls0/effects0/seen4/seen6 сверены с логами тех же файлов.
+Правила 47/48 применены (одна Observed, формалы @: it сохранены, кейс-структура point_fields).
+
+Инциденты качества: (1) column-shift 13 строк пойман и починен вставкой колонки batch; (2) байт-страж -48
+дважды перехватывал мусор. cards.tsv чист: дубликатов нет, байтов <32 нет.
+
+Остаток declarg: 14 файлов (a07_*, a08_*, a16_*, a17, fn_arguments_keep_contract, int_by_outer_name,
+no_position_left, outer_name_*, same_name_*) — следующая очередь.
+
+Хэши (по буквам, после последней записи):
+cards.tsv (после записи — в письме)
+receipt_batch19_tail.txt (после записи — в письме)
+questions.md f26dea49…, batch19 9d97325f….

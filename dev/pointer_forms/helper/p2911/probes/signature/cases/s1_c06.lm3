@@ -1,0 +1,14 @@
+# s1_c06 — consumer guard C06 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim, both lines): @: description (int -> int int)  +  f :: description
+# NOTE: the first line's three-argument @: spelling is the case file's recorded spelling of 2026-11-24;
+# the pointer-form revision of 1 Dec 2026 superseded it with @Type: name value. This stand keeps the
+# case fragment verbatim so the recorded spelling is what is observed.
+# Norm: an ordinary value declaration prepares the description; :: consumes the ready DATA description
+# through the common declaration-list mechanism without invoking or re-evaluating it (producer_evaluations 1).
+Case:
+    int: seen 0
+    run:
+        @: description (int -> int int)
+        f :: description
+        data\seen := 42

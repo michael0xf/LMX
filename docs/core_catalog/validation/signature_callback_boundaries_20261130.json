@@ -1,0 +1,290 @@
+{
+  "format": "lmx.signature-callback-boundaries.v1",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "typedef int (*F)(int x)",
+      "status": "PASS",
+      "expected": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int"
+      },
+      "observed": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int"
+      }
+    },
+    {
+      "name": "typedef void (*F)(void)",
+      "status": "PASS",
+      "expected": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [],
+        "result": "void"
+      },
+      "observed": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [],
+        "result": "void"
+      }
+    },
+    {
+      "name": "typedef void (*F)()",
+      "status": "PASS",
+      "expected": {
+        "status": "PARTIAL",
+        "prototype": "UNSPECIFIED",
+        "inputs": [],
+        "result": "void"
+      },
+      "observed": {
+        "status": "PARTIAL",
+        "prototype": "UNSPECIFIED",
+        "inputs": [],
+        "result": "void"
+      }
+    },
+    {
+      "name": "typedef int (*F)(const char *s, ...)",
+      "status": "PASS",
+      "expected": {
+        "status": "PARTIAL",
+        "prototype": "VARIADIC",
+        "inputs": [
+          "const char *",
+          "..."
+        ],
+        "result": "int"
+      },
+      "observed": {
+        "status": "PARTIAL",
+        "prototype": "VARIADIC",
+        "inputs": [
+          "const char *",
+          "..."
+        ],
+        "result": "int"
+      }
+    },
+    {
+      "name": "typedef int F(int x)",
+      "status": "PASS",
+      "expected": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int"
+      },
+      "observed": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int"
+      }
+    },
+    {
+      "name": "void (*)(void *)",
+      "status": "PASS",
+      "expected": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "void *"
+        ],
+        "result": "void"
+      },
+      "observed": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "void *"
+        ],
+        "result": "void"
+      }
+    },
+    {
+      "name": "extern int (*factory(int offset))(const void *a,const void *b)",
+      "status": "PASS",
+      "expected": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int ( * ) ( const void * a , const void * b )"
+      },
+      "observed": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int ( * ) ( const void * a , const void * b )"
+      }
+    },
+    {
+      "name": "void (*(*xDlSym)(sqlite3_vfs *,void *,const char *zSymbol))(void)",
+      "status": "PASS",
+      "expected": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "sqlite3_vfs *",
+          "void *",
+          "const char *"
+        ],
+        "result": "void ( * ) ( void )"
+      },
+      "observed": {
+        "status": "COMPLETE",
+        "prototype": "FIXED",
+        "inputs": [
+          "sqlite3_vfs *",
+          "void *",
+          "const char *"
+        ],
+        "result": "void ( * ) ( void )"
+      }
+    },
+    {
+      "name": "typedef int (**F)(int x)",
+      "status": "PASS",
+      "expected": {
+        "status": "PARTIAL",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int"
+      },
+      "observed": {
+        "status": "PARTIAL",
+        "prototype": "FIXED",
+        "inputs": [
+          "int"
+        ],
+        "result": "int"
+      }
+    },
+    {
+      "name": "typedef struct CRYPTO_ALIGN(16) State",
+      "status": "PASS",
+      "expected": {
+        "status": "NOT_CALLBACK",
+        "prototype": null,
+        "inputs": [],
+        "result": null
+      },
+      "observed": {
+        "status": "NOT_CALLBACK",
+        "prototype": null,
+        "inputs": [],
+        "result": null
+      }
+    },
+    {
+      "name": "sizeof(uint64_t) == 2 * sizeof(uint32_t)",
+      "status": "PASS",
+      "expected": {
+        "status": "NOT_CALLBACK",
+        "prototype": null,
+        "inputs": [],
+        "result": null
+      },
+      "observed": {
+        "status": "NOT_CALLBACK",
+        "prototype": null,
+        "inputs": [],
+        "result": null
+      }
+    },
+    {
+      "name": "json_get_alloc_funcs:malloc_fn",
+      "source_id": "capi_50943e125e697b05",
+      "status": "PASS",
+      "expected": {
+        "kind": "callback_pointer_cell",
+        "indirection": 1,
+        "factory": false
+      },
+      "observed": {
+        "kind": "callback_pointer_cell",
+        "indirection": 1,
+        "factory": false
+      }
+    },
+    {
+      "name": "json_get_alloc_funcs:free_fn",
+      "source_id": "capi_50943e125e697b05",
+      "status": "PASS",
+      "expected": {
+        "kind": "callback_pointer_cell",
+        "indirection": 1,
+        "factory": false
+      },
+      "observed": {
+        "kind": "callback_pointer_cell",
+        "indirection": 1,
+        "factory": false
+      }
+    },
+    {
+      "name": "json_set_alloc_funcs:malloc_fn",
+      "source_id": "capi_e4c39e7be7f1d60f",
+      "status": "PASS",
+      "expected": {
+        "kind": "direct_callback_value",
+        "indirection": 0,
+        "factory": true
+      },
+      "observed": {
+        "kind": "direct_callback_value",
+        "indirection": 0,
+        "factory": true
+      }
+    },
+    {
+      "name": "json_set_alloc_funcs:free_fn",
+      "source_id": "capi_e4c39e7be7f1d60f",
+      "status": "PASS",
+      "expected": {
+        "kind": "direct_callback_value",
+        "indirection": 0,
+        "factory": true
+      },
+      "observed": {
+        "kind": "direct_callback_value",
+        "indirection": 0,
+        "factory": true
+      }
+    }
+  ],
+  "count": 15,
+  "inputs": {
+    "tools/signature_callbacks.py": "8e1532540ecc20dfad1df5d5fd530ffb3738652d2491f64f0d7a99eb3cf54297",
+    "tools/build_c_catalog.py": "fa3fcb94e9f95aa26fc24cb4fb501cad63477329234e8f7120f48f54961380d1",
+    "tools/build_adapter_drafts.py": "882ec3d886b19269c172af4118ddf3d9625efc9768b6e21e78b68bfeb1bda078",
+    "tools/extract_inventory.py": "0f25a175069f77e4d4950d4477a999bc983645dcec327bf83eba3ca889cdbb69",
+    "types/c_abi_types.py": "39324988adad51d959a0e35b656bd2976c0c50ea0b6afa2797f5fa63076292dd",
+    "catalog/acoustic_jansson.lmx": "da130c8ca9d2e6b19858cbab1b74405e92d23cd05644f1f7096293991f05dcb8",
+    "tools/check_signature_callbacks.py": "683f268062fc7afbf4599114eb68a32723d340d7d97c6b3656b8da1f1dc95d41"
+  },
+  "parser": "NOT_RUN",
+  "translator": "NOT_RUN",
+  "runtime": "NOT_RUN",
+  "native_registration": "NOT_RUN"
+}

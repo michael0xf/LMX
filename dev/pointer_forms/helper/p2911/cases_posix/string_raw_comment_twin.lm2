@@ -1,0 +1,8 @@
+# string_raw_comment_twin: the twin of string_raw_comment without the raw comment block
+# The printed graphs of the pair must carry the same executable fields (seen, run).
+Case:
+    int: seen 0
+    run:
+        @char: s """k"""
+        if: s[0] != 107 || s[1] != 0
+            data\seen := 1

@@ -1,0 +1,45 @@
+Original:
+    int: x 3
+Holder:
+    @: first @Original
+    @: other @Original
+Live:
+    @: first 0
+    @: other 0
+Cycle:
+    int: marker 7
+    @: again 0
+Observed:
+    int: seen 0
+    int: calls 0
+Case:
+    aliases:
+        @: whole (merge(@Original @Holder))
+        whole\first\x := 8
+        Observed\seen := whole\other\x * 100 + whole\x * 10 + Original\x
+    reversed:
+        @: whole (merge(@Holder @Original))
+        whole\first\x := 8
+        Observed\seen := whole\other\x * 100 + whole\x * 10 + Original\x
+    assigned:
+        Live\first := @Original
+        Live\other := @Original
+        @: whole (merge(@Original @Live))
+        whole\first\x := 8
+        Observed\seen := whole\other\x * 100 + whole\x * 10 + Original\x
+        Live\first := 0
+        Live\other := 0
+    assigned_reversed:
+        Live\first := @Original
+        Live\other := @Original
+        @: whole (merge(@Live @Original))
+        whole\first\x := 8
+        Observed\seen := whole\other\x * 100 + whole\x * 10 + Original\x
+        Live\first := 0
+        Live\other := 0
+    cycle:
+        Cycle\again := @Cycle
+        @: whole (merge(@Cycle @Holder))
+        whole\again\marker := 8
+        Observed\seen := whole\again\again\marker * 100 + whole\marker * 10 + Cycle\marker
+        Cycle\again := 0

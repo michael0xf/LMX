@@ -1,0 +1,14 @@
+# L03_null: a null of the requirement
+# Form: @Model: p 0
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        @Model: p 0
+        if: p = nil
+            data\seen := 1
+        else:
+            if: p = 0
+                data\seen := 42

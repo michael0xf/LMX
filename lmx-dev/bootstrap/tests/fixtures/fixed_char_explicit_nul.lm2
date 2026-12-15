@@ -1,0 +1,8 @@
+include: "<string.h>"
+
+probe:
+    Seen:
+        count :size_t 0U
+    run:
+        text :[4]char [97 98 99 0]
+        Seen\count := c.strlen(text)

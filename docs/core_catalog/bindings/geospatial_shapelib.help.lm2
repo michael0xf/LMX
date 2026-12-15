@@ -1,0 +1,88 @@
+C99Help_geospatial_shapelib:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "geospatial:shapelib"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "geo.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/geospatial_shapelib.lmx"
+    methodGuide :[]char "help/geospatial_shapelib.md#method-capi_cf7b23ed3f7790a9"
+    Brief:
+        title :[]char "DBF table schema"
+        summary :[]char "Read and write shapefiles and their DBF attribute tables through explicit handles."
+        operation :[]char "Inspect a DBF fixture whose schema has exactly two fields."
+        nativeSymbol :[]char "DBFGetFieldCount"
+        cDeclaration :[]char "int SHPAPI_CALL DBFGetFieldCount ( const DBFHandle psDBF )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.6.3"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Схема таблицы DBF"
+            summary :[]char "Чтение и запись shapefile и их таблиц атрибутов DBF через явные дескрипторы."
+            operation :[]char "Проверка DBF-таблицы со схемой ровно из двух полей."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Keep the DBF handle open through the call and close it afterwards; this test does not alter the file."
+    ---
+    Fixture:
+        entry :[]char "capi_cf7b23ed3f7790a9"
+        adapter :[]char "geo\\DBFGetFieldCount"
+        call :[]char "geo\\DBFGetFieldCount"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "psDBF"
+            meaning :[]char "Live DBFHandle opened read-only on an isolated fixture with fields NAME (character) and VALUE (numeric), and no other fields."
+    ---
+    Examples:
+        usage:
+            const: psDBF :geo\shapelib\DBFHandle
+            return: int
+            run:
+                return: geo\DBFGetFieldCount(psDBF)
+    ---
+    Tests:
+        file :[]char "geospatial_shapelib.help.lm2"
+        entry :[]char "C99Help_geospatial_shapelib\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_geospatial_shapelib\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Inspect a DBF fixture whose schema has exactly two fields."
+        behavior:
+            const: psDBF :geo\shapelib\DBFHandle
+            return: int
+            check:
+                const: input00_00 :geo\shapelib\DBFHandle psDBF
+                actual00 :int C99Help_geospatial_shapelib\Examples\usage\run(input00_00)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/shapelib/dbfopen.c"
+            line :int 1299
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "DBFGetFieldCount returns the table nFields value."
+            sha256 :[]char "2a6563a6019570e76b834ff5067d74c2edbb06896b047bc8f43a83970e73a8f2"
+        upstream000:
+            url :[]char "https://github.com/OSGeo/shapelib"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/OSGeo/shapelib/tar.gz/d9052c867616295d1bdf1b8a413fedd03a8a9ee0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/shapelib/dbfopen.c"
+            line :int 1304
+            kind :[]char "c_source"
+            symbol :[]char "DBFGetFieldCount"
+            sha256 :[]char "2a6563a6019570e76b834ff5067d74c2edbb06896b047bc8f43a83970e73a8f2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1304"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1304"

@@ -1,0 +1,14 @@
+Configuration:
+    value :int 0
+    return: @
+    get:
+        return: @Configuration
+
+SharedConfiguration:
+    return: int
+    demo:
+        @: first := Configuration\get(), second := Configuration\get()
+        first\value := 11
+        seen_from_second :int second\value
+        second\value := 4
+        return: seen_from_second * 10 + first\value

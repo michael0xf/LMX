@@ -1,0 +1,10 @@
+Example:
+    []int: left right
+    limit :int
+    return: @
+    run:
+        throws: copy(@(compress\throws)) copy(@(fuse\throws)) SequenceSize
+        if: length(left) != length(right)
+            throw: SequenceSize()
+        scores :@ fuse(2 * left + right * right)
+        return: compress(scores, scores >= limit)

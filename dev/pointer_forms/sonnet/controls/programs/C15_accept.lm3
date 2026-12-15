@@ -1,0 +1,11 @@
+# C15_accept: the chain is declared
+# Form: @@@int: p3 @p2
+# Norm: TYPE_DECLARATION_FORMS section 2 (address initializers)
+Case:
+    int: seen 0
+    run:
+        int: value 7
+        @int: p1 @value
+        @@int: p2 @p1
+        @@@int: p3 @p2
+        data\seen := 42

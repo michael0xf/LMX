@@ -1,0 +1,2 @@
+const: address :@char crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+hasAddress :int (address != 0)

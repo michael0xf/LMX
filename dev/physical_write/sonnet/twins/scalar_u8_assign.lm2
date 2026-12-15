@@ -1,0 +1,8 @@
+# A bare assignment to a u8 local from another u8 local.
+fn: main () int (u8: d 3; u8: later 9)
+    d := later
+    return: 41
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

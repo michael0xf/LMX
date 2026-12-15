@@ -1,0 +1,3 @@
+int:
+    observed := text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
+    matches := observed = expected

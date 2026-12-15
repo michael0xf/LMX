@@ -1,0 +1,15 @@
+OrderLine:
+    int: price quantity discount
+    return: int
+    amount:
+        return: price * quantity - discount
+
+Order:
+    return: @
+    totals:
+        throws: copy(@(seq\mapMany\throws))
+        []int:
+            prices := [10 20 30]
+            quantities := [2 3]
+            discounts := [1 4 9]
+        return: seq\mapMany((prices; quantities; discounts), @(OrderLine\amount))

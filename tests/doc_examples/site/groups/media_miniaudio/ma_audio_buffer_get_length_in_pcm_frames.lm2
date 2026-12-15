@@ -1,0 +1,6 @@
+BufferFrames:
+    const: sound :@audio\miniaudio\ma_audio_buffer
+    frames :@audio\miniaudio\ma_uint64
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(sound frames)

@@ -1,0 +1,6 @@
+# parent probes
+runs	p01_bare_name_from_root.lm2	23	nf0
+runs	p02_parent_path_from_root.lm2	23	nf0
+runs	p03_caller_has_same_name.lm2	23	nf0
+runs	p04_constant_body.lm2	24	nf0
+runs	p05_explicit_path.lm2	23	nf0

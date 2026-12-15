@@ -1,0 +1,359 @@
+
+# sys\c\alias: a `type: Name Target` line per row of the table alias (name, target), in the order of the rows.
+fn: lm_compiler_registry_print_alias (c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: at)) int
+    int@@: nrow_cell (cast: (int@@) (@ c.l2_tb_nrow))
+    const: (char@: name 0)
+    const: (char@: target 0)
+    int: t 0
+    int: cn 0
+    int: ct 0
+    int: r 0
+    t := lm_compiler_registry_table(path, at, "alias")
+    if: t < 0
+        return: (cast: (int) (1))
+    cn := lm_compiler_registry_column(path, t, "name", 1)
+    ct := lm_compiler_registry_column(path, t, "target", 1)
+    if: cn < 0 || ct < 0
+        return: (cast: (int) (1))
+    while: r < nrow_cell[0][t]
+        name := lm_compiler_registry_cell(t, r, cn)
+        target := lm_compiler_registry_cell(t, r, ct)
+        if: name = 0 || target = 0
+            return: lm_compiler_registry_cell_refusal(t)
+        if: c.fputs("type: ", out) < 0 || lm_compiler_registry_word(out, name) != 0 || c.fputs(" ", out) < 0 || lm_compiler_registry_word(out, target) != 0 || c.fputs("\n", out) < 0
+            return: (cast: (int) (1))
+        r := r + 1
+    ---
+    if: nrow_cell[0][t] > 0 && c.fputs("\n", out) < 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (0))
+end: lm_compiler_registry_print_alias
+
+# The record of the root that is named by this word: a frame with that head, or 0.
+fn: lm_compiler_registry_record_of (const: (c.LmP0Node@: root); const: (char@: name)) const: c.LmP0Node@
+    c.LmP0Field@: f
+    c.LmP0Node@: item 0
+    if: root = 0 || root\as = 0 || root\kind != c.LM_P0_NODE_STRUCTURE
+        return: (cast: (const: c.LmP0Node@) (0))
+    f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (root\as\structure\first_field)))
+    while: f != 0
+        item := f\value
+        if: c.lm_compiler_frame_head(item, name) != 0
+            return: (cast: (const: c.LmP0Node@) (item))
+        f := c.lm_compiler_active_field_after(f)
+    ---
+    return: (cast: (const: c.LmP0Node@) (0))
+end: lm_compiler_registry_record_of
+
+# sys\c\fn: one `fnptr: Name (formals) result` line per record of the group fnptr, in the order of the source: the
+# formals are the record's lines as written, the result its return line.
+fn: lm_compiler_registry_print_fn (c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: root); const: (char@: buf); size_t: count) int
+    c.LmP0Field@: f
+    c.LmP0Field@: p
+    const: (c.LmP0Node@: group 0)
+    const: (c.LmP0Node@: rec 0)
+    const: (c.LmP0Node@: item 0)
+    c.LmP0Text@: head 0
+    int: found 0
+    int: first 0
+    int: status 0
+    group := lm_compiler_registry_record_of(root, "fnptr")
+    if: group = 0
+        return: (cast: (int) (c.lm_compiler_error(path, root, "the registry unit has no group fnptr: nothing is declared for the function-pointer types")))
+    f := c.lm_compiler_frame_first_active(group)
+    while: f != 0 && status = 0
+        rec := f\value
+        head := (cast: (c.LmP0Text@) c.lm_compiler_app_head(rec))
+        if: rec = 0 || rec\kind != c.LM_P0_NODE_FRAME || head = 0
+            status := (cast: (int) (c.lm_compiler_error(path, rec, "a record of the group fnptr names one function-pointer type")))
+        else:
+            if: c.fputs("fnptr: ", out) < 0 || c.lm_compiler_write_text(out, head) < 0 || c.fputs(" (", out) < 0
+                status := 1
+            first := 1
+            found := 0
+            p := c.lm_compiler_frame_first_active(rec)
+            while: p != 0 && status = 0
+                item := p\value
+                if: c.lm_compiler_frame_head(item, "return") != 0
+                    found := 1
+                else:
+                    if: first = 0 && c.fputs("; ", out) < 0
+                        status := 1
+                    first := 0
+                    if: status = 0 && lm_compiler_registry_put(out, path, item, buf, count, 0, "", "") != 0
+                        status := 1
+                ---
+                p := c.lm_compiler_active_field_after(p)
+            ---
+            if: status = 0 && found = 0
+                status := (cast: (int) (c.lm_compiler_error(path, rec, "a record of the group fnptr ends with a return line: the result of the type")))
+            if: status = 0 && c.fputs(") ", out) < 0
+                status := 1
+            p := c.lm_compiler_frame_first_active(rec)
+            while: p != 0 && status = 0
+                item := p\value
+                if: c.lm_compiler_frame_head(item, "return") != 0 && lm_compiler_registry_put(out, path, item, buf, count, 6, "", "\n") != 0
+                    status := 1
+                p := c.lm_compiler_active_field_after(p)
+            ---
+        ---
+        f := c.lm_compiler_active_field_after(f)
+    ---
+    if: status = 0 && c.fputs("\n", out) < 0
+        status := 1
+    return: (cast: (int) (status))
+end: lm_compiler_registry_print_fn
+
+# sys\c\layout: one `struct: Name` block per record of the group layout, in the order of the source; a field is
+# written as its line stands in the record.
+fn: lm_compiler_registry_print_layout (c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: root); const: (char@: buf); size_t: count) int
+    c.LmP0Field@: f
+    c.LmP0Field@: p
+    const: (c.LmP0Node@: group 0)
+    const: (c.LmP0Node@: rec 0)
+    const: (c.LmP0Node@: item 0)
+    c.LmP0Text@: head 0
+    int: status 0
+    group := lm_compiler_registry_record_of(root, "layout")
+    if: group = 0
+        return: (cast: (int) (c.lm_compiler_error(path, root, "the registry unit has no group layout: nothing is declared for the records")))
+    f := c.lm_compiler_frame_first_active(group)
+    while: f != 0 && status = 0
+        rec := f\value
+        head := (cast: (c.LmP0Text@) c.lm_compiler_app_head(rec))
+        if: rec = 0 || rec\kind != c.LM_P0_NODE_FRAME || head = 0
+            status := (cast: (int) (c.lm_compiler_error(path, rec, "a record of the group layout names one C record")))
+        else:
+            if: c.fputs("struct: ", out) < 0 || c.lm_compiler_write_text(out, head) < 0 || c.fputs("\n", out) < 0
+                status := 1
+            p := c.lm_compiler_frame_first_active(rec)
+            while: p != 0 && status = 0
+                item := p\value
+                status := lm_compiler_registry_put(out, path, item, buf, count, 0, "    ", "\n")
+                p := c.lm_compiler_active_field_after(p)
+            ---
+            if: status = 0 && (c.fputs("end: ", out) < 0 || c.lm_compiler_write_text(out, head) < 0 || c.fputs("\n\n", out) < 0)
+                status := 1
+        ---
+        f := c.lm_compiler_active_field_after(f)
+    ---
+    return: (cast: (int) (status))
+end: lm_compiler_registry_print_layout
+
+# Walk the root of a registry unit in the order of its records. What the walk does is chosen by mode:
+#   1: found receives 1 when the prelude receiver named `name` is called at the root, else 0;
+#   2: found receives 1 when an fn: line stands at the root, else 0;
+#   3: every fn: line is written into one block `prototype:` ... `end: prototype` -- the prototypes;
+#   4: the whole unit is written (lm_compiler_registry_record writes one record), a blank line after its prelude;
+#   5: found receives 1 when any prelude receiver is called at the root, else 0.
+# A refusal is said with its place; 1 is returned then.
+fn: lm_compiler_registry_root (int: mode; c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: root); const: (char@: buf); size_t: count; const: (char@: name); int@: found) int
+    c.LmP0Field@: f
+    c.LmP0Node@: item 0
+    int: any 0
+    int: prelude 0
+    int: status 0
+    if: root = 0 || root\as = 0 || root\kind != c.LM_P0_NODE_STRUCTURE
+        return: (cast: (int) (c.lm_compiler_error(path, root, "internal: a unit's root is not a record")))
+    found[0] := 0
+    f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (root\as\structure\first_field)))
+    while: f != 0 && status = 0
+        item := f\value
+        if: mode = 1 && lm_compiler_registry_receiver(item) != 0 && lm_compiler_registry_named(item, name) != 0
+            found[0] := 1
+        if: mode = 5 && lm_compiler_registry_receiver(item) != 0
+            found[0] := 1
+        if: mode = 2 && c.lm_compiler_frame_head(item, "fn") != 0
+            found[0] := 1
+        if: mode = 3 && c.lm_compiler_frame_head(item, "fn") != 0
+            if: any = 0 && c.fputs("prototype:\n", out) < 0
+                status := 1
+            any := 1
+            if: status = 0 && lm_compiler_registry_put(out, path, item, buf, count, 0, "    ", "\n") != 0
+                status := 1
+            ---
+        ---
+        if: mode = 4
+            if: prelude = 1 && c.lm_compiler_frame_head(item, "include") = 0 && c.lm_compiler_frame_head(item, "predef") = 0
+                if: c.fputs("\n", out) < 0
+                    status := 1
+                prelude := 0
+            ---
+            if: status = 0
+                status := lm_compiler_registry_record(out, path, item, root, buf, count)
+            if: status = 0 && (c.lm_compiler_frame_head(item, "include") != 0 || c.lm_compiler_frame_head(item, "predef") != 0)
+                prelude := 1
+            ---
+        ---
+        f := c.lm_compiler_active_field_after(f)
+    ---
+    if: mode = 3 && status = 0 && any = 0
+        status := (cast: (int) (c.lm_compiler_error(path, root, "the registry unit has no fn: line: nothing is declared for the prototypes")))
+    if: mode = 3 && status = 0 && c.fputs("end: prototype\n\n", out) < 0
+        status := 1
+    return: (cast: (int) (status))
+end: lm_compiler_registry_root
+
+# One record of the root of a registry unit, in the order of the source. A prelude line is written as its source
+# has it; an fn: line is checked here (sys\c\prototype writes it) and a group is left to its receiver; a receiver
+# call prints by its receiver. Anything else is refused by name: a registry unit takes no other record.
+fn: lm_compiler_registry_record (c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: item); const: (c.LmP0Node@: root); const: (char@: buf); size_t: count) int
+    c.LmP0Field@: f
+    int: found 0
+    size_t: off 0U
+    size_t: n 0U
+    const: (c.LmP0Node@: part 0)
+    const: (c.LmP0Text@: atom 0)
+    c.LmP0Text@: head 0
+    if: c.lm_compiler_frame_head(item, "include") != 0
+        if: c.lm_compiler_count_active(c.lm_compiler_app_actuals(item)) = 0
+            return: (cast: (int) (c.lm_compiler_error(path, item, "an include line names quoted headers")))
+        if: c.fputs("include:", out) < 0
+            return: (cast: (int) (1))
+        f := c.lm_compiler_frame_first_active(item)
+        while: f != 0
+            part := f\value
+            atom := lm_compiler_registry_atom(part)
+            if: atom = 0 || c.lm_compiler_quoted(atom) = 0
+                return: (cast: (int) (c.lm_compiler_error(path, part, "an include line names quoted headers")))
+            if: c.fputs(" ", out) < 0 || c.lm_compiler_write_text(out, atom) != 0
+                return: (cast: (int) (1))
+            f := c.lm_compiler_active_field_after(f)
+        ---
+        return: (cast: (int) (c.fputs("\n", out) < 0))
+    ---
+    if: c.lm_compiler_frame_head(item, "predef") != 0
+        if: c.lm_compiler_count_active(c.lm_compiler_app_actuals(item)) != 1
+            return: (cast: (int) (c.lm_compiler_error(path, item, "a predef line names one header")))
+        f := c.lm_compiler_frame_first_active(item)
+        if: f = 0
+            return: (cast: (int) (c.lm_compiler_error(path, item, "a predef line names one header")))
+        part := f\value
+        atom := lm_compiler_registry_atom(part)
+        if: atom = 0 || c.lm_compiler_quoted(atom) = 0
+            return: (cast: (int) (c.lm_compiler_error(path, item, "a predef line names one header")))
+        if: c.fputs("predef: ", out) < 0 || c.lm_compiler_write_text(out, atom) != 0 || c.fputs("\n", out) < 0
+            return: (cast: (int) (1))
+        return: (cast: (int) (0))
+    ---
+    if: c.lm_compiler_frame_head(item, "define") != 0
+        return: (cast: (int) (c.lm_compiler_error(path, item, "a registry unit holds its defines in the table define.value: it takes no define: line")))
+    ---
+    if: c.lm_compiler_frame_head(item, "fn") != 0
+        if: c.lm_compiler_fn_body_source(item) != 0
+            return: (cast: (int) (c.lm_compiler_error(path, item, "a registry unit declares a function with a body: a header holds no body")))
+        return: lm_compiler_registry_span(path, item, buf, count, @ off, @ n)
+    ---
+    if: c.lm_compiler_frame_head(item, "layout") != 0 || c.lm_compiler_frame_head(item, "fnptr") != 0
+        return: (cast: (int) (0))
+    ---
+    if: lm_compiler_registry_path(item) != 0
+        if: lm_compiler_registry_receiver(item) = 0
+            return: (cast: (int) (c.lm_compiler_error(path, item, "a prelude receiver call takes no argument")))
+        if: lm_compiler_registry_named(item, "define") != 0
+            return: lm_compiler_registry_print_define(out, path, item)
+        if: lm_compiler_registry_named(item, "fn") != 0
+            return: lm_compiler_registry_print_fn(out, path, root, buf, count)
+        if: lm_compiler_registry_named(item, "prototype") != 0
+            return: lm_compiler_registry_root(3, out, path, root, buf, count, "", @ found)
+        if: lm_compiler_registry_named(item, "alias") != 0
+            return: lm_compiler_registry_print_alias(out, path, item)
+        if: lm_compiler_registry_named(item, "layout") != 0
+            return: lm_compiler_registry_print_layout(out, path, root, buf, count)
+        head := (cast: (c.LmP0Text@) c.lm_compiler_app_head(item))
+        return: (cast: (int) (c.lm_compiler_error_name(path, item, "unknown prelude receiver ", (cast: (const: char@) (head\data)), (cast: (size_t) (head\length)), ": the receivers are define, layout, fn, prototype and alias")))
+    ---
+    head := (cast: (c.LmP0Text@) c.lm_compiler_app_head(item))
+    if: head = 0 || head\data = 0
+        return: (cast: (int) (c.lm_compiler_error(path, item, "a registry unit takes predef:, include:, table:, fn: lines without a body, the groups fnptr and layout, and prelude receiver calls: no other record")))
+    return: (cast: (int) (c.lm_compiler_error_name(path, item, "a registry unit takes predef:, include:, table:, fn: lines without a body, the groups fnptr and layout, and prelude receiver calls: it takes no `", (cast: (const: char@) (head\data)), (cast: (size_t) (head\length)), "` record")))
+end: lm_compiler_registry_record
+
+# What the registry unit declares must be asked for: when it holds the part named by `what` and never calls the
+# receiver of that name, the refusal is said at the root. 0 when the two agree, or when the part is absent.
+fn: lm_compiler_registry_asked (const: (char@: path); const: (c.LmP0Node@: root); int: present; const: (char@: what)) int
+    int: called 0
+    if: present = 0
+        return: (cast: (int) (0))
+    if: lm_compiler_registry_root(1, 0, path, root, "", 0U, what, @ called) != 0
+        return: (cast: (int) (1))
+    if: called = 0
+        return: (cast: (int) (c.lm_compiler_error_name(path, root, "the registry unit declares `", what, c.strlen(what), "` and never calls its receiver")))
+    return: (cast: (int) (0))
+end: lm_compiler_registry_asked
+
+# The header twin of a registry unit: the mark, then each record of the root in the order of the source. The bytes
+# of the source are read once, for the lines are written as they stand in it. What the unit declares and does not
+# ask for is refused: nothing of it would reach the header.
+fn: lm_compiler_registry_write (c.FILE@: out; const: (char@: path); const: (c.LmP0Node@: root)) int
+    char@: buf 0
+    size_t: count 0U
+    int: found 0
+    int: status 0
+    buf := lm_compiler_registry_read(path, @ count)
+    if: buf = 0
+        return: (cast: (int) (c.lm_compiler_error(path, 0, "the source of the registry unit cannot be read")))
+    if: c.fputs("# Generated by l2trans from ", out) < 0 || c.fputs(c.lm_compiler_path_file(path), out) < 0 || c.fputs(", a registry unit (L2 section 20): edit that source, not this file.\n", out) < 0
+        status := 1
+    if: status = 0
+        status := lm_compiler_registry_root(4, out, path, root, buf, count, "", @ found)
+    if: status = 0
+        status := lm_compiler_registry_asked(path, root, (cast: (int) (c.lm_compiler_table_find("define.value") >= 0)), "define")
+    if: status = 0
+        status := lm_compiler_registry_asked(path, root, (cast: (int) (c.lm_compiler_table_find("alias") >= 0)), "alias")
+    if: status = 0
+        status := lm_compiler_registry_asked(path, root, (cast: (int) (lm_compiler_registry_record_of(root, "fnptr") != 0)), "fn")
+    if: status = 0
+        status := lm_compiler_registry_asked(path, root, (cast: (int) (lm_compiler_registry_record_of(root, "layout") != 0)), "layout")
+    if: status = 0
+        found := 0
+        if: lm_compiler_registry_root(2, 0, path, root, "", 0U, "", @ found) = 0
+            status := lm_compiler_registry_asked(path, root, found, "prototype")
+        ---
+    ---
+    c.lm_compiler_xfree((cast: (@) buf))
+    return: (cast: (int) (status))
+end: lm_compiler_registry_write
+
+# The translation of a registry unit: its header twin through the publication transaction of every output
+# (lm_compiler_pub_prepare, lm_compiler_pub_commit); on a refusal nothing is published. The output named on the
+# command line is not written: a registry unit has no body.
+fn: lm_compiler_emit_registry_unit (const: (char@: in_path); const: (char@: header_path); const: (c.LmP0Node@: root)) int
+    c.FILE@@: out_cell (cast: (c.FILE@@) (@ c.l2_out))
+    int@: diag_n_cell (cast: (int@) (@ c.l2_diag_n))
+    char@@: pub_tmp_cell (cast: (char@@) (@ c.l2_pub_tmp))
+    const: (char@@: src_cell (cast: (const: char@@) (@ c.l2_src)))
+    const: (char@@: q_path_cell (cast: (const: char@@) (@ c.l2_q_path)))
+    const: (c.LmP0Node@@: q_at_cell (cast: (const: c.LmP0Node@@) (@ c.l2_q_at)))
+    int@: provider_n_cell (cast: (int@) (@ c.l2_provider_n))
+    int: status 0
+    int: before_diag diag_n_cell[0]
+    src_cell[0] := in_path
+    q_path_cell[0] := in_path
+    q_at_cell[0] := root
+    if: provider_n_cell[0] != 0
+        return: (cast: (int) (c.lm_compiler_error(in_path, root, "a registry unit links no construction: it takes no --provider")))
+    status := c.lm_compiler_pub_prepare(header_path)
+    if: status = 0
+        out_cell[0] := c.fopen(pub_tmp_cell[0], "wb")
+        if: out_cell[0] = 0
+            status := 1
+        else:
+            status := lm_compiler_registry_write(out_cell[0], in_path, root)
+            if: c.fclose(out_cell[0]) != 0
+                status := 1
+            out_cell[0] := 0
+        ---
+    ---
+    if: status = 0
+        status := c.lm_compiler_translation_failed(in_path, root)
+    if: status = 0
+        status := lm_compiler_pub_commit(header_path)
+    if: status != 0
+        if: pub_tmp_cell[0] != 0
+            c.remove(pub_tmp_cell[0])
+        ---
+        return: (cast: (int) (c.lm_compiler_said_or(in_path, root, before_diag, "the registry unit's header was not written")))
+    return: (cast: (int) (0))
+end: lm_compiler_emit_registry_unit
+

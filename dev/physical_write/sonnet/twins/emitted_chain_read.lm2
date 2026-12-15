@@ -1,0 +1,14 @@
+# The emitted_store program without the write, reading v inside Inner.
+(
+    @: D (
+        Inner(int: v 1)
+    )
+)
+fn: main () int
+    @: shared node[0]
+    @: p int shared[0][0][0]
+    return: 40 + \p
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

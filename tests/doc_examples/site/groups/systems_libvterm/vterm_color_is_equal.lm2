@@ -1,0 +1,3 @@
+int: matches := 0, flag := ui\terminal\libvterm\vterm_color_is_equal(a b)
+if: flag
+    matches += 1

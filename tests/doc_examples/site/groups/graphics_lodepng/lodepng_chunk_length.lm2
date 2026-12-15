@@ -1,0 +1,2 @@
+measured :uint image\lodepng\lodepng_chunk_length(chunk)
+atLeast16 :int (measured >= 16)

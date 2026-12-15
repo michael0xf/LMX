@@ -1,0 +1,543 @@
+{
+  "scope": "Brackets, generated indentation, obsolete forms, source equality, allowed client imports; not full parsing/name/type/runtime proof.",
+  "lmx_runtime_executed": false,
+  "rows": [
+    {
+      "id": "P01",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "List::Util"
+      ],
+      "lmx_sha256": "c388a5f9c7e5f041dc2a60d5e437d836ab674641232e2b36b134bb9031b626f9",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P01.lm3",
+          "sha256": "bd060953cdb83706c2cbdee4560f7f22395fd2137b5a82fb7c4bb6cbc38bba7b"
+        },
+        "functional": {
+          "source": "source/lmx/P01.lm3",
+          "sha256": "c388a5f9c7e5f041dc2a60d5e437d836ab674641232e2b36b134bb9031b626f9"
+        }
+      },
+      "foreign_sha256": "366f07a530adb5d065e749b19db2e4b1a8f215db02e7d2902a6d850580d31784"
+    },
+    {
+      "id": "P02",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "List::Util"
+      ],
+      "lmx_sha256": "5ea3747c75bbcb5fe56119a3842c3e9ba45cf547051a043fd82e4ff25918b66b",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P02.lm3",
+          "sha256": "b012c2e3149dd69e074f549e6df07bb353d913cc32cb7cdc0af61edcd1996b0b"
+        },
+        "functional": {
+          "source": "source/lmx/P02.lm3",
+          "sha256": "5ea3747c75bbcb5fe56119a3842c3e9ba45cf547051a043fd82e4ff25918b66b"
+        }
+      },
+      "foreign_sha256": "0ca0dd438f6c00ec2be233387d38e876e1e47a51a0369f2320fb85359777c2f8"
+    },
+    {
+      "id": "P03",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "List::Util"
+      ],
+      "lmx_sha256": "fe4bbf6707a2cd8e2c9853738c92f884e373a0f84c854587b6237baa33b3c327",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P03.lm3",
+          "sha256": "4a2ab87874d6859611f642ddcf766bbd5007f7c261e77f4402a59971adb0dfcb"
+        },
+        "functional": {
+          "source": "source/lmx/P03.lm3",
+          "sha256": "fe4bbf6707a2cd8e2c9853738c92f884e373a0f84c854587b6237baa33b3c327"
+        }
+      },
+      "foreign_sha256": "6d8d59e69dffe4d52adb520c64a03c85394d020b5bd07b71e002ce2ec126d91a"
+    },
+    {
+      "id": "P04",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "List::Util"
+      ],
+      "lmx_sha256": "42ddb9db0894107ec155593883c7cd7732e00b8de950598a97599e4b7427c551",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P04.lm3",
+          "sha256": "236bf7b5ad567cdacfd4a9b74ec0a454aff40d4011c1897c325d63f8e4e7cbce"
+        },
+        "functional": {
+          "source": "source/lmx/P04.lm3",
+          "sha256": "42ddb9db0894107ec155593883c7cd7732e00b8de950598a97599e4b7427c551"
+        }
+      },
+      "foreign_sha256": "2af3849473f09cff04a040820679d4aadd938c505e18190d2f3a5443c7ae5d57"
+    },
+    {
+      "id": "P05",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "List::Util"
+      ],
+      "lmx_sha256": "3bb71f536eddf6849d9ac8baf4ea3e4318bfcf07ed346c62d114ed3613668f07",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P05.lm3",
+          "sha256": "08df77859ff2c0f1371427f1fc63b06f09e90b222282351e9a856b8e2b030306"
+        },
+        "functional": {
+          "source": "source/lmx/P05.lm3",
+          "sha256": "3bb71f536eddf6849d9ac8baf4ea3e4318bfcf07ed346c62d114ed3613668f07"
+        }
+      },
+      "foreign_sha256": "39c2262bca44f59c226c9c533ee48416fc57cb915e41b07d56e58c4f29c0e48f"
+    },
+    {
+      "id": "P06",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "e66f2f70c8c3e573ec87bac482657e133f5aa03adf4640d03ead27c35205a1e7",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P06.lm3",
+          "sha256": "5269d9992aa91688d9f0ad7b28dfff47db6b09aa8d415292f3303013066b3dea"
+        },
+        "functional": {
+          "source": "source/lmx/P06.lm3",
+          "sha256": "e66f2f70c8c3e573ec87bac482657e133f5aa03adf4640d03ead27c35205a1e7"
+        }
+      },
+      "foreign_sha256": "1fa6e670b304174d425aeb13a779f7a5b734cfcb1d3963c807478316cb96480d"
+    },
+    {
+      "id": "P07",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "a2178005586a5b349078b528c417c029da7d7c8faafe09fe44fae6fc38b1dfde",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P07.lm3",
+          "sha256": "dd809f4962dfff9282fda5a985d76da52aad0925be5c73f2b1e5e6bc73bbd771"
+        },
+        "functional": {
+          "source": "source/lmx/P07.lm3",
+          "sha256": "a2178005586a5b349078b528c417c029da7d7c8faafe09fe44fae6fc38b1dfde"
+        }
+      },
+      "foreign_sha256": "c6ffd0cdf4c36796b9207dcf353e8a6b5da541a54d1497dfd14ec953428b4a8f"
+    },
+    {
+      "id": "P08",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "sort",
+        "List::Util"
+      ],
+      "lmx_sha256": "5a38ceeb4cd02d4b1fcc26125dae1981247c33d106fb57b13242d2ec7bfa5481",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P08.lm3",
+          "sha256": "53c22792f26cca1dce356561cca9090630e3bf12d41748f68e5dfc8ceb255d8d"
+        },
+        "functional": {
+          "source": "source/lmx/P08.lm3",
+          "sha256": "5a38ceeb4cd02d4b1fcc26125dae1981247c33d106fb57b13242d2ec7bfa5481"
+        }
+      },
+      "foreign_sha256": "2f81d268148120540b3691af05f1a519ac91e4814c68c68bd0af90342614c9cd"
+    },
+    {
+      "id": "P09",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "List::Util"
+      ],
+      "lmx_sha256": "f248733c10d78be06c5ccdbac1813c1ee1223ce592f0dd7c61521188498d1f9d",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P09.lm3",
+          "sha256": "7622741b661a93f662816fbbb6321ee595e2ea91298a096bfafb16d76a81beb5"
+        },
+        "functional": {
+          "source": "source/lmx/P09.lm3",
+          "sha256": "f248733c10d78be06c5ccdbac1813c1ee1223ce592f0dd7c61521188498d1f9d"
+        }
+      },
+      "foreign_sha256": "90bd1b16bea3204264ee03413b8118274c3678e81c3d10202a66309c5fd09bfb"
+    },
+    {
+      "id": "P10",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "e873ffe3096fd46de97399265bf8aa89707236560951c115ad68695e87ccafaf",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P10.lm3",
+          "sha256": "1e26fcdf4aff24a5a545e3575deac0b3a29094d82fa53f271c615bd061fae116"
+        },
+        "functional": {
+          "source": "source/lmx/P10.lm3",
+          "sha256": "e873ffe3096fd46de97399265bf8aa89707236560951c115ad68695e87ccafaf"
+        }
+      },
+      "foreign_sha256": "5e67a3caed63d743f6adf4a49bc736f5dfc782c6cd78487d07bd0ba02476502d"
+    },
+    {
+      "id": "P11",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "fff253bd7f783f298764730da3a41bfe4be0e670cb136755302a1b19b09185e6",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P11.lm3",
+          "sha256": "56a56ae3c73f4f29facf8d1a380757fe6bc81edfa935b2ed4ec9458a6dca7f84"
+        },
+        "functional": {
+          "source": "source/lmx/P11.lm3",
+          "sha256": "fff253bd7f783f298764730da3a41bfe4be0e670cb136755302a1b19b09185e6"
+        }
+      },
+      "foreign_sha256": "2d91e3deffdc84e88f886667664693454d0415121be0f477f5be76f5a0913785"
+    },
+    {
+      "id": "P12",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "e90662fd69df6ce237788fef46dd6b2dffe335ab02712266dec94f7dc84c5118",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/P12.lm3",
+          "sha256": "e90662fd69df6ce237788fef46dd6b2dffe335ab02712266dec94f7dc84c5118"
+        },
+        "functional": {
+          "source": "source/lmx/P12.lm3",
+          "sha256": "e90662fd69df6ce237788fef46dd6b2dffe335ab02712266dec94f7dc84c5118"
+        }
+      },
+      "foreign_sha256": "be310564a4c2cc03ce43bfa18fdbd47b6487b9931bbc8766f5724cbf0f790393"
+    },
+    {
+      "id": "P13",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "7b942bd4555e44dca8d54204ea5082b2f37f8f57bf1856a3d292921de9edab41",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P13.lm3",
+          "sha256": "0c7b448974f86ae4e5477c1cec2a738436ad6a5100ebeaaf0fe07efe0edf6dca"
+        },
+        "functional": {
+          "source": "source/lmx/P13.lm3",
+          "sha256": "7b942bd4555e44dca8d54204ea5082b2f37f8f57bf1856a3d292921de9edab41"
+        }
+      },
+      "foreign_sha256": "4e07d0dd8b966ea6dcb2040cf3b1186512f7931644ae4b0d1cded6724d6d8efd"
+    },
+    {
+      "id": "P14",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "0c6cb91aa68e495f2fa1485e97bc006639ecfaf46e2c0fde1e16ad4aeed9b9a7",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P14.lm3",
+          "sha256": "2387b65043c5afb15288caa0b47c19dd9ba456d05450b19bfb90ddd976c664d3"
+        },
+        "functional": {
+          "source": "source/lmx/P14.lm3",
+          "sha256": "0c6cb91aa68e495f2fa1485e97bc006639ecfaf46e2c0fde1e16ad4aeed9b9a7"
+        }
+      },
+      "foreign_sha256": "84ed2eb592d2d3d293765fecc941d77120f5bade95c092dcb721446599323431"
+    },
+    {
+      "id": "P15",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "433c36b17b489ac5258b76e1c06f35db069eba6ec98b1212155e9d17f04817cd",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P15.lm3",
+          "sha256": "447a7b28a2f83935d9a752889a8af89f1a9171b68d4705b9f23abbd82b9c575d"
+        },
+        "functional": {
+          "source": "source/lmx/P15.lm3",
+          "sha256": "433c36b17b489ac5258b76e1c06f35db069eba6ec98b1212155e9d17f04817cd"
+        }
+      },
+      "foreign_sha256": "550334f13fc9d2c08940f8cf562d6d1407169094f07db71d4672aae954d980e5"
+    },
+    {
+      "id": "P16",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "2f50ac018d042e9d8581c671b2464556322fe2045f446b0c7af43f1a1b242b7c",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P16.lm3",
+          "sha256": "56629bf7cd6e71f460e42b013e2c8e2259a93a39d8eec87b6f904ed0f25665b4"
+        },
+        "functional": {
+          "source": "source/lmx/P16.lm3",
+          "sha256": "2f50ac018d042e9d8581c671b2464556322fe2045f446b0c7af43f1a1b242b7c"
+        }
+      },
+      "foreign_sha256": "508635f6b4d535adba757a1fc541c00d40d5a9900d2bda8fd8876a2725a1aca0"
+    },
+    {
+      "id": "P17",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "f595c9811272f3bd7c4bd8a1f3106bf80b52bd221e09610f8aebe6b30f006973",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P17.lm3",
+          "sha256": "8fbbf0231ee26345051727c814c6918b699851eecfe4446eaaee535e7db9b6b2"
+        },
+        "functional": {
+          "source": "source/lmx/P17.lm3",
+          "sha256": "f595c9811272f3bd7c4bd8a1f3106bf80b52bd221e09610f8aebe6b30f006973"
+        }
+      },
+      "foreign_sha256": "1a007c7d7ec39a7df94e1e1ffc684cbc5e4285a2ffdfb45a4549db062b14404f"
+    },
+    {
+      "id": "P18",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "6fab97308ccc63cec1ea675731d4b4174d3d46adb0d544989682f363497a0578",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P18.lm3",
+          "sha256": "bf24f7bbca3b01cc44a1bb33573bfafff8307562a7e6bdb9690537cc78834f42"
+        },
+        "functional": {
+          "source": "source/lmx/P18.lm3",
+          "sha256": "6fab97308ccc63cec1ea675731d4b4174d3d46adb0d544989682f363497a0578"
+        }
+      },
+      "foreign_sha256": "ad89d24ba5895f739592a365e39a771240ba1de54a25b2e7e9a4d7db04dfacaa"
+    },
+    {
+      "id": "P19",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "984ee860381512bd4695770d2e1dd269f9ce03bd1c29d5eca1e925140f139c8d",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P19.lm3",
+          "sha256": "6eb159b65bf8783a1dbb372281cf3210d30780df3cd808c008c9fafb9f8a9562"
+        },
+        "functional": {
+          "source": "source/lmx/P19.lm3",
+          "sha256": "984ee860381512bd4695770d2e1dd269f9ce03bd1c29d5eca1e925140f139c8d"
+        }
+      },
+      "foreign_sha256": "e6e9b2ee72f501ff7a1694c04e0af5860a198ecbebff4c3c8a30f7e0d6fb3769"
+    },
+    {
+      "id": "P20",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "005049838cc38e6e4576cd30e6eeb797a8678a29fc3a26ee4b006a14700447b1",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P20.lm3",
+          "sha256": "bd0c368237247c109be89c83f8dc292b7777e92cbe631e37e008d2f63253cfe0"
+        },
+        "functional": {
+          "source": "source/lmx/P20.lm3",
+          "sha256": "005049838cc38e6e4576cd30e6eeb797a8678a29fc3a26ee4b006a14700447b1"
+        }
+      },
+      "foreign_sha256": "d68ca70c4c35d2598afc36e61130bb8628afb453448b626793c9c17dc969c65c"
+    },
+    {
+      "id": "P21",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "6e5ea9b9e033455dbab5d09ef4a4a1f047128b5d9eee19ee997b349036930742",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P21.lm3",
+          "sha256": "0b70bb89213129377f7c74a6e1902e4718a0a2595ad8c3f8095f1814f8a73f71"
+        },
+        "functional": {
+          "source": "source/lmx/P21.lm3",
+          "sha256": "6e5ea9b9e033455dbab5d09ef4a4a1f047128b5d9eee19ee997b349036930742"
+        }
+      },
+      "foreign_sha256": "244cb36008ca397aa314ddcb2667c3841bb8bd9ac920964b2d526e4a9376ec67"
+    },
+    {
+      "id": "P22",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "60132a0c386ecd33497ee653cf55d00822ef2c32d8a49df1a0b4569fb86b61c7",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P22.lm3",
+          "sha256": "00103327035608a1172a91899b1873da976140877c11f8428780aabf94251374"
+        },
+        "functional": {
+          "source": "source/lmx/P22.lm3",
+          "sha256": "60132a0c386ecd33497ee653cf55d00822ef2c32d8a49df1a0b4569fb86b61c7"
+        }
+      },
+      "foreign_sha256": "e0f3ddccb13f2aa222a10c31b33123f54868b667cd4dd5e6c1a94c8fcca24abd"
+    },
+    {
+      "id": "P23",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings"
+      ],
+      "lmx_sha256": "04ba8ef24c10c49095627266d856e5b6ce849079fec69ae6cc4b6bc7420412fd",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P23.lm3",
+          "sha256": "90d0159f6652bb6023adc22a775491307f2329c2f964ef395e57283c921f3e2e"
+        },
+        "functional": {
+          "source": "source/lmx/P23.lm3",
+          "sha256": "04ba8ef24c10c49095627266d856e5b6ce849079fec69ae6cc4b6bc7420412fd"
+        }
+      },
+      "foreign_sha256": "9a17f9dfe37306f5f856b84cae03382bb37a8dcf6b5df3f00be4338c33c91c0b"
+    },
+    {
+      "id": "P24",
+      "lmx_status": "NOT_RUN",
+      "limited_source_status": "PASS",
+      "errors": [],
+      "perl_imports": [
+        "strict",
+        "warnings",
+        "feature"
+      ],
+      "lmx_sha256": "fca041e41dbbbb31056921245c801529fb2782f0cb54685bf15e8eb9bfd9f653",
+      "lmx_variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/P24.lm3",
+          "sha256": "ff88991977272981e8ee4cb70c0d1fda4ac5feee88949e83f2878dc1e58a0fdb"
+        },
+        "functional": {
+          "source": "source/lmx/P24.lm3",
+          "sha256": "fca041e41dbbbb31056921245c801529fb2782f0cb54685bf15e8eb9bfd9f653"
+        }
+      },
+      "foreign_sha256": "15c07abce9af1e0a0d3137b3c5109405e2b1f5ff2f5e43b6ea34c6fd9e271327"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+entries 47, reached 113, predef edges in base 6475
+dev/l2src_sandbox/tests: 1
+l2src (не tests): 54
+tests/l2: 46
+прочее: 12
+reached but without a repository file: 0

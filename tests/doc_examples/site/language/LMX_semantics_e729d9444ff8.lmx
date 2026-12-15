@@ -1,0 +1,8 @@
+S :@ (
+    field :int 10
+    7
+    field :int 20
+    7
+)
+i :size_t 1
+selected :int S\(i)field

@@ -1,0 +1,28 @@
+[coder] Refuse the shortened depth form of the dot in the common P0
+
+The only joined form of the depth modifier is `.(expression)op`
+(docs/spec/LMX_grammar.ru.md:1327, docs/spec/OPERATOR_DEPTH.ru.md:17). A dot outside
+every protected text that is followed by a name, an exact name, an operator or `::`
+and not by `(` is no form of the grammar. The common reading refuses it where it is
+met, before a head or an atom reaches the tree: code 6 at the dot.
+
+- p0_parser.lm2: lm_p0_joined_dot_refused, called from lm_p0_scan_head and from the
+  depth branch of the loop of fields; the shortened path of that branch is removed.
+- The predicate is renamed lm_p0_dot_boundary_at (a general boundary predicate); the
+  reference in p0_scan.lm2 follows.
+- Parser suite, 571 cases: the two mixed cases lose their outdated rows; 27 refused
+  cases, one per coordinate; 25 controls that keep their trees; two cases of a mark in
+  a string (an incorrect mark gives no tree and keeps the string).
+- Set coder-depth02 (tool c44987ab, frontend b02b5119, Graph 52dbe627): parser-suite
+  571/0, parser-bounds 479 cases 508 rows 0 failed, corpus and own sources equal to
+  the base outside the new cases, 100 probes as expected, lmx-dev check:syntax
+  passed. The full list, the kernel self-tests, the graph set and bootstrap quick
+  were started on this set before the commit; their record follows.
+- 64 sources under docs change their answer: 45 catalog sources and copies (a mark
+  with C code in a string gives no tree, the string stays), 19 files of one task
+  snapshot that hold shortened forms.
+
+Design agreed with Sol before the code (SOL-CODER-P0-DEPTH-V3-20261128).
+Witness: steps/witnesses/p0-depth-removal-20261128/notes.md
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

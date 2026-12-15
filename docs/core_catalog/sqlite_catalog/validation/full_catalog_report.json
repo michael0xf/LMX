@@ -1,0 +1,42 @@
+{
+  "status": "HOST_SQLITE_CATALOG_PASS",
+  "database": "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/results/lmx_adapters_catalog_2026-11-29.sqlite",
+  "table": "lmx_catalog",
+  "snapshot_id": "a8fee63c98a230b66d27c3c31856abeafa23c13dd455a12368a50d372731f8fe",
+  "source_digest": "dbe42c74fecb099a254962c178b4fbfc9daf2410bb4991a7770c5269a4bb1ed6",
+  "counts": {
+    "files": 616,
+    "components": 180,
+    "symbols": 54261,
+    "parameters": 141047,
+    "types": 10837,
+    "type_uses": 177162,
+    "headers": 1592,
+    "adapter_plans": 54261,
+    "callable_adapter_plans": 33048,
+    "adapter_parameters": 195308,
+    "abi_descriptors": 11006,
+    "facts": 390796
+  },
+  "coverage": {
+    "scope": "canonical generated C API metadata plus exact LMX source files",
+    "source_bytes": "complete",
+    "api_metadata_fields": "complete",
+    "source_code_ast": "unavailable",
+    "runtime_graph": "unavailable",
+    "metadata_search_graph": "partial: component/entry/parameter order only",
+    "execution": "NOT_RUN",
+    "reader": "existing build_c_catalog.NativeReader",
+    "component_filter": null,
+    "adapter_plans_requested": true,
+    "reader_sha256": "8fb0a197ae73fa6ff2bddc8b70b399e3377bd17b109669873eff5459a21544e9",
+    "importer_sha256": "7adb3c561ff658343543f9b3f689460229ce9bbd6c5538027ffc68ca8a258b15"
+  },
+  "sqlite_version": "3.53.1",
+  "integrity_check": "ok",
+  "foreign_key_check": "ok",
+  "database_bytes": 1026039808,
+  "adapter_plan_roundtrip": "PASS_ALL_FIELDS",
+  "lmx_execution": "NOT_RUN",
+  "native_c_bridge_execution": "separate report"
+}

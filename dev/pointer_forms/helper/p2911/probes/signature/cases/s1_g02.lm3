@@ -1,0 +1,11 @@
+# s1_g02 — case G02 of docs/spec/validation/signature_expression_cases_20261124.json (helper, 4 Dec 2026)
+# Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1, section G.
+# Fragment (verbatim): fFlat :: int -> int int
+# Norm: #signature-grouping table — `->` takes ONE right occurrence; `int -> int int` reads only the FIRST
+# right TYPE, the next int stays outside this application (not a three-token constructor); the case JSON
+# expects the same signature as G01 (inputs int,int, result int) through the lower `::` priority.
+Case:
+    int: seen 0
+    run:
+        fFlat :: int -> int int
+        data\seen := 42

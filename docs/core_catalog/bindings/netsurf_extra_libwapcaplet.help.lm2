@@ -1,0 +1,144 @@
+C99Help_netsurf_extra_libwapcaplet:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "netsurf_extra:libwapcaplet"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "text.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/netsurf_extra_libwapcaplet.lmx"
+    methodGuide :[]char "help/netsurf_extra_libwapcaplet.md#method-capi_6ed903f5d6d05d4f"
+    Brief:
+        title :[]char "Interned strings"
+        summary :[]char "Intern byte strings in a shared reference-counted table so equal strings can share identity."
+        operation :[]char "Intern the three ASCII bytes LMX and verify the stored byte length and content."
+        nativeSymbol :[]char "lwc_intern_string"
+        cDeclaration :[]char "extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )"
+        nativeResult :[]char "lwc_error"
+        resultModel :[]char "lwc_error"
+        adapterResult :[]char "lwc_error"
+        version :[]char "0.4.3"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Интернированные строки"
+            summary :[]char "Интернирование строк байтов в общей таблице со счётчиками ссылок: одинаковые строки используют одну запись."
+            operation :[]char "Интернирование трёх ASCII-байтов LMX и проверка сохранённых длины и содержимого."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Admit the lwc_error projection; check and release the returned reference with lwc_string_unref after use."
+        condition01 :[]char "The intern table is shared state; follow the retained library ownership/concurrency contract rather than copying raw string pointers."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_6ed903f5d6d05d4f"
+        adapter :[]char "text\\lwc_intern_string"
+        call :[]char "text\\lwc_intern_string"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "s"
+            meaning :[]char "Three readable ASCII bytes L,M,X."
+        argument01:
+            name :[]char "slen"
+            meaning :[]char "Byte count; input need not include a terminal NUL."
+            valueNotation :[]char "3"
+        argument02:
+            name :[]char "ret"
+            meaning :[]char "Writable native lwc_string pointer slot initialized to null; retain the returned reference until checks finish."
+    ---
+    Contracts:
+        ObserveByteLength :: (const: input0 :@char; input1 :size_t; input2 :@@text\libwapcaplet\lwc_string; nativeResult :text\libwapcaplet\lwc_error; return: size_t)
+        ObserveBytesAreLmx :: (const: input0 :@char; input1 :size_t; input2 :@@text\libwapcaplet\lwc_string; nativeResult :text\libwapcaplet\lwc_error; return: []uint8_t)
+    ---
+    Examples:
+        usage:
+            const: s :@char
+            slen :size_t
+            ret :@@text\libwapcaplet\lwc_string
+            return: text\libwapcaplet\lwc_error
+            run:
+                return: text\lwc_intern_string(s slen ret)
+    ---
+    Tests:
+        file :[]char "netsurf_extra_libwapcaplet.help.lm2"
+        entry :[]char "C99Help_netsurf_extra_libwapcaplet\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_netsurf_extra_libwapcaplet\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Intern the three ASCII bytes LMX and verify the stored byte length and content."
+        observationByteLength:
+            argument :[]char "observeByteLength"
+            meaning :[]char "Read the stored string length through lwc_string_length or an admitted observer."
+            resultType :[]char "size_t"
+            expected :[]char "3"
+        observationBytesAreLmx:
+            argument :[]char "observeBytesAreLmx"
+            meaning :[]char "Compare the interned string data to exactly the three bytes LMX. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            resultType :[]char "[]uint8_t"
+            expected :[]char "[76, 77, 88]"
+        behavior:
+            const: s :@char
+            slen :size_t
+            ret :@@text\libwapcaplet\lwc_string
+            observeByteLength :@C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength
+            observeBytesAreLmx :@C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx
+            return: int
+            check:
+                throws: copy(@(observeByteLength\throws)) copy(@(observeBytesAreLmx\throws))
+                savedByteLength :@C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength observeByteLength
+                savedBytesAreLmx :@C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx observeBytesAreLmx
+                const: input00_00 :@char s
+                input00_01 :size_t slen
+                input00_02 :@@text\libwapcaplet\lwc_string ret
+                actual00 :text\libwapcaplet\lwc_error C99Help_netsurf_extra_libwapcaplet\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (0)
+                    return: 0
+                observed0ByteLength :size_t savedByteLength(input00_00 input00_01 input00_02 actual00)
+                if: observed0ByteLength != (3)
+                    return: 0
+                observed0BytesAreLmx :[]uint8_t savedBytesAreLmx(input00_00 input00_01 input00_02 actual00)
+                if: length(observed0BytesAreLmx) != 3
+                    return: 0
+                if: observed0BytesAreLmx[0] != 76
+                    return: 0
+                if: observed0BytesAreLmx[1] != 77
+                    return: 0
+                if: observed0BytesAreLmx[2] != 88
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h"
+            line :int 62
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "lwc_error_ok is enum ordinal 0."
+            sha256 :[]char "5498fb72a808dfa8859db0a38c16af2b07dd9dfe96cd397df8800f9960ae626f"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libwapcaplet/src/libwapcaplet.c"
+            line :int 80
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Interning reuses equal strings or stores length and bytes in a new reference-counted allocation."
+            sha256 :[]char "396a8f14ca4f0f038bea55bed2c5cedd2b63835cad2bf486a1976e13c364b9c5"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libwapcaplet/src/libwapcaplet.c"
+            line :int 142
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "lwc_intern_string uses ordinary byte hashing, comparison and copying."
+            sha256 :[]char "396a8f14ca4f0f038bea55bed2c5cedd2b63835cad2bf486a1976e13c364b9c5"
+        upstream000:
+            url :[]char "https://github.com/netsurf-browser/libwapcaplet/tree/74e49210e9c56381c1e60aea309dc80074a54ede"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libwapcaplet/src/libwapcaplet.c"
+            line :int 143
+            kind :[]char "c_source"
+            symbol :[]char "lwc_intern_string"
+            sha256 :[]char "396a8f14ca4f0f038bea55bed2c5cedd2b63835cad2bf486a1976e13c364b9c5"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-143"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-143"

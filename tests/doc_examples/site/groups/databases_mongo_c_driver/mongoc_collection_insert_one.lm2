@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
+if: flag
+    matches += 1

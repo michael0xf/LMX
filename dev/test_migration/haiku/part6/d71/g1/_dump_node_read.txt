@@ -1,0 +1,20 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g1/node_read.v71.lm3 
+Observed:
+    int: seen 4
+end: Observed
+Store:
+    int: hits 4
+end: Store
+read_case:
+    return: int
+    read:
+        return: (Store \ hits)
+    end: read
+end: read_case
+int: seen read_case\read()
+main_case:
+    main: (:= (Observed \ seen) seen)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2970

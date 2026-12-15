@@ -1,0 +1,5 @@
+DirectedSpeed:
+    return: double
+    run:
+        double: speed := 4.5, direction := -1.0
+        return: math\sdl\copysign(speed direction)

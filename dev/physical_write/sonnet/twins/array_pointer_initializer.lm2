@@ -1,0 +1,8 @@
+# An initializer for an Array<@>.
+@: T (
+    int: t 1
+)
+[1]@: arr [T]
+int: a 40
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

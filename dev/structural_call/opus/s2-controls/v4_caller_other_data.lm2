@@ -1,0 +1,21 @@
+# v4_caller_other_data (Fable, FABLE-OPUS-S2-V2-ROUTE-20261129-01): the S2 bound without the caller-frame route. Call
+# stands in Box, another DATA than Inner's: Inner (under const: in D) is found on the level of D and launched by name
+# over D. In Inner the name Later is written below: the record level gives nothing (bound 0), D gives nothing (bound at
+# the record), the DATA of the caller are Box and hold no Later, R0 has no DATA. Expected: a refusal of the name Later
+# (answer 3 in interp), no entry into Later. A kernel without the bound answers 7; the base and S1 refuse the consumed
+# result first (5).
+@: D (
+    return: int
+    const:
+        Inner(return: Later())
+    end: const
+    Box(
+        return: int
+        Call(return: Inner())
+    )
+    Later(return: 7)
+)
+int: a 0
+a := D\Box\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

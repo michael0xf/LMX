@@ -1,0 +1,9 @@
+Source:
+    calls :int 0
+    return: int
+    next:
+        \calls += 1
+        return: \calls
+
+WithInitializer :: (x :int Source\next(); Extra: 1 2; return: int)
+Plain :: (y :int; return: int)

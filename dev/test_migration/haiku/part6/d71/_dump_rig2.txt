@@ -1,0 +1,17 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/rig_probe2.lm3 
+Observed:
+    int: after 2
+    int: fields 1
+end: Observed
+f_case:
+    return: int
+    f: (missing_code)
+end: f_case
+int: after 2
+main_case:
+    main: (:= (Observed \ after) after) (:= (Observed \ fields) (length (f_case \ f)))
+end: main_case
+main_case\main()
+int: after_observed (Observed \ after)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2951

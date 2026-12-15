@@ -1,0 +1,94 @@
+C99Help_network_extra_mdns:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "network_extra:mdns"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/network_extra_mdns.lmx"
+    methodGuide :[]char "help/network_extra_mdns.md#method-capi_37a84d2fbf02d1ca"
+    Brief:
+        title :[]char "mdns: decode a wire integer"
+        summary :[]char "Multicast DNS packet helpers use network byte order and provide unaligned-safe fixed-width reads."
+        operation :[]char "Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660."
+        nativeSymbol :[]char "mdns_ntohs"
+        cDeclaration :[]char "static inline uint16_t mdns_ntohs ( const void * data )"
+        nativeResult :[]char "uint16_t"
+        resultModel :[]char "uint16_t"
+        adapterResult :[]char "uint16_t"
+        version :[]char "snapshot a569c4759bd4"
+        license :[]char "Unlicense"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "mdns — чтение целого из пакета"
+            summary :[]char "Операции пакетов Multicast DNS используют сетевой порядок байтов и безопасно читают значения фиксированной ширины без требования выравнивания."
+            operation :[]char "Чтение DNS-байтов 0x12, 0x34 как целого 4660."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The input region remains readable for the call and is not retained or modified."
+    ---
+    Fixture:
+        entry :[]char "capi_37a84d2fbf02d1ca"
+        adapter :[]char "net\\discovery\\mdns_ntohs"
+        call :[]char "net\\discovery\\mdns_ntohs"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "data"
+            meaning :[]char "An admitted readable two-byte region containing 18 then 52; this pointer need not be aligned to uint16_t."
+    ---
+    Examples:
+        usage:
+            const: data :@
+            return: uint16_t
+            run:
+                return: net\discovery\mdns_ntohs(data)
+    ---
+    Tests:
+        file :[]char "network_extra_mdns.help.lm2"
+        entry :[]char "C99Help_network_extra_mdns\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_network_extra_mdns\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660."
+        behavior:
+            const: data :@
+            return: int
+            check:
+                const: input00_00 :@ data
+                actual00 :uint16_t C99Help_network_extra_mdns\Examples\usage\run(input00_00)
+                if: actual00 != (4660)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            line :int 359
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for mdns_ntohs."
+            sha256 :[]char "e4ea21d627178f6b5501a608aceccd0cd6ac4e9f20922d42c0de140468479405"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            line :int 359
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Copies two bytes into an aligned uint16_t before ntohs; the result is host-endian 0x1234."
+            sha256 :[]char "e4ea21d627178f6b5501a608aceccd0cd6ac4e9f20922d42c0de140468479405"
+        upstream000:
+            url :[]char "https://github.com/mjansson/mdns"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/mjansson/mdns/tar.gz/a569c4759bd47e0f2a7bfc4d4c19620445782806"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            line :int 359
+            kind :[]char "header_inline"
+            symbol :[]char "mdns_ntohs"
+            sha256 :[]char "e4ea21d627178f6b5501a608aceccd0cd6ac4e9f20922d42c0de140468479405"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-359"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359"

@@ -1,0 +1,19 @@
+# A callable written as a unit Structure with a result in its parent, called by the historical entry through call().
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+fn: main () int
+    Step\add()
+    Step\add(x := 2)
+    call(Step\add)
+    if: Counter\steps != 12
+        return: 1
+    ---
+    return: 0
+end: main

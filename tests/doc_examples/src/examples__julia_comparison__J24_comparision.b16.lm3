@@ -1,0 +1,21 @@
+Pair:
+    int: x y
+    return: @
+    make:
+        return: (x; y)
+
+Row:
+    right :[]int
+    int: budget x
+    return: @
+    expand:
+        throws: copy(@(map\throws)) copy(@(compress\throws)) copy(@(partial\throws))
+        return: map(compress(right, x + right <= budget), partial(@(Pair\make), (x)))
+
+Example:
+    []int: left right
+    budget :int
+    return: @
+    run:
+        throws: copy(@(FxListBind\bind\throws)) copy(@(Row\expand\throws)) copy(@(partial\throws))
+        return: bind(left, partial(@(Row\expand), (right; budget)))

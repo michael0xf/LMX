@@ -1,0 +1,12 @@
+# V7_refused: the type `[]` establishes no int element
+# Form: b := a
+# Norm: TYPE_DECLARATION_FORMS #omitted-array-element-type, #initializer-literals; ARRAY_STORAGE (cc5782ef5)
+Case:
+    int: seen 0
+    run:
+        []int: u [1 2]
+        []: a
+        a := u
+        []int: b
+        b := a
+        data\seen := 1

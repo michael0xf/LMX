@@ -1,0 +1,7 @@
+PaddingToPowerOfTwo:
+    return: int
+    run:
+        int:
+            samples := 17
+            length := math\transform\pffft\pffft_next_power_of_two(samples)
+        return: length - samples

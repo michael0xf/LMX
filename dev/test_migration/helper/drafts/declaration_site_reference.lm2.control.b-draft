@@ -1,0 +1,30 @@
+# CONTROL for declaration_site_reference: the duplicate @: p binding removed (one destination in the body);
+# the call passes and returns through the single binding: declared_result 9 (B\x).
+@: A (
+    int: x 7
+)
+@: B (
+    int: x 9
+)
+@: DeclarationArea (
+    @: p int
+    return: int
+    declaration(
+        p := @(B\x)
+        return: \p
+    )
+)
+@: BareArea (
+    @: p int
+    return: int
+    bare(
+        @: p int @(A\x)
+        p := @(B\x)
+        return: \p
+    )
+)
+
+int: declared_result DeclarationArea\declaration(@(A\x))
+int: bare_result BareArea\bare(@(A\x))
+Observed\declared_result := declared_result
+Observed\bare_result := bare_result

@@ -1,0 +1,17 @@
+# h04_call: Counter\steps is 5 by the norm.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+call(Step\add)
+int: code 7
+if: Counter\steps != 5
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

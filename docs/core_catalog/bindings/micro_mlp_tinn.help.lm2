@@ -1,0 +1,142 @@
+C99Help_micro_mlp_tinn:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "micro_mlp:tinn"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ml.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/micro_mlp_tinn.lmx"
+    methodGuide :[]char "help/micro_mlp_tinn.md#method-capi_4fb2d4d5251fa733"
+    Brief:
+        title :[]char "Tiny neural-network training"
+        summary :[]char "Train a one-hidden-layer neural network whose Tinn struct contains pointers to mutable weights and activation buffers."
+        operation :[]char "A 1-1-1 network with zero weights and biases predicts 0.5; target 0.5 has zero error."
+        nativeSymbol :[]char "xttrain"
+        cDeclaration :[]char "float xttrain ( Tinn , const float * in , const float * tg , float rate )"
+        nativeResult :[]char "float"
+        resultModel :[]char "float"
+        adapterResult :[]char "float"
+        version :[]char "pinned snapshot 2020-11-27"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Обучение компактной нейронной сети"
+            summary :[]char "Обучение сети с одним скрытым слоем. Структура Tinn содержит указатели на изменяемые веса и буферы активаций."
+            operation :[]char "Сеть 1-1-1 с нулевыми весами и смещениями предсказывает 0.5; для цели 0.5 ошибка нулевая."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Initialize the fixture deterministically; xtbuild randomizes weights and biases, so an unmodified random network does not satisfy this test."
+        condition01 :[]char "By-value Tinn copies do not clone its backing arrays; retain and release their ownership once."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_4fb2d4d5251fa733"
+        adapter :[]char "ml\\xttrain"
+        call :[]char "ml\\xttrain"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "arg1"
+            meaning :[]char "By-value Tinn for nips=1,nhid=1,nops=1,nb=2,nw=2; live float buffers w=[0,0], x=w+1, b=[0,0], h=[0],o=[0]. The fixture admits the real pointer-containing struct layout."
+        argument01:
+            name :[]char "in"
+            meaning :[]char "Readable one-element float array [0]."
+        argument02:
+            name :[]char "tg"
+            meaning :[]char "Readable one-element float array [0.5]."
+        argument03:
+            name :[]char "rate"
+            meaning :[]char "Use zero learning rate so this check does not update weights."
+            valueNotation :[]char "0.0"
+    ---
+    Contracts:
+        ObservePrediction :: (input0 :ml\tinn\Tinn; const: @float: input1 input2; float: input3 nativeResult; return: float)
+    ---
+    Examples:
+        usage:
+            arg1 :ml\tinn\Tinn
+            const: @float: in tg
+            rate :float
+            return: float
+            run:
+                return: ml\xttrain(arg1 in tg rate)
+    ---
+    Tests:
+        file :[]char "micro_mlp_tinn.help.lm2"
+        entry :[]char "C99Help_micro_mlp_tinn\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_micro_mlp_tinn\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "A 1-1-1 network with zero weights and biases predicts 0.5; target 0.5 has zero error."
+        observationPrediction:
+            argument :[]char "observePrediction"
+            meaning :[]char "Observe the output buffer o[0] written by forward propagation."
+            resultType :[]char "float"
+            expected :[]char "0.5"
+        behavior:
+            arg1 :ml\tinn\Tinn
+            const: @float: in tg
+            rate :float
+            observePrediction :@C99Help_micro_mlp_tinn\Contracts\ObservePrediction
+            return: int
+            check:
+                throws: copy(@(observePrediction\throws))
+                savedPrediction :@C99Help_micro_mlp_tinn\Contracts\ObservePrediction observePrediction
+                input00_00 :ml\tinn\Tinn arg1
+                const: @float:
+                    input00_01 := in
+                    input00_02 := tg
+                float:
+                    input00_03 := rate
+                    actual00 := C99Help_micro_mlp_tinn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                if: actual00 != (0.0)
+                    return: 0
+                observed0Prediction :float savedPrediction(input00_00 input00_01 input00_02 input00_03 actual00)
+                if: observed0Prediction != (0.5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            line :int 3
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Tinn is a struct of owned/borrowed pointers and dimension counts, not an inline scalar array."
+            sha256 :[]char "bf20e9de784ae4257da8f6ed62f624356afd7da5cf12a447038ff0d39857007f"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            line :int 29
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Sigmoid at zero is 0.5."
+            sha256 :[]char "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            line :int 68
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Forward propagation uses the weights and two shared biases."
+            sha256 :[]char "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+        local003:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            line :int 103
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Training performs forward/back propagation and returns total half-squared error."
+            sha256 :[]char "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+        upstream000:
+            url :[]char "https://github.com/glouw/tinn"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/glouw/tinn/tar.gz/815225a8f11c7aff2f3d008cb19980f40dc60de6"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            line :int 104
+            kind :[]char "c_source"
+            symbol :[]char "xttrain"
+            sha256 :[]char "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-104"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104"

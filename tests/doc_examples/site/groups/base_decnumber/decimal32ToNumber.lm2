@@ -1,0 +1,2 @@
+address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+hasAddress :int (address != 0)

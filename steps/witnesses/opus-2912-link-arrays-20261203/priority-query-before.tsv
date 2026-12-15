@@ -1,0 +1,15 @@
+case	required_phase	c5rect2_interpreter	seen	calls	full_graph_equal
+priority_query_plus	ok	run-3	0	0	0
+priority_query_minus	ok	run-3	0	0	0
+priority_query_times	ok	run-3	0	0	0
+priority_query_power	ok	run-3	0	0	0
+priority_query_named	ok	run-3	0	0	0
+priority_query_stored	ok	run-3	0	0	0
+priority_query_computed	ok	run-3	0	0	0
+priority_query_user	ok	run-3	0	0	0
+priority_query_quoted	run-3	run-3	0	0	1
+priority_query_nul	run-3	run-3	0	0	1
+priority_query_missing	run-3	run-3	0	0	1
+priority_query_unsuitable	run-4	run-3	0	0	1
+priority_query_wrong_type	run-4	run-3	0	0	1
+priority_query_two	run-5	run-3	0	0	1

@@ -1,0 +1,3 @@
+int:
+    v :size_t 4U
+return: 9

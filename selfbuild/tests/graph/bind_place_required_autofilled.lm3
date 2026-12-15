@@ -1,0 +1,16 @@
+# Required checks the explicit actual of this invocation; caller value 7 does not supply it.
+# Expected: required refusal before returning a, even if ordinary binding can obtain a value.
+(
+    Observed:
+        int: seen 0
+)
+fn: g (int: a) int
+    required: a
+    return: a
+fn: caller () int
+    int: a 7
+    return: g()
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := caller()
+main()

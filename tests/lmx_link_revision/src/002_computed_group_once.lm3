@@ -1,0 +1,19 @@
+Parts: 2 + 3
+Factory:
+    calls :int 0
+    return: lmx
+    produce:
+        \calls += 1
+        return: @Parts
+
+Sink:
+    value :int
+    return: int
+    read:
+        return: value
+
+Probe:
+    return: int
+    run:
+        value :int Sink\read(10 * Factory\produce())
+        return: value * 10 + Factory\calls

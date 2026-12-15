@@ -1,0 +1,14 @@
+# Z3 probe (helper, 5 Dec 2026): the admission of the raw quoted series into []char.
+# chars := """abc""" -- the type stays []char; length 3, chars[0] = 97 if admitted.
+(
+    Observed:
+        int: n_raw 0
+        int: r0 0
+)
+sub: main ()
+    @: shared node[0]
+    chars: [3]char 0 0 0
+    chars := """abc"""
+    shared\Observed\n_raw := length(chars)
+    shared\Observed\r0 := chars[0]
+main()

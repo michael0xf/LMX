@@ -1,0 +1,332 @@
+C99Native_text_hash_extra_libunibreak:
+    component :[]char "text_hash_extra:libunibreak"
+    Types:
+        lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22:
+            source :[]char "const utf16_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1:
+            source :[]char "const utf32_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be:
+            source :[]char "const utf8_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libunibreak_readonly_void_006131a662:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libunibreak_readonly_void_c52f63f51a:
+            source :[]char "const void *"
+            role :[]char "result"
+    Entries:
+        capi_b48deb2d01ed6ab5:
+            symbol :[]char "init_graphemebreak"
+            header :[]char "graphemebreak.h"
+            signature :[]char "void init_graphemebreak ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/graphemebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 61
+            Conditions:
+                item0 :[]char "ifndef GRAPHEMEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_d24606064a58768e:
+            symbol :[]char "init_linebreak"
+            header :[]char "linebreak.h"
+            signature :[]char "void init_linebreak ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 65
+            Conditions:
+                item0 :[]char "ifndef LINEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_4de5968266451706:
+            symbol :[]char "init_wordbreak"
+            header :[]char "wordbreak.h"
+            signature :[]char "void init_wordbreak ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/wordbreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 64
+            Conditions:
+                item0 :[]char "ifndef WORDBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_2478e5bc67112c89:
+            symbol :[]char "is_line_breakable"
+            header :[]char "linebreak.h"
+            signature :[]char "int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 76
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef LINEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_bb669dd7d9c42054:
+            symbol :[]char "set_graphemebreaks_utf16"
+            header :[]char "graphemebreak.h"
+            signature :[]char "void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/graphemebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 64
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef GRAPHEMEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_984d1a666f433106:
+            symbol :[]char "set_graphemebreaks_utf32"
+            header :[]char "graphemebreak.h"
+            signature :[]char "void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/graphemebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 66
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef GRAPHEMEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_b891eef88b9d3255:
+            symbol :[]char "set_graphemebreaks_utf8"
+            header :[]char "graphemebreak.h"
+            signature :[]char "void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/graphemebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 62
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef GRAPHEMEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_f06785d5966c5853:
+            symbol :[]char "set_linebreaks_utf16"
+            header :[]char "linebreak.h"
+            signature :[]char "void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 68
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef LINEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_f8eac6bcfe9283d7:
+            symbol :[]char "set_linebreaks_utf16_per_code_point"
+            header :[]char "linebreak.h"
+            signature :[]char "size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 74
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef LINEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_064a12979df5095d:
+            symbol :[]char "set_linebreaks_utf32"
+            header :[]char "linebreak.h"
+            signature :[]char "void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 70
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef LINEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_ca52386c878ed1f0:
+            symbol :[]char "set_linebreaks_utf8"
+            header :[]char "linebreak.h"
+            signature :[]char "void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 66
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef LINEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_db82fc500e67e2c2:
+            symbol :[]char "set_linebreaks_utf8_per_code_point"
+            header :[]char "linebreak.h"
+            signature :[]char "size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 72
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef LINEBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_cb2d23e092c29375:
+            symbol :[]char "set_wordbreaks_utf16"
+            header :[]char "wordbreak.h"
+            signature :[]char "void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/wordbreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 67
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef WORDBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_7f28fbd1caf64b93:
+            symbol :[]char "set_wordbreaks_utf32"
+            header :[]char "wordbreak.h"
+            signature :[]char "void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/wordbreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 69
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef WORDBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_970608ec0995ecb6:
+            symbol :[]char "set_wordbreaks_utf8"
+            header :[]char "wordbreak.h"
+            signature :[]char "void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/wordbreak.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b"
+            Conditions:
+                item0 :[]char "ifndef WORDBREAK_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_1e391efbb488d9ac:
+            symbol :[]char "ub_bsearch"
+            header :[]char "unibreakdef.h"
+            signature :[]char "inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/unibreakdef.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const void *"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_void_006131a662"
+                item1 :[]char "lmx_text_hash_extra_libunibreak_readonly_void_c52f63f51a"
+            Conditions:
+                item0 :[]char "ifndef UNIBREAKDEF_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_2853df539df9a409:
+            symbol :[]char "ub_get_next_char_utf16"
+            header :[]char "unibreakdef.h"
+            signature :[]char "utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/unibreakdef.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf32_t"
+            line :size_t 62
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_void_006131a662"
+            Conditions:
+                item0 :[]char "ifndef UNIBREAKDEF_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_72611734c5fad56d:
+            symbol :[]char "ub_get_next_char_utf32"
+            header :[]char "unibreakdef.h"
+            signature :[]char "utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/unibreakdef.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf32_t"
+            line :size_t 63
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_void_006131a662"
+            Conditions:
+                item0 :[]char "ifndef UNIBREAKDEF_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"
+        capi_32e149b3ccd1c48f:
+            symbol :[]char "ub_get_next_char_utf8"
+            header :[]char "unibreakdef.h"
+            signature :[]char "utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libunibreak/src/unibreakdef.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "utf32_t"
+            line :size_t 61
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libunibreak_readonly_void_006131a662"
+            Conditions:
+                item0 :[]char "ifndef UNIBREAKDEF_H"
+            Targets:
+                item0 :[]char "LMX::unibreak"

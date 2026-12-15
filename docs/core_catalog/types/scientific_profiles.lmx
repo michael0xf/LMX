@@ -1,0 +1,73 @@
+# Format names are ordinary DATA. These records do not register new primitives
+# or promise a driver that the selected native build does not contain.
+# Native library/version/profile is resolved from the component's catalogue.
+#
+ScientificFormatPlan:
+    NetcdfClassic:
+        label :[]char "netCDF classic / CDF-1"
+        formatIds :[]char "NC_FORMAT_CLASSIC"
+        createFlags :[]char "NC_CLOBBER with neither NC_64BIT_OFFSET nor NC_64BIT_DATA nor NC_NETCDF4"
+        providers :[]char "scientific_formats:netcdf scientific_formats:pnetcdf"
+        models :[]char "Tensor Hyperslab DbValue Resource Buffer"
+        nativeVerification :[]char "third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json"
+        status :[]char "LMX_WRAPPER_REVIEW_REQUIRED"
+#
+    Netcdf64BitOffset:
+        label :[]char "netCDF 64-bit offset / CDF-2"
+        formatIds :[]char "NC_FORMAT_64BIT_OFFSET"
+        createFlags :[]char "NC_64BIT_OFFSET"
+        providers :[]char "scientific_formats:netcdf scientific_formats:pnetcdf"
+        models :[]char "Tensor Hyperslab DbValue Resource Buffer"
+        nativeVerification :[]char "third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json"
+        status :[]char "LMX_WRAPPER_REVIEW_REQUIRED"
+#
+    Netcdf5:
+        label :[]char "netCDF-5 / CDF-5"
+        aliases :[]char "nc5; cdf5; 64-bit data; netCDF-5"
+        formatIds :[]char "NC_FORMAT_CDF5 / NC_FORMAT_64BIT_DATA"
+        createFlags :[]char "NC_CDF5 / NC_64BIT_DATA"
+        commandLine :[]char "ncgen -5 / ncgen -k nc5 / ncgen -k cdf5"
+        providers :[]char "scientific_formats:netcdf scientific_formats:pnetcdf"
+        models :[]char "Tensor Hyperslab DbValue Resource Buffer MpiContext"
+        conversion :[]char "scientificSelection; checked integer widths; mpiResource for parallel calls"
+        terminology :[]char "Format name used by upstream ncgen documentation; distinct from the release version of the netCDF-C library."
+        source :[]char "https://github.com/Unidata/netcdf-c/blob/v4.10.1/ncgen/ncgen.1"
+        validation :[]char "Cross-provider CDF5 read/write, actual format ID and values exceeding 32-bit range; execution results are separate native build reports."
+        nativeVerification :[]char "third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json"
+        status :[]char "LMX_WRAPPER_REVIEW_REQUIRED"
+#
+    Netcdf4:
+        label :[]char "netCDF-4 / HDF5 storage"
+        formatIds :[]char "NC_FORMAT_NETCDF4"
+        createFlags :[]char "NC_NETCDF4"
+        providers :[]char "scientific_formats:netcdf with selected HDF5 backend"
+        models :[]char "Tensor Hyperslab DbValue Resource Buffer"
+        policy :[]char "Groups, user types, filters and other enhanced-model features require the configured netCDF/HDF5 capabilities. A netCDF file is not an arbitrary HDF5 graph."
+        nativeVerification :[]char "third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json"
+        status :[]char "LMX_WRAPPER_REVIEW_REQUIRED"
+#
+    Netcdf4ClassicModel:
+        label :[]char "netCDF-4 classic model / HDF5 storage"
+        formatIds :[]char "NC_FORMAT_NETCDF4_CLASSIC"
+        createFlags :[]char "NC_NETCDF4 | NC_CLASSIC_MODEL"
+        providers :[]char "scientific_formats:netcdf with selected HDF5 backend"
+        models :[]char "Tensor Hyperslab DbValue Resource Buffer"
+        policy :[]char "Classic data model with HDF5 storage; not the CDF-1 file encoding."
+        nativeVerification :[]char "third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json"
+        status :[]char "LMX_WRAPPER_REVIEW_REQUIRED"
+#
+    Hdf5:
+        label :[]char "HDF5 core + high-level interfaces"
+        providers :[]char "scientific_formats:hdf5"
+        models :[]char "Tensor Hyperslab Image DbRows DbValue Resource Buffer Callback"
+        policy :[]char "File, group, dataset, attribute, datatype, dataspace and property-list identifiers preserve exact native kinds. HL images/tables/dimension scales reuse ordinary LMX models."
+        nativeVerification :[]char "third_party/lmx_c99_compact/extensions/scientific_hdf5/VERIFICATION.json"
+        status :[]char "LMX_WRAPPER_REVIEW_REQUIRED"
+#
+    Mat:
+        label :[]char "MAT v4 / v5 / v7.3"
+        providers :[]char "knowledge_extra:matio"
+        models :[]char "Tensor SparseMatrix Hyperslab ComplexBuffer DbValue Resource Buffer"
+        policy :[]char "MAT v7.3 requires configured HDF5 support. Use sparseMatrixBackend for checked compressed indices and complexBackend for split/interleaved components; no implicit densification or native struct cast. Preserve explicit zeros, cell/struct semantics, byte order, rank, dimensions and allocation lifetime."
+        nativeVerification :[]char "third_party/lmx_c99_compact/extensions/knowledge_extra/MAT73_INTEGRATION.json"
+        status :[]char "LMX_WRAPPER_REVIEW_REQUIRED"

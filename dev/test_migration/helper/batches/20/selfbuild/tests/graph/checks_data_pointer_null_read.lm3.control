@@ -1,0 +1,16 @@
+# CONTROL for checks_data_pointer_null_read: чтение до обнуления — тот же текст проходит: seen 5.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    int: x 5
+    @: q int @x
+    int: k 0
+    main:
+        int: kk 0
+        k := \q
+        q := 0
+        Observed\seen := k
+    end: main
+)
+main_case\main()

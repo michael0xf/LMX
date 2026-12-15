@@ -1,0 +1,18 @@
+diff --git a/a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 b/b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+index 441b47072..2991edc26 100644
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -13800,7 +13800,12 @@ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx
+     ---
+     # A declaration written in the call is one form. The declared field of an expanded
+     # data source supplies its stored value. An anonymous expression has its own group.
+-    if: (kind = 1 && c.lmx_graph_name_of(g, raw) != 0) || ((kind = 4 || kind = 10) && c.lmx_graph_declaration_place_name(g, raw) != 0)
++    # D-113: the one-field group around a written declaration (the only parenthesized
++    # spelling of an actual) does not hide it from this test -- the norm reads the
++    # supplied declaration as DATA, never as the evaluated initializer
++    # (L2 #declaration-arguments); the form-1 test reads through the wrapper the way
++    # lmx_graph_ungroup does for a reference atom.
++    if: (kind = 1 && c.lmx_graph_name_of(g, raw) != 0) || ((kind = 4 || kind = 10) && c.lmx_graph_declaration_place_name(g, lmx_graph_ungroup(g, raw)) != 0)
+         form := 1
+     ---
+     if: form = 0 && kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_application_parts(g, raw, 0, 0, 0) = 0 && lmx_graph_written_group(g, raw) != 0

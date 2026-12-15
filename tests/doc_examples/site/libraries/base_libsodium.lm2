@@ -1,0 +1,5 @@
+TaggedSize:
+    return: size_t
+    run:
+        tagLength :size_t crypto\libsodium\crypto_aead_aegis128l_abytes()
+        return: tagLength + 100

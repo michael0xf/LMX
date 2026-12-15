@@ -1,0 +1,7 @@
+# A u8 local declared in the data of a method.
+fn: main () int (u8: d 3)
+    return: 41
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

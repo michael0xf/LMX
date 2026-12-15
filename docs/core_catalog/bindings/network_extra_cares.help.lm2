@@ -1,0 +1,155 @@
+C99Help_network_extra_cares:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "network_extra:cares"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/network_extra_cares.lmx"
+    methodGuide :[]char "help/network_extra_cares.md#method-capi_fff5ee4c01044ed1"
+    Brief:
+        title :[]char "IP address text parsing"
+        summary :[]char "Perform asynchronous DNS queries and related address conversions; this example only parses local text."
+        operation :[]char "Convert 127.0.0.1 to four network-order IPv4 bytes [127,0,0,1]."
+        nativeSymbol :[]char "ares_inet_pton"
+        cDeclaration :[]char "CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.34.9"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Разбор текстовых IP-адресов"
+            summary :[]char "Асинхронные DNS-запросы и преобразования адресов. Пример выполняет только локальный разбор текста."
+            operation :[]char "Преобразование 127.0.0.1 в четыре IPv4-байта сетевого порядка [127,0,0,1]."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "No DNS channel, socket operation or network connection is needed for this conversion."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_fff5ee4c01044ed1"
+        adapter :[]char "net\\dns\\ares_inet_pton"
+        call :[]char "net\\dns\\ares_inet_pton"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "af"
+            meaning :[]char "The admitted target-platform value of AF_INET, obtained from its header/profile rather than assumed to be a portable numeric literal."
+        argument01:
+            name :[]char "src"
+            meaning :[]char "NUL-terminated ASCII string \"127.0.0.1\"."
+        argument02:
+            name :[]char "dst"
+            meaning :[]char "Writable buffer at least sizeof(struct in_addr), with alignment appropriate for the admitted IPv4 address representation."
+    ---
+    Contracts:
+        ObserveAddressByte0 :: (input0 :int; const: input1 :@char; input2 :@; nativeResult :int; return: uint8_t)
+        ObserveAddressByte1 :: (input0 :int; const: input1 :@char; input2 :@; nativeResult :int; return: uint8_t)
+        ObserveAddressByte2 :: (input0 :int; const: input1 :@char; input2 :@; nativeResult :int; return: uint8_t)
+        ObserveAddressByte3 :: (input0 :int; const: input1 :@char; input2 :@; nativeResult :int; return: uint8_t)
+    ---
+    Examples:
+        usage:
+            af :int
+            const: src :@char
+            dst :@
+            return: int
+            run:
+                return: net\dns\ares_inet_pton(af src dst)
+    ---
+    Tests:
+        file :[]char "network_extra_cares.help.lm2"
+        entry :[]char "C99Help_network_extra_cares\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_network_extra_cares\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Convert 127.0.0.1 to four network-order IPv4 bytes [127,0,0,1]."
+        observationAddressByte0:
+            argument :[]char "observeAddressByte0"
+            meaning :[]char "Observe the first network-order output byte."
+            resultType :[]char "uint8_t"
+            expected :[]char "127"
+        observationAddressByte1:
+            argument :[]char "observeAddressByte1"
+            meaning :[]char "Observe the second network-order output byte."
+            resultType :[]char "uint8_t"
+            expected :[]char "0"
+        observationAddressByte2:
+            argument :[]char "observeAddressByte2"
+            meaning :[]char "Observe the third network-order output byte."
+            resultType :[]char "uint8_t"
+            expected :[]char "0"
+        observationAddressByte3:
+            argument :[]char "observeAddressByte3"
+            meaning :[]char "Observe the fourth network-order output byte."
+            resultType :[]char "uint8_t"
+            expected :[]char "1"
+        behavior:
+            af :int
+            const: src :@char
+            dst :@
+            observeAddressByte0 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte0
+            observeAddressByte1 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte1
+            observeAddressByte2 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte2
+            observeAddressByte3 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte3
+            return: int
+            check:
+                throws: copy(@(observeAddressByte0\throws)) copy(@(observeAddressByte1\throws)) copy(@(observeAddressByte2\throws)) copy(@(observeAddressByte3\throws))
+                savedAddressByte0 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte0 observeAddressByte0
+                savedAddressByte1 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte1 observeAddressByte1
+                savedAddressByte2 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte2 observeAddressByte2
+                savedAddressByte3 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte3 observeAddressByte3
+                input00_00 :int af
+                const: input00_01 :@char src
+                input00_02 :@ dst
+                actual00 :int C99Help_network_extra_cares\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (1)
+                    return: 0
+                observed0AddressByte0 :uint8_t savedAddressByte0(input00_00 input00_01 input00_02 actual00)
+                if: observed0AddressByte0 != (127)
+                    return: 0
+                observed0AddressByte1 :uint8_t savedAddressByte1(input00_00 input00_01 input00_02 actual00)
+                if: observed0AddressByte1 != (0)
+                    return: 0
+                observed0AddressByte2 :uint8_t savedAddressByte2(input00_00 input00_01 input00_02 actual00)
+                if: observed0AddressByte2 != (0)
+                    return: 0
+                observed0AddressByte3 :uint8_t savedAddressByte3(input00_00 input00_01 input00_02 actual00)
+                if: observed0AddressByte3 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cares/src/lib/inet_net_pton.c"
+            line :int 429
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The API writes a complete address on success and returns 1; AF_INET requires four output bytes."
+            sha256 :[]char "6ca38e3f4c1dd7446c23c72344181697dcce54300a2b5b752eb7856b0a8e0b8c"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cares/src/lib/inet_net_pton.c"
+            line :int 443
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The selected AF_INET branch invokes the strict IPv4 address parser."
+            sha256 :[]char "6ca38e3f4c1dd7446c23c72344181697dcce54300a2b5b752eb7856b0a8e0b8c"
+        upstream000:
+            url :[]char "https://c-ares.org/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cares/src/lib/inet_net_pton.c"
+            line :int 443
+            kind :[]char "c_source"
+            symbol :[]char "ares_inet_pton"
+            sha256 :[]char "6ca38e3f4c1dd7446c23c72344181697dcce54300a2b5b752eb7856b0a8e0b8c"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-443"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=ru#line-443"

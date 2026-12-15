@@ -1,0 +1,14 @@
+Example:
+    n :int
+    return: int
+    Factorial:
+        k :int
+        return: int
+        compute:
+            if: k = 0
+                return: 1
+            factor :int k
+            return: factor * compute(factor - 1)
+    ---
+    run:
+        return: Factorial\compute(n)

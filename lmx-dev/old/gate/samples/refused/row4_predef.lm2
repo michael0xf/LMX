@@ -1,0 +1,5 @@
+# row 4: predef of a hand-written header; the files .lm1, .c and .h are checked by their names
+predef: "lmx_types.h.lm1"
+Sample:
+    run:
+        predef("graph.h.lm1")

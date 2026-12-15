@@ -1,0 +1,17 @@
+explicit_positional | return 5 | entered 0 | DIFFERS return 5 != 7; entered 0 != 1
+explicit_named | return 5 | entered 0 | DIFFERS return 5 != 8; entered 0 != 1
+explicit_expression | return 5 | entered 0 | DIFFERS return 5 != 42; entered 0 != 1
+explicit_copy | return 5 | entered 0 | DIFFERS return 5 != 43; entered 0 != 1
+inline_override | return 5 | entered 0 | DIFFERS return 5 != 44; entered 0 != 1
+data_default_missing | refusal 5 | entered 0 | as expected
+inline_default_missing | refusal 5 | entered 0 | as expected
+code_default_missing | refusal 5 | entered 0 | as expected
+caller_visible_missing | refusal 5 | entered 0 | as expected
+retained_missing | refusal 5 | entered 0 | DIFFERS entered 0 != 1
+recursive_missing | refusal 5 | entered 0 | DIFFERS entered 0 != 1
+recursive_supplied | return 5 | entered 0 | DIFFERS return 5 != 0; entered 0 != 4
+ordinary_lexical_retained | return 5 | entered 0 | DIFFERS return 5 != 17
+explicit_absent_read | refusal 5 | entered 0 | as expected
+explicit_wrong_type | refusal 5 | entered 0 | as expected
+explicit_null | return 5 | entered 0 | DIFFERS return 5 != null pointer 0
+as expected 6 of 16

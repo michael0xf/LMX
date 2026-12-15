@@ -1,0 +1,22 @@
+#!/bin/sh
+# Suite C: fresh identical trees, reference (P) and port (M) in write mode.
+S=/c/Nyasha_Planet/LMX/build2/helper-ports-20261129/p09/suiteC
+rm -rf "$S"
+mkdir -p "$S/P/docs/spec/tools" "$S/M/docs/spec/tools"
+cp -r /c/Nyasha_Planet/LMX/docs/spec/examples "$S/P/docs/spec/examples"
+cp -r /c/Nyasha_Planet/LMX/docs/spec/examples "$S/M/docs/spec/examples"
+cp /c/Nyasha_Planet/LMX/docs/spec/tools/register_expression_slices_examples.py "$S/P/docs/spec/tools/"
+rm -rf "$S/P/docs/spec/examples/expression_slices/doc_examples" "$S/M/docs/spec/examples/expression_slices/doc_examples"
+cp /c/Nyasha_Planet/LMX/build2/helper-ports-20261129/p09/build/register_expression_slices_examples.exe "$S/M/docs/spec/tools/register_expression_slices_examples.exe"
+cd "$S/P/docs"
+python -X utf8 -B spec/tools/register_expression_slices_examples.py > "$S/P_stdout.txt" 2> "$S/P_stderr.txt"
+echo "P_EXIT=$?"
+cd "$S/M/docs"
+./spec/tools/register_expression_slices_examples.exe > "$S/M_stdout.txt" 2> "$S/M_stderr.txt"
+echo "M_EXIT=$?"
+echo "--- P stdout:"; cat "$S/P_stdout.txt"
+echo "--- M stdout:"; cat "$S/M_stdout.txt"
+echo "--- M stderr:"; cat "$S/M_stderr.txt"
+echo "--- DIFF P vs M:"
+diff -r "$S/P/docs" "$S/M/docs"
+echo "DIFF_EXIT=$?"

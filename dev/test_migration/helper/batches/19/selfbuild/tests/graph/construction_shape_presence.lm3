@@ -1,0 +1,48 @@
+# Счётчик эффектов — через Observed (правило 25). Умолчание-вызов, const:, ссылка-требование @: p 0
+# сохранены как написано (правила 3, 46, 48); вызовы в if: 0 не выполняются.
+@: Observed (
+    int: effects 0
+)
+@: ProduceArea (
+    return: int
+    produce(
+        Observed\effects := Observed\effects + 1
+        return: 7
+    )
+)
+@: DeferredArea (
+    int: value ProduceArea\produce()
+    return: int
+    deferred(
+        return: value
+    )
+)
+@: QualifiedArea (
+    const: (int: value 7)
+    return: int
+    qualified(
+        return: 1
+    )
+)
+@: NullRefArea (
+    @: p 0
+    return: int
+    null_ref(
+        return: 1
+    )
+)
+@: CharsArea (
+    char: x
+    char: y
+    return: int
+    chars(
+        return: 1
+    )
+)
+
+if: 0
+    DeferredArea\deferred()
+    QualifiedArea\qualified()
+    NullRefArea\null_ref()
+    CharsArea\chars((char: x 'a'; char: y 'b'))
+int: done 1

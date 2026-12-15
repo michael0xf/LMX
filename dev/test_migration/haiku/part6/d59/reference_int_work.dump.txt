@@ -1,0 +1,18 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g4/reference_int_work.lm3 l2_eternal_driver: exit 4, expected 0 | graph: run answered 4
+main_case:
+    int: x 40
+    int: y 41
+    @int: q (@ (data \ x))
+    int: seen 0
+    int: published 0
+    int: rseen 0
+    main: (@int r (@ (data \ x))) (:= q (@ (data \ y))) (:= r (@ (data \ y))) (:= seen (\ q)) (:= published (\ (data \ q))) (:= rseen (\ r))
+end: main_case
+main_case\main()
+int: seen ((main \ data) \ seen)
+int: published ((main \ data) \ published)
+int: rseen ((main \ data) \ rseen)
+int: q (\ ((main \ data) \ q))
+int: r (\ ((main \ data) \ r))
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2121

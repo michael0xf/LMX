@@ -1,0 +1,16 @@
+Producer:
+    calls :int 0
+    return: int
+    make:
+        \calls += 1
+        return: 7
+
+Receiver:
+    first :@
+    second :int
+    return: int
+    ignore:
+        return: 4
+    runFirst:
+        first()
+        return: 4

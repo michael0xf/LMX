@@ -1,0 +1,34 @@
+# Witness c6_call_result_type -- f(tick()) with f(int: a) and f(u8: a): the result of tick is the int pair: seen 1, r 3
+# Norm: fable R102/R103; step C6 (PLAN §17)
+# The two overloads stay two declarations of one name: the repeat takes the former place,
+# so the visible pair is the last one.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+@: FArea (
+    u8: a
+    return: int
+    f(
+        return: 2
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick())
+    )
+)
+MainArea\main()

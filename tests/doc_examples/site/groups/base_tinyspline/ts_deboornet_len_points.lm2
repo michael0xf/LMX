@@ -1,0 +1,2 @@
+measured :size_t math\spline\tinyspline\ts_deboornet_len_points(net)
+atLeast16 :int (measured >= 16)

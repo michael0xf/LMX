@@ -1,0 +1,12 @@
+# g1_entry_main
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+Main:
+    int: r SumContext\sum(first := 2; second := 3)
+    send: exit(exit_code: r; stdout: ""; stderr: "")

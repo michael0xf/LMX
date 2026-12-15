@@ -1,0 +1,18 @@
+@: Observed (
+    int: calls 0
+)
+# An uninitialized reference formal is required, with no default payload.
+int: before 0
+int: after 0
+@: take_case (
+    @int: p
+    return: int
+    take:
+        Observed\calls := Observed\calls + 1
+        return: 7
+    end: take
+)
+before := 1
+int: observed take_case\take()
+after := 1
+

@@ -1,0 +1,28 @@
+# A call's local write does not change the callee's data: each leaf() starts from count 0; the merged copy
+# is no callable: its call refuses 5 (the subject). Правило 48 (-49): одна Observed, релея main нет.
+@: Observed (
+    int: first 0
+    int: second 0
+    int: third 0
+    int: before 0
+)
+@: LeafArea (
+    return: int
+    leaf(
+        int: count 0
+        count := count + 1
+        return: count
+    )
+)
+@: descriptor merge(LeafArea\leaf)
+
+int: first LeafArea\leaf()
+int: second LeafArea\leaf()
+int: third LeafArea\leaf()
+int: before descriptor\data\count
+int: refused descriptor()
+
+Observed\first := first
+Observed\second := second
+Observed\third := third
+Observed\before := before

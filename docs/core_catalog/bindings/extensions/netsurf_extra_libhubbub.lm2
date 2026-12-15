@@ -1,0 +1,45 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "../../examples/more_data_hubbub_tokens.h"
+
+HubbubNative:
+    Tokens:
+        lmxType :[]char "Tokens"
+        cType :[]char "more_data_tokens"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_data_hubbub_tokens.h"
+        binding :[]char "native_alias"
+        component :[]char "netsurf_extra:libhubbub"
+        target :[]char "LMX::hubbub"
+        source :[]char "docs/core_catalog/examples/more_data_hubbub_tokens.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    TokenHandler:
+        lmxType :[]char "TokenHandler"
+        cType :[]char "hubbub_token_handler"
+        cRole :[]char "any"
+        header :[]char "hubbub/functypes.h"
+        binding :[]char "native_alias"
+        component :[]char "netsurf_extra:libhubbub"
+        target :[]char "LMX::hubbub"
+        source :[]char "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/functypes.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    TokenCallbackCall:
+        return: HubbubNative\TokenHandler
+        run:
+            return: c.more_data_token
+    ---
+    TokenCallbackCallSignature :: TokenCallbackCall
+    tokenCallback :@TokenCallbackCallSignature @(TokenCallbackCall\run)
+    HUBBUB_OKCall:
+        return: document\html\libhubbub\hubbub_error
+        run:
+            return: c.HUBBUB_OK
+    ---
+    HUBBUB_OKCallSignature :: HUBBUB_OKCall
+    HUBBUB_OK :@HUBBUB_OKCallSignature @(HUBBUB_OKCall\run)
+    HUBBUB_PARSER_TOKEN_HANDLERCall:
+        return: document\html\libhubbub\hubbub_parser_opttype
+        run:
+            return: c.HUBBUB_PARSER_TOKEN_HANDLER
+    ---
+    HUBBUB_PARSER_TOKEN_HANDLERCallSignature :: HUBBUB_PARSER_TOKEN_HANDLERCall
+    HUBBUB_PARSER_TOKEN_HANDLER :@HUBBUB_PARSER_TOKEN_HANDLERCallSignature @(HUBBUB_PARSER_TOKEN_HANDLERCall\run)

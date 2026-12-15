@@ -1,0 +1,5258 @@
+{
+  "format": "astra-tool-source-syntax-1",
+  "semanticStatus": "NOT_RUN",
+  "runtimeStatus": "NOT_RUN",
+  "corpora": {
+    "lmx-dev/bootstrap": {
+      "parser": "lmx-dev/js-parser",
+      "profile": "repair-2026-12-14",
+      "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+      "results": [
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/actual_bound_after_evaluation.lm2",
+          "status": "parsed",
+          "statements": 13,
+          "tokens": 54,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "970b4ed6104d7a9ecf2a7511393350d0cef0904ec7f1aa6cf8b123da31994854"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/actual_order.lm2",
+          "status": "parsed",
+          "statements": 18,
+          "tokens": 88,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d38021b5099cfa3512d271d71a887055f2775055173d923f88e04786ca8fbc5e"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_actual_first_call.lm2",
+          "status": "parsed",
+          "statements": 18,
+          "tokens": 89,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d115ecd9124d8bc45a9348e13fb8b49ab05025d39c6d2559ada7291923b3a4f7"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_coordinates.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 71,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "29a8d7c3b55f9383ecb52a507a34af323a446eb47699acc43ce11adf7b56cc06"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_literal_record.lm2",
+          "status": "parsed",
+          "statements": 7,
+          "tokens": 31,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "0a42fe54fc4e193f909bcdd7d4b50a38a3b43bdf2eacef157affa1f8afefed47"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_mixed_tree.lm2",
+          "status": "parsed",
+          "statements": 8,
+          "tokens": 35,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "440bbdc66693460d113b6044c0698eabdaf89de7eb4e855ce3def102d7f8d980"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_pointer_actual.lm2",
+          "status": "parsed",
+          "statements": 14,
+          "tokens": 69,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "16f40b629b1b302fc5102a25c6c3fa0e60eefcf1d0c1c5023119749bfc00ba29"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_pointer_explicit_wrong_element.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 41,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "f5adbe008d1a238cf4431a9640a9d283514a2d06723a085d03c8b8c76a732ee1"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_pointer_implicit_actual.lm2",
+          "status": "partial",
+          "statements": 126,
+          "tokens": 739,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 19,
+              "column": 17
+            }
+          ],
+          "sourceSha256": "48e6882676c33e68d73b8b040b3c390b68eb1d86debeb0afbac2d7a257f64f39"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_pointer_implicit_wrong_element.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 40,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "a48e1f006b8ecdfea77e3bff680f24f1b9074028f88177bcf7b5e76028105927"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/array_value_copy.lm2",
+          "status": "parsed",
+          "statements": 10,
+          "tokens": 51,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "aef583beb92f2ede50baa0165cbee816f3157bdfc158c2265c693b6315e8ad3a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/assignment_in_expression.lm2",
+          "status": "parsed",
+          "statements": 33,
+          "tokens": 222,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "0d1452518505dea1d16cfebd01b93d5c78e6c91607a5e90d0c433187ef3f0b5c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/author_frame_without_print.lm2",
+          "status": "parsed",
+          "statements": 14,
+          "tokens": 50,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "66624158f2d997c83436ebfd75955de548f2c2415a46c0b244ab4d60106c0745"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/bind_natives.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 51,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d04ea82153ae958935f2e5f955c202679ff97200afe376c902edd4232d2394b2"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/bind_natives_refused.lm2",
+          "status": "parsed",
+          "statements": 3,
+          "tokens": 7,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "20068e82a51fa935d660ab060de22b452ed9a2c54208896e01e5c3c24beae5f8"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/branch_initialized.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 37,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "638a97668485f18afd61db61d2ef66c00c19c330fd9af3031caebc3d92e1d97a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/branch_uninitialized.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 31,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d118e514278c7566a6d697fc4a7f554fe4be6052058fc223d3017f9df9d4dce7"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/c_layout_bare_use.lm2",
+          "status": "partial",
+          "statements": 29,
+          "tokens": 296,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 22,
+              "column": 246
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 27,
+              "column": 171
+            }
+          ],
+          "sourceSha256": "eb0345a6119a5310aea8c27210791d77e3eae322067d10f02864d9afde266add"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/c_layout_registry.lm2",
+          "status": "parsed",
+          "statements": 14,
+          "tokens": 41,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "e6ce5e5972b4d6c3ce949876ae2481158cf0eea60c4078ee48a42c7b22af55d6"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/c_layout_registry_bare.lm2",
+          "status": "parsed",
+          "statements": 14,
+          "tokens": 41,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "5e1c202dfeb61c7921df48bcacbc22a689a6f09a784e84cbd280da96dc215b2c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/c_layout_use.lm2",
+          "status": "parsed",
+          "statements": 27,
+          "tokens": 219,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "2faaa24dd450bf2bf6e84caf2455492131b85354480b970bc7b4e0b03b0920f1"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/c_math_door.lm2",
+          "status": "parsed",
+          "statements": 10,
+          "tokens": 55,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3d7412a344192c3fbde985b4ba05765c66a4253aaa471c56bd4bc4e2bc4fed29"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/c_memory_door.lm2",
+          "status": "parsed",
+          "statements": 17,
+          "tokens": 112,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "b4fd3447a6515b5ac54fc869d48635753d7294e7f0300eabd157573c5fc5f918"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/c_stdio_door.lm2",
+          "status": "parsed",
+          "statements": 15,
+          "tokens": 70,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d38f1dda24380eba8c462d3fa1fdf16ba2fe9605139bf5782d307bb4a798d317"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/call_order.lm2",
+          "status": "partial",
+          "statements": 44,
+          "tokens": 310,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 36,
+              "column": 7
+            }
+          ],
+          "sourceSha256": "8a1137d4b6f9ca4aad706e4af63fc549bc38ab79c2965c49afe08e7fb9f839e4"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/change_parent_refused.lm2",
+          "status": "parsed",
+          "statements": 8,
+          "tokens": 37,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "7a543b35f806d1e24668794cf511ec290700b540a5266153d3bcc69baab73696"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/change_parent_zero.lm2",
+          "status": "parsed",
+          "statements": 27,
+          "tokens": 202,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "afb732e81f532f91ffbbcf193c7f639251d7100f7e15f9324dc30b948c2b75e8"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/code_dedent.lm2",
+          "status": "parsed",
+          "statements": 20,
+          "tokens": 93,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "56ab1b81727ef8294ba783d2177900990ee815bc7877c99de6b6ef9015fd0c45"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/colon_calls.lm2",
+          "status": "parsed",
+          "statements": 27,
+          "tokens": 116,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "8959a9105d83f39efac37582ac5d30c59db793443c383b38253a365cebf72ae5"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/compact_pointer_declaration.lm2",
+          "status": "parsed",
+          "statements": 7,
+          "tokens": 28,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "729805a712254771d181034ccbcafac8c4e3185456e36e114c7d5f7f15d458d7"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/conditional_statements.lm2",
+          "status": "partial",
+          "statements": 40,
+          "tokens": 263,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 12,
+              "column": 9
+            }
+          ],
+          "sourceSha256": "35596f6448657375c7dfbc15d4c845591f0b47a8c02204b84d6c8b07829c5796"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/cross_file_library.lm2",
+          "status": "parsed",
+          "statements": 7,
+          "tokens": 22,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "1c682d0f75375288660c5f93597bc25733e9563785d2d642a794aeb7453d653d"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/cross_file_main.lm2",
+          "status": "parsed",
+          "statements": 7,
+          "tokens": 43,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "9f1490f499998abbc4ccc3cd0127e629a39666d471ba148658013b322e9f0469"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/data_forward_atom.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 39,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "30ee8f1d769c6900c2ea2c4748316063ae31574c820015b34d8e8722e8fbb0f2"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/data_forward_explicit_path.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 41,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "601df00c78a1138803230c854658c209c17ddb8e7ba4ffe0bbc0039e94de43c7"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/deferred_defaults.lm2",
+          "status": "parsed",
+          "statements": 24,
+          "tokens": 109,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "97b5e73fa0ab810e1431ca72bcf8b0502f32d2eefeff0e1f217d11dcbc888b7d"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/end_data_name.lm2",
+          "status": "parsed",
+          "statements": 20,
+          "tokens": 84,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "daf0e3aed862510167cce390a62933b13dcf7c68229658ddd7ee2a305e356621"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/fixed_char_explicit_nul.lm2",
+          "status": "parsed",
+          "statements": 7,
+          "tokens": 33,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "0dd40c9b85015db1ec43db12052b207515b080241ddf8873bfad0f6fccd3c4df"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/fixed_char_literal.lm2",
+          "status": "parsed",
+          "statements": 8,
+          "tokens": 37,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "34c592fcc35fccb01901b14ae7a1cac4d0b08a424f787dba39172b53564e0143"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/fixed_string_extent_mismatch.lm2",
+          "status": "parsed",
+          "statements": 3,
+          "tokens": 11,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "139d55e9e56a77dcedfaf302d14bce2262bac52498babeed3f03566dfe11ce5a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/foreign_layout.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 25,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "90c659fc17e240756f6d8ad8a08b2f85eb56effd5715048a57454331d31cf11c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/foreign_layout_both.lm2",
+          "status": "parsed",
+          "statements": 6,
+          "tokens": 17,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "7a467f6df813e66981d49ca491af010bf3e0e523f45bc1c0ae3b6c99a06a4d9b"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/foreign_layout_refuted.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 25,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "dac63a8835d1c6af69ef02c242db5a2b55b353dbb7247b12472c271cc9fbe32b"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/foreign_layout_unsigned.lm2",
+          "status": "parsed",
+          "statements": 12,
+          "tokens": 33,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "0865c15949573f4968ab7acd4ae250467d4407364fed0163649ab4bf1f18169e"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/future_local_outer_binding.lm2",
+          "status": "parsed",
+          "statements": 12,
+          "tokens": 47,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "dedc05dfecfdfcbc239199b60f2bc907514b2a0caedd0250a3dd2caf752ec22a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/graph_forms.lm2",
+          "status": "parsed",
+          "statements": 37,
+          "tokens": 167,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "a9cf4796fa8a28eb0b9aef7fb443ce31fc25ea40c76f3caf5854ce7c14ce5dd0"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/grouped_address.lm2",
+          "status": "parsed",
+          "statements": 13,
+          "tokens": 53,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3f57ac4ccd4116201c0bba8b91a8f3c3b08973eff1594faced0ac758779c183c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/header_operators.lm2",
+          "status": "parsed",
+          "statements": 32,
+          "tokens": 235,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ac313145fa16b80c1990bd9e3555b28a7cf4ef1f0fe08cb08858e4a563c53f0b"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/header_operators_layout.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 27,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "1bf0681119087b97932ae7ded063ff4470cc7cfe38bad874bdc2b00e0a760cdc"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/helper_tree_active_owner.lm2",
+          "status": "parsed",
+          "statements": 24,
+          "tokens": 84,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c191ab9b653fb011daceeac0a3d72bb010610cf323229b33dfa4f136fe8d2ed6"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/helper_tree_free_lexical.lm2",
+          "status": "parsed",
+          "statements": 20,
+          "tokens": 72,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "f7ad4ab1957d4598c2830abeee8f0fdf907c123ee2be2560878effbc72ad8fd9"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/helper_tree_known_alias.lm2",
+          "status": "parsed",
+          "statements": 17,
+          "tokens": 70,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "67b3e1aea58a3ecde4754314bb6c5d4e68af623fbcb82e5deca0e095739b27a0"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/helper_tree_uninitialized.lm2",
+          "status": "parsed",
+          "statements": 14,
+          "tokens": 46,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c5e4c08fa3720555ceca24ba2d11f217a9bd68c5e531ef6b21321fc50ed2a52e"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/inactive_lexical_owner.lm2",
+          "status": "parsed",
+          "statements": 36,
+          "tokens": 133,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "85e6fda32b10e96e845ad91547282d68fe9d61dcdac7324ecf86753842b03c22"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/leaf_recheck_uninitialized.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 42,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "1361f851551360af8fa02a9af9bc7ae3cdaaafaf9e57ef31de16f12d86e2fc7b"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/loop_uninitialized.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 31,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d676a3d7bc759d20d5a299ef55c00d0c618713206717f9b0223a8fe957b96007"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/m1_data_code_semantics.lm2",
+          "status": "parsed",
+          "statements": 37,
+          "tokens": 156,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ff5a4bff044e7a5784abc87b7c8b4d17cccc8d33000f814538a9e0b99daf52b3"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/m1_data_default_demand.lm2",
+          "status": "parsed",
+          "statements": 44,
+          "tokens": 221,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "962c0cd8283b06b2f85c1f85fc887076bc4ff7ed80a4bdfe1cba146979b0e67e"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/m1_nested_fixed_array_interim.lm2",
+          "status": "parsed",
+          "statements": 29,
+          "tokens": 143,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "358ea28d918719096e0008bae619849f664ff87b8dd5828c19f89baa123b0dc4"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/m1_record_reference_native.lm2",
+          "status": "parsed",
+          "statements": 21,
+          "tokens": 94,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "55a0c9a9e2813b220d1dbf81baa72c070e7e1b28b24490e9cd15b6695a67eb22"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/mutable_method_pointer.lm2",
+          "status": "partial",
+          "statements": 16,
+          "tokens": 67,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 9,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "ec2067817faf435bd06b12b9d1087545dca39dc41beb17f8d8f435aa3ab2a441"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/named_copy_data.lm2",
+          "status": "parsed",
+          "statements": 16,
+          "tokens": 51,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "4c50f8f3ca13fa8b4f85f1fa1db0a615cbed8dc36e95af3114c2e06d86b7eb15"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/named_current_then_positional.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 46,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "a176178681a3771a2be41dcb6175d6c75931ba76b36a56f34f46076a1a7fd6a5"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/named_noncurrent_then_positional.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 36,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "1e25d7383837eb0fa56e0685b65a55fa316b6f7cd17f12da090d81b84f39ac48"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_atomic.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 81,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "82f1b8420a83b9da15dd02e17c5910474b333481539a8275d73a8fd33d89c67a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_callback.lm2",
+          "status": "partial",
+          "statements": 69,
+          "tokens": 418,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 24,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 30,
+              "column": 10
+            }
+          ],
+          "sourceSha256": "cfa5d08ba487194037068e1319bbb3cfb372885bfecb061f1a63976d72299d41"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_callback_address.lm2",
+          "status": "partial",
+          "statements": 18,
+          "tokens": 89,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 7,
+              "column": 11
+            }
+          ],
+          "sourceSha256": "ca22e57de9adb8a42858c2b17014970a9301a5df2ac5c9b1b9997b980fd0dacf"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_callback_again.lm2",
+          "status": "partial",
+          "statements": 26,
+          "tokens": 150,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 10,
+              "column": 10
+            }
+          ],
+          "sourceSha256": "c3b7130fa16df6fe9aefe62bcb6589656e6349c427949cf2e119a451e62399a0"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_callback_sync.lm2",
+          "status": "partial",
+          "statements": 23,
+          "tokens": 98,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 10,
+              "column": 11
+            }
+          ],
+          "sourceSha256": "32651b4f0bf7e3fd8d49499c82cf52a6721f257d800c423df55dd2a3f7937303"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_clock.lm2",
+          "status": "parsed",
+          "statements": 14,
+          "tokens": 138,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "a5fdc23d69cd604374a135233e8068f19340648ad2a4fa0c277e53319c46fadb"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_timespec.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 108,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "9a21e834e39d2be264d6c19b288b12803e71ef35c40161a6d7cde80c8acd0815"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/native_tls.lm2",
+          "status": "parsed",
+          "statements": 4,
+          "tokens": 14,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "84f581c26dd5aeb43abb26a4a414bee4fc75bd33605b9f377697ebc9296d261e"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/numeric_promotions.lm2",
+          "status": "parsed",
+          "statements": 8,
+          "tokens": 36,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "660b48104d75f0d763f079706cb97d5ce5f11e262c40915bf6b547d4b1f24ef6"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/operator_type_sizes.lm2",
+          "status": "partial",
+          "statements": 20,
+          "tokens": 185,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start ':'",
+              "line": 16,
+              "column": 60
+            }
+          ],
+          "sourceSha256": "3e73ba8c9c61ecaacdd3172e79277c155634e9503191f54a5bb19292326c070c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/pointer_depth_formal.lm2",
+          "status": "parsed",
+          "statements": 17,
+          "tokens": 81,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c3be9a68d75e59d7a00fbe61773ba0c6206be462b326282b13da152a94a56a24"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/pointer_depth_outside_actual.lm2",
+          "status": "parsed",
+          "statements": 21,
+          "tokens": 106,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ef119f2bb83c6c5a76a034e69137402daf7c8ecafe8453b886b641264aacba4b"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/pointer_depth_recursive_actual.lm2",
+          "status": "parsed",
+          "statements": 21,
+          "tokens": 104,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "da9a010108b3a80b2807754e625f61c92e64032a2815f23cf2230109532599e3"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/pointer_numeric_comparison.lm2",
+          "status": "parsed",
+          "statements": 20,
+          "tokens": 121,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "007adc6d77c481bf1d2aff0bb4df4ee91738d6fab03f825c613adf8937eec698"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/pointer_place_identity.lm2",
+          "status": "parsed",
+          "statements": 19,
+          "tokens": 86,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "aab314426041747e6056cf3a16b1e833dab71c36819a6bf3cad1b0e70adf1b7a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/posix_tls_failure.lm2",
+          "status": "parsed",
+          "statements": 7,
+          "tokens": 21,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c48f3593c65198809498bf4bfe10a29f249fc0e4666463667b14431c5b75cf38"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/posix_tls_failure_tls.lm2",
+          "status": "parsed",
+          "statements": 3,
+          "tokens": 10,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d60e07bbd81acd1e9d2713fad27da1c1b2d86dfb3dcd069049655949ac26365c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/ready_source_snapshot.lm2",
+          "status": "parsed",
+          "statements": 12,
+          "tokens": 46,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "5f91103707503808692b63543d26adf6fe6cba96a6f5c0cbc00da4bdce48fa55"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/receiving_default_outer.lm2",
+          "status": "partial",
+          "statements": 28,
+          "tokens": 125,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 17,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "f2d646f2da6668ccd50c03af605b79875e0758e473373e2dc81dd0bb78dc4581"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/receiving_places.lm2",
+          "status": "partial",
+          "statements": 83,
+          "tokens": 675,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 40,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "7afccaee4b13521a6f680044176c959c23860751b614be770165db43d57fe6b9"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/record_model_outer.lm2",
+          "status": "parsed",
+          "statements": 22,
+          "tokens": 130,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d545085aa2cce29a36917b304024e97dc3ac755ef799c38db4601f7e496ea5e7"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/recursive_flags_uninitialized.lm2",
+          "status": "parsed",
+          "statements": 17,
+          "tokens": 67,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "8313f8f898a28c80dae394a18fe3ec5cd4a5ddf140bce8492f68dffad55342d4"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/recursive_mutual.lm2",
+          "status": "parsed",
+          "statements": 24,
+          "tokens": 98,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "bd66ef35b9e2de5004b23cf8088cf05cdff1276ea682c13df309d55e5669a3aa"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/recursive_pointer_uninitialized.lm2",
+          "status": "parsed",
+          "statements": 14,
+          "tokens": 60,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "0809cf6b5f284c3926be286d16c2dd54c428db378bfcae2a003610a4a3dc0c24"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/recursive_self_branching.lm2",
+          "status": "parsed",
+          "statements": 28,
+          "tokens": 127,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6c928e6852f7b0032d10655b106879263a8ce767d358977c25798d3245de37ba"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/recursive_walk_tree.lm2",
+          "status": "parsed",
+          "statements": 81,
+          "tokens": 524,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "2dccfa545d13ac8b77007e4f1b46bc78506a3776bb05d58980ca11a4f0477bf0"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/reference_roles.lm2",
+          "status": "partial",
+          "statements": 26,
+          "tokens": 105,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 7,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "0a92e104705034f319728ea4f53646e26c2ebb35870c7ade43c4c883d2299272"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/return_scope.lm2",
+          "status": "parsed",
+          "statements": 18,
+          "tokens": 81,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "54a4ac84302ced7cd5ad119d69197f8b27e537de5be7f9ff5defe8b5e58fca60"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/semicolon_call.lm2",
+          "status": "parsed",
+          "statements": 12,
+          "tokens": 48,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "387735ba553d3b504969dceb7b402506f3ea3c11775fcedab0d8e6c914999d92"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/sibling_return.lm2",
+          "status": "parsed",
+          "statements": 31,
+          "tokens": 147,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ad44eedc7ef68320888df1d1fa43753628a2bdc960daa6a28467250a1d10d2c6"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/signature_actual_parent.lm2",
+          "status": "partial",
+          "statements": 21,
+          "tokens": 95,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 13,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "ad7f8311b92d5249db375c59fd4b4f74dc7c04303cbce39f0af482ceeb59b168"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/signature_alias_receive.lm2",
+          "status": "partial",
+          "statements": 22,
+          "tokens": 82,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 10,
+              "column": 7
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 11,
+              "column": 7
+            }
+          ],
+          "sourceSha256": "67332ee92aba894f775d253b5a13cc16cb81b24997718b1e8754f2ed38904f3c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/sizeof_prefix_types.lm2",
+          "status": "partial",
+          "statements": 14,
+          "tokens": 173,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 11,
+              "column": 42
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 12,
+              "column": 61
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 14,
+              "column": 65
+            }
+          ],
+          "sourceSha256": "a0c470f6d44d2c19bb2788daff96d8c14796d5b8e0320604c3e1bf342ec61c1c"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/sizeof_unevaluated.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 54,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6196d279c685d85652e64f56a32500a59accc44f97d7463b112923b2c4f91f1e"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/sizeof_unevaluated_updates.lm2",
+          "status": "parsed",
+          "statements": 8,
+          "tokens": 36,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "67a606f26b7bdad75b783c2e7c7d3a54950cb9e67857c08661456333ddbbaf19"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/source_method_pointer_refresh.lm2",
+          "status": "partial",
+          "statements": 22,
+          "tokens": 94,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 9,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "2573bab798b60c8e58b31a7afe19f64869b4164ceea1ead1608b8c9bc199e293"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/source_pointer_refresh.lm2",
+          "status": "partial",
+          "statements": 23,
+          "tokens": 97,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 9,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "0959e167880bf82e0c81537d27832b7b482617c9ca9fd65405c5ce6ed354d1e3"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/static_reference_read.lm2",
+          "status": "parsed",
+          "statements": 12,
+          "tokens": 43,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "26544e0df68ed053051f308c34ce09340a278822d29c07ccdcf11bc800d00da4"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/static_size_code.lm2",
+          "status": "parsed",
+          "statements": 10,
+          "tokens": 62,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ed906ceff606cc36f747d12d87e9ea48d7ac5db2dc2ebeaa211b69b3c50fea92"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/string_array_length.lm2",
+          "status": "parsed",
+          "statements": 6,
+          "tokens": 24,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "008eec7df68c32c5257859b27042a82ff5df9014f51839e4d7e54dedeaf963fd"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/string_pointer_record.lm2",
+          "status": "parsed",
+          "statements": 7,
+          "tokens": 27,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6ba4fb82728e06aa5f00f120aa43032a95b4e7519a4fc5a77ecde43c10327a1d"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/string_pointer_write.lm2",
+          "status": "parsed",
+          "statements": 8,
+          "tokens": 35,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3b602acb1515b0fde75c44fe105d4060871d238a586519841ce0441f7f754cbc"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/typed_api_pointer.lm2",
+          "status": "partial",
+          "statements": 24,
+          "tokens": 129,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 9,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 19,
+              "column": 34
+            }
+          ],
+          "sourceSha256": "9cf36a249baac52d628ba7c5a783d6988731a927e0db15d98ecc2408140c72e8"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/unconsumed_body.lm2",
+          "status": "parsed",
+          "statements": 16,
+          "tokens": 56,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d8c8acf0d434b643a3149e710f344236435f643ff9a066b87054a824157d6690"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/uninitialized_graph_write.lm2",
+          "status": "parsed",
+          "statements": 5,
+          "tokens": 14,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c1232bba7f9dbe67f53b73d118f2c2e38c0735aa6a691050259d886d5dfbe00e"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/uninitialized_read.lm2",
+          "status": "parsed",
+          "statements": 10,
+          "tokens": 34,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "fac86a9ab5877e2650575a93a3369e22fde002e4ca8b5c04642d6c9d508cb576"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/unknown_actual.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 33,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "1039908addb5d6712605154b29ad0f6ab2b6c3faf1c5e5b70dd91f815ab1f43a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/unknown_array_coordinates.lm2",
+          "status": "parsed",
+          "statements": 6,
+          "tokens": 34,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "4b735b5976cf55ab62807ac6365ffbae0d423d5dfcc751f7427ea52141586ee4"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/unread_uninitialized_input.lm2",
+          "status": "parsed",
+          "statements": 10,
+          "tokens": 34,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d32943919d9b8b81c710a7b7d2be94c5c30e566c90a4063aab592ebfa16de24a"
+        },
+        {
+          "source": "lmx-dev/bootstrap/tests/fixtures/wrong_actual_type.lm2",
+          "status": "parsed",
+          "statements": 8,
+          "tokens": 25,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "cf20a93adbc431ef20f0ac25b5347878fcbd5f25076f1dfd33d7523df1f1d9d7"
+        }
+      ],
+      "execution": "completed",
+      "counts": {
+        "parsed": 95,
+        "partial": 19
+      }
+    },
+    "lmx-dev/kernel-3": {
+      "parser": "lmx-dev/js-parser",
+      "profile": "repair-2026-12-14",
+      "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+      "results": [
+        {
+          "source": "lmx-dev/kernel-3/cases/struct_occurrence.lm2",
+          "status": "parsed",
+          "statements": 45,
+          "tokens": 301,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "961b291a30cca3031b1ec6ba30fd741cd06aa67c9d590778509b801ac8644e6a"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/actual_attempt.lm2",
+          "status": "partial",
+          "statements": 189,
+          "tokens": 1366,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 18,
+              "column": 13
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 19,
+              "column": 15
+            }
+          ],
+          "sourceSha256": "d17f7ab39f958c39764d31cfeef86243d0417af76f15aaf670f46e1829e9f27e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/admission.lm2",
+          "status": "parsed",
+          "statements": 418,
+          "tokens": 3893,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "770338ae992b007c7019bdd5b44045cd6840abd27025b986c7ac8bb7d13be23b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/arena.lm2",
+          "status": "partial",
+          "statements": 424,
+          "tokens": 3042,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 73,
+              "column": 63
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 131,
+              "column": 69
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 237,
+              "column": 100
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 359,
+              "column": 95
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 477,
+              "column": 69
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 479,
+              "column": 80
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 480,
+              "column": 66
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 484,
+              "column": 69
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 486,
+              "column": 80
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 487,
+              "column": 66
+            }
+          ],
+          "sourceSha256": "2c37a516a035dcd6c8dc3ff06c1e72fb51988b28f56d311075a5dc602a695167"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/array_commit.lm2",
+          "status": "parsed",
+          "statements": 71,
+          "tokens": 693,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "33e9a868e27d48736c226589a5a12be0baa6aa26ca45fa65f6efaa22b4bc6df5"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/array_snapshot.lm2",
+          "status": "parsed",
+          "statements": 86,
+          "tokens": 792,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "32f0480d5e4b698894d3de433ad6dc95a811a33a3640345d21fbf4ce382c169b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/arrays.lm2",
+          "status": "partial",
+          "statements": 283,
+          "tokens": 2381,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 291,
+              "column": 163
+            }
+          ],
+          "sourceSha256": "54e6ebb974f34345b05b348f9797bce85d34544c829d27a0cec9371bf600b130"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/binding.lm2",
+          "status": "partial",
+          "statements": 2502,
+          "tokens": 21223,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 367,
+              "column": 117
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1425,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1855,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2489,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2600,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2615,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2831,
+              "column": 78
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2835,
+              "column": 90
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2884,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2898,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "7168d8b47ef1d6ccbd32531e87b25175e504b171795ee5d312a9484f39115fdf"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/binding_control.lm2",
+          "status": "parsed",
+          "statements": 67,
+          "tokens": 499,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "97eff38f1421af198d29c86debb63ada4acaf152224087b0bceb4624cf260cff"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/builder.lm2",
+          "status": "partial",
+          "statements": 523,
+          "tokens": 4627,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 221,
+              "column": 170
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 456,
+              "column": 158
+            }
+          ],
+          "sourceSha256": "de89f2870f89a2fb19eeac3fd4f6cdc156109e4a30fae6da883286ef0dd92fc3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/callback.lm2",
+          "status": "partial",
+          "statements": 44,
+          "tokens": 372,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 8,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 18,
+              "column": 119
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 34,
+              "column": 103
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 43,
+              "column": 103
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 49,
+              "column": 103
+            }
+          ],
+          "sourceSha256": "23f2fd03c83dd4b24aba582ed348d9673a5cb21b56f44fcb2796217daee54672"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/calls.lm2",
+          "status": "partial",
+          "statements": 69,
+          "tokens": 401,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 2,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 3,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 25,
+              "column": 127
+            }
+          ],
+          "sourceSha256": "faa2badb59f309fdf28627d6cce9dd94e7c77ee969fd909f16854c011a23ec6e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/cdoor_records.lm2",
+          "status": "parsed",
+          "statements": 10,
+          "tokens": 27,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d0efefbf22fe4ae531f7aabd8a891b24ebdbe389abb5cb402f7a6e30ea78428a"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/checkpoint.lm2",
+          "status": "partial",
+          "statements": 71,
+          "tokens": 789,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 13,
+              "column": 135
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 39,
+              "column": 94
+            }
+          ],
+          "sourceSha256": "4f0ebc0802d8f8a11b8adedc425b1655af65764e9237d3bfd9122b91b4d6a5a3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/child.lm2",
+          "status": "partial",
+          "statements": 198,
+          "tokens": 1705,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 44,
+              "column": 133
+            }
+          ],
+          "sourceSha256": "904d56bc736f3de79f147812242e88a3529165982662be0fb55951b043d01884"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/clock.lm2",
+          "status": "parsed",
+          "statements": 48,
+          "tokens": 236,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "575389debcc9c65b71f4d900285631493fa24ec72f282fc37f3da38418c5259a"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/collection.lm2",
+          "status": "partial",
+          "statements": 588,
+          "tokens": 5943,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 15,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 75,
+              "column": 144
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 83,
+              "column": 78
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 133,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 152,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 171,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 198,
+              "column": 117
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 349,
+              "column": 100
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 350,
+              "column": 107
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 353,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 396,
+              "column": 102
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 399,
+              "column": 87
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 405,
+              "column": 93
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 408,
+              "column": 73
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 464,
+              "column": 82
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 485,
+              "column": 68
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 486,
+              "column": 83
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 502,
+              "column": 52
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 530,
+              "column": 38
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 567,
+              "column": 65
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 578,
+              "column": 58
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 580,
+              "column": 43
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 581,
+              "column": 54
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 584,
+              "column": 70
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 591,
+              "column": 54
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 593,
+              "column": 76
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 643,
+              "column": 83
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 647,
+              "column": 107
+            }
+          ],
+          "sourceSha256": "bbf0de55eee14eb7ba82a94daafb39309a0a9cd86718f90b40878b79d6a8ddea"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/conversion_index.lm2",
+          "status": "partial",
+          "statements": 151,
+          "tokens": 1287,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 16,
+              "column": 183
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 87,
+              "column": 81
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 119,
+              "column": 82
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 134,
+              "column": 92
+            }
+          ],
+          "sourceSha256": "b77ced7cf841886c4b33c83470e6fcbf440268ecf54aaa09c87c803813c0ae43"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/conversion_table.lm2",
+          "status": "partial",
+          "statements": 162,
+          "tokens": 1752,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 35,
+              "column": 175
+            }
+          ],
+          "sourceSha256": "236c85d4d623c578314c8b24fcb118f55f0b46d4cad5a69f0dc90b80aef67abd"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/counts.lm2",
+          "status": "parsed",
+          "statements": 32,
+          "tokens": 145,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "15e5c9f8b86c6c36673a9cc227e56403844716af6b9b465abeb99c0295c4aca8"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/deliver.lm2",
+          "status": "partial",
+          "statements": 245,
+          "tokens": 1830,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 13,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 14,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 15,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 127,
+              "column": 89
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 142,
+              "column": 134
+            }
+          ],
+          "sourceSha256": "007fa1bf4346656ba472faf9f21d3d2f695e25783a5262936be5c03040831b15"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/execution_roots.lm2",
+          "status": "partial",
+          "statements": 44,
+          "tokens": 349,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 12,
+              "column": 131
+            }
+          ],
+          "sourceSha256": "8743aa0a6431241e222ab10a8381aa076d04ced6d0ef1e9760d4b5b4fca58b31"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/executor.lm2",
+          "status": "partial",
+          "statements": 244,
+          "tokens": 2180,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 14,
+              "column": 77
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 84,
+              "column": 124
+            }
+          ],
+          "sourceSha256": "4a5c19bb047cb0b1f07b138cf786c20f4fd353d3bd5a674dacaa8723c5de1354"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/executor_mail.lm2",
+          "status": "partial",
+          "statements": 269,
+          "tokens": 2370,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 32,
+              "column": 132
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 50,
+              "column": 128
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 78,
+              "column": 129
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 132,
+              "column": 126
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 190,
+              "column": 153
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 192,
+              "column": 124
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 210,
+              "column": 102
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 220,
+              "column": 100
+            }
+          ],
+          "sourceSha256": "03707e3db9c33d8f78608d3f012a5bb16859a1bcd335c59c10c086487082d0d8"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/expression.lm2",
+          "status": "partial",
+          "statements": 1159,
+          "tokens": 9595,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1279,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1360,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "a6c6a1b8fd90dc960eb94014e47f79345baa653a45eb33b531dad7be2f407b9b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/extent.lm2",
+          "status": "partial",
+          "statements": 252,
+          "tokens": 2027,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 85,
+              "column": 221
+            }
+          ],
+          "sourceSha256": "1e11f9b16cefa2068bc215fbec80a872310f3a4c82ece56bead15fb0f6e9e1d2"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/fields.lm2",
+          "status": "partial",
+          "statements": 1143,
+          "tokens": 10058,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 148,
+              "column": 120
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 152,
+              "column": 111
+            }
+          ],
+          "sourceSha256": "1ead7863a2c96b47b295c63896fb10846ca5b0b510ba610a742ac49e2e6b3f54"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/frame_types.lm2",
+          "status": "partial",
+          "statements": 48,
+          "tokens": 383,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 42,
+              "column": 180
+            }
+          ],
+          "sourceSha256": "3b4964420a03c8f97a692e2926b5f57f59163a05f8c57ad07fd2d1688b25303b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/graph.lm2",
+          "status": "partial",
+          "statements": 66,
+          "tokens": 573,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 10,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 63,
+              "column": 54
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 68,
+              "column": 112
+            }
+          ],
+          "sourceSha256": "4c371ccabd0f6aea74f5d8cc466825acb1bf380729b077974aa20a26dd4016f4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/graph_transfer.lm2",
+          "status": "partial",
+          "statements": 415,
+          "tokens": 4156,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 89,
+              "column": 127
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 143,
+              "column": 132
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 167,
+              "column": 133
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 266,
+              "column": 45
+            }
+          ],
+          "sourceSha256": "b79b7f18bcb0dac43a33c6a7c3432acd7f95eaa24909c43855dff38d663a19f4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_callee.lm2",
+          "status": "parsed",
+          "statements": 47,
+          "tokens": 343,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6f33c956946d9ccb1b05c248cca82075de5fa3c65d248afc19df5061dd1efd01"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_cname.lm2",
+          "status": "parsed",
+          "statements": 98,
+          "tokens": 677,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ed681611e36db8d362beecf76d5fe8b33013564c88a75aa6bfd64a11a594b129"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_emit_decl.lm2",
+          "status": "parsed",
+          "statements": 635,
+          "tokens": 5649,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "df1ba569895cde4957bc4f56139e9b72bf5a98feb96e365053679b9ee5033e7d"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_emit_expr.lm2",
+          "status": "partial",
+          "statements": 1068,
+          "tokens": 8273,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 498,
+              "column": 52
+            }
+          ],
+          "sourceSha256": "c204ccdebe8d661c84450e4fc61043cc9adb8a63e6892470b4e3b684f252f369"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_emit_fn.lm2",
+          "status": "partial",
+          "statements": 393,
+          "tokens": 2803,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 334,
+              "column": 79
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 339,
+              "column": 91
+            }
+          ],
+          "sourceSha256": "352333877ca9585f0f06db06b549910df9f93ed28770814fecfdb3d0aedf10a3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_emit_header.lm2",
+          "status": "parsed",
+          "statements": 315,
+          "tokens": 2764,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "5804810fc79f911a783911d626276e6628ef1e95d1d8724a9d38db375b183266"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2",
+          "status": "partial",
+          "statements": 813,
+          "tokens": 6371,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 645,
+              "column": 42
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 647,
+              "column": 97
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 654,
+              "column": 101
+            }
+          ],
+          "sourceSha256": "0e919a258be05fa26c87e5edc74bdbe4283298dacfa0fed9466a8028d3b5883e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_graph.lm2",
+          "status": "partial",
+          "statements": 141,
+          "tokens": 1009,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 52,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "1dde234b01b7f2df26340bcc45ba29701d621a24d3ca39f7bfd2ea4788efaf5c"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_headers.lm2",
+          "status": "partial",
+          "statements": 855,
+          "tokens": 7637,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 30,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 66,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 425,
+              "column": 97
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 443,
+              "column": 108
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 713,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 714,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 715,
+              "column": 89
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 764,
+              "column": 104
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 765,
+              "column": 104
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 766,
+              "column": 107
+            }
+          ],
+          "sourceSha256": "e096b47112b8a7276bbfa6d5dff5f382b4536d474b8c80aea01f4d45a7925fa0"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_path.lm2",
+          "status": "parsed",
+          "statements": 75,
+          "tokens": 537,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "9d6f7619868217b3b6b6990ede9b8a8823c5e3c8a05fbf1941a2165999fa2c8d"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_platform.lm2",
+          "status": "parsed",
+          "statements": 98,
+          "tokens": 740,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d9e7214b571d6d9898c34302a1878bd588d850c0d10e7ec18e315ca5e398433b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_receivers.lm2",
+          "status": "parsed",
+          "statements": 288,
+          "tokens": 2374,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "69e82a9a86019e573bdf88253d001724546e0b57323c73a0608f983b89cfba5e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_state.lm2",
+          "status": "parsed",
+          "statements": 277,
+          "tokens": 1977,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3f0be01eab838bd1fad9444e162bd27457fd0e646487b449c92c6612efc795e2"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_text.lm2",
+          "status": "parsed",
+          "statements": 260,
+          "tokens": 1720,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6cacbe6a6197ef4a9ab882867df860fab2fc0ecd8a1283d0d9027425c537c4f1"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/l1_unit.lm2",
+          "status": "parsed",
+          "statements": 97,
+          "tokens": 824,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c7c005c4dd0500edcdfc34075a1ad3d7f8951730fa4661e55b76abb153b923ec"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/layout.lm2",
+          "status": "parsed",
+          "statements": 616,
+          "tokens": 3474,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "bd69298e9e67ede0579215def4fb97e66c2bd6f282e2b744f126b4b9c82b6aef"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/literal.lm2",
+          "status": "parsed",
+          "statements": 614,
+          "tokens": 4720,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "130cea13fc6b54c315605d97c6aa40552ca92f8edff773636bda03081d86046b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower.lm2",
+          "status": "partial",
+          "statements": 1367,
+          "tokens": 13478,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 130,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "ad53e2cd046d55542c1f53d1de9e7131602711013625680c0be5bce1ff90f087"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower_call.lm2",
+          "status": "partial",
+          "statements": 647,
+          "tokens": 6435,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 152,
+              "column": 75
+            }
+          ],
+          "sourceSha256": "dd629391a16b95ec86aca942253fa4eea44c6ebfacf6babcf0417efa91f08d25"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower_callback.lm2",
+          "status": "partial",
+          "statements": 48,
+          "tokens": 400,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 23,
+              "column": 82
+            }
+          ],
+          "sourceSha256": "0c5595939c5a929437e4fbf13b30a59382134c384221e6d36ebbfdd8b885fd42"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower_control.lm2",
+          "status": "parsed",
+          "statements": 29,
+          "tokens": 180,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "5fc4c9ada031730127494bdee75b91d17b55dc88e2666a737bba66046d37a197"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower_ref.lm2",
+          "status": "partial",
+          "statements": 623,
+          "tokens": 5915,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 159,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 232,
+              "column": 78
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 236,
+              "column": 110
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 293,
+              "column": 79
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 345,
+              "column": 91
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 349,
+              "column": 93
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 456,
+              "column": 90
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 515,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 637,
+              "column": 80
+            }
+          ],
+          "sourceSha256": "6cdbe1e59eaf0ff498e5af521f9fefbf3b42b9f589d678fa264f3ebb6745d89c"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower_synth.lm2",
+          "status": "partial",
+          "statements": 290,
+          "tokens": 3410,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 272,
+              "column": 82
+            }
+          ],
+          "sourceSha256": "9763d4b6db0cdb0b2e39229d47af99e6601717f0fa229222f29ef84368dfe5be"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower_text.lm2",
+          "status": "parsed",
+          "statements": 135,
+          "tokens": 893,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "1885c9ecdac6f441ab2cd79528d7b6cec583add4b11eef7f9e64d1c8899a85ea"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lower_unit.lm2",
+          "status": "partial",
+          "statements": 392,
+          "tokens": 3778,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 385,
+              "column": 88
+            }
+          ],
+          "sourceSha256": "4ac72807ff0df14731d03a3e06d57ffb90e2f25277e709e77c6ba8a833bc0f23"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/lowered.lm2",
+          "status": "partial",
+          "statements": 58,
+          "tokens": 442,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 57,
+              "column": 125
+            }
+          ],
+          "sourceSha256": "b5ca07d15469af759616d3bf34493c692607b6fdfc53405f049a4bd06d86b875"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/manager.lm2",
+          "status": "partial",
+          "statements": 168,
+          "tokens": 1277,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 2,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 3,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 4,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 5,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 6,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 7,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 23,
+              "column": 76
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 34,
+              "column": 122
+            }
+          ],
+          "sourceSha256": "5186a9f5d2816499dfc697d1a8286a5dd12b0d09dc1705d49115b8d9186bf36d"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/manager_running.lm2",
+          "status": "parsed",
+          "statements": 88,
+          "tokens": 650,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "4f60380a72e0189585a380a7ef9ce926b18424d87f5879e239ef8385a2b08b0f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/memory.lm2",
+          "status": "partial",
+          "statements": 162,
+          "tokens": 731,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 184,
+              "column": 38
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 188,
+              "column": 38
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 194,
+              "column": 39
+            }
+          ],
+          "sourceSha256": "fee82d95cbf9ab5a91669ab718ed95e8a0198f312a072f80cd8f887ddba7ce65"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/message.lm2",
+          "status": "partial",
+          "statements": 166,
+          "tokens": 1438,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 65,
+              "column": 154
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 69,
+              "column": 152
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 79,
+              "column": 153
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 83,
+              "column": 151
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 152,
+              "column": 67
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 158,
+              "column": 71
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 160,
+              "column": 70
+            }
+          ],
+          "sourceSha256": "e951d448962e95b096118adc0488458393d021746e0b54a5bcceff930707f1ca"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/modifiers.lm2",
+          "status": "partial",
+          "statements": 56,
+          "tokens": 395,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 23,
+              "column": 173
+            }
+          ],
+          "sourceSha256": "f252aa4e42b7cda0497027ad40cf392230e97d553112d6387ab89d237d3afb4e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/names.lm2",
+          "status": "partial",
+          "statements": 175,
+          "tokens": 1363,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 36,
+              "column": 164
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 98,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 125,
+              "column": 34
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 178,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "2fdb961421d425927f9313a8df0efd20a3190a402c1a8a94723c9493c37f2be9"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/operand.lm2",
+          "status": "parsed",
+          "statements": 69,
+          "tokens": 402,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "404a9c000ef9596d06956cb3876a4937f09b775c3cea559fcaea6a1b2adb7203"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/operator_registry.lm2",
+          "status": "partial",
+          "statements": 48,
+          "tokens": 382,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 10,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "0242db43268173757b64f29974e1639d8e0996f6ca84706c9f02dfee29078651"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/orphan.lm2",
+          "status": "partial",
+          "statements": 170,
+          "tokens": 1390,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 13,
+              "column": 123
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 27,
+              "column": 79
+            }
+          ],
+          "sourceSha256": "2daa0f828c26d7baa5cc6e6e735751be6836595a346217a6cd6de68b685d1d50"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/ownership.lm2",
+          "status": "parsed",
+          "statements": 138,
+          "tokens": 1070,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3ce289fe24e239094b3ef5cb5540c953eaf8557277144520339120a71ff49ba2"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/parser.lm2",
+          "status": "parsed",
+          "statements": 1536,
+          "tokens": 12037,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "4f4efc56014ccfaedd09d840a015cde652838ff8298e66a5f01911a20756acb4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/parser_service.lm2",
+          "status": "parsed",
+          "statements": 196,
+          "tokens": 1791,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "402c743c3f4b37849ee96e0d5b6532e56b91abf2076a052a03fb91c6b5381617"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/platform.lm2",
+          "status": "parsed",
+          "statements": 206,
+          "tokens": 979,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "143c749fc560cd1edf6e1ff8bdc83063dd5aadaf70cb50a46d47b731359180a3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/post.lm2",
+          "status": "partial",
+          "statements": 787,
+          "tokens": 6927,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 16,
+              "column": 12
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 17,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 18,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 19,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 22,
+              "column": 16
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 38,
+              "column": 71
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 46,
+              "column": 123
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 174,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 246,
+              "column": 57
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 373,
+              "column": 111
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 411,
+              "column": 125
+            }
+          ],
+          "sourceSha256": "909138c1ea27bdd57eeccb7a6ed7ca1d98b75e52540c734659ac8019007341ba"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/printer.lm2",
+          "status": "parsed",
+          "statements": 1053,
+          "tokens": 9378,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "aadf2f57853886b9a5365fcaa408c16cc7434f010065c1dd59c0860c40869ffb"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/process_deadline.lm2",
+          "status": "partial",
+          "statements": 90,
+          "tokens": 690,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 4,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 14,
+              "column": 117
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 50,
+              "column": 92
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 79,
+              "column": 104
+            }
+          ],
+          "sourceSha256": "f896dcf14d0ee476ad7e8da91b8b7c2e39ef3690aab8d3873ff550fd4a0622e7"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/records.lm2",
+          "status": "partial",
+          "statements": 199,
+          "tokens": 1668,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 23,
+              "column": 44
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 24,
+              "column": 48
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 25,
+              "column": 49
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 90,
+              "column": 67
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 92,
+              "column": 64
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 118,
+              "column": 52
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 130,
+              "column": 44
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 140,
+              "column": 118
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 168,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "e4d88be22cdcab063c1148111d62d53b28c28642cb45be4103a8c4f8c40446d3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/reparent.lm2",
+          "status": "partial",
+          "statements": 456,
+          "tokens": 4181,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 86,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 178,
+              "column": 149
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 197,
+              "column": 120
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 200,
+              "column": 87
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 214,
+              "column": 144
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 290,
+              "column": 50
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 357,
+              "column": 110
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 360,
+              "column": 94
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 379,
+              "column": 90
+            }
+          ],
+          "sourceSha256": "6d1281ccd422e8086e069a2bc6451036f758c08b2081f7ff5d22de138f0c0ebb"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/retention.lm2",
+          "status": "partial",
+          "statements": 254,
+          "tokens": 2256,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 27,
+              "column": 78
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 29,
+              "column": 78
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 30,
+              "column": 64
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 33,
+              "column": 77
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 91,
+              "column": 132
+            }
+          ],
+          "sourceSha256": "4bf9b44044457c72f9f37fe6af0c205e9ec01530206910765792875d496bc6be"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/running_lane.lm2",
+          "status": "parsed",
+          "statements": 57,
+          "tokens": 496,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "75f8dd368653268bebf58426ffece76d2c2650e7fa3f3f5e7cb166460ed72336"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/running_work.lm2",
+          "status": "partial",
+          "statements": 260,
+          "tokens": 2428,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 2,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 3,
+              "column": 12
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 11,
+              "column": 100
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 22,
+              "column": 100
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 35,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 89,
+              "column": 100
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 165,
+              "column": 132
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 187,
+              "column": 113
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 231,
+              "column": 100
+            }
+          ],
+          "sourceSha256": "9951e148f96a91f51d61d7dab0cd7b38199465b3d7c91720fa3baecd2d30b236"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/runtime_records.lm2",
+          "status": "partial",
+          "statements": 69,
+          "tokens": 483,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 15,
+              "column": 85
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 26,
+              "column": 85
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 32,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "a8957eec80d3e9d64951d8d647e900701177916d9f898875e16c8f0eefc37a34"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/scan.lm2",
+          "status": "parsed",
+          "statements": 1415,
+          "tokens": 10331,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6d7cfce65da4b49765307895c3737e785750ca25e0766faaef692994b2f4e5b1"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/schedule.lm2",
+          "status": "partial",
+          "statements": 63,
+          "tokens": 476,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 16,
+              "column": 125
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 35,
+              "column": 97
+            }
+          ],
+          "sourceSha256": "abac0a85989f39ba1d303ae9edb6713f04ec7d8df2e1840807f042c3ea029118"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/service.lm2",
+          "status": "partial",
+          "statements": 274,
+          "tokens": 2247,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 15,
+              "column": 82
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 25,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 55,
+              "column": 57
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 61,
+              "column": 109
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 212,
+              "column": 123
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 234,
+              "column": 115
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 258,
+              "column": 120
+            }
+          ],
+          "sourceSha256": "f2b778dc1892788d5cd2358df8a4d9f32ca6972f50fcfb56119af23447f8c741"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/settle.lm2",
+          "status": "partial",
+          "statements": 145,
+          "tokens": 1103,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 86,
+              "column": 100
+            }
+          ],
+          "sourceSha256": "448bc3f563a66c5f2c5d91c0fe6c78478be088533dc6ee16454aa7673472adc6"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/square_parts.lm2",
+          "status": "partial",
+          "statements": 94,
+          "tokens": 717,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 30,
+              "column": 54
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 60,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "250d0af67de219e8ba0483019e0464435821f0d41e2f29810d626762daf75d41"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/static.lm2",
+          "status": "parsed",
+          "statements": 520,
+          "tokens": 4355,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ab7a11027bfbb3a3e62dcb8ef4170f1386024653354406d5035303b3dc4bcbc4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/syntax_graph.lm2",
+          "status": "parsed",
+          "statements": 77,
+          "tokens": 525,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "5b7bbb3a286b85de8226e8161144a4783dd1ae10c02e06b66c8691dd9c1f24a0"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/sys.lm2",
+          "status": "parsed",
+          "statements": 13,
+          "tokens": 112,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "77584f74df04c60e18109443b41c60575c58321e02e4d8265239233d8cc657eb"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/tables.lm2",
+          "status": "partial",
+          "statements": 101,
+          "tokens": 753,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 26,
+              "column": 84
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 80,
+              "column": 171
+            }
+          ],
+          "sourceSha256": "9c2168550cbed2d12db4d0fc2bbbacd2fe39158b26dfb0c83eb92c94c3b8ede7"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/text.lm2",
+          "status": "parsed",
+          "statements": 63,
+          "tokens": 337,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c5e136448d40fb9f6466a9dcb09db6137658e382146869d0e13d5632ec1a23c4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/thread.lm2",
+          "status": "partial",
+          "statements": 687,
+          "tokens": 5203,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 2,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 3,
+              "column": 13
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 4,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 214,
+              "column": 87
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 311,
+              "column": 138
+            }
+          ],
+          "sourceSha256": "4c05b133b48ad115e4400c83b62ec2e59f41bc74a94874bc8eb8b499a5666ed4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/thread_mail.lm2",
+          "status": "partial",
+          "statements": 143,
+          "tokens": 1115,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 2,
+              "column": 12
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 3,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 4,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 5,
+              "column": 11
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 6,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "208a4988f383f407ede03c8fa3ceda92e93a338959e1ab3fd21e9c6143678486"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/thread_tls.lm2",
+          "status": "parsed",
+          "statements": 5,
+          "tokens": 18,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "00961805c3bdd0fd99380fe7f868d79d39f26c9fff971bd5607b4a56437e7697"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/translation.lm2",
+          "status": "parsed",
+          "statements": 105,
+          "tokens": 717,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "c88738ed49b1b2ceaa840ad2f494c85a5e99214b87e465e0ff7210d25f58580f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/translation_map.lm2",
+          "status": "parsed",
+          "statements": 203,
+          "tokens": 1598,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "b985f787e2bc441315e2b6a8e25e65669175d926c0dc13fd4de42ef07ee19d9a"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/translation_packet.lm2",
+          "status": "partial",
+          "statements": 127,
+          "tokens": 1389,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 33,
+              "column": 64
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 35,
+              "column": 138
+            }
+          ],
+          "sourceSha256": "3a590c38d1af185b589c1c4db6549f3155b522c8a609c68d07cc27b9949e89c6"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/translation_result.lm2",
+          "status": "parsed",
+          "statements": 63,
+          "tokens": 681,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "461186c2fc7dccf685e342804cb232a851715cd7f34f17183f228fa80fad503e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/translation_service.lm2",
+          "status": "partial",
+          "statements": 264,
+          "tokens": 2960,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 48,
+              "column": 399
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 225,
+              "column": 306
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 230,
+              "column": 220
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 263,
+              "column": 370
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 271,
+              "column": 111
+            }
+          ],
+          "sourceSha256": "fb84db5cf5e8a9a1a8d50a108a9dc9cd1ff051608ddc6e01daa6b1f765c84c29"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/translation_worker.lm2",
+          "status": "partial",
+          "statements": 141,
+          "tokens": 1664,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 65,
+              "column": 62
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 67,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 69,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 71,
+              "column": 136
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 85,
+              "column": 65
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 87,
+              "column": 131
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 98,
+              "column": 54
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 102,
+              "column": 81
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 132,
+              "column": 113
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 134,
+              "column": 60
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 136,
+              "column": 71
+            }
+          ],
+          "sourceSha256": "e955970e5c47ebbc457bcf4c060d5ea12bab9a20833a790bb26537b5323131bc"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/turn.lm2",
+          "status": "parsed",
+          "statements": 60,
+          "tokens": 492,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "9315a56e2c52d063401f3ec43e3f89107bb272cc8f15d478dcbd8e216f55da5d"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/types.lm2",
+          "status": "partial",
+          "statements": 1305,
+          "tokens": 11461,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 32,
+              "column": 84
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 57,
+              "column": 117
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 61,
+              "column": 66
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 94,
+              "column": 124
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 97,
+              "column": 120
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 100,
+              "column": 121
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 104,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 107,
+              "column": 131
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 110,
+              "column": 121
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 113,
+              "column": 123
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 116,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 119,
+              "column": 120
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 122,
+              "column": 121
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 127,
+              "column": 124
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 133,
+              "column": 85
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 176,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 179,
+              "column": 116
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 181,
+              "column": 115
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 185,
+              "column": 69
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 200,
+              "column": 75
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 202,
+              "column": 116
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 206,
+              "column": 70
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 213,
+              "column": 126
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 214,
+              "column": 124
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 215,
+              "column": 132
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 216,
+              "column": 127
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 218,
+              "column": 128
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 219,
+              "column": 124
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 515,
+              "column": 156
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 554,
+              "column": 169
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 571,
+              "column": 18
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 670,
+              "column": 73
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1096,
+              "column": 108
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1100,
+              "column": 62
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1105,
+              "column": 124
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1108,
+              "column": 120
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1111,
+              "column": 121
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1114,
+              "column": 123
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1117,
+              "column": 130
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1120,
+              "column": 120
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1123,
+              "column": 121
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1139,
+              "column": 104
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1276,
+              "column": 142
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1373,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 1405,
+              "column": 166
+            }
+          ],
+          "sourceSha256": "5eddbbcd9c78785189a81457d7a81c3593d640c4c330129100502c9ab1c3a3fd"
+        },
+        {
+          "source": "lmx-dev/kernel-3/kernel/typing.lm2",
+          "status": "partial",
+          "statements": 932,
+          "tokens": 9068,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 992,
+              "column": 18
+            }
+          ],
+          "sourceSha256": "aa68b671864d60b726db4fb91bb3b56a30977f9a70c9eee02c9130b35209f068"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/acceptance.lm2",
+          "status": "parsed",
+          "statements": 120,
+          "tokens": 1139,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3e69bcba379a5e24aeeae2bbeef33f24aa750d1461ae467c8285ddbe841169cc"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/actual_attempt.lm2",
+          "status": "parsed",
+          "statements": 305,
+          "tokens": 2806,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "56366fbfc42daea4f5a63c807f68eece57697a82139abd7ffa14480ba811ba5e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/array_commit.lm2",
+          "status": "parsed",
+          "statements": 93,
+          "tokens": 913,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "b538d82e3cb7ccc2441b2d6dc55f4f5531c61de49dfa4d042fff5370e277e4da"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/array_snapshot.lm2",
+          "status": "partial",
+          "statements": 219,
+          "tokens": 2129,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 35,
+              "column": 55
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 47,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 51,
+              "column": 65
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 53,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 57,
+              "column": 63
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 74,
+              "column": 59
+            }
+          ],
+          "sourceSha256": "134612fa3429eb62447288aa1210d1b749676b5146580a36e11f54d9d7b3ef7b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/array_snapshot_oom.lm2",
+          "status": "partial",
+          "statements": 150,
+          "tokens": 1420,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 59,
+              "column": 77
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 77,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 81,
+              "column": 65
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 83,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 87,
+              "column": 63
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 101,
+              "column": 65
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 125,
+              "column": 59
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 126,
+              "column": 80
+            }
+          ],
+          "sourceSha256": "7b0f3ca0a8148df488ee234e803d04ff9b5d22febb735d35430a7ffcae62ca02"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/array_snapshot_reason.lm2",
+          "status": "partial",
+          "statements": 137,
+          "tokens": 1304,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 77,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 81,
+              "column": 65
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 83,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 87,
+              "column": 63
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 126,
+              "column": 65
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 127,
+              "column": 80
+            }
+          ],
+          "sourceSha256": "e84ac772f94065db57fa4bece62f00d0e07da162b5171ccbaea2c89c0e0782cb"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/arrays.lm2",
+          "status": "partial",
+          "statements": 197,
+          "tokens": 2386,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 123,
+              "column": 41
+            }
+          ],
+          "sourceSha256": "a84076d1cb41a9839d5176350026eb2e9722556c58ae37696dbff83cc9995fa4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/base.lm2",
+          "status": "partial",
+          "statements": 30,
+          "tokens": 305,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 13,
+              "column": 69
+            }
+          ],
+          "sourceSha256": "7945291a7ebf231ed6fdef70f7b241c1d18f87d8e739f955fc9e01c73d91108a"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/binding.lm2",
+          "status": "parsed",
+          "statements": 355,
+          "tokens": 2954,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "f575b21733d7288720c8776156d22c1a1bc059c8cecb07d96530871498441df1"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/binding_draft.lm2",
+          "status": "partial",
+          "statements": 443,
+          "tokens": 3827,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 37,
+              "column": 79
+            }
+          ],
+          "sourceSha256": "7bec8d3277b13cbf3980534f03eb3a4cc662c506656c264200778cb7c242aaad"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/binding_find_compat.lm2",
+          "status": "parsed",
+          "statements": 75,
+          "tokens": 616,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "aad4254cd1f3fa171b6d910daf2f024d8064a0b36766b1765dcf98f0c22ffc20"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/binding_find_fault.lm2",
+          "status": "parsed",
+          "statements": 93,
+          "tokens": 762,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "9ab5ec4d919914629557540e2064acaa9ae68f00c63ab8df73d974eb58c627e2"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/binding_name_fault.lm2",
+          "status": "parsed",
+          "statements": 96,
+          "tokens": 741,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "bcb18000696042b0f567aa8b90b49f357f559dfe2e1ff46c4c66679dfc8640eb"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/c_call_one_actual.lm2",
+          "status": "parsed",
+          "statements": 9,
+          "tokens": 32,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "806a71be045d8e8d5a33224891669ebcc21377b69eddc569baedac78d7841228"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/callback.lm2",
+          "status": "parsed",
+          "statements": 38,
+          "tokens": 233,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d94cb127ec61d34ec7735774233ec54d6359609690a1d8c34af66a82ee14d9f2"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/child.lm2",
+          "status": "parsed",
+          "statements": 72,
+          "tokens": 527,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "181e89f29706e221b6086755a49ff88adaac1bbfbd95a84959fe36ecbbab81c4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/collect_current.lm2",
+          "status": "parsed",
+          "statements": 31,
+          "tokens": 218,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "5e3eedb1b17162776f86bfbcfae9a7cea51aaa1fd0a175c2c8c118540785b85e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/conversion_table.lm2",
+          "status": "parsed",
+          "statements": 90,
+          "tokens": 876,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "cd8aa65a6f4128c95d6897b38d2537daf362fa70e1d142b15220956bc652b0c6"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/executor.lm2",
+          "status": "partial",
+          "statements": 283,
+          "tokens": 4089,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 4,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 5,
+              "column": 10
+            }
+          ],
+          "sourceSha256": "ca69c6591b790a4d7b5b5b0bede7f638ca97b85a1b82871f4a1fc43cb7b378cf"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/executor_mail.lm2",
+          "status": "partial",
+          "statements": 181,
+          "tokens": 2070,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 75,
+              "column": 80
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 93,
+              "column": 75
+            }
+          ],
+          "sourceSha256": "f081a0589357e2ccf64a830674c93d69031140d40377bd0998ff8298a7b13a87"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/expression.lm2",
+          "status": "parsed",
+          "statements": 436,
+          "tokens": 3559,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "27fdb85e3eb60a78e0e39313a99eefe250711ed8d18fd97ae7a18d87ef4a906e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/expression_draft.lm2",
+          "status": "parsed",
+          "statements": 5,
+          "tokens": 20,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "4e94f731f377c4655f3fc614f8bcb5fa1fc60c2ee843ca79ef7ee17166c21d9b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/forms.lm2",
+          "status": "parsed",
+          "statements": 132,
+          "tokens": 950,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "e49c83a968b8c9814d0d4f793686722e25a5160a3b454fad0aa18472400c02e9"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/graph_dump.lm2",
+          "status": "partial",
+          "statements": 658,
+          "tokens": 5672,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 36,
+              "column": 100
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 60,
+              "column": 105
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 689,
+              "column": 95
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 726,
+              "column": 96
+            }
+          ],
+          "sourceSha256": "0e2407d12f5f344c9045ff49dd10c79a8c29d3533afeb008f988bfc7ab52baa4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/graph_tables.lm2",
+          "status": "parsed",
+          "statements": 66,
+          "tokens": 787,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "aa3862aed00dc1bf113c3a4a28a79814186383e75d3ef34c2249b9f7645b6742"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_binding_jump.lm2",
+          "status": "parsed",
+          "statements": 139,
+          "tokens": 1170,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "099221f7615e00b35dc0a9905577f02b7e45bbf1ad4ccc175946f6a9e12ca53b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_callee.lm2",
+          "status": "parsed",
+          "statements": 112,
+          "tokens": 937,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "bcfaaa0c2b2b94b7d3087306c2ea7bdcc06226fe4b8ca7861501276e52f01527"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_control_flow.lm2",
+          "status": "parsed",
+          "statements": 192,
+          "tokens": 1613,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ddfaff2f7c6ff7d0bb221c16a2d0438a28c76ac95b2a746ce75039c3a3c7c312"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_emit_decl.lm2",
+          "status": "parsed",
+          "statements": 222,
+          "tokens": 1856,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "a1f09101cb2c92e7e8d9c39642449f554535981d87ac06c1a75525e546d1352d"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_emit_expr.lm2",
+          "status": "parsed",
+          "statements": 174,
+          "tokens": 1338,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "68a6de7d18764a81a5bbd58498f0eda31627b688a59960614426f0b24db87e4b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_emit_fn.lm2",
+          "status": "parsed",
+          "statements": 132,
+          "tokens": 1167,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "4b38b90463dbfc6a022c93f3b756a204e2ce326442aeaeb9fb5019bf4f96d96e"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_emit_header.lm2",
+          "status": "parsed",
+          "statements": 168,
+          "tokens": 1389,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "838e7023146da40ae76272bef1535185ec2cf5cd9b318012cb73b80913e08418"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_emit_stmt.lm2",
+          "status": "parsed",
+          "statements": 156,
+          "tokens": 1222,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "b48d528504cb9f49b338174d97ad653838e9bb7154ed8108ddd226ae86426f38"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_graph.lm2",
+          "status": "parsed",
+          "statements": 89,
+          "tokens": 763,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "edbc960dd5c19bd824a301b4d73cf08d3842ae83169f7f7a6fdaf81908562a80"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_platform.lm2",
+          "status": "parsed",
+          "statements": 79,
+          "tokens": 466,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "35572a3e93490b1ad3d516f44ae6affcac8ce2e8e49096f873a4d16f7d3558b3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_receivers.lm2",
+          "status": "parsed",
+          "statements": 103,
+          "tokens": 1052,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "44dec3b3b972e948b106de5e6d00358f3be63db297a6885c4f6e30571ea6abf8"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_state.lm2",
+          "status": "parsed",
+          "statements": 223,
+          "tokens": 2877,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d2b74bf8870370f2502974fe2aef3aaa29a83b06b909f5903c0b62d115764913"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_text.lm2",
+          "status": "parsed",
+          "statements": 79,
+          "tokens": 1023,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6ecfb068fa9e93bb76dd1e05ddb7fcd960b58bf65f73063fad9c10f06b6d0a7b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/l1_unit.lm2",
+          "status": "parsed",
+          "statements": 391,
+          "tokens": 3782,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d984cdb8a06be094731097bf935898cdba5ff42a749a606ce038947c60a6a4e7"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/lexer.lm2",
+          "status": "parsed",
+          "statements": 158,
+          "tokens": 1597,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "f223b34660441deb958956a17c5efacf8791012dff07b9f0537d74b694980c7f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/lower.lm2",
+          "status": "parsed",
+          "statements": 246,
+          "tokens": 2201,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ac3d1ae844e393ae8959f3002a73bf6a6b62532db731c38095a64bc15a5b6fb4"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/lower_case.lm2",
+          "status": "partial",
+          "statements": 264,
+          "tokens": 2611,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 61,
+              "column": 82
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 127,
+              "column": 77
+            }
+          ],
+          "sourceSha256": "8b6b0057e315611e0486ae3cf8c6930719317b7c09bff3ad1c8629064bb9f7eb"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/lower_control_roundtrip.lm2",
+          "status": "parsed",
+          "statements": 175,
+          "tokens": 1504,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "e93a9e4af2ed7f90892cdd782e2ab8e04a931abe6031e1096ce7ae479b31a624"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/lower_draft.lm2",
+          "status": "partial",
+          "statements": 166,
+          "tokens": 1496,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 63,
+              "column": 79
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 97,
+              "column": 74
+            }
+          ],
+          "sourceSha256": "8aebf5d58d539c451e95e3764691ad616bede6cda07ac50eb8a7b6fa39b9227c"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/lower_run.lm2",
+          "status": "parsed",
+          "statements": 172,
+          "tokens": 1543,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "ab1f5ad93b69ce30ec82ed6314f989ac363c788b2aad1625d7227c3b43c6743a"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/mail.lm2",
+          "status": "parsed",
+          "statements": 455,
+          "tokens": 5344,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "e1c7e08a30efe04a6860f4535a386cdad73edec81c3c4ec5595645a787b1a3a7"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/memory.lm2",
+          "status": "partial",
+          "statements": 504,
+          "tokens": 6212,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 73,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 81,
+              "column": 90
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 86,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 93,
+              "column": 87
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 121,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 123,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 186,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 188,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 238,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 240,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 348,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 458,
+              "column": 90
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 507,
+              "column": 83
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 511,
+              "column": 90
+            }
+          ],
+          "sourceSha256": "7741dfbc44e2849bec31a67867eeb0e967a75cfaef92fe7e50d3c86330ee353c"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/names.lm2",
+          "status": "parsed",
+          "statements": 35,
+          "tokens": 350,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "01f3ef0c190673470439d689f53258c7f0e63bd789742795ad5a18755ccbd3fc"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/ownership.lm2",
+          "status": "partial",
+          "statements": 1034,
+          "tokens": 11025,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 76,
+              "column": 63
+            }
+          ],
+          "sourceSha256": "126e1399f4eb4adfe5e73a873f38b777f0f116c263f14e2b1ca58b44149642c7"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/p0_right_tail.lm2",
+          "status": "partial",
+          "statements": 236,
+          "tokens": 2464,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 126,
+              "column": 93
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 161,
+              "column": 93
+            }
+          ],
+          "sourceSha256": "462838d4a83e9a10a0ede205fd583f43a7d4c30c2196ef2da4f7e390a41a7595"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/p0_square_terminal.lm2",
+          "status": "partial",
+          "statements": 348,
+          "tokens": 4007,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 157,
+              "column": 81
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 158,
+              "column": 98
+            }
+          ],
+          "sourceSha256": "00e44832cc4840c5a8faf7119d1b8aef50f1b8e4f74897d3c6554f2cc3a20616"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/p6_address_dump.lm2",
+          "status": "parsed",
+          "statements": 29,
+          "tokens": 168,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "db7d7bfdb4e85ba8fb736a2623f5fb7670024d8d3a443de6bad8bb02a434b092"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/p6_binding_dump.lm2",
+          "status": "parsed",
+          "statements": 11,
+          "tokens": 70,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "35de4862ecd3f7884a738eacb6bfce4d87ae14c74a9196b99f384196272ec062"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/parser_output.lm2",
+          "status": "partial",
+          "statements": 631,
+          "tokens": 6611,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 411,
+              "column": 91
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 415,
+              "column": 96
+            }
+          ],
+          "sourceSha256": "6181f78177cc3308da2b5b48b8a1160f54110e0c9f24f96c0067fc2c41f3309f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/parser_random.lm2",
+          "status": "partial",
+          "statements": 2770,
+          "tokens": 18719,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2924,
+              "column": 99
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2925,
+              "column": 100
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2957,
+              "column": 112
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 2958,
+              "column": 113
+            }
+          ],
+          "sourceSha256": "7e0551f7bfa34883edef921c265c98c1e022d4ffb7dc5124e6617c6e9401232f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/parser_service.lm2",
+          "status": "partial",
+          "statements": 83,
+          "tokens": 935,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 8,
+              "column": 10
+            }
+          ],
+          "sourceSha256": "69ef5a952b9083180e486e74a15bd899aa61c544b62759f059feec0cabf51013"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/parser_set.lm2",
+          "status": "parsed",
+          "statements": 399,
+          "tokens": 3029,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "183d67a578800f1891e0ba1b4d5662d9ccf7777baad6d337f9ddc9e75a7ed94f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/parser_stream.lm2",
+          "status": "parsed",
+          "statements": 243,
+          "tokens": 1804,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "8f66cc08287a1c5f1b1b34448e1e737859b33492f4dba16e76d77a1f3b72b64b"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/physical.lm2",
+          "status": "partial",
+          "statements": 483,
+          "tokens": 5379,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 14,
+              "column": 160
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 18,
+              "column": 107
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 38,
+              "column": 97
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 89,
+              "column": 84
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 93,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 101,
+              "column": 85
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 103,
+              "column": 58
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 116,
+              "column": 34
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 118,
+              "column": 51
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 121,
+              "column": 55
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 130,
+              "column": 90
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 139,
+              "column": 115
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 155,
+              "column": 72
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 162,
+              "column": 68
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 166,
+              "column": 77
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 177,
+              "column": 87
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 178,
+              "column": 88
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 179,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 455,
+              "column": 128
+            }
+          ],
+          "sourceSha256": "5906d5cd12e9cd36e79b77d04e1e9b677a29447841f2ce80ed156a6c7da394e7"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/places.lm2",
+          "status": "partial",
+          "statements": 80,
+          "tokens": 444,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 70,
+              "column": 7
+            }
+          ],
+          "sourceSha256": "454a57dd54ae7d61b966c942bf371d0a23b44960b71541c977429189aa78b480"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/printer.lm2",
+          "status": "partial",
+          "statements": 522,
+          "tokens": 5022,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 465,
+              "column": 86
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 466,
+              "column": 87
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 493,
+              "column": 110
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 494,
+              "column": 111
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 498,
+              "column": 94
+            },
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 499,
+              "column": 96
+            }
+          ],
+          "sourceSha256": "1f8267e9e9ec760f189345a32fdf909a50dc0c85759755c4eb840c85a360e33f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/repair_graph.lm2",
+          "status": "parsed",
+          "statements": 47,
+          "tokens": 526,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "31e7c482d26a3016a8134f92d515c8f5ae41d3c4c38e7322235b666ae8b82b38"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/running.lm2",
+          "status": "parsed",
+          "statements": 403,
+          "tokens": 4091,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3d914d4eb0f36bcf5c4d46d300966e4f5b092cdc2f98e9b58bebc278aaab788d"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/running_loop.lm2",
+          "status": "parsed",
+          "statements": 28,
+          "tokens": 231,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d6c52d6e61a519b4ab8c70ca91c04076dfbd692fae1d4a49daacf6f9329be134"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/running_message.lm2",
+          "status": "parsed",
+          "statements": 21,
+          "tokens": 138,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "d48144407c70c20bf276d9e5390a933cf86b9230a5208bba451c99aeec50f5b6"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/running_reply.lm2",
+          "status": "parsed",
+          "statements": 100,
+          "tokens": 973,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "f047f4bae791e40427f61400bd64de6c3125cfed5ae8f6ff2a986c7ceb2df99c"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/s3a_machine.lm2",
+          "status": "parsed",
+          "statements": 269,
+          "tokens": 2286,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "041063b442b6b2a3aa51fb315108dad4b56ca6c13edfc09df30fb41302d462fe"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/static.lm2",
+          "status": "parsed",
+          "statements": 39,
+          "tokens": 248,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "85fbec60a2ab678ea42e646a7ef10bfd94796f1038ebc74e82ddd25c8ab6415f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/test_file.lm2",
+          "status": "parsed",
+          "statements": 38,
+          "tokens": 318,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "1354b84e4b63d37d27307d5f7070dff52ff12de2e8b591e0facd0eb6a18d4dca"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/thread.lm2",
+          "status": "partial",
+          "statements": 347,
+          "tokens": 3677,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 4,
+              "column": 10
+            },
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 5,
+              "column": 10
+            }
+          ],
+          "sourceSha256": "db348091535c2763c65024fbbed6919cb7bfa2c7e8d9c6edb9bc6ff9dc05a2c3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/thread_leave.lm2",
+          "status": "parsed",
+          "statements": 43,
+          "tokens": 314,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "9e779e2d640de45cb95e666d2c0448ca3acdf85dfa18f1fa0f8fa537314bd03f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation.lm2",
+          "status": "parsed",
+          "statements": 233,
+          "tokens": 2198,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "6063cba4961001c85cb95393783b9658f910c62a244ea5d8db1d17425bc82df1"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_map.lm2",
+          "status": "parsed",
+          "statements": 204,
+          "tokens": 2032,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "43db05fc49d6a30d7709fc326999e6b1f39ac464fd0afa8c7199f61cdfec3ac6"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_packet_owner.lm2",
+          "status": "parsed",
+          "statements": 105,
+          "tokens": 1006,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "3c9c7d75a7bdd53a8f7e303681665eaa028d75601580832e627c643f43995be3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_packet_smoke.lm2",
+          "status": "parsed",
+          "statements": 56,
+          "tokens": 449,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "e79af12aa5ab0fb09650d81dfd9e262f443c2043265a768e63ff90426834857f"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_result.lm2",
+          "status": "partial",
+          "statements": 154,
+          "tokens": 1681,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "a prefix operator must adjoin its operand",
+              "line": 50,
+              "column": 73
+            }
+          ],
+          "sourceSha256": "6c8419e81f4ed8d056695ed7051644c4115fd859b8fa7f9e5716756201db3ffb"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_result_invalid.lm2",
+          "status": "parsed",
+          "statements": 55,
+          "tokens": 406,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "80ca55214605d1bc5ed22203a045fa3cad2077fd8ef3cd16b0728d53f2239a40"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_service.lm2",
+          "status": "parsed",
+          "statements": 96,
+          "tokens": 1070,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "449a7ea54506860157c98d46c639f71ad33d500ca4c978f8a0b8475a0a03ad50"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_service_mail.lm2",
+          "status": "parsed",
+          "statements": 132,
+          "tokens": 1513,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "22873669c10560c46ba1f072156e299b5bd514dd225b099b37f72a02569c85e9"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_service_start.lm2",
+          "status": "partial",
+          "statements": 179,
+          "tokens": 1833,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 5,
+              "column": 10
+            }
+          ],
+          "sourceSha256": "17519dcb065160709f323fe5b841dbc7b3100bcc168008ce41d8e06eab0145a0"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/translation_worker.lm2",
+          "status": "parsed",
+          "statements": 110,
+          "tokens": 1104,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "e96c0928e2fed9b3ce71a7b1f54783131fb977b239cbcee24fe66b2cd9a52bc3"
+        },
+        {
+          "source": "lmx-dev/kernel-3/tests/typing.lm2",
+          "status": "parsed",
+          "statements": 39,
+          "tokens": 248,
+          "errors": [],
+          "unsupported": [],
+          "sourceSha256": "02e31929b72797efce8b28e2cfd1ad1abfd43ad772f1038c75e4e3a8754317ac"
+        }
+      ],
+      "execution": "completed",
+      "counts": {
+        "parsed": 98,
+        "partial": 84
+      }
+    }
+  }
+}

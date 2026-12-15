@@ -1,0 +1,19 @@
+# SD D5: the occurrence number 3 has no record (only two `x` fields) -- the norm wants the consumer refusal
+# at consumption (BRACKET_SUBPARSER #square-rejections class 5; the book, occurrence number absent).
+(
+    Observed:
+        int: done 0
+)
+sub: main () (
+    S:
+        int: x 11
+        int: x 22
+    int: done 0
+)
+    data\done := S\[3]x
+main()
+int: done main\data\done
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\done := done
+observe()

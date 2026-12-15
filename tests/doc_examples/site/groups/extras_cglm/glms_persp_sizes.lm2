@@ -1,0 +1,6 @@
+ReadGlmsPerspSizes:
+    proj :math\linear\cglm\mat4s
+    fovy :float
+    return: math\linear\cglm\vec4s
+    run:
+        return: math\linear\cglm\glms_persp_sizes(proj fovy)

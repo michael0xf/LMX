@@ -1,0 +1,33 @@
+probe:
+    Seen:
+        int: a 0
+        int: av 0
+        int: b 0
+        int: bv 0
+        int: c 0
+        int: cv 0
+        int: d 0
+        int: dv 0
+        int: e 0
+        int: ev 0
+        int: f 0
+        int: fv 0
+        int: x 0
+    run:
+        int: v 0
+        probe\Seen\a := 1 + v := 2 + 3
+        probe\Seen\av := v
+        probe\Seen\b := 10 * v := 2 + 3
+        probe\Seen\bv := v
+        probe\Seen\c := 1 + v := 2 * 3
+        probe\Seen\cv := v
+        probe\Seen\d := 1 + (v := 2) + 3
+        probe\Seen\dv := v
+        probe\Seen\e := (1 + v := 2 + 2) * (v + 1)
+        probe\Seen\ev := v
+        probe\Seen\f := v := 2 - 3
+        probe\Seen\fv := v
+        int: x 7
+        int: w (0 && (x := 1))
+        w := 1 || (x := 1)
+        probe\Seen\x := x

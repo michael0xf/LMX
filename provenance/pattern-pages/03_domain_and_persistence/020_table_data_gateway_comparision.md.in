@@ -1,0 +1,47 @@
+# 020. Table Data Gateway
+
+Шлюз таблицы собирает в одном месте операции чтения и записи для всех её строк.
+
+## Пример
+
+Прочитать balance строки 7, затем обновить balance строки 9 на 200. SQL и параметры сосредоточены в шлюзе.
+
+**Результат** — вызваны SELECT с id=7 и UPDATE с cents=200,id=9; данные не вставлены в текст SQL.
+
+Синтаксис ? в учебном драйвере — позиционный placeholder; адаптер переводит его в синтаксис конкретной БД. Транзакция определяется вызывающим.
+
+## LMX
+
+{{listing:LMX}}
+
+db.scalar(sql,id) и db.execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
+
+[Отдельный листинг](examples/lmx/020_table_data_gateway.lm3)
+
+## Python
+
+{{listing:Python}}
+
+[Отдельный листинг](examples/python/020_table_data_gateway.py)
+
+## C#
+
+{{listing:C#}}
+
+[Отдельный листинг](examples/csharp/020_table_data_gateway.cs)
+
+## Сопоставление
+
+LMX объединяет операции структурой, Python и C# классом. Это шлюз таблицы, а не объект одной строки.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Martin Fowler — Table Data Gateway](https://martinfowler.com/eaaCatalog/tableDataGateway.html) — Определение и границы паттерна.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

@@ -1,0 +1,1 @@
+int: status := document\netcdf\netcdf\ncabort(ncid), succeeded := status = 0

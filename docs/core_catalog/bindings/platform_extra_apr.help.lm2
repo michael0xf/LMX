@@ -1,0 +1,101 @@
+C99Help_platform_extra_apr:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "platform_extra:apr"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "seq.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/platform_extra_apr.lmx"
+    methodGuide :[]char "help/platform_extra_apr.md#method-capi_3abbbeae1e474cb4"
+    Brief:
+        title :[]char "APR: pool-owned hash entries"
+        summary :[]char "Apache Portable Runtime provides pools, collections and operating-system abstractions. Hash tables belong to a pool."
+        operation :[]char "Count two distinct keys after inserting alpha and beta into a fresh APR hash."
+        nativeSymbol :[]char "apr_hash_count"
+        cDeclaration :[]char "APR_DECLARE ( unsigned int ) apr_hash_count ( apr_hash_t * ht )"
+        nativeResult :[]char "unsigned int"
+        resultModel :[]char "uint"
+        adapterResult :[]char "uint"
+        version :[]char "1.7.6"
+        license :[]char "Apache-2.0; bundled permissive notices retained"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "APR — элементы хеш-таблицы в пуле"
+            summary :[]char "Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. Хеш-таблицы принадлежат пулу."
+            operation :[]char "Подсчёт двух разных ключей после вставки alpha и beta в новую хеш-таблицу APR."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Initialize APR and a pool, create a hash, and use APR_HASH_KEY_STRING or the correct explicit key lengths. Keep the key strings and values live."
+        condition01 :[]char "APR hash insertion borrows key/value storage; destroying the owner pool releases the hash. A null value means deletion, so the fixture uses nonnull values."
+    ---
+    Fixture:
+        entry :[]char "capi_3abbbeae1e474cb4"
+        adapter :[]char "seq\\hash_count"
+        call :[]char "seq\\hash_count"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "ht"
+            meaning :[]char "An apr_hash_t from a live APR pool, containing distinct keys alpha and beta with nonnull values."
+    ---
+    Examples:
+        usage:
+            ht :@seq\apr\apr_hash_t
+            return: uint
+            run:
+                return: seq\hash_count(ht)
+    ---
+    Tests:
+        file :[]char "platform_extra_apr.help.lm2"
+        entry :[]char "C99Help_platform_extra_apr\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_platform_extra_apr\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Count two distinct keys after inserting alpha and beta into a fresh APR hash."
+        behavior:
+            ht :@seq\apr\apr_hash_t
+            return: int
+            check:
+                input00_00 :@seq\apr\apr_hash_t ht
+                actual00 :uint C99Help_platform_extra_apr\Examples\usage\run(input00_00)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+            line :int 196
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for apr_hash_count."
+            sha256 :[]char "57644c8606c865c23a4b7edd7f029b6c9023458a220a06384e24bf9f1a7af3eb"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/apr/tables/apr_hash.c"
+            line :int 402
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns the number of entries, not the size of the bucket array."
+            sha256 :[]char "8055fa10c5b95eb143b9b887b076e34960aa78ab3ddd6803fd5cac82206ac52f"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/apr/tables/apr_hash.c"
+            line :int 399
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Null-valued insertion is the deletion/no-entry case."
+            sha256 :[]char "8055fa10c5b95eb143b9b887b076e34960aa78ab3ddd6803fd5cac82206ac52f"
+        upstream000:
+            url :[]char "https://archive.apache.org/dist/apr/apr-1.7.6.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://apr.apache.org/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/apr/tables/apr_hash.c"
+            line :int 402
+            kind :[]char "c_source"
+            symbol :[]char "apr_hash_count"
+            sha256 :[]char "8055fa10c5b95eb143b9b887b076e34960aa78ab3ddd6803fd5cac82206ac52f"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-402"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-402"

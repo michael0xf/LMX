@@ -1,0 +1,56 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -6871,4 +6871,6 @@
+         if: kind != 4
+-            # A primitive field is a value. Only a formed expression or
+-            # receiver consumes operands; a bare word is no nullary call.
++            # A word reached as CODE resolves in this activation. Reading its value does not launch it.
++            # A Structure held as data reaches this branch only when a receiver selects its body.
++            if: kind = 2
++                status := lmx_graph_eval_value(g, code, raw, @ discarded)
+             i := i + 1U
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -693,2 +693,14 @@
+
++# Emit a read in the active CODE scope. The generated program looks up the original holder and slot at execution.
++fn: lm_graph_emit_evaluated_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: holder; size_t: index; int@: temps; char@: leave_failure; int@: temp) int
++    int: value temps[0]
++    int: status 0
++    temps[0] := value + 1
++    c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_eval_value(l2_g, lmx_call_code, lmx_graph_get_in(l2_g, ", value)
++    status := lm_graph_emit_address(g, f, scope, holder)
++    c.fprintf(f, ", %zuU), @ l2_v%d) != 0\n            %s\n", index, value, leave_failure)
++    temp[0] := value
++    return: status
++end: lm_graph_emit_evaluated_operand
++
+ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: holder; size_t: index; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int@: temp) int
+@@ -711,9 +723,3 @@
+     if: type_form = 2 || type_form = 4 || (kind = 4 && c.lmx_graph_name_of(g, raw) = state\w_nil)
+-        value := temps[0]
+-        temps[0] := value + 1
+-        c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_eval_value(l2_g, lmx_call_code, lmx_graph_get_in(l2_g, ", value)
+-        status := lm_graph_emit_address(g, f, scope, holder)
+-        c.fprintf(f, ", %zuU), @ l2_v%d) != 0\n            %s\n", index, value, leave_failure)
+-        temp[0] := value
+-        return: status
++        return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
+     ---
+@@ -805,9 +811,3 @@
+         if: count = 2U && word = state\w_deref
+-            value := temps[0]
+-            temps[0] := value + 1
+-            c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_eval_value(l2_g, lmx_call_code, lmx_graph_get_in(l2_g, ", value)
+-            status := lm_graph_emit_address(g, f, scope, holder)
+-            c.fprintf(f, ", %zuU), @ l2_v%d) != 0\n            %s\n", index, value, leave_failure)
+-            temp[0] := value
+-            return: status
++            return: lm_graph_emit_evaluated_operand(g, f, scope, holder, index, temps, leave_failure, temp)
+         status := lm_graph_emit_number(g, f, scope, holder, index, temps, decl_names, decl_slots, decl_n, @ number)
+@@ -2363,3 +2363,4 @@
+         if: kind != 4
+-            # Raw primitive values stand; a bare word has no call arguments.
++            if: kind = 2
++                status := lm_graph_emit_evaluated_operand(g, f, code, body, i, temps, leave_failure, @ result)
+             i := i + 1U

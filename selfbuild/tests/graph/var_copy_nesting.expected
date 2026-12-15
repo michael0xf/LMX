@@ -1,0 +1,16 @@
+Observed:
+    int: seen 9
+end: Observed
+fn: probe () int (
+    Box:
+        int: kk 9
+        Code:
+            int: r 0
+            :=: (data \ r) kk
+        end: Code
+    end: Box
+)
+    Box\Code()
+    return: (((data \ Box) \ Code) \ r)
+end: probe
+Main: (:= (Observed \ seen) (probe))

@@ -1,0 +1,13 @@
+PrioritiesTemplate:
+    name :[]char
+    return: int
+
+PrioritySignature :: @PrioritiesTemplate
+
+PriorityProvider:
+    query :[]char
+    return: int
+    lookup:
+        return: sys.priority(query)
+
+priorityCall :@PrioritySignature @(PriorityProvider\lookup)

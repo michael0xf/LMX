@@ -1,0 +1,17 @@
+Example:
+    @: values next
+    return: @
+    run:
+        throws: copy(@(sys.resize\throws))
+        n :int length(values)
+        same :[]int []
+        sys.resize(same n)
+        i :int (n - 1)
+        while: i > 0
+            same[i] := values[i] = values[i - 1]
+            values[i] := values[i - 1]
+            i -= 1
+        if: n > 0
+            same[0] := values[0] = next
+            values[0] := next
+        return: same

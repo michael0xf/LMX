@@ -1,0 +1,26 @@
+include: "../image.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "<svgtiny.h>"
+
+SvgtinyNative:
+    RgbCall:
+        int: red green blue
+        return: int
+        run:
+            return: c.svgtiny_RGB(red, green, blue)
+    ---
+    RgbCallSignature :: RgbCall
+    rgb :@RgbCallSignature @(RgbCall\run)
+    Svgtiny_OKCall:
+        return: image\svg\libsvgtiny\svgtiny_code
+        run:
+            return: c.svgtiny_OK
+    ---
+    Svgtiny_OKCallSignature :: Svgtiny_OKCall
+    svgtiny_OK :@Svgtiny_OKCallSignature @(Svgtiny_OKCall\run)
+    Svgtiny_PATH_MOVECall:
+        return: int
+        run:
+            return: c.svgtiny_PATH_MOVE
+    ---
+    Svgtiny_PATH_MOVECallSignature :: Svgtiny_PATH_MOVECall
+    svgtiny_PATH_MOVE :@Svgtiny_PATH_MOVECallSignature @(Svgtiny_PATH_MOVECall\run)

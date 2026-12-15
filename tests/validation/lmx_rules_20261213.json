@@ -1,0 +1,22 @@
+{
+  "revision_name": "type-heads-and-call-frames-2026-12-13",
+  "revision": "2026-12-13",
+  "authoritative_input": "git archive --format=tar 896023689df9d69ce4ee5082d03b797b9c1df81e docs/spec",
+  "authoritative_input_sha256": "78d0793d130d3bc62e2fd46b46dd0b743286a2701b2ac9ba263e00489a269e72",
+  "source_commit": "896023689df9d69ce4ee5082d03b797b9c1df81e",
+  "scope": "Static verification of the documentation and examples. No production compiler or runtime execution.",
+  "source_format": "SOURCE_FORMAT_CHECK_PASS",
+  "operator_contract": {
+    "status": "PASS",
+    "kind": "limited_source_and_metadata_checks",
+    "checks": 271,
+    "failed": [],
+    "production_parser": "NOT_RUN",
+    "translator": "NOT_RUN",
+    "lmx_runtime": "NOT_RUN",
+    "dependent_result_provider": "PD01_REQUIRED_NOT_IMPLEMENTED",
+    "metadata_sha256": "614294acd3e42bd2e45cd5fd3286f63a14f6b24d7f3c3f234cb4ad495ecb5d42"
+  },
+  "receiver_source": "Limited source/package checks; not LMX parsing, compilation or execution",
+  "runtime_executed": false
+}

@@ -1,0 +1,157 @@
+# frames_census.py on lmx-dev/kernel-draft/kernel, revision be41b7774, 13 December 2026
+# command: python -B lmx-dev/redesign/fable/tools/frames_census.py lmx-dev/kernel-draft/kernel --list
+files 94 | groups with methods 1137 | methods 1645
+writes of an own formal: 101 in 23 methods of 13 groups
+A  sibling calls of a writing method: 35 sites, 22 callers, 8 groups; read after: 25 sites
+B  a later actual reads a formal an earlier actual sets: 0 sites
+C  an explicit actual, then the caller reads its own formal: 5 sites, 5 callers
+A l1_cname.lm2:124 L1CName: name calls begin, formal out (read after)
+A l1_cname.lm2:124 L1CName: name calls begin, formal room
+A l1_cname.lm2:124 L1CName: name calls begin, formal used
+A l1_emit_decl.lm2:653 L1EmitDecl: declaration_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:653 L1EmitDecl: declaration_text calls begin, formal room
+A l1_emit_decl.lm2:653 L1EmitDecl: declaration_text calls begin, formal used
+A l1_emit_decl.lm2:752 L1EmitDecl: enum_def_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:752 L1EmitDecl: enum_def_text calls begin, formal room
+A l1_emit_decl.lm2:752 L1EmitDecl: enum_def_text calls begin, formal used
+A l1_emit_decl.lm2:742 L1EmitDecl: fnptr_def_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:742 L1EmitDecl: fnptr_def_text calls begin, formal room
+A l1_emit_decl.lm2:742 L1EmitDecl: fnptr_def_text calls begin, formal used
+A l1_emit_decl.lm2:757 L1EmitDecl: prototype_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:757 L1EmitDecl: prototype_text calls begin, formal room
+A l1_emit_decl.lm2:757 L1EmitDecl: prototype_text calls begin, formal used
+A l1_emit_decl.lm2:646 L1EmitDecl: signature_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:646 L1EmitDecl: signature_text calls begin, formal room
+A l1_emit_decl.lm2:646 L1EmitDecl: signature_text calls begin, formal used
+A l1_emit_decl.lm2:732 L1EmitDecl: struct_def_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:732 L1EmitDecl: struct_def_text calls begin, formal room
+A l1_emit_decl.lm2:732 L1EmitDecl: struct_def_text calls begin, formal used
+A l1_emit_decl.lm2:737 L1EmitDecl: struct_forward_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:737 L1EmitDecl: struct_forward_text calls begin, formal room
+A l1_emit_decl.lm2:737 L1EmitDecl: struct_forward_text calls begin, formal used
+A l1_emit_decl.lm2:747 L1EmitDecl: type_alias_text calls begin, formal out (read after)
+A l1_emit_decl.lm2:747 L1EmitDecl: type_alias_text calls begin, formal room
+A l1_emit_decl.lm2:747 L1EmitDecl: type_alias_text calls begin, formal used
+A l1_emit_expr.lm2:1232 L1EmitExpr: actuals_text calls begin, formal out (read after)
+A l1_emit_expr.lm2:1232 L1EmitExpr: actuals_text calls begin, formal room
+A l1_emit_expr.lm2:1232 L1EmitExpr: actuals_text calls begin, formal used
+A l1_emit_expr.lm2:1243 L1EmitExpr: actuals_text calls run, formal failed (read after)
+A l1_emit_expr.lm2:1200 L1EmitExpr: expr_text calls begin, formal out (read after)
+A l1_emit_expr.lm2:1200 L1EmitExpr: expr_text calls begin, formal room
+A l1_emit_expr.lm2:1200 L1EmitExpr: expr_text calls begin, formal used
+A l1_emit_expr.lm2:1212 L1EmitExpr: expr_text calls run, formal failed (read after)
+A l1_emit_expr.lm2:593 L1EmitExpr: literal_text calls begin, formal out (read after)
+A l1_emit_expr.lm2:593 L1EmitExpr: literal_text calls begin, formal room
+A l1_emit_expr.lm2:593 L1EmitExpr: literal_text calls begin, formal used
+A l1_emit_expr.lm2:1056 L1EmitExpr: run calls close, formal count
+A l1_emit_expr.lm2:1056 L1EmitExpr: run calls close, formal deref_state
+A l1_emit_expr.lm2:1056 L1EmitExpr: run calls close, formal last_kind
+A l1_emit_fn.lm2:385 L1EmitFn: unit_text calls begin, formal out (read after)
+A l1_emit_fn.lm2:385 L1EmitFn: unit_text calls begin, formal room (read after)
+A l1_emit_fn.lm2:385 L1EmitFn: unit_text calls begin, formal used (read after)
+A l1_emit_fn.lm2:397 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:401 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:414 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:419 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:431 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:437 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:443 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:460 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:464 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:469 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:471 L1EmitFn: unit_text calls unit_begin, formal failed
+A l1_emit_fn.lm2:397 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:401 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:414 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:419 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:431 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:437 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:443 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:460 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:464 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:469 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:471 L1EmitFn: unit_text calls unit_begin, formal name_capacity
+A l1_emit_fn.lm2:397 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:401 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:414 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:419 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:431 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:437 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:443 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:460 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:464 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:469 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:471 L1EmitFn: unit_text calls unit_begin, formal name_count
+A l1_emit_fn.lm2:397 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:401 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:414 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:419 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:431 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:437 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:443 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:460 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:464 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:469 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:471 L1EmitFn: unit_text calls unit_begin, formal names
+A l1_emit_fn.lm2:397 L1EmitFn: unit_text calls unit_begin, formal stack (read after)
+A l1_emit_fn.lm2:401 L1EmitFn: unit_text calls unit_begin, formal stack (read after)
+A l1_emit_fn.lm2:414 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:419 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:431 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:437 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:443 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:460 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:464 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:469 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:471 L1EmitFn: unit_text calls unit_begin, formal stack
+A l1_emit_fn.lm2:397 L1EmitFn: unit_text calls unit_begin, formal stack_count (read after)
+A l1_emit_fn.lm2:401 L1EmitFn: unit_text calls unit_begin, formal stack_count (read after)
+A l1_emit_fn.lm2:414 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:419 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:431 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:437 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:443 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:460 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:464 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:469 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:471 L1EmitFn: unit_text calls unit_begin, formal stack_count
+A l1_emit_fn.lm2:397 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:401 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:414 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:419 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:431 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:437 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:443 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:460 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:464 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:469 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_fn.lm2:471 L1EmitFn: unit_text calls unit_begin, formal stack_room
+A l1_emit_header.lm2:25 L1EmitHeader: write calls begin, formal out (read after)
+A l1_emit_header.lm2:25 L1EmitHeader: write calls begin, formal room
+A l1_emit_header.lm2:25 L1EmitHeader: write calls begin, formal used
+A l1_emit_stmt.lm2:890 L1EmitStmt: block_text calls begin, formal out (read after)
+A l1_emit_stmt.lm2:890 L1EmitStmt: block_text calls begin, formal room
+A l1_emit_stmt.lm2:890 L1EmitStmt: block_text calls begin, formal used
+A l1_receivers.lm2:228 L1Receivers: include_text calls begin, formal out (read after)
+A l1_receivers.lm2:228 L1Receivers: include_text calls begin, formal room
+A l1_receivers.lm2:228 L1Receivers: include_text calls begin, formal used
+A l1_receivers.lm2:233 L1Receivers: include_unit_text calls begin, formal out (read after)
+A l1_receivers.lm2:233 L1Receivers: include_unit_text calls begin, formal room
+A l1_receivers.lm2:233 L1Receivers: include_unit_text calls begin, formal used
+A l1_receivers.lm2:305 L1Receivers: layout_unit_text calls begin, formal out (read after)
+A l1_receivers.lm2:305 L1Receivers: layout_unit_text calls begin, formal room
+A l1_receivers.lm2:305 L1Receivers: layout_unit_text calls begin, formal used
+A l1_receivers.lm2:252 L1Receivers: tls_unit_text calls begin, formal out (read after)
+A l1_receivers.lm2:252 L1Receivers: tls_unit_text calls begin, formal room
+A l1_receivers.lm2:252 L1Receivers: tls_unit_text calls begin, formal used
+A l1_text.lm2:299 L1Text\sink: c99_job calls begin, formal out (read after)
+A l1_text.lm2:299 L1Text\sink: c99_job calls begin, formal room
+A l1_text.lm2:299 L1Text\sink: c99_job calls begin, formal used
+A l1_text.lm2:292 L1Text\sink: ident_job calls begin, formal out (read after)
+A l1_text.lm2:292 L1Text\sink: ident_job calls begin, formal room
+A l1_text.lm2:292 L1Text\sink: ident_job calls begin, formal used
+C binding.lm2:1899 Binding\walk_name: declared calls declared, formal walk
+C binding.lm2:2373 Binding\walk_type_to_int: shape calls shape, formal walk
+C reparent.lm2:391 Reparent\home_moved_view_proposed_external_prepare\context: subjects calls subjects, formal context
+C thread.lm2:713 Thread\item_ticks_now: within calls children, formal item
+C translation_service.lm2:271 TranslationService\arena_letter_asker_service_number: payload calls payload, formal arena

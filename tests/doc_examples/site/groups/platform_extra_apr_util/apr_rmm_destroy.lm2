@@ -1,0 +1,2 @@
+observed :os\memory\apr_util\apr_status_t os\memory\apr_util\rmm_destroy(rmm)
+matched :int (observed = expectedStatus)

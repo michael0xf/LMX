@@ -1,0 +1,152 @@
+C99Help_extras_whereami:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "extras:whereami"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "os.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/extras_whereami.lmx"
+    methodGuide :[]char "help/extras_whereami.md#method-capi_5f8b741ff264264e"
+    Brief:
+        title :[]char "Executable path discovery"
+        summary :[]char "Discover the current executable or module path using the selected host implementation. Returned path bytes are not automatically NUL-terminated."
+        operation :[]char "Probe the exact executable-path byte length without writing a destination buffer."
+        nativeSymbol :[]char "wai_getExecutablePath"
+        cDeclaration :[]char "int wai_getExecutablePath ( char * out , int capacity , int * dirname_length )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "pinned upstream HEAD"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Путь исполняемого файла"
+            summary :[]char "Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. Завершающий NUL к байтам пути автоматически не добавляется."
+            operation :[]char "Чтение точной длины пути исполняемого файла в байтах без записи в выходной буфер."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The host fixture supplies the independently known executable-path byte length as a positive int."
+        condition01 :[]char "Use an explicitly supported native host; this operation cannot be made OS-independent."
+    ---
+    Fixture:
+        entry :[]char "capi_5f8b741ff264264e"
+        adapter :[]char "os\\path\\wai_getExecutablePath"
+        call :[]char "os\\path\\wai_getExecutablePath"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "out"
+            meaning :[]char "Admitted null char pointer; this is the documented length-probe form."
+        argument01:
+            name :[]char "capacity"
+            meaning :[]char "No destination buffer is supplied."
+            valueNotation :[]char "0"
+        argument02:
+            name :[]char "dirname_length"
+            meaning :[]char "Admitted null int pointer; the dirname length is not requested."
+    ---
+    Examples:
+        usage:
+            out :@char
+            capacity :int
+            dirname_length :@int
+            return: int
+            run:
+                return: os\path\wai_getExecutablePath(out capacity dirname_length)
+    ---
+    Tests:
+        file :[]char "extras_whereami.help.lm2"
+        entry :[]char "C99Help_extras_whereami\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_extras_whereami\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Probe the exact executable-path byte length without writing a destination buffer."
+        expectedFixture :[]char "Byte length of the exact executable path recorded independently by the host test harness; excludes NUL. Reject negative or zero expectations."
+        behavior:
+            out :@char
+            capacity :int
+            dirname_length :@int
+            expectedPathLength :int
+            return: int
+            check:
+                wanted :int expectedPathLength
+                if: wanted < (1)
+                    return: 0
+                input00_00 :@char out
+                input00_01 :int capacity
+                input00_02 :@int dirname_length
+                actual00 :int C99Help_extras_whereami\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (wanted)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.h"
+            line :int 20
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The documented first call uses NULL,0,NULL and returns path length excluding NUL, or -1 on failure."
+            sha256 :[]char "963b9e636302016f176f6fcc740992f240cefa489c0fbc752b3c4abf43e468d0"
+        upstream000:
+            url :[]char "https://codeload.github.com/gpakosz/whereami/tar.gz/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/gpakosz/whereami"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            line :int 152
+            kind :[]char "c_source"
+            symbol :[]char "wai_getExecutablePath"
+            sha256 :[]char "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-152"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-152"
+        nativeImplementation001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            line :int 203
+            kind :[]char "c_source"
+            symbol :[]char "wai_getExecutablePath"
+            sha256 :[]char "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-203"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-203"
+        nativeImplementation002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            line :int 391
+            kind :[]char "c_source"
+            symbol :[]char "wai_getExecutablePath"
+            sha256 :[]char "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-391"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-391"
+        nativeImplementation003:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            line :int 499
+            kind :[]char "c_source"
+            symbol :[]char "wai_getExecutablePath"
+            sha256 :[]char "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-499"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-499"
+        nativeImplementation004:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            line :int 607
+            kind :[]char "c_source"
+            symbol :[]char "wai_getExecutablePath"
+            sha256 :[]char "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-607"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-607"
+        nativeImplementation005:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            line :int 712
+            kind :[]char "c_source"
+            symbol :[]char "wai_getExecutablePath"
+            sha256 :[]char "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-712"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-712"

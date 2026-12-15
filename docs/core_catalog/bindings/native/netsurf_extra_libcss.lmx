@@ -1,0 +1,2642 @@
+C99Native_netsurf_extra_libcss:
+    component :[]char "netsurf_extra:libcss"
+    Types:
+        lmx_netsurf_extra_libcss_css_computed_style_restrict_5c84c69a5c:
+            source :[]char "css_computed_style * * restrict"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf:
+            source :[]char "const char * *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_char_8681b6870e:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_netsurf_extra_libcss_readonly_char_bf6e16c899:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_computed_content_item_283f6986a2:
+            source :[]char "const css_computed_content_item * *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85:
+            source :[]char "const css_computed_counter * *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef:
+            source :[]char "const css_computed_style *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b:
+            source :[]char "const css_computed_style * restrict"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677:
+            source :[]char "const css_fixed"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2:
+            source :[]char "const css_font_face *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7:
+            source :[]char "const css_font_face_src *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_font_face_src_5db814b1de:
+            source :[]char "const css_font_face_src * *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea:
+            source :[]char "const css_media *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_stylesheet_247197d1d1:
+            source :[]char "const css_stylesheet * *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6:
+            source :[]char "const css_stylesheet *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_stylesheet_params_be3517c9ed:
+            source :[]char "const css_stylesheet_params *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd:
+            source :[]char "const css_unit"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f:
+            source :[]char "const css_unit_ctx *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_float_6bd86abe1c:
+            source :[]char "const float"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_int_8569929f9f:
+            source :[]char "const int"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libcss_readonly_uint8_t_c8fbfd3d5a:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+    Entries:
+        capi_315cb96c839b6e83:
+            symbol :[]char "css_add_fixed"
+            header :[]char "libcss/fpmath.h"
+            signature :[]char "static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 29
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+            Conditions:
+                item0 :[]char "ifndef libcss_fpmath_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_c9b9ba8bac8023fa:
+            symbol :[]char "css_computed_align_content"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_align_content ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 496
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_a8fde3542ff7b2c5:
+            symbol :[]char "css_computed_align_items"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_align_items ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 499
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_c6be7d348fd6cbec:
+            symbol :[]char "css_computed_align_self"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_align_self ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 502
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_ff8701bf1d5f9499:
+            symbol :[]char "css_computed_background_attachment"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_background_attachment ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 262
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_5f8197c9547d4fe0:
+            symbol :[]char "css_computed_background_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_background_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 238
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_1d46a1f8f2615577:
+            symbol :[]char "css_computed_background_image"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_background_image ( const css_computed_style * style , lwc_string * * url )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 179
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_0c042d9d479727f9:
+            symbol :[]char "css_computed_background_position"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_background_position ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 380
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_6f14260b77dd80e3:
+            symbol :[]char "css_computed_background_repeat"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_background_repeat ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 327
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_b268fa4c85a36298:
+            symbol :[]char "css_computed_border_bottom_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_bottom_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 219
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_ff7c95481ed2e994:
+            symbol :[]char "css_computed_border_bottom_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_bottom_style ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 449
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3d86e28379dbba51:
+            symbol :[]char "css_computed_border_bottom_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_bottom_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 171
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_f1ab169b2c491612:
+            symbol :[]char "css_computed_border_collapse"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_collapse ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 265
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_bd9814eeea6c655a:
+            symbol :[]char "css_computed_border_left_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_left_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 223
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_7c4b48a30bf906b8:
+            symbol :[]char "css_computed_border_left_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_left_style ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 452
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_7686248e1008f84b:
+            symbol :[]char "css_computed_border_left_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_left_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 175
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3de720b500d46295:
+            symbol :[]char "css_computed_border_right_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_right_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 215
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e5a624529e0d35da:
+            symbol :[]char "css_computed_border_right_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_right_style ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 446
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_87179eb7351cd6b1:
+            symbol :[]char "css_computed_border_right_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_right_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 167
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_8614575738748f5b:
+            symbol :[]char "css_computed_border_spacing"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 126
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_907c27bafcd5e22a:
+            symbol :[]char "css_computed_border_top_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_top_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 211
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_fb978c63ada390a3:
+            symbol :[]char "css_computed_border_top_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_top_style ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 443
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d9c0a2fd9a8f56e2:
+            symbol :[]char "css_computed_border_top_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_border_top_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 163
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_4b8122c60dbd7531:
+            symbol :[]char "css_computed_bottom"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 203
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3ba6ba5a12f344b9:
+            symbol :[]char "css_computed_box_sizing"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_box_sizing ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 227
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_939a37f458ac393b:
+            symbol :[]char "css_computed_break_after"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_break_after ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 385
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e3a8cdddc8394cea:
+            symbol :[]char "css_computed_break_before"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_break_before ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 388
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_b7198fe807ac25b6:
+            symbol :[]char "css_computed_break_inside"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_break_inside ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 391
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2626f68cec4561a0:
+            symbol :[]char "css_computed_caption_side"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_caption_side ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 268
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_bcdcad5b71b006f5:
+            symbol :[]char "css_computed_clear"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_clear ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 330
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_45910c35c48ad55a:
+            symbol :[]char "css_computed_clip"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip_rect * rect )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 147
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_077db7f2875e6d82:
+            symbol :[]char "css_computed_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 183
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_555951df40efa7cf:
+            symbol :[]char "css_computed_column_count"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_count ( const css_computed_style * style , int32_t * column_count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 394
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_7925b92ceb40ab97:
+            symbol :[]char "css_computed_column_fill"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_fill ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 398
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_39044cf8c064c97d:
+            symbol :[]char "css_computed_column_gap"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 401
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_37b6a1339cb0672d:
+            symbol :[]char "css_computed_column_rule_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 405
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_cf069582bf9726bf:
+            symbol :[]char "css_computed_column_rule_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_rule_style ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 409
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_51bbe120cad17832:
+            symbol :[]char "css_computed_column_rule_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 412
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_929e9fa2233bf63e:
+            symbol :[]char "css_computed_column_span"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_span ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 416
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_bd4f832aa4197d4c:
+            symbol :[]char "css_computed_column_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 419
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_a11fe91bde69df2b:
+            symbol :[]char "css_computed_content"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_content ( const css_computed_style * style , const css_computed_content_item * * content )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 151
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_content_item_283f6986a2"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3949bd2169abdc6a:
+            symbol :[]char "css_computed_counter_increment"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_counter_increment ( const css_computed_style * style , const css_computed_counter * * counters )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 135
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e473c445e6b32615:
+            symbol :[]char "css_computed_counter_reset"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_counter_reset ( const css_computed_style * style , const css_computed_counter * * counters )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 139
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_1555b9cfa5e0d0bc:
+            symbol :[]char "css_computed_cursor"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * * urls )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 143
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_f0c2dc39f3745dc3:
+            symbol :[]char "css_computed_direction"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_direction ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 271
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_f2e12e301a92e3fd:
+            symbol :[]char "css_computed_display"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_display ( const css_computed_style * style , bool root )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 427
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2d28df76be62e36d:
+            symbol :[]char "css_computed_display_static"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_display_static ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 430
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_b4efa8165fab9328:
+            symbol :[]char "css_computed_empty_cells"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_empty_cells ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 307
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_706627dc2811a6e4:
+            symbol :[]char "css_computed_fill_opacity"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed * fill_opacity )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 362
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_0a51c432d9732be4:
+            symbol :[]char "css_computed_flex_basis"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 505
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_ec9c11a060b2f9f7:
+            symbol :[]char "css_computed_flex_direction"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_flex_direction ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 510
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_6b451636e7a028d7:
+            symbol :[]char "css_computed_flex_grow"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * number )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 513
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d88d157253acfde2:
+            symbol :[]char "css_computed_flex_shrink"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed * number )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 517
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_180e044cf9db5661:
+            symbol :[]char "css_computed_flex_wrap"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_flex_wrap ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 521
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2f2045241c1ad7c0:
+            symbol :[]char "css_computed_float"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_float ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 310
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_8fbe70a866e2a503:
+            symbol :[]char "css_computed_font_family"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string * * * names )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 439
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e0ecc82770deb999:
+            symbol :[]char "css_computed_font_size"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 159
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d5f03bac5f2ed943:
+            symbol :[]char "css_computed_font_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_font_style ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 316
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_ed42d0741c6d2334:
+            symbol :[]char "css_computed_font_variant"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_font_variant ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 433
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_cfd99f8008d17782:
+            symbol :[]char "css_computed_font_weight"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_font_weight ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 455
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e25444f6455746ef:
+            symbol :[]char "css_computed_format_list_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "css_error css_computed_format_list_style ( const css_computed_style * style , int value , char * buffer , size_t buffer_length , size_t * format_length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 104
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2d601333ca5cdb21:
+            symbol :[]char "css_computed_height"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 230
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_b34dc0eb3875bba6:
+            symbol :[]char "css_computed_justify_content"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_justify_content ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 524
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_0e15381201183947:
+            symbol :[]char "css_computed_left"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 207
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_978188605ba42988:
+            symbol :[]char "css_computed_letter_spacing"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d4c1d50bbda43084:
+            symbol :[]char "css_computed_line_height"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 234
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_7b19aecef074f4ec:
+            symbol :[]char "css_computed_list_style_image"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_string * * url )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 187
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3feeb693ea11d685:
+            symbol :[]char "css_computed_list_style_position"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_list_style_position ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 473
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_5acda1e1e09c6338:
+            symbol :[]char "css_computed_list_style_type"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_list_style_type ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 458
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d850f76876251c6f:
+            symbol :[]char "css_computed_margin_bottom"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 254
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_11bf1fa480f71350:
+            symbol :[]char "css_computed_margin_left"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 258
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_427ee470c36d7a2b:
+            symbol :[]char "css_computed_margin_right"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 250
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d80a55932e4195f6:
+            symbol :[]char "css_computed_margin_top"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 246
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_251e5b2d31c3aa2d:
+            symbol :[]char "css_computed_max_height"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 274
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_21467ef9da445572:
+            symbol :[]char "css_computed_max_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 278
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_86b67ba2c7176de2:
+            symbol :[]char "css_computed_min_height"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 319
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_56d680a3572bfb45:
+            symbol :[]char "css_computed_min_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 323
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_73b45efb3af53c48:
+            symbol :[]char "css_computed_opacity"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * opacity )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 358
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2149a281cbf7803f:
+            symbol :[]char "css_computed_order"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_order ( const css_computed_style * style , int32_t * order )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 527
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d524ffb05f9a8af6:
+            symbol :[]char "css_computed_orphans"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orphans )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 488
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_03bd466568cbad08:
+            symbol :[]char "css_computed_outline_color"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_outline_color ( const css_computed_style * style , css_color * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 119
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_f4337afff33c482a:
+            symbol :[]char "css_computed_outline_style"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_outline_style ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 461
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_51fa364151477df3:
+            symbol :[]char "css_computed_outline_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 122
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_14a1395eb7095fc1:
+            symbol :[]char "css_computed_overflow_x"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_overflow_x ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 349
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_4d00ac3da1001fdf:
+            symbol :[]char "css_computed_overflow_y"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_overflow_y ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 352
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_ea28883186608fb6:
+            symbol :[]char "css_computed_padding_bottom"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 341
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_157eff0bf3c8a666:
+            symbol :[]char "css_computed_padding_left"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 345
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_a47d359787ba5b78:
+            symbol :[]char "css_computed_padding_right"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 337
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_5b0c98a5cfe15718:
+            symbol :[]char "css_computed_padding_top"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 333
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e373f21ebf9cd16c:
+            symbol :[]char "css_computed_page_break_after"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_page_break_after ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 479
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_daecb92acb9cc04b:
+            symbol :[]char "css_computed_page_break_before"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_page_break_before ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 482
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_85d1ac9ba3169d73:
+            symbol :[]char "css_computed_page_break_inside"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_page_break_inside ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 485
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3608aea2c7af298e:
+            symbol :[]char "css_computed_position"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_position ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 355
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_168e069844c55cc9:
+            symbol :[]char "css_computed_quotes"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * * quotes )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 191
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_0d0092a1c6adbca3:
+            symbol :[]char "css_computed_right"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 199
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_77daa26727cc4206:
+            symbol :[]char "css_computed_row_gap"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 423
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_132ec53bd8cd6762:
+            symbol :[]char "css_computed_stroke_opacity"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fixed * stroke_opacity )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 366
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3ea89517dc21e917:
+            symbol :[]char "css_computed_style_compose"
+            header :[]char "libcss/computed.h"
+            signature :[]char "css_error css_computed_style_compose ( const css_computed_style * restrict parent , const css_computed_style * restrict child , const css_unit_ctx * unit_ctx , css_computed_style * * restrict result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 82
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f"
+                item2 :[]char "lmx_netsurf_extra_libcss_css_computed_style_restrict_5c84c69a5c"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e1188fc0ff751cdc:
+            symbol :[]char "css_computed_style_destroy"
+            header :[]char "libcss/computed.h"
+            signature :[]char "css_error css_computed_style_destroy ( css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 80
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_441e9ecffe40cfe9:
+            symbol :[]char "css_computed_table_layout"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_table_layout ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 464
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_89fa87ae5ebce5b1:
+            symbol :[]char "css_computed_text_align"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_text_align ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 476
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_8b6397b6cfb44710:
+            symbol :[]char "css_computed_text_decoration"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_text_decoration ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 436
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_16ed1c995a3faf6f:
+            symbol :[]char "css_computed_text_indent"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 373
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_5b10913bf6b5f5a0:
+            symbol :[]char "css_computed_text_transform"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_text_transform ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 370
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_853c7b6b9ea19a1f:
+            symbol :[]char "css_computed_top"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 195
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_cccaefa3af2bbf9c:
+            symbol :[]char "css_computed_unicode_bidi"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_unicode_bidi ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 467
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_cc009cefda557394:
+            symbol :[]char "css_computed_vertical_align"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 155
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_98aec801991de0e3:
+            symbol :[]char "css_computed_visibility"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_visibility ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 470
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_bc15e74a25dbe04c:
+            symbol :[]char "css_computed_white_space"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_white_space ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 377
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_637bcd8095608069:
+            symbol :[]char "css_computed_widows"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widows )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 492
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_596a5dc5062839e0:
+            symbol :[]char "css_computed_width"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 304
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e0caeb8b00940f70:
+            symbol :[]char "css_computed_width_px"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_width_px ( const css_computed_style * style , const css_unit_ctx * unit_ctx , int available_px , int * px_out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 298
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_45aac5a3de0e3522:
+            symbol :[]char "css_computed_word_spacing"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 131
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2075d58ced58983f:
+            symbol :[]char "css_computed_writing_mode"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_writing_mode ( const css_computed_style * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 313
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_baf343d3301bd45c:
+            symbol :[]char "css_computed_z_index"
+            header :[]char "libcss/computed.h"
+            signature :[]char "uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 242
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+            Conditions:
+                item0 :[]char "ifndef libcss_computed_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_baa366239306685c:
+            symbol :[]char "css_divide_fixed"
+            header :[]char "libcss/fpmath.h"
+            signature :[]char "static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 55
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+            Conditions:
+                item0 :[]char "ifndef libcss_fpmath_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2565fef9f27072d1:
+            symbol :[]char "css_error_to_string"
+            header :[]char "libcss/errors.h"
+            signature :[]char "const char * css_error_to_string ( css_error error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/errors.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 33
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_char_8681b6870e"
+            Conditions:
+                item0 :[]char "ifndef libcss_errors_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_eb8f485296e358af:
+            symbol :[]char "css_float_to_fixed"
+            header :[]char "libcss/fpmath.h"
+            signature :[]char "static inline css_fixed css_float_to_fixed ( const float a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 94
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_float_6bd86abe1c"
+            Conditions:
+                item0 :[]char "ifndef libcss_fpmath_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_fd7a9b136d1567cb:
+            symbol :[]char "css_font_face_count_srcs"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t * count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 60
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_724490157bf9407c:
+            symbol :[]char "css_font_face_font_style"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "uint8_t css_font_face_font_style ( const css_font_face * font_face )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 72
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_da5eb3a56742f09f:
+            symbol :[]char "css_font_face_font_weight"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "uint8_t css_font_face_font_weight ( const css_font_face * font_face )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint8_t"
+            line :size_t 73
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_1371fe5a009f8cf8:
+            symbol :[]char "css_font_face_get_font_family"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_string * * font_family )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 56
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_fc871ceb124df683:
+            symbol :[]char "css_font_face_get_src"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t index , const css_font_face_src * * src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 62
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_src_5db814b1de"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_3972ad1227ba508b:
+            symbol :[]char "css_font_face_src_format"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "css_font_face_format css_font_face_src_format ( const css_font_face_src * src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_font_face_format"
+            line :size_t 70
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_a9810ee4e1dd79d5:
+            symbol :[]char "css_font_face_src_get_location"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_string * * location )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 65
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_b31beab700c08902:
+            symbol :[]char "css_font_face_src_location_type"
+            header :[]char "libcss/font_face.h"
+            signature :[]char "css_font_face_location_type css_font_face_src_location_type ( const css_font_face_src * src )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/font_face.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_font_face_location_type"
+            line :size_t 68
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7"
+            Conditions:
+                item0 :[]char "ifndef libcss_font_face_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d727ee68b3b0352c:
+            symbol :[]char "css_int_to_fixed"
+            header :[]char "libcss/fpmath.h"
+            signature :[]char "static inline css_fixed css_int_to_fixed ( const int a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 81
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_int_8569929f9f"
+            Conditions:
+                item0 :[]char "ifndef libcss_fpmath_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_1a90a59527bc0641:
+            symbol :[]char "css_libcss_node_data_handler"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node_data_action action , void * pw , void * node , void * clone_node , void * libcss_node_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 198
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e27868817aafe0c4:
+            symbol :[]char "css_multiply_fixed"
+            header :[]char "libcss/fpmath.h"
+            signature :[]char "static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 68
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+            Conditions:
+                item0 :[]char "ifndef libcss_fpmath_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_a6202453d30e45bb:
+            symbol :[]char "css_round_fixed"
+            header :[]char "libcss/fpmath.h"
+            signature :[]char "static inline css_fixed css_round_fixed ( css_fixed value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 165
+            Conditions:
+                item0 :[]char "ifndef libcss_fpmath_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_dc9481c01608de7d:
+            symbol :[]char "css_select_ctx_append_sheet"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , css_origin origin , const char * media )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 205
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_char_bf6e16c899"
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e44b4587256a2cb8:
+            symbol :[]char "css_select_ctx_count_sheets"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 214
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_515eca50da17d0ac:
+            symbol :[]char "css_select_ctx_create"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_ctx_create ( css_select_ctx * * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 202
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_162b0915aa5af4bf:
+            symbol :[]char "css_select_ctx_destroy"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_ctx_destroy ( css_select_ctx * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 203
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_68e8cb54a596970c:
+            symbol :[]char "css_select_ctx_get_sheet"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , const css_stylesheet * * sheet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 215
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_stylesheet_247197d1d1"
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_af5f0b8f85d20410:
+            symbol :[]char "css_select_ctx_insert_sheet"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , uint32_t index , css_origin origin , const char * media )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 208
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_char_bf6e16c899"
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_273e3251e86975fa:
+            symbol :[]char "css_select_ctx_remove_sheet"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 211
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6"
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_df18c02f84a02de1:
+            symbol :[]char "css_select_default_style"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler * handler , void * pw , css_computed_style * * style )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 218
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_4d55caf1b0213847:
+            symbol :[]char "css_select_font_faces"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media , const css_unit_ctx * unit_ctx , lwc_string * font_family , css_select_font_faces_results * * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 228
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f"
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_a40eaf1db7860b35:
+            symbol :[]char "css_select_font_faces_results_destroy"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_font_faces_results_destroy ( css_select_font_faces_results * results )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 233
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_8d24c22db59b6570:
+            symbol :[]char "css_select_results_destroy"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_results_destroy ( css_select_results * results )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 226
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_0675c075dbb701ff:
+            symbol :[]char "css_select_style"
+            header :[]char "libcss/select.h"
+            signature :[]char "css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit_ctx * unit_ctx , const css_media * media , const css_stylesheet * inline_style , css_select_handler * handler , void * pw , css_select_results * * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/select.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 221
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea"
+                item2 :[]char "lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6"
+            Conditions:
+                item0 :[]char "ifndef libcss_select_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_c524fac499dafeeb:
+            symbol :[]char "css_stylesheet_append_data"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 142
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_uint8_t_c8fbfd3d5a"
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_8d68065ab8641ff8:
+            symbol :[]char "css_stylesheet_create"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_create ( const css_stylesheet_params * params , css_stylesheet * * stylesheet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 138
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_stylesheet_params_be3517c9ed"
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2b5b28013e80c753:
+            symbol :[]char "css_stylesheet_data_done"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_data_done ( css_stylesheet * sheet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 144
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_ea5c46202801267a:
+            symbol :[]char "css_stylesheet_destroy"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_destroy ( css_stylesheet * sheet )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 140
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_5dd3193ae10b4656:
+            symbol :[]char "css_stylesheet_get_disabled"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 158
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_9715894bede9ee21:
+            symbol :[]char "css_stylesheet_get_language_level"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_language_level * level )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_48c7077751189a02:
+            symbol :[]char "css_stylesheet_get_title"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * title )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 154
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf"
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_dcd5aaa34bbe30e6:
+            symbol :[]char "css_stylesheet_get_url"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 153
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf"
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_bfa6e43f326a21d8:
+            symbol :[]char "css_stylesheet_next_pending_import"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_string * * url )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 146
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e9f2366b60474298:
+            symbol :[]char "css_stylesheet_quirks_allowed"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowed )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 155
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_2b5c74fa3e4286fb:
+            symbol :[]char "css_stylesheet_register_import"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesheet * child )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 148
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_9c46cefc8d04c715:
+            symbol :[]char "css_stylesheet_set_disabled"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 159
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_722bc72dad943bde:
+            symbol :[]char "css_stylesheet_size"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 161
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_8643f22bc690e4db:
+            symbol :[]char "css_stylesheet_used_quirks"
+            header :[]char "libcss/stylesheet.h"
+            signature :[]char "css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/stylesheet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_error"
+            line :size_t 156
+            Conditions:
+                item0 :[]char "ifndef libcss_stylesheet_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_85192469cad7a517:
+            symbol :[]char "css_subtract_fixed"
+            header :[]char "libcss/fpmath.h"
+            signature :[]char "static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 42
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+            Conditions:
+                item0 :[]char "ifndef libcss_fpmath_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_d0b443b616874540:
+            symbol :[]char "css_unit_css2device_px"
+            header :[]char "libcss/unit.h"
+            signature :[]char "static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , const css_fixed device_dpi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/unit.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 85
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+            Conditions:
+                item0 :[]char "ifndef libcss_unit_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_c3a1d57d79f9b47b:
+            symbol :[]char "css_unit_device2css_px"
+            header :[]char "libcss/unit.h"
+            signature :[]char "static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels , const css_fixed device_dpi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/unit.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 99
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+            Conditions:
+                item0 :[]char "ifndef libcss_unit_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_f95ceeafdd355ee3:
+            symbol :[]char "css_unit_font_size_len2pt"
+            header :[]char "libcss/unit.h"
+            signature :[]char "css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/unit.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f"
+                item2 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+                item3 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd"
+            Conditions:
+                item0 :[]char "ifndef libcss_unit_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_e74ac8ef874528e5:
+            symbol :[]char "css_unit_len2css_px"
+            header :[]char "libcss/unit.h"
+            signature :[]char "css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/unit.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 130
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f"
+                item2 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+                item3 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd"
+            Conditions:
+                item0 :[]char "ifndef libcss_unit_h_"
+            Targets:
+                item0 :[]char "LMX::css"
+        capi_56f39ee9b76e6ffc:
+            symbol :[]char "css_unit_len2device_px"
+            header :[]char "libcss/unit.h"
+            signature :[]char "css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libcss/include/libcss/unit.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "css_fixed"
+            line :size_t 145
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef"
+                item1 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f"
+                item2 :[]char "lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677"
+                item3 :[]char "lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd"
+            Conditions:
+                item0 :[]char "ifndef libcss_unit_h_"
+            Targets:
+                item0 :[]char "LMX::css"

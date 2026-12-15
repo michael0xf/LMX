@@ -1,0 +1,13 @@
+---
+    Observed:
+        int: v 101
+    end: Observed
+---
+sub: main () (
+    int: v 100
+)
+    @: shared (node [] 0)
+    :=: v (v + 1)
+    :=: ((shared \ Observed) \ v) v
+end: main
+main:

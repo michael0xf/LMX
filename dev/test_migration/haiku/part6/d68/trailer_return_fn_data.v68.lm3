@@ -1,0 +1,18 @@
+@: Observed (
+    int: seen 0
+)
+@: counter_case (
+    int: value 7
+    return: int
+    counter:
+        counter_case\value := counter_case\value + 1
+        return: counter_case\value
+    end: counter
+)
+int: seen counter_case\counter()
+@: main_case (
+    main:
+        Observed\seen := seen
+    end: main
+)
+main_case\main()

@@ -1,0 +1,20 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g1/node_structure_given.v71.lm3 
+Observed:
+    int: seen 101
+    int: kept 100
+end: Observed
+main_case:
+    int: hits 101
+    D:
+        int: hits 100
+    end: D
+    Bump: (:= (main_case \ hits) (hits + 1))
+    main:
+        call: D Bump
+        :=: (Observed \ seen) (main_case \ hits)
+        :=: (Observed \ kept) ((main_case \ D) \ hits)
+    end: main
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2974

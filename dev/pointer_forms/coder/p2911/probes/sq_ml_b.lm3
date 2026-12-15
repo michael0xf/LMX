@@ -1,0 +1,10 @@
+# sq_ml_b, 4 Dec 2026 (coder): the same bracket body with the continuation lines at the opening column (grammar §14: not a continuation; the refusal must point at the opening bracket).
+Case:
+    int: a 1
+    int: b 2
+    int: x 0
+    run:
+        x[a
+        # the separator colon
+        :b]
+        data\x := 5

@@ -1,0 +1,46 @@
+ThreadLeaveCheck:
+    return: int
+    run:
+        # the check makes its own R0 current first; a Thread entered and left gives R0 back. The check goes on whatever the current
+        # Thread is after leave, so that a current Thread left dangling is the one the next allocation counts on (ASan reports it);
+        # the answer is read at the end.
+        @KernelArena: root_canonical Message\chunk_size\open(4096U)
+        if: root_canonical = 0
+            return: 1
+        @KernelArena: root_arena Message\canonical_chunk_size\open(root_canonical 8192U)
+        if: root_arena = 0
+            return: 2
+        @lmx: root_graph Graph\arena_parent_count\create(root_arena 0 0U)
+        @lmx: root Thread\arena_graph_limit\create(root_arena root_graph 100000U)
+        if: root = 0
+            return: 3
+        Thread\item\make_current(root)
+        @KernelArena: child_arena Message\canonical_chunk_size\open(root_canonical 8192U)
+        if: child_arena = 0
+            return: 4
+        @lmx: child_graph Graph\arena_parent_count\create(child_arena 0 0U)
+        @lmx: child Thread\arena_graph_limit\create(child_arena child_graph 100000U)
+        if: child = 0
+            return: 5
+        if: Thread\item_to_int\enter(child) != 0
+            return: 6
+        if: Thread\ref_lmx\current() != child
+            return: 7
+        if: Thread\item_to_int\leave(child) != 0
+            return: 8
+        @lmx: current_after_leave Thread\ref_lmx\current()
+        if: ThreadMail\arena_item\close(child_arena child) != Post\status\ok
+            return: 10
+        if: Ownership\arena\release(child_arena) != 0
+            return: 11
+        # the next allocation counts on whatever is current: R0 when leave gave it back
+        @KernelArena: probe Message\canonical_chunk_size\open(root_canonical 4096U)
+        if: probe = 0 || Ownership\arena\release(probe) != 0
+            return: 12
+        # R0 gives up current before its own arena, which holds it, is released
+        Thread\item\make_current(0)
+        if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
+            return: 13
+        if: current_after_leave != root
+            return: 9
+        return: 0

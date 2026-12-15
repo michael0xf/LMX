@@ -1,0 +1,14 @@
+# Z3 probe (helper, 5 Dec 2026): the admission of the ordinary literal into []char.
+# chars := "abc" -- the type stays []char; length 3, chars[0] = 97 if the value bytes are copied.
+(
+    Observed:
+        int: n_admitted 0
+        int: a0 0
+)
+sub: main ()
+    @: shared node[0]
+    chars: [3]char 0 0 0
+    chars := "abc"
+    shared\Observed\n_admitted := length(chars)
+    shared\Observed\a0 := chars[0]
+main()

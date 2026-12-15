@@ -1,0 +1,124 @@
+predef: "l2src/lmx_manager_running.h.lm1"
+
+# Native OS door only; the caller explicitly owns each returned handle.
+# POSIX ownership follows the published l2src/lmx_manager_running_lane_posix.lm1.
+# The lane look only reads completion. Reap/join still owns the final release.
+os:
+    win:
+        predef: "l2src/lmx_win32_api.h.lm1"
+        fn: lmx_manager_running_lane_ended (c.LmxSchedule@: slot) int
+            if: slot = 0 || slot\lane = 0
+                return: 1
+            if: c.WaitForSingleObject(slot\lane, 0U) = c.WAIT_OBJECT_0
+                return: 1
+            return: 0
+        end: lmx_manager_running_lane_ended
+        fn: lmx_manager_running_pause_ms (unsigned: ms) int
+            c.Sleep((cast: (ulong) ms))
+            return: 0
+        end: lmx_manager_running_pause_ms
+        fn: lmx_manager_running_thread_start (c.LmxManagerWork: work) @
+            return: (cast: (@) c.CreateThread(0, 0U, (cast: (c.LmxWin32ThreadStart) c.lmx_mgr_work_entry), (cast: (@) work), 0U, 0))
+        end: lmx_manager_running_thread_start
+        fn: lmx_manager_running_thread_running (@: handle) int
+            if: handle = 0
+                return: 0
+            if: c.WaitForSingleObject(handle, 0U) = c.WAIT_TIMEOUT
+                return: 1
+            return: 0
+        end: lmx_manager_running_thread_running
+        fn: lmx_manager_running_thread_join (@: handle) int
+            if: handle = 0
+                return: 0
+            c.WaitForSingleObject(handle, c.INFINITE)
+            c.CloseHandle(handle)
+            return: 0
+        end: lmx_manager_running_thread_join
+        fn: lmx_manager_running_thread_id () size_t
+            return: (cast: (size_t) c.GetCurrentThreadId())
+        end: lmx_manager_running_thread_id
+    default:
+        predef: "l2src/lmx_posix_abi.h.lm1"
+        predef: "l1src/libc_abi.lm1"
+        fn: lmx_manager_running_lane_ended (c.LmxSchedule@: slot) int
+            c.LmxPosixLane@: lane 0
+            int: done 0
+            if: slot = 0 || slot\lane = 0
+                return: 1
+            lane := (cast: (c.LmxPosixLane@) slot\lane)
+            c.pthread_mutex_lock(@ lane\mu)
+            done := lane\finished
+            c.pthread_mutex_unlock(@ lane\mu)
+            return: done
+        end: lmx_manager_running_lane_ended
+        fn: lmx_manager_running_pause_ms (unsigned: ms) int
+            c.LmxPosixTimeStorage: pause_storage
+            c.LmxPosixTimespec@: pause @ pause_storage\value
+            pause\tv_sec := (cast: (c.time_t) (ms / 1000U))
+            pause\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
+            c.nanosleep(pause, 0)
+            return: 0
+        end: lmx_manager_running_pause_ms
+        # The OS callback uses its actual pointer result and remembers completion;
+        # the existing work entry below still accepts the work value itself.
+        fn: lmx_mgr_work_posix_start (@: arg) @
+            c.LmxManagerThread@: box (cast: (c.LmxManagerThread@) arg)
+            if: box = 0
+                return: 0
+            lmx_mgr_work_entry((cast: (@) box\work))
+            c.pthread_mutex_lock(@ box\mu)
+            box\finished := 1
+            c.pthread_mutex_unlock(@ box\mu)
+            return: 0
+        end: lmx_mgr_work_posix_start
+        fn: lmx_manager_running_thread_start (c.LmxManagerWork: work) @
+            c.LmxManagerThread@: box (cast: (c.LmxManagerThread@) c.calloc(1U, c.sizeof(c.LmxManagerThread)))
+            if: box = 0
+                return: 0
+            if: c.pthread_mutex_init(@ box\mu, 0) != 0
+                c.free((cast: (@) box))
+                return: 0
+            ---
+            box\work := (cast: (@) work)
+            box\finished := 0
+            if: c.pthread_create(@ box\thread, 0, (cast: (c.LmxPosixStart) c.lmx_mgr_work_posix_start), (cast: (@) box)) != 0
+                c.pthread_mutex_destroy(@ box\mu)
+                c.free((cast: (@) box))
+                return: 0
+            ---
+            return: (cast: (@) box)
+        end: lmx_manager_running_thread_start
+        fn: lmx_manager_running_thread_running (@: handle) int
+            c.LmxManagerThread@: box (cast: (c.LmxManagerThread@) handle)
+            int: done 0
+            if: box = 0
+                return: 0
+            c.pthread_mutex_lock(@ box\mu)
+            done := box\finished
+            c.pthread_mutex_unlock(@ box\mu)
+            if: done = 0
+                return: 1
+            return: 0
+        end: lmx_manager_running_thread_running
+        fn: lmx_manager_running_thread_join (@: handle) int
+            c.LmxManagerThread@: box (cast: (c.LmxManagerThread@) handle)
+            if: box = 0
+                return: 0
+            c.pthread_join(box\thread, 0)
+            c.pthread_mutex_destroy(@ box\mu)
+            c.free((cast: (@) box))
+            return: 0
+        end: lmx_manager_running_thread_join
+        fn: lmx_manager_running_thread_id () size_t
+            return: (cast: (size_t) c.pthread_self())
+        end: lmx_manager_running_thread_id
+end: os
+
+# Preserve the shared work-entry ABI and the actual typed function-pointer cell.
+fn: lmx_mgr_work_entry (@: arg) ulong
+    c.LmxManagerWork: work 0
+    c.LmxManagerWork@: work_cell @ work
+    \work_cell := (cast: (c.LmxManagerWork) arg)
+    if: work = 0
+        return: 0U
+    return: (cast: (ulong) work(0))

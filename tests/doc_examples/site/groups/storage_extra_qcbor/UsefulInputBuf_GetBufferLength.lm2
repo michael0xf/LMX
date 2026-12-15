@@ -1,0 +1,2 @@
+measured :size_t document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+atLeast16 :int (measured >= 16)

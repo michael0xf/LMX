@@ -1,0 +1,3 @@
+int:
+    status := geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
+    hasDisplacement := status = 0

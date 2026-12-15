@@ -1,0 +1,482 @@
+{
+  "scope": "source delivery checks; no compiler/runtime/bootstrap/test suite launched",
+  "base_revision": "1d4c9cc8a4f712518b71f9d915d9444f569a93ee",
+  "compiler_version_observed": "gcc (Debian 14.2.0-19) 14.2.0",
+  "source_package_file_count": 1937,
+  "source_list_and_manifest_order_equal": true,
+  "all_source_hashes_match": true,
+  "applied_pointer_candidate_files_match": 9,
+  "python_files_parsed": 26,
+  "source_list": {
+    "path": "selfbuild/inputs.list",
+    "sha256": "be36ad7903ba29de3b7adf5d2c6566302e07ca42e3c54201657469461682473a",
+    "bytes": 74503
+  },
+  "source_manifest": {
+    "path": "selfbuild/inputs.sha256",
+    "sha256": "719192c2d4422f09a80c802b49d89d433c85384a9d7bc629874ac3ab75a850b9",
+    "bytes": 202345
+  },
+  "prior_component_observations": [
+    {
+      "name": "p0_generated_c",
+      "original_receipt": {
+        "path": "build/linux_p0_parser_c_gate01/receipt.json",
+        "sha256": "faaa57f2baf097d92df5beed73dc1af3dfbd52b0a7857e4f631c3d473deca788",
+        "bytes": 44280
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "scalar_abi_actual",
+      "original_receipt": {
+        "path": "build/linux_seed_recovery/scalar_alias_actual_05/receipt.json",
+        "sha256": "c73ddeee65da088c5ffb3365e335cf5aea7aab036287c5ef5338e8f79bcbd23e",
+        "bytes": 105380
+      },
+      "status": "ACTUAL_NUMERIC_SPAN_AND_ULLONG_C_KIND_PASS",
+      "canonical_or_stage_modified": false
+    },
+    {
+      "name": "dereference_actuals",
+      "original_receipt": {
+        "path": "build/linux_seed_recovery/deref_actual_03/receipt.json",
+        "sha256": "20e9e29dfab5187cb0ee823d3fef318d9c05ce6111996f71f54a96147afa507c",
+        "bytes": 195062
+      },
+      "status": "DEREFERENCE_ACTUAL_OWN_FOREIGN_VARIADIC_DIFFERENTIAL_PASS",
+      "canonical_or_stage_modified": false
+    },
+    {
+      "name": "combined_projections",
+      "original_receipt": {
+        "path": "build/linux_combined_prelude_witness01/receipt.json",
+        "sha256": "5805b318c36f951dd1de1c1715a8365f491bf9f33b49cf1c9434b2d35c5cbc5d",
+        "bytes": 1384
+      },
+      "status": "PASS",
+      "checks": [
+        {
+          "case": "actual combined pointer/scalar, scalar-only and no-prefix groups",
+          "result": {
+            "parts": 3,
+            "preludes": 2,
+            "body_hashes_preserved": true,
+            "translation_success_checked": false
+          }
+        },
+        {
+          "case": "swapped prefix",
+          "rejected": "Recovery prelude differs from its projection/generated_support records"
+        },
+        {
+          "case": "missing scalar note",
+          "rejected": "Recovery prelude differs from its projection/generated_support records"
+        },
+        {
+          "case": "prefix body offset",
+          "rejected": "Recovery prelude is not immediately before its source label"
+        },
+        {
+          "case": "previous actual P0 receipt",
+          "result": {
+            "parts": 3,
+            "preludes": 1,
+            "body_hashes_preserved": true,
+            "translation_success_checked": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "inventory_remap",
+      "original_receipt": {
+        "path": "build/linux_pointer_predicate_inventory_candidate01/result/receipt.json",
+        "sha256": "f38ba115abb1fdbe9a4c184021e1f007f376af7e850df9f8493f1fd762f3509c",
+        "bytes": 70696
+      },
+      "status": "DRY_RUN_PREDICATE_INVENTORY_MIGRATION_PASS",
+      "changed_file_count": 9,
+      "unchanged_module_count": 27,
+      "corrected_module_count": 1,
+      "input_bytes_unchanged": true
+    },
+    {
+      "name": "source_only_stage",
+      "original_receipt": {
+        "path": "build/linux_prepare_stage_source_only01/witness-receipt.json",
+        "sha256": "3118d7902614c5d897f2dbc65c1b338d1685db4aaf93e9f26f7e6251628c8855",
+        "bytes": 8853
+      },
+      "status": "MECHANICS_PASS",
+      "checks": [
+        {
+          "name": "candidate Python syntax",
+          "passed": true
+        },
+        {
+          "name": "patch applies without modifying the canonical helper",
+          "passed": true,
+          "detail": {
+            "exit": 0,
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "source-only stages the actual current canonical package",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--source-only",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/source stage with spaces"
+            ],
+            "return": 0,
+            "stdout": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/source stage with spaces\n",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "source receipt binds both manifests and every copied source",
+          "passed": true,
+          "detail": {
+            "copied_files": 1937,
+            "receipt": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/source stage with spaces/source-inputs.json"
+          }
+        },
+        {
+          "name": "source-only has exactly raw package files, empty work and source receipt",
+          "passed": true
+        },
+        {
+          "name": "existing stage is refused and retained",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--source-only",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/source stage with spaces"
+            ],
+            "exception": "ValueError",
+            "error": "Use a new stage outside the maintained selfbuild package",
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "source-only rejects producer",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/refused-0",
+              "--source-only",
+              "--producer",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/intentionally absent executable"
+            ],
+            "exception": "SystemExit",
+            "error": "2",
+            "stdout": "",
+            "stderr": "usage: prepare_stage.py [-h] --out OUT [--source-only] [--producer PRODUCER]\n                        [--backend BACKEND]\nprepare_stage.py: error: --source-only rejects --producer and --backend\n"
+          }
+        },
+        {
+          "name": "source-only rejects backend",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/refused-1",
+              "--source-only",
+              "--backend",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/intentionally absent executable"
+            ],
+            "exception": "SystemExit",
+            "error": "2",
+            "stdout": "",
+            "stderr": "usage: prepare_stage.py [-h] --out OUT [--source-only] [--producer PRODUCER]\n                        [--backend BACKEND]\nprepare_stage.py: error: --source-only rejects --producer and --backend\n"
+          }
+        },
+        {
+          "name": "source-only rejects both",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/refused-2",
+              "--source-only",
+              "--producer",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/intentionally absent executable",
+              "--backend",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/intentionally absent executable"
+            ],
+            "exception": "SystemExit",
+            "error": "2",
+            "stdout": "",
+            "stderr": "usage: prepare_stage.py [-h] --out OUT [--source-only] [--producer PRODUCER]\n                        [--backend BACKEND]\nprepare_stage.py: error: --source-only rejects --producer and --backend\n"
+          }
+        },
+        {
+          "name": "recovery requires both inputs",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/refused-3"
+            ],
+            "exception": "SystemExit",
+            "error": "2",
+            "stdout": "",
+            "stderr": "usage: prepare_stage.py [-h] --out OUT [--source-only] [--producer PRODUCER]\n                        [--backend BACKEND]\nprepare_stage.py: error: recovery mode requires both --producer and --backend\n"
+          }
+        },
+        {
+          "name": "recovery requires backend",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/refused-4",
+              "--producer",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/intentionally absent executable"
+            ],
+            "exception": "SystemExit",
+            "error": "2",
+            "stdout": "",
+            "stderr": "usage: prepare_stage.py [-h] --out OUT [--source-only] [--producer PRODUCER]\n                        [--backend BACKEND]\nprepare_stage.py: error: recovery mode requires both --producer and --backend\n"
+          }
+        },
+        {
+          "name": "recovery requires producer",
+          "passed": true,
+          "detail": {
+            "argv": [
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+              "--out",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/refused-5",
+              "--backend",
+              "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/intentionally absent executable"
+            ],
+            "exception": "SystemExit",
+            "error": "2",
+            "stdout": "",
+            "stderr": "usage: prepare_stage.py [-h] --out OUT [--source-only] [--producer PRODUCER]\n                        [--backend BACKEND]\nprepare_stage.py: error: recovery mode requires both --producer and --backend\n"
+          }
+        },
+        {
+          "name": "recovery mode retains explicit installation and old receipt path",
+          "passed": true,
+          "detail": {
+            "invocation": {
+              "argv": [
+                "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/prepare_stage.py",
+                "--out",
+                "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/recovery installation only",
+                "--producer",
+                "/usr/bin/true",
+                "--backend",
+                "/usr/bin/true"
+              ],
+              "return": 0,
+              "stdout": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_prepare_stage_source_only01/recovery installation only\n",
+              "stderr": ""
+            },
+            "inert_fixture_executable": "/usr/bin/true",
+            "executed": false
+          }
+        },
+        {
+          "name": "canonical helper and maintained manifests remain unchanged",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "graph_provenance",
+      "original_receipt": {
+        "path": "build/linux_kit_graph_provenance_candidate01/receipt.json",
+        "sha256": "08636d14b80a7c0723121db4ba21fc7dd33ec90aad5fad438a24b19d5b49f517",
+        "bytes": 6491
+      },
+      "status": "GUARDS_PASS",
+      "checks": [
+        {
+          "name": "candidate patch applies",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "lmx_clock accepts changed/new output",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "lmx_clock accepts exact unchanged G2 output",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "lmx_process_deadline accepts changed/new output",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "lmx_process_deadline accepts exact unchanged G2 output",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "lmx_schedule accepts changed/new output",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "lmx_schedule accepts exact unchanged G2 output",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "unrelated consumer in row",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "plain route without graph",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong machine export",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong hosted launch",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong source argv",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong table argv",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong output argv",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "relative executable spelling",
+          "passed": true,
+          "detail": "recorded executable path is not absolute"
+        },
+        {
+          "name": "wrong raw input hash: lmx_clock.lm2",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong raw input hash: convert.lm2",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong raw input hash: primitive.lm2",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong unchanged output hash",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "wrong recorded out cannot be rescued by matching in",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "failed graph command",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "not-started graph command",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "ambiguous two matching graph producers",
+          "passed": true,
+          "detail": "expected one exact recorded graph translation: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "unchanged normal record syntax with path spaces",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "general C/object producing_step remains byte-identical",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "general producer still rejects an ordinary in row",
+          "passed": true,
+          "detail": "expected one recorded producer: /workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_kit_graph_provenance_candidate01/stage with spaces/src/l2src/lmx_clock.lm1"
+        },
+        {
+          "name": "general producer still accepts its unique out row",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "canonical assembler remains unchanged",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "compiler_frontend_invocations": 0
+    }
+  ],
+  "retained_evidence": {
+    "pointer-predicates.receipt.json": {
+      "path": "dev/linux_bootstrap/astra/evidence/pointer-predicates.receipt.json",
+      "sha256": "1a744441c26ff0c8adb022300f065e8565ab5d4a30d0d918ae4f22760509d2de",
+      "bytes": 78581
+    },
+    "pointer-original.log": {
+      "path": "dev/linux_bootstrap/astra/evidence/pointer-original.log",
+      "sha256": "c831362af10362f780cdeb1c10704e4c16149ca57fce8f568a7def7b4d67ccaf",
+      "bytes": 305
+    },
+    "pointer-fixed.log": {
+      "path": "dev/linux_bootstrap/astra/evidence/pointer-fixed.log",
+      "sha256": "8a65cdb9dd1f0471a3c5b784f9288133c7101b133e7ebf97d1ed9e169c7c3657",
+      "bytes": 283
+    },
+    "platform-generated.receipt.json": {
+      "path": "dev/linux_bootstrap/astra/evidence/platform-generated.receipt.json",
+      "sha256": "64c7465dced1d0ce98dfc1a9e435aeaea509b75635542586d4e1d52d61c82af4",
+      "bytes": 30102
+    },
+    "interrupted-job.original.json": {
+      "path": "dev/linux_bootstrap/astra/evidence/interrupted-job.original.json",
+      "sha256": "112a724e54cacedb09b718e4df013e69d7d36ceecbfeac516b9665c1da40595c",
+      "bytes": 3308
+    }
+  }
+}

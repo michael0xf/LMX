@@ -1,0 +1,6 @@
+ReadXMLSetHashSalt16Bytes:
+    parser :document\markup\expat\XML_Parser
+    const: entropy :@[]uint8_t
+    return: document\markup\expat\XML_Bool
+    run:
+        return: document\markup\expat\XML_SetHashSalt16Bytes(parser entropy)

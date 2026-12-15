@@ -1,0 +1,1 @@
+int: observed := number\real\libbf\bfdec_get_int32(pres a), matches := observed = expected

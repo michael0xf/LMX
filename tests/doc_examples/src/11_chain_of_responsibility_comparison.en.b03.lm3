@@ -1,0 +1,19 @@
+chain:
+    value :int
+    @: first := @negative, second := @even
+    return: int
+    negative:
+        return: value < 0
+    even:
+        return: 2 * (value % 2 = 0)
+    dispatch:
+        result :int first(value)
+        if: result
+            return: result
+        return: second(value)
+    demo:
+        result :int dispatch(-2)
+        result += dispatch(4)
+        result += dispatch(3)
+        result += dispatch(-2, @even, @negative)
+        return: result

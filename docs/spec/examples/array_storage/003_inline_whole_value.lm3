@@ -1,0 +1,7 @@
+Example:
+    return: @
+    run:
+        arr2 :[]int [10 20]
+        @: wrapper := [arr2], empty := []
+        arr2[1] := 21
+        return: (length(wrapper) wrapper[0]\[1] length(empty))

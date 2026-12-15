@@ -1,0 +1,30 @@
+FinishRestart:
+    return: int
+    run:
+        int:
+            checks := 0
+            bodies := 0
+            attempts := 0
+            trace := 0
+        while: ++checks < 4
+            bodies += 1
+            finally:
+                trace := trace * 10 + 2
+            ---
+            retryable:
+                attempts += 1
+                finally:
+                    trace := trace * 10 + 1
+                ---
+                if: attempts = 1
+                    retry
+                if: attempts = 2
+                    redo
+                if: attempts = 3
+                    continue
+                break
+        if: checks != 2 || bodies != 3 || attempts != 4
+            return: 0
+        if: trace != 1121212
+            return: 0
+        return: 1

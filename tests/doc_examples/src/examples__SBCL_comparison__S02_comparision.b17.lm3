@@ -1,0 +1,14 @@
+Eligible:
+    int: limit value
+    return: int
+    accepts:
+        return: value > 0 && value <= limit
+
+Example:
+    items :[]int
+    limit :int
+    return: @
+    run:
+        throws: copy(@(partial\throws)) copy(@(filter\throws)) copy(@(sum\throws))
+        accepted :@ (filter items partial(@(Eligible\accepts), (limit)))
+        return: (accepted; (sum accepted)@; length(items) - length(accepted))

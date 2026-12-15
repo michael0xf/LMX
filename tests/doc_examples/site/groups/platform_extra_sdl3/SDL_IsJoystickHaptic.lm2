@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool io\input\sdl\IsJoystickHaptic(joystick)
+if: flag
+    matches += 1

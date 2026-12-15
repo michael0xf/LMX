@@ -1,0 +1,33 @@
+[coder] Give the common P0 a sequential input with `need more` (the slice P0/MIX A2)
+
+One rule: a layout line is applied only when its end is known. While a
+byte the step needs has not arrived, the step answers 3 (`need more`) and
+nothing of the tree, the stacks, the pending items or the diagnostic
+changes. A reader opens a document, appends bytes and lets the automaton
+read on; the whole buffer and a nested document go through the same steps.
+
+- p0_parser.lm2: the entries of the reader (lm_p0_parse_begin, _append,
+  _continue, _finish), lm_p0_parse_stream_state (the loop of steps that
+  returns at 3), the phase, the offset of the last answer and three scan
+  records in the state (the layout line, the fence block, the disabled
+  block); the span of the root follows every append.
+- p0_own.lm2: lm_own_arena_grow_bytes (a new block, the old one freed).
+- build.lm2: the records and the twenty constants of the header; the three
+  names of the machine module.
+- l2_graph_tool.lm2: `p0 FILE parts [each:]lines|bytes|offsets:...|chunk`,
+  every reading in parts against the reading whole, the control of a
+  repeated continue.
+- suite.lm2: the property `parts` of a case.
+- tests/parser: 13 sources, 27 cases, 15 prints; the paragraphs of the
+  two READMEs.
+- steps: the witness p0-sequential-input-20261128 and the paragraph of
+  steps/current.md.
+
+Candidate coder-p0a205 against the base coder-p0a102: PARSER-SUITE 630/0
+(the base 603/0); PARSER-BOUNDS 507/545/0 both; the corpus, the own
+sources and the sources under docs read whole give the trees and the
+refusals of the base; every source under tests/parser, selfbuild/src,
+selfbuild/tools, selfbuild/tests and docs read in parts equals its reading
+whole (4738 files, 0 differing).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

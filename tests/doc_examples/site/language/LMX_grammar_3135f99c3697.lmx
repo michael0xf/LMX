@@ -1,0 +1,3 @@
+SumSignature :: (int: a b; return: int)
+int -> (int int)
+int -> (int -> int)

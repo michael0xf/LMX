@@ -1,0 +1,10 @@
+# u32_novalue_read: a path read of a declaration without a value is refused (u32).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    u32: x
+)
+int: a 41
+if: S\x = 3U
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

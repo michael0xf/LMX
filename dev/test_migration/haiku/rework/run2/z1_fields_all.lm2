@@ -1,0 +1,37 @@
+@: bits_unsigned_case (
+    unsigned: a 0xF0F0F0F0U
+    unsigned: b 0x0FF00FF0U
+    int: n 5
+    return: int
+    bits:
+        unsigned: x a & b
+        if: x != 0x00F000F0U
+            return: 81
+        if: (a | b) != 0xFFF0FFF0U
+            return: 82
+        if: (a ^ b) != 0xFF00FF00U
+            return: 83
+        if: (1U << n) != 32U
+            return: 84
+        if: (a >> 28) != 15U
+            return: 85
+        if: (1U | 2U ^ 3U & 6U) != 1U
+            return: 86
+        if: (1U << 2U + 1U) != 8U
+            return: 87
+        if: 8U >> 1U != 4U
+            return: 88
+        return: 0
+    end: bits
+)
+@: bit_run_case (
+    return: int
+    run:
+        int: r bits_unsigned_case\bits()
+        if: r != 0
+            return: r
+        return: 7
+    end: run
+)
+send: exit(exit_code: bit_run_case\run(); stdout: ""; stderr: "")
+return

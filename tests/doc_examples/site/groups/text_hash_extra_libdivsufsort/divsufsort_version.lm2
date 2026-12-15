@@ -1,0 +1,2 @@
+const: address :@char text\search\libdivsufsort\divsufsort_version()
+hasAddress :int (address != 0)

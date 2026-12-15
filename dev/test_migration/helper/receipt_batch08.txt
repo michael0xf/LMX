@@ -1,0 +1,35 @@
+batch 08 receipt - helper - 20 files: callable_part_names_data, caller_data_dynamic, cdoor_declarations,
+checks_pointer_null_call, close_* (2), closed_data_missing, code_data_missing, codebody_* (4), computed_body_* (8)
+
+CHECKER: parsed 1 of 1 (batches/08) — check-58. RUN (run_texts.py):
+- checks_pointer_null_call — негативный сохранён: --exit 3 (run-332) answered 3, seen 0 = .expected
+  (seen := 1 после отказа не выполнен). Контроль .control (run-333): без обнуления exit 0, seen 1
+  (k 0 в графе — запись в место активации, правило 16, отмечено в карточке).
+  Ссылка @: m TwoArea\two (тело без скобок, правило 6); данные-обёртка main (@: m two; int: k 0) — полями
+  области перед main (правило 3).
+
+A (1): checks_pointer_null_call (ответ 3 сквозь нулевой указатель; вызов через типизированную ссылку
+на тело работает — R51 Q3 подтверждён прогоном).
+
+B (19), все карточки без текста:
+- computed_body_* (8: closed_refused, dynamic, fallback, groups, inline, known, literal_refused, loop) —
+  семейство prepared (вычисляемые тела, fn в ветви): правила 32/38 (B до приёмки сигнатур), правило 36
+  (fn в CODE невозможно), правило 18 (счётчики в данных запуска).
+- codebody_* (4: error, lexical, own, unwind) — finally-порядок + пути к данным fn (правила 18/23) +
+  корневые объявления R0 со значениями-вызовами (questions.md п.2) + fn в ветви (правило 36).
+- close_fn_target, close_stray_end — форма отказа грамматики закрытий (§17) при записи области @: (…)
+  не определена.
+- closed_data_missing — корневые объявления (questions.md п.2) + отсутствие свободного входа.
+- code_data_missing — двухоперандный call (правило 30); файла .expected нет.
+- callable_part_names_data — length(data) как значение (правило 19 не определяет; тот же вопрос, что
+  c6_receiver_result).
+- caller_data_dynamic — данные запуска (правило 18).
+- cdoor_declarations — L2-дамп (машина/L2 маршрут, правило 30; целевая форма — правило 33).
+
+Самопроверка: fn:/sub: — 0, private: — 0, двойной корневой вызов — 0, CR/TAB — 0, значения из логов
+тех же файлов (run-332, 333).
+
+CLASSES batch 08: A 1 / B 19.
+Хэши (по буквам, после последней записи):
+cards.tsv, receipt_batch08.txt, questions.md (без изменений с партии 07) — в письме.
+receipt_batch01..07 — без изменений к письмам v2 (06) и 07.

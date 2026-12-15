@@ -1,0 +1,13 @@
+# L04_target: a satisfying Structure is the target
+# Form: @Model: ptr myModel
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    myModel:
+        int: x 40
+    run:
+        @Model: ptr myModel
+        ptr\x := 30
+        data\seen := myModel\x + 12

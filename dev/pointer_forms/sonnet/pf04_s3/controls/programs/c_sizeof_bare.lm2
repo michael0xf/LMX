@@ -1,0 +1,4 @@
+fn: ctl_size_bare (int: x) int
+    size_t: n 0U
+    n := sizeof(@)
+    return: 42

@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
+if: flag
+    matches += 1

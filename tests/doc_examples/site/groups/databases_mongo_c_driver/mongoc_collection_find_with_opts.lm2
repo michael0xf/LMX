@@ -1,0 +1,2 @@
+address :@db\document\mongo_c_driver\mongoc_cursor_t db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
+hasAddress :int (address != 0)

@@ -1,0 +1,22 @@
+# whole_empty, 4 Dec 2026: only the two lines the norm keeps -- a call with no actuals as a root initializer.
+# Norm: docs/spec/LMX_semantics.ru.md #structural-call (:1212 `C()` -- empty sequence of actuals), #declaration-selection p. 6.
+# Expected by the norm: z0 = 7, d0 = 3.
+(
+    Observed:
+        int: z0 0
+        int: d0 0
+)
+fn: zero () int
+    return: 7
+end: zero
+fn: defaults (int: c 3) int
+    return: c
+end: defaults
+int: z0 zero()
+int: d0 defaults()
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\z0 := z0
+    shared\Observed\d0 := d0
+main()

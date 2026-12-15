@@ -1,0 +1,14 @@
+# pointer_field_int without the read: 41 means that the write of 7 went through today.
+(
+    @: S (
+        @: p int 0
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\S\p := 7
+    return: 41
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

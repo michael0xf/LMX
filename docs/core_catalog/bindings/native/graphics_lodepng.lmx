@@ -1,0 +1,1399 @@
+C99Native_graphics_lodepng:
+    component :[]char "graphics:lodepng"
+    Types:
+        lmx_graphics_lodepng_char_5_772ae93192:
+            source :[]char "char [ 5 ]"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3:
+            source :[]char "const LodePNGColorMode *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949:
+            source :[]char "const LodePNGCompressSettings *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774:
+            source :[]char "const LodePNGDecompressSettings *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_LodePNGInfo_fe27752eca:
+            source :[]char "const LodePNGInfo *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_LodePNGState_d5d6807cbc:
+            source :[]char "const LodePNGState *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_char_5_a00c0eb4df:
+            source :[]char "const char [ 5 ]"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_char_67d58fe31a:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_graphics_lodepng_readonly_char_8eb788a9f7:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_unsigned_char_7476db75fa:
+            source :[]char "const unsigned char *"
+            role :[]char "result"
+        lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e:
+            source :[]char "const unsigned char *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_readonly_unsigned_ebbc2ecefa:
+            source :[]char "const unsigned *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_unsigned_char_035f9b3f15:
+            source :[]char "unsigned char *"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_unsigned_char_66ffcc8ab7:
+            source :[]char "unsigned char"
+            role :[]char "parameter"
+        lmx_graphics_lodepng_unsigned_char_68b1943a8a:
+            source :[]char "unsigned char"
+            role :[]char "result"
+        lmx_graphics_lodepng_unsigned_char_6b6d91bf51:
+            source :[]char "unsigned char *"
+            role :[]char "result"
+        lmx_graphics_lodepng_unsigned_char_9c5bb96832:
+            source :[]char "unsigned char * *"
+            role :[]char "parameter"
+    Entries:
+        capi_26d5e7736706b048:
+            symbol :[]char "lodepng_add_itext"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char * langtag , const char * transkey , const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 783
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_8bb31ea405765036:
+            symbol :[]char "lodepng_add_text"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 780
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_c16e3d5f567de123:
+            symbol :[]char "lodepng_can_have_alpha"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 460
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_20d0bd0545563b5b:
+            symbol :[]char "lodepng_chunk_ancillary"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char"
+            line :size_t 1058
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_unsigned_char_68b1943a8a"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_95c30cd6def3ade7:
+            symbol :[]char "lodepng_chunk_append"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1099
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_857fc7f65c859625:
+            symbol :[]char "lodepng_chunk_check_crc"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1071
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_4e58c8b740030ae3:
+            symbol :[]char "lodepng_chunk_create"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_t length , const char * type , const unsigned char * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1107
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+                item2 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_19309b1e0b661c57:
+            symbol :[]char "lodepng_chunk_data"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned char * lodepng_chunk_data ( unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char *"
+            line :size_t 1067
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_035f9b3f15"
+                item1 :[]char "lmx_graphics_lodepng_unsigned_char_6b6d91bf51"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_3a4f49f323c571e5:
+            symbol :[]char "lodepng_chunk_data_const"
+            header :[]char "lodepng.h"
+            signature :[]char "const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const unsigned char *"
+            line :size_t 1068
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_7476db75fa"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_856195355132512f:
+            symbol :[]char "lodepng_chunk_find"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end , const char type [ 5 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char *"
+            line :size_t 1091
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_035f9b3f15"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_5_a00c0eb4df"
+                item2 :[]char "lmx_graphics_lodepng_unsigned_char_6b6d91bf51"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_837546cb5e998ca2:
+            symbol :[]char "lodepng_chunk_find_const"
+            header :[]char "lodepng.h"
+            signature :[]char "const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , const unsigned char * end , const char type [ 5 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const unsigned char *"
+            line :size_t 1092
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_5_a00c0eb4df"
+                item2 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_7476db75fa"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_b62d3d83e03e107f:
+            symbol :[]char "lodepng_chunk_generate_crc"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_chunk_generate_crc ( unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1074
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_035f9b3f15"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_e2c04f972e478c6c:
+            symbol :[]char "lodepng_chunk_length"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_chunk_length ( const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1049
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_96866e22aa5c2733:
+            symbol :[]char "lodepng_chunk_next"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char *"
+            line :size_t 1087
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_035f9b3f15"
+                item1 :[]char "lmx_graphics_lodepng_unsigned_char_6b6d91bf51"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_e0aa9647e31e651e:
+            symbol :[]char "lodepng_chunk_next_const"
+            header :[]char "lodepng.h"
+            signature :[]char "const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , const unsigned char * end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const unsigned char *"
+            line :size_t 1088
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_7476db75fa"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_76cbdbdd9beda4de:
+            symbol :[]char "lodepng_chunk_private"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned char lodepng_chunk_private ( const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char"
+            line :size_t 1061
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_unsigned_char_68b1943a8a"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_2ea9e4e2560964af:
+            symbol :[]char "lodepng_chunk_safetocopy"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char"
+            line :size_t 1064
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_unsigned_char_68b1943a8a"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_c2c4ffb24c61c247:
+            symbol :[]char "lodepng_chunk_type"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1052
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_char_5_772ae93192"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_ebfc725fa75d230c:
+            symbol :[]char "lodepng_chunk_type_equals"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const char * type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char"
+            line :size_t 1055
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+                item2 :[]char "lmx_graphics_lodepng_unsigned_char_68b1943a8a"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_8e2df04a927711c7:
+            symbol :[]char "lodepng_clear_exif"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_clear_exif ( LodePNGInfo * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 793
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_d39ce62e93cd2cf2:
+            symbol :[]char "lodepng_clear_icc"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_clear_icc ( LodePNGInfo * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 789
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_750251b9d3ca687d:
+            symbol :[]char "lodepng_clear_itext"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_clear_itext ( LodePNGInfo * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 785
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_a4bb3a5e32ae5d04:
+            symbol :[]char "lodepng_clear_text"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_clear_text ( LodePNGInfo * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 781
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_fc57ef08b0f98dba:
+            symbol :[]char "lodepng_color_mode_cleanup"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_color_mode_cleanup ( LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 428
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_18d4416629671d8e:
+            symbol :[]char "lodepng_color_mode_copy"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorMode * source )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 430
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_55414170957336cc:
+            symbol :[]char "lodepng_color_mode_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_color_mode_init ( LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 427
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_e327dbdff60bc235:
+            symbol :[]char "lodepng_color_mode_make"
+            header :[]char "lodepng.h"
+            signature :[]char "LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned bitdepth )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LodePNGColorMode"
+            line :size_t 432
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_9d4781193cb53721:
+            symbol :[]char "lodepng_color_stats_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_color_stats_init ( LodePNGColorStats * stats )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 897
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_58558a2265a70e46:
+            symbol :[]char "lodepng_compress_settings_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 375
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_e1ee1c6a5ff07ba3:
+            symbol :[]char "lodepng_compute_color_stats"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigned char * image , unsigned w , unsigned h , const LodePNGColorMode * mode_in )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 901
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_332d60c1ae3fab47:
+            symbol :[]char "lodepng_convert"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , const LodePNGColorMode * mode_out , const LodePNGColorMode * mode_in , unsigned w , unsigned h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 807
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_035f9b3f15"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item2 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_4cc25f757019495a:
+            symbol :[]char "lodepng_crc32"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1112
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_35d8146afdd8698b:
+            symbol :[]char "lodepng_decode"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_decode ( unsigned char * * out , unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 984
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_a3f6bf3e99e19775:
+            symbol :[]char "lodepng_decode24"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 160
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_4ef60fb082640e25:
+            symbol :[]char "lodepng_decode24_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 185
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+                item3 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_caf3978dd36bb36a:
+            symbol :[]char "lodepng_decode32"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_decode32 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 156
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_a957778a973168d6:
+            symbol :[]char "lodepng_decode32_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_decode32_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 178
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+                item3 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_0727a498dc88b698:
+            symbol :[]char "lodepng_decode_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename , LodePNGColorType colortype , unsigned bitdepth )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 170
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+                item3 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_61b08626f94e1fb0:
+            symbol :[]char "lodepng_decode_memory"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize , LodePNGColorType colortype , unsigned bitdepth )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 151
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_55d09ab62f1b7a04:
+            symbol :[]char "lodepng_decoder_settings_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 848
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_a68ef3d835bd314a:
+            symbol :[]char "lodepng_decompress_settings_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 342
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_b7e11434f67873aa:
+            symbol :[]char "lodepng_deflate"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1160
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item2 :[]char "lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_ZLIB"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_ed4873d25120d1e5:
+            symbol :[]char "lodepng_encode"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_encode ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1015
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_0c064af48e4e2820:
+            symbol :[]char "lodepng_encode24"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 217
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_408cd4b16bc67690:
+            symbol :[]char "lodepng_encode24_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_encode24_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 244
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+                item3 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_15df76dd4fba9072:
+            symbol :[]char "lodepng_encode32"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_encode32 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 213
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_83cc33ae18519da7:
+            symbol :[]char "lodepng_encode32_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_encode32_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 237
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+                item3 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_da57b44af1e26f1d:
+            symbol :[]char "lodepng_encode_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_encode_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 229
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+                item3 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_91bd9cc5e98c4bfb:
+            symbol :[]char "lodepng_encode_memory"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 208
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_088c0b6c09bb3563:
+            symbol :[]char "lodepng_encoder_settings_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 943
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_239ae9440e2ecd14:
+            symbol :[]char "lodepng_error_text"
+            header :[]char "lodepng.h"
+            signature :[]char "const char * lodepng_error_text ( unsigned code )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 308
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_char_67d58fe31a"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_ERROR_TEXT"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_40c443e47b01356f:
+            symbol :[]char "lodepng_get_bpp"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_get_bpp ( const LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 440
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_37cb345e892fbf98:
+            symbol :[]char "lodepng_get_channels"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_get_channels ( const LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 443
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_0038fb10a1c85897:
+            symbol :[]char "lodepng_get_raw_size"
+            header :[]char "lodepng.h"
+            signature :[]char "size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode * color )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 462
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_6e0d2b2b7b32df77:
+            symbol :[]char "lodepng_has_palette_alpha"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 452
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_2b3eeeea8f4cc6d0:
+            symbol :[]char "lodepng_huffman_code_lengths"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * frequencies , size_t numcodes , unsigned maxbitlen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1156
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_ebbc2ecefa"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_ZLIB"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_68eb03b9f9913253:
+            symbol :[]char "lodepng_inflate"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1125
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item2 :[]char "lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_ZLIB"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_ca76d96009c1d12e:
+            symbol :[]char "lodepng_info_cleanup"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_info_cleanup ( LodePNGInfo * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 775
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_bac932605d2c4710:
+            symbol :[]char "lodepng_info_copy"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 777
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGInfo_fe27752eca"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_ba40e23a73f71ee1:
+            symbol :[]char "lodepng_info_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_info_init ( LodePNGInfo * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 773
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_3b6e607ec23b22e4:
+            symbol :[]char "lodepng_inspect"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 993
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_948828f91e37bfec:
+            symbol :[]char "lodepng_inspect_chunk"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsigned char * in , size_t insize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1010
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_30f6ba5737c95875:
+            symbol :[]char "lodepng_is_alpha_type"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 447
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_d1be6f62220fd214:
+            symbol :[]char "lodepng_is_greyscale_type"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 445
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_e83b982bac299758:
+            symbol :[]char "lodepng_is_palette_type"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 449
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_849b11263f6983ce:
+            symbol :[]char "lodepng_load_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_load_file ( unsigned char * * out , size_t * outsize , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1179
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_88412c455afefd04:
+            symbol :[]char "lodepng_palette_add"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsigned char g , unsigned char b , unsigned char a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 436
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_66ffcc8ab7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_ac0d0dc6a5142870:
+            symbol :[]char "lodepng_palette_clear"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_palette_clear ( LodePNGColorMode * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 434
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_cb9fea4228524dbd:
+            symbol :[]char "lodepng_save_file"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_save_file ( const unsigned char * buffer , size_t buffersize , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1192
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item1 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_DISK"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_a0534406bb2d535b:
+            symbol :[]char "lodepng_set_exif"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , unsigned exif_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 792
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_a2bd5d6cc416f4a3:
+            symbol :[]char "lodepng_set_icc"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsigned char * profile , unsigned profile_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 788
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_char_8eb788a9f7"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_6d79e94d0697cc07:
+            symbol :[]char "lodepng_state_cleanup"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_state_cleanup ( LodePNGState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 974
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "if defined(LODEPNG_COMPILE_DECODER) || defined(LODEPNG_COMPILE_ENCODER)"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_75c730d77e3b3d6b:
+            symbol :[]char "lodepng_state_copy"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 976
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_readonly_LodePNGState_d5d6807cbc"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "if defined(LODEPNG_COMPILE_DECODER) || defined(LODEPNG_COMPILE_ENCODER)"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_30e20f4112017807:
+            symbol :[]char "lodepng_state_init"
+            header :[]char "lodepng.h"
+            signature :[]char "void lodepng_state_init ( LodePNGState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 972
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_PNG"
+                item2 :[]char "if defined(LODEPNG_COMPILE_DECODER) || defined(LODEPNG_COMPILE_ENCODER)"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_1deed667362136f4:
+            symbol :[]char "lodepng_zlib_compress"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1148
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item2 :[]char "lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_ZLIB"
+                item2 :[]char "ifdef LODEPNG_COMPILE_ENCODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"
+        capi_f23d619238289cc6:
+            symbol :[]char "lodepng_zlib_decompress"
+            header :[]char "lodepng.h"
+            signature :[]char "unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned"
+            line :size_t 1135
+            Aliases:
+                item0 :[]char "lmx_graphics_lodepng_unsigned_char_9c5bb96832"
+                item1 :[]char "lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e"
+                item2 :[]char "lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774"
+            Conditions:
+                item0 :[]char "ifndef LODEPNG_H"
+                item1 :[]char "ifdef LODEPNG_COMPILE_ZLIB"
+                item2 :[]char "ifdef LODEPNG_COMPILE_DECODER"
+            Targets:
+                item0 :[]char "LMX::lodepng"

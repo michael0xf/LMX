@@ -1,0 +1,8 @@
+# T04_instance: the declaration creates its instance: length 0
+# Form: []int: values
+# Norm: TYPE_DECLARATION_FORMS section 1; ARRAY_STORAGE #array-declaration (the declaration creates the instance, no uninit:Array)
+Case:
+    int: seen 0
+    run:
+        []int: values
+        data\seen := length(values) + 42

@@ -1,0 +1,39 @@
+[coder] Give the P0 stream a state record and a step function (the slice P0/MIX A1)
+
+The automaton of the common P0 (lm_p0_parse_stream) kept its state in ten
+locals of one function and could only run a whole buffer to its end. It now has
+a record, LmP0StreamState (the place in the source, the line, the indent stack,
+the form stack, the pending delimiter, the pending MIX, the event and the three
+flags), and a step function, lm_p0_parse_stream_step: one iteration of the
+stream, with the statements of the original iteration unchanged. A step loads
+the ten values into locals at its start and stores them back at every exit; the
+exit answers 1 to go on, 0 with the diagnostic set, 2 at the end of the source.
+lm_p0_parse_stream makes the state, runs the steps to the end, then does what
+stood at the end (the pending MIX, the pending delimiter) and frees the state.
+
+- p0_parser.lm2: lm_p0_parse_stream_load, lm_p0_parse_stream_leave,
+  lm_p0_stream_state_new, lm_p0_stream_state_delete, lm_p0_parse_stream_step and
+  lm_p0_parse_stream; the ten locals are the fields of the record.
+- tools/build.lm2: the record LmP0StreamState in the P0 header the build writes.
+- selfbuild/inputs.sha256: the two hashes.
+
+This is the first step of the preparatory P0 slice for Cursor/MIX (the plan
+#p0-mix-python-priority-20261128): the state at a returned boundary is now a
+thing a reader can hold. Nothing else changes: the input is still one whole
+buffer; no reader sets a source incomplete and there is no `need more` (A2);
+the square branch, the tree and the diagnostics are as before.
+
+Set coder-p0a102 (tool 58d11137, frontend 56c5d993, runtime 5df9544c / 43499c91,
+Graph 3214e4a8), built from coder-p108. Against the base: parser-suite 603/0;
+parser-bounds 507 cases, 545 rows, 0 failed; the corpus (1794 files), the own
+sources (2023) and docs (2702) give the same trees and the same refusals; the
+26 probes and the 598 ledgers of the bounded forms are equal; the hosted
+frontend gives the same L1 on the sources with a string literal. The wide checks of the set (the kernel
+self-tests, the graph fixture set, the full list, bootstrap quick) run on a copy of the stage after the
+publication and are recorded by a separate documentation commit.
+
+Agreed with Sol before the code (DESIGN-P0MIX.md, section 4; Sol
+SOL-CODER-P0MIX-DESIGN-REVIEW-20261128).
+Witness: steps/witnesses/p0-stream-state-20261128/notes.md
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

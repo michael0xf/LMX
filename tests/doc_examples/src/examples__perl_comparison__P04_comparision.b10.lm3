@@ -1,0 +1,15 @@
+Example:
+    deltas :[]int
+    initial :int
+    return: @
+    run:
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
+        total :int initial
+        FxSeqPush\append(out, (record(total)))
+        i :int 0
+        while: i < length(deltas)
+            total += deltas[i]
+            FxSeqPush\append(out, (record(total)))
+            i += 1
+        return: out

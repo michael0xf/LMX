@@ -1,0 +1,19 @@
+(
+    Observed:
+        unsigned: incremented 0U
+        unsigned: sum 0U
+        size_t: from_right 0
+        size_t: folded 0
+)
+
+sub: main ()
+    @: shared node[0]
+    unsigned: u 3U
+    size_t: z 3
+    shared\Observed\incremented := u + 1
+    shared\Observed\sum := u + u
+    shared\Observed\from_right := 1 + z
+    shared\Observed\folded := z + 1 + 1
+end: main
+
+main()

@@ -1,0 +1,1 @@
+int: observed := number\real\libtomfloat\mpf_abs(a b), matches := observed = expected

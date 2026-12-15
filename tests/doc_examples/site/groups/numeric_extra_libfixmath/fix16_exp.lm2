@@ -1,0 +1,5 @@
+ReadFix16Exp:
+    inValue :number\fixed\libfixmath\fix16_t
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_exp(inValue)

@@ -1,0 +1,8 @@
+# mm_v4: no pointer line at all: are the two root Structures and the entry fine?
+FactModel(char: missing)
+FactValue(int: x 11)
+int: done 1
+Case:
+    int: seen 0
+    run:
+        data\seen := 1

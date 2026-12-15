@@ -1,0 +1,7 @@
+# int arithmetic over a size_t local.
+fn: main () int (size_t: d 3)
+    return: 40 + d
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,2 @@
+address :@document\xml\libxml2\xmlTextReader document\xml\libxml2\xmlNewTextReaderFilename(URI)
+hasAddress :int (address != 0)

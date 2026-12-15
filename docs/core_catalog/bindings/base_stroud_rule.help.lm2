@@ -1,0 +1,88 @@
+C99Help_base_stroud_rule:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:stroud_rule"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_stroud_rule.lmx"
+    methodGuide :[]char "help/base_stroud_rule.md#method-capi_2b4c9c5c84be171a"
+    Brief:
+        title :[]char "Stroud cubature rules"
+        summary :[]char "Multidimensional integration rules and region-volume helpers under collection-prefixed names. Callback functions must honor the synchronous numeric contract."
+        operation :[]char "Compute the volume of the three-dimensional unit ball."
+        nativeSymbol :[]char "lmx_stroud_ball_unit_volume_3d"
+        cDeclaration :[]char "double lmx_stroud_ball_unit_volume_3d ( void )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "upstream-snapshot-2026-11-25"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Stroud — кубатурные формулы"
+            summary :[]char "Правила многомерного интегрирования и вычисление объёмов областей под именами с префиксом коллекции. Функции обратного вызова соблюдают синхронный численный контракт."
+            operation :[]char "Вычисление объёма трёхмерного единичного шара."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_2b4c9c5c84be171a"
+        adapter :[]char "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
+        call :[]char "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: double
+            run:
+                return: math\integrate\lmx_stroud_ball_unit_volume_3d()
+    ---
+    Tests:
+        file :[]char "base_stroud_rule.help.lm2"
+        entry :[]char "C99Help_base_stroud_rule\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_stroud_rule\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the volume of the three-dimensional unit ball."
+        behavior:
+            return: int
+            check:
+                actual00 :double C99Help_base_stroud_rule\Examples\usage\run()
+                if: actual00 < (4.1887902047863905) - (0.000000000001)
+                    return: 0
+                if: (actual00 <= (4.1887902047863905) + (0.000000000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c"
+            line :int 1026
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Computes (4/3)*pi with the pinned double constant."
+            sha256 :[]char "77d88cec7a42a14a5dfabd0564bda4b0a14442a2c30edd5152ccb290035b8ba2"
+        upstream000:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.h"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.sh"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c"
+            line :int 1026
+            kind :[]char "c_source"
+            symbol :[]char "ball_unit_volume_3d"
+            sha256 :[]char "77d88cec7a42a14a5dfabd0564bda4b0a14442a2c30edd5152ccb290035b8ba2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1026"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1026"

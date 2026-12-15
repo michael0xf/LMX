@@ -1,0 +1,2 @@
+observed :size_t archive\zstd\findFrameCompressedSize(src srcSize)
+matches :int (observed = expected)

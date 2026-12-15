@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_share(easy share)
+sharedDns :int (status = 0)

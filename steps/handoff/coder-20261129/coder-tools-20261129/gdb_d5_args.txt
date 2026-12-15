@@ -1,0 +1,10 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_graph_operand_read
+run
+info args
+printf "name=[%s] cast=[%s]\n", name, (char *) name
+x/s name
+ptype name
+quit

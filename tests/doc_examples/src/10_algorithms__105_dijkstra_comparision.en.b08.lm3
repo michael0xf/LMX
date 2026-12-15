@@ -1,0 +1,37 @@
+DijkstraProcedural:
+    graph :@
+    start :int
+    return: @
+    run:
+        throws: copy(@(AlgorithmArray\make\throws)) ReceiverIndex
+        n :int length(graph)
+        distance :@ AlgorithmArray\make([]bigint, n, (record(-1)))
+        if: n = 0
+            return: distance
+        settled :@ AlgorithmArray\make([]int, n, (record(0)))
+        distance[start] := 0
+        step :int 0
+        while: step < n
+            int: best := -1, vertex := 0
+            while: vertex < n
+                if: !settled[vertex] && distance[vertex] >= 0
+                    if: best = -1
+                        best := vertex
+                    else:
+                        if: distance[vertex] < distance[best]
+                            best := vertex
+                vertex += 1
+            if: best = -1
+                return: distance
+            settled[best] := 1
+            row :@ graph[best]
+            i :int 0
+            while: i < length(row)
+                edge :@ row[i]
+                neighbor :int edge[0]
+                candidate :bigint (distance[best] + edge[1])
+                if: distance[neighbor] = -1 || candidate < distance[neighbor]
+                    distance[neighbor] := candidate
+                i += 1
+            step += 1
+        return: distance

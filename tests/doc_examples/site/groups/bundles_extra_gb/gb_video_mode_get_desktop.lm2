@@ -1,0 +1,4 @@
+ReadVideoModeGetDesktop:
+    return: os\gb\gbVideoMode
+    run:
+        return: os\gb\video_mode_get_desktop()

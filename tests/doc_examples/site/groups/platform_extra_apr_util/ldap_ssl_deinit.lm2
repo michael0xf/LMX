@@ -1,0 +1,1 @@
+int: status := os\apr_util\ldap_ssl_deinit(), finished := status = 0

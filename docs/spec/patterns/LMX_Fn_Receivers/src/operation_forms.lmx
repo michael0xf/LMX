@@ -1,0 +1,49 @@
+# Ordinary operation forms; the translator preserves actual roles.
+# Descriptors are consumed by the existing actor publication context.
+
+FxOperationForms:
+    call :@ 0
+    operand :@ 0
+
+FxForms:
+    operation :@
+    template :lmx
+    return: @
+    make:
+        throws: FxArity copy(@(FxThrows\selection))
+        forms :@ (merge(@FxOperationForms, ()))
+        forms\call := operation
+        forms\operand := FxAsOperand\asOperand(operation template)
+        return: forms
+
+# Prepared exact-result profiles are ordinary callables, not their factories.
+# Build and register them before translating the expression that uses them.
+# Pipe has one explicit input after fixing its stages; retry has none and its
+# prefix adapter therefore consumes the explicit empty group checked by asOperand.
+FxPreparedPipeForms:
+    @: inputType stages
+    return: @
+    make:
+        throws: copy(@(FxPipeBuild\make\throws)) copy(@(FxForms\make\throws))
+        prepared :@ FxPipeBuild\make(inputType stages)
+        return: FxForms\make(prepared, @(FxOperatorTemplates\prefix))
+
+FxPreparedRetryForms:
+    @: operation retryOn
+    limit :int
+    @: delay := 0, arguments := ()
+    return: @
+    make:
+        throws: copy(@(FxRetryBuild\make\throws)) copy(@(FxForms\make\throws))
+        prepared :@ FxRetryBuild\make(operation retryOn limit delay arguments)
+        return: FxForms\make(prepared, @(FxOperatorTemplates\prefix))
+
+# One body. Ordinary calls and the registered suffix form receive automatic T;
+# the sole explicit input is value. The intrinsic remains unary.
+FxValueType:
+    T :lmx
+    value :T
+    required: T value
+    return: lmx
+    type:
+        return: type(value)

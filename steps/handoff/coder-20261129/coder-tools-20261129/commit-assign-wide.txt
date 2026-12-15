@@ -1,0 +1,19 @@
+[coder] Record the wide checks and the hosted control pair of the `:=` set that ran after its publication
+
+The set coder-assign01 (commit 1ae7083cf) was checked from 07:15 to 08:20 on 2026-11-28:
+the full list, the kernel self-tests, the graph fixture set and the self-build bootstrap
+quick. The hosted control pair of Sol (assign-01/hosted-minimal) was run at 07:12-07:14. The
+record goes into the witness of the slice and into the paragraph of steps/current.md.
+
+- Full list: SUITE 237 rows, 48 failures -- the same 48 rows as the set coder-depth02.
+- Kernel self-tests: SUITE 17 rows, 0 failures.
+- Graph fixture set: 665 verdicts, equal 665, changed 0.
+- bootstrap quick on the pure stage: 0 failures; G1 = G2 (SAME x5, EXE-SAME x3,
+  consumed inputs 363 = 363).
+- Hosted path: through the service `check:translate` the control is refused on its
+  ordinary assignment (the lone file has no source table `primitive.description`) and the
+  group form at 9:13; by hand with the fixed parts the control gives L1 (1473 lines) and the
+  group form is refused at the token ("unsupported body", "detail: atom=:=") with no L1.
+  No silent skip; nothing changed. emit forced refuses the group form as native does.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

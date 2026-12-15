@@ -1,0 +1,19 @@
+# CONTROL for declare_place_body: the colon form replaced by the write n := a + 1; the call passes:
+# calls 1, n 2, return 2.
+@: Observed (
+    int: calls 0
+    int: result 0
+)
+@: GArea (
+    int: a
+    int: calls 0
+    int: n 0
+    return: int
+    g(
+        Observed\calls := Observed\calls + 1
+        n := a + 1
+        return: n
+    )
+)
+
+Observed\result := GArea\g(1)

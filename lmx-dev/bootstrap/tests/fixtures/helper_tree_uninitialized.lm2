@@ -1,0 +1,14 @@
+probe:
+    helper:
+        x :int
+        return: int
+        read:
+            return: x
+    wrapped:
+        x :int
+        return: int
+        read:
+            return: helper\read(x)
+    run:
+        wrapped\read(7)
+        wrapped\read()

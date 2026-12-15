@@ -1,0 +1,10 @@
+# S4_num_negative_refused: a negative number is no address: refused 4 (Р137: an inexact conversion is refused)
+# Form: p := -1
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    run:
+        int: j 5
+        @int: p @j
+        p := -1
+        data\seen := 1

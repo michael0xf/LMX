@@ -1,0 +1,2 @@
+const: address :@net\lwip\ip_addr_t net\lwip\dns_getserver(numdns)
+hasAddress :int (address != 0)

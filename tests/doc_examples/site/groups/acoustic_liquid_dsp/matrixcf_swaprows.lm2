@@ -1,0 +1,2 @@
+uint: rows := 3, columns := 2
+status :int audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)

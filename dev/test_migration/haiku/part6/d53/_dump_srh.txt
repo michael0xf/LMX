@@ -1,0 +1,28 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g7/select_required_hidden.lm3 
+Observed:
+    int: seen 5
+end: Observed
+f_case:
+    int: a
+    return: int
+    f:
+        return: a
+    end: f
+end: f_case
+f2_case:
+    int: a
+    required:
+        int: b
+    end: required
+    return: int
+    f:
+        return: ((a * 10) + b)
+    end: f
+end: f2_case
+main_case:
+    int: b 6
+    main: (:= (Observed \ seen) f_case\f(5))
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2003

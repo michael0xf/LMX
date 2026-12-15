@@ -1,0 +1,9 @@
+# CONTROL for close_stray_until: лишний to: убран — passes.
+@: main_case (
+    int: x 1
+    main:
+        int: k 0
+        x := 2
+    end: main
+)
+main_case\main()

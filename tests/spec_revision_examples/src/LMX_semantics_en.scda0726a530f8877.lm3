@@ -1,0 +1,5 @@
+Worker:
+    work:
+        x :int 5
+        if: x = 5
+            int: missing seen := missing

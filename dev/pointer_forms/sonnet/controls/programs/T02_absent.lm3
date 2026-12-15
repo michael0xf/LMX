@@ -1,0 +1,9 @@
+# T02_absent: no value, so it is nil
+# Form: @int: left
+# Norm: TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+Case:
+    int: seen 0
+    run:
+        @int: left
+        if: left = nil
+            data\seen := 42

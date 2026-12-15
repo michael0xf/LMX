@@ -1,0 +1,483 @@
+C99Native_media_dr_mp3:
+    component :[]char "media:dr_mp3"
+    Types:
+        lmx_media_dr_mp3_readonly_char_4034c3a10e:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_media_dr_mp3_readonly_char_574b81bdba:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2:
+            source :[]char "const drmp3_allocation_callbacks *"
+            role :[]char "parameter"
+        lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593:
+            source :[]char "const drmp3_uint8 *"
+            role :[]char "parameter"
+        lmx_media_dr_mp3_readonly_float_c182ccf8ae:
+            source :[]char "const float *"
+            role :[]char "parameter"
+        lmx_media_dr_mp3_readonly_void_33dfc0de3f:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56:
+            source :[]char "const wchar_t *"
+            role :[]char "parameter"
+    Entries:
+        capi_ffb82c47e638cc0a:
+            symbol :[]char "drmp3_bind_seek_table"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekPointCount , drmp3_seek_point * pSeekPoints )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 552
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_02b6cd57bf5d28c2:
+            symbol :[]char "drmp3_calculate_seek_points"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32 * pSeekPointCount , drmp3_seek_point * pSeekPoints )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 542
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_dca02f86a9ac18f9:
+            symbol :[]char "drmp3_free"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 581
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_5b23779478a1ccfb:
+            symbol :[]char "drmp3_get_mp3_and_pcm_frame_count"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_uint64 * pMP3FrameCount , drmp3_uint64 * pPCMFrameCount )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 531
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_3af2fcdadc405762:
+            symbol :[]char "drmp3_get_mp3_frame_count"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_uint64"
+            line :size_t 523
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_d184673810071299:
+            symbol :[]char "drmp3_get_pcm_frame_count"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_uint64"
+            line :size_t 517
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_e085bfdfad662f72:
+            symbol :[]char "drmp3_init"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , drmp3_meta_proc onMeta , void * pUserData , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 459
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_4e5b4cd0e49f2b71:
+            symbol :[]char "drmp3_init_file"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 483
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_char_574b81bdba"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+                item1 :[]char "ifndef DR_MP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_e2badf4fd026a58a:
+            symbol :[]char "drmp3_init_file_w"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 484
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+                item1 :[]char "ifndef DR_MP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_3c59bd94c51fe71e:
+            symbol :[]char "drmp3_init_file_with_metadata"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 480
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_char_574b81bdba"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+                item1 :[]char "ifndef DR_MP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_f2e026c539af0c54:
+            symbol :[]char "drmp3_init_file_with_metadata_w"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wchar_t * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 481
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+                item1 :[]char "ifndef DR_MP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_71510c3f6821670c:
+            symbol :[]char "drmp3_init_memory"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , size_t dataSize , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 470
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_void_33dfc0de3f"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_dbbf5f7627f74072:
+            symbol :[]char "drmp3_init_memory_with_metadata"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const void * pData , size_t dataSize , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 469
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_void_33dfc0de3f"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_72b8288581f542a9:
+            symbol :[]char "drmp3_malloc"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 576
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_a73287fd983ed9d4:
+            symbol :[]char "drmp3_open_and_read_pcm_frames_f32"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float *"
+            line :size_t 562
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_467d2b60e547912c:
+            symbol :[]char "drmp3_open_and_read_pcm_frames_s16"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_int16 *"
+            line :size_t 563
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_3b890ca4e6169b3e:
+            symbol :[]char "drmp3_open_file_and_read_pcm_frames_f32"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float *"
+            line :size_t 569
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_char_574b81bdba"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+                item1 :[]char "ifndef DR_MP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_fb5ea65dcbaa74b6:
+            symbol :[]char "drmp3_open_file_and_read_pcm_frames_s16"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_int16 *"
+            line :size_t 570
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_char_574b81bdba"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+                item1 :[]char "ifndef DR_MP3_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_96123dd58c6e46f8:
+            symbol :[]char "drmp3_open_memory_and_read_pcm_frames_f32"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float *"
+            line :size_t 565
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_void_33dfc0de3f"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_6f5de296d84f8864:
+            symbol :[]char "drmp3_open_memory_and_read_pcm_frames_s16"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_int16 *"
+            line :size_t 566
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_void_33dfc0de3f"
+                item1 :[]char "lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_fceecda4040169b4:
+            symbol :[]char "drmp3_read_pcm_frames_f32"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , float * pBufferOut )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_uint64"
+            line :size_t 497
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_3ebdcf0c906fed1a:
+            symbol :[]char "drmp3_read_pcm_frames_s16"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , drmp3_int16 * pBufferOut )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_uint64"
+            line :size_t 504
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_1b35f3dee35d54f1:
+            symbol :[]char "drmp3_seek_to_pcm_frame"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 frameIndex )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "drmp3_bool32"
+            line :size_t 511
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_a101fa4df106c49e:
+            symbol :[]char "drmp3_uninit"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 490
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_9d5683221e476793:
+            symbol :[]char "drmp3_version"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 241
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_03e76879a2152b91:
+            symbol :[]char "drmp3_version_string"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API const char * drmp3_version_string ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 242
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_char_4034c3a10e"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_decf731eafcbadf0:
+            symbol :[]char "drmp3dec_decode_frame"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 309
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_bca8f284b0f812cd:
+            symbol :[]char "drmp3dec_f32_to_s16"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size_t num_samples )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 312
+            Aliases:
+                item0 :[]char "lmx_media_dr_mp3_readonly_float_c182ccf8ae"
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"
+        capi_bd4b77ae672c761d:
+            symbol :[]char "drmp3dec_init"
+            header :[]char "dr_mp3.h"
+            signature :[]char "DRMP3_API void drmp3dec_init ( drmp3dec * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 306
+            Conditions:
+                item0 :[]char "ifndef dr_mp3_h"
+            Targets:
+                item0 :[]char "LMX::dr_mp3"

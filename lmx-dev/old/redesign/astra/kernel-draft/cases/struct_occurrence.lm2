@@ -1,0 +1,70 @@
+# Lowered case struct_occurrence (stage 3, slices S5a-1 and S5a-2): the same-named occurrence of the bracket contract,
+# section 10. The Structure D holds the fields field=10, a=100, field=20, field=30, b=200, field=40, field=50, field=60 in
+# order; D\[k]field selects the k-th occurrence among the six, from zero: D\[0]field is 10 at physical slot 0, D\[5]field
+# is 60 at physical slot 7. A write through the selected place changes that occurrence only; the address of the selected
+# place is the address of that field: a write through it is read back by the selected place and by no neighbour. A name
+# the Structure holds once is no occurrence and keeps its name. The constant beyond the members, D\[6]field, is refused
+# at compile (B2), and the access without its occurrence, D\field, is ambiguous (B5): a lowered case cannot end in a
+# refusal, so the binding cases path_occurrence_structure_beyond and duplicate_data carry them (binding-reference.txt).
+#
+# The method run stands in D, so that the owner of every step is the method's own group and the lowering writes it as
+# the frame f: a name the Structure holds once is written as it is, f\a; a name it holds more than once carries the
+# number of its occurrence, f\field_5 (K50). The exit code is 0 where every check holds, and the number of the check
+# that failed. The frame of a group above the method (lm_xN) and a number written as an expression are S5b. The case
+# is lowered only: the driver runs it with --lowered struct_occurrence, the lowered route being the one the bracket
+# contract, section 10, names for the execution of access (the kernel stage). The temporary Python bootstrap that
+# translates the ordinary cases reads every file of kernel and tests as one program and refuses both forms the case
+# needs: a path step to a square (lmx-dev/bootstrap/syntax.py: a path step needs a name) and two same-named members of
+# one Structure (lmx-dev/bootstrap/model.py: duplicate declaration). The file stands in cases/, outside the inputs of
+# lmx-dev/redesign/astra/kernel-draft/bootstrap-check.json, so that no ordinary case reads it.
+include: "<stddef.h>"
+
+D:
+    int: field := 10
+    int: a := 100
+    int: field := 20
+    int: field := 30
+    int: b := 200
+    int: field := 40
+    int: field := 50
+    int: field := 60
+    return: int
+    run:
+        # every occurrence reads its own value
+        if: D\[0]field != 10
+            return: 11
+        if: D\[1]field != 20
+            return: 12
+        if: D\[2]field != 30
+            return: 13
+        if: D\[3]field != 40
+            return: 14
+        if: D\[4]field != 50
+            return: 15
+        if: D\[5]field != 60
+            return: 16
+        if: D\a != 100 || D\b != 200
+            return: 17
+        # a write through the selected place changes the sixth occurrence only
+        D\[5]field := 77
+        if: D\[5]field != 77
+            return: 18
+        if: D\[4]field != 50
+            return: 19
+        # the address of the selected place is the address of that field: a write through it is read back by the
+        # selected place and by no neighbour
+        @int: place := 0
+        place := @D\[5]field
+        place[0] := 88
+        if: D\[5]field != 88
+            return: 20
+        if: D\[4]field != 50
+            return: 21
+        if: @D\[4]field = @D\[5]field
+            return: 22
+        # the neighbours keep their values
+        if: D\[0]field != 10 || D\[1]field != 20 || D\[2]field != 30 || D\[3]field != 40
+            return: 23
+        if: D\a != 100 || D\b != 200
+            return: 24
+        return: 0

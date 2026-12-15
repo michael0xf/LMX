@@ -1,0 +1,30 @@
+# Print the kernel parser's actual trees, including any refusal, without predicting their shapes.
+P6AddressDump:
+    return: int
+    run:
+        int: method text_label\dump("method(@(@A, @B) @(@A, @B) [@A, @B])\n" "method")
+        int: group text_label\dump("@(@A, @B)\n" "address group")
+        int: square text_label\dump("[@A, @B]\n" "square")
+        if: method != 0
+            return: 1
+        if: group != 0
+            return: 2
+        if: square != 0
+            return: 3
+        return: 0
+    text_label:
+        @char: text
+        @char: label
+        return: int
+        dump:
+            size_t: size Memory\text\measure(text)
+            @char: printed ParserSetCheck\source_size_first_each_to_ref_char\printed(text size size 0U)
+            if: printed = 0
+                return: 1
+            Platform\text\line(label)
+            Platform\text\line(printed)
+            int: refused 0
+            if: Memory\text\measure(printed) >= 8U && Memory\left_right_count\compare(printed "REFUSED " 8U) = 0
+                refused := 1
+            Memory\address\free(printed)
+            return: refused

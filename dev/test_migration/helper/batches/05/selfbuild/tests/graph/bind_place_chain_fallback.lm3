@@ -1,0 +1,31 @@
+# A -> B -> C where B does not consume x (R07, the book, #binding-chain): C reaches A's x by the former binding with its own copy;
+# A keeps 5.
+@: Observed (int: seen 0)
+@: CArea (
+    return: int
+    c(
+        x := x + 1
+        return: x
+    )
+)
+@: BArea (
+    return: int
+    b(
+        return: CArea\c()
+    )
+)
+@: AArea (
+    return: int
+    a(
+        int: x 5
+        int: r BArea\b()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := AArea\a()
+    )
+)
+MainArea\main()

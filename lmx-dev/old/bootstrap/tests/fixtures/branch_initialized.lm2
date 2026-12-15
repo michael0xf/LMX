@@ -1,0 +1,12 @@
+include: "<string.h>"
+
+probe:
+    Seen:
+        int: value 0
+    run:
+        int: x
+        if: c.strlen("abc") > 0U
+            x := 2
+        else:
+            x := 3
+        Seen\value := x

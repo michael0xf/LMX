@@ -1,0 +1,294 @@
+C99Native_text_hash_extra_libdivsufsort:
+    component :[]char "text_hash_extra:libdivsufsort"
+    Types:
+        lmx_text_hash_extra_libdivsufsort_readonly_char_e383ff922c:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6:
+            source :[]char "const saidx64_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d:
+            source :[]char "const saidx_t *"
+            role :[]char "parameter"
+        lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a:
+            source :[]char "const sauchar_t *"
+            role :[]char "parameter"
+    Entries:
+        capi_af48fd6d7626511a:
+            symbol :[]char "bw_transform"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * SA , saidx_t n , saidx_t * idx )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 112
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_2957d5a498a53626:
+            symbol :[]char "bw_transform64"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * SA , saidx64_t n , saidx64_t * idx )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 112
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_1a7b6b762be13f3c:
+            symbol :[]char "divbwt"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saidx_t"
+            line :size_t 90
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_9648ae06163225a7:
+            symbol :[]char "divbwt64"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saidx64_t"
+            line :size_t 90
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_f6d85bd795f8a2c5:
+            symbol :[]char "divsufsort"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t n )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 78
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_f5d2f2b48925b702:
+            symbol :[]char "divsufsort64"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , saidx64_t n )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 78
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_0866815a9cada866:
+            symbol :[]char "divsufsort64_version"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API const char * divsufsort64_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 98
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_char_e383ff922c"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_9125061f60b06864:
+            symbol :[]char "divsufsort_version"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API const char * divsufsort_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 98
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_char_e383ff922c"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_4738d10ac93df67e:
+            symbol :[]char "inverse_bw_transform"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n , saidx_t idx )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 127
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_4f695560a8afe151:
+            symbol :[]char "inverse_bw_transform64"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n , saidx64_t idx )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 127
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_c8c7c525f1a33517:
+            symbol :[]char "sa_search"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const sauchar_t * P , saidx_t Psize , const saidx_t * SA , saidx_t SAsize , saidx_t * left )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saidx_t"
+            line :size_t 156
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+                item1 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_83779f30125c1d5e:
+            symbol :[]char "sa_search64"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , const sauchar_t * P , saidx64_t Psize , const saidx64_t * SA , saidx64_t SAsize , saidx64_t * left )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saidx64_t"
+            line :size_t 156
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+                item1 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_c2391992e9bd7f39:
+            symbol :[]char "sa_simplesearch"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , const saidx_t * SA , saidx_t SAsize , saint_t c , saidx_t * left )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saidx_t"
+            line :size_t 173
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+                item1 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_f6362690546d82d9:
+            symbol :[]char "sa_simplesearch64"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsize , const saidx64_t * SA , saidx64_t SAsize , saint_t c , saidx64_t * left )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saidx64_t"
+            line :size_t 173
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+                item1 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_7ac751ca212a143e:
+            symbol :[]char "sufcheck"
+            header :[]char "divsufsort.h"
+            signature :[]char "DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , saidx_t n , saint_t verbose )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 141
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+                item1 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"
+        capi_4307fdc3ed19ce63:
+            symbol :[]char "sufcheck64"
+            header :[]char "divsufsort64.h"
+            signature :[]char "DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA , saidx64_t n , saint_t verbose )"
+            source :[]char "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "saint_t"
+            line :size_t 141
+            Aliases:
+                item0 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a"
+                item1 :[]char "lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6"
+            Conditions:
+                item0 :[]char "ifndef _DIVSUFSORT64_H"
+            Targets:
+                item0 :[]char "LMX::divsufsort"
+                item1 :[]char "LMX::divsufsort64"

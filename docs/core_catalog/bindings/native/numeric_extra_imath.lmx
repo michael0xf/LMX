@@ -1,0 +1,1689 @@
+C99Native_numeric_extra_imath:
+    component :[]char "numeric_extra:imath"
+    Types:
+        lmx_numeric_extra_imath_readonly_char_225a527734:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_numeric_extra_imath_readonly_char_98b9690a36:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_numeric_extra_imath_unsigned_char_c598d2084f:
+            source :[]char "unsigned char *"
+            role :[]char "parameter"
+    Entries:
+        capi_ceb94e7caef29233:
+            symbol :[]char "MP_ALLOC"
+            header :[]char "imath.h"
+            signature :[]char "static inline mp_size MP_ALLOC ( mp_int Z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 67
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6c029f92d5d97c0f:
+            symbol :[]char "MP_DENOM_P"
+            header :[]char "imrat.h"
+            signature :[]char "static inline mp_int MP_DENOM_P ( mp_rat Q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_int"
+            line :size_t 47
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_cf43fab1583f7689:
+            symbol :[]char "MP_DIGITS"
+            header :[]char "imath.h"
+            signature :[]char "static inline mp_digit * MP_DIGITS ( mp_int Z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_digit *"
+            line :size_t 66
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_2066ad8a01c5a038:
+            symbol :[]char "MP_NUMER_P"
+            header :[]char "imrat.h"
+            signature :[]char "static inline mp_int MP_NUMER_P ( mp_rat Q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_int"
+            line :size_t 44
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_0241d12befccdc4d:
+            symbol :[]char "MP_SIGN"
+            header :[]char "imath.h"
+            signature :[]char "static inline mp_sign MP_SIGN ( mp_int Z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_sign"
+            line :size_t 69
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_8259ec6d432ff155:
+            symbol :[]char "MP_USED"
+            header :[]char "imath.h"
+            signature :[]char "static inline mp_size MP_USED ( mp_int Z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 68
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_61613ec43d1f13c1:
+            symbol :[]char "mp_error_string"
+            header :[]char "imath.h"
+            signature :[]char "const char * mp_error_string ( mp_result res )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 417
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_98b9690a36"
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_31a805f6f25f2a2e:
+            symbol :[]char "mp_int_abs"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_abs ( mp_int a , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 160
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_8c73713c543b2e41:
+            symbol :[]char "mp_int_add"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 166
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6c32e66a4cd2e18c:
+            symbol :[]char "mp_int_add_value"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 169
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_5d2ffadd6783e2b3:
+            symbol :[]char "mp_int_alloc"
+            header :[]char "imath.h"
+            signature :[]char "mp_int mp_int_alloc ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_int"
+            line :size_t 119
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_4d775b35e5bd191f:
+            symbol :[]char "mp_int_binary_len"
+            header :[]char "imath.h"
+            signature :[]char "mp_size mp_int_binary_len ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 392
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_f6555e5f00705415:
+            symbol :[]char "mp_int_clear"
+            header :[]char "imath.h"
+            signature :[]char "void mp_int_clear ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 143
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_28ef9e3874b200d0:
+            symbol :[]char "mp_int_compare"
+            header :[]char "imath.h"
+            signature :[]char "int mp_int_compare ( mp_int a , mp_int b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 233
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_58741ae668a8c73a:
+            symbol :[]char "mp_int_compare_unsigned"
+            header :[]char "imath.h"
+            signature :[]char "int mp_int_compare_unsigned ( mp_int a , mp_int b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 237
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_ed591dcb02fc1dd1:
+            symbol :[]char "mp_int_compare_uvalue"
+            header :[]char "imath.h"
+            signature :[]char "int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 246
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_49f432690079a7f5:
+            symbol :[]char "mp_int_compare_value"
+            header :[]char "imath.h"
+            signature :[]char "int mp_int_compare_value ( mp_int z , mp_small v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 243
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c005a5e48cc4df6e:
+            symbol :[]char "mp_int_compare_zero"
+            header :[]char "imath.h"
+            signature :[]char "int mp_int_compare_zero ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 240
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_d243b2a5a275e3e0:
+            symbol :[]char "mp_int_copy"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_copy ( mp_int a , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_4035b2b0b90684c3:
+            symbol :[]char "mp_int_count_bits"
+            header :[]char "imath.h"
+            signature :[]char "mp_size mp_int_count_bits ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 369
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c4a5d88c5d657b33:
+            symbol :[]char "mp_int_default_precision"
+            header :[]char "imath.h"
+            signature :[]char "void mp_int_default_precision ( mp_size ndigits )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 94
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_31417285b56fcab7:
+            symbol :[]char "mp_int_div"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 195
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_3f3907bcb31b2ee0:
+            symbol :[]char "mp_int_div_pow2"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 206
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_226aaceb3fbbdfe0:
+            symbol :[]char "mp_int_div_value"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 200
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_931e35ff38e82c55:
+            symbol :[]char "mp_int_divisible_value"
+            header :[]char "imath.h"
+            signature :[]char "bool mp_int_divisible_value ( mp_int a , mp_small v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 249
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_0cd46d6c9fb571c6:
+            symbol :[]char "mp_int_egcd"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 296
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_f662a9524940e68c:
+            symbol :[]char "mp_int_expt"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 215
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c1beb035c3b8a404:
+            symbol :[]char "mp_int_expt_full"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 223
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_3797a1aa9e1d36b9:
+            symbol :[]char "mp_int_expt_value"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 219
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_e364ac30c62b8c42:
+            symbol :[]char "mp_int_exptmod"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 257
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b2ba632e27016e7a:
+            symbol :[]char "mp_int_exptmod_bvalue"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 265
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_1310bc4b8815a33e:
+            symbol :[]char "mp_int_exptmod_evalue"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 261
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_fea09f096e2b1d49:
+            symbol :[]char "mp_int_exptmod_known"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 272
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_1c6d156e5ad62687:
+            symbol :[]char "mp_int_free"
+            header :[]char "imath.h"
+            signature :[]char "void mp_int_free ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 147
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_f23ac49ce2bca728:
+            symbol :[]char "mp_int_gcd"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 289
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_9cd02ab70e1ad721:
+            symbol :[]char "mp_int_init"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_init ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 115
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_70ec603aec211b81:
+            symbol :[]char "mp_int_init_copy"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_init_copy ( mp_int z , mp_int old )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 128
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_59bd4bcdd34f3bda:
+            symbol :[]char "mp_int_init_size"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_init_size ( mp_int z , mp_size prec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 124
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_5508fc498619a890:
+            symbol :[]char "mp_int_init_uvalue"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 134
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b56e9ea04452b660:
+            symbol :[]char "mp_int_init_value"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_init_value ( mp_int z , mp_small value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 131
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_bfef9b59978f030f:
+            symbol :[]char "mp_int_invmod"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 283
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c2a6fddac5e7cdd7:
+            symbol :[]char "mp_int_is_even"
+            header :[]char "imath.h"
+            signature :[]char "static inline bool mp_int_is_even ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 111
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_dfac7ebaa3ab30bf:
+            symbol :[]char "mp_int_is_odd"
+            header :[]char "imath.h"
+            signature :[]char "static inline bool mp_int_is_odd ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 108
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c6478bccac6c5fc4:
+            symbol :[]char "mp_int_is_pow2"
+            header :[]char "imath.h"
+            signature :[]char "int mp_int_is_pow2 ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 253
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_24fc9dc031de6058:
+            symbol :[]char "mp_int_lcm"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 302
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_f872e5d5283e216b:
+            symbol :[]char "mp_int_mod"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 211
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_17ed5bf29462926b:
+            symbol :[]char "mp_int_mod_value"
+            header :[]char "imath.h"
+            signature :[]char "static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 228
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_d66396d4601772dd:
+            symbol :[]char "mp_int_mul"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 178
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_e60f0ab22992d195:
+            symbol :[]char "mp_int_mul_pow2"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 184
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_8d09e862e98daecd:
+            symbol :[]char "mp_int_mul_value"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 181
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b52ac918d1653fb7:
+            symbol :[]char "mp_int_multiply_threshold"
+            header :[]char "imath.h"
+            signature :[]char "void mp_int_multiply_threshold ( mp_size ndigits )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 99
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_ba2bc2199161c812:
+            symbol :[]char "mp_int_neg"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_neg ( mp_int a , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 163
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_d847595ac8c9ac00:
+            symbol :[]char "mp_int_read_binary"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 389
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_unsigned_char_c598d2084f"
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_d6d75c8af1de6e1a:
+            symbol :[]char "mp_int_read_cstring"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , char * * end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 366
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_225a527734"
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_84623b25606c0555:
+            symbol :[]char "mp_int_read_string"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 348
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_225a527734"
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_0ed53a411b8f7a17:
+            symbol :[]char "mp_int_read_unsigned"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 408
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_unsigned_char_c598d2084f"
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_9bfc475f99818b9b:
+            symbol :[]char "mp_int_redux_const"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_redux_const ( mp_int m , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 276
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_d4756115fe9df6f5:
+            symbol :[]char "mp_int_root"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 307
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_f9108b91d68b06c1:
+            symbol :[]char "mp_int_set_uvalue"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 140
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_2717fa8493ff6241:
+            symbol :[]char "mp_int_set_value"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_set_value ( mp_int z , mp_small value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 137
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b82de3fe9268837b:
+            symbol :[]char "mp_int_sqr"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_sqr ( mp_int a , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 187
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_329d8178587c8d73:
+            symbol :[]char "mp_int_sqrt"
+            header :[]char "imath.h"
+            signature :[]char "static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 312
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b80bee1c7d2efbfd:
+            symbol :[]char "mp_int_string_len"
+            header :[]char "imath.h"
+            signature :[]char "mp_size mp_int_string_len ( mp_int z , mp_size radix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 333
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_e6f519e77770ae96:
+            symbol :[]char "mp_int_sub"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 172
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_d3be7e16a782a2e5:
+            symbol :[]char "mp_int_sub_value"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 175
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_eb88df08dc4c6244:
+            symbol :[]char "mp_int_swap"
+            header :[]char "imath.h"
+            signature :[]char "void mp_int_swap ( mp_int a , mp_int c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 154
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_286a280fb38ca646:
+            symbol :[]char "mp_int_to_binary"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 384
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_unsigned_char_c598d2084f"
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_473f2adc8e8f2f24:
+            symbol :[]char "mp_int_to_int"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_to_int ( mp_int z , mp_small * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 316
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_68fcae8ec425509c:
+            symbol :[]char "mp_int_to_string"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 328
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_369b5a6d6e82f4f4:
+            symbol :[]char "mp_int_to_uint"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 320
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_46528c690621ca17:
+            symbol :[]char "mp_int_to_unsigned"
+            header :[]char "imath.h"
+            signature :[]char "mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 403
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_unsigned_char_c598d2084f"
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c824387efddb610e:
+            symbol :[]char "mp_int_unsigned_len"
+            header :[]char "imath.h"
+            signature :[]char "mp_size mp_int_unsigned_len ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 412
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b795f89fa70a50ac:
+            symbol :[]char "mp_int_zero"
+            header :[]char "imath.h"
+            signature :[]char "void mp_int_zero ( mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 157
+            Conditions:
+                item0 :[]char "ifndef IMATH_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_f07f86521bc86108:
+            symbol :[]char "mp_rat_abs"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_abs ( mp_rat a , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 129
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c4eb05351ba24690:
+            symbol :[]char "mp_rat_add"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 139
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b23fb5c0f7f1da01:
+            symbol :[]char "mp_rat_add_int"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 152
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6f86228b28f84d07:
+            symbol :[]char "mp_rat_alloc"
+            header :[]char "imrat.h"
+            signature :[]char "mp_rat mp_rat_alloc ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_rat"
+            line :size_t 63
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_30bff19178cfebf1:
+            symbol :[]char "mp_rat_clear"
+            header :[]char "imrat.h"
+            signature :[]char "void mp_rat_clear ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 99
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6f1c6f444a15142b:
+            symbol :[]char "mp_rat_compare"
+            header :[]char "imrat.h"
+            signature :[]char "int mp_rat_compare ( mp_rat a , mp_rat b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 178
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_24fed9fa4d24941e:
+            symbol :[]char "mp_rat_compare_unsigned"
+            header :[]char "imrat.h"
+            signature :[]char "int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 182
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_a1086fd046ebdd7c:
+            symbol :[]char "mp_rat_compare_value"
+            header :[]char "imrat.h"
+            signature :[]char "int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 189
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_2cd1b46b20b44186:
+            symbol :[]char "mp_rat_compare_zero"
+            header :[]char "imrat.h"
+            signature :[]char "int mp_rat_compare_zero ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 185
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_7a4fc3b0b31d2e1c:
+            symbol :[]char "mp_rat_copy"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_copy ( mp_rat a , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 123
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_936f8596980e70a6:
+            symbol :[]char "mp_rat_decimal_len"
+            header :[]char "imrat.h"
+            signature :[]char "mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 243
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_895d13f9d2c85fec:
+            symbol :[]char "mp_rat_decompose"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 175
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b8554b551bafdefc:
+            symbol :[]char "mp_rat_denom"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_denom ( mp_rat r , mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 112
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_da4c46ca09d72adc:
+            symbol :[]char "mp_rat_denom_ref"
+            header :[]char "imrat.h"
+            signature :[]char "mp_int mp_rat_denom_ref ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_int"
+            line :size_t 115
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_2b90c0fcb939a8b5:
+            symbol :[]char "mp_rat_div"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 149
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_7756f6525637e8ac:
+            symbol :[]char "mp_rat_div_int"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 162
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6f728d6bf0d2ed23:
+            symbol :[]char "mp_rat_expt"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 166
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_3b6f7a46509d55ae:
+            symbol :[]char "mp_rat_free"
+            header :[]char "imrat.h"
+            signature :[]char "void mp_rat_free ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 103
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_207f48dc405c5b5b:
+            symbol :[]char "mp_rat_init"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_init ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 59
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b8a62edcae53a666:
+            symbol :[]char "mp_rat_init_copy"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 80
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_99022c396b0b89b3:
+            symbol :[]char "mp_rat_init_size"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 76
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_18774102c75c9d7c:
+            symbol :[]char "mp_rat_is_integer"
+            header :[]char "imrat.h"
+            signature :[]char "bool mp_rat_is_integer ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 192
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_a803704972e074a1:
+            symbol :[]char "mp_rat_mul"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 145
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_9105874e25186fd0:
+            symbol :[]char "mp_rat_mul_int"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 158
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_00a85e93572b2406:
+            symbol :[]char "mp_rat_neg"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_neg ( mp_rat a , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 132
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_e08e388871cc6a1d:
+            symbol :[]char "mp_rat_numer"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_numer ( mp_rat r , mp_int z )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 106
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_34578fcb3935d52c:
+            symbol :[]char "mp_rat_numer_ref"
+            header :[]char "imrat.h"
+            signature :[]char "mp_int mp_rat_numer_ref ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_int"
+            line :size_t 109
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6324c619a1c48b7e:
+            symbol :[]char "mp_rat_read_cdecimal"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , char * * end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 282
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_225a527734"
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_f1a0b5ecc56967b4:
+            symbol :[]char "mp_rat_read_cstring"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , char * * end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 255
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_225a527734"
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b693b785233c4072:
+            symbol :[]char "mp_rat_read_decimal"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 275
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_225a527734"
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_5e217f5e6e1ed70a:
+            symbol :[]char "mp_rat_read_string"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 248
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_225a527734"
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_c21089cb931a2c21:
+            symbol :[]char "mp_rat_read_ustring"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , char * * end )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 269
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_imath_readonly_char_225a527734"
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_093edffecb5608ac:
+            symbol :[]char "mp_rat_recip"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_recip ( mp_rat a , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 136
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6729cd18774009a5:
+            symbol :[]char "mp_rat_reduce"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_reduce ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 69
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_1c8f971181dceefa:
+            symbol :[]char "mp_rat_set"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 88
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_3b166587f8914a12:
+            symbol :[]char "mp_rat_set_uvalue"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 96
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_bb4bf10c19d0be68:
+            symbol :[]char "mp_rat_set_value"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 92
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_a4bd8d6caacebd86:
+            symbol :[]char "mp_rat_sign"
+            header :[]char "imrat.h"
+            signature :[]char "mp_sign mp_rat_sign ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_sign"
+            line :size_t 118
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_399cc43d1c10239e:
+            symbol :[]char "mp_rat_string_len"
+            header :[]char "imrat.h"
+            signature :[]char "mp_size mp_rat_string_len ( mp_rat r , mp_size radix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_size"
+            line :size_t 238
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_9c2acb0d119e956d:
+            symbol :[]char "mp_rat_sub"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 142
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_46f5bce4b1b8dd63:
+            symbol :[]char "mp_rat_sub_int"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 155
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_d9b61b5273142beb:
+            symbol :[]char "mp_rat_to_decimal"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round_mode round , char * str , int limit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 232
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_70ad8bb14b39f78a:
+            symbol :[]char "mp_rat_to_ints"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 197
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_b1d2133d4906fdef:
+            symbol :[]char "mp_rat_to_string"
+            header :[]char "imrat.h"
+            signature :[]char "mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "mp_result"
+            line :size_t 203
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"
+        capi_6b770423b24a6e73:
+            symbol :[]char "mp_rat_zero"
+            header :[]char "imrat.h"
+            signature :[]char "void mp_rat_zero ( mp_rat r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/imath/imrat.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 126
+            Conditions:
+                item0 :[]char "ifndef IMRAT_H_"
+            Targets:
+                item0 :[]char "LMX::imath"

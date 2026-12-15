@@ -1,0 +1,25 @@
+ArrayStorageCopy:
+    return: int
+    run:
+        source :[3]int [7 8 9]
+        destination :[]int [1 2 3]
+        alias :@[]int @destination
+        savedDescriptor :@ @destination
+        savedStorage :@ sys.storage(destination)
+        savedType :@ type(destination)
+        savedLength :size_t length(destination)
+        savedCapacity :size_t sys.capacity(destination)
+        destination := source
+        if: @destination != savedDescriptor || sys.storage(destination) != savedStorage
+            return: 81
+        if: type(destination) != savedType || length(destination) != savedLength
+            return: 82
+        if: sys.capacity(destination) != savedCapacity
+            return: 83
+        source[0] := 70
+        if: destination[0] != 7 || alias[0] != 7
+            return: 84
+        alias[1] := 80
+        if: destination[1] != 80 || source[1] != 8
+            return: 85
+        return: 7

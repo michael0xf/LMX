@@ -1,0 +1,20 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -14336,6 +14336,17 @@
+                     # Only its seeded exact CHILDREN correspondence is valid.
+                     if: source_child != 0 && target_child != 0 && source_child != target_child
+                         status := c.lmx_graph_copy_place_metadata_mapped(g\arena, source_child, target_child, @ pending_names)
++                        if: status = 0 && receiving_roots != 0
++                            # Several source headers can map to the same composed Structure. A copied enclosing
++                            # slot keeps its own name even if it previously inferred that name from the header.
++                            @: copied_value void c.lmx_copy_map_get(map, c.lmx_graph_get_in(g, source_node, j))
++                            if: c.lmx_copy_map_get(receiving_roots, copied_value) != 0
++                                canon := c.lmx_graph_slot_name(g, source_node, j)
++                                if: canon != 0
++                                    status := c.lmx_graph_name_address(g, target_child, canon)
++                                ---
++                            ---
++                        ---
+                     j := j + 1U
+                 ---
+             ---

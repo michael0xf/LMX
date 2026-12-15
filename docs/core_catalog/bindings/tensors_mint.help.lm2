@@ -1,0 +1,98 @@
+C99Help_tensors_mint:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "tensors:mint"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "tensor.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/tensors_mint.lmx"
+    methodGuide :[]char "help/tensors_mint.md#method-capi_8ec8ab463f0558b0"
+    Brief:
+        title :[]char "mint: tensor element count"
+        summary :[]char "A compact tensor and inference implementation whose shape metadata describes the number of scalar elements."
+        operation :[]char "Count the elements of a CPU tensor with shape [2,3,4]."
+        nativeSymbol :[]char "mt_tensor_count_element"
+        cDeclaration :[]char "static inline int mt_tensor_count_element ( mt_tensor * t )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "pinned upstream snapshot 2025-07-19"
+        license :[]char "NOASSERTION"
+        nativeAvailability :[]char "application_implementation_required"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "mint — число элементов тензора"
+            summary :[]char "Компактная реализация тензоров и исполнения нейронных сетей. Метаданные формы определяют число скалярных элементов."
+            operation :[]char "Подсчёт элементов CPU-тензора формы [2,3,4]."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Build the actual CPU implementation once with MT_IMPLEMENTATION; a declaration-only include is insufficient."
+        condition01 :[]char "Use nonnegative dimensions whose product fits int; this fixture does not invoke GPU stubs."
+        condition02 :[]char "The fixture owns the tensor and frees it using mint's matching allocator API after the count."
+        nativeBuild00 :[]char "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+        nativeBuild01 :[]char "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+    ---
+    Fixture:
+        entry :[]char "capi_8ec8ab463f0558b0"
+        adapter :[]char "tensor\\mt_tensor_count_element"
+        call :[]char "tensor\\mt_tensor_count_element"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "t"
+            meaning :[]char "A live CPU mt_tensor with ndim=3, shape=[2,3,4] and valid fixture-owned tensor storage."
+    ---
+    Examples:
+        usage:
+            t :@tensor\mint\mt_tensor
+            return: int
+            run:
+                return: tensor\mt_tensor_count_element(t)
+    ---
+    Tests:
+        file :[]char "tensors_mint.help.lm2"
+        entry :[]char "C99Help_tensors_mint\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_tensors_mint\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Count the elements of a CPU tensor with shape [2,3,4]."
+        behavior:
+            t :@tensor\mint\mt_tensor
+            return: int
+            check:
+                input00_00 :@tensor\mint\mt_tensor t
+                actual00 :int C99Help_tensors_mint\Examples\usage\run(input00_00)
+                if: actual00 != (24)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mint/mint.h"
+            line :int 301
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for mt_tensor_count_element."
+            sha256 :[]char "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mint/mint.h"
+            line :int 748
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Starts at one and multiplies the ndim shape entries."
+            sha256 :[]char "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2"
+        upstream000:
+            url :[]char "https://github.com/ariaghora/mint"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/ariaghora/mint/tar.gz/8002e1adf8cfbe3b1886b8b69b924a768e3a9705"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mint/mint.h"
+            line :int 748
+            kind :[]char "header_implementation"
+            symbol :[]char "mt_tensor_count_element"
+            sha256 :[]char "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-748"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748"

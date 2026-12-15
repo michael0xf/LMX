@@ -1,0 +1,3 @@
+if: hasItem
+    os\thread\sdl\CompilerBarrier()
+    calls += 1

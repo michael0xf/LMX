@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glQueryCounter(id target)
+    calls += 1

@@ -1,0 +1,87 @@
+C99Help_media_dr_wav:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "media:dr_wav"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "audio.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/media_dr_wav.lmx"
+    methodGuide :[]char "help/media_dr_wav.md#method-capi_019ad58396e9b129"
+    Brief:
+        title :[]char "Little-endian WAV samples"
+        summary :[]char "Read and write WAV audio and convert packed sample bytes independently of host byte order."
+        operation :[]char "Convert bytes [52,18] to signed sample 4660 (0x1234)."
+        nativeSymbol :[]char "drwav_bytes_to_s16"
+        cDeclaration :[]char "DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )"
+        nativeResult :[]char "drwav_int16"
+        resultModel :[]char "drwav_int16"
+        adapterResult :[]char "drwav_int16"
+        version :[]char "0.14.7"
+        license :[]char "Unlicense OR MIT-0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Отсчёты WAV little-endian"
+            summary :[]char "Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы."
+            operation :[]char "Преобразование байтов [52,18] в знаковый отсчёт 4660 (0x1234)."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_019ad58396e9b129"
+        adapter :[]char "audio\\drwav_bytes_to_s16"
+        call :[]char "audio\\drwav_bytes_to_s16"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "data"
+            meaning :[]char "Two readable uint8_t bytes [52,18], least significant byte first."
+    ---
+    Examples:
+        usage:
+            const: data :@audio\dr_wav\drwav_uint8
+            return: audio\dr_wav\drwav_int16
+            run:
+                return: audio\drwav_bytes_to_s16(data)
+    ---
+    Tests:
+        file :[]char "media_dr_wav.help.lm2"
+        entry :[]char "C99Help_media_dr_wav\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_media_dr_wav\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Convert bytes [52,18] to signed sample 4660 (0x1234)."
+        behavior:
+            const: data :@audio\dr_wav\drwav_uint8
+            return: int
+            check:
+                const: input00_00 :@audio\dr_wav\drwav_uint8 data
+                actual00 :audio\dr_wav\drwav_int16 C99Help_media_dr_wav\Examples\usage\run(input00_00)
+                if: actual00 != (4660)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            line :int 8579
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The unsigned conversion assembles data[0] | data[1]<<8; the signed helper converts that 16-bit result."
+            sha256 :[]char "b36c32661cfbbfb1cc0beb19f7a9d2567065e5a297f64172dcebfff59885f37b"
+        upstream000:
+            url :[]char "https://codeload.github.com/mackron/dr_libs/tar.gz/e381981afa52800b9a3864df548353ff67252fbc"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/mackron/dr_libs"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            line :int 8584
+            kind :[]char "header_implementation"
+            symbol :[]char "drwav_bytes_to_s16"
+            sha256 :[]char "b36c32661cfbbfb1cc0beb19f7a9d2567065e5a297f64172dcebfff59885f37b"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8584"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8584"

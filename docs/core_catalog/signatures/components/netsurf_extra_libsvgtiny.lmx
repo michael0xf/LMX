@@ -1,0 +1,27 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_netsurf_extra_libsvgtiny:
+    Facades:
+        svgtiny_create :: image\svg\libsvgtiny\case\none\empty_to_ref_struct_svgtiny_diagram
+        svgtiny_free :: image\svg\libsvgtiny\case\ref_struct_svgtiny_diagram\svg_to_void
+        svgtiny_parse :: image\svg\libsvgtiny\case\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\diagram_buffer_size_url_width_height_to_svgtiny_code
+    Native:
+        svgtiny_create :: image\svg\libsvgtiny\case\none\empty_to_ref_struct_svgtiny_diagram
+        svgtiny_free :: image\svg\libsvgtiny\case\ref_struct_svgtiny_diagram\svg_to_void
+        svgtiny_parse :: image\svg\libsvgtiny\case\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\diagram_buffer_size_url_width_height_to_svgtiny_code
+
+C99SignatureIndex_netsurf_extra_libsvgtiny:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "netsurf_extra:libsvgtiny"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_04c3ba8de1d7ce00 :@ ("svgtiny_GREEN";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_netsurf_extra_libsvgtiny\\Entries\\capi_04c3ba8de1d7ce00";"")
+        capi_352a1c0fb5fe6ac7 :@ ("svgtiny_free";"function";"C99Signatures_netsurf_extra_libsvgtiny\\Facades\\svgtiny_free";"C99Signatures_netsurf_extra_libsvgtiny\\Native\\svgtiny_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_netsurf_extra_libsvgtiny\\Entries\\capi_352a1c0fb5fe6ac7";"")
+        capi_58bd4a7e8160fa7a :@ ("svgtiny_parse";"function";"C99Signatures_netsurf_extra_libsvgtiny\\Facades\\svgtiny_parse";"C99Signatures_netsurf_extra_libsvgtiny\\Native\\svgtiny_parse";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_netsurf_extra_libsvgtiny\\Entries\\capi_58bd4a7e8160fa7a";"")
+        capi_5ab7d651735ad68b :@ ("svgtiny_BLUE";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_netsurf_extra_libsvgtiny\\Entries\\capi_5ab7d651735ad68b";"")
+        capi_6cf4d2e35be6982c :@ ("svgtiny_create";"function";"C99Signatures_netsurf_extra_libsvgtiny\\Facades\\svgtiny_create";"C99Signatures_netsurf_extra_libsvgtiny\\Native\\svgtiny_create";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_netsurf_extra_libsvgtiny\\Entries\\capi_6cf4d2e35be6982c";"")
+        capi_819589300bb27c8c :@ ("svgtiny_RGB";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_netsurf_extra_libsvgtiny\\Entries\\capi_819589300bb27c8c";"")
+        capi_edf3c6daeea26dac :@ ("svgtiny_RED";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_netsurf_extra_libsvgtiny\\Entries\\capi_edf3c6daeea26dac";"")

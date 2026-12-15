@@ -1,0 +1,38 @@
+batch 10 receipt - helper - 20 файлов dyn-среза: address_of_local, arena_hot_subsequence, assign_* (6),
+bound_* (2), call_*_throws (2), callable_place_signature, code_place_* (2), code_write_walked, colon_known_* (4)
+
+CHECKER: parsed 7 of 7 подготовленных черновиков (check-60). RUN (run_texts.py, run-353…359):
+ refusal-переносы НЕ воспроизвели нативные отказы:
+- colon_known literal/name/call — графовый маршрут принимает форму i: … и отвечает 8 на выполнении;
+- colon_known_deref — 3; assign_unknown / assign_typed_unknown — 3 (запись в неизвестное место на выполнении);
+- assign_quoted_head_limit — отказ «unsupported body» снят: P0 нормализует `x` := 5 в :=: x 5, выход 0, запись работает.
+Нативные иглы (full-suite:249/250/251/255/210/228/226) — поведение нативного компилятора, окно которого для меня закрыто
+(докладываю как недоступный маршрут, не как проверку). Тексты-наблюдения в drafts/*.dyn-refusal; класс B у всех семи;
+вопросы questions.md п.5 (лимит снят — история или новый положительный пин) и п.6 (расхождение маршрутов отказов).
+
+A (0).
+
+B (20):
+- 13 карточек без текста: address_of_local (адреса @, машинный вход), arena_hot_subsequence (machine, C-ABI арены),
+  assign_known (вход 7 + сигнатура cb(fn: () int), правило 32), assign_typed_known (вход 7),
+  assign_method_name_refused (субъект отказа снят вместе с fn), bound_order_axby (порядок фактических, правило 45),
+  bound_typed_reception, call_throws_obligation, call_launch_throws_obligation (вход 7),
+  callable_place_signature (правило 32), code_place_absent_assigned, code_place_data_input (правило 30/18),
+  code_write_walked (маршрут ходока, --walk-methods).
+- 7 с черновиками и наблюдениями в drafts/ (см. выше).
+
+Самопроверка: новых действующих текстов нет (черновики в drafts/), CR/TAB — 0, значения/коды из логов тех же файлов
+(run-353…359).
+
+CLASSES batch 10: A 0 / B 20.
+Хэши (по буквам, после последней записи):
+cards.tsv, receipt_batch10.txt, questions.md — в письме.
+receipt_batch01..09 — без изменений (06 v2 61b50a6d…, 07 f97f4e8c…, 08 8beeba2b…, 09 cd195375…).
+
+Пересмотр по -37 (правила 44-45, e7172b03b; чекер check-62, прогоны run-361…369):
+- body_fields (партия 06) — переведён по правилу 44, класс B -> A: корневые объявления как написано; значения корневых мест — места кадра (16/26), шесть проверяемых значений пишутся явно в Observed; счётчик tick явным путём (16), значение value local — явная запись (23). RUN (run-369) exit 0: before_declaration 7, first 16, second 17, calls 2, stored 2, outside 7 — все = прежнему .expected.
+- closed_data_missing (08) — B -> A: отсутствующий свободный вход отказывает 3 до инициализатора данных; Observed\calls 0 = .expected (run-364); счётчик через Observed (правило 25, место сменено).
+- codebody_unwind (08) — B -> A: результат в Observed прямо из корня, релеи main/observe сняты (были обходом публикации; отмечено). RUN (run-365): result 9, trace 21 = .expected, порядок finally воспроизведён.
+- c6_no_effect_ambiguous (07) — B -> A по правилу 45 как действующий тест с новым ожиданием (не из прежнего эталона): answered 5, seen 1, r 0 (run-366); контроль .control — недопустимое отображение (три фактических при двух формалах): answered 5, seen 0, нулевые эффекты tick (run-367).
+- codebody_error, codebody_own (08) — остаются B, причина «корневые объявления» снята правилом 44; в карточках названы оставшиеся причины (пути data 18/23, length как значение 19, корневой finally).
+- questions.md п.2 помечен решённым правилом 44.

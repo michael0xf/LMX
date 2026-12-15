@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+    succeeded := status = 0

@@ -1,0 +1,81 @@
+# Current DATA/CODE counterpart, 2026-11-30. P0/compiler/runtime: NOT_RUN.
+# DATA fragment for the L2 receiving profile; admit it during ordinary R0 setup.
+# OsCase\run() is a later ordinary call, not a selected host entrypoint.
+# The selected os branch retains its real source parent; no source-graph flattening.
+OsCase:
+    return: int
+    Box:
+        v :int 3
+    end: Box
+    UnaryInt :: (x :int; return: int)
+    Inc:
+        x :int
+        return: int
+        run:
+            return: x + 1
+        end: run
+    end: Inc
+    os:
+        win:
+            Peek:
+                b :@Box
+                return: int
+                run:
+                    return: b\v
+                end: run
+            end: Peek
+            Named:
+                g :@UnaryInt
+                x :int
+                return: int
+                run:
+                    return: g(x)
+                end: run
+            end: Named
+            Apply:
+                op :@UnaryInt
+                value :int
+                return: int
+                run:
+                    return: op(value)
+                end: run
+            end: Apply
+        end: win
+        default:
+            Apply:
+                op :@UnaryInt
+                value :int
+                return: int
+                run:
+                    r :int op(value)
+                    return: r
+                end: run
+            end: Apply
+            Named:
+                g :@UnaryInt
+                x :int
+                return: int
+                run:
+                    r :int g(x)
+                    return: r
+                end: run
+            end: Named
+            Peek:
+                b :@Box
+                return: int
+                run:
+                    v :int b\v
+                    return: v
+                end: run
+            end: Peek
+        end: default
+    end: os
+    run:
+        if: Peek\run(@Box) != 3
+            return: 81
+        if: Named\run(@(Inc\run) 4) != 5
+            return: 82
+        if: Apply\run(@(Inc\run) 10) != 11
+            return: 83
+        return: 7
+end: OsCase

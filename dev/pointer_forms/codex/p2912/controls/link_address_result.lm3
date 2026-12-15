@@ -1,0 +1,51 @@
+Model:
+    int: x 7
+Observed:
+    int: calls 0
+    int: seen 0
+Factory:
+    return: lmx
+    produce:
+        Observed\calls := Observed\calls + 1
+        return: @Model
+    relay:
+        return: Factory\produce()
+    end: relay
+
+Case:
+    direct:
+        @: p @Model
+        p\x := 9
+        Observed\seen := Model\x
+        p\x := 7
+    immediate:
+        @: p @(Factory\produce())
+        p\x := 9
+        Observed\seen := Model\x
+        p\x := 7
+    relay:
+        @: p @(Factory\relay())
+        p\x := 9
+        Observed\seen := Model\x
+        p\x := 7
+    twice:
+        @: a @(Factory\produce())
+        @: b @(Factory\produce())
+        a\x := 9
+        Observed\seen := b\x
+        a\x := 7
+    pointer_cell:
+        @int: p @(Model\x)
+        @@int: pp @p
+        Observed\seen := \(\pp)
+    skip:
+        int: ignored 0 && @(Factory\produce())
+        Observed\seen := Observed\calls
+    local:
+        lmx: held @Model
+        @: p @held
+        Observed\seen := p\x
+    returned:
+        lmx: held Factory\produce()
+        @: p @held
+        Observed\seen := p\x

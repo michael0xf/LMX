@@ -1,0 +1,518 @@
+# Ordinary L2 compiler allocation and text helpers.
+# Aliases below address the same existing compiler cells; no new state or ownership.
+predef: "l2src/l2_application.h.lm1"
+predef: "l2src/l2_frontend_helpers.h.lm1"
+include: "<stddef.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
+
+fn: lm_compiler_xmalloc (size_t: n) @
+    int@: fail_left_cell (cast: (int@) (@ c.l2_fail_left))
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    int@: alloc_n_cell (cast: (int@) (@ c.l2_alloc_n))
+    int@: alloc_live_cell (cast: (int@) (@ c.l2_alloc_live))
+    int@: alloc_fail_at_cell (cast: (int@) (@ c.l2_alloc_fail_at))
+    int@: alloc_fail_kind_cell (cast: (int@) (@ c.l2_alloc_fail_kind))
+    int@: alloc_kind_cell (cast: (int@) (@ c.l2_alloc_kind))
+    @: p
+    if: n = 0U
+        return: (cast: (@) (0))
+    if: fail_left_cell[0] > 0
+        fail_left_cell[0] := fail_left_cell[0] - 1
+        if: fail_left_cell[0] = 0
+            alloc_err_cell[0] := 1
+            alloc_fail_at_cell[0] := alloc_n_cell[0] + 1
+            alloc_fail_kind_cell[0] := alloc_kind_cell[0]
+            return: (cast: (@) (0))
+        ---
+    p := c.malloc(n)
+    if: p = 0
+        alloc_err_cell[0] := 1
+        alloc_fail_at_cell[0] := alloc_n_cell[0] + 1
+        alloc_fail_kind_cell[0] := alloc_kind_cell[0]
+        return: (cast: (@) (0))
+    alloc_n_cell[0] := alloc_n_cell[0] + 1
+    alloc_live_cell[0] := alloc_live_cell[0] + 1
+    return: (cast: (@) (p))
+end: lm_compiler_xmalloc
+
+fn: lm_compiler_xfree (@: p) int
+    int@: free_n_cell (cast: (int@) (@ c.l2_free_n))
+    int@: alloc_live_cell (cast: (int@) (@ c.l2_alloc_live))
+    if: p = 0
+        return: (cast: (int) (0))
+    c.free(p)
+    free_n_cell[0] := free_n_cell[0] + 1
+    if: alloc_live_cell[0] > 0
+        alloc_live_cell[0] := alloc_live_cell[0] - 1
+    return: (cast: (int) (0))
+end: lm_compiler_xfree
+
+fn: lm_compiler_prep_drop (c.L2Tx@: acts; c.L2Tx@: hides) int
+    if: acts != 0
+        lm_compiler_xfree((cast: (@) acts))
+    if: hides != 0
+        lm_compiler_xfree((cast: (@) hides))
+    return: (cast: (int) (1))
+end: lm_compiler_prep_drop
+
+fn: lm_compiler_decode_triple_body (const: (c.LmP0Text@: t); char@@: outp; size_t@: outn) int
+    char@: buf 0
+    size_t: nfen
+    size_t: n
+    size_t: i 0U
+    size_t: o 0U
+    size_t: run
+    size_t: emitn
+    size_t: k
+    char: qch
+    if: outp = 0 || outn = 0
+        return: (cast: (int) (1))
+    \outp := 0
+    \outn := 0U
+    nfen := c.lm_compiler_triple_fence_n(t)
+    if: nfen = 0U || t = 0 || t\data = 0
+        return: (cast: (int) (1))
+    n := t\length - nfen - nfen
+    if: n = 0U
+        return: (cast: (int) (0))
+    buf := (cast: (char@) lm_compiler_xmalloc(n + 1U))
+    if: buf = 0
+        return: (cast: (int) (1))
+    qch := t\data[0]
+    while: i < n
+        if: t\data[nfen + i] = qch
+            run := 0U
+            while: i + run < n && t\data[nfen + i + run] = qch
+                run := run + 1U
+            emitn := run
+            if: run > nfen
+                emitn := run - 1U
+            k := 0U
+            while: k < emitn
+                buf[o] := qch
+                o := o + 1U
+                k := k + 1U
+            i := i + run
+            continue
+        buf[o] := t\data[nfen + i]
+        o := o + 1U
+        i := i + 1U
+    buf[o] := 0
+    \outp := buf
+    \outn := o
+    return: (cast: (int) (0))
+end: lm_compiler_decode_triple_body
+
+fn: lm_compiler_cnt_keep (const: (c.LmP0Text@: src)) c.LmP0Text@
+    int@: cnt_n_cell (cast: (int@) (@ c.l2_cnt_n))
+    int@: cnt_cap_cell (cast: (int@) (@ c.l2_cnt_cap))
+    c.LmP0Text@@@: cnt_cell (cast: (c.LmP0Text@@@) (@ c.l2_cnt))
+    int: i 0
+    int: cap
+    size_t: psz
+    size_t: nb
+    size_t: len
+    c.LmP0Text@@: nn 0
+    c.LmP0Text@: kept 0
+    char@: bytes 0
+    if: src = 0 || src\data = 0 || src\length = 0U
+        return: (cast: (c.LmP0Text@) (0))
+    while: i < cnt_n_cell[0]
+        if: c.lm_compiler_text_same(cnt_cell[0][i], src)
+            return: (cast: (c.LmP0Text@) (cnt_cell[0][i]))
+        i := i + 1
+    ---
+    cap := cnt_cap_cell[0]
+    if: cnt_n_cell[0] >= cap
+        if: cap < 1
+            cap := 4
+        ---
+        if: cap > (c.INT_MAX / 2)
+            return: (cast: (c.LmP0Text@) (0))
+        cap := cap * 2
+        psz := sizeof(char@)
+        if: c.lm_compiler_mul_ok((cast: (size_t) cap), psz) = 0
+            return: (cast: (c.LmP0Text@) (0))
+        nb := (cast: (size_t) cap) * psz
+        nn := (cast: (c.LmP0Text@@) lm_compiler_xmalloc(nb))
+        if: nn = 0
+            return: (cast: (c.LmP0Text@) (0))
+        c.memset((cast: (@) nn), 0, nb)
+        if: cnt_cell[0] != 0 && cnt_n_cell[0] > 0
+            c.memcpy((cast: (@) nn), (cast: (@) cnt_cell[0]), (cast: (size_t) cnt_n_cell[0]) * psz)
+        ---
+        if: cnt_cell[0] != 0
+            lm_compiler_xfree((cast: (@) cnt_cell[0]))
+        ---
+        cnt_cell[0] := nn
+        cnt_cap_cell[0] := cap
+    ---
+    len := src\length
+    bytes := (cast: (char@) lm_compiler_xmalloc(len + 1U))
+    kept := (cast: (c.LmP0Text@) lm_compiler_xmalloc(c.sizeof(c.LmP0Text)))
+    if: bytes = 0 || kept = 0
+        if: bytes != 0
+            lm_compiler_xfree((cast: (@) bytes))
+        ---
+        if: kept != 0
+            lm_compiler_xfree((cast: (@) kept))
+        ---
+        return: (cast: (c.LmP0Text@) (0))
+    ---
+    c.memcpy(bytes, src\data, len)
+    bytes[len] := 0
+    kept\data := bytes
+    kept\length := len
+    cnt_cell[0][cnt_n_cell[0]] := kept
+    cnt_n_cell[0] := cnt_n_cell[0] + 1
+    return: (cast: (c.LmP0Text@) (kept))
+end: lm_compiler_cnt_keep
+
+fn: lm_compiler_cnt_free () int
+    int@: cnt_n_cell (cast: (int@) (@ c.l2_cnt_n))
+    int@: cnt_cap_cell (cast: (int@) (@ c.l2_cnt_cap))
+    c.LmP0Text@@@: cnt_cell (cast: (c.LmP0Text@@@) (@ c.l2_cnt))
+    int: i 0
+    while: i < cnt_n_cell[0]
+        if: cnt_cell[0][i] != 0
+            if: cnt_cell[0][i]\data != 0
+                lm_compiler_xfree((cast: (@) cnt_cell[0][i]\data))
+            ---
+            lm_compiler_xfree((cast: (@) cnt_cell[0][i]))
+        ---
+        i := i + 1
+    ---
+    if: cnt_cell[0] != 0
+        lm_compiler_xfree((cast: (@) cnt_cell[0]))
+    ---
+    cnt_cell[0] := 0
+    cnt_n_cell[0] := 0
+    cnt_cap_cell[0] := 0
+    return: (cast: (int) (0))
+end: lm_compiler_cnt_free
+
+fn: lm_compiler_text_clone (const: (c.LmP0Text@: t)) c.LmP0Text@
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    c.LmP0Text@: r
+    char@: bytes
+    size_t: text_length
+    if: t = 0
+        return: (cast: (c.LmP0Text@) (0))
+    text_length := t\length
+    if: text_length > (cast: (size_t) -1) - c.sizeof(c.LmP0Text) - 1U
+        alloc_err_cell[0] := 2
+        return: (cast: (c.LmP0Text@) (0))
+    r := (cast: (c.LmP0Text@) lm_compiler_xmalloc(c.sizeof(c.LmP0Text) + text_length + 1U))
+    if: r = 0
+        return: (cast: (c.LmP0Text@) (0))
+    bytes := (cast: (char@) r) + c.sizeof(c.LmP0Text)
+    r\data := bytes
+    r\length := text_length
+    c.memcpy(bytes, t\data, text_length)
+    bytes[text_length] := 0
+    return: (cast: (c.LmP0Text@) (r))
+end: lm_compiler_text_clone
+
+fn: lm_compiler_bound_alloc (size_t: n; size_t: size) @
+    int@: alloc_kind_cell (cast: (int@) (@ c.l2_alloc_kind))
+    int@: bnd_mem_n_cell (cast: (int@) (@ c.l2_bnd_mem_n))
+    int@: bnd_mem_cap_cell (cast: (int@) (@ c.l2_bnd_mem_cap))
+    @@@: bnd_mem_cell void (cast: (@@@) (@ c.l2_bnd_mem))
+    @: p
+    @@: grown
+    int: cap
+    if: n = 0U || size = 0U || c.lm_compiler_mul_ok(n, size) = 0
+        return: (cast: (@) (0))
+    if: bnd_mem_n_cell[0] >= bnd_mem_cap_cell[0]
+        cap := bnd_mem_cap_cell[0] * 2
+        if: cap < 64
+            cap := 64
+        grown := (cast: (@@) c.realloc((cast: (@) bnd_mem_cell[0]), (cast: (size_t) cap) * sizeof(@)))
+        if: grown = 0
+            return: (cast: (@) (0))
+        bnd_mem_cell[0] := grown
+        bnd_mem_cap_cell[0] := cap
+    ---
+    alloc_kind_cell[0] := 5
+    p := lm_compiler_xmalloc(n * size)
+    if: p = 0
+        return: (cast: (@) (0))
+    c.memset(p, 0, n * size)
+    bnd_mem_cell[0][bnd_mem_n_cell[0]] := p
+    bnd_mem_n_cell[0] := bnd_mem_n_cell[0] + 1
+    return: (cast: (@) (p))
+end: lm_compiler_bound_alloc
+
+fn: lm_compiler_alloc_note (const: (char@: what)) int
+    int@: alloc_n_cell (cast: (int@) (@ c.l2_alloc_n))
+    c.FILE@@: alloc_trace_cell (cast: (c.FILE@@) (@ c.l2_alloc_trace))
+    const: @@(room_tag_cell char (cast: (const: @@(char)) (@ c.l2_room_tag)))
+    if: alloc_trace_cell[0] = 0
+        return: (cast: (int) (0))
+    if: room_tag_cell[0] = 0
+        c.fprintf(alloc_trace_cell[0], "%d room %s\n", alloc_n_cell[0] + 1, what)
+        return: (cast: (int) (0))
+    c.fprintf(alloc_trace_cell[0], "%d %s %s\n", alloc_n_cell[0] + 1, room_tag_cell[0], what)
+    return: (cast: (int) (0))
+end: lm_compiler_alloc_note
+
+fn: lm_compiler_text_room (size_t: need; char@: local; size_t: cap) char@
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    int@: ltx_n_cell (cast: (int@) (@ c.l2_ltx_n))
+    int@: ltx_cap_cell (cast: (int@) (@ c.l2_ltx_cap))
+    char@@@: ltx_cell (cast: (char@@@) (@ c.l2_ltx))
+    char@: made
+    @: grown
+    int: want
+    size_t: psz
+    if: need <= cap && local != 0
+        return: (cast: (char@) (local))
+    if: ltx_n_cell[0] >= ltx_cap_cell[0]
+        want := c.lm_compiler_cap_next(ltx_cap_cell[0], ltx_n_cell[0] + 1)
+        if: want < 0
+            alloc_err_cell[0] := 2
+            return: (cast: (char@) (0))
+        psz := sizeof(char@)
+        lm_compiler_alloc_note("vector")
+        grown := lm_compiler_vec_grow((cast: (@) ltx_cell[0]), ltx_n_cell[0], want, psz)
+        if: grown = 0
+            return: (cast: (char@) (0))
+        ltx_cell[0] := (cast: (char@@) grown)
+        ltx_cap_cell[0] := want
+    ---
+    lm_compiler_alloc_note("buffer")
+    made := (cast: (char@) lm_compiler_xmalloc(need))
+    if: made = 0
+        return: (cast: (char@) (0))
+    ltx_cell[0][ltx_n_cell[0]] := made
+    ltx_n_cell[0] := ltx_n_cell[0] + 1
+    return: (cast: (char@) (made))
+end: lm_compiler_text_room
+
+fn: lm_compiler_tok_text (const: (c.LmP0Text@: t); char@: dest; size_t: cap) int
+    char@: buf 0
+    size_t: n 0U
+    int: rc
+    if: t = 0 || t\data = 0 || dest = 0 || cap = 0U
+        return: (cast: (int) (1))
+    if: c.lm_compiler_triple_q(t) != 0
+        if: lm_compiler_decode_triple_body(t, @ buf, @ n) != 0
+            return: (cast: (int) (1))
+        if: buf = 0
+            return: (cast: (int) (c.lm_compiler_fmt_l1_string(dest, cap, "", 0U)))
+        rc := c.lm_compiler_fmt_l1_string(dest, cap, buf, n)
+        lm_compiler_xfree((cast: (@) buf))
+        return: (cast: (int) (rc))
+    if: t\length + 1U > cap
+        return: (cast: (int) (1))
+    c.memcpy(dest, t\data, t\length)
+    dest[t\length] := 0
+    return: (cast: (int) (0))
+end: lm_compiler_tok_text
+
+fn: lm_compiler_tx_room (c.L2Tx@: t; size_t: more) int
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    const: @@(room_tag_cell char (cast: (const: @@(char)) (@ c.l2_room_tag)))
+    size_t: len
+    size_t: need
+    size_t: cap
+    char@: grown
+    const: (char@: previous room_tag_cell[0])
+    if: t = 0 || t\data = 0
+        return: (cast: (int) (1))
+    len := c.lm_compiler_tx_len(t)
+    if: more > (cast: (size_t) -1) - len - 1U
+        alloc_err_cell[0] := 2
+        return: (cast: (int) (1))
+    need := len + more + 1U
+    if: need <= t\cap
+        return: (cast: (int) (0))
+    cap := t\cap
+    if: cap < 64U
+        cap := 64U
+    while: cap < need
+        if: cap > (cast: (size_t) -1) / 2U
+            cap := need
+        else:
+            cap := cap * 2U
+        ---
+    ---
+    if: room_tag_cell[0] = 0
+        room_tag_cell[0] := "text-growth"
+    grown := lm_compiler_text_room(cap, 0, 0U)
+    room_tag_cell[0] := previous
+    if: grown = 0
+        return: (cast: (int) (1))
+    c.memcpy(grown, t\data, len + 1U)
+    t\data := grown
+    t\cap := cap
+    return: (cast: (int) (0))
+end: lm_compiler_tx_room
+
+fn: lm_compiler_tx_catn (c.L2Tx@: t; const: (char@: a); size_t: n) int
+    size_t: len
+    if: t = 0 || (a = 0 && n != 0U) || lm_compiler_tx_room(t, n) != 0
+        return: (cast: (int) (1))
+    len := c.lm_compiler_tx_len(t)
+    if: n != 0U
+        c.memcpy(t\data + len, a, n)
+    t\len := len + n
+    t\data[t\len] := 0
+    return: (cast: (int) (0))
+end: lm_compiler_tx_catn
+
+fn: lm_compiler_tx_cat (c.L2Tx@: t; const: (char@: a)) int
+    if: a = 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (lm_compiler_tx_catn(t, a, c.strlen(a))))
+end: lm_compiler_tx_cat
+
+fn: lm_compiler_tx_set (c.L2Tx@: t; const: (char@: a)) int
+    if: a = 0 || c.lm_compiler_tx_clear(t) != 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (lm_compiler_tx_cat(t, a)))
+end: lm_compiler_tx_set
+
+fn: lm_compiler_tx_join (c.L2Tx@: t; const: (char@: p1); const: (char@: p2); const: (char@: p3); const: (char@: p4); const: (char@: p5)) int
+    if: c.lm_compiler_tx_clear(t) != 0
+        return: (cast: (int) (1))
+    if: p1 != 0 && lm_compiler_tx_cat(t, p1) != 0
+        return: (cast: (int) (1))
+    if: p2 != 0 && lm_compiler_tx_cat(t, p2) != 0
+        return: (cast: (int) (1))
+    if: p3 != 0 && lm_compiler_tx_cat(t, p3) != 0
+        return: (cast: (int) (1))
+    if: p4 != 0 && lm_compiler_tx_cat(t, p4) != 0
+        return: (cast: (int) (1))
+    if: p5 != 0 && lm_compiler_tx_cat(t, p5) != 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (0))
+end: lm_compiler_tx_join
+
+fn: lm_compiler_tx_wrapn (c.L2Tx@: t; const: (char@: p0); const: (char@: a); size_t: n; const: (char@: p1)) int
+    if: c.lm_compiler_tx_clear(t) != 0
+        return: (cast: (int) (1))
+    if: p0 != 0 && lm_compiler_tx_cat(t, p0) != 0
+        return: (cast: (int) (1))
+    if: lm_compiler_tx_catn(t, a, n) != 0
+        return: (cast: (int) (1))
+    if: p1 != 0 && lm_compiler_tx_cat(t, p1) != 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (0))
+end: lm_compiler_tx_wrapn
+
+fn: lm_compiler_prefix_levels (c.L2Tx@: dest; size_t: levels; const: (char@: a); const: (char@: b); size_t: n) int
+    size_t: i 0U
+    if: a = 0 || c.lm_compiler_tx_clear(dest) != 0
+        return: (cast: (int) (1))
+    while: i < levels
+        if: lm_compiler_tx_cat(dest, "\\") != 0
+            return: (cast: (int) (1))
+        i := i + 1U
+    ---
+    if: lm_compiler_tx_cat(dest, a) != 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (lm_compiler_tx_catn(dest, b, n)))
+end: lm_compiler_prefix_levels
+
+fn: lm_compiler_tok_tx (c.L2Tx@: t; const: (c.LmP0Text@: a)) int
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    char@: buf 0
+    size_t: n 0U
+    int: rc
+    if: t = 0 || a = 0 || a\data = 0 || c.lm_compiler_tx_clear(t) != 0
+        return: (cast: (int) (1))
+    if: c.lm_compiler_triple_q(a) != 0
+        if: lm_compiler_decode_triple_body(a, @ buf, @ n) != 0
+            return: (cast: (int) (1))
+        if: n > ((cast: (size_t) -1) - 3U) / 4U
+            lm_compiler_xfree((cast: (@) buf))
+            alloc_err_cell[0] := 2
+            return: (cast: (int) (1))
+        if: lm_compiler_tx_room(t, n * 4U + 3U) != 0
+            lm_compiler_xfree((cast: (@) buf))
+            return: (cast: (int) (1))
+        if: buf = 0
+            rc := c.lm_compiler_fmt_l1_string(t\data, t\cap, "", 0U)
+        else:
+            rc := c.lm_compiler_fmt_l1_string(t\data, t\cap, buf, n)
+            lm_compiler_xfree((cast: (@) buf))
+        ---
+        t\len := (cast: (size_t) -1)
+        return: (cast: (int) (rc))
+    ---
+    return: (cast: (int) (lm_compiler_tx_catn(t, (cast: (const: char@) a\data), (cast: (size_t) a\length))))
+end: lm_compiler_tok_tx
+
+fn: lm_compiler_vec_grow (@: old; int: used; int: cap; size_t: esz) @
+    int@: alloc_err_cell (cast: (int@) (@ c.l2_alloc_err))
+    int@: alloc_kind_cell (cast: (int@) (@ c.l2_alloc_kind))
+    @: made
+    if: cap <= 0 || used < 0 || used > cap || c.lm_compiler_mul_ok((cast: (size_t) cap), esz) = 0
+        alloc_err_cell[0] := 2
+        return: (cast: (@) (0))
+    alloc_kind_cell[0] := 5
+    made := lm_compiler_xmalloc((cast: (size_t) cap) * esz)
+    if: made = 0
+        return: (cast: (@) (0))
+    if: used > 0 && old != 0
+        c.memcpy(made, old, (cast: (size_t) used) * esz)
+    if: old != 0
+        lm_compiler_xfree(old)
+    return: (cast: (@) (made))
+end: lm_compiler_vec_grow
+
+# The declaration line of a typed pointer to a record: `declaration (@ (record))`. declaration is the complete
+# pointer declaration of one name, `@: TYPE name` (lm_compiler_member_pointer_named, or lm_compiler_emit_raw_path
+# through the type's index). The author, 2026-11-27: the dotted member is no form of the grammar, and L1 is no
+# separate grammar; a member of a record held by value is reached through the record's address.
+fn: lm_compiler_emit_member_pointer (c.L2Tx@: declaration; const: (char@: record); const: (char@: ind)) int
+    c.FILE@@: out_cell (cast: (c.FILE@@) (@ c.l2_out))
+    if: declaration = 0 || record = 0 || ind = 0 || c.fprintf(out_cell[0], "%s%s (@ (%s))\n", ind, declaration\data, record) < 0
+        return: 1
+    return: 0
+end: lm_compiler_emit_member_pointer
+
+# One typed pointer to an already-admitted record under a name of its own: the declaration line
+# `@: TYPE pointer_name (@ (record))`. A head of an assignment to a member of a record held by value is then
+# `p\member`: `(@ (record))\member` is a value, and a head has no tree for it. type_word is the record's type as the
+# L1 declares it (`LmxWalkValue`). 0, or 1.
+fn: lm_compiler_member_pointer_named (const: (char@: type_word); const: (char@: record); const: (char@: pointer_name); const: (char@: ind)) int
+    c.L2FrontendScratchChar256: declaration_own_storage
+    char@: declaration_own (cast: (char@) declaration_own_storage\buffer)
+    c.L2Tx: declaration_tx
+    c.L2Tx@: declaration c.lm_compiler_tx_local(@ declaration_tx, declaration_own, 256U)
+    if: type_word = 0 || record = 0 || pointer_name = 0 || ind = 0 || declaration = 0
+        return: 1
+    if: c.lm_compiler_tx_join(declaration, "@: ", type_word, " ", pointer_name, 0) != 0
+        return: 1
+    return: lm_compiler_emit_member_pointer(declaration, record, ind)
+end: lm_compiler_member_pointer_named
+
+# The same pointer as the next temporary of a body, `l2_t<number>`: for a statement of a unit's body. record is the
+# record's name, or its printf form when number >= 0 (`l2_owp%d`). The number of the pointer, or -1. The data of a
+# unit is declared before its body starts the temporary counter: there a pointer takes a name of its own
+# (lm_compiler_member_pointer_named), never a number of that counter.
+fn: lm_compiler_member_pointer (const: (char@: type_word); const: (char@: record); int: number; const: (char@: ind)) int
+    int@: tn_cell (cast: (int@) (@ c.l2_tn))
+    c.L2FrontendScratchChar48: name_storage
+    char@: name (cast: (char@) name_storage\buffer)
+    c.L2FrontendScratchChar96: record_storage
+    char@: record_text (cast: (char@) record_storage\buffer)
+    if: record = 0 || ind = 0
+        return: -1
+    if: c.snprintf(name, 48U, "l2_t%d", tn_cell[0]) < 0
+        return: -1
+    if: number >= 0
+        if: c.snprintf(record_text, 96U, record, number) < 0 || lm_compiler_member_pointer_named(type_word, record_text, name, ind) != 0
+            return: -1
+            ---
+        ---
+    else:
+        if: lm_compiler_member_pointer_named(type_word, record, name, ind) != 0
+            return: -1
+            ---
+        ---
+    ---
+    tn_cell[0] := tn_cell[0] + 1
+    return: (tn_cell[0] - 1)
+end: lm_compiler_member_pointer

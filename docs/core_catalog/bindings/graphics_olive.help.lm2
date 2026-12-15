@@ -1,0 +1,100 @@
+C99Help_graphics_olive:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "graphics:olive"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/graphics_olive.lmx"
+    methodGuide :[]char "help/graphics_olive.md#method-capi_72a92ba9e6bc5650"
+    Brief:
+        title :[]char "Software canvas bounds"
+        summary :[]char "Draw into caller-owned pixel canvases with explicit width, height and row stride."
+        operation :[]char "The last valid coordinate (1,2) is inside a 2 by 3 canvas."
+        nativeSymbol :[]char "olivec_in_bounds"
+        cDeclaration :[]char "static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )"
+        nativeResult :[]char "bool"
+        resultModel :[]char "native_bool"
+        adapterResult :[]char "native_bool"
+        version :[]char "e2a3edb585ea"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Границы программного холста"
+            summary :[]char "Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки."
+            operation :[]char "Проверка, что последняя допустимая координата (1,2) находится внутри холста 2 × 3."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_72a92ba9e6bc5650"
+        adapter :[]char "image\\olivec_in_bounds"
+        call :[]char "image\\olivec_in_bounds"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "oc"
+            meaning :[]char "By-value Olivec_Canvas for a live 2x3 pixel buffer with a valid stride; admit its native struct layout."
+        argument01:
+            name :[]char "x"
+            meaning :[]char "Horizontal pixel coordinate."
+            valueNotation :[]char "1"
+        argument02:
+            name :[]char "y"
+            meaning :[]char "Vertical pixel coordinate."
+            valueNotation :[]char "2"
+    ---
+    Examples:
+        usage:
+            oc :image\olive\Olivec_Canvas
+            int: x y
+            return: native_bool
+            run:
+                return: image\olivec_in_bounds(oc x y)
+    ---
+    Tests:
+        file :[]char "graphics_olive.help.lm2"
+        entry :[]char "C99Help_graphics_olive\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_graphics_olive\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "The last valid coordinate (1,2) is inside a 2 by 3 canvas."
+        behavior:
+            oc :image\olive\Olivec_Canvas
+            int: x y
+            return: int
+            check:
+                input00_00 :image\olive\Olivec_Canvas oc
+                int:
+                    input00_01 := x
+                    input00_02 := y
+                actual00 :native_bool C99Help_graphics_olive\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/olive/olive.c"
+            line :int 638
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Bounds are inclusive at zero and exclusive at width and height."
+            sha256 :[]char "14887c5f712082ad02d173c45a01f55a5a7813dab1894cea37083f7712517b3d"
+        upstream000:
+            url :[]char "https://codeload.github.com/tsoding/olive.c/tar.gz/e2a3edb585ea643717f4f0d7f927ee83c9ec472c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/tsoding/olive.c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/olive/olive.c"
+            line :int 638
+            kind :[]char "c_source"
+            symbol :[]char "olivec_in_bounds"
+            sha256 :[]char "14887c5f712082ad02d173c45a01f55a5a7813dab1894cea37083f7712517b3d"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-638"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-638"

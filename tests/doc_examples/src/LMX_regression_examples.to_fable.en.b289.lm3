@@ -1,0 +1,1 @@
+cycles\iterate(body := (), iteration := item :int stream\next())

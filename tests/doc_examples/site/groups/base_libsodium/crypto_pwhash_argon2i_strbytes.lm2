@@ -1,0 +1,2 @@
+measured :size_t crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,3 @@
+sys.c\layout:
+    Point:
+        x :int 0

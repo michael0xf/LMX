@@ -1,0 +1,14 @@
+ValueSignature :: (publicValue :int 1; return: int)
+
+Backend:
+    actualValue :int 8
+    return: int
+    read:
+        return: actualValue
+
+Checks:
+    return: int
+    demo:
+        chosen :@ValueSignature @(Backend\read)
+        int: a := chosen(), b := chosen(publicValue := 0)
+        return: a * 10 + b

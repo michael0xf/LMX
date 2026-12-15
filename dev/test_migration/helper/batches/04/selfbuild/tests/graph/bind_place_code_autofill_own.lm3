@@ -1,0 +1,27 @@
+# The code place filled by autofill stays the callee's own (book #binding-autofill, Р114): it reads 5, writes 9 into its own
+# cell; the caller keeps 5.
+@: Observed (int: seen 0)
+@: WorkArea (
+    return: int
+    work(
+        int: x
+        int: got x
+        x := 9
+        return: got * 10 + x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: r WorkArea\work()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

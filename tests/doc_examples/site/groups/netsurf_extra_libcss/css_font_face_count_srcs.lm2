@@ -1,0 +1,2 @@
+observed :document\css\libcss\css_error document\css\libcss\css_font_face_count_srcs(font_face count)
+matched :int (observed = expectedStatus)

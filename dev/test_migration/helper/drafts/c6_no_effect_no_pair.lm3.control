@@ -1,0 +1,33 @@
+# CONTROL for c6_no_effect_no_pair (positive): the int pair is made the visible one (swapped order,
+# rule 29); the call passes: exit 0, seen 1, r 3.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    @: s
+    @: t
+    return: int
+    f(
+        return: 2
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick())
+    )
+)
+MainArea\main()

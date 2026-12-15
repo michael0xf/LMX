@@ -1,0 +1,1116 @@
+C99Native_systems_enet:
+    component :[]char "systems:enet"
+    Types:
+        lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4:
+            source :[]char "const ENetAddress *"
+            role :[]char "parameter"
+        lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e:
+            source :[]char "const ENetBuffer *"
+            role :[]char "parameter"
+        lmx_systems_enet_readonly_ENetCallbacks_f54725b6d1:
+            source :[]char "const ENetCallbacks *"
+            role :[]char "parameter"
+        lmx_systems_enet_readonly_ENetCompressor_eb59873d95:
+            source :[]char "const ENetCompressor *"
+            role :[]char "parameter"
+        lmx_systems_enet_readonly_ENetProtocol_7eb833921d:
+            source :[]char "const ENetProtocol *"
+            role :[]char "parameter"
+        lmx_systems_enet_readonly_char_e3289c5034:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_systems_enet_readonly_enet_uint8_5ef4140f8f:
+            source :[]char "const enet_uint8 *"
+            role :[]char "parameter"
+        lmx_systems_enet_readonly_void_e93a2fbaaf:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_19318b3d400c50b3:
+            symbol :[]char "enet_address_get_host"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostName , size_t nameLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 558
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_1eef69c015e6b309:
+            symbol :[]char "enet_address_get_host_ip"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hostName , size_t nameLength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 548
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_d6f0944f0ff4b699:
+            symbol :[]char "enet_address_set_host"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostName )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 538
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_char_e3289c5034"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_23884bc6b11fd201:
+            symbol :[]char "enet_address_set_host_ip"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hostName )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 528
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_char_e3289c5034"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_b3a8b3aa63ccd350:
+            symbol :[]char "enet_crc32"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "enet_uint32"
+            line :size_t 565
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_d687bcd92a334e83:
+            symbol :[]char "enet_deinitialize"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_deinitialize ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 474
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_d538aad89a218910:
+            symbol :[]char "enet_free"
+            header :[]char "enet/callbacks.h"
+            signature :[]char "extern void enet_free ( void * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/callbacks.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 22
+            Conditions:
+                item0 :[]char "ifndef __ENET_CALLBACKS_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_66940a52dc133bf4:
+            symbol :[]char "enet_host_bandwidth_limit"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 577
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_cfc8bbf50881d96e:
+            symbol :[]char "enet_host_bandwidth_throttle"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern void enet_host_bandwidth_throttle ( ENetHost * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 578
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_4dcc7ce8c879559e:
+            symbol :[]char "enet_host_broadcast"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 573
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_031a97569f2c730e:
+            symbol :[]char "enet_host_channel_limit"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_host_channel_limit ( ENetHost * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 576
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_9231fb418f86124f:
+            symbol :[]char "enet_host_check_events"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 570
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_07cc1209f93ed7b7:
+            symbol :[]char "enet_host_compress"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 574
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetCompressor_eb59873d95"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_9c5b94a085865ed4:
+            symbol :[]char "enet_host_compress_with_range_coder"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 575
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_cc3996afb49ea388:
+            symbol :[]char "enet_host_connect"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_t , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetPeer *"
+            line :size_t 569
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_d2bf17e64f0360d4:
+            symbol :[]char "enet_host_create"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , enet_uint32 , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetHost *"
+            line :size_t 567
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_f2a35b058b676fe3:
+            symbol :[]char "enet_host_destroy"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_host_destroy ( ENetHost * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 568
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_176ee1420728e47a:
+            symbol :[]char "enet_host_flush"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_host_flush ( ENetHost * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 572
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_f654efcba3a07e3f:
+            symbol :[]char "enet_host_random"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern enet_uint32 enet_host_random ( ENetHost * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "enet_uint32"
+            line :size_t 580
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_77aa20150b1ea626:
+            symbol :[]char "enet_host_random_seed"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern enet_uint32 enet_host_random_seed ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "enet_uint32"
+            line :size_t 579
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_3153064a9e075cfd:
+            symbol :[]char "enet_host_service"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 571
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_0999b4a7787886f9:
+            symbol :[]char "enet_initialize"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_initialize ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 459
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_f2b4f130166b8ba7:
+            symbol :[]char "enet_initialize_with_callbacks"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCallbacks * inits )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 468
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetCallbacks_f54725b6d1"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_e9f8f3732a9cfb93:
+            symbol :[]char "enet_linked_version"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API ENetVersion enet_linked_version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetVersion"
+            line :size_t 480
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_d53b4e0c569f3d19:
+            symbol :[]char "enet_list_clear"
+            header :[]char "enet/list.h"
+            signature :[]char "extern void enet_list_clear ( ENetList * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/list.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 23
+            Conditions:
+                item0 :[]char "ifndef __ENET_LIST_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_a4023ab55bfbac26:
+            symbol :[]char "enet_list_insert"
+            header :[]char "enet/list.h"
+            signature :[]char "extern ENetListIterator enet_list_insert ( ENetListIterator , void * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/list.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetListIterator"
+            line :size_t 25
+            Conditions:
+                item0 :[]char "ifndef __ENET_LIST_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_12239a8a449f4f6a:
+            symbol :[]char "enet_list_move"
+            header :[]char "enet/list.h"
+            signature :[]char "extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/list.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetListIterator"
+            line :size_t 27
+            Conditions:
+                item0 :[]char "ifndef __ENET_LIST_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_a378d1f975619f59:
+            symbol :[]char "enet_list_remove"
+            header :[]char "enet/list.h"
+            signature :[]char "extern void * enet_list_remove ( ENetListIterator )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/list.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 26
+            Conditions:
+                item0 :[]char "ifndef __ENET_LIST_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_7c035c48814806b1:
+            symbol :[]char "enet_list_size"
+            header :[]char "enet/list.h"
+            signature :[]char "extern size_t enet_list_size ( ENetList * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/list.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 29
+            Conditions:
+                item0 :[]char "ifndef __ENET_LIST_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_6934a297d9649cfd:
+            symbol :[]char "enet_malloc"
+            header :[]char "enet/callbacks.h"
+            signature :[]char "extern void * enet_malloc ( size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/callbacks.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 21
+            Conditions:
+                item0 :[]char "ifndef __ENET_CALLBACKS_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_fb15a872bee1a47c:
+            symbol :[]char "enet_packet_create"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetPacket *"
+            line :size_t 562
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_void_e93a2fbaaf"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_bc4f91bd7cb1a65d:
+            symbol :[]char "enet_packet_destroy"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_packet_destroy ( ENetPacket * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 563
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_f5b2ccadcaf39144:
+            symbol :[]char "enet_packet_resize"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_packet_resize ( ENetPacket * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 564
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_c325e5a3b04d492e:
+            symbol :[]char "enet_peer_disconnect"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 588
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_1950d17151ecb8c9:
+            symbol :[]char "enet_peer_disconnect_later"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 590
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_6060085453caaf07:
+            symbol :[]char "enet_peer_disconnect_now"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 589
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_7dc1e2c6dd57cb4c:
+            symbol :[]char "enet_peer_dispatch_incoming_reliable_commands"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 600
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_121daf251e11445c:
+            symbol :[]char "enet_peer_dispatch_incoming_unreliable_commands"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 599
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_5ae0330c30d19e1f:
+            symbol :[]char "enet_peer_has_outgoing_commands"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern int enet_peer_has_outgoing_commands ( ENetPeer * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 594
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_41efd8f67f308ac1:
+            symbol :[]char "enet_peer_on_connect"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern void enet_peer_on_connect ( ENetPeer * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 601
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_59b59a7f1d84b768:
+            symbol :[]char "enet_peer_on_disconnect"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern void enet_peer_on_disconnect ( ENetPeer * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 602
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_5c9e4bc633700f75:
+            symbol :[]char "enet_peer_ping"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_ping ( ENetPeer * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 584
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_3c4113e5ab3f07b0:
+            symbol :[]char "enet_peer_ping_interval"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 585
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_eb73d3dd42a634a3:
+            symbol :[]char "enet_peer_queue_acknowledgement"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , const ENetProtocol * , enet_uint16 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetAcknowledgement *"
+            line :size_t 598
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetProtocol_7eb833921d"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_7160313a754e0c09:
+            symbol :[]char "enet_peer_queue_incoming_command"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , const ENetProtocol * , const void * , size_t , enet_uint32 , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetIncomingCommand *"
+            line :size_t 597
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetProtocol_7eb833921d"
+                item1 :[]char "lmx_systems_enet_readonly_void_e93a2fbaaf"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_28692119266604f9:
+            symbol :[]char "enet_peer_queue_outgoing_command"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , const ENetProtocol * , ENetPacket * , enet_uint32 , enet_uint16 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetOutgoingCommand *"
+            line :size_t 596
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetProtocol_7eb833921d"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_289a493a5e43989a:
+            symbol :[]char "enet_peer_receive"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetPacket *"
+            line :size_t 583
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_00573c214da3068a:
+            symbol :[]char "enet_peer_reset"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_reset ( ENetPeer * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 587
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_daaa0ba8bd67a553:
+            symbol :[]char "enet_peer_reset_queues"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern void enet_peer_reset_queues ( ENetPeer * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 593
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_f0b12ca441a9b669:
+            symbol :[]char "enet_peer_send"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 582
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_58e11d7479c3fa9c:
+            symbol :[]char "enet_peer_setup_outgoing_command"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 595
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_4843059d4dc2777a:
+            symbol :[]char "enet_peer_throttle"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 592
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_d8eaace214de8a19:
+            symbol :[]char "enet_peer_throttle_configure"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 591
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_dab361d10782627b:
+            symbol :[]char "enet_peer_timeout"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 586
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_b5516530af5164eb:
+            symbol :[]char "enet_protocol_command_size"
+            header :[]char "enet/enet.h"
+            signature :[]char "extern size_t enet_protocol_command_size ( enet_uint8 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 609
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_b2897c3dec76974c:
+            symbol :[]char "enet_range_coder_compress"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t , size_t , enet_uint8 * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 606
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_dec1cb83e989efbe:
+            symbol :[]char "enet_range_coder_create"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void * enet_range_coder_create ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 604
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_4d9398543313e134:
+            symbol :[]char "enet_range_coder_decompress"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size_t , enet_uint8 * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 607
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_enet_uint8_5ef4140f8f"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_b425c33a8661a454:
+            symbol :[]char "enet_range_coder_destroy"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_range_coder_destroy ( void * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 605
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_2b5a0667c6356a64:
+            symbol :[]char "enet_socket_accept"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetSocket"
+            line :size_t 503
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_55b4ee12db086ad9:
+            symbol :[]char "enet_socket_bind"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 500
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_8bd13727cd9bfd27:
+            symbol :[]char "enet_socket_connect"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 504
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_67d12146cf03a855:
+            symbol :[]char "enet_socket_create"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API ENetSocket enet_socket_create ( ENetSocketType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ENetSocket"
+            line :size_t 499
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_459544fb1e50a070:
+            symbol :[]char "enet_socket_destroy"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_socket_destroy ( ENetSocket )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 511
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_ce0122f343d445d6:
+            symbol :[]char "enet_socket_get_address"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 501
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_8ad77c281a13f935:
+            symbol :[]char "enet_socket_get_option"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 509
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_09a81d54f42de622:
+            symbol :[]char "enet_socket_listen"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_listen ( ENetSocket , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 502
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_bddda9c53cbe1a94:
+            symbol :[]char "enet_socket_receive"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 506
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_165657401fb916e2:
+            symbol :[]char "enet_socket_send"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuffer * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 505
+            Aliases:
+                item0 :[]char "lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4"
+                item1 :[]char "lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e"
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_0843378ecce8241f:
+            symbol :[]char "enet_socket_set_option"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 508
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_e954a58a9a70648a:
+            symbol :[]char "enet_socket_shutdown"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 510
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_97a47f0b07fdfda4:
+            symbol :[]char "enet_socket_wait"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 507
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_9b0259f2a5e010de:
+            symbol :[]char "enet_socketset_select"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSet * , enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 512
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_ba04ff619bdb43b3:
+            symbol :[]char "enet_time_get"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API enet_uint32 enet_time_get ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "enet_uint32"
+            line :size_t 490
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"
+        capi_c7933224b6c69530:
+            symbol :[]char "enet_time_set"
+            header :[]char "enet/enet.h"
+            signature :[]char "ENET_API void enet_time_set ( enet_uint32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/enet/include/enet/enet.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 494
+            Conditions:
+                item0 :[]char "ifndef __ENET_ENET_H__"
+            Targets:
+                item0 :[]char "LMX::enet"

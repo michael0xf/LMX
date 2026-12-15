@@ -1,0 +1,19 @@
+{
+  "mode": "LMX_HELP_SOURCE_GENERATION_NOT_EXECUTION",
+  "libraries": 181,
+  "files": 182,
+  "changed": [
+    "bindings/bundles_extra_cute_tiled.help.lmx",
+    "bindings/control_extra_fusion.help.lmx"
+  ],
+  "brief_translations": {
+    "ru": 181
+  },
+  "direct_examples": 28,
+  "prepared_examples": 153,
+  "tests_with_typed_observers": 51,
+  "external_source_sections": 0,
+  "production_p0": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN"
+}

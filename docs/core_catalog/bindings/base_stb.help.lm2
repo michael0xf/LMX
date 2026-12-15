@@ -1,0 +1,101 @@
+C99Help_base_stb:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:stb"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_stb.lmx"
+    methodGuide :[]char "help/base_stb.md#method-capi_6da1feb467611d74"
+    Brief:
+        title :[]char "stb single-file utilities"
+        summary :[]char "A collection of image, text, geometry and support utilities with separate implementation macros. Each adapter must use the implementation and ownership rules of its particular header."
+        operation :[]char "Use Euclidean integer division so the remainder is nonnegative."
+        nativeSymbol :[]char "stb_div_eucl"
+        cDeclaration :[]char "extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "snapshot 6b5799bae8a1"
+        license :[]char "MIT OR public-domain dedication; оба варианта сохранены"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "Decoded image memory must be released with stbi_image_free."
+        upstreamNote01 :[]char "A requested channel count describes the returned pixel layout; channels_in_file still reports the source format."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "stb — однофайловые утилиты"
+            summary :[]char "Утилиты для изображений, текста, геометрии и вспомогательных задач с отдельными макросами реализации. Адаптер следует правилам реализации и владения своего заголовка."
+            operation :[]char "Евклидово целочисленное деление с неотрицательным остатком."
+            upstreamNote00 :[]char "Память декодированного изображения освобождается через stbi_image_free."
+            upstreamNote01 :[]char "Запрошенное число каналов задаёт формат возвращаемых пикселей; channels_in_file по-прежнему сообщает число каналов исходного изображения."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_6da1feb467611d74"
+        adapter :[]char "image\\stb_div_eucl"
+        call :[]char "image\\stb_div_eucl"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "value_to_be_divided"
+            meaning :[]char "Signed dividend."
+            valueNotation :[]char "-7"
+        argument01:
+            name :[]char "value_to_divide_by"
+            meaning :[]char "Nonzero positive divisor."
+            valueNotation :[]char "3"
+    ---
+    Examples:
+        usage:
+            int: value_to_be_divided value_to_divide_by
+            return: int
+            run:
+                return: image\stb_div_eucl(value_to_be_divided value_to_divide_by)
+    ---
+    Tests:
+        file :[]char "base_stb.help.lm2"
+        entry :[]char "C99Help_base_stb\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_stb\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Use Euclidean integer division so the remainder is nonnegative."
+        behavior:
+            int: value_to_be_divided value_to_divide_by
+            return: int
+            check:
+                int:
+                    input00_00 := value_to_be_divided
+                    input00_01 := value_to_divide_by
+                    actual00 := C99Help_base_stb\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (-3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/stb/stb_divide.h"
+            line :int 115
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "A negative remainder adjusts the truncated quotient; -7/3 becomes -3."
+            sha256 :[]char "360215aa247252faa3886defc593a7c2564f40963e5b01e5792c4d8a1af04e37"
+        upstream000:
+            url :[]char "https://github.com/nothings/stb/blob/master/stb_image.h"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://codeload.github.com/nothings/stb/tar.gz/6b5799bae8a1fe3792691ef4b72ae26434c3e799"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/nothings/stb"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/stb/stb_divide.h"
+            line :int 115
+            kind :[]char "header_implementation"
+            symbol :[]char "stb_div_eucl"
+            sha256 :[]char "360215aa247252faa3886defc593a7c2564f40963e5b01e5792c4d8a1af04e37"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-115"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-115"

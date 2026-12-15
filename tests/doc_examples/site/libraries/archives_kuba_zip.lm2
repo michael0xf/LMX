@@ -1,0 +1,6 @@
+EntryFitsBuffer:
+    archiveFile :@archive\kuba_zip\struct_zip_t
+    return: int
+    run:
+        size :ulonglong archive\kuba_zip\zip_entry_size(archiveFile)
+        return: size <= 4

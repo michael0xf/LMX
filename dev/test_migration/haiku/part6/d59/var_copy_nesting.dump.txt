@@ -1,0 +1,21 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/var_copy_nesting.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: seen 0
+end: Observed
+probe_case:
+    Box:
+        int: kk 9
+        Code:
+            int: r 0
+            :=: (data \ r) kk
+        end: Code
+    end: Box
+    return: int
+    probe:
+        Box\Code()
+        return: (((data \ Box) \ Code) \ r)
+    end: probe
+end: probe_case
+Main: (:= (Observed \ seen) probe_case\probe())
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2174

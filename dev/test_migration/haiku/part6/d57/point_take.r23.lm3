@@ -1,0 +1,35 @@
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: r 0
+)
+@: Observed (
+    int: r 0
+)
+@: main_case (
+    @: Point (
+        int: y 0
+        int: x 0
+    )
+    main:
+        @: take_case (
+            @Point: p
+            int: q
+            return: int
+            take:
+                return: p\y * 10 + q
+            end: take
+        )
+        Observed\r := take_case\take(Point, 1)
+    end: main
+)
+main_case\main()
+int: r Observed\r
+
+@: observe_case (
+    observe:
+        Observed\r := r
+    end: observe
+)
+observe_case\observe()
+

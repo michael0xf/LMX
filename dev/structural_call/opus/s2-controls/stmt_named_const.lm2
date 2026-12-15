@@ -1,0 +1,13 @@
+# stmt_named_const (Fable, section 21.6): the statement record Inner(x := 12) in Call, Inner declared under const: in
+# the DATA of D. Rule 2: the name Inner is given by its declaration in D, so the DATA of Inner are D and the named actual
+# fills the input x: Inner sends the exit 12, a value that is no answer code of the kernel. On the base the DATA are the
+# record const, it has no input x: a refusal.
+@: D (
+    int: x 1
+    const:
+        Inner(send: exit(exit_code: x; stdout: ""; stderr: ""))
+    end: const
+    Call(Inner(x := 12))
+)
+D\Call()
+return

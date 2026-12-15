@@ -1,0 +1,12 @@
+# expect: 1
+# The author's clarification of 14 December: a field of type ldouble is filled
+# from the spelling 0.1 at ldouble precision, not through double.  The program
+# returns 1 when x equals 0.1L and 0 when x holds the value rounded to double.
+# The probe tells the two apart only where long double is wider than double.
+Demo:
+    x :ldouble 0.1
+    return: int
+    run:
+        if: x = 0.1L
+            return: 1
+        return: 0

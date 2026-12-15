@@ -1,0 +1,101 @@
+{
+  "status": "COMPLETE_DRAFTS_AND_HOST_CATALOG",
+  "input_archive": {
+    "filename": "LMX.TAR(2).GZ",
+    "sha256": "f2516720757f70545f597a6d0c0ccb48f9aff8f101fe920d374129582189ddae",
+    "library_file_id": "libfile_fde3_f-00571f525364819198e1ab81daea7aac_bbe92b09b62881918d17958175103ded"
+  },
+  "counts": {
+    "files": 616,
+    "components": 180,
+    "symbols": 54261,
+    "parameters": 141047,
+    "types": 10837,
+    "type_uses": 177162,
+    "headers": 1592,
+    "adapter_plans": 54261,
+    "callable_adapter_plans": 33048,
+    "adapter_parameters": 195308,
+    "abi_descriptors": 11006,
+    "facts": 390796
+  },
+  "database": {
+    "filename": "lmx_adapters_catalog_2026-11-29.sqlite",
+    "table": "lmx_catalog",
+    "bytes": 1026039808,
+    "sha256": "c7583acd4b46309f7f0872ce97a0e9904ef0ce0a97caaa7a50ecee5d36f942f4",
+    "source_digest": "dbe42c74fecb099a254962c178b4fbfc9daf2410bb4991a7770c5269a4bb1ed6",
+    "snapshot_id": "a8fee63c98a230b66d27c3c31856abeafa23c13dd455a12368a50d372731f8fe",
+    "mode": "lmx-catalog-metadata"
+  },
+  "all_plan_fields_roundtrip": "PASS_ALL_FIELDS",
+  "source_export": {
+    "status": "EXACT_BYTES_PASS",
+    "files": 616,
+    "bytes": 146580600,
+    "method": "Compare exported file set and every on-disk file with the frozen catalogue source tree"
+  },
+  "integrity_check": "ok",
+  "foreign_key_check": "ok",
+  "native_checks": {
+    "abi_profiles": [
+      644,
+      640,
+      644,
+      641
+    ],
+    "abi_classifier": 27,
+    "cwalk": 55,
+    "sqlite": 104
+  },
+  "host_checks": {
+    "storage_tests": 14,
+    "canonical_import_assertions": 49
+  },
+  "lmx_execution": "NOT_RUN",
+  "other_platform_builds": "NOT_RUN",
+  "source_scope": "180 declared C API components; 1592 declared header surfaces, not arbitrary private implementation helpers",
+  "metadata_graph_scope": "Partial component/entry/parameter topology; source AST and runtime graph unavailable in host mode",
+  "third_party": "UNCHANGED",
+  "selfbuild": "UNCHANGED",
+  "unchanged_files_pruned": false,
+  "reports": [
+    "validation/source_surfaces_20261129.json",
+    "validation/adapter_drafts_20261129.json",
+    "validation/adapter_consistency_20261129.json",
+    "types/abi_verification.json",
+    "types/abi_source_audit.json",
+    "validation/cwalk_adapter_20261129.json",
+    "sqlite_catalog/validation/native_report.json",
+    "sqlite_catalog/validation/host_store_report.json",
+    "sqlite_catalog/validation/host_import_report.json",
+    "sqlite_catalog/validation/full_catalog_report.json",
+    "sqlite_catalog/validation/lmx_static_report.json"
+  ],
+  "archive_authorized": true,
+  "delivery_archive": "LMX_changes_2026-11-29.tar.gz",
+  "delivery_mode": "new_and_modified_files_only",
+  "unchanged_files_pruned_from_delivery": true,
+  "full_working_tree_preserved": true,
+  "pattern_revision": {
+    "report": "docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md",
+    "trampoline_nonwhitespace_characters": 342,
+    "trampoline_nonblank_lines": 25,
+    "publication": "21/21 PDF and 21/21 XLSX PASS",
+    "lmx_runtime": "NOT_RUN"
+  },
+  "database_packaging": {
+    "project_path": "docs/core_catalog/sqlite_catalog/data/lmx_adapters_catalog_2026-11-29.sqlite.tar.gz",
+    "archive_path": "LMX/docs/core_catalog/sqlite_catalog/data/lmx_adapters_catalog_2026-11-29.sqlite.tar.gz",
+    "archive_bytes": 82658822,
+    "archive_sha256": "c21cc538a3cc37a8599a6fdd58b8d173dc1f88b206464cadcec54a9a592233f1",
+    "format": "tar.gz",
+    "members": [
+      {
+        "path": "lmx_adapters_catalog_2026-11-29.sqlite",
+        "bytes": 1026039808,
+        "sha256": "c7583acd4b46309f7f0872ce97a0e9904ef0ce0a97caaa7a50ecee5d36f942f4"
+      }
+    ]
+  }
+}

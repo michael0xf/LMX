@@ -1,0 +1,5 @@
+fn: m (const: @(LmP0Text t); int: z) int
+    t\data: 0
+    return: 0
+end: m
+return: 0

@@ -1,0 +1,23 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правило 48 (-49): одна Observed, релея main нет. call(Holder) и формы фактических сохранены как написано.
+@: Observed (
+    int: result 0
+)
+@: Empty ()
+@: BadArea (
+    int: value
+    return: int
+    bad(
+        return: value
+    )
+)
+@: Holder (
+    return: int
+    keep(
+        @: value Empty
+        return: 7
+    )
+)
+
+call(Holder)
+Observed\result := Holder\keep((BadArea\bad(unknown := 1)))

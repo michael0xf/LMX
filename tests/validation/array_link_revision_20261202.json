@@ -1,0 +1,153 @@
+{
+  "revision": "2026-12-02",
+  "revision_name": "Array storage assignment, distinct lmx-link, and address-based satisfies",
+  "status": "DOCS_AND_HOST_CHECKS_PASS_WITH_BASELINE_FINDINGS",
+  "generated_utc": "2026-12-02T09:35:48.451660+00:00",
+  "authoritative_input": "LMX-2-Dec-2027-3.tar.gz",
+  "authoritative_input_sha256": "937b2970061e18562183ea91eea6755b641a1c1d6f75caafed012f5f8b3a9c8f",
+  "baseline_git_commit": "ed80be642e6845ea0308c1797e417747e04b2ff0",
+  "scope": "Normative documentation EN/RU, examples and source mirrors, bounded host models, documentation publications, design review, and fixture provenance. Production runtime implementation and execution are outside this revision.",
+  "normative_map": "docs/spec/REVISION_2026-12-02_ARRAYS.md",
+  "normative_decisions": [
+    "Array assignment copies admitted elements into existing destination storage and preserves its descriptor, parent, TypeRef, length, storage address and reserve.",
+    "Array declaration immediately creates an instance descriptor in value; uninit:Array does not exist.",
+    "Every axis specified, including zero, gives fixed immediately allocated storage without capacity. Otherwise the Array is dynamic; reserve follows the specified axes and allocation policy.",
+    "An Array TYPE mention, even only as a typed-pointer target, materializes its shared canonical TYPE descriptor without constructing a target instance.",
+    "lmx is a distinct lmx-link type. @link gives an ordinary pointer directly to the target Structure; both values hold the same target address.",
+    "Bare and computed nonoperator lmx-links expand after they are obtained, without replaying the producer; grouping and execution remain separate.",
+    "Numeric and pointer addresses use the existing conversion table and address-based satisfies. Bare @ admits numeric addresses; zero passes the same check; failed address admission never falls back to scalar pointee assignment.",
+    "Stable value addresses and the preceding TypeRef support address admission; pointer transparency preserves each target operation contract.",
+    "copy copies addresses stored in slots. merge deeply copies the graph through one map, preserving internal sharing/cycles and remapping parent.",
+    "Operator forms, signature requirements, duplicate-variable prohibition, explicit target selection and retained DATA remain as established by the previous accepted revision."
+  ],
+  "design_review": {
+    "original_markdown_sources": 34,
+    "families": 9,
+    "entry": "design/astra/README.md",
+    "coverage": "design/astra/DESIGN_COVERAGE.json",
+    "historical_design_bodies_preserved": 33
+  },
+  "checks": {
+    "reference_models": {
+      "tests": 122,
+      "failures": 0
+    },
+    "fixture_provenance_host_tests": {
+      "tests": 7,
+      "failures": 0
+    },
+    "core_source_static": {
+      "source_parts": 52,
+      "source_lines": 11500,
+      "prepared_assertions_not_executed": 222,
+      "errors": []
+    },
+    "operand_depth_source_contracts": {
+      "checks": 269,
+      "failed": 0
+    },
+    "source_metadata": {
+      "pending_updates": 0
+    },
+    "doc_examples": {
+      "active_texts": 487,
+      "source_places": 927,
+      "mappings_passed": 927
+    },
+    "focused_spec_examples": {
+      "active_texts": 30,
+      "source_places": 36
+    },
+    "array_storage_examples": {
+      "sources": 23,
+      "source_places": 46
+    },
+    "operator_depth_examples": {
+      "sources": 5,
+      "source_places": 10
+    },
+    "markdown": {
+      "files": 805,
+      "local_links": 12382,
+      "anchor_checks": 3224,
+      "new_broken_links": 0
+    },
+    "type_source_spelling": {
+      "carriers": 1732,
+      "issues": 0
+    },
+    "publication": {
+      "updated_xlsx": 8,
+      "updated_pdf": 8,
+      "new_data_errors": 0,
+      "unique_pdf_pages_visually_reviewed": 21,
+      "unique_worksheets_visually_reviewed": 19,
+      "native_template_preservation": "PASS"
+    }
+  },
+  "baseline_findings": {
+    "missing_markdown_targets": 219,
+    "new_missing_targets": 0,
+    "unchanged_workbook_receipts_with_preexisting_metadata_mismatches": 9,
+    "explanation": "Original historical evidence is preserved. All updated publication files pass; remaining full-archive workbook failures concern old receipt SHA/table metadata for unchanged inputs. Full findings and exact file identities are included in the evidence reports."
+  },
+  "evidence": {
+    "array_expression_host_output.json": {
+      "path": "tests/validation/array_link_revision_20261202/array_expression_host_output.json",
+      "sha256": "f1d9e4afcc291ad988658de4696ae8148cad3a87a7b2c3372b2505e8bb6f82f2"
+    },
+    "client_notes_and_metrics.json": {
+      "path": "tests/validation/array_link_revision_20261202/client_notes_and_metrics.json",
+      "sha256": "d8c30b19ffdb7a983bd53e8bfbcc1c43d38a8619bc9c311a837f166981b11b76"
+    },
+    "fixture_sync.json": {
+      "path": "tests/validation/array_link_revision_20261202/fixture_sync.json",
+      "sha256": "6d4501cb7a452ae7a6568afa92620471914a3cc750ee7051555bcec8842ebba5"
+    },
+    "host_checks.json": {
+      "path": "tests/validation/array_link_revision_20261202/host_checks.json",
+      "sha256": "3372b15adbe3313ee5f803c59086e1d6f5b265f37e32badd1bf0eff34e1130ea"
+    },
+    "markdown_links.json": {
+      "path": "tests/validation/array_link_revision_20261202/markdown_links.json",
+      "sha256": "2cd502ab88dfc6ba26bd651fd4920492732fcd0658eb117bf26d0beef5d8d725"
+    },
+    "operand_depth.json": {
+      "path": "tests/validation/array_link_revision_20261202/operand_depth.json",
+      "sha256": "5f36c5618174f159e0ad23b6cfd19c5cab2d8ad3434630d2dfce765a4a4c67e6"
+    },
+    "preservation.json": {
+      "path": "tests/validation/array_link_revision_20261202/preservation.json",
+      "sha256": "9a192884427f43a722d8700620fc477698e3e7d25da8e1a42f1bbbfb36c2ab72"
+    },
+    "publication_all_files.json": {
+      "path": "tests/validation/array_link_revision_20261202/publication_all_files.json",
+      "sha256": "7d2954239acf1b8b020aa6f10cf9dbe0d42d8144bb2bd2356e8c7d833ee6cb0e"
+    },
+    "publication_revision.json": {
+      "path": "tests/validation/array_link_revision_20261202/publication_revision.json",
+      "sha256": "465be77cda074945cbaf48c8c14f8dd11e190ff9c1a82e058632c4a4dc754452"
+    },
+    "source_metadata.json": {
+      "path": "tests/validation/array_link_revision_20261202/source_metadata.json",
+      "sha256": "8eea9dd9b2637eeaae55c75b31a32efc78e4cdc74977c938c3fa3ce641125ce4"
+    },
+    "visual_review.json": {
+      "path": "tests/validation/array_link_revision_20261202/visual_review.json",
+      "sha256": "3ff0fba548d3bd30c0be5bdc87121109d3af2c9231c06890d46e438700d44acc"
+    },
+    "visual_snapshot.json": {
+      "path": "tests/validation/array_link_revision_20261202/visual_snapshot.json",
+      "sha256": "54828772de848310f6e58d94e5b452d14d6b0672cd33bcdd98ec523c5de02cc3"
+    },
+    "workbook_templates.json": {
+      "path": "tests/validation/array_link_revision_20261202/workbook_templates.json",
+      "sha256": "9fe793b74c6420a5c27ba8e8053e252b44188c07ad2bb2389d88a840b41e8524"
+    }
+  },
+  "production_p0": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "native_excel_execution": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN",
+  "delivery_verification": "The Git patch is replayed against a fresh extraction of the authoritative input; final patch checksum and replay result are recorded in the delivery README."
+}

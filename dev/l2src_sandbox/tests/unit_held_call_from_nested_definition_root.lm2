@@ -1,0 +1,25 @@
+# FACTORY (the author, 2026-10-05): `@: h f(a)` receives a factory's result; this row wrote `h: f a` until then.
+# OPEN positive. A definition inside a method that returns it may call another
+# held callable. g0, defined in makeUse and returned by it, calls p0 and adds
+# what makeUse was given: 100 + 5, called from the root. This implementation
+# refuses the root's call, `a caller's binding of a held callable's free name
+# is of another type`. Entry 7.
+fn: make0 (int: n) fn: () int
+    fn: f0 () int
+        return: n
+    return: f0
+
+@: p0 make0(100)
+
+fn: makeUse (int: k) fn: () int
+    fn: g0 () int
+        return: k + p0()
+    return: g0
+
+@: u0 makeUse(5)
+int: r u0()
+int: ok 7
+if: r != 105
+    ok: 81
+sendMessage: exit(exit_code: ok; stdout: ""; stderr: "")
+return

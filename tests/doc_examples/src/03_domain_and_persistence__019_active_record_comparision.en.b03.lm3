@@ -1,0 +1,12 @@
+Account:
+    id :int 7
+    cents :int 100
+    db :@
+    amount :int
+    debit:
+        throws: Funds
+        if: amount < 0 || amount > \cents
+            throw: Funds()
+        \cents -= amount
+    save:
+        \db\upsert(\id \cents)

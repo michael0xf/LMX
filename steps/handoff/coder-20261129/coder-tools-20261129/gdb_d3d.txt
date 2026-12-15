@@ -1,0 +1,39 @@
+set pagination off
+set confirm off
+set print address on
+define show
+  # show STRUCT: its cells: address, kind, word text, name
+  set $cells = (void **) $arg0->array.data
+  set $i = 0
+  while $i < $arg0->array.size && $i < 6
+    printf "      cell %d %p kind %d word '%s' name '%s'\n", $i, $cells[$i], lmx_graph_kind(l2_p216_0_g, $cells[$i]), lmx_graph_word_text(l2_p216_0_g, $cells[$i]), lmx_graph_name_of(l2_p216_0_g, $cells[$i])
+    set $i = $i + 1
+  end
+end
+break driver.c:33947
+commands
+  silent
+  printf "PARTS scope '%s' application %p name '%s' head %p args %p count %lu want_result %d\n", lmx_graph_name_of(l2_p216_0_g, l2_p216_1_scope), l2_p216_2_application, l2_q984_name, l2_q985_head, l2_q986_args, l2_q986_args ? l2_q986_args->array.size : 0, l2_p216_3_want_result
+  show l2_p216_2_application
+  continue
+end
+break driver.c:33957
+commands
+  silent
+  printf "SELECTED status %d\n", l2_q988_status
+  continue
+end
+break driver.c:33970
+commands
+  silent
+  printf "HEAD status %d target %p name '%s'\n", l2_q988_status, l2_q987_target, lmx_graph_name_of(l2_p216_0_g, l2_q987_target)
+  continue
+end
+break driver.c:34011
+commands
+  silent
+  printf "LAUNCH RECORD status %d\n", l2_q988_status
+  continue
+end
+run
+quit

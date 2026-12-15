@@ -1,0 +1,31 @@
+Example:
+    @: target values
+    capacity :int
+    return: @
+    run:
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqSize\sum\throws)) copy(@(FxSeqAdmit\admit\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxKernel\arrayWrite\throws)) copy(@(sys.resize\throws))
+        info :@ FxSeqInfo\get(target)
+        FxSeqInfo\get(values)
+        int:
+            oldSize := length(target)
+            added := length(values)
+            newSize := FxSeqSize\sum(oldSize added info\maxLength)
+        ready :[]@ []
+        sys.resize(ready added)
+        i :int 0
+        while: i < added
+            ready[i] := FxSeqAdmit\admit(target, FxSeqRead\read(values i))
+            i += 1
+        sys.resize(target newSize)
+        i := 0
+        while: i < added
+            FxKernel\arrayWrite(target, oldSize + i, ready[i])
+            i += 1
+        drop :int (length(target) - capacity)
+        if: drop > 0
+            i := 0
+            while: i < capacity
+                FxKernel\arrayWrite(target, i, FxSeqRead\read(target, drop + i))
+                i += 1
+            sys.resize(target capacity)
+        return: target

@@ -1,0 +1,27 @@
+Log:
+    int: entered 0
+    int: leftSeen 0
+    int: rightSeen 0
+    int: firstCount 0
+    int: secondCount 0
+    int: orderSeen 0
+    int: result 0
+fn: first () int
+    Log\firstCount := Log\firstCount + 1
+    Log\orderSeen := Log\orderSeen * 10 + 1
+    return: 1
+end: first
+fn: second () int
+    Log\secondCount := Log\secondCount + 1
+    Log\orderSeen := Log\orderSeen * 10 + 2
+    return: 2
+end: second
+fn: f (int: a; int: b) int
+    Log\entered := Log\entered + 1
+    Log\leftSeen := a
+    Log\rightSeen := b
+    return: a * 10 + b
+end: f
+Trial:
+    run:
+        Log\result := f(1, 2)

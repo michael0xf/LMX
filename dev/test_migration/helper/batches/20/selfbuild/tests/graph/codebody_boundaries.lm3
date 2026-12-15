@@ -1,0 +1,33 @@
+# Witness: тела else и finally ветвей исполняются во всех формах записи — `x()`, `(x())`, `((x()))`;
+# счётчик calls = 6 (3 else + 3 finally), total = 6.
+# Перевод: тела — дочерние name: областей (правило 1 структурного вызова); счётчики через
+# Observed (старый маршрут shared/node[0] заменён явной записью Observed).
+# Прогон не выполнялся (sonnet-02 п.3): только черновик.
+@: Observed (
+    int: calls 0
+    int: total 0
+)
+@: Tick (
+    tick:
+        Observed\calls := Observed\calls + 1
+)
+@: Selected (
+    selected:
+        if: 0 ()
+        else: Tick\tick()
+        if: 0 ()
+        else: (Tick\tick())
+        if: 0 ()
+        else: ((Tick\tick()))
+        finally: Tick\tick()
+        finally: (Tick\tick())
+        finally: ((Tick\tick()))
+)
+@: main_case (
+    main:
+        int: k 0
+        Selected\selected()
+        Observed\total := Observed\calls
+    end: main
+)
+main_case\main()

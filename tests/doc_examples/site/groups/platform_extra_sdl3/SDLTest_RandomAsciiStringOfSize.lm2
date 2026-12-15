@@ -1,0 +1,2 @@
+address :@char code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+hasAddress :int (address != 0)

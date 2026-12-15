@@ -1,0 +1,1 @@
+int: observed := net\ssh\libssh2\session_free(session), matches := observed = expected

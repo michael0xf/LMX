@@ -1,0 +1,2 @@
+measured :uint64_t document\markup\expat\XML_GetCurrentByteCount64(parser)
+atLeast16 :int (measured >= 16)

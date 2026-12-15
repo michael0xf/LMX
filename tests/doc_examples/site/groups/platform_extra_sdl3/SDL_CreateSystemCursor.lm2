@@ -1,0 +1,2 @@
+address :@io\input\sdl\SDL_Cursor io\input\sdl\CreateSystemCursor(id)
+hasAddress :int (address != 0)

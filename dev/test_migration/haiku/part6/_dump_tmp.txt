@@ -1,0 +1,16 @@
+Observed:
+    int: calls 1
+end: Observed
+int: before 0
+int: after 0
+take_case:
+    (@int: p)
+    return: int
+    take:
+        :=: (Observed \ calls) ((Observed \ calls) + 1)
+        return: 7
+    end: take
+end: take_case
+:=: before 1
+int: observed take_case\take()
+:=: after 1

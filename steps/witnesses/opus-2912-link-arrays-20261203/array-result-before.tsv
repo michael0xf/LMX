@@ -1,0 +1,11 @@
+case	required_phase	c5prio1_interpreter	seen	calls	full_graph_equal
+array_result_direct	ok	run-5	0	0	0
+array_result_sized	ok	run-5	0	0	0
+array_result_wrong_element	run-4	run-5	0	0	0
+array_result_wrong_extent	run-4	run-5	0	0	0
+array_result_pointer_value	run-4	run-5	0	0	0
+array_result_round	run-5	run-5	0	0	1
+array_result_typed_query	ok	run-5	0	0	0
+array_result_pointer_source	ok	ok	1	1	1
+array_result_pointer_query	ok	ok	100	1	1
+array_result_skipped	ok	ok	0	0	1

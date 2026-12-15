@@ -1,0 +1,12 @@
+include: "../db.lm2"
+include: "<libpq-fe.h>"
+
+LibpqNative:
+    NextOptionCall:
+        option :@db\sql\postgresql_libpq\PQconninfoOption
+        return: @db\sql\postgresql_libpq\PQconninfoOption
+        run:
+            return: option + 1
+    ---
+    NextOptionCallSignature :: NextOptionCall
+    nextOption :@NextOptionCallSignature @(NextOptionCall\run)

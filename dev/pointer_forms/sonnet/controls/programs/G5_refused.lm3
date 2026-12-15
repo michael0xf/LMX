@@ -1,0 +1,12 @@
+# G5_refused: the type decides, never the current length 3 (the author, 1 December)
+# Form: b := u
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        []Model: u [Model Model Model]
+        [3]Model: b [Model Model Model]
+        b := u
+        data\seen := 1

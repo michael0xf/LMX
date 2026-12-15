@@ -1,0 +1,149 @@
+C99Help_science_extra_liblsoda:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "science_extra:liblsoda"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/science_extra_liblsoda.lmx"
+    methodGuide :[]char "help/science_extra_liblsoda.md#method-capi_beaed5e4b0c57a46"
+    Brief:
+        title :[]char "liblsoda: integrate exponential decay"
+        summary :[]char "Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection."
+        operation :[]char "Integrate y'=-y from y(0)=1 to t=1 with one equation; check the native completion state 2."
+        nativeSymbol :[]char "lsoda"
+        cDeclaration :[]char "int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "master snapshot retrieved 2026-11-25"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "liblsoda — интегрирование экспоненциального спада"
+            summary :[]char "Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач."
+            operation :[]char "Интегрирование y'=-y от y(0)=1 до t=1 для одного уравнения и проверка кода завершения 2."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Set itask=1, rtol[0]=1e-9 and atol[0]=1e-12 in live arrays; zero-initialize remaining option fields and check lsoda_prepare."
+        condition01 :[]char "The derivative callback writes its output and returns during the C call; it cannot depend on an asynchronous Message result."
+        condition02 :[]char "The fixture keeps the context, callback, option block and arrays live, then calls lsoda_free. The callback receives borrowed y and ydot arrays."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_beaed5e4b0c57a46"
+        adapter :[]char "math\\ode\\lsoda"
+        call :[]char "math\\ode\\lsoda"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "ctx"
+            meaning :[]char "A prepared lsoda_context_t with neq=1, state=1, synchronous derivative callback ydot[0]=-y[0], and a successfully prepared option block."
+        argument01:
+            name :[]char "y"
+            meaning :[]char "A writable one-double array initially containing 1.0."
+        argument02:
+            name :[]char "t"
+            meaning :[]char "A writable native double initially containing 0.0."
+        argument03:
+            name :[]char "tout"
+            meaning :[]char "Requested endpoint."
+            valueNotation :[]char "1.0"
+    ---
+    Contracts:
+        ObserveY0 :: (input0 :@math\ode\liblsoda\struct_lsoda_context_t; @double: input1 input2; input3 :double; nativeResult :int; return: double)
+        ObserveT :: (input0 :@math\ode\liblsoda\struct_lsoda_context_t; @double: input1 input2; input3 :double; nativeResult :int; return: double)
+    ---
+    Examples:
+        usage:
+            ctx :@math\ode\liblsoda\struct_lsoda_context_t
+            @double: y t
+            tout :double
+            return: int
+            run:
+                return: math\ode\lsoda(ctx y t tout)
+    ---
+    Tests:
+        file :[]char "science_extra_liblsoda.help.lm2"
+        entry :[]char "C99Help_science_extra_liblsoda\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_science_extra_liblsoda\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Integrate y'=-y from y(0)=1 to t=1 with one equation; check the native completion state 2."
+        observationY0:
+            argument :[]char "observeY0"
+            meaning :[]char "Integrated solution e^(-1)."
+            resultType :[]char "double"
+            expected :[]char "0.36787944117144233"
+        observationT:
+            argument :[]char "observeT"
+            meaning :[]char "Requested output time."
+            resultType :[]char "double"
+            expected :[]char "1.0"
+        behavior:
+            ctx :@math\ode\liblsoda\struct_lsoda_context_t
+            @double: y t
+            tout :double
+            observeY0 :@C99Help_science_extra_liblsoda\Contracts\ObserveY0
+            observeT :@C99Help_science_extra_liblsoda\Contracts\ObserveT
+            return: int
+            check:
+                throws: copy(@(observeY0\throws)) copy(@(observeT\throws))
+                savedY0 :@C99Help_science_extra_liblsoda\Contracts\ObserveY0 observeY0
+                savedT :@C99Help_science_extra_liblsoda\Contracts\ObserveT observeT
+                input00_00 :@math\ode\liblsoda\struct_lsoda_context_t ctx
+                @double:
+                    input00_01 := y
+                    input00_02 := t
+                input00_03 :double tout
+                actual00 :int C99Help_science_extra_liblsoda\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                if: actual00 != (2)
+                    return: 0
+                observed0Y0 :double savedY0(input00_00 input00_01 input00_02 input00_03 actual00)
+                if: observed0Y0 < (0.36787944117144233) - (0.00000001)
+                    return: 0
+                if: (observed0Y0 <= (0.36787944117144233) + (0.00000001)) = 0
+                    return: 0
+                observed0T :double savedT(input00_00 input00_01 input00_02 input00_03 actual00)
+                if: observed0T != (1.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            line :int 39
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for lsoda."
+            sha256 :[]char "6569ab5b72dad2ff33bb25889ad6c46207a6f234f65cfb4cbdcb753d5a31da30"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c"
+            line :int 147
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Successful interpolation to tout sets ctx->state=2 and returns that state."
+            sha256 :[]char "be6a6d9a72c69ba62ccb7387976e41263b43afc71e71fc08712fa6dba39fc707"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/liblsoda/test/test.c"
+            line :int 25
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained example demonstrates option initialization, live tolerance arrays, lsoda_prepare and lsoda_free."
+            sha256 :[]char "83d5b79b7c0a4280f2a478c31a6cf4b4fea96a7d48e1690d001f0b197b0fcf25"
+        upstream000:
+            url :[]char "https://github.com/sdwfrost/liblsoda"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/sdwfrost/liblsoda/tar.gz/refs/heads/master"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c"
+            line :int 493
+            kind :[]char "c_source"
+            symbol :[]char "lsoda"
+            sha256 :[]char "be6a6d9a72c69ba62ccb7387976e41263b43afc71e71fc08712fa6dba39fc707"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-493"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-493"

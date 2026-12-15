@@ -1,0 +1,9 @@
+# R3_code_computed: a computed declaration and a literal one of one name are refused
+# Form: int: y 1 / int: y data\seen in CODE
+# Norm: LMX_semantics #shadowing-levels; REVISION_2026-12-01 section 4; plan 29.11 step 1
+Case:
+    int: seen 0
+    run:
+        int: y 1
+        int: y data\seen
+        data\seen := 42

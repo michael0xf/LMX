@@ -1,0 +1,77 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_text_hash_extra_libtess2:
+    d_078a438453576f1c63c3:
+        @BridgeAbi\Pointer: arg_userData arg_ptr
+        arg_size :unsigned
+        return: @BridgeAbi\Pointer
+    d_96c9057140868b83a1b0:
+        @BridgeAbi\Pointer: arg_userData arg_ptr
+    d_d7ed48224857e50730c2:
+        arg_userData :@BridgeAbi\Pointer
+        arg_size :unsigned
+        return: @BridgeAbi\Pointer
+
+C99Signatures_text_hash_extra_libtess2:
+    Facades:
+        tessAddContour :: geo\tessellation\libtess2\case\mixed_ref_TESStesselator_int_const_void_ptr_int_int\tess_size_pointer_stride_count_to_void
+        tessDeleteTess :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_void
+        tessGetElementCount :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_int
+        tessGetElements :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetStatus :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_TESSstatus
+        tessGetVertexCount :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_int
+        tessGetVertexIndices :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetVertices :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_ref_const_TESSreal
+        tessNewTess :: geo\tessellation\libtess2\case\ref_TESSalloc\alloc_to_ref_TESStesselator
+        tessSetOption :: geo\tessellation\libtess2\case\mixed_ref_TESStesselator_int_int\tess_option_value_to_void
+        tessTesselate :: geo\tessellation\libtess2\case\mixed_ref_TESStesselator_int_int_int_int_ref_const_TESSreal\tess_windingRule_elementType_polySize_vertexSize_normal_to_int
+    Native:
+        tessAddContour :: geo\tessellation\libtess2\case\mixed_ref_TESStesselator_int_const_void_ptr_int_int\tess_size_pointer_stride_count_to_void
+        tessDeleteTess :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_void
+        tessGetElementCount :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_int
+        tessGetElements :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetStatus :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_TESSstatus
+        tessGetVertexCount :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_int
+        tessGetVertexIndices :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetVertices :: geo\tessellation\libtess2\case\ref_TESStesselator\tess_to_ref_const_TESSreal
+        tessNewTess :: geo\tessellation\libtess2\case\ref_TESSalloc\alloc_to_ref_TESStesselator
+        tessSetOption :: geo\tessellation\libtess2\case\mixed_ref_TESStesselator_int_int\tess_option_value_to_void
+        tessTesselate :: geo\tessellation\libtess2\case\mixed_ref_TESStesselator_int_int_int_int_ref_const_TESSreal\tess_windingRule_elementType_polySize_vertexSize_normal_to_int
+    Callbacks:
+        memalloc :: C99SignatureData_text_hash_extra_libtess2\d_d7ed48224857e50730c2
+        memfree :: C99SignatureData_text_hash_extra_libtess2\d_96c9057140868b83a1b0
+        memrealloc :: C99SignatureData_text_hash_extra_libtess2\d_078a438453576f1c63c3
+
+C99SignatureIndex_text_hash_extra_libtess2:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "text_hash_extra:libtess2"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_0523c7767eee8e2b :@ ("tessNewTess";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessNewTess";"C99Signatures_text_hash_extra_libtess2\\Native\\tessNewTess";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_0523c7767eee8e2b";"")
+        capi_23b1ed6ae05fe9de :@ ("tessGetVertexIndices";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessGetVertexIndices";"C99Signatures_text_hash_extra_libtess2\\Native\\tessGetVertexIndices";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_23b1ed6ae05fe9de";"")
+        capi_26428dc780dcabde :@ ("tessGetVertexCount";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessGetVertexCount";"C99Signatures_text_hash_extra_libtess2\\Native\\tessGetVertexCount";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_26428dc780dcabde";"")
+        capi_2f86bdad50cad976 :@ ("memfree";"callback";"";"";"C99Signatures_text_hash_extra_libtess2\\Callbacks\\memfree";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_2f86bdad50cad976";"")
+        capi_491fe1e976dbd214 :@ ("tessGetStatus";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessGetStatus";"C99Signatures_text_hash_extra_libtess2\\Native\\tessGetStatus";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_491fe1e976dbd214";"")
+        capi_5e43d201f0e80eea :@ ("tessDeleteTess";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessDeleteTess";"C99Signatures_text_hash_extra_libtess2\\Native\\tessDeleteTess";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_5e43d201f0e80eea";"")
+        capi_62ed488404da0ee2 :@ ("tessSetOption";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessSetOption";"C99Signatures_text_hash_extra_libtess2\\Native\\tessSetOption";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_62ed488404da0ee2";"")
+        capi_79947d17440aa25a :@ ("tessGetElements";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessGetElements";"C99Signatures_text_hash_extra_libtess2\\Native\\tessGetElements";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_79947d17440aa25a";"")
+        capi_7cd168878f6d86e9 :@ ("memalloc";"callback";"";"";"C99Signatures_text_hash_extra_libtess2\\Callbacks\\memalloc";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_7cd168878f6d86e9";"")
+        capi_837d0492d29616a5 :@ ("tessGetVertices";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessGetVertices";"C99Signatures_text_hash_extra_libtess2\\Native\\tessGetVertices";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_837d0492d29616a5";"")
+        capi_91d3e09bf582cb8b :@ ("tessGetElementCount";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessGetElementCount";"C99Signatures_text_hash_extra_libtess2\\Native\\tessGetElementCount";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_91d3e09bf582cb8b";"")
+        capi_978eb2430789b8f5 :@ ("tessAddContour";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessAddContour";"C99Signatures_text_hash_extra_libtess2\\Native\\tessAddContour";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_978eb2430789b8f5";"")
+        capi_c8e1f5868b0f5b0f :@ ("tessTesselate";"function";"C99Signatures_text_hash_extra_libtess2\\Facades\\tessTesselate";"C99Signatures_text_hash_extra_libtess2\\Native\\tessTesselate";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_c8e1f5868b0f5b0f";"")
+        capi_db2178c1694ae36b :@ ("memrealloc";"callback";"";"";"C99Signatures_text_hash_extra_libtess2\\Callbacks\\memrealloc";"";"CALLBACK_COMPLETE";"callback_contract";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_db2178c1694ae36b";"")
+        capi_f68a7484adb93132 :@ ("TESS_NOTUSED";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_f68a7484adb93132";"")
+
+# Exact source/ABI evidence, not extra inputs in any signature DATA.
+C99SignatureEvidence_text_hash_extra_libtess2:
+    capi_2f86bdad50cad976 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_2f86bdad50cad976"));("array_suffix";("s";""));("c_signature";("s";"void ( * memfree ) ( void * userData , void * ptr )"));("calling_convention_ref";("s";"C99SignatureShared_text_hash_extra_libtess2\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_text_hash_extra_libtess2\\Entries\\capi_2f86bdad50cad976"));("classification";("s";"callback"));("component";("s";"text_hash_extra:libtess2"));("conditions";("l";(("s";"ifndef TESSELATOR_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_2f86bdad50cad976"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"userData"));("c_type";("s";"void *"));("declaration";("s";"void * userData"));("lmx_name";("s";"arg_userData"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"ptr"));("c_type";("s";"void *"));("declaration";("s";"void * ptr"));("lmx_name";("s";"arg_ptr"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";1)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";1));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void"));("lmx_type";("s";"void")))));("return_type";("s";"void"));("source";("d";(("line";("i";169));("path";("s";"third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h")))));("status";("s";"COMPLETE"));("symbol";("s";"memfree"));("variants";("l";(("d";(("c_signature";("s";"void ( * memfree ) ( void * userData , void * ptr )"));("conditions";("l";(("s";"ifndef TESSELATOR_H"))));("reasons";("l";()));("source";("d";(("line";("i";169));("path";("s";"third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h")))));("status";("s";"COMPLETE")))))))))
+    capi_7cd168878f6d86e9 :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_7cd168878f6d86e9"));("array_suffix";("s";""));("c_signature";("s";"void * ( * memalloc ) ( void * userData , unsigned int size )"));("calling_convention_ref";("s";"C99SignatureShared_text_hash_extra_libtess2\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_text_hash_extra_libtess2\\Entries\\capi_7cd168878f6d86e9"));("classification";("s";"callback"));("component";("s";"text_hash_extra:libtess2"));("conditions";("l";(("s";"ifndef TESSELATOR_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_7cd168878f6d86e9"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"userData"));("c_type";("s";"void *"));("declaration";("s";"void * userData"));("lmx_name";("s";"arg_userData"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"size"));("c_type";("s";"unsigned int"));("declaration";("s";"unsigned int size"));("lmx_name";("s";"arg_size"));("lmx_type";("s";"unsigned"));("position";("i";1)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";1));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void *"));("lmx_type";("s";"@BridgeAbi\\Pointer")))));("return_type";("s";"void *"));("source";("d";(("line";("i";167));("path";("s";"third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h")))));("status";("s";"COMPLETE"));("symbol";("s";"memalloc"));("variants";("l";(("d";(("c_signature";("s";"void * ( * memalloc ) ( void * userData , unsigned int size )"));("conditions";("l";(("s";"ifndef TESSELATOR_H"))));("reasons";("l";()));("source";("d";(("line";("i";167));("path";("s";"third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h")))));("status";("s";"COMPLETE")))))))))
+    capi_db2178c1694ae36b :@ ("d";(("adapter_plan";("s";"C99AdapterPlans_text_hash_extra_libtess2\\Entries\\capi_db2178c1694ae36b"));("array_suffix";("s";""));("c_signature";("s";"void * ( * memrealloc ) ( void * userData , void * ptr , unsigned int size )"));("calling_convention_ref";("s";"C99SignatureShared_text_hash_extra_libtess2\\e_647be58804f3d543302e"));("catalog_entry";("s";"C99Catalog_text_hash_extra_libtess2\\Entries\\capi_db2178c1694ae36b"));("classification";("s";"callback"));("component";("s";"text_hash_extra:libtess2"));("conditions";("l";(("s";"ifndef TESSELATOR_H"))));("declaration_annotations";("l";()));("declarator_kind";("s";"parenthesized"));("factory_eligible";("b";1));("id";("s";"capi_db2178c1694ae36b"));("lmx_execution";("s";"NOT_RUN"));("native_admission";("s";"NOT_GRANTED"));("parameters";("l";(("d";(("c_name";("s";"userData"));("c_type";("s";"void *"));("declaration";("s";"void * userData"));("lmx_name";("s";"arg_userData"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";0))));("d";(("c_name";("s";"ptr"));("c_type";("s";"void *"));("declaration";("s";"void * ptr"));("lmx_name";("s";"arg_ptr"));("lmx_type";("s";"@BridgeAbi\\Pointer"));("position";("i";1))));("d";(("c_name";("s";"size"));("c_type";("s";"unsigned int"));("declaration";("s";"unsigned int size"));("lmx_name";("s";"arg_size"));("lmx_type";("s";"unsigned"));("position";("i";2)))))));("plan_role";("s";"SOURCE_ENTRY_PROVENANCE; parsed callback contract below is authoritative for its inner shape"));("pointer_depth";("i";1));("prototype_kind";("s";"FIXED"));("reasons";("l";()));("return";("d";(("c_type";("s";"void *"));("lmx_type";("s";"@BridgeAbi\\Pointer")))));("return_type";("s";"void *"));("source";("d";(("line";("i";168));("path";("s";"third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h")))));("status";("s";"COMPLETE"));("symbol";("s";"memrealloc"));("variants";("l";(("d";(("c_signature";("s";"void * ( * memrealloc ) ( void * userData , void * ptr , unsigned int size )"));("conditions";("l";(("s";"ifndef TESSELATOR_H"))));("reasons";("l";()));("source";("d";(("line";("i";168));("path";("s";"third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h")))));("status";("s";"COMPLETE")))))))))
+
+# Lossless shared convention/macro source evidence; *_ref uses these paths.
+C99SignatureShared_text_hash_extra_libtess2:
+    e_647be58804f3d543302e :@ ("d";(("macro_evidence";("l";()));("selected_abi";("s";"NOT_SELECTED"));("tokens";("l";()));("unresolved_macros";("l";()))))

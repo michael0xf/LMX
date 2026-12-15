@@ -1,0 +1,184 @@
+include: "<stddef.h>"
+
+# A development probe of the lowering (P5, design/stage-3-translator/P5-LOWERING.md, section 6): each source of lower-run-reference.txt is lowered as a unit, an
+# entry is added to the unit in L1 the way the driver will (the context and the frame of the entry's group made, the method run called, the memory given
+# back), and the unit is printed as C; the script of the scratchpad compiles each and runs it, and compares what it returns with what the norm gives, written
+# by hand in lower_run.py. Not registered in the manifest: it needs the two steps after the translator.
+LowerRunCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 5
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 6
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 7
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 8
+        Thread\item\make_current(thread)
+        int: result LowerRunCheck\arena_to_int\cases(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 9
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        cases:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                return: 1
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/lower-run-reference.txt" @count)
+            if: reference = 0
+                return: 2
+            size_t: at 0U
+            int: failed 0
+            while: at < count
+                # == name expected source-bytes
+                size_t: space at + 3U
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t: next space + 1U
+                size_t: expected BindingCheck\reference_cursor\number(reference @next)
+                size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
+                reference[space] := 0
+                Platform\text\line("=== run")
+                Platform\text\line(reference + at + 3U)
+                Platform\text_code\line("expected" (cast: (int) expected))
+                if: LowerRunCheck\arena_source_count_to_int\lower(arena reference + next source_bytes) = 0
+                    Platform\text\line("not lowered")
+                    failed := failed + 1
+                at := next + source_bytes
+            Memory\address\free(reference)
+            Platform\text\line("=== end")
+            return: failed
+    ---
+    arena_source_count_to_int:
+        @KernelArena: thread_arena
+        @char: source
+        size_t: count
+        return: int
+        # one source: bound, grouped, typed and lowered method by method into a unit, the entry added, and the unit printed as C; 1 where it was printed
+        lower:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 0
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 0
+            int: printed 0
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            @LowerUnit: unit 0
+            if: roots != 0
+                unit := LowerPlan\to_ref_unit\new(roots 0)
+            if: refusal != 0 && work != 0 && unit != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                @@: held (cast: (@@) roots\storage)
+                held[0] := (cast: (@) document\root)
+                int: outcome BindingDraftCheck\arena_root_work\entries(arena document\root work)
+                if: outcome = 0 && work\count = 0U
+                    outcome := 1
+                @lmx: entry 0
+                if: outcome = 0
+                    entry := (cast: (@lmx) work\items[0])
+                size_t: next 0U
+                if: outcome = 0
+                    outcome := Translation\arena_unit_work_cursor_refusal_to_int\calls(arena unit work @next refusal)
+                if: outcome = 0
+                    outcome := LowerPlan\unit_arena_to_int\finish(unit arena)
+                if: outcome = 0
+                    outcome := LowerPlan\unit_arena_lmx_char_to_int\entry(unit arena entry "lmx_probe")
+                if: outcome != 0
+                    Platform\text\line("refused:")
+                    if: refusal\rule != 0
+                        Platform\text\line(refusal\rule)
+                else:
+                    printed := LowerRunCheck\arena_texts_to_int\printed(thread_arena unit\declarations unit\methods_text)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            if: work != 0
+                Memory\address\free(work\items)
+            Memory\address\free(work)
+            LowerPlan\unit_to_int\release(unit)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: printed
+    ---
+    arena_texts_to_int:
+        @KernelArena: arena
+        @LowerText: declarations
+        @LowerText: methods
+        return: int
+        # the unit as C: the methods run and lmx_probe are the entries; the C is written after a line of its own
+        printed:
+            @lmx: declarations_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
+            @lmx: methods_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
+            if: declarations_graph = 0 || methods_graph = 0
+                Platform\text\line("the lowered text is not read by L1Graph")
+                return: 0
+            @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: roots = 0 || work = 0
+                return: 0
+            @@: held (cast: (@@) roots\storage)
+            held[0] := (cast: (@) methods_graph)
+            held[1] := (cast: (@) declarations_graph)
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: walk = 0
+                return: 0
+            walk\declarations := declarations_graph
+            L1EmitFn\unit_begin()
+            if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0
+                return: 0
+            if: L1Unit\arena_methods_work_to_int\exports(arena methods_graph work) != 0
+                return: 0
+            size_t: at 0U
+            while: at < work\count
+                @lmx: item (cast: (@lmx) work\items[at])
+                @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: refusal = 0
+                    return: 0
+                if: Binding\walk_group_code_refusal_work_to_int\bind_l1(walk item\parent item refusal work) != 0
+                    Platform\text\line("the lowered text is not bound:")
+                    if: refusal\rule != 0
+                        Platform\text\line(refusal\rule)
+                    @lmx: word Names\arena_slot\lookup(arena refusal\slot)
+                    if: refusal\slot != 0 && word != 0
+                        @char: spelled (cast: (@char) Memory\count_size\allocate(length(word) + 1U 1U))
+                        if: spelled != 0
+                            Memory\destination_source_count\copy(spelled word\storage length(word))
+                            Platform\text\line("at the word:")
+                            Platform\text\line(spelled)
+                            Memory\address\free(spelled)
+                    return: 0
+                at := at + 1U
+            @char: rule 0
+            @lmx: culprit 0
+            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "probe.lm2", calls := walk, work := work, refused_rule := @rule, refused_node := @culprit)
+            if: unit = 0
+                Platform\text\line("L1Unit refused the lowered text:")
+                if: rule != 0
+                    Platform\text\line(rule)
+                # the node the printers refused, where it is a Structure
+                if: culprit != 0 && Records\value\type_of((cast: (@byte) culprit)) = Types\arena_to_ref_lmx\structure(arena)
+                    @lmx: shown Printer\arena_structure\text(arena culprit)
+                    if: shown != 0
+                        @char: spelled (cast: (@char) Memory\count_size\allocate(length(shown) + 1U 1U))
+                        if: spelled != 0
+                            Memory\destination_source_count\copy(spelled shown\storage length(shown))
+                            Platform\text\line("at the node:")
+                            Platform\text\line(spelled)
+                            Memory\address\free(spelled)
+                Platform\text\line(methods\bytes)
+                return: 0
+            Platform\text\line("=== c")
+            Platform\text\line(unit)
+            return: 1
+    ---

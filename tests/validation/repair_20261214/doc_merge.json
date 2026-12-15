@@ -1,0 +1,38 @@
+{
+  "merge": {
+    "active_texts": 501,
+    "active_places": 1084,
+    "file_places": 358,
+    "block_places": 726,
+    "unchanged_baseline_texts": 25,
+    "new_active_texts_since_baseline": 476,
+    "retired_baseline_texts": 0,
+    "retired_texts_all_known_revisions": 0,
+    "removed_source_identities": 2162,
+    "new_ids_ever_allocated_since_baseline": 476,
+    "p0_recorded_not_rerun": {
+      "-": 497,
+      "0": 4
+    },
+    "classes": {
+      "не проверен": 497,
+      "-": 4
+    },
+    "kinds": {
+      "fragment": 501
+    },
+    "traceability_rows": 0,
+    "new_ids_allocated_this_run": 0
+  },
+  "verification": {
+    "status": "PASS",
+    "errors": [],
+    "active_texts": 501,
+    "active_places": 1084,
+    "file_places": 358,
+    "block_places": 726,
+    "retired_texts": 0,
+    "parser_or_runtime_executed": false,
+    "snapshot_sha256": "f02ddec033a7a6a8873810f3fd047251be6fbea37e71fdd091f704fc1e5dae6a"
+  }
+}

@@ -1,0 +1,102 @@
+C99Help_text_hash_extra_isocline:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "text_hash_extra:isocline"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ui.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/text_hash_extra_isocline.lmx"
+    methodGuide :[]char "help/text_hash_extra_isocline.md#method-capi_431c8368cb0a34c1"
+    Brief:
+        title :[]char "isocline: completion character class"
+        summary :[]char "Interactive line editing exposes small character predicates for completion and syntax classification."
+        operation :[]char "Classify the one-byte character 7 as an ASCII digit."
+        nativeSymbol :[]char "ic_char_is_digit"
+        cDeclaration :[]char "bool ic_char_is_digit ( const char * s , long len )"
+        nativeResult :[]char "bool"
+        resultModel :[]char "native_bool"
+        adapterResult :[]char "native_bool"
+        version :[]char "1.1.0"
+        license :[]char "MIT AND LicenseRef-Markus-Kuhn-wcwidth-permissive"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "isocline — класс символа для дополнения"
+            summary :[]char "Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации."
+            operation :[]char "Распознавание однобайтового символа 7 как ASCII-цифры."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The predicate expects exactly one byte for its ASCII digit class; it is not a general Unicode numeric-category query."
+        condition01 :[]char "The input is borrowed only for this call. No terminal initialization or line-read operation is needed."
+    ---
+    Fixture:
+        entry :[]char "capi_431c8368cb0a34c1"
+        adapter :[]char "ui\\terminal\\ic_char_is_digit"
+        call :[]char "ui\\terminal\\ic_char_is_digit"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "s"
+            meaning :[]char "A readable one-byte character span beginning with ASCII 7."
+        argument01:
+            name :[]char "len"
+            meaning :[]char "Byte length of the character span."
+            valueNotation :[]char "1"
+    ---
+    Examples:
+        usage:
+            const: s :@char
+            len :long
+            return: native_bool
+            run:
+                return: ui\terminal\ic_char_is_digit(s len)
+    ---
+    Tests:
+        file :[]char "text_hash_extra_isocline.help.lm2"
+        entry :[]char "C99Help_text_hash_extra_isocline\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_text_hash_extra_isocline\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Classify the one-byte character 7 as an ASCII digit."
+        behavior:
+            const: s :@char
+            len :long
+            return: int
+            check:
+                const: input00_00 :@char s
+                input00_01 :long len
+                actual00 :native_bool C99Help_text_hash_extra_isocline\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            line :int 480
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for ic_char_is_digit."
+            sha256 :[]char "b8f41b1c53af1f0bdcb9d8b5077a30451710e34d76732c8e9b4ddd1623ec06f3"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/isocline/src/stringbuf.c"
+            line :int 977
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Accepts nonnull length-one input and tests the ASCII interval '0' through '9'."
+            sha256 :[]char "1efd0a6dce348317d3e6266caa28f48359efdaacc0e63e5401e3ccd5fd789b0c"
+        upstream000:
+            url :[]char "https://github.com/daanx/isocline"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/daanx/isocline/tar.gz/refs/tags/v1.1.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/isocline/src/stringbuf.c"
+            line :int 977
+            kind :[]char "c_source"
+            symbol :[]char "ic_char_is_digit"
+            sha256 :[]char "1efd0a6dce348317d3e6266caa28f48359efdaacc0e63e5401e3ccd5fd789b0c"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-977"

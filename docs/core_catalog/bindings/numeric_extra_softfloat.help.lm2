@@ -1,0 +1,96 @@
+C99Help_numeric_extra_softfloat:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "numeric_extra:softfloat"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "number.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/numeric_extra_softfloat.lmx"
+    methodGuide :[]char "help/numeric_extra_softfloat.md#method-capi_fd52152f1afd7d6e"
+    Brief:
+        title :[]char "SoftFloat: IEEE signed-zero equality"
+        summary :[]char "Software IEEE floating-point operations over explicit bit-pattern structs rather than host floating-point aliases."
+        operation :[]char "Compare binary32 +0 and -0; IEEE equality treats the two zeros as equal."
+        nativeSymbol :[]char "f32_eq"
+        cDeclaration :[]char "bool f32_eq ( float32_t , float32_t )"
+        nativeResult :[]char "bool"
+        resultModel :[]char "native_bool"
+        adapterResult :[]char "native_bool"
+        version :[]char "3e (2018-01-20)"
+        license :[]char "BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "SoftFloat — равенство знаковых нулей IEEE"
+            summary :[]char "Программные операции IEEE над структурами с явными битовыми представлениями чисел."
+            operation :[]char "Сравнение binary32 +0 и -0: по IEEE эти нули равны."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Resolve the exact float32_t aggregate layout; do not substitute host float arguments. The Boolean result uses the pinned _Bool ABI."
+    ---
+    Fixture:
+        entry :[]char "capi_fd52152f1afd7d6e"
+        adapter :[]char "number\\float\\f32_eq"
+        call :[]char "number\\float\\f32_eq"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "arg1"
+            meaning :[]char "An admitted float32_t with member v=0x00000000."
+        argument01:
+            name :[]char "arg2"
+            meaning :[]char "An admitted float32_t with member v=0x80000000."
+    ---
+    Examples:
+        usage:
+            number\float\softfloat\float32_t: arg1 arg2
+            return: native_bool
+            run:
+                return: number\float\f32_eq(arg1 arg2)
+    ---
+    Tests:
+        file :[]char "numeric_extra_softfloat.help.lm2"
+        entry :[]char "C99Help_numeric_extra_softfloat\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_numeric_extra_softfloat\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compare binary32 +0 and -0; IEEE equality treats the two zeros as equal."
+        behavior:
+            number\float\softfloat\float32_t: arg1 arg2
+            return: int
+            check:
+                number\float\softfloat\float32_t:
+                    input00_00 := arg1
+                    input00_01 := arg2
+                actual00 :native_bool C99Help_numeric_extra_softfloat\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            line :int 199
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for f32_eq."
+            sha256 :[]char "0359d1f1c5bef11bcb728b5f065655bf0f144c918692f1350d5f44e25d68acd4"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/softfloat/source/f32_eq.c"
+            line :int 44
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "After rejecting NaNs, equality also accepts differing signs when both magnitudes are zero."
+            sha256 :[]char "2bb5a867872c4489c9d1363efeccc1d09af4f8c74914c4821b38171a3ad7acb2"
+        upstream000:
+            url :[]char "https://www.jhauser.us/arithmetic/SoftFloat-3e.zip"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/softfloat/source/f32_eq.c"
+            line :int 44
+            kind :[]char "c_source"
+            symbol :[]char "f32_eq"
+            sha256 :[]char "2bb5a867872c4489c9d1363efeccc1d09af4f8c74914c4821b38171a3ad7acb2"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=en#line-44"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=ru#line-44"

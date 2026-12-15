@@ -1,0 +1,1 @@
+float: observed := math\linear\cglm\perlin_vec4(point), difference := observed - reference

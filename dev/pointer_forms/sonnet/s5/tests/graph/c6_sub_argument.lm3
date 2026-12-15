@@ -1,0 +1,20 @@
+# Witness c6_sub_argument -- f(s()) with the sub s (seen + 1) given as an actual: a sub has no result, refused 5, seen 0
+# Norm: fable R102/R103; step C6 (PLAN §17)
+# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+(
+    Observed:
+        int: seen 0
+        int: r 0
+)
+sub: s ()
+    @: shared node[0]
+    shared\Observed\seen := shared\Observed\seen + 1
+fn: f (int: a) int
+    @: shared node[0]
+    shared\Observed\r := a
+    return: a
+fn: f (u8: a) int
+    return: 2
+sub: main ()
+    f(s())
+main()

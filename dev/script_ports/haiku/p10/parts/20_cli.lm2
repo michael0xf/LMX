@@ -1,0 +1,138 @@
+# Whether a file name has one of the source suffixes (.lmx .lm1 .lm2 .lm3, and .md when markdown is on).
+fn: p10_source_name (char@: name; int: markdown) int
+    size_t: sfx p4_suffix_at(name)
+    size_t: n c.strlen(name)
+    if: sfx >= n
+        return: 0
+    ---
+    if: c.strcmp(name + sfx, ".lmx") = 0 || c.strcmp(name + sfx, ".lm1") = 0 || c.strcmp(name + sfx, ".lm2") = 0 || c.strcmp(name + sfx, ".lm3") = 0
+        return: 1
+    ---
+    if: markdown != 0 && c.strcmp(name + sfx, ".md") = 0
+        return: 1
+    ---
+    return: 0
+end: p10_source_name
+
+# rglob('*') below a directory, keeping the source files: display paths and keys go to the lists. An unreadable
+# directory is skipped without an error, as pathlib does.
+fn: p10_walk (char@: dir; char@@@: disp; size_t@: nd; size_t@: cd; char@@@: keys; size_t@: nk; size_t@: ck; int: markdown) int
+    char@@: names 0
+    unsigned@: kinds 0
+    size_t: cnt 0U
+    if: os_directory_entries(dir, @ names, @ kinds, @ cnt) != 0
+        return: 0
+    ---
+    int: dot_dir c.strcmp(dir, ".") = 0
+    size_t: k 0U
+    while: k < cnt
+        char@: child 0
+        if: dot_dir != 0
+            child := txt_dup(names[k])
+        else:
+            child := txt_cat(txt_cat(dir, "\\"), names[k])
+        ---
+        if: kinds[k] = 0U
+            if: p10_source_name(names[k], markdown) != 0
+                vpush_char(disp, nd, cd, child)
+                vpush_char(keys, nk, ck, p4_key(child))
+            ---
+        else:
+            if: kinds[k] = 2U
+                p10_walk(child, disp, nd, cd, keys, nk, ck, markdown)
+            else:
+                if: kinds[k] = 4U && os_path_kind(child) = 1 && p10_source_name(names[k], markdown) != 0
+                    vpush_char(disp, nd, cd, child)
+                    vpush_char(keys, nk, ck, p4_key(child))
+                ---
+            ---
+        ---
+        k := k + 1U
+    ---
+    fs_entries_free(names, kinds, cnt)
+    return: 0
+end: p10_walk
+
+# sorted(set(paths)): the first spelling of each key is kept; the result is sorted by the key (lists replaced in place).
+fn: p10_sort_unique (char@@@: disp; size_t@: nd; char@@@: keys; size_t@: nk) int
+    char@@: od 0
+    size_t: odl 0U
+    size_t: odc 0U
+    char@@: ok 0
+    size_t: okl 0U
+    size_t: okc 0U
+    char@@: sd disp[0]
+    char@@: sk keys[0]
+    size_t: a 0U
+    while: a < nd[0]
+        int: dup 0
+        size_t: b 0U
+        while: b < okl
+            if: c.strcmp(ok[b], sk[a]) = 0
+                dup := 1
+            ---
+            b := b + 1U
+        ---
+        if: dup = 0
+            vpush_char(@ od, @ odl, @ odc, sd[a])
+            vpush_char(@ ok, @ okl, @ okc, sk[a])
+        ---
+        a := a + 1U
+    ---
+    size_t: i 1U
+    while: i < okl
+        char@: vd od[i]
+        char@: vk ok[i]
+        size_t: j i
+        while: j > 0U && p4_key_less(vk, ok[j - 1U]) != 0
+            od[j] := od[j - 1U]
+            ok[j] := ok[j - 1U]
+            j := j - 1U
+        ---
+        od[j] := vd
+        ok[j] := vk
+        i := i + 1U
+    ---
+    disp[0] := od
+    keys[0] := ok
+    nd[0] := odl
+    nk[0] := okl
+    return: 0
+end: p10_sort_unique
+
+# protected_path(): the file name is verbatim, or a part of the path is a fixture directory, or it is a grammar file.
+fn: p10_protected (char@: full; char@@: kind) int
+    size_t: n c.strlen(full)
+    size_t: st 0U
+    size_t: k 0U
+    while: k < n
+        if: full[k] = 92 || full[k] = 47
+            st := k + 1U
+        ---
+        k := k + 1U
+    ---
+    char@: name txt_dup(full + st)
+    if: c.strcmp(name, "LMX_INTERPRETER_JIT.md") = 0
+        kind[0] := "verbatim_document"
+        return: 1
+    ---
+    if: c.strncmp(name, "LMX_grammar.", 12U) = 0 || c.strncmp(name, "L1_grammar.", 11U) = 0
+        kind[0] := "fixture"
+        return: 1
+    ---
+    size_t: p 0U
+    size_t: ps 0U
+    while: p <= n
+        if: p = n || full[p] = 92 || full[p] = 47
+            size_t: plen p - ps
+            char@: part txt_ndup(full + ps, plen)
+            if: plen > 0U && (c.strcmp(part, "parser_cases") = 0 || c.strcmp(part, "parser_tests") = 0 || c.strcmp(part, "p0_cases") = 0 || c.strcmp(part, "negative") = 0 || c.strcmp(part, "invalid") = 0)
+                kind[0] := "fixture"
+                return: 1
+            ---
+            ps := p + 1U
+        ---
+        p := p + 1U
+    ---
+    return: 0
+end: p10_protected

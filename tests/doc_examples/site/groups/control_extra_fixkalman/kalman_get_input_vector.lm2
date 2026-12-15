@@ -1,0 +1,2 @@
+address :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16 math\filter\fixkalman\kalman_get_input_vector(kf)
+hasAddress :int (address != 0)

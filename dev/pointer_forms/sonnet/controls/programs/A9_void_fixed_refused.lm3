@@ -1,0 +1,8 @@
+# A9_void_fixed_refused: a FIXED void Array of a nonzero length would invent a layout: a build refusal (answer 2, 'an Array of void has no element layout')
+# Form: [3]: a
+# Norm: ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; TYPE_DECLARATION_FORMS.md:193 and ARRAY_STORAGE.en.md:69-73 (the void Array has no element layout; it is not []@)
+Case:
+    int: seen 0
+    run:
+        [3]: a
+        data\seen := 42

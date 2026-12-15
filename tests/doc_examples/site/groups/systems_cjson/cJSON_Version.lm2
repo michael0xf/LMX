@@ -1,0 +1,2 @@
+const: address :@char document\json\cjson\Version()
+hasAddress :int (address != 0)

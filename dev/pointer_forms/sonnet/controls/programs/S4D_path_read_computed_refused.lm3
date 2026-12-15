@@ -1,0 +1,11 @@
+# S4D_path_read_computed_refused: a path reads the selected declaration record and executes nothing: Case\j is the full Structure of the declaration, not a number, so the sum is refused (a4b answers seen 46: the path executed it)
+# Form: Case\j of int: j (i + 1)
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: i 5
+    int: j (i + 1)
+    run:
+        i := 9
+        Case\seen := Case\j + 36
+        data\seen := 1

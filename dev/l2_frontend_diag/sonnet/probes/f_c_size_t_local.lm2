@@ -1,0 +1,8 @@
+fn: probe_value (c.size_t: v) int
+    c.size_t: a v
+    a := a + (cast: (c.size_t) 1)
+    return: (cast: (int) a) - 1
+end: probe_value
+fn: main () int
+    return: probe_value((cast: (c.size_t) 0))
+end: main

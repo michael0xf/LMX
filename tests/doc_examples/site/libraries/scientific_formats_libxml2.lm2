@@ -1,0 +1,5 @@
+Utf8ByteCount:
+    const: text :@document\xml\libxml2\xmlChar
+    return: int
+    run:
+        return: document\xml\libxml2\xmlStrlen(text)

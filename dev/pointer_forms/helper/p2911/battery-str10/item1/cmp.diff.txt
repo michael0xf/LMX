@@ -1,0 +1,411 @@
+cases 556, compared by name: 556
+order mismatches (idx, new, ref): []
+cases with ANY difference (stdout/stderr/exit/diagnostic), by name: 10
+  DIFF string_mark_block.lmx
+  DIFF blank_08a_blank_inside_block_text.lmx
+  DIFF parts_constructs.lmx
+  DIFF parts_constructs.lmx
+  DIFF parts_constructs.lmx
+  DIFF graph_refused_unclosed.lmx
+  DIFF graph_refused_unclosed.lmx
+  DIFF quotes_block_n3.lmx
+  DIFF quotes_block_n4.lmx
+  DIFF quotes_block_n80.lmx
+failed new (13): ['string_mark_block.lmx', 't236_c04_cast_bare.lmx', 't236_i03_sizeof_bare.lmx', 't236_i04_const_bare.lmx', 'prefix_type_pointer_lowering.lmx', 'prefix_type_pointer_cast.lmx', 'prefix_type_literal_count_lowering.lmx', 'resume_escaped_crlf.lmx', 'resume_escaped_crlf.lmx', 'resume_escaped_crlf.lmx', 'quotes_block_n3.lmx', 'quotes_block_n4.lmx', 'quotes_block_n80.lmx']
+failed ref (9): ['t236_c04_cast_bare.lmx', 't236_i03_sizeof_bare.lmx', 't236_i04_const_bare.lmx', 'prefix_type_pointer_lowering.lmx', 'prefix_type_pointer_cast.lmx', 'prefix_type_literal_count_lowering.lmx', 'resume_escaped_crlf.lmx', 'resume_escaped_crlf.lmx', 'resume_escaped_crlf.lmx']
+
+===== string_mark_block.lmx stdout: new 362 bytes, ref 353 bytes =====
+--- new ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "===
+alpha {m: 1} beta
+{) {z}
+==="
+      MIX at 10 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 25 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "alpha {m: 1} beta
+{) {z}"
+      MIX at 6 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 21 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots
+
+===== blank_08a_blank_inside_block_text.lmx stdout: new 254 bytes, ref 246 bytes =====
+--- new ---
+structure fields=2
+  frame head="doc" body=structure fields=1
+    atom "===
+alpha
+
+    beta
+==="
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="x" body=structure fields=1
+    atom "1"
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=2
+  frame head="doc" body=structure fields=1
+    atom "alpha
+
+    beta"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="x" body=structure fields=1
+    atom "1"
+l2_eternal_driver: 42 checks, 0 roots
+
+===== parts_constructs.lmx stdout: new 1165 bytes, ref 1156 bytes =====
+--- new ---
+structure fields=7
+  frame head="top" body=structure fields=4
+    frame head="call" body=structure fields=1
+      frame head="f" body=structure fields=2
+        atom "a"
+        atom "b"
+    frame head="square" body=structure fields=1
+      Square structure fields=2
+        atom "x"
+        atom "y"
+    MIX structure fields=1
+      frame head="m" body=structure fields=1
+        atom "1"
+    frame head="item" body=structure fields=1
+      atom "`a.b`"
+  frame head="doc" body=structure fields=1
+    atom "===
+alpha {m: 1} beta
+{) {z}
+==="
+      MIX at 10 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 25 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom ""q{d}e""
+      MIX at 2 structure fields=1
+        atom "d"
+  frame head="after" body=structure fields=1
+    atom "2"
+  Inactive disabled "x: f(a, [b])"
+  frame head="z" body=structure fields=1
+    atom "1"
+PARTS parts 25 need-more 25 readings 1 equal 1 moves 6
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=7
+  frame head="top" body=structure fields=4
+    frame head="call" body=structure fields=1
+      frame head="f" body=structure fields=2
+        atom "a"
+        atom "b"
+    frame head="square" body=structure fields=1
+      Square structure fields=2
+        atom "x"
+        atom "y"
+    MIX structure fields=1
+      frame head="m" body=structure fields=1
+        atom "1"
+    frame head="item" body=structure fields=1
+      atom "`a.b`"
+  frame head="doc" body=structure fields=1
+    atom "alpha {m: 1} beta
+{) {z}"
+      MIX at 6 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 21 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom ""q{d}e""
+      MIX at 2 structure fields=1
+        atom "d"
+  frame head="after" body=structure fields=1
+    atom "2"
+  Inactive disabled "x: f(a, [b])"
+  frame head="z" body=structure fields=1
+    atom "1"
+PARTS parts 25 need-more 25 readings 1 equal 1 moves 6
+l2_eternal_driver: 42 checks, 0 roots
+
+===== parts_constructs.lmx stdout: new 1167 bytes, ref 1158 bytes =====
+--- new ---
+structure fields=7
+  frame head="top" body=structure fields=4
+    frame head="call" body=structure fields=1
+      frame head="f" body=structure fields=2
+        atom "a"
+        atom "b"
+    frame head="square" body=structure fields=1
+      Square structure fields=2
+        atom "x"
+        atom "y"
+    MIX structure fields=1
+      frame head="m" body=structure fields=1
+        atom "1"
+    frame head="item" body=structure fields=1
+      atom "`a.b`"
+  frame head="doc" body=structure fields=1
+    atom "===
+alpha {m: 1} beta
+{) {z}
+==="
+      MIX at 10 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 25 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom ""q{d}e""
+      MIX at 2 structure fields=1
+        atom "d"
+  frame head="after" body=structure fields=1
+    atom "2"
+  Inactive disabled "x: f(a, [b])"
+  frame head="z" body=structure fields=1
+    atom "1"
+PARTS parts 207 need-more 207 readings 1 equal 1 moves 9
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=7
+  frame head="top" body=structure fields=4
+    frame head="call" body=structure fields=1
+      frame head="f" body=structure fields=2
+        atom "a"
+        atom "b"
+    frame head="square" body=structure fields=1
+      Square structure fields=2
+        atom "x"
+        atom "y"
+    MIX structure fields=1
+      frame head="m" body=structure fields=1
+        atom "1"
+    frame head="item" body=structure fields=1
+      atom "`a.b`"
+  frame head="doc" body=structure fields=1
+    atom "alpha {m: 1} beta
+{) {z}"
+      MIX at 6 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 21 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom ""q{d}e""
+      MIX at 2 structure fields=1
+        atom "d"
+  frame head="after" body=structure fields=1
+    atom "2"
+  Inactive disabled "x: f(a, [b])"
+  frame head="z" body=structure fields=1
+    atom "1"
+PARTS parts 207 need-more 207 readings 1 equal 1 moves 9
+l2_eternal_driver: 42 checks, 0 roots
+
+===== parts_constructs.lmx stdout: new 1165 bytes, ref 1156 bytes =====
+--- new ---
+structure fields=7
+  frame head="top" body=structure fields=4
+    frame head="call" body=structure fields=1
+      frame head="f" body=structure fields=2
+        atom "a"
+        atom "b"
+    frame head="square" body=structure fields=1
+      Square structure fields=2
+        atom "x"
+        atom "y"
+    MIX structure fields=1
+      frame head="m" body=structure fields=1
+        atom "1"
+    frame head="item" body=structure fields=1
+      atom "`a.b`"
+  frame head="doc" body=structure fields=1
+    atom "===
+alpha {m: 1} beta
+{) {z}
+==="
+      MIX at 10 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 25 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom ""q{d}e""
+      MIX at 2 structure fields=1
+        atom "d"
+  frame head="after" body=structure fields=1
+    atom "2"
+  Inactive disabled "x: f(a, [b])"
+  frame head="z" body=structure fields=1
+    atom "1"
+PARTS parts 12 need-more 12 readings 1 equal 1 moves 5
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=7
+  frame head="top" body=structure fields=4
+    frame head="call" body=structure fields=1
+      frame head="f" body=structure fields=2
+        atom "a"
+        atom "b"
+    frame head="square" body=structure fields=1
+      Square structure fields=2
+        atom "x"
+        atom "y"
+    MIX structure fields=1
+      frame head="m" body=structure fields=1
+        atom "1"
+    frame head="item" body=structure fields=1
+      atom "`a.b`"
+  frame head="doc" body=structure fields=1
+    atom "alpha {m: 1} beta
+{) {z}"
+      MIX at 6 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 21 structure fields=1
+        atom "z"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+  frame head="a" body=structure fields=1
+    atom "1"
+  frame head="b" body=structure fields=1
+    atom ""q{d}e""
+      MIX at 2 structure fields=1
+        atom "d"
+  frame head="after" body=structure fields=1
+    atom "2"
+  Inactive disabled "x: f(a, [b])"
+  frame head="z" body=structure fields=1
+    atom "1"
+PARTS parts 12 need-more 12 readings 1 equal 1 moves 5
+l2_eternal_driver: 42 checks, 0 roots
+
+===== graph_refused_unclosed.lmx stderr: new 109 bytes, ref 136 bytes =====
+--- new ---
+graph: /home/mtk/bat10/repo/tests/parser/current/graph_refused_unclosed.lmx:2:5: unclosed parenthesized form
+
+--- ref ---
+graph: /opt/apps/LMX/build2/opus-lw/str08-battery/repo/tests/parser/current/graph_refused_unclosed.lmx:2:5: unclosed parenthesized form
+
+===== graph_refused_unclosed.lmx stderr: new 109 bytes, ref 136 bytes =====
+--- new ---
+graph: /home/mtk/bat10/repo/tests/parser/current/graph_refused_unclosed.lmx:2:5: unclosed parenthesized form
+
+--- ref ---
+graph: /opt/apps/LMX/build2/opus-lw/str08-battery/repo/tests/parser/current/graph_refused_unclosed.lmx:2:5: unclosed parenthesized form
+
+===== quotes_block_n3.lmx stdout: new 207 bytes, ref 199 bytes =====
+--- new ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "===
+line one
+==
+====
+=====
+==="
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "line one
+==
+====
+====="
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots
+
+===== quotes_block_n4.lmx stdout: new 212 bytes, ref 202 bytes =====
+--- new ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "====
+line one
+===
+=====
+======
+===="
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "line one
+===
+=====
+======"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots
+
+===== quotes_block_n80.lmx stdout: new 592 bytes, ref 430 bytes =====
+--- new ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "================================================================================
+line one
+===============================================================================
+=================================================================================
+==================================================================================
+================================================================================"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots
+
+--- ref ---
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "line one
+===============================================================================
+=================================================================================
+=================================================================================="
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots

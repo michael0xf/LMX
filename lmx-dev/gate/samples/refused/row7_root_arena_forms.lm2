@@ -1,0 +1,5 @@
+# row 7: a root-level declaration whose base type is KernelArena is refused whatever its prefixes; the type's own head is not
+value_arena :KernelArena Arena\chunk_size\create(64U)
+pointer_arena :@@KernelArena Arena\chunk_size\create(64U)
+lanes :[4]KernelArena Arena\chunk_size\create(64U) # fixed: four lanes of one table
+KernelArena:

@@ -1,0 +1,8 @@
+# mm_v8: the pointer declared in CODE (a local), target lacks the place.
+Case:
+    FactModel(char: missing)
+    FactValue(int: x 11)
+    int: seen 0
+    run:
+        @FactModel: held @FactValue
+        data\seen := 1

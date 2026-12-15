@@ -1,0 +1,5 @@
+WaveSample:
+    const: bytes :@audio\dr_wav\drwav_uint8
+    return: audio\dr_wav\drwav_int16
+    run:
+        return: audio\dr_wav\drwav_bytes_to_s16(bytes)

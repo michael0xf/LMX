@@ -1,0 +1,2 @@
+address :@tensor\utensil\ut_tensor tensor\utensil\ut_global_avgpool2d(x)
+hasAddress :int (address != 0)

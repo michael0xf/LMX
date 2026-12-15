@@ -1,0 +1,62 @@
+{
+  "schema": "lmx-draft-examples-static-sync-v1",
+  "status": "STATIC_SYNC_PASS",
+  "scope": "exact byte mirrors, explicit source set, literal DATA declarations/arity, aliases, authority links, and NOT_RUN markers only",
+  "execution": {
+    "production_p0": "NOT_RUN",
+    "type_effect_admission": "NOT_RUN",
+    "production_runtime": "NOT_RUN",
+    "native_gate_execution": "NOT_RUN"
+  },
+  "canonical_sources": 8,
+  "byte_mirrors": 8,
+  "written_callable_mappings": 38,
+  "alias_mappings": 1,
+  "pending_cases": 44,
+  "cases_per_source": {
+    "c_sqrt_wrapper": 6,
+    "map_messages": 3,
+    "map_tags": 8,
+    "p0_cases": 5,
+    "p0_integration": 13,
+    "runtime_ask": 2,
+    "runtime_messages": 5,
+    "runtime_table": 2
+  },
+  "errors": [],
+  "input_sha256": {
+    "docs/com.mtk.map/README.md": "a2e96081b9851ae212a26c5f5730d1c15fee018979984e762c9fc26e47b72116",
+    "docs/com.mtk.map/examples/message_case.lmx": "89cc0e4c973ddffff5baeb15f68abc9fa8488a37196a41ff3439f153b138adba",
+    "docs/com.mtk.map/examples/tag_cases.lmx": "241180324a48dc62512a5fc96e8a719c165460bbea1716c7a8d6cef8e14c24c2",
+    "docs/com.mtk.map/p0/README.md": "ed6bd5d725ddf4127f8f4a0d79fa5d08c1cd84082c9abfce10666d4f6fb22a52",
+    "docs/com.mtk.map/p0/cases.lmx": "f58ba262d92211ff5e2d557d023712680ca562789f3921465fd5f3561b50681b",
+    "docs/com.mtk.map/p0/example.lmx": "d0a4a1a13915bd7982ae356cf1f91ee3a02709ed608420dbdceaa6736dfe362b",
+    "docs/com.mtk.map/validation/README.md": "00c383aae1081825748d58567bce33f2db101d2ec48b8f6d8156ea82f2504de6",
+    "docs/com.mtk.map/validation/p0_cases.json": "fd9091ec834cfea30cf1e5422bce177d93746ab51f67913abe237a3f8a797a9c",
+    "docs/com.mtk.map/validation/tag_cases.json": "cba9cba2f8b1fb027593a56611d70ba55f0712c774682cf83accd5ddfaa257d9",
+    "docs/core_catalog/ARCHITECTURE.ru.md": "18736aaae297f23a10b10d2dc3cac14c068403b3fabe886c6895fdc34abcf3d2",
+    "docs/core_catalog/core/wrapper_examples.lm2": "938b52db76c4d85fae86f4062a58d4f1aeeb1a018f649c45461add259db36bfa",
+    "docs/runtime_server/ACCEPTANCE.md": "87c93c2e280712a385fae9a6a18edd480095e6d4e6515e8dc435eba59e5b85e8",
+    "docs/runtime_server/API.md": "03eec7f24dc757aba3d0e35a7a19ebbf999a14accdc967e514238275b9979c2a",
+    "docs/runtime_server/examples/01_table_and_tree.lmx": "0b6bd1aca4265cad94ac8c3cf0d9731cf646619b5ca9b7d7bb94bb389565f098",
+    "docs/runtime_server/examples/02_user_ask.lmx": "31e9ba905350d8b12e98ecf44691dce811a6f5f2882070ab29946daa6815e2ce",
+    "docs/runtime_server/examples/03_local_messages.lmx": "23720296e716c24a4ef8d25ed7ae8277afa4edd6238fe60a50e722f7727f3b23",
+    "docs/spec/LMX_semantics.en.md": "8791e08283bf8be20eff0a9bbca1dec4d3a757be580166bf990d18163d5b2663",
+    "tests/draft_examples/README.md": "77684deaf580fb45e358828b40e90cab3c706ddf45e12aeedc7ad42d4fe63f37",
+    "tests/draft_examples/cases.json": "631ab5daa6a6da5e42c1c6fd1db23b318936c3a7ab0859a7f37a138aee482a34",
+    "tests/draft_examples/check_sync.py": "4899fc66b7ea275aa4a03a74ac0515f2bcff476d68d49c0d0b531db6d3f8ac1f",
+    "tests/draft_examples/src/com.mtk.map/examples/message_case.lmx": "89cc0e4c973ddffff5baeb15f68abc9fa8488a37196a41ff3439f153b138adba",
+    "tests/draft_examples/src/com.mtk.map/examples/tag_cases.lmx": "241180324a48dc62512a5fc96e8a719c165460bbea1716c7a8d6cef8e14c24c2",
+    "tests/draft_examples/src/com.mtk.map/p0/cases.lmx": "f58ba262d92211ff5e2d557d023712680ca562789f3921465fd5f3561b50681b",
+    "tests/draft_examples/src/com.mtk.map/p0/example.lmx": "d0a4a1a13915bd7982ae356cf1f91ee3a02709ed608420dbdceaa6736dfe362b",
+    "tests/draft_examples/src/core_catalog/wrapper_examples.lm2": "938b52db76c4d85fae86f4062a58d4f1aeeb1a018f649c45461add259db36bfa",
+    "tests/draft_examples/src/runtime_server/01_table_and_tree.lmx": "0b6bd1aca4265cad94ac8c3cf0d9731cf646619b5ca9b7d7bb94bb389565f098",
+    "tests/draft_examples/src/runtime_server/02_user_ask.lmx": "31e9ba905350d8b12e98ecf44691dce811a6f5f2882070ab29946daa6815e2ce",
+    "tests/draft_examples/src/runtime_server/03_local_messages.lmx": "23720296e716c24a4ef8d25ed7ae8277afa4edd6238fe60a50e722f7727f3b23"
+  },
+  "limitations": [
+    "The outline scanner is not P0 and does not decide LMX validity, TYPE, effects, ownership, or callback admission.",
+    "Declared arity counts written immediate DATA fields. It is not the number of mandatory actuals; ordinary defaults/lexical DATA binding and explicit-actual provenance for required remain production-language work.",
+    "All expected observations are pending. No LMX/native test harness or passing production receipt is supplied."
+  ]
+}

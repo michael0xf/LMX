@@ -1,0 +1,53 @@
+{
+  "generated_utc": "2026-12-05T17:26:24.376617+00:00",
+  "scope": "artifact text consistency only; not production LMX parsing",
+  "status": "STATIC_CHECKS_PASS",
+  "lmx_files": 16,
+  "platform_directories": 8,
+  "separate_platform_pages": 16,
+  "lifecycle_receivers": [
+    "closePython",
+    "installPython",
+    "openPython"
+  ],
+  "direct_calls_in_examples": [
+    "py.__import__",
+    "py.getattr",
+    "py.score"
+  ],
+  "local_links_checked": 90,
+  "input_sha256": {
+    "examples/acceptance_cases.lmx": "804f608f9bfd22fb2d898e54ed862cb7b44ba38248513f6687494b066f55f9b6",
+    "examples/math_call.lmx": "9da2fa5bd31eb400bd8691ee52b044b5285d87d537a1acc3c1d58d1d7a30d85b",
+    "examples/platform_selection.lmx": "369da1f60b1b47d38e5405720c0bdbbadee501d91a3d67d39a635d264e760042",
+    "examples/private_runtime.lmx": "29ce4dcfdcdb3cf00812f87009e2371b041f5c43b9d9df7d9bb546ea1793a505",
+    "examples/system_python.lmx": "e5bb8800a52ed3a651f5bfd77b3a080ac253fbf16b8ae4fa10a0cfcd98ebc256",
+    "examples/worker_turn.lmx": "e563ef51f6df8b6e872c1cd8b916c041db0b8c8e1edddde83f10842692c67f86",
+    "src/calls.lmx": "56f5b2e73ee21fedee77e4e76414221ccfc0e9938b820cf0db7bc61c11c2666a",
+    "src/conversions.lmx": "370b307c3d6dd010e61171ca32454f870dc9d933c13e03efd0f2e3c58a1745d9",
+    "src/external.lmx": "32a1d7b1241c6e79a3f27dc368f5db4d7acd96e923564108f3f5f93fb0c63306",
+    "src/gates.lmx": "fe16bfa321a7220cc1a9d2934c465fa3d3010202a7e226d0ae1aec13e305eb2c",
+    "src/handles.lmx": "07e6bbb28be09811749badfe223409e1c6034bd62089d21b5c58ea9ff99c9d2a",
+    "src/install.lmx": "c5fb7e42c09dc018a12cd359435ef16489e63b68b72629e30eb66f450d181eb8",
+    "src/lifecycle.lmx": "fe66f2489e74c2a25429d48bec0254ac0e2f31b71e3bbc21d010ffb99dcfb143",
+    "src/models.lmx": "cdbb7540a226b9a702506afa49af89324b8f6d2089d3378a3521283d40111296",
+    "src/ports.lmx": "9f01754b1de672d76078a01749b733260f6951331e4e535a40138d1358159461",
+    "src/profiles.lmx": "181ba024a76e43259951a1a25ac56d8bb671d6c857ed29e6bf202bacc00df532"
+  },
+  "errors": [],
+  "not_run": [
+    "production LMX P0 parse",
+    "LMX type/effect validation",
+    "LMX runtime/native/interpreter execution",
+    "target platform builds",
+    "distribution installs",
+    "Python native provider integration",
+    "external worker integration"
+  ],
+  "require_implementation": [
+    "direct py.* name lookup and invocation in the selected session",
+    "PythonNativePort",
+    "PythonInstallerPort",
+    "wire transport/bootstrap"
+  ]
+}

@@ -1,0 +1,2 @@
+address :@net\ssh\libssh2\LIBSSH2_CHANNEL net\ssh\libssh2\sftp_get_channel(sftp)
+hasAddress :int (address != 0)

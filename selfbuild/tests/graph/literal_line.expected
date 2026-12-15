@@ -1,0 +1,17 @@
+sub: main () (
+    Self:
+        :=: x (x + 1)
+        int: x 5
+    end: Self
+    int: first 0
+    int: second 0
+)
+    call: Self
+    :=: first (Self \ x)
+    call: Self
+    :=: second (Self \ x)
+end: main
+main:
+int: first ((main \ data) \ first)
+int: second ((main \ data) \ second)
+int: self_x (((main \ data) \ Self) \ x)

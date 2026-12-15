@@ -1,0 +1,3 @@
+int:
+    measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+    atLeast16 := measured >= 16

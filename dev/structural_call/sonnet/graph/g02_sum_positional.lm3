@@ -1,0 +1,14 @@
+# Same, positional actuals.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    end: sum
+end: SumContext
+Main:
+    Observed\seen := SumContext\sum(2 3)

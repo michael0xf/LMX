@@ -1,0 +1,14 @@
+# Witness expr_c01: seen := ! 0 * 5
+# унарный ! сильнее умножения: (! 0) * 5 = 5
+# Перевод (правило 48): локал seen в данных main, запись наблюдением; выражение сохранено как написано.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    int: seen 0
+    main:
+        seen := ! 0 * 5
+        Observed\seen := seen
+    end: main
+)
+main_case\main()

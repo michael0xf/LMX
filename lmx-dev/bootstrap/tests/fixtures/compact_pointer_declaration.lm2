@@ -1,0 +1,7 @@
+probe:
+    Seen:
+        value :int 0
+    run:
+        x :int 5
+        p :@int @(x)
+        Seen\value := p@

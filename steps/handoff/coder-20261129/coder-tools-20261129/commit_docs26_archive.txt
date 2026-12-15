@@ -1,0 +1,5 @@
+[coder] Archive the author's C99 packets of 2026-11-25 (2) and (3) as received
+
+Packet 2: the catalogue of the LMX kernel and of the compact C99 libraries (docs/core_catalog, 484 files) with 1032 files of third_party/lmx_c99_compact. Packet 3: the C99 archive of 155 components -- the bundle (7399 files), docs/c99_archive (9 files), a root README.ru.md and a root CMakeLists.txt. Both are kept byte for byte as the author issued them, under two exact -text attributes; 47 files that the root build/ ignore rule hides were added by list. Every staged blob was compared with a path and SHA-256 snapshot taken before the staging: 8926 of 8926 are equal. This commit applies nothing to the working documents.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

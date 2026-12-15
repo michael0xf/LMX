@@ -1,0 +1,20 @@
+# A group of one around an application other than merge is not opened; it is read as today until step 21.7: a
+# grouped expression evaluated at its reception (fable 2026-11-21): sink((length(Made))) gives 2.
+@: Observed (
+    int: seen 0
+)
+@: sink_case (
+    int: value
+    return: int
+    sink:
+        return: value
+    end: sink
+)
+@: main_case (
+    Made(int: a 1; int: b 2)
+    main:
+        Observed\seen := sink_case\sink((length(Made)))
+    end: main
+)
+main_case\main()
+

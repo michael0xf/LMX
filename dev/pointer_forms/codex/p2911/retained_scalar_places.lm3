@@ -1,0 +1,57 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    size_t: child_value 0U
+    size_t: outer_value 0U
+Values:
+    int: seed 5
+    size_t: large 3000000000U
+Defaults:
+    return: int
+    make:
+        Observed\calls := Observed\calls + 1
+        return: Values\seed
+    end: make
+Shared:
+    int: value Defaults\make()
+    inspect:
+        Observed\seen := Observed\seen * 10 + value
+    end: inspect
+    via_address:
+        @int: saved @value
+        Observed\seen := \saved
+        Shared\inspect(9)
+        Observed\seen := Observed\seen * 10 + (\saved)
+    end: via_address
+    skip_default:
+        Shared\inspect(8)
+        Observed\seen := Observed\seen * 10 + value
+    end: skip_default
+    reuse_default:
+        Shared\inspect()
+        Shared\inspect()
+        Observed\seen := Observed\seen * 10 + value
+    end: reuse_default
+Wide:
+    size_t: amount 0U
+    inspect:
+        Observed\child_value := amount
+    end: inspect
+    outside:
+        Wide\inspect(Values\large)
+        Observed\outer_value := amount
+    end: outside
+Case:
+    address:
+        Shared\via_address(7)
+    deferred:
+        Shared\reuse_default()
+    supplied:
+        Shared\skip_default()
+    separate:
+        Shared\inspect(8)
+        Shared\inspect()
+    wide_control:
+        Wide\inspect(Values\large)
+    wide:
+        Wide\outside()

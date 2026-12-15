@@ -1,0 +1,2 @@
+observed :uint8_t random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
+matches :int (observed = expected)

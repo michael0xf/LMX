@@ -1,0 +1,493 @@
+include: "<stddef.h>"
+
+# The gate of Binding on the draft itself (design/stage-3-translator/P3-BINDING.md): the modules which the check names in
+# LMX_KERNEL_TEST_MODULES are built as graphs in one arena, as the translator will have them. The methods are the call tree: the method
+# run of each Structure at the root of a module is an entry, and a Structure that a bound method calls, or whose address it writes, is
+# the next (the work of the walk of Binding), each read once as CODE with the Structure it stands in as its DATA. What no call reaches
+# is a group, or is not compiled. Every word the draft writes as a reference must be bound; the refusals are printed, with the module
+# and the name of the method, and the check fails while one stands. The number of the methods bound is printed. The gate of Expression
+# (tests/expression_draft.lm2) is this one with the lists of each method grouped into expressions after the words are bound. With grouped
+# 2 (lmx-dev/redesign/sonnet/expression/compare/expression_dump.lm2, a source outside the manifest of the draft, named when the draft is
+# translated and run by its method run) the groupings of the first target are written as lines for the comparison with the expression
+# parser of the seed (compare_seed.py in the same directory).
+BindingDraftCheck:
+    return: int
+    run:
+        return: BindingDraftCheck\grouped_to_int\check(0)
+    ---
+    grouped_to_int:
+        int: grouped
+        return: int
+        # the check, where grouped says that the lists of each method are grouped as well as bound
+        check:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            @char: modules Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+            if: root = 0 || modules = 0
+                return: 1
+            size_t: files 1U
+            size_t: i 0U
+            while: modules[i] != 0
+                if: modules[i] = ';'
+                    files := files + 1U
+                i := i + 1U
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 2
+            @lmx: roots Graph\arena_parent_count\create(arena 0 files)
+            if: roots = 0
+                return: 2
+            size_t: at 0U
+            size_t: built 0U
+            size_t: problems 0U
+            while: modules[at] != 0
+                size_t: end at
+                while: modules[end] != 0 && modules[end] != ';'
+                    end := end + 1U
+                @char: path (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+                if: path = 0
+                    return: 2
+                Memory\destination_source_count\copy(path modules + at end - at)
+                problems := problems + BindingDraftCheck\arena_root_path_roots_number\module(arena root path roots built)
+                built := built + 1U
+                Memory\address\free(path)
+                at := end
+                if: modules[at] = ';'
+                    at := at + 1U
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: work = 0 || refusal = 0
+                return: 2
+            work\items := 0
+            work\count := 0U
+            work\room := 0U
+            size_t: at_module 0U
+            size_t: methods 0U
+            size_t: refused 0U
+            size_t: next 0U
+            @lmx: win Names\arena_bytes_count\intern(arena "win" 3U)
+            @lmx: linux Names\arena_bytes_count\intern(arena "linux" 5U)
+            if: win = 0 || linux = 0
+                return: 2
+            # the call tree of the draft is read for each target: the os receivers take their branches
+            size_t: round 0U
+            size_t: rounds 2U
+            if: grouped = 2
+                rounds := 1U
+            while: round < rounds
+                @lmx: target win
+                if: round = 1U
+                    target := linux
+                size_t: before methods
+                next := 0U
+                work\count := 0U
+                at_module := 0U
+                while: at_module < built
+                    @@: fields (cast: (@@) roots\storage)
+                    if: BindingDraftCheck\arena_root_work\entries(arena (cast: (@lmx) fields[at_module]) work) != 0
+                        return: 2
+                    at_module := at_module + 1U
+                while: next < work\count
+                    @@: items work\items
+                    @lmx: method (cast: (@lmx) items[next])
+                    next := next + 1U
+                    int: outcome BindingDraftCheck\arena_roots_target_method_modules_work_refusal_grouped\read(arena roots target method modules work refusal grouped)
+                    if: outcome < 0
+                        return: 2
+                    if: outcome = 0
+                        methods := methods + 1U
+                    refused := refused + (cast: (size_t) outcome)
+                if: grouped = 0
+                    Platform\text_code\line("methods bound:" (cast: (int) (methods - before)))
+                else:
+                    Platform\text_code\line("methods grouped:" (cast: (int) (methods - before)))
+                    Platform\text_code\line("actuals matched with an input:" (cast: (int) work\matched))
+                    Platform\text_code\line("nodes:" (cast: (int) work\nodes))
+                    Platform\text_code\line("nodes of a known TYPE:" (cast: (int) work\known))
+                    work\matched := 0U
+                    work\nodes := 0U
+                    work\known := 0U
+                round := round + 1U
+            Memory\address\free(work\items)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            Arena\arena\release(arena)
+            if: problems + refused != 0U
+                Platform\text_code\line("problems:" (cast: (int) (problems + refused)))
+                return: 3
+            if: built < 8U
+                return: 4
+            if: grouped = 0
+                Platform\text_code\line("kernel binding_draft: PASS, modules" (cast: (int) built))
+            else:
+                Platform\text_code\line("kernel expression_draft: PASS, modules" (cast: (int) built))
+            return: 0
+    ---
+    modules_at:
+        @char: modules
+        size_t: number
+        return: @char
+        # the path of the module at number in the list, a copy; 0 where memory is short
+        path:
+            size_t: at 0U
+            size_t: seen 0U
+            while: seen < number
+                while: modules[at] != 0 && modules[at] != ';'
+                    at := at + 1U
+                at := at + 1U
+                seen := seen + 1U
+            size_t: end at
+            while: modules[end] != 0 && modules[end] != ';'
+                end := end + 1U
+            @char: copy (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+            if: copy != 0
+                Memory\destination_source_count\copy(copy modules + at end - at)
+            return: copy
+    ---
+    arena_root_path_roots_number:
+        @KernelArena: arena
+        @char: root
+        @char: path
+        @lmx: roots
+        size_t: number
+        return: size_t
+        # a module read and built as a graph in the arena, its root held at number among the roots; 1 where it is not
+        module:
+            size_t: count 0U
+            @char: source TestFile\root_path_out_count\read(root path @count)
+            if: source = 0
+                Platform\text\line("unreadable:")
+                Platform\text\line(path)
+                return: 1U
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            Memory\address\free(source)
+            @lmx: graph 0
+            if: document != 0 && document\code = 0
+                graph := document\root
+            Parser\document\close(document)
+            if: graph = 0 || Builder\arena_root\graph(arena graph) != 0
+                Platform\text\line("not built:")
+                Platform\text\line(path)
+                return: 1U
+            @@: held (cast: (@@) roots\storage)
+            held[number] := graph
+            return: 0U
+    ---
+    arena_root_work:
+        @KernelArena: arena
+        @lmx: root
+        @BindingWork: work
+        return: int
+        # the method run of each Structure at the root of a module is an entry of the call tree: 0, or -1 where memory is short
+        entries:
+            @lmx: name Names\arena_bytes_count\intern(arena "run" 3U)
+            if: name = 0
+                return: -1
+            @@: slots (cast: (@@) root\storage)
+            size_t: i 0U
+            while: i < length(root)
+                if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena)
+                    @@: found Names\arena_structure_name_index\field(arena (cast: (@lmx) slots[i]) name 0U)
+                    if: found != 0 && Records\value\type_of((cast: (@byte) \found)) = Types\arena_to_ref_lmx\structure(arena)
+                        if: Binding\work_method\add(work (cast: (@lmx) \found)) < 0
+                            return: -1
+                i := i + 1U
+            return: 0
+    ---
+    arena_roots_target_method_modules_work_refusal_grouped:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: target
+        @lmx: method
+        @char: modules
+        @BindingWork: work
+        @BindingRefusal: refusal
+        int: grouped
+        return: int
+        # one method of the call tree read as CODE with the Structure it stands in as its DATA, and bound among the roots, for the
+        # target, and grouped where grouped says so: 0 where it is bound, its callees added to work, 1 where it is refused, printed,
+        # -1 where memory is short
+        read:
+            @lmx: data method\parent
+            if: data = 0
+                return: 0
+            refusal\rule := 0
+            @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots target)
+            if: context = 0
+                return: -1
+            int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context data method refusal work)
+            # the lists a method read are grouped into expressions, where the gate asks for it
+            if: outcome = 0 && grouped != 0
+                @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
+                if: grouping = 0
+                    outcome := -1
+                else:
+                    outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                    if: outcome = 0
+                        outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                    if: outcome = 0
+                        outcome := Typing\walk_to_int\analyse(grouping)
+                    if: outcome = 0 && work != 0
+                        work\matched := work\matched + Expression\walk_to_size_t\matched(grouping)
+                        work\nodes := work\nodes + Expression\walk_to_size_t\nodes(grouping)
+                        work\known := work\known + Expression\walk_to_size_t\known(grouping)
+                    if: outcome = 0 && grouped = 2
+                        outcome := BindingDraftCheck\arena_grouping_modules_roots_method\dump(arena grouping modules roots method)
+                    Expression\walk_to_int\release(grouping)
+            # a square of a head is no field of a list: the refusal is told at the Frame of the head
+            if: outcome = 1
+                refusal\slot := Binding\walk_slot_to_ref_slot\anchored(context refusal\slot)
+            Binding\walk_to_int\release(context)
+            if: outcome < 0
+                return: -1
+            if: outcome = 0
+                return: 0
+            # the module the method stands in is the root above it; its name is that of its field
+            @lmx: top method
+            while: top\parent != 0
+                top := top\parent
+            @@: held (cast: (@@) roots\storage)
+            size_t: number 0U
+            while: number < length(roots) && (cast: (@lmx) held[number]) != top
+                number := number + 1U
+            @char: path BindingDraftCheck\modules_at\path(modules number)
+            size_t: position Binding\arena_list_child_to_size_t\position(arena data method)
+            @lmx: head 0
+            if: position < length(data)
+                head := Names\arena_slot\lookup(arena (cast: (@@) data\storage) + position)
+            # the Structure the refused word stands in, found by the numbers of its path from the Structure the method stands in
+            refusal\count := 0U
+            refusal\path := 0
+            BindingCheck\arena_group_refusal\locate(arena data refusal)
+            @lmx: where data
+            size_t: step 0U
+            while: where != 0 && step + 1U < refusal\count
+                @@: cells (cast: (@@) where\storage)
+                where := (cast: (@lmx) cells[refusal\path[step]])
+                step := step + 1U
+            if: refusal\count = 0U
+                where := 0
+            BindingDraftCheck\arena_head_path_refusal\say(arena head path refusal where)
+            Memory\address\free(refusal\path)
+            Memory\address\free(path)
+            return: 1
+    ---
+    arena_head_path_refusal:
+        @KernelArena: arena
+        @lmx: head
+        @char: path
+        @BindingRefusal: refusal
+        @lmx: where
+        # a reading that was refused: its module, the head of its Frame (none for the module itself), the rule, the word it stands
+        # at, the fields round it, and the text of the Structure it stands in
+        say:
+            Platform\text\line(path)
+            if: head != 0
+                @char: name (cast: (@char) Memory\count_size\allocate(length(head) + 1U 1U))
+                if: name != 0
+                    Memory\destination_source_count\copy(name head\storage length(head))
+                    Platform\text\line(name)
+                    Memory\address\free(name)
+            if: refusal\rule = 0
+                Platform\text\line("no rule")
+                return
+            Platform\text\line(refusal\rule)
+            @lmx: word Names\arena_slot\lookup(arena refusal\slot)
+            if: word != 0
+                @char: spelled (cast: (@char) Memory\count_size\allocate(length(word) + 1U 1U))
+                if: spelled != 0
+                    Memory\destination_source_count\copy(spelled word\storage length(word))
+                    Platform\text\line(spelled)
+                    Memory\address\free(spelled)
+            # the fields round the one refused, three before it and three after it, the refused one marked
+            if: where != 0 && refusal\slot != 0
+                size_t: at Binding\arena_list_slot_to_size_t\index(arena where refusal\slot)
+                @@: held (cast: (@@) where\storage)
+                size_t: from at
+                if: from > 3U
+                    from := from - 3U
+                else:
+                    from := 0U
+                @char: near (cast: (@char) Memory\count_size\allocate(65536U 1U))
+                while: near != 0 && from < at + 4U && from < length(where)
+                    size_t: begin 0U
+                    if: from = at
+                        near[0] := '>'
+                        near[1] := '>'
+                        near[2] := ' '
+                        begin := 3U
+                    size_t: made ExpressionCheck\arena_slot_written_used\operand(arena held + from near begin)
+                    near[made] := 0
+                    Platform\text\line(near)
+                    from := from + 1U
+                Memory\address\free(near)
+            if: where != 0
+                @lmx: text Printer\arena_structure\text(arena where)
+                if: text != 0
+                    size_t: shown length(text)
+                    if: shown > 300U
+                        shown := 300U
+                    @char: copy (cast: (@char) Memory\count_size\allocate(shown + 1U 1U))
+                    if: copy != 0
+                        Memory\destination_source_count\copy(copy text\storage shown)
+                        Platform\text\line(copy)
+                        Memory\address\free(copy)
+    ---
+    written_used_value:
+        @char: written
+        size_t: used
+        size_t: value
+        return: size_t
+        # a space and the digits of a number after used: the end of what is written
+        spaced:
+            written[used] := ' '
+            return: BindingCheck\written_at_value\number(written used + 1U value)
+    ---
+    arena_grouping_list_root_written_used_stack:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        @lmx: list
+        size_t: root
+        @char: written
+        size_t: used
+        @size_t: stack
+        return: size_t
+        # the tree of an expression as the comparison reads it, from its root, with a stack of what is left to write: each node as (form
+        # field), form being o operand, i infix, p prefix, s suffix, u subscript, c conditional, : separator or h head, with an m after it
+        # where a free square names the operation and a d where a depth modifier is taken, field the number of the field of the list that
+        # the node comes from, then the nodes it holds
+        encoded:
+            @char: letters "?oipsuc:h"
+            size_t: top 1U
+            stack[0] := root
+            while: top != 0U
+                top := top - 1U
+                size_t: item stack[top]
+                if: item >= 1048576U
+                    written[used] := (cast: (char) (item - 1048576U))
+                    used := used + 1U
+                    continue
+                int: form Expression\walk_node_to_int\form(grouping item)
+                written[used] := '('
+                written[used + 1U] := letters[(cast: (size_t) form)]
+                used := used + 2U
+                if: Expression\walk_node_to_ref\matrix(grouping item) != 0
+                    written[used] := 'm'
+                    used := used + 1U
+                if: Expression\walk_node_to_ref\depth(grouping item) != 0
+                    written[used] := 'd'
+                    used := used + 1U
+                used := BindingDraftCheck\written_used_value\spaced(written used Binding\arena_list_slot_to_size_t\index(arena list Expression\walk_node_to_ref\slot(grouping item)))
+                stack[top] := 1048576U + (cast: (size_t) ')')
+                top := top + 1U
+                if: form = Expression\forms\conditional
+                    stack[top] := Expression\walk_node_to_size_t\second(grouping item)
+                    stack[top + 1U] := 1048576U + (cast: (size_t) ' ')
+                    top := top + 2U
+                if: form = Expression\forms\infix || form = Expression\forms\conditional
+                    stack[top] := Expression\walk_node_to_size_t\right(grouping item)
+                    stack[top + 1U] := 1048576U + (cast: (size_t) ' ')
+                    top := top + 2U
+                if: form = Expression\forms\infix || form = Expression\forms\prefix || form = Expression\forms\suffix || form = Expression\forms\subscript || form = Expression\forms\conditional
+                    stack[top] := Expression\walk_node_to_size_t\left(grouping item)
+                    stack[top + 1U] := 1048576U + (cast: (size_t) ' ')
+                    top := top + 2U
+            return: used
+    ---
+    arena_grouping_modules_roots_method:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        @char: modules
+        @lmx: roots
+        @lmx: method
+        return: int
+        # the lists of a method grouped, written as lines for the comparison with the seed's expression parser: `M` the module, the
+        # Structure and the name of the method; for each list `L`, its number, how it was opened, its square, class, operation, role
+        # (DATA is members) and whether it stands in the CODE; `F` for each of its fields, its number, kind (Printer field), class (Operand
+        # class, or Binding fields), the number plus one of the list it opens, and the text of one that opens none or the name of one that
+        # opens a list (the word a square is glued to); `R` for each root of its expressions, as the tree that the walk above writes.
+        # 0, or -1 where memory is short
+        dump:
+            @BindingWalk: binding grouping\binding
+            @char: line (cast: (@char) Memory\count_size\allocate(70000U 1U))
+            @char: tree (cast: (@char) Memory\count_size\allocate(32U * grouping\node_count + 64U 1U))
+            @size_t: stack (cast: (@size_t) Memory\count_size\allocate(12U * grouping\node_count + 32U sizeof(size_t)))
+            if: line = 0 || tree = 0 || stack = 0
+                Memory\address\free(line)
+                Memory\address\free(tree)
+                Memory\address\free(stack)
+                return: -1
+            # the module the method stands in, the Structure above it and its own name
+            @lmx: top method
+            while: top\parent != 0
+                top := top\parent
+            @@: held (cast: (@@) roots\storage)
+            size_t: number 0U
+            while: number < length(roots) && (cast: (@lmx) held[number]) != top
+                number := number + 1U
+            @char: path BindingDraftCheck\modules_at\path(modules number)
+            line[0] := 'M'
+            line[1] := ' '
+            size_t: used 2U
+            if: path != 0
+                used := ExpressionCheck\written_used_text\add(line used path)
+            Memory\address\free(path)
+            @lmx: data method\parent
+            @lmx: above data\parent
+            if: above != 0
+                size_t: at_data Binding\arena_list_child_to_size_t\position(arena above data)
+                if: at_data < length(above)
+                    line[used] := ' '
+                    used := BindingCheck\written_at_lmx\copy(line used + 1U Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at_data))
+            size_t: at_method Binding\arena_list_child_to_size_t\position(arena data method)
+            if: at_method < length(data)
+                line[used] := ' '
+                used := BindingCheck\written_at_lmx\copy(line used + 1U Names\arena_slot\lookup(arena (cast: (@@) data\storage) + at_method))
+            line[used] := 0
+            Platform\text\line(line)
+            size_t: index 0U
+            while: index < binding\list_count
+                @BindingList: row binding\lists + index
+                line[0] := 'L'
+                used := BindingDraftCheck\written_used_value\spaced(line 1U index)
+                used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) row\opening))
+                used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) row\squared))
+                used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) row\class))
+                used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) row\operation))
+                used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) row\members))
+                used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) row\coded))
+                line[used] := 0
+                Platform\text\line(line)
+                size_t: at 0U
+                while: at < row\count
+                    @BindingField: field binding\fields + (row\first + at)
+                    line[0] := 'F'
+                    used := BindingDraftCheck\written_used_value\spaced(line 1U at)
+                    used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) Printer\arena_place\field(arena field\slot)))
+                    used := BindingDraftCheck\written_used_value\spaced(line used (cast: (size_t) field\class))
+                    used := BindingDraftCheck\written_used_value\spaced(line used field\opens)
+                    if: field\opens = 0U && field\class != Binding\fields\skipped
+                        line[used] := ' '
+                        used := ExpressionCheck\arena_slot_written_used\operand(arena field\slot line used + 1U)
+                    # a field that opens a list has the name it is written with: the word a square is glued to, the head of a Frame
+                    if: field\opens != 0U
+                        @lmx: shown Names\arena_slot\lookup(arena field\slot)
+                        if: shown != 0 && Printer\arena_name\composite(arena shown) = 0
+                            line[used] := ' '
+                            used := BindingCheck\written_at_lmx\copy(line used + 1U shown)
+                    line[used] := 0
+                    Platform\text\line(line)
+                    at := at + 1U
+                size_t: counted Expression\walk_index_to_size_t\roots(grouping index)
+                size_t: k 0U
+                while: k < counted
+                    tree[0] := 'R'
+                    tree[1] := ' '
+                    size_t: written_to BindingDraftCheck\arena_grouping_list_root_written_used_stack\encoded(arena grouping row\list Expression\walk_index_number_to_size_t\root(grouping index k) tree 2U stack)
+                    tree[written_to] := 0
+                    Platform\text\line(tree)
+                    k := k + 1U
+                index := index + 1U
+            Memory\address\free(line)
+            Memory\address\free(tree)
+            Memory\address\free(stack)
+            return: 0

@@ -1,0 +1,8 @@
+probe:
+    Holder:
+        int: x 7
+        []int: a [1 x]
+    Seen:
+        int: total 0
+    run:
+        Seen\total := Holder\a[1]

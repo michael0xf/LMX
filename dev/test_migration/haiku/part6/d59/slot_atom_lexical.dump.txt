@@ -1,0 +1,37 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g8/slot_atom_lexical.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: seen 0
+end: Observed
+main_case:
+    A:
+        int: value 1
+    end: A
+    B:
+        int: value 7
+    end: B
+    Slots:
+        B:
+            int: value 7
+        end: B
+    end: Slots
+    int: seen 7
+    main:
+        patch_case:
+            int: A
+            return: int
+            patch:
+                :=: (Slots [] 0) B
+                return: ((Slots [] 0) \ value)
+            end: patch
+        end: patch_case
+        :=: (data \ seen) patch_case\patch(9)
+    end: main
+end: main_case
+main_case\main()
+int: seen ((main \ data) \ seen)
+observe_case:
+    observe: (:= (Observed \ seen) seen)
+end: observe_case
+observe_case\observe()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2137

@@ -1,0 +1,2 @@
+observed :document\css\libcss\css_error document\css\libcss\css_select_font_faces_results_destroy(results)
+matched :int (observed = expectedStatus)

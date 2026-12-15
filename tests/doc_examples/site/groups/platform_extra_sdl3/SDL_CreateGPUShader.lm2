@@ -1,0 +1,2 @@
+address :@image\gpu\sdl\SDL_GPUShader image\gpu\sdl\CreateGPUShader(device createinfo)
+hasAddress :int (address != 0)

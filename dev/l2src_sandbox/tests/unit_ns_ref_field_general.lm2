@@ -1,0 +1,40 @@
+# FABLE-SONNET-SEND-REF-20260925-172 commit 1: the general reference field in
+# a named Structure body, `@: T name` -- the same pointee vocabulary a formal
+# or local pointer accepts (a core word or another named Structure), not a
+# Message-only kind. Holder declares one of each: @: int p (a core word) and
+# @: Model q (another named Structure), proving both spellings are ADMITTED.
+# p round-trips a live address at runtime (non-null after assignment,
+# pointer-identical to the address taken).
+# D-53: q round-trips too.  mo is an explicit copy of Model; its value is the
+# Structure reference: Holder\q takes it, is non-null and identical to `mo`.  The
+# address `@mo` of the cell holding that reference is a deeper level and is not
+# this witness.  (A field read THROUGH Holder\q, `Holder\q\value`, is D-76.)  Success is 7.
+Model:
+    size_t: value 1U
+end: Model
+
+Holder:
+    @: int p
+    @: Model q
+end: Holder
+
+fn: check () int
+    mo: merge: Model
+    int: n
+    @: int pn
+    n: 5
+    pn: @n
+    Holder\p: pn
+    if: Holder\p = 0
+        return: 1
+    if: Holder\p != pn
+        return: 3
+    Holder\q: mo
+    if: Holder\q = 0
+        return: 4
+    if: Holder\q != mo
+        return: 6
+return: 7
+
+sendMessage: exit(exit_code: check(); stdout: ""; stderr: "")
+return

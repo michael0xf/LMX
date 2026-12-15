@@ -1,0 +1,2 @@
+measured :uint audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
+atLeast16 :int (measured >= 16)

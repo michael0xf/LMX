@@ -1,0 +1,10 @@
+# double dense initializer; numeric literals initialize double elements directly (LMX_semantics 424, C99 double). Expected: first = 1.5,
+# second = 2.25. Entry Trial\read.
+[]double: values [1.5 2.25]
+Observed:
+    double: first 0.0
+    double: second 0.0
+Trial:
+    read:
+        Observed\first := values[0]
+        Observed\second := values[1]

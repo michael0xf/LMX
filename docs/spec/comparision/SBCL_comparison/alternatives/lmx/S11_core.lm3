@@ -1,0 +1,10 @@
+Example:
+    opening :int
+    []int: charges credits
+    return: @
+    run:
+        throws: copy(@(sum\throws))
+        int:
+            charged := sum(charges)@
+            credited := sum(credits)@
+        return: (charged; credited; opening + charged - credited)

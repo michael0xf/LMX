@@ -1,0 +1,772 @@
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>" "<time.h>"
+
+# Port of docs/com.mtk.map/validation/static_check.py on L2, existing operations only.
+# Every refusal exits 1, as an uncaught Python exception or SystemExit(1) does.
+# Messages keep the wording of the Python script. Lists keep the order of the script; where the script
+# iterates a Python set, this port keeps first-occurrence order.
+
+# ---- growable vectors of strings ----
+fn: vpush_char (char@@@: items; size_t@: count; size_t@: cap; char@: value) int
+    if: count[0] = cap[0]
+        size_t: nc 2U * cap[0] + 16U
+        char@@: grown (cast: (char@@) c.realloc(items[0], nc * sizeof(char@)))
+        if: grown = 0
+            return: 1
+        ---
+        items[0] := grown
+        cap[0] := nc
+    ---
+    char@@: arr items[0]
+    arr[count[0]] := value
+    count[0] := count[0] + 1U
+    return: 0
+end: vpush_char
+
+# ---- byte classes (ASCII; the sources contain one non-ASCII byte sequence, inside a comment) ----
+fn: byte_at (char@: s; size_t: i) unsigned
+    unsigned: b 0U
+    b := (cast: (unsigned) s[i]) & 255U
+    return: b
+end: byte_at
+
+fn: py_space (unsigned: b) int
+    if: b = 32U || (b > 8U && b < 14U) || (b > 27U && b < 33U)
+        return: 1
+    ---
+    return: 0
+end: py_space
+
+fn: re_space (unsigned: b) int
+    if: b = 32U || (b > 8U && b < 14U)
+        return: 1
+    ---
+    return: 0
+end: re_space
+
+fn: re_word (unsigned: b) int
+    if: (b > 47U && b < 58U) || (b > 64U && b < 91U) || (b > 96U && b < 123U) || b = 95U
+        return: 1
+    ---
+    return: 0
+end: re_word
+
+fn: re_alpha (unsigned: b) int
+    if: (b > 64U && b < 91U) || (b > 96U && b < 123U) || b = 95U
+        return: 1
+    ---
+    return: 0
+end: re_alpha
+
+fn: re_letter (unsigned: b) int
+    if: (b > 64U && b < 91U) || (b > 96U && b < 123U)
+        return: 1
+    ---
+    return: 0
+end: re_letter
+
+fn: lower_byte (unsigned: b) unsigned
+    if: b > 64U && b < 91U
+        return: b + 32U
+    ---
+    return: b
+end: lower_byte
+
+# Python str order for names: case-insensitive compare of the bytes (Windows path parts).
+fn: name_less (char@: a; char@: b) int
+    size_t: i 0U
+    while: 1 = 1
+        unsigned: x lower_byte(byte_at(a, i))
+        unsigned: y lower_byte(byte_at(b, i))
+        if: x = 0U && y = 0U
+            return: 0
+        ---
+        if: x = 0U
+            return: 1
+        ---
+        if: y = 0U
+            return: 0
+        ---
+        if: x < y
+            return: 1
+        ---
+        if: x > y
+            return: 0
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: name_less
+
+# Byte order for sorted sets of names (Python sorted on str).
+fn: name_order (char@: a; char@: b) int
+    return: c.strcmp(a, b)
+end: name_order
+
+fn: sort_names (char@@: items; size_t: n; int: fold) int
+    size_t: i 1U
+    while: i < n
+        char@: v items[i]
+        size_t: j i
+        while: j > 0U
+            int: r 0
+            if: fold != 0
+                if: name_less(v, items[j - 1U]) != 0
+                    r := -1
+                ---
+            else:
+                r := c.strcmp(v, items[j - 1U])
+            ---
+            if: r >= 0
+                break
+            ---
+            items[j] := items[j - 1U]
+            j := j - 1U
+        ---
+        items[j] := v
+        i := i + 1U
+    ---
+    return: 0
+end: sort_names
+
+fn: num_text (size_t: v) char@
+    char@: buf c.malloc(40U)
+    if: buf = 0
+        return: 0
+    ---
+    c.snprintf(buf, 40U, "%zu", v)
+    return: buf
+end: num_text
+
+# "name:number" + tail, as the Python f-string f"{name}:{number}{tail}"
+fn: msg_line (char@: name; size_t: number; char@: tail) char@
+    return: txt_cat(txt_cat(txt_cat(name, ":"), num_text(number)), tail)
+end: msg_line
+
+fn: msg_file (char@: name; char@: tail) char@
+    return: txt_cat(name, tail)
+end: msg_file
+
+fn: str_at (char@: text; size_t: n; size_t: pos; char@: lit) int
+    size_t: l c.strlen(lit)
+    if: pos + l > n
+        return: 0
+    ---
+    if: c.memcmp(text + pos, lit, l) != 0
+        return: 0
+    ---
+    return: 1
+end: str_at
+
+# Python repr of a list of one-byte delimiters: ['(', '[']
+fn: repr_chars (char@: chars; size_t: n) char@
+    char@: out c.malloc(3U * n + 4U)
+    if: out = 0
+        return: 0
+    ---
+    size_t: k 0U
+    size_t: p 0U
+    out[p] := 91
+    p := p + 1U
+    while: k < n
+        if: k > 0U
+            out[p] := 44
+            p := p + 1U
+            out[p] := 32
+            p := p + 1U
+        ---
+        out[p] := 39
+        p := p + 1U
+        out[p] := chars[k]
+        p := p + 1U
+        out[p] := 39
+        p := p + 1U
+        k := k + 1U
+    ---
+    out[p] := 93
+    p := p + 1U
+    out[p] := 0
+    return: out
+end: repr_chars
+
+# ---- reading one source as Python read_text() does: UTF-8, universal newlines; hash of the raw bytes ----
+fn: read_source (char@: path; char@@: text_out; size_t@: len_out; char@@: hash_out) int
+    size_t: raw_n 0U
+    char@: raw file_read(path, @ raw_n)
+    if: raw = 0
+        return: 1
+    ---
+    if: dj_utf8(raw, raw_n) != 0
+        c.free(raw)
+        return: 1
+    ---
+    char@: hex c.malloc(65U)
+    if: hex = 0
+        c.free(raw)
+        return: 1
+    ---
+    if: sha256_bytes(raw, raw_n, hex) != 0
+        c.free(raw)
+        return: 1
+    ---
+    char@: out c.malloc(raw_n + 1U)
+    if: out = 0
+        c.free(raw)
+        return: 1
+    ---
+    size_t: i 0U
+    size_t: m 0U
+    while: i < raw_n
+        if: raw[i] = 13
+            out[m] := 10
+            m := m + 1U
+            if: i + 1U < raw_n && raw[i + 1U] = 10
+                i := i + 1U
+            ---
+        else:
+            out[m] := raw[i]
+            m := m + 1U
+        ---
+        i := i + 1U
+    ---
+    out[m] := 0
+    text_out[0] := out
+    len_out[0] := m
+    hash_out[0] := hex
+    c.free(raw)
+    return: 0
+end: read_source
+
+# ---- limited lexical mask: comments and literals become spaces, newlines stay ----
+fn: mask_code (char@: text; size_t: n; char@@: code_out) int
+    char@: out c.malloc(n + 1U)
+    if: out = 0
+        return: 2
+    ---
+    int: quote 0
+    int: escape 0
+    int: comment 0
+    size_t: i 0U
+    while: i < n
+        char: ch text[i]
+        if: comment != 0
+            if: ch = 10
+                comment := 0
+                out[i] := 10
+            else:
+                out[i] := 32
+            ---
+        else:
+            if: quote != 0
+                if: ch = 10
+                    out[i] := 10
+                else:
+                    out[i] := 32
+                ---
+                if: escape != 0
+                    escape := 0
+                else:
+                    if: ch = 92
+                        escape := 1
+                    else:
+                        if: ch = (cast: (char) quote)
+                            quote := 0
+                        ---
+                    ---
+                ---
+            else:
+                if: ch = 35
+                    comment := 1
+                    out[i] := 32
+                else:
+                    if: ch = 34 || ch = 39 || ch = 96
+                        quote := (cast: (int) ch)
+                        out[i] := 32
+                    else:
+                        out[i] := ch
+                    ---
+                ---
+            ---
+        ---
+        i := i + 1U
+    ---
+    out[n] := 0
+    code_out[0] := out
+    if: quote != 0
+        return: 1
+    ---
+    return: 0
+end: mask_code
+
+# ---- Python str.lstrip/strip on a line [b, e): returns the first and last+1 non-space positions ----
+fn: strip_span (char@: text; size_t: b; size_t: e; size_t@: sb; size_t@: se) int
+    size_t: s b
+    while: s < e && py_space(byte_at(text, s)) != 0
+        s := s + 1U
+    ---
+    size_t: t e
+    while: t > s && py_space(byte_at(text, t - 1U)) != 0
+        t := t - 1U
+    ---
+    sb[0] := s
+    se[0] := t
+    return: 0
+end: strip_span
+
+# Python: terminal(s) = re.match(r"^(?:return|throw|break|continue)(?:\s|:|$)", s) on s = text[sb:se]
+fn: term_word (char@: text; size_t: sb; size_t: se; char@: lit) int
+    size_t: l c.strlen(lit)
+    if: sb + l > se
+        return: 0
+    ---
+    if: c.memcmp(text + sb, lit, l) != 0
+        return: 0
+    ---
+    if: sb + l = se
+        return: 1
+    ---
+    if: re_space(byte_at(text, sb + l)) != 0 || text[sb + l] = 58
+        return: 1
+    ---
+    return: 0
+end: term_word
+
+fn: terminal_span (char@: text; size_t: sb; size_t: se) int
+    if: term_word(text, sb, se, "return") != 0 || term_word(text, sb, se, "throw") != 0
+        return: 1
+    ---
+    if: term_word(text, sb, se, "break") != 0 || term_word(text, sb, se, "continue") != 0
+        return: 1
+    ---
+    return: 0
+end: terminal_span
+
+# Python next((s for s in lines[k:] if s.strip() and not s.lstrip().startswith("#")), "")
+fn: next_code_line (char@: text; size_t: n; size_t: from; size_t@: found) int
+    size_t: p from
+    while: p < n
+        size_t: e p
+        while: e < n && text[e] != 10
+            e := e + 1U
+        ---
+        size_t: sb 0U
+        size_t: se 0U
+        strip_span(text, p, e, @ sb, @ se)
+        if: sb < se && text[sb] != 35
+            found[0] := p
+            return: 1
+        ---
+        p := e + 1U
+    ---
+    return: 0
+end: next_code_line
+
+# ---- line checks of the first loop (tabs, blank lines, indentation, dedent) ----
+fn: lint_lines (char@: name; char@: text; size_t: n; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    size_t: pos 0U
+    size_t: number 0U
+    int: prev_ok 0
+    size_t: prev_indent 0U
+    size_t: prev_sb 0U
+    size_t: prev_se 0U
+    while: pos < n
+        size_t: e pos
+        while: e < n && text[e] != 10
+            e := e + 1U
+        ---
+        number := number + 1U
+        size_t: sb 0U
+        size_t: se 0U
+        strip_span(text, pos, e, @ sb, @ se)
+        if: sb = se
+            size_t: nxt 0U
+            if: e + 1U < n && next_code_line(text, n, e + 1U, @ nxt) != 0 && text[nxt] = 32
+                vpush_char(errs, nerr, cerr, msg_line(name, number, ": blank line closes a continuing nested block"))
+            ---
+            prev_ok := 0
+        else:
+            if: text[sb] != 35
+                size_t: indent sb - pos
+                if: indent % 4U != 0U
+                    vpush_char(errs, nerr, cerr, msg_line(name, number, ": non-four-space indentation"))
+                ---
+                if: prev_ok != 0 && prev_indent > indent + 4U
+                    int: ok 0
+                    if: str_at(text, n, sb, "---") != 0
+                        ok := 1
+                    ---
+                    if: str_at(text, n, sb, "end:") != 0
+                        ok := 1
+                    ---
+                    if: terminal_span(text, sb, se) != 0
+                        ok := 1
+                    ---
+                    if: terminal_span(text, prev_sb, prev_se) != 0
+                        ok := 1
+                    ---
+                    if: ok = 0
+                        vpush_char(errs, nerr, cerr, msg_line(name, number, ": multi-level dedent needs an explicit cutter"))
+                    ---
+                ---
+                prev_ok := 1
+                prev_indent := indent
+                prev_sb := sb
+                prev_se := se
+            ---
+        ---
+        pos := e + 1U
+    ---
+    return: 0
+end: lint_lines
+
+# ---- delimiter stack of the masked code ----
+fn: stack_check (char@: name; char@: code; size_t: n; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    char@: stack c.malloc(n + 1U)
+    if: stack = 0
+        return: 2
+    ---
+    size_t: top 0U
+    size_t: i 0U
+    while: i < n
+        unsigned: ch byte_at(code, i)
+        if: ch = 40U || ch = 91U || ch = 123U
+            stack[top] := (cast: (char) ch)
+            top := top + 1U
+        else:
+            if: ch = 41U || ch = 93U || ch = 125U
+                unsigned: want 0U
+                if: ch = 41U
+                    want := 40U
+                ---
+                if: ch = 93U
+                    want := 91U
+                ---
+                if: ch = 125U
+                    want := 123U
+                ---
+                int: good 0
+                if: top > 0U && byte_at(stack, top - 1U) = want
+                    good := 1
+                ---
+                if: good = 0
+                    char@: one c.malloc(2U)
+                    one[0] := (cast: (char) ch)
+                    one[1] := 0
+                    vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": unmatched delimiter "), one))
+                ---
+                if: top > 0U
+                    top := top - 1U
+                ---
+            ---
+        ---
+        i := i + 1U
+    ---
+    if: top > 0U
+        vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": unfinished delimiters "), repr_chars(stack, top)))
+    ---
+    c.free(stack)
+    return: 0
+end: stack_check
+
+# re.search(r"\bsynchronized\s*[:(]", code)
+fn: has_sync (char@: code; size_t: n) int
+    size_t: i 0U
+    while: i + 12U < n + 1U
+        if: (i = 0U || re_word(byte_at(code, i - 1U)) = 0) && c.memcmp(code + i, "synchronized", 12U) = 0
+            size_t: j i + 12U
+            while: j < n && re_space(byte_at(code, j)) != 0
+                j := j + 1U
+            ---
+            if: j < n && (code[j] = 58 || code[j] = 40)
+                return: 1
+            ---
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: has_sync
+
+# ---- definitions ----
+fn: def_find (char@@: names; size_t: n; char@: name) size_t
+    size_t: i 0U
+    while: i < n
+        if: c.strcmp(names[i], name) = 0
+            return: i
+        ---
+        i := i + 1U
+    ---
+    return: n
+end: def_find
+
+# re.match(r"^((?:Map|P0Mix)\w*)\s*:(?::|$)", line) on code[b:e]; returns the token length or 0
+fn: root_token_len (char@: code; size_t: b; size_t: e) size_t
+    size_t: t b
+    while: t < e && re_word(byte_at(code, t)) != 0
+        t := t + 1U
+    ---
+    size_t: len t - b
+    int: okp 0
+    if: len >= 3U && c.memcmp(code + b, "Map", 3U) = 0
+        okp := 1
+    ---
+    if: len >= 5U && c.memcmp(code + b, "P0Mix", 5U) = 0
+        okp := 1
+    ---
+    if: okp = 0
+        return: 0
+    ---
+    size_t: k t
+    while: k < e && re_space(byte_at(code, k)) != 0
+        k := k + 1U
+    ---
+    if: k < e && code[k] = 58
+        if: k + 1U = e || code[k + 1U] = 58
+            return: len
+        ---
+    ---
+    return: 0
+end: root_token_len
+
+# re.match(r"^    (?:[^\s:]+:\s+)?([A-Za-z_]\w*)(?::|\s|$)", line) on code[b:e]; the name span in cs, ce
+fn: child_span (char@: code; size_t: b; size_t: e; size_t@: cs; size_t@: ce) int
+    if: e < b + 4U
+        return: 0
+    ---
+    if: c.memcmp(code + b, "    ", 4U) != 0
+        return: 0
+    ---
+    size_t: start b + 4U
+    # first alternative: an optional group [^\s:]+ ':' \s+ before the identifier
+    size_t: j start
+    while: j < e && re_space(byte_at(code, j)) = 0 && code[j] != 58
+        j := j + 1U
+    ---
+    if: j > start && j < e && code[j] = 58
+        size_t: k j + 1U
+        size_t: m k
+        while: m < e && re_space(byte_at(code, m)) != 0
+            m := m + 1U
+        ---
+        if: m > k && m < e && re_alpha(byte_at(code, m)) != 0
+            size_t: t m + 1U
+            while: t < e && re_word(byte_at(code, t)) != 0
+                t := t + 1U
+            ---
+            if: t = e || re_space(byte_at(code, t)) != 0 || code[t] = 58
+                cs[0] := m
+                ce[0] := t
+                return: 1
+            ---
+        ---
+    ---
+    # second alternative: the identifier directly after the four spaces
+    if: start < e && re_alpha(byte_at(code, start)) != 0
+        size_t: u start + 1U
+        while: u < e && re_word(byte_at(code, u)) != 0
+            u := u + 1U
+        ---
+        if: u = e || re_space(byte_at(code, u)) != 0 || code[u] = 58
+            cs[0] := start
+            ce[0] := u
+            return: 1
+        ---
+    ---
+    return: 0
+end: child_span
+
+# Python: definitions[name] = (file, set()) with a replaced entry dropping earlier members
+fn: def_put (char@@@: dnames; size_t@: nd; size_t@: capd; char@@@: fields; size_t@: nfl; size_t@: capfl; char@: name) int
+    size_t: idx def_find(dnames[0], nd[0], name)
+    if: idx < nd[0]
+        size_t: prefix_len c.strlen(name)
+        size_t: k 0U
+        char@@: fa fields[0]
+        while: k < nfl[0]
+            if: c.strncmp(fa[k], name, prefix_len) = 0 && fa[k][prefix_len] = 92
+                fa[k] := ""
+            ---
+            k := k + 1U
+        ---
+        return: 0
+    ---
+    return: vpush_char(dnames, nd, capd, name)
+end: def_put
+
+# Lines of the masked code: roots, children, the MapNil constant.
+fn: defs_scan (char@: name; char@: code; size_t: n; char@@@: dnames; size_t@: nd; size_t@: capd; char@@@: fields; size_t@: nfl; size_t@: capfl; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    size_t: pos 0U
+    char@: cur 0
+    while: pos < n
+        size_t: e pos
+        while: e < n && code[e] != 10
+            e := e + 1U
+        ---
+        size_t: rl root_token_len(code, pos, e)
+        if: rl > 0U
+            char@: rname txt_ndup(code + pos, rl)
+            size_t: had def_find(dnames[0], nd[0], rname)
+            if: had < nd[0]
+                vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": duplicate root "), rname))
+            ---
+            def_put(dnames, nd, capd, fields, nfl, capfl, rname)
+            cur := rname
+        else:
+            if: e > pos && code[pos] != 32
+                cur := 0
+            else:
+                if: cur != 0
+                    size_t: cs 0U
+                    size_t: ce 0U
+                    if: child_span(code, pos, e, @ cs, @ ce) != 0
+                        char@: field txt_ndup(code + cs, ce - cs)
+                        vpush_char(fields, nfl, capfl, txt_cat(txt_cat(cur, "\\"), field))
+                    ---
+                ---
+            ---
+        ---
+        pos := e + 1U
+    ---
+    # re.search(r"^const:\s+@:\s+MapNil\b", code, re.M)
+    size_t: p 0U
+    int: nil_found 0
+    while: p < n && nil_found = 0
+        if: (p = 0U || code[p - 1U] = 10) && p + 6U < n + 1U && c.memcmp(code + p, "const:", 6U) = 0
+            size_t: q p + 6U
+            size_t: q1 q
+            while: q1 < n && re_space(byte_at(code, q1)) != 0
+                q1 := q1 + 1U
+            ---
+            if: q1 > q && q1 + 2U < n + 1U && c.memcmp(code + q1, "@:", 2U) = 0
+                size_t: q2 q1 + 2U
+                size_t: q3 q2
+                while: q3 < n && re_space(byte_at(code, q3)) != 0
+                    q3 := q3 + 1U
+                ---
+                if: q3 > q2 && q3 + 6U < n + 1U && c.memcmp(code + q3, "MapNil", 6U) = 0
+                    if: q3 + 6U = n || re_word(byte_at(code, q3 + 6U)) = 0
+                        nil_found := 1
+                    ---
+                ---
+            ---
+        ---
+        p := p + 1U
+    ---
+    if: nil_found != 0
+        if: def_find(dnames[0], nd[0], "MapNil") < nd[0]
+            vpush_char(errs, nerr, cerr, txt_cat(name, ": duplicate MapNil"))
+        ---
+        def_put(dnames, nd, capd, fields, nfl, capfl, "MapNil")
+    ---
+    return: 0
+end: defs_scan
+
+fn: fld_has (char@@: fields; size_t: nfl; char@: owner; char@: field) int
+    size_t: lo c.strlen(owner)
+    size_t: k 0U
+    while: k < nfl
+        if: c.strncmp(fields[k], owner, lo) = 0 && fields[k][lo] = 92 && c.strcmp(fields[k] + lo + 1U, field) = 0
+            return: 1
+        ---
+        k := k + 1U
+    ---
+    return: 0
+end: fld_has
+
+fn: owner_ok (char@: text; size_t: b; size_t: len) int
+    if: len >= 3U && c.memcmp(text + b, "Map", 3U) = 0
+        return: 1
+    ---
+    if: len >= 5U && c.memcmp(text + b, "P0Mix", 5U) = 0
+        return: 1
+    ---
+    return: 0
+end: owner_ok
+
+fn: add_unique (char@@@: items; size_t@: count; size_t@: cap; char@: value) int
+    size_t: k 0U
+    char@@: arr items[0]
+    while: k < count[0]
+        if: c.strcmp(arr[k], value) = 0
+            return: 0
+        ---
+        k := k + 1U
+    ---
+    return: vpush_char(items, count, cap, value)
+end: add_unique
+
+# Second loop of the Python script for one masked source: undefined project names, first path steps.
+fn: names_check (char@: name; char@: code; size_t: n; char@@@: dnames; size_t@: nd; char@@@: fields; size_t@: nfl; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    char@@: unk c.calloc(n + 1U, sizeof(char@))
+    size_t: nunk 0U
+    size_t: capunk n + 1U
+    size_t: i 0U
+    while: i < n
+        if: re_word(byte_at(code, i)) != 0 && (i = 0U || re_word(byte_at(code, i - 1U)) = 0)
+            size_t: t i
+            while: t < n && re_word(byte_at(code, t)) != 0
+                t := t + 1U
+            ---
+            if: owner_ok(code, i, t - i) != 0
+                char@: tok txt_ndup(code + i, t - i)
+                if: def_find(dnames[0], nd[0], tok) = nd[0] && c.strcmp(tok, "MapFailure") != 0 && c.strcmp(tok, "P0MixFailure") != 0 && c.strcmp(tok, "P0MixPortFailure") != 0
+                    add_unique(@ unk, @ nunk, @ capunk, tok)
+                ---
+            ---
+            i := t
+        else:
+            i := i + 1U
+        ---
+    ---
+    if: nunk > 0U
+        sort_names(unk, nunk, 0)
+        char@: body "["
+        size_t: k 0U
+        while: k < nunk
+            if: k > 0U
+                body := txt_cat(body, ", ")
+            ---
+            body := txt_cat(txt_cat(txt_cat(body, "'"), unk[k]), "'")
+            k := k + 1U
+        ---
+        body := txt_cat(body, "]")
+        vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": undefined project names "), body))
+    ---
+    # first path steps: owner\field with the owner a Map/P0Mix word run ending right before the backslash
+    char@@: seen c.calloc(n + 1U, sizeof(char@))
+    size_t: nseen 0U
+    size_t: capseen n + 1U
+    size_t: p 0U
+    while: p < n
+        if: code[p] = 92
+            size_t: s p
+            while: s > 0U && re_word(byte_at(code, s - 1U)) != 0
+                s := s - 1U
+            ---
+            size_t: f p + 1U
+            if: p > s && owner_ok(code, s, p - s) != 0 && f < n && re_alpha(byte_at(code, f)) != 0
+                size_t: ft f + 1U
+                while: ft < n && re_word(byte_at(code, ft)) != 0
+                    ft := ft + 1U
+                ---
+                char@: owner txt_ndup(code + s, p - s)
+                char@: field txt_ndup(code + f, ft - f)
+                if: def_find(dnames[0], nd[0], owner) < nd[0] && fld_has(fields[0], nfl[0], owner, field) = 0
+                    char@: pair txt_cat(txt_cat(owner, "\\"), field)
+                    size_t: dup 0U
+                    size_t: q 0U
+                    while: q < nseen
+                        if: c.strcmp(seen[q], pair) = 0
+                            dup := 1
+                        ---
+                        q := q + 1U
+                    ---
+                    if: dup = 0
+                        vpush_char(errs, nerr, cerr, txt_cat(txt_cat(name, ": unresolved first path step "), pair))
+                        vpush_char(@ seen, @ nseen, @ capseen, pair)
+                    ---
+                ---
+            ---
+        ---
+        p := p + 1U
+    ---
+    return: 0
+end: names_check

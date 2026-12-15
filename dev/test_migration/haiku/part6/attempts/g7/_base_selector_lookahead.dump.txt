@@ -1,0 +1,24 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/selfbuild/tests/graph/selector_lookahead.lm3 
+---
+    Observed:
+        int: fields 2
+        int: untouched 7
+    end: Observed
+---
+S:
+    int: a[ 7
+end: S
+Box:
+    int: seed 0
+    S\`a[`(9)
+end: Box
+int: fields (length Box)
+int: untouched (S \ `a[`)
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ fields) fields
+    :=: ((shared \ Observed) \ untouched) untouched
+end: main
+main:
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-1021

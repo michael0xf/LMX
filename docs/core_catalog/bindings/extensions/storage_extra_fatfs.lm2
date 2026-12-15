@@ -1,0 +1,63 @@
+include: "../fs.lm2"
+include: "<assert.h>" "<stdio.h>" "../../examples/more_data_fatfs_disk.h"
+
+FatfsNative:
+    FormatOptions:
+        lmxType :[]char "FormatOptions"
+        cType :[]char "MKFS_PARM"
+        cRole :[]char "any"
+        header :[]char "ff.h"
+        binding :[]char "native_alias"
+        component :[]char "storage_extra:fatfs"
+        target :[]char "LMX::fatfs"
+        source :[]char "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    ResetMemoryDiskCall:
+        return: void
+        run:
+            c.memset(@c.more_data_disk[0], 0, sizeof(c.more_data_disk))
+    ---
+    ResetMemoryDiskCallSignature :: ResetMemoryDiskCall
+    resetMemoryDisk :@ResetMemoryDiskCallSignature @(ResetMemoryDiskCall\run)
+    FA_CREATE_ALWAYSCall:
+        return: int
+        run:
+            return: c.FA_CREATE_ALWAYS
+    ---
+    FA_CREATE_ALWAYSCallSignature :: FA_CREATE_ALWAYSCall
+    FA_CREATE_ALWAYS :@FA_CREATE_ALWAYSCallSignature @(FA_CREATE_ALWAYSCall\run)
+    FA_READCall:
+        return: int
+        run:
+            return: c.FA_READ
+    ---
+    FA_READCallSignature :: FA_READCall
+    FA_READ :@FA_READCallSignature @(FA_READCall\run)
+    FA_WRITECall:
+        return: int
+        run:
+            return: c.FA_WRITE
+    ---
+    FA_WRITECallSignature :: FA_WRITECall
+    FA_WRITE :@FA_WRITECallSignature @(FA_WRITECall\run)
+    FM_FATCall:
+        return: int
+        run:
+            return: c.FM_FAT
+    ---
+    FM_FATCallSignature :: FM_FATCall
+    FM_FAT :@FM_FATCallSignature @(FM_FATCall\run)
+    FM_SFDCall:
+        return: int
+        run:
+            return: c.FM_SFD
+    ---
+    FM_SFDCallSignature :: FM_SFDCall
+    FM_SFD :@FM_SFDCallSignature @(FM_SFDCall\run)
+    FR_OKCall:
+        return: fs\fatfs\FRESULT
+        run:
+            return: c.FR_OK
+    ---
+    FR_OKCallSignature :: FR_OKCall
+    FR_OK :@FR_OKCallSignature @(FR_OKCall\run)

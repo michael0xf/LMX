@@ -1,0 +1,13 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g8/struct_index_range.lm3 l2_eternal_driver: exit 7, expected 0 | graph: run answered 7
+main_case:
+    S:
+        int: a 1
+        int: b 2
+    end: S
+    int: t 0
+    main: (:= t (typeof (S [] 2)))
+end: main_case
+main_case\main()
+int: t ((main \ data) \ t)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2142

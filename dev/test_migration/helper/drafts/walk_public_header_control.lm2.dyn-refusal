@@ -1,0 +1,30 @@
+# Control for walk_private_header: the same program with a PUBLIC header input. The dynamic x of relay is visible to Library\read():
+# 25 * 100 + 25. Native and forced must agree. Entry 7.
+@: Library (
+    int: x 10
+    return: int
+    read(
+        return: x
+    )
+)
+@: RelayArea (
+    int: x
+    return: int
+    relay(
+        return: x * 100 + Library\read()
+    )
+)
+@: ProbeD1cArea (
+    return: int
+    probe_d1c(
+        int: got RelayArea\relay(25)
+        if: got = 2510
+            return: 83
+        if: got != 2525
+            return: 84
+        return: 7
+    )
+)
+
+send: exit(exit_code: ProbeD1cArea\probe_d1c(); stdout: ""; stderr: "")
+return

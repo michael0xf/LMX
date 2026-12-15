@@ -1,0 +1,2 @@
+address :@float random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+hasAddress :int (address != 0)

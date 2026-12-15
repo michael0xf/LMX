@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+TranslationResultInvalidCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        @TranslationJob: job (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
+        @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+        @LowerUnit: unit LowerPlan\to_ref_unit\new(0 0)
+        int: result 0
+        if: arena = 0 || job = 0 || refusal = 0 || unit = 0
+            result := 1
+        if: result = 0
+            result := TranslationResultInvalidCheck\arena_job_refusal_unit_to_int\check(arena job refusal unit)
+        if: TranslationResultInvalidCheck\arena_job_refusal_unit_to_int\release(arena job refusal unit) != 0
+            return: 2
+        return: result
+    ---
+    arena_job_refusal_unit_to_int:
+        @KernelArena: arena
+        @TranslationJob: job
+        @BindingRefusal: refusal
+        @LowerUnit: unit
+        return: int
+        release:
+            int: result 0
+            if: refusal != 0
+                Memory\address\free(refusal)
+            if: unit != 0 && LowerPlan\unit_to_int\release(unit) != 0
+                result := 1
+            if: job != 0
+                Memory\address\free(job)
+            if: arena != 0 && Ownership\arena\release(arena) != 0
+                result := 1
+            return: result
+        ---
+        check:
+            job\unit := unit,
+            job\refusal := refusal
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(0 job 0U 0U 0) != 0
+                return: 10
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena 0 0U 0U 0) != 0
+                return: 11
+            job\failed := 0,
+            job\finished := 0
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0) != 0
+                return: 12
+            job\finished := 1
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 1) != 0
+                return: 13
+            job\unit := 0
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0) != 0
+                return: 14
+            job\unit := unit,
+            job\refusal := 0
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0) != 0
+                return: 15
+            return: 0

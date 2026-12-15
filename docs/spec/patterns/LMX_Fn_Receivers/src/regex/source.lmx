@@ -1,0 +1,201 @@
+# General finite typed sources for the single Pattern engine.
+
+RxSourceDomain:
+    literalUnits :@ 0
+    rangeUnit :@ 0
+    slice :@ 0
+
+RxPreparedSource:
+    view :@ 0
+    units :@ 0
+    profile :@ 0
+    domain :@RxSourceDomain 0
+
+ArrayView:
+    items :@ 0
+    prepare :@ @(RxArrayPrepare\make)
+RxArrayProfile:
+
+RxArrayView:
+    items :@
+    return: @
+    arrayView:
+        throws: copy(@(FxThrows\pattern))
+        FxSeqInfo\get(items)
+        view :@ (merge(@ArrayView, ()))
+        view\items := items
+        return: view
+
+RxSourceMake:
+    @: view units
+    domain :@RxSourceDomain
+    profile :@
+    return: @
+    make:
+        source :@ (merge(@RxPreparedSource, ()))
+        source\view := view
+        source\units := units
+        source\domain := domain
+        source\profile := profile
+        return: source
+
+RxArrayLiteralUnits:
+    @: value profile
+    return: @
+    make:
+        throws: copy(@(FxThrows\pattern))
+        FxSeqInfo\get(value)
+        return: value
+
+RxTextLiteralUnits:
+    value :@
+    profile :@RxPreparedText
+    return: @
+    make:
+        throws: copy(@(FxThrows\pattern))
+        text :[]char value@
+        prepared :@ RxTextBuild\make(text profile\profile)
+        return: prepared\units
+
+RxArrayDomain:
+    literalUnits :@ @(RxArrayLiteralUnits\make)
+    rangeUnit :@ @(RxArrayRangeUnit\get)
+    slice :@ @(RxArraySourceSlice\copyValue)
+RxTextDomain:
+    literalUnits :@ @(RxTextLiteralUnits\make)
+    rangeUnit :@ @(RxTextRangeUnit\get)
+    slice :@ @(RxTextSourceSlice\copyValue)
+RxArrayPrepare:
+    source :@ArrayView
+    return: @
+    make:
+        throws: copy(@(FxThrows\pattern))
+        FxSeqInfo\get(source\items)
+        return: RxSourceMake\make(
+            source,
+            source\items,
+            @RxArrayDomain,
+            @RxArrayProfile
+        )
+
+RxTextPrepareSource:
+    source :@TextView
+    return: @
+    make:
+        throws: copy(@(FxThrows\pattern))
+        text :@ RxPrepare\make(source)
+        return: RxSourceMake\make(source, text\units, @RxTextDomain, text)
+
+# Public views explicitly carry their preparing operation. No classification by
+# guessed field contents and no global source-domain registry is used.
+RxPrepareSource:
+    source :@
+    return: @
+    make:
+        throws: copy(@(FxThrows\pattern))
+        prepare :@ source\prepare
+        return: prepare(source := source)
+
+RxArrayRangeUnit:
+    @: value profile
+    return: @
+    get:
+        return: value
+
+RxTextRangeUnit:
+    value :@
+    profile :@RxPreparedText
+    return: @
+    get:
+        throws: copy(@(FxThrows\pattern))
+        units :@ RxTextLiteralUnits\make(value profile)
+        if: length(units) != 1
+            throw: PatternArgument()
+        return: FxSeqRead\read(units 0)
+
+RxArraySourceSlice:
+    source :@RxPreparedSource
+    int: begin end
+    return: @
+    copyValue:
+        throws: copy(@(FxThrows\pattern))
+        return: FxSeqSlice\slice(source\units begin end)
+
+RxTextSourceSlice:
+    source :@RxPreparedSource
+    int: begin end
+    return: @
+    copyValue:
+        throws: copy(@(FxThrows\pattern))
+        text :@RxPreparedText source\profile
+        if: begin < 0 || end < begin || end > length(text\units)
+            throw: PatternPosition()
+        return: FxSeqSlice\slice(text\source, text\byteOffsets[begin], text\byteOffsets[end])
+
+RxSourceSlice:
+    source :@RxPreparedSource
+    int: begin end
+    return: @
+    copyValue:
+        throws: copy(@(FxThrows\pattern))
+        slice :@ source\domain\slice
+        return: slice(source := source, begin := begin, end := end)
+
+RxSourceAppend:
+    @: target fragment
+    source :@RxPreparedSource
+    append:
+        throws: copy(@(FxThrows\pattern))
+        validate :@ source\domain\literalUnits
+        validate(value := fragment, profile := source\profile)
+        FxSeqAppend\append(target fragment)
+
+RxSourceAppendSpan:
+    target :@
+    source :@RxPreparedSource
+    int: begin end
+    append:
+        throws: copy(@(FxThrows\pattern))
+        FxSeqAppend\append(target, RxSourceSlice\copyValue(source begin end))
+
+# A public replacement is accepted in the chosen literal/callable role before
+# matching. These two adapters are ordinary actor-context entries.
+RxReplacementInput:
+    literal :@ 0
+    operation :@ 0
+
+RxReplacementLiteral:
+    value :@
+    return: @
+    accept:
+        throws: copy(@(FxThrows\pattern))
+        FxSeqInfo\get(value)
+        result :@ (merge(@RxReplacementInput, ()))
+        result\literal := value
+        return: result
+
+RxReplacementCallable:
+    operation :@
+    return: @
+    accept:
+        throws: copy(@(FxThrows\pattern))
+        shape :@ FxKernel\signature(operation)
+        if: shape\explicitArity != 1 || shape\hasResult = 0
+            throw: FxArity()
+        result :@ (merge(@RxReplacementInput, ()))
+        result\operation := operation
+        return: result
+
+RxReplacementValue:
+    replacement :@RxReplacementInput
+    matched :@Match
+    return: @
+    make:
+        throws: copy(@(FxThrows\pattern))
+        result :@ replacement\literal
+        if: replacement\operation != 0
+            result := FxApply\apply(replacement\operation, FxOne\make(matched))
+        source :@RxPreparedSource matched\prepared
+        validate :@ source\domain\literalUnits
+        validate(value := result, profile := source\profile)
+        return: result

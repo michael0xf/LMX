@@ -1,0 +1,13 @@
+# Z3 probe (helper, 5 Dec 2026): the [3]int control for the []char refusals.
+# Same shape as str3_char_len with int elements: length(arr) = 3, arr[0] = 7 if arrays work here.
+(
+    Observed:
+        int: n_arr 0
+        int: a0 0
+)
+arr: [3]int 7 8 9
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n_arr := length(arr)
+    shared\Observed\a0 := arr[0]
+main()

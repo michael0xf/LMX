@@ -1,0 +1,5 @@
+# f_priority_quoted_plus: `sys\priority("`+`")` -- the exact key of three bytes 60 2B 60 must NOT answer for the bare `+` (OPERATION_FORMS 2.1).
+Case:
+    int: seen 0
+    run:
+        data\seen := sys\priority("`+`")

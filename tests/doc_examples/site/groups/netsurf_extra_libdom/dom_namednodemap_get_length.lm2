@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_namednodemap_get_length(map length)
+matched :int (observed = expectedStatus)

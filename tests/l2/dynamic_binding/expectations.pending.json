@@ -1,0 +1,785 @@
+{
+  "revision": "2026-12-14",
+  "kind": "pending_semantic_expectations_not_runner_configuration",
+  "production_parser": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "production_runtime": "NOT_RUN",
+  "canonical_examples": 12,
+  "runtime_observations": 22,
+  "negative_runtime_observations": 3,
+  "parser_inputs": "tests/parser/current/dynamic_binding/pending.json",
+  "source_of_rules": "docs/spec/LMX_semantics.en.md#context-binding",
+  "execution_rule": "Load the twelve DATA fragments through ordinary R0 startup and call the listed methods after admission. The four L2 fixtures use their current structural sources and explicit calls. Prior receipts remain historical. Actual production execution is pending.",
+  "runtime_modes_required": [
+    "interpreter",
+    "native",
+    "native-to-interpreter",
+    "interpreter-to-native"
+  ],
+  "negative_rule": "Record the actual ordinary diagnostic and the reached operation; an implementation gap remains FAIL/UNSUPPORTED, never success merely because the process exited nonzero. No new diagnostic number or exception type is invented here.",
+  "reflection_signature_partial_checks": [
+    {
+      "source": "tests/parser/current/dynamic_binding/001_typed_own.lmx",
+      "callable": "TypedInput\\write",
+      "declared_input_names": [
+        "x"
+      ],
+      "computed_type_inputs": [],
+      "own_data_names": [
+        "x"
+      ],
+      "own_local_names": []
+    },
+    {
+      "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
+      "callable": "ComputedInput\\read",
+      "declared_input_names": [
+        "T",
+        "x"
+      ],
+      "computed_type_inputs": [
+        "x"
+      ],
+      "own_data_names": [
+        "T",
+        "x"
+      ],
+      "own_local_names": [],
+      "assertion": "Retain both formals. T is an explicit lmx type parameter. The declared type of x is T. Only its value can come from the caller by name."
+    },
+    {
+      "source": "tests/parser/current/dynamic_binding/003_computed_local.lmx",
+      "callable": "LocalReader\\read",
+      "declared_input_names": [
+        "sample"
+      ],
+      "computed_type_inputs": [],
+      "own_local_names": [
+        "x"
+      ],
+      "assertion": "Only sample is formal. The local x has the type of sample and receives a copy of the caller value.",
+      "own_data_names": [
+        "sample"
+      ]
+    },
+    {
+      "source": "tests/parser/current/dynamic_binding/004_external_place.lmx",
+      "callable": "ExternalContext\\Worker\\write",
+      "declared_input_names": [],
+      "computed_type_inputs": [],
+      "external_names": [
+        "x"
+      ],
+      "assertion": "Worker has no x of its own. The source must also carry context before a direct write can update the caller place."
+    },
+    {
+      "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "callable": "FusedUpdate\\run",
+      "declared_input_names": [
+        "values",
+        "scale",
+        "bias"
+      ],
+      "computed_type_inputs": [],
+      "assertion": "The coefficients scale and bias have declared types. The call explicitly supplies them."
+    },
+    {
+      "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "callable": "ConditionalFusion\\run",
+      "declared_input_names": [
+        "values",
+        "enabled",
+        "scale",
+        "bias"
+      ],
+      "computed_type_inputs": [],
+      "assertion": "The coefficients scale and bias have declared types. The call explicitly supplies them."
+    },
+    {
+      "source": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
+      "callable": "FusedAssignment\\run",
+      "declared_input_names": [
+        "values",
+        "scale",
+        "bias"
+      ],
+      "computed_type_inputs": [],
+      "assertion": "The coefficients scale and bias have declared types. The call explicitly supplies them."
+    }
+  ],
+  "cases": [
+    {
+      "id": "dynamic_binding__001_typed_own",
+      "source": "tests/parser/current/dynamic_binding/001_typed_own.lmx",
+      "title": "Параметр `context: int: x` принадлежит вызову",
+      "entrypoint": "RunTypedOwn\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 95
+      },
+      "negative": false,
+      "note": "Вызов получает число 5 и меняет своё `x` на 9. У вызывающего остаётся 5. Первая цифра результата показывает значение после записи, вторая — исходное значение у вызывающего.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/001_typed_own.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "4bf12bc474ad21f6fe2025c5790bf2550439df3dfbab9f956f114eedaacd8542",
+      "observation_revision_id": "dynamic_binding__001_typed_own.20261214.4bf12bc474ad"
+    },
+    {
+      "id": "dynamic_binding__002_computed_formal_01",
+      "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
+      "title": "Параметр получает тип из `T`",
+      "entrypoint": "RunComputedActual\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 8
+      },
+      "negative": false,
+      "note": "Первый аргумент задаёт `T` равным `int`. Второй явно даёт `x` значение 7. Одноимённое поле вызывающего со значением 100 не используется.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/002_computed_formal.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "0e94c7174907172bc720b5ffed7353fc66d6dea25c530f7dc4378c93e4ce9639",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_01.20261214.0e94c7174907"
+    },
+    {
+      "id": "dynamic_binding__002_computed_formal_02",
+      "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
+      "title": "Параметр получает тип из `T`",
+      "entrypoint": "RunComputedSource\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 13
+      },
+      "negative": false,
+      "note": "Первый аргумент задаёт `T` равным `int`. Второй опущен. По разрешению `context` метод получает в своё `x` значение 12 от вызывающего и прибавляет единицу.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/002_computed_formal.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "0e94c7174907172bc720b5ffed7353fc66d6dea25c530f7dc4378c93e4ce9639",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_02.20261214.0e94c7174907"
+    },
+    {
+      "id": "dynamic_binding__003_computed_local",
+      "source": "tests/parser/current/dynamic_binding/003_computed_local.lmx",
+      "title": "Локальная переменная получает тип из `type(sample)`",
+      "entrypoint": "RunComputedLocal\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 95
+      },
+      "negative": false,
+      "note": "У `LocalReader` один вход `sample`. При достижении объявления в CODE тип локального `x` уже определён по `sample`. `context` разрешает взять значение 5 из вызывающего кадра. Прибавление 4 меняет только локальную переменную.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/003_computed_local.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "54b2bb25e5a7dd70c784a7e991413a35acd78c99dcaf0d7e9ab79ea9c65f4841",
+      "observation_revision_id": "dynamic_binding__003_computed_local.20261214.54b2bb25e5a7"
+    },
+    {
+      "id": "dynamic_binding__004_external_place",
+      "source": "tests/parser/current/dynamic_binding/004_external_place.lmx",
+      "title": "Запись в поле вызывающего через внешнее объявление",
+      "entrypoint": "RunExternalPlace\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 9
+      },
+      "negative": false,
+      "note": "У `write` нет собственного `x` в `Worker`. Принимающее объявление лежит в `ExternalContext` выше `Worker`. У источника тоже указан `context`. Запись меняет выбранное поле вызывающего сразу.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/004_external_place.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "4f64e79b78ce5772a41231371595167c19ba752d149c1b3807cfdc830a0d88a4",
+      "observation_revision_id": "dynamic_binding__004_external_place.20261214.4f64e79b78ce"
+    },
+    {
+      "id": "dynamic_binding__005_lexical_and_default_01",
+      "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
+      "title": "Лексическая связь, собственное значение и явный аргумент",
+      "entrypoint": "RunLexical\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 10
+      },
+      "negative": false,
+      "note": "Обычное лексическое объявление даёт число 10. Одноимённое `x` вызывающего со значением 21 на результат не влияет.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "031c4b2102a3cdef3427fd5d8539ae8132bc933bfb873998b3ef741d7152c7d9",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_01.20261214.031c4b2102a3"
+    },
+    {
+      "id": "dynamic_binding__005_lexical_and_default_02",
+      "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
+      "title": "Лексическая связь, собственное значение и явный аргумент",
+      "entrypoint": "RunDefault\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 7
+      },
+      "negative": false,
+      "note": "У параметра есть собственное начальное значение 7. Искать источник в вызывающем кадре не требуется.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "031c4b2102a3cdef3427fd5d8539ae8132bc933bfb873998b3ef741d7152c7d9",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_02.20261214.031c4b2102a3"
+    },
+    {
+      "id": "dynamic_binding__005_lexical_and_default_03",
+      "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
+      "title": "Лексическая связь, собственное значение и явный аргумент",
+      "entrypoint": "RunDefaultActual\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 20
+      },
+      "negative": false,
+      "note": "Явное число 20 заменяет начальное значение параметра в этом вызове.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "031c4b2102a3cdef3427fd5d8539ae8132bc933bfb873998b3ef741d7152c7d9",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_03.20261214.031c4b2102a3"
+    },
+    {
+      "id": "dynamic_binding__006_unmarked_missing",
+      "source": "tests/parser/current/dynamic_binding/006_unmarked_missing.lmx",
+      "title": "Одного совпадения имён недостаточно",
+      "entrypoint": "RunUnmarkedMissing\\run()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "uninit:int is not admitted as int"
+      },
+      "negative": true,
+      "note": "У параметра нет значения, общей с вызывающим лексической связи и разрешения `context`. Возврат требует `int`. Отказ происходит при потреблении значения.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "ordinary_refusal",
+      "source_sha256": "17c657be74820376712c1b3e612b74afdfa33589ab961ddb419483f3395dfd0e",
+      "observation_revision_id": "dynamic_binding__006_unmarked_missing.20261214.17c657be7482"
+    },
+    {
+      "id": "dynamic_binding__007_source_write_permission_01",
+      "source": "tests/parser/current/dynamic_binding/007_source_write_permission.lmx",
+      "title": "Чтение и запись в поле без `context`",
+      "entrypoint": "RunUnmarkedRead\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 5
+      },
+      "negative": false,
+      "note": "У вызывающего объявлено `int: x := 5`. Для чтения достаточно `context` у получателя.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/007_source_write_permission.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "6cf1883eb427e7f2e1f4106af8d73771265eb95300e4472a8a28e07e33123db4",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_01.20261214.6cf1883eb427"
+    },
+    {
+      "id": "dynamic_binding__007_source_write_permission_02",
+      "source": "tests/parser/current/dynamic_binding/007_source_write_permission.lmx",
+      "title": "Чтение и запись в поле без `context`",
+      "entrypoint": "RunUnmarkedWrite\\run()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "ordinary refusal of direct contextual write to a caller field without the context modifier"
+      },
+      "negative": true,
+      "note": "У выбранного поля вызывающего нет `context`. Прямая запись отклоняется. Поиск другого источника и запись при выходе из метода не производятся.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/007_source_write_permission.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "ordinary_refusal",
+      "source_sha256": "6cf1883eb427e7f2e1f4106af8d73771265eb95300e4472a8a28e07e33123db4",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_02.20261214.6cf1883eb427"
+    },
+    {
+      "id": "array_expressions__002_fused_update__1",
+      "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
+      "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
+      "entrypoint": "FusedUpdate\\run([1 2 3], 2, 1)",
+      "expected": [
+        3,
+        5,
+        7
+      ],
+      "negative": false,
+      "result_kind": "value",
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "observation_revision_id": "array_expressions__002_fused_update__1.20261214.d741adf8ff3b"
+    },
+    {
+      "id": "array_expressions__002_fused_update__2",
+      "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
+      "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
+      "entrypoint": "ConditionalFusion\\run([1 2 3], 1, 2, 1)",
+      "expected": [
+        2,
+        4,
+        6
+      ],
+      "negative": false,
+      "result_kind": "value",
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "observation_revision_id": "array_expressions__002_fused_update__2.20261214.d741adf8ff3b"
+    },
+    {
+      "id": "array_expressions__002_fused_update__3",
+      "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
+      "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
+      "entrypoint": "ConditionalFusion\\run([1 2 3], 0, 2, 1)",
+      "expected": [
+        2,
+        3,
+        4
+      ],
+      "negative": false,
+      "result_kind": "value",
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "observation_revision_id": "array_expressions__002_fused_update__3.20261214.d741adf8ff3b"
+    },
+    {
+      "id": "assignment_forms__012_fused_assignment",
+      "source": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
+      "title": "Свежий результат fuse и обычное присваивание в исходный массив",
+      "entrypoint": "FusedAssignment\\run(values scale bias)",
+      "inputs": [
+        {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "scale": 2,
+          "bias": 1
+        }
+      ],
+      "expected": {
+        "value": [
+          3,
+          5,
+          7
+        ],
+        "target_identity": "preserved",
+        "fuse_final_arrays": 1,
+        "fuse_internal_intermediate_arrays": 0
+      },
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
+      "negative": false,
+      "canonical_source": "docs/spec/examples/assignment_forms/012_fused_assignment.lm3",
+      "canonical_expectations": "docs/spec/examples/assignment_forms/cases.json",
+      "result_kind": "value",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "79f2911e1ee47811f8fab9b3783f0fce70ec4a9421f1994f75bfe978be50c09f",
+      "observation_revision_id": "assignment_forms__012_fused_assignment.20261214.79f2911e1ee4"
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models__1",
+      "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
+      "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
+      "entrypoint": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
+      "expected": {
+        "model": "BridgeData\\Tensor",
+        "source_type": "[2][3]double",
+        "declared_shape_source": "shared actual Array TYPE",
+        "tensor_fields": [
+          "array",
+          "access"
+        ],
+        "resolved_access": {
+          "shape": [
+            2,
+            3
+          ],
+          "strides": [
+            3,
+            -1
+          ],
+          "offset": 2,
+          "reachable_range": [
+            0,
+            5
+          ]
+        },
+        "logical_flat": [
+          3,
+          2,
+          1,
+          6,
+          5,
+          4
+        ],
+        "native_admission": "REQUIRE_IMPLEMENTATION"
+      },
+      "negative": false,
+      "result_kind": "structure_value",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "required_loaded_lmx_sources": [
+        "docs/core_catalog/types/common_models.lmx"
+      ],
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "requires": [
+        {
+          "name": "ProvidedReverseAxis",
+          "type": "MatrixReverseAxisAccessAPI",
+          "role": "harness-provided admitted ordinary CODE; retain source; derive TYPE extents; map axis j to extent-1-j; return ordinary access-context pointer",
+          "implementation": "REQUIRE_IMPLEMENTATION"
+        }
+      ],
+      "source_sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.20261214.11e4308c475d"
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models__2",
+      "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
+      "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
+      "entrypoint": "PlanarComplexVector\\make()",
+      "expected": {
+        "model": "BridgeData\\ComplexBuffer",
+        "layout": "planar",
+        "profile": "double",
+        "component_shape": [
+          2,
+          3
+        ],
+        "logical_shape": [
+          3
+        ],
+        "real": [
+          1,
+          2,
+          3
+        ],
+        "imaginary": [
+          10,
+          20,
+          30
+        ],
+        "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"
+      },
+      "negative": false,
+      "result_kind": "structure_value",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "required_loaded_lmx_sources": [
+        "docs/core_catalog/types/common_models.lmx"
+      ],
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.20261214.11e4308c475d"
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models__3",
+      "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
+      "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
+      "entrypoint": "SparseMatrixData\\make()",
+      "expected": {
+        "model": "BridgeData\\SparseMatrix",
+        "format": "csr",
+        "shape": [
+          2,
+          3
+        ],
+        "nnz": 3,
+        "values": [
+          10,
+          20,
+          30
+        ],
+        "indices": [
+          0,
+          2,
+          1
+        ],
+        "pointers": [
+          0,
+          2,
+          3
+        ],
+        "dense_allocation": false
+      },
+      "negative": false,
+      "result_kind": "structure_value",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "required_loaded_lmx_sources": [
+        "docs/core_catalog/types/common_models.lmx"
+      ],
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "source_sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.20261214.11e4308c475d"
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_01",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "title": "Значение активного кадра при неизменном графе",
+      "entrypoint": "FrameValueCaller\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 77
+      },
+      "negative": false,
+      "note": "После `value := 7` число находится в кадре. В одном вызове его передаёт `context`, в другом — явный аргумент. Исходный граф сохраняет неинициализированное объявление.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "bd57ec65bb973d918aee1e46d00defa333925332e4bccc37331da164a2905d80",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_01.20261214.bd57ec65bb97"
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_02",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "title": "Значение активного кадра при неизменном графе",
+      "entrypoint": "LexicalFrameValue\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 7
+      },
+      "negative": false,
+      "note": "У `read` и `run` свои места `value`. Вызов `read()` получает текущее число 7 из активного лексического кадра `run` без модификатора.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "bd57ec65bb973d918aee1e46d00defa333925332e4bccc37331da164a2905d80",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_02.20261214.bd57ec65bb97"
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_03",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "title": "Значение активного кадра при неизменном графе",
+      "entrypoint": "BindingChecks\\check()",
+      "inputs": [],
+      "expected": {
+        "value": 1
+      },
+      "negative": false,
+      "note": "Проверка вызывает оба метода и возвращает 1, если получила 77 и 7.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "bd57ec65bb973d918aee1e46d00defa333925332e4bccc37331da164a2905d80",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_03.20261214.bd57ec65bb97"
+    },
+    {
+      "id": "dynamic_binding__009_uninit_graph_write_rejected",
+      "source": "tests/parser/current/dynamic_binding/009_uninit_graph_write_rejected.lmx",
+      "title": "У неинициализированного листа нет места для записи значения",
+      "entrypoint": "UninitializedGraphTarget\\refused()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "ordinary refusal: write to an uninitialized clean-graph field has no value payload"
+      },
+      "negative": true,
+      "note": "Запись `value := 7` меняет локальное место кадра. Явный путь к исходному неинициализированному листу не даёт места для записи полезных байтов. Проверяется именно отказ этой операции.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "ordinary_refusal",
+      "source_sha256": "6cc643ae88e7c9b3fb4e284c82f877a11d2669c4ffddd8c6dca5aef03de52200",
+      "observation_revision_id": "dynamic_binding__009_uninit_graph_write_rejected.20261214.6cc643ae88e7"
+    }
+  ],
+  "revised_l2_fixtures": [
+    {
+      "source": "tests/l2/current/os/os_walk_values.lm2",
+      "invocation": "OsCase\\run()",
+      "expected_by_branch": {
+        "win": 7,
+        "default": 8
+      },
+      "modes": [
+        "native",
+        "walked"
+      ],
+      "invariant": "Own last remains local; both results are also written through explicit State actual. The caller observes the same result by State\\last.",
+      "production_runtime": "NOT_RUN",
+      "sha256": "5b543528501ed14cf0be5dafa4477b4cd76ebda36f0432e7ba58abc8b7b0c75d",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os/os_walk_values.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os/os_walk_values.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
+        "original_sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      },
+      "source_revision_id": "l2-20261214-5b543528501ed14c",
+      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control.",
+      "source_sha256_before_repair": "4d3f04b8776f8ff572c30dd34e7c071a6b998f43ca5c0c1a9cbf5c96369f7b62",
+      "source_profile": "repair-2026-12-14"
+    },
+    {
+      "source": "tests/l2/current/os/os_walk_values_const.lm2",
+      "invocation": "OsCase\\run()",
+      "expected_by_branch": {
+        "win": 82,
+        "default": 8
+      },
+      "modes": [
+        "native",
+        "walked"
+      ],
+      "invariant": "Intentional constant result survives the state rewrite: win second call=47 fails the nonconstant-result check; it is not repaired into a positive test.",
+      "production_runtime": "NOT_RUN",
+      "sha256": "2ea21bc48199b5dbd62672b0008c1e0c229a7bd0536f5d39a958d7dd13afb0a2",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os/os_walk_values_const.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os/os_walk_values_const.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
+        "original_sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      },
+      "source_revision_id": "l2-20261214-2ea21bc48199b5db",
+      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control.",
+      "source_sha256_before_repair": "6f1a5e49839ca96c3723fd758af370aa4909d509a00949ca49389f8404d4ec13",
+      "source_profile": "repair-2026-12-14"
+    },
+    {
+      "source": "tests/l2/current/os_twins/root_path_read_os.lm2",
+      "invocation": "OsTwin\\run()",
+      "expected_by_branch": {
+        "win": 7,
+        "default": 8
+      },
+      "modes": [
+        "native",
+        "walked"
+      ],
+      "invariant": "Selected os method writes the explicitly passed State; the root reads State\\last.",
+      "production_runtime": "NOT_RUN",
+      "sha256": "3318c28c6eb07cd8e76ba29d1d24aa9e27aa6c1d2000356c045b4351887a6e12",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_os.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os_twins/root_path_read_os.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_os.lm2",
+        "original_sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      },
+      "source_revision_id": "l2-20261214-3318c28c6eb07cd8",
+      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior.",
+      "source_sha256_before_repair": "ce3784c388f7574878c7a8ac31a6f5b83ea29cb5626b9900c7aff469f6eeae8f",
+      "source_profile": "repair-2026-12-14"
+    },
+    {
+      "source": "tests/l2/current/os_twins/root_path_read_unit.lm2",
+      "invocation": "OsTwin\\run()",
+      "expected_by_branch": {
+        "all": 7
+      },
+      "modes": [
+        "native",
+        "walked"
+      ],
+      "invariant": "Unit twin has the same explicit state contract; there is no automatic callee-local publication.",
+      "production_runtime": "NOT_RUN",
+      "sha256": "ea32e635e2b6d590896b045ec798e9f588f68c2b24524d73998a4b827c09d2f5",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_unit.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os_twins/root_path_read_unit.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_unit.lm2",
+        "original_sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      },
+      "source_revision_id": "l2-20261214-ea32e635e2b6d590",
+      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior.",
+      "source_sha256_before_repair": "f1a2de9b975d6eccd56c93f1bb6878f6b2ac36df73de1cf04525294d1f7b6a7e",
+      "source_profile": "repair-2026-12-14"
+    }
+  ],
+  "old_expectations_status": "Preserved TSV expected result 7 remains a win-target expectation for the os twins/smoke rows, not a universal branch result. Pending branch-specific expectations above expose default=8. The constant control win=82 must remain a controlled failure of the original positive witness.",
+  "explicit_state_admission_authority": {
+    "existing_l2_callee": "tests/l2/current/native_pending/lib/lib_m.lm2::lib_m_bump\\run",
+    "existing_l2_caller": "tests/l2/current/native_pending/lib/lib_owner.lm2::try_m\\run",
+    "existing_expected_encoding": 142421910,
+    "observed_field_in_expected_contract": "caller p.y becomes 42 after m.y writes; Structure identity is retained",
+    "current_norm": "docs/spec/LMX_semantics.en.md#retained-data-frame and docs/spec/REVISION_2026-12-02_ARRAYS.md: explicit @State supplies the existing Structure address; assigning Array into an existing DATA place copies its elements into unchanged destination storage. Passing the original Array by reference uses a pointer.",
+    "new_execution": "NOT_RUN",
+    "scope_limit": "The old library scenario records intended reference identity under a legacy ABI and remains BLOCKED_CURRENT_ABI. It is not evidence of current Model:m syntax, Array assignment, TYPE representation or a successful run."
+  },
+  "whole_corpus_grammar_call_data_migration": "See tests/l2/current/migration.json and tests/REVIEW_2026-12-02_DRAFTS.md; source review is separate from production execution.",
+  "legacy_scope_audit": "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.json",
+  "followup_2026_11_30": {
+    "current_migration": "tests/l2/current/migration.json",
+    "data_frame_cohort": "tests/l2/current/data_frames/expectations.pending.json",
+    "note": "The four revised_l2_fixtures now select existing current structural sources with current SHA-256 values. Removed source paths and original hashes are isolated in retired_origin; old receipts are not applied to the current inputs."
+  },
+  "source_profile": "repair-2026-12-14"
+}

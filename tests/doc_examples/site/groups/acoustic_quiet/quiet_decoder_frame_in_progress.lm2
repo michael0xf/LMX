@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool audio\modem\quiet\quiet_decoder_frame_in_progress(d)
+if: flag
+    matches += 1

@@ -1,0 +1,17 @@
+# Native additions for embeddings:static_embeddings.
+include: "../ml.lm2"
+
+StaticEmbeddingsNative:
+    Table:
+        lmxType :[]char "Table"
+        cType :[]char "lmx_embedding_table"
+        cRole :[]char "any"
+        header :[]char "lmx_static_embeddings.h"
+        binding :[]char "native_alias"
+    OkayCall:
+        return: int
+        run:
+            return: c.LMX_EMBEDDING_OK
+    ---
+    OkayCallSignature :: OkayCall
+    okay :@OkayCallSignature @(OkayCall\run)

@@ -1,0 +1,42 @@
+# M11 5v: p/q are initialized in own data and launch the same ordinary
+# Structures from main and its nested function. The results remain 320/3/20.
+@: Observed (
+    int: seen 0
+    int: model_v 0
+    int: d_v 0
+)
+@: main_case (
+    @: Model (
+        int: v 1
+        v := v + 1
+    )
+    @: Add (
+        v := v + 10
+    )
+    D:
+        int: v 0
+    @Model: p
+    @Add: q
+    main:
+        p()
+        q(D)
+        @: f_case (
+            return: int
+            f:
+                p()
+                q(data := D)
+                return: Model\v * 100 + D\v
+            end: f
+        )
+        Observed\seen := f_case\f()
+        Observed\model_v := Model\v
+        Observed\d_v := D\v
+    end: main
+)
+main_case\main()
+int: seen Observed\seen
+int: model_v Observed\model_v
+int: d_v Observed\d_v
+@: observed_p main\data\p
+@: observed_q main\data\q
+

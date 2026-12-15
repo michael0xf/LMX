@@ -1,0 +1,32 @@
+# Reference receiver destinations are DATA; bare reference bindings are formal-first.
+# Формы @: p int и @: p int @(A\x) сохранены как написаны (правило 48).
+@: A (
+    int: x 7
+)
+@: B (
+    int: x 9
+)
+@: DeclarationArea (
+    @: p int
+    return: int
+    declaration(
+        @: p int @(A\x)
+        @: p int @(B\x)
+        return: \p
+    )
+)
+@: BareArea (
+    @: p int
+    return: int
+    bare(
+        @: p int @(A\x)
+        p := @(B\x)
+        return: \p
+    )
+)
+
+int: declared_result DeclarationArea\declaration(@(A\x))
+int: declared_data \(DeclarationArea\declaration\data\p)
+int: bare_result BareArea\bare(@(A\x))
+int: bare_data \(BareArea\bare\data\p)
+int: caller A\x

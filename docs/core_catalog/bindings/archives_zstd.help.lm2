@@ -1,0 +1,105 @@
+C99Help_archives_zstd:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "archives:zstd"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "archive.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/archives_zstd.lmx"
+    methodGuide :[]char "help/archives_zstd.md#method-capi_4ff949c990ba23b6"
+    Brief:
+        title :[]char "Zstandard compression"
+        summary :[]char "Fast lossless compression with one-shot and streaming contexts. Result sizes may encode errors and must be checked with ZSTD_isError."
+        operation :[]char "Read the exact version of the pinned Zstandard snapshot."
+        nativeSymbol :[]char "ZSTD_versionNumber"
+        cDeclaration :[]char "ZSTDLIB_API unsigned ZSTD_versionNumber ( void )"
+        nativeResult :[]char "unsigned"
+        resultModel :[]char "uint"
+        adapterResult :[]char "uint"
+        version :[]char "v1.6.0"
+        license :[]char "BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "A size_t result can encode an error. Check ZSTD_isError before interpreting it as a byte count."
+        upstreamNote01 :[]char "Use the exact compressed length when decoding; a buffer capacity is not the encoded frame length."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Zstandard — сжатие"
+            summary :[]char "Быстрое сжатие без потерь с однократными и потоковыми операциями. Возвращаемый размер может кодировать ошибку; его проверяют через ZSTD_isError."
+            operation :[]char "Чтение точного номера версии Zstandard."
+            upstreamNote00 :[]char "Результат size_t может кодировать ошибку. Прежде чем считать его числом байтов, вызовите ZSTD_isError."
+            upstreamNote01 :[]char "При декодировании передавайте точную длину сжатых данных; ёмкость буфера не равна длине закодированного кадра."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_4ff949c990ba23b6"
+        adapter :[]char "archive\\zstd\\versionNumber"
+        call :[]char "archive\\zstd\\versionNumber"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: uint
+            run:
+                return: archive\zstd\versionNumber()
+    ---
+    Tests:
+        file :[]char "archives_zstd.help.lm2"
+        entry :[]char "C99Help_archives_zstd\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_archives_zstd\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read the exact version of the pinned Zstandard snapshot."
+        behavior:
+            return: int
+            check:
+                actual00 :uint C99Help_archives_zstd\Examples\usage\run()
+                if: actual00 != (10600)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            line :int 112
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Version 1.6.0 uses major*10000 + minor*100 + release."
+            sha256 :[]char "cad5fadfeea9087daa99d72e9533810dc2dd7b96c6cf5efc4b4be0b49a307af2"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/checks/formats/zstd_roundtrip.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "d5cbf77ca97bad9288bd5baedbad228ab51a4301b927da04dc6d7bad697e2952"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_compression.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "5d1eb4d0493c8737021dfc71ce9c3bca6140535206ec6f3a8553b4283fe8d5b5"
+        local003:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_decompression.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "da7aa186c0b759e762d4c909e75fb72be02fa243110072fd631e5d0d96cbbb67"
+        upstream000:
+            url :[]char "https://github.com/meta/zstd/blob/dev/lib/zstd.h"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://codeload.github.com/facebook/zstd/tar.gz/v1.6.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/meta/zstd/releases/tag/v1.6.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/extensions/archives/generated/zstd.c"
+            line :int 16041
+            kind :[]char "c_source"
+            symbol :[]char "ZSTD_versionNumber"
+            sha256 :[]char "7a7232509e724d04489f4ff38ea502cbb86968ad5da6c494b6c4b6b7cb2c3624"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16041"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16041"

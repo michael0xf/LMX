@@ -1,0 +1,15 @@
+probe:
+    consumer:
+        @[]int: values
+        return: int
+        change:
+            values[0] := 42
+            return: values[0]
+    ---
+    Seen:
+        int: changed 0
+        int: original 0
+    run:
+        []int: original [17 23]
+        Seen\changed := consumer\change(@original)
+        Seen\original := original[0]

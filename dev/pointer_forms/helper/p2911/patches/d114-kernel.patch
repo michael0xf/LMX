@@ -1,0 +1,23 @@
+diff --git a/a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2 b/b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+index f05c9680e..6e224a677 100644
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -611,6 +611,18 @@ fn: lmx_graph_initializer_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: declarat
+             return: lmx_graph_result_cell(g, @ value, out)
+         ---
+     ---
++    # D-114: a composition receiver written in DATA composes at the record opening, by
++    # the same tests and the same executor the value route uses (L1 copy-merge: copy
++    # transfers the addresses and clones nothing; the book's DATA example is
++    # `Copied: copy(@Original)`). The composed result replaces the candidate read.
++    if: c.lmx_graph_kind(g, (cast: (@) candidate)) = 4
++        if: lmx_graph_composition_field(g, (cast: (@) candidate)) = 1
++            return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) candidate), 1, out)
++        ---
++        if: lmx_graph_group_composes(g, (cast: (@) candidate)) != 0
++            return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) candidate), 0, out)
++        ---
++    ---
+     return: lmx_graph_read_received_value(g, scope, (cast: (@) candidate), 0, out)
+ end: lmx_graph_initializer_value
+ 

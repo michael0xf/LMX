@@ -1,0 +1,9 @@
+# s1_nonname, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# `int: 3 0` -- a non-name (a literal) in the name slot of a declaration record, one level,
+# with a run body that assigns an observed place when the build passes.
+# Norm: the name slot holds a name; a literal is no name.
+Case:
+    int: 3 0
+    int: seen 0
+    run:
+        data\seen := 42

@@ -1,0 +1,184 @@
+def H(lines):
+    """The text of the header as the build's string holds it: the lines joined by its line escape."""
+    return EOL.join(lines) + EOL
+
+
+def make_build(repo):
+    path = os.path.join(repo, "selfbuild", "tools", "build.lm2")
+    b = read(path)
+    if "lm_p0_parse_begin" in b:
+        raise SystemExit("build.lm2 is already made")
+    # The records of the stream state move before the document: the document names the state now.
+    head = "struct: LmP0PendingDelimiter" + EOL
+    tail = "end: LmP0StreamState" + EOL
+    if b.count(head) != 1 or b.count(tail) != 1:
+        raise SystemExit("the records of the state are not found once")
+    k1 = b.index(head)
+    k2 = b.index(tail, k1) + len(tail) + len(EOL)
+    block = b[k1:k2]
+    b = b[:k1] + b[k2:]
+    block = once(
+        block,
+        H(["    int: group_base_set", "    size_t: last_physical_level", "end: LmP0StreamState"]),
+        H([
+            "    int: group_base_set",
+            "    size_t: last_physical_level",
+            "    # The sequential input (the slice P0/MIX A2). phase is 0 at the top of the loop and 1, 2 or 3 while the step waits",
+            "    # in a layout line, a fence block or a disabled block; need_offset is the length of the source at the last `need",
+            "    # more`; layout, fence and disabled are the records of those measurements (disabled is made at the first disabled",
+            "    # block of the stream).",
+            "    int: phase",
+            "    size_t: need_offset",
+            "    @: LmP0LayoutScan layout",
+            "    @: LmP0FenceScan fence",
+            "    @: LmP0DisabledScan disabled",
+            "end: LmP0StreamState",
+        ]),
+        "the record of the state")
+    block += H([
+        "struct: LmP0LayoutScan",
+        "    # The state of the scan of a layout line (lm_p0_layout_scan_start, lm_p0_layout_scan_run in p0_parser.lm2).",
+        "    # scan_index is the position; depth counts the brackets opened on the line and not closed; current_line_indent",
+        "    # and current_line_dot_level are the indent and the dots of the line the scan is on; the three stacks hold, for",
+        "    # each open bracket, the indent and the dots of the line it was opened on and the bracket itself. With a source",
+        "    # that arrives in parts the scan also keeps what it is inside: region is 0 on the line and 1 inside a brace mark",
+        "    # (mark_depth its braces not yet closed, mark_open the opening one); token is 0 or one of",
+        "    # LM_P0_LAYOUT_TOKEN_*: a Python string, a character or a prefixed quote (token_prefixed; token_start its",
+        "    # quote), a quoted token of a double quote or of backticks (token_quote), a line comment, or a fence block at a",
+        "    # line start inside a mark (token_stage, fence_char, fence_count, token_start, token_line).",
+        "    size_t: scan_index",
+        "    size_t: depth",
+        "    size_t: current_line_indent",
+        "    size_t: current_line_dot_level",
+        "    []: size_t delimiter_indent_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT",
+        "    []: size_t delimiter_dot_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT",
+        "    []: char delimiter_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT",
+        "    int: region",
+        "    size_t: mark_depth",
+        "    size_t: mark_open",
+        "    int: token",
+        "    int: token_prefixed",
+        "    int: token_stage",
+        "    char: token_quote",
+        "    char: fence_char",
+        "    size_t: token_start",
+        "    size_t: token_line",
+        "    size_t: fence_count",
+        "end: LmP0LayoutScan",
+    ])
+    block += H([
+        "struct: LmP0FenceScan",
+        "    # The state of the scan of a fence block of the stream (lm_p0_fence_scan_start, lm_p0_fence_scan_run in",
+        "    # p0_parser.lm2): a raw comment block (kind 1) or a block string (kind 2) whose fence line starts at line_start",
+        "    # on line line. stage is 1 while the fence line is read and 2 while its closing fence line is searched;",
+        "    # fence_count is the length of the fence. In the search scan_start is the start of the physical line examined,",
+        "    # scan_index the position examined up to, scan_line its line number, and content_start and content_end the",
+        "    # content of a block string.",
+        "    int: kind",
+        "    int: stage",
+        "    size_t: line_start",
+        "    size_t: line",
+        "    size_t: fence_count",
+        "    size_t: scan_start",
+        "    size_t: scan_index",
+        "    size_t: scan_line",
+        "    size_t: content_start",
+        "    size_t: content_end",
+        "end: LmP0FenceScan",
+    ])
+    block += H([
+        "struct: LmP0DisabledScan",
+        "    # The measurement of a disabled block of the stream (lm_p0_disabled_scan_* in p0_parser.lm2). offset and line",
+        "    # are the boundary of the event of the lines of the block the scan goes on from; indent is the clone of the",
+        "    # indent stack, state the state of the block, event its event; subphase is 0 at that boundary, 1 inside the",
+        "    # layout line of the event and 2 inside a fence block, read through layout and fence -- the two scan records of",
+        "    # the stream state, borrowed. group_base_set is what the levels of its lines keep. The facts of the line of the",
+        "    # marker make the event of the block: base_level (its level), header_line, header_column, header_offset and",
+        "    # header_length (its text), node_flags.",
+        "    @: LmP0IndentStack indent",
+        "    @: LmP0DisabledState state",
+        "    @: LmP0StreamEvent event",
+        "    @: LmP0LayoutScan layout",
+        "    @: LmP0FenceScan fence",
+        "    int: subphase",
+        "    size_t: offset",
+        "    size_t: line",
+        "    int: group_base_set",
+        "    size_t: base_level",
+        "    size_t: header_line",
+        "    size_t: header_column",
+        "    size_t: header_offset",
+        "    size_t: header_length",
+        "    unsigned: node_flags",
+        "end: LmP0DisabledScan",
+    ])
+    document = "struct: LmP0Document" + EOL
+    b = once(b, document, block + document, "the records before the document")
+    b = once(
+        b,
+        H(["    size_t: probe_base", "end: LmP0Document"]),
+        H([
+            "    size_t: probe_base",
+            "    # The source that arrives in parts (lm_p0_parse_begin, lm_p0_parse_append, lm_p0_parse_continue in",
+            "    # p0_parser.lm2). source_incomplete is 0 while the source ends at source_length (a file, a buffer, a nested",
+            "    # document) and 1 while a reader may append bytes; source_capacity is what the block of the source holds;",
+            "    # stream is the state of the stream between two answers `need more` (0 otherwise).",
+            "    size_t: source_capacity",
+            "    int: source_incomplete",
+            "    @: LmP0StreamState stream",
+            "end: LmP0Document",
+        ]),
+        "the record of the document")
+    # The scratch of the layout scan is the record now.
+    scratch = EOL + H([
+        "struct: LmP0LayoutScratch",
+        "    []: size_t delimiter_indent_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT",
+        "    []: size_t delimiter_dot_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT",
+        "    []: char delimiter_stack c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT",
+        "end: LmP0LayoutScratch",
+    ])
+    b = once(b, scratch, EOL, "the scratch of the layout scan")
+    defines = ""
+    for name, value in [
+        ("LM_P0_STREAM_NEED_MORE", "3"),
+        ("LM_P0_STREAM_PHASE_TOP", "0"),
+        ("LM_P0_STREAM_PHASE_LAYOUT", "1"),
+        ("LM_P0_STREAM_PHASE_FENCE", "2"),
+        ("LM_P0_STREAM_PHASE_DISABLED", "3"),
+        ("LM_P0_LAYOUT_REGION_LINE", "0"),
+        ("LM_P0_LAYOUT_REGION_MARK", "1"),
+        ("LM_P0_LAYOUT_TOKEN_NONE", "0"),
+        ("LM_P0_LAYOUT_TOKEN_PYTHON", "1"),
+        ("LM_P0_LAYOUT_TOKEN_C_QUOTED", "2"),
+        ("LM_P0_LAYOUT_TOKEN_QUOTED", "3"),
+        ("LM_P0_LAYOUT_TOKEN_COMMENT", "4"),
+        ("LM_P0_LAYOUT_TOKEN_FENCE", "5"),
+        ("LM_P0_FENCE_OPENER", "1"),
+        ("LM_P0_FENCE_SEARCH", "2"),
+        ("LM_P0_FENCE_RAW_COMMENT", "1"),
+        ("LM_P0_FENCE_BLOCK_STRING", "2"),
+        ("LM_P0_DISABLED_SUB_BOUNDARY", "0"),
+        ("LM_P0_DISABLED_SUB_LAYOUT", "1"),
+        ("LM_P0_DISABLED_SUB_FENCE", "2"),
+    ]:
+        defines += "define: " + name + " " + value + EOL
+    limit = "define: LM_P0_LAYOUT_DELIMITER_STACK_LIMIT 256U" + EOL
+    b = once(b, limit, limit + defines, "the defines")
+    b = once(
+        b,
+        "    own_names[23] := \"lm_own_arena_absorb\"\n",
+        "    own_names[23] := \"lm_own_arena_absorb\"\n    own_names[24] := \"lm_own_arena_grow_bytes\"\n",
+        "the exports of the ownership port")
+    b = once(b, "char@@: own_names c.calloc(24U, sizeof(char@))", "char@@: own_names c.calloc(25U, sizeof(char@))", "the list of the exports of the ownership port")
+    b = once(b, "\"p0_own\", own_names, 24, 1)", "\"p0_own\", own_names, 25, 1)", "the count of the exports of the ownership port")
+    b = once(
+        b,
+        "    parser_names[24] := \"lm_p0_parse_file_observed\"\n",
+        "    parser_names[24] := \"lm_p0_parse_file_observed\"\n"
+        "    parser_names[25] := \"lm_p0_parse_begin\"\n"
+        "    parser_names[26] := \"lm_p0_parse_append\"\n"
+        "    parser_names[27] := \"lm_p0_parse_continue\"\n",
+        "the prototypes of the parser")
+    b = once(b, "char@@: parser_names c.calloc(25U, sizeof(char@))", "char@@: parser_names c.calloc(28U, sizeof(char@))", "the list of the prototypes of the parser")
+    write(path, b)
+    print("build.lm2: written")

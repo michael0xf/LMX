@@ -1,0 +1,2 @@
+measured :size_t db\redis\hiredis\sdsAllocSize(s)
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,110 @@
+include: "<stddef.h>"
+
+# Three isolated arenas force name-intern allocation refusal with the existing
+# ownership squeeze. No production allocation hook or active Thread is used.
+BindingNameFaultCheck:
+    return: int
+    run:
+        if: Thread\ref_lmx\current() != 0
+            return: 1
+        int: first BindingNameFaultCheck\int_to_int\case(1)
+        if: first != 0
+            return: 10 + first
+        int: second BindingNameFaultCheck\int_to_int\case(2)
+        if: second != 0
+            return: 20 + second
+        int: third BindingNameFaultCheck\int_to_int\case(3)
+        if: third != 0
+            return: 30 + third
+        Platform\text\line("binding checked name refusal: PASS")
+        return: 0
+    ---
+    int_to_int:
+        int: which
+        return: int
+        case:
+            @KernelArena: arena Message\chunk_size\open(8192U)
+            if: arena = 0
+                return: 1
+            int: result BindingNameFaultCheck\arena_int_to_int\prepare(arena which)
+            if: Ownership\arena\release(arena) != 0
+                return: 2
+            return: result
+        ---
+    ---
+    arena_int_to_int:
+        @KernelArena: arena
+        int: which
+        return: int
+        prepare:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: declarations Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: receiver Graph\arena_parent_count\create(arena 0 0U)
+            @char: full "c.__binding_unique_fault_tail_7d23"
+            @lmx: word Names\arena_bytes_count\intern(arena full Memory\text\measure(full))
+            @char: target_text "__binding_fault_target_7d23"
+            @lmx: target Names\arena_bytes_count\intern(arena target_text Memory\text\measure(target_text))
+            if: roots = 0 || declarations = 0 || receiver = 0 || word = 0 || target = 0
+                return: 3
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots target)
+            if: walk = 0
+                return: 4
+            walk\declarations := declarations
+            # The intended intern must really be absent before arming. If a
+            # runtime has already interned it, this fixture is inconclusive.
+            int: ready 1
+            if: which = 1 && BindingNameFaultCheck\arena_word_to_int\present(arena "__binding_unique_fault_tail_7d23") != 0
+                ready := 0
+            if: which = 2 && (BindingNameFaultCheck\arena_word_to_int\present(arena "struct") != 0 || BindingNameFaultCheck\arena_word_to_int\present(arena "fnptr") != 0)
+                ready := 0
+            if: which = 3 && BindingNameFaultCheck\arena_word_to_int\present(arena "default") != 0
+                ready := 0
+            int: result 5
+            if: ready != 0
+                result := BindingNameFaultCheck\arena_walk_word_receiver_int_to_int\measure(arena walk word receiver which)
+            Binding\walk_to_int\release(walk)
+            return: result
+        ---
+    ---
+    arena_word_to_int:
+        @KernelArena: arena
+        @char: word
+        return: int
+        present:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: row (cast: (@lmx) \roots\names)
+            size_t: count Memory\text\measure(word)
+            while: row != 0
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                @lmx: value (cast: (@lmx) fields\value)
+                if: value != 0 && length(value) = count && Memory\left_right_count\compare(value\storage word count) = 0
+                    return: 1
+                row := (cast: (@lmx) \fields\next)
+            return: 0
+        ---
+    ---
+    arena_walk_word_receiver_int_to_int:
+        @KernelArena: arena
+        @BindingWalk: walk
+        @lmx: word
+        @lmx: receiver
+        int: which
+        return: int
+        measure:
+            int: failed 0
+            walk\lookup_failed := @failed
+            size_t: prior OwnershipCheck\arena_room_to_size_t\squeeze(arena 0U)
+            @@: found 0
+            if: which = 1
+                found := Binding\walk_name\door(walk word)
+            if: which = 2
+                found := Binding\walk_name\declared(walk word)
+            if: which = 3
+                found := Binding\walk_receiver_to_ref\chosen(walk receiver)
+            arena\chunk_size := prior,
+            walk\lookup_failed := 0
+            if: found != 0 || failed != 1
+                return: 6
+            return: 0
+        ---
+    ---

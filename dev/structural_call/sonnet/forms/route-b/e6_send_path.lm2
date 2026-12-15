@@ -1,0 +1,6 @@
+# e6_send_path
+Observed:
+    int: seen 7
+end: Observed
+send: exit(exit_code: Observed\seen; stdout: ""; stderr: "")
+return

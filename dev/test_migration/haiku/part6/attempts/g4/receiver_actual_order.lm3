@@ -1,0 +1,22 @@
+@: Observed (
+    int: effects 0
+    int: later 0
+)
+int: before 0
+int: after 0
+@: bad_case (
+    return: int
+    bad(
+        Observed\effects := Observed\effects + 1
+        return: 7
+    )
+)
+@: later_case (
+    return: int
+    later_code(
+        Observed\later := Observed\later + 1
+        return: 9
+    )
+)
+before := 1
+after := 2

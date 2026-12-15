@@ -1,0 +1,14 @@
+# A required named place is absent: construction refuses before execution.
+# Migration (K4, coder 4 Dec 2026): the three-argument pointer form is removed (book :774); the program stands in the
+# mm_v6 form (K13, coder 4 Dec 2026): the Structures live in a DATA Structure (the root declares none), the entry is
+# Case\run; the typed pointer @FactModel: held @FactValue names a target without the required place -- an admission
+# refusal before execution (book :1588 п. 5), answer 4. The build of 4 Dec accepts the pointer in DATA (D-101,
+# steps/defects.md): it runs to seen 1; the row stays red until D-101.
+Case:
+    FactModel(char: missing)
+    FactValue(int: x 11)
+    @FactModel: held @FactValue
+    int: done 1
+    int: seen 0
+    run:
+        data\seen := 1

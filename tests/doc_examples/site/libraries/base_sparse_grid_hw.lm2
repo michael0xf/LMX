@@ -1,0 +1,7 @@
+GridPoints:
+    return: int
+    run:
+        int:
+            level := 3
+            nodes := math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
+        return: nodes * nodes

@@ -1,0 +1,1 @@
+size_t: bytes := crypto\libsodium\crypto_sign_bytes(), hexDigits := bytes * 2

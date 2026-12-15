@@ -1,0 +1,9 @@
+ReadJsonObject:
+    parser :@document\json\jsmn\jsmn_parser
+    const: json :@char
+    tokens :@document\json\jsmn\jsmntok_t
+    return: int
+    run:
+        const: length :size_t 7
+        const: capacity :uint 3
+        return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)

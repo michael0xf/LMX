@@ -1,0 +1,16 @@
+Work:
+    dirty :@, db :@
+    int: id cents
+    mark:
+        \dirty\set(id cents)
+    writeAll:
+        rows :@ \dirty\entries()
+        i :int 0
+        while: i < length(rows)
+            row :@ rows[i]
+            \db\upsert(row\id row\cents)
+            i += 1
+    ---
+    flush:
+        \db\atomic(body := writeAll)
+        \dirty\clear()

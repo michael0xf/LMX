@@ -1,0 +1,33 @@
+# Native additions for numeric_extra:libtomfloat.
+include: "../number.lm2"
+
+LibTomFloatNative:
+    OkayCall:
+        return: int
+        run:
+            return: c.MP_OKAY
+    ---
+    OkayCallSignature :: OkayCall
+    okay :@OkayCallSignature @(OkayCall\run)
+    EqualCall:
+        return: int
+        run:
+            return: c.MP_EQ
+    ---
+    EqualCallSignature :: EqualCall
+    equal :@EqualCallSignature @(EqualCall\run)
+    NoCall:
+        return: int
+        run:
+            return: c.MP_NO
+    ---
+    NoCallSignature :: NoCall
+    no :@NoCallSignature @(NoCall\run)
+    IsZeroCall:
+        value :@number\real\libtomfloat\mp_float
+        return: int
+        run:
+            return: c.mpf_iszero(value)
+    ---
+    IsZeroCallSignature :: IsZeroCall
+    isZero :@IsZeroCallSignature @(IsZeroCall\run)

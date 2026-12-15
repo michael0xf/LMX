@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
+    succeeded := status = 0

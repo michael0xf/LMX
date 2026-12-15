@@ -1,0 +1,5 @@
+ReadH264bsdNumMbPart:
+    mbType :video\h264bsd\mbType_e
+    return: video\h264bsd\u32
+    run:
+        return: video\h264bsd\h264bsdNumMbPart(mbType)

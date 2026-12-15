@@ -1,0 +1,9 @@
+# D05_accept: the declaration is accepted
+# Form: [](sizes)int: customTypeArray
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        []int: sizes [2 2 3 3]
+        [](sizes)int: customTypeArray
+        data\seen := 42

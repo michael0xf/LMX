@@ -1,0 +1,9 @@
+# b1: Box under independent: in the DATA of D, declared before Step. Two calls D\Step() in one process:
+# 1, then 2 (exit 12); one address of the changed Box; Box->parent = 0; Step->parent = D.
+@: D (return: int; independent: Box(int: n 0); Step(Box\n := Box\n + 1; return: Box\n))
+int: a 0
+int: b 0
+a := D\Step()
+b := D\Step()
+send: exit(exit_code: a * 10 + b; stdout: ""; stderr: "")
+return

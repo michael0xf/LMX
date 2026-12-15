@@ -1,0 +1,49 @@
+Original:
+    int: x 3
+Other:
+    int: y 7
+Empty:
+One:
+    @Original
+Both:
+    @Original
+    @Other
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: lmx
+    one:
+        Observed\calls := Observed\calls + 1
+        return: @One
+    end: one
+    both:
+        Observed\calls := Observed\calls + 1
+        return: @Both
+    end: both
+Case:
+    shallow:
+        @: whole (copy(One))
+        Observed\seen := whole\x
+    kept:
+        @: whole (copy(@One))
+        Observed\seen := length(whole) + 20
+    computed:
+        @: whole (copy(Factory\one()))
+        Observed\seen := whole\x
+    extra:
+        @: whole (copy(Factory\both()))
+        Observed\seen := length(whole)
+    deep:
+        @: whole merge(Both)
+        whole\x := 9
+        Observed\seen := Original\x * 100 + whole\x * 10 + whole\y
+    empty_between:
+        @: whole merge(@Original Empty @Other)
+        Observed\seen := whole\x * 10 + whole\y
+    only_one:
+        @: whole merge(@Original Empty)
+        Observed\seen := length(whole)
+    deep_computed:
+        @: whole merge(Factory\both())
+        Observed\seen := whole\x * 10 + whole\y

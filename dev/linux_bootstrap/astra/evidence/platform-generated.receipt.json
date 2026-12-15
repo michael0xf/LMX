@@ -1,0 +1,592 @@
+{
+  "scope": "Actual existing generated recovery_driver_08 C platform functions; tiny alternate C entry, no L2 retranslation, no normal hosted-tool/runtime acceptance claim.",
+  "inputs_before": {
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/lmxtool_methods.c": "00ba4095e519d85e6e2ba1c06c69c6bdf60ba9e700347d06ade7d86ec6b5ebea",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_seed_recovery/snapshot_722b03/l2_libc.c": "519bc6e5d9660c67ac08121ea4bac8beaa5879a20a1d40957da173495531a02e",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/headers/l2src/lmxtool_methods.lm1.h": "321c6182dbdf68cbf4fa482f063a712cec0b6c18557ca06acc045322440f01b6",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/receipt.json": "5f9a7dfb886d705b72f2cc1a1e7ed5dc6ea77655f35d9ca8b69d9947ed1a3c43"
+  },
+  "entry_sha256": "41714a7410e0cb771b5af0ace9475f492c24c1c2f3e108e79a8a98cce93b01df",
+  "compiler": {
+    "path": "/usr/bin/gcc",
+    "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "version": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "commands": [
+    {
+      "name": "compiler-version",
+      "argv": [
+        "/usr/bin/gcc",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "seconds": 0.0017,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/compiler-version.stdout",
+        "sha256": "4dc9a4e32fd9e06d42fb307688c59d6d889f0ff90ce034cbefed21b0d451fd81"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/compiler-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "compile-actual-generated-C",
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror=incompatible-pointer-types",
+        "-Werror=discarded-qualifiers",
+        "-Werror=implicit-function-declaration",
+        "-Werror=implicit-int",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O0",
+        "-I",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/headers",
+        "-I",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/src",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/lmxtool_methods.c",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_seed_recovery/snapshot_722b03/l2_libc.c",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/entry.c",
+        "-o",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "seconds": 1.2171,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/compile-actual-generated-C.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/compile-actual-generated-C.stderr",
+        "sha256": "e7e2525746100fa14c9e5e13e0ba9b026af58eaf6157b06acac5c6a1735366bf"
+      }
+    },
+    {
+      "name": "LM_CC_precedes_CC",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers/LM compiler with spaces",
+        "CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers/CC compiler with spaces",
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "seconds": 0.0017,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/LM_CC_precedes_CC.stdout",
+        "sha256": "55900439021c91c89c322f9e474fabe67f482c5b4534dde7001112268ba8dcd3"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/LM_CC_precedes_CC.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "CC_when_LM_CC_unset",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers/CC compiler with spaces",
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "seconds": 0.0015,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/CC_when_LM_CC_unset.stdout",
+        "sha256": "2d152918839dec0907880a55f5a251be8191d4466b826b36c734c32862b2887c"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/CC_when_LM_CC_unset.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "empty_LM_CC_uses_CC",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": "",
+        "CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers/CC compiler with spaces",
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "seconds": 0.0015,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/empty_LM_CC_uses_CC.stdout",
+        "sha256": "2d152918839dec0907880a55f5a251be8191d4466b826b36c734c32862b2887c"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/empty_LM_CC_uses_CC.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "LM_CC_failure_does_not_fall_back",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/missing compiler",
+        "CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers/CC compiler with spaces",
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 3,
+      "seconds": 0.0014,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/LM_CC_failure_does_not_fall_back.stdout",
+        "sha256": "21726c10dcf9e11a1bc65ffab39bb4df9a068d87d16f1946d8f54d44860395a5"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/LM_CC_failure_does_not_fall_back.stderr",
+        "sha256": "bf6fe993884f8cc111cc8950806e7f4967aa9107e1453e0b5efbfe3576522441"
+      }
+    },
+    {
+      "name": "CC_failure_does_not_fall_back",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/missing compiler",
+        "PATH": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers"
+      },
+      "exit_code": 3,
+      "seconds": 0.0014,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/CC_failure_does_not_fall_back.stdout",
+        "sha256": "21726c10dcf9e11a1bc65ffab39bb4df9a068d87d16f1946d8f54d44860395a5"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/CC_failure_does_not_fall_back.stderr",
+        "sha256": "bf6fe993884f8cc111cc8950806e7f4967aa9107e1453e0b5efbfe3576522441"
+      }
+    },
+    {
+      "name": "default_gcc_when_both_unset",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers"
+      },
+      "exit_code": 0,
+      "seconds": 0.0014,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/default_gcc_when_both_unset.stdout",
+        "sha256": "392a0c522639eb6f3cde568befc00c28a4f67a524f5a061fa96c53bf4a9aa97c"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/default_gcc_when_both_unset.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "empty_CC_selects_default_gcc",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": "",
+        "CC": "",
+        "PATH": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers"
+      },
+      "exit_code": 0,
+      "seconds": 0.0015,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/empty_CC_selects_default_gcc.stdout",
+        "sha256": "392a0c522639eb6f3cde568befc00c28a4f67a524f5a061fa96c53bf4a9aa97c"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/empty_CC_selects_default_gcc.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "shell_words_are_one_filename",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": "gcc -O2",
+        "PATH": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers"
+      },
+      "exit_code": 3,
+      "seconds": 0.0014,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/shell_words_are_one_filename.stdout",
+        "sha256": "21726c10dcf9e11a1bc65ffab39bb4df9a068d87d16f1946d8f54d44860395a5"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/shell_words_are_one_filename.stderr",
+        "sha256": "2fa79f1f745e54d94bd583ea0325e84d141d209bd94234ab9bb5517f7b945db6"
+      }
+    },
+    {
+      "name": "relative_PATH_before_child_chdir",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc-run",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/child cwd",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative-child.stdout",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative-child.stderr"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": "CC compiler with spaces",
+        "PATH": "relative compilers"
+      },
+      "exit_code": 0,
+      "seconds": 0.0157,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative_PATH_before_child_chdir.stdout",
+        "sha256": "7f27a5f9119ab52f7a5bac43024e4d5f97a854bd24f5bebc977d86a5a7025086"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative_PATH_before_child_chdir.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "child_logs": {
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative-child.stdout": "fee0c9edcd2f4a0e09f1b9b49eaab79d1a5775bc577db3c75f690d4c0eadc309",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative-child.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "absolute_space_path_exec",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "cc-run",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/child cwd",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/absolute-child.stdout",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/absolute-child.stderr"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers/LM compiler with spaces",
+        "CC": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/missing compiler",
+        "PATH": ""
+      },
+      "exit_code": 0,
+      "seconds": 0.0158,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/absolute_space_path_exec.stdout",
+        "sha256": "5ce56db8c56148961caa44652188a501f404c63e5e1c87f3c8b777472a5d6c20"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/absolute_space_path_exec.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "child_logs": {
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/absolute-child.stdout": "6e44583d7367849eb95bdb566400bb0929dbd422462c1048c2661819103ff5f8",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/absolute-child.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "relative_explicit_program_path",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "find",
+        "relative compilers/CC compiler with spaces"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": ""
+      },
+      "exit_code": 0,
+      "seconds": 0.0015,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative_explicit_program_path.stdout",
+        "sha256": "2d152918839dec0907880a55f5a251be8191d4466b826b36c734c32862b2887c"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/relative_explicit_program_path.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "empty_PATH_component",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "find",
+        "local compiler"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": ":/missing"
+      },
+      "exit_code": 0,
+      "seconds": 0.0014,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/empty_PATH_component.stdout",
+        "sha256": "14747cbc6034f2f93bce532e99e607024c4f628267b0aaf20b0bc4fab5b5f024"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/empty_PATH_component.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "copy_executable_0755",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "copy",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/source755",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/copied directory with spaces/copied executable"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "seconds": 0.0076,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copy_executable_0755.stdout",
+        "sha256": "73b0450833ae8da375b06f3a2cf5a6052fa5cf073c429f864a5b1dc62c5a82af"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copy_executable_0755.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "execute_copied_ELF_via_actual_os_run",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "find-run",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/copied directory with spaces/copied executable",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/child cwd",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copied-child.stdout",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copied-child.stderr"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "seconds": 0.0157,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/execute_copied_ELF_via_actual_os_run.stdout",
+        "sha256": "cd397f04aa22df2ddb276cbac94d4e0d16fd3fdecf46a17da38b4aae2c352dcf"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/execute_copied_ELF_via_actual_os_run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "child_logs": {
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copied-child.stdout": "ed039d3f42eb80ef667626b41cb5f66cce023be9aad4abeb03136452b13bb8a6",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copied-child.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "copy_nonexecutable_0644_rejected",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "copy",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/source0644",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/rejected non-executable copy"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 3,
+      "seconds": 0.0076,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copy_nonexecutable_0644_rejected.stdout",
+        "sha256": "bcbc852bd73af3ac6c27990e110cdf6ce69177bb349ef476cde622fa8c1e02c8"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/copy_nonexecutable_0644_rejected.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "find_nonexecutable_refused",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "find",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/source0644"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 3,
+      "seconds": 0.0016,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/find_nonexecutable_refused.stdout",
+        "sha256": "21726c10dcf9e11a1bc65ffab39bb4df9a068d87d16f1946d8f54d44860395a5"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/find_nonexecutable_refused.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "find_directory_refused",
+      "argv": [
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/probe",
+        "find",
+        "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd/relative compilers"
+      ],
+      "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/parent cwd",
+      "controlled_environment": {
+        "LM_CC": null,
+        "CC": null,
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 3,
+      "seconds": 0.0015,
+      "stdout": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/find_directory_refused.stdout",
+        "sha256": "21726c10dcf9e11a1bc65ffab39bb4df9a068d87d16f1946d8f54d44860395a5"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_platform_generated_probe_8gzfujy_/logs/find_directory_refused.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "LM_CC_precedes_CC",
+      "status": "passed"
+    },
+    {
+      "name": "CC_when_LM_CC_unset",
+      "status": "passed"
+    },
+    {
+      "name": "empty_LM_CC_uses_CC",
+      "status": "passed"
+    },
+    {
+      "name": "LM_CC_failure_does_not_fall_back",
+      "status": "passed"
+    },
+    {
+      "name": "CC_failure_does_not_fall_back",
+      "status": "passed"
+    },
+    {
+      "name": "default_gcc_when_both_unset",
+      "status": "passed"
+    },
+    {
+      "name": "empty_CC_selects_default_gcc",
+      "status": "passed"
+    },
+    {
+      "name": "shell_words_are_one_filename",
+      "status": "passed"
+    },
+    {
+      "name": "relative_PATH_resolved_in_parent",
+      "status": "passed"
+    },
+    {
+      "name": "space_path_and_symlink_spelling_survive_exec",
+      "status": "passed"
+    },
+    {
+      "name": "relative_explicit_path",
+      "status": "passed"
+    },
+    {
+      "name": "empty_PATH_component_uses_parent_cwd",
+      "status": "passed"
+    },
+    {
+      "name": "copy_0755_preserves_bytes_and_mode",
+      "status": "passed"
+    },
+    {
+      "name": "copied_ELF_really_executes",
+      "status": "passed"
+    },
+    {
+      "name": "nonexecutables_are_not_promoted",
+      "status": "passed"
+    },
+    {
+      "name": "resolver_refuses_nonexecutable",
+      "status": "passed"
+    },
+    {
+      "name": "resolver_refuses_directory",
+      "status": "passed"
+    },
+    {
+      "name": "generated_inputs_unchanged",
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "probe_sha256": "320ffddd95a38fa7cf6ec8e294878d3b3c60b5dbb88d5cfdb83cb06a831dd0e2",
+  "inputs_after": {
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/lmxtool_methods.c": "00ba4095e519d85e6e2ba1c06c69c6bdf60ba9e700347d06ade7d86ec6b5ebea",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_seed_recovery/snapshot_722b03/l2_libc.c": "519bc6e5d9660c67ac08121ea4bac8beaa5879a20a1d40957da173495531a02e",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/headers/l2src/lmxtool_methods.lm1.h": "321c6182dbdf68cbf4fa482f063a712cec0b6c18557ca06acc045322440f01b6",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/receipt.json": "5f9a7dfb886d705b72f2cc1a1e7ed5dc6ea77655f35d9ca8b69d9947ed1a3c43"
+  },
+  "source_modes": {
+    "source755": "0o755",
+    "copied": "0o755",
+    "source644": "0o644",
+    "refused_target": "0o644"
+  }
+}

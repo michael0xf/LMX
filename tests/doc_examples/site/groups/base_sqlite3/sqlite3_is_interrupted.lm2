@@ -1,0 +1,3 @@
+int:
+    observed := db\sql\sqlite3\is_interrupted(inputSqlite31)
+    matches := observed = expected

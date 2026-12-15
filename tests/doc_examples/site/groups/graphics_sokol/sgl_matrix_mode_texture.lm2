@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\gpu\sokol\sgl_matrix_mode_texture()
+    settingsChanged := 0

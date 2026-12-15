@@ -1,0 +1,4 @@
+while: run
+    q :@int p
+    if: more
+        r :@@int (@q)

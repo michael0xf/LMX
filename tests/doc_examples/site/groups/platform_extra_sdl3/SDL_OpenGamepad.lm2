@@ -1,0 +1,2 @@
+address :@io\input\sdl\SDL_Gamepad io\input\sdl\OpenGamepad(instance_id)
+hasAddress :int (address != 0)

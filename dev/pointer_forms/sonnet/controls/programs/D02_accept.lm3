@@ -1,0 +1,8 @@
+# D02_accept: the declaration is accepted
+# Form: @(2)int: ptr_to_ptr
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        @(2)int: ptr_to_ptr
+        data\seen := 42

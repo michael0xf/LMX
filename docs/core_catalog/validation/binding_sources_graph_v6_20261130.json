@@ -1,0 +1,1842 @@
+{
+  "format": "lmx.typed-adapter-plans.v1",
+  "status": "BINDINGS_REEMITTED_FROM_PRESERVED_PLANS",
+  "mode": "bindings-only",
+  "components": 181,
+  "counts": {
+    "entries": 54970,
+    "callable": 33256,
+    "parameters": 141770,
+    "typed_facades": 32155,
+    "direct_scalar": 1101
+  },
+  "component_reports": [
+    {
+      "component": "acoustic:jansson",
+      "entries": 125,
+      "plan_file": "adapter_plans/acoustic_jansson.lmx",
+      "catalog_file": "catalog/acoustic_jansson.lmx",
+      "binding_file": "bindings/acoustic_jansson.lm3",
+      "plan_sha256": "71c35d2c1349e500f4dba0e95e1bea378da62896559e83e412655bb239be71af",
+      "catalog_sha256": "da130c8ca9d2e6b19858cbab1b74405e92d23cd05644f1f7096293991f05dcb8",
+      "binding_sha256": "fc338b496c54874de2cce4ab2749716dbef0f71b25d0689a4b0c3f41f50665c5"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "entries": 2610,
+      "plan_file": "adapter_plans/acoustic_liquid_dsp.lmx",
+      "catalog_file": "catalog/acoustic_liquid_dsp.lmx",
+      "binding_file": "bindings/acoustic_liquid_dsp.lm3",
+      "plan_sha256": "4b329efc2ac5cc150832d07c53167d998967842df0cf8905f87c8fe1a3570c80",
+      "catalog_sha256": "7f4527f86e03edcaf27d75d3ff61a6a810b08015e67d46b0fc48f20902c42c15",
+      "binding_sha256": "a6d2168957c995a19a7394d4c0ce76a6749693000b2a65648da34cf33b4b16b8"
+    },
+    {
+      "component": "acoustic:quiet",
+      "entries": 82,
+      "plan_file": "adapter_plans/acoustic_quiet.lmx",
+      "catalog_file": "catalog/acoustic_quiet.lmx",
+      "binding_file": "bindings/acoustic_quiet.lm3",
+      "plan_sha256": "e89210dd501f054f8b9a5500097241c3b3934273ac93f9ec8c5b660cfb2bf42a",
+      "catalog_sha256": "684a832ce95ddbca9b789b46a905fc4ff569412ca36537708d6c1f4d6498a06b",
+      "binding_sha256": "b51473e4a69eae714f15de6932dac87928151191db786cfd6ac4f51e2f3e536e"
+    },
+    {
+      "component": "archives:cmp",
+      "entries": 178,
+      "plan_file": "adapter_plans/archives_cmp.lmx",
+      "catalog_file": "catalog/archives_cmp.lmx",
+      "binding_file": "bindings/archives_cmp.lm3",
+      "plan_sha256": "e212a7714d5ad51d49c57ec64b969c329b386d49def3942e80b6d3233e2feb4c",
+      "catalog_sha256": "f0d8d2c8b12b5226c8eae20843bbebfaf4411b93b23e18d28909593175ed4330",
+      "binding_sha256": "16ecd7aa080baf04d5127add513b666aabdb32d63d0930bf295a8b8026bc83ba"
+    },
+    {
+      "component": "archives:kuba_zip",
+      "entries": 43,
+      "plan_file": "adapter_plans/archives_kuba_zip.lmx",
+      "catalog_file": "catalog/archives_kuba_zip.lmx",
+      "binding_file": "bindings/archives_kuba_zip.lm3",
+      "plan_sha256": "4d60ca700954a034697feed6905197a153aa3e9fa86c84102c68eab4f9362d24",
+      "catalog_sha256": "247c83506b77d813a23e47d006e8394bceeef0fc3dae9693bab83e188beaf7f5",
+      "binding_sha256": "b68ce9fcb6e49b722bb2ffa6a34d3b43091b3e128c1801ad31544092bc49b243"
+    },
+    {
+      "component": "archives:lzma_sdk",
+      "entries": 521,
+      "plan_file": "adapter_plans/archives_lzma_sdk.lmx",
+      "catalog_file": "catalog/archives_lzma_sdk.lmx",
+      "binding_file": "bindings/archives_lzma_sdk.lm3",
+      "plan_sha256": "2c50702ccd915a4b8bc7eed3f6c6abc55e6ff8f2c37643b6c3086d62e2532d39",
+      "catalog_sha256": "3670b351cc170fd223742ea6590d9f25f8c5051a9e7a35868f8acb7e6d6683e9",
+      "binding_sha256": "a2c9599bdb715a6e46adbfb01e8c8f5e1fbc226247cd544a632f327ab057c9e7"
+    },
+    {
+      "component": "archives:mpack",
+      "entries": 450,
+      "plan_file": "adapter_plans/archives_mpack.lmx",
+      "catalog_file": "catalog/archives_mpack.lmx",
+      "binding_file": "bindings/archives_mpack.lm3",
+      "plan_sha256": "0ee419feebb773812fa438463f6f21f196e023c8e08b686d392af4f6a344c31a",
+      "catalog_sha256": "0a85f06e0eeb204fadb25adcd23d3f4cc3b6c9f63cc9e756057a36c10062a48e",
+      "binding_sha256": "b939b48a1d847a95f9697af532fdeb15c2bf5192d93f2d31d40e6a63f65b60cc"
+    },
+    {
+      "component": "archives:nanopb",
+      "entries": 212,
+      "plan_file": "adapter_plans/archives_nanopb.lmx",
+      "catalog_file": "catalog/archives_nanopb.lmx",
+      "binding_file": "bindings/archives_nanopb.lm3",
+      "plan_sha256": "adb00fe08ce7bb84ddae8062548164408bbbb6d092958e86f6ad6b6be86e3a30",
+      "catalog_sha256": "792bf9d11fd4c77060a28fc1211802f500838e721b19b46a00eed77ccc83b229",
+      "binding_sha256": "1250bed9834ad68994d71b6ae89cbb638c0056a4e7064632bb76954c45c4fe4a"
+    },
+    {
+      "component": "archives:zstd",
+      "entries": 197,
+      "plan_file": "adapter_plans/archives_zstd.lmx",
+      "catalog_file": "catalog/archives_zstd.lmx",
+      "binding_file": "bindings/archives_zstd.lm3",
+      "plan_sha256": "f30514c55bd5921373fe9f1b47cd792cbd3168c45f02ea89102a76441e94e8a6",
+      "catalog_sha256": "d9396c26f1f790133813236543d6b3f9d5b24b6f16b9b22765eeb9b018ed8754",
+      "binding_sha256": "cd2c63ffa3d58c069f5edef8a939725ddb8f8f91d946aa8627f1588b85807c9a"
+    },
+    {
+      "component": "base:cephes",
+      "entries": 135,
+      "plan_file": "adapter_plans/base_cephes.lmx",
+      "catalog_file": "catalog/base_cephes.lmx",
+      "binding_file": "bindings/base_cephes.lm3",
+      "plan_sha256": "dff01abac5df3d9f5ae4b44b48df78168e5ac286bf093316fd814c2f20a11687",
+      "catalog_sha256": "1d14c9a9b08ed936213f6b50151520d85dce95f4fb335df0e4fe937d7d5a3249",
+      "binding_sha256": "a9938b69b9aa8695d8f5519f569f0eba1ed71ab515a864fa56dcd81949b19e3b"
+    },
+    {
+      "component": "base:cmpfit",
+      "entries": 4,
+      "plan_file": "adapter_plans/base_cmpfit.lmx",
+      "catalog_file": "catalog/base_cmpfit.lmx",
+      "binding_file": "bindings/base_cmpfit.lm3",
+      "plan_sha256": "685b3ccfbc8050a8c921f665fcc7fa05fd1c269b49d42c1075c87fe5e95744f8",
+      "catalog_sha256": "f36ef8a787a823a873c0e890cb77f387294caf1877712c101a9baa1108cde50e",
+      "binding_sha256": "37657bb6e942559474469586d92762c18c3f38ff63bce8d8a6d85fa6c8b34f69"
+    },
+    {
+      "component": "base:cquadpack",
+      "entries": 75,
+      "plan_file": "adapter_plans/base_cquadpack.lmx",
+      "catalog_file": "catalog/base_cquadpack.lmx",
+      "binding_file": "bindings/base_cquadpack.lm3",
+      "plan_sha256": "5029a4dcf1ddf2650e58a7e57935dae5f6fe51c5ae10d5d2def205aaa3e7f209",
+      "catalog_sha256": "d024d65c79cedd3c5fa962d97e533bc6862fbb50ebcdba2c501548f8b3841e94",
+      "binding_sha256": "71311fe28f33d1e112bc0b1f09cb62b4f262d237cfcda237069fe7b98c759cc0"
+    },
+    {
+      "component": "base:curl",
+      "entries": 318,
+      "plan_file": "adapter_plans/base_curl.lmx",
+      "catalog_file": "catalog/base_curl.lmx",
+      "binding_file": "bindings/base_curl.lm3",
+      "plan_sha256": "381f3f6a532d41847a6d65364c6336f4633dbe878fc7305079f855eedb8068cd",
+      "catalog_sha256": "d7749ad0444f151260407549923459fc4c48db646e2fb0483deb945de7dbfbd2",
+      "binding_sha256": "7a67c01f8d452106d887465a522bb37ac3fb81d4a2630a25cbb539f0b7132370"
+    },
+    {
+      "component": "base:decnumber",
+      "entries": 351,
+      "plan_file": "adapter_plans/base_decnumber.lmx",
+      "catalog_file": "catalog/base_decnumber.lmx",
+      "binding_file": "bindings/base_decnumber.lm3",
+      "plan_sha256": "62fab8cedba2254e7075096e5752631c1c49c3e7ea8983b59e95628c4bbde472",
+      "catalog_sha256": "634320170250e52f43ed5a1928e04adb7c184fe66eb93ef128aec4304582e59c",
+      "binding_sha256": "cbc3b4dbf6effbae5c13295551c0ad6b95906742f4e63789abe18de67b3ab321"
+    },
+    {
+      "component": "base:kissfft",
+      "entries": 20,
+      "plan_file": "adapter_plans/base_kissfft.lmx",
+      "catalog_file": "catalog/base_kissfft.lmx",
+      "binding_file": "bindings/base_kissfft.lm3",
+      "plan_sha256": "b726bc284cf33b82b32b4afa4f676bc88960a960aac0a2a1038e8e97531bb95e",
+      "catalog_sha256": "2327dcc34ccafb02a767890ca58710f8b34ac52fec900cc9c55f16bf1d5814b8",
+      "binding_sha256": "05b42c6ad80c4abc9ae41f67f0d425018787d784801859597e6ffc991fb31d02"
+    },
+    {
+      "component": "base:klib",
+      "entries": 440,
+      "plan_file": "adapter_plans/base_klib.lmx",
+      "catalog_file": "catalog/base_klib.lmx",
+      "binding_file": "bindings/base_klib.lm3",
+      "plan_sha256": "9c62794e2042e5b21aba62ddffebcae3a69a8f3a7158a64f7276e5abaa893bcd",
+      "catalog_sha256": "a6627f016d292cfe26053daf5d4cb9982a6b6aefdff6cb30e9ff4351841c942b",
+      "binding_sha256": "387f2d70b1f7c0507877420cabc0ff59a2e01de45bbf4c80cba64169672c4390"
+    },
+    {
+      "component": "base:libsodium",
+      "entries": 772,
+      "plan_file": "adapter_plans/base_libsodium.lmx",
+      "catalog_file": "catalog/base_libsodium.lmx",
+      "binding_file": "bindings/base_libsodium.lm3",
+      "plan_sha256": "d3a1acc4862569a8b1d08d987343279d8fa8096a6cc073dc3c40c49bf6b32631",
+      "catalog_sha256": "89a478383abb704f8e495e61e29d9dc104d4636a0f63959d31c21e8c0c699c31",
+      "binding_sha256": "3adfc4c5de6132b4da46c0c2fd1768072d41ead3c9b69b8c0b9959161752135e"
+    },
+    {
+      "component": "base:libtommath",
+      "entries": 197,
+      "plan_file": "adapter_plans/base_libtommath.lmx",
+      "catalog_file": "catalog/base_libtommath.lmx",
+      "binding_file": "bindings/base_libtommath.lm3",
+      "plan_sha256": "3899435da51086b771000ccf08997ffaec8b43a730959f14928b10f1ed04df40",
+      "catalog_sha256": "92fdf3f4e63f2b5c5c14eb652dccbb150b2f191722818075ffb2d6b0cb533610",
+      "binding_sha256": "991bb8d8b92f9caec46a48e0c983e9d74b5407a166d711cf24eff9a795554ec3"
+    },
+    {
+      "component": "base:linmath",
+      "entries": 65,
+      "plan_file": "adapter_plans/base_linmath.lmx",
+      "catalog_file": "catalog/base_linmath.lmx",
+      "binding_file": "bindings/base_linmath.lm3",
+      "plan_sha256": "6468de88b8d943fedfba626de8b022969386047635fb5abf2678c969485f3e75",
+      "catalog_sha256": "27ae3c2519cef076693bca7bdaefdfe13a05acdcf5a63dd4b113e164d81a7e19",
+      "binding_sha256": "f236d9564ca376cccc97f1d7290197c41df4db72c577473c577ce7d76af33295"
+    },
+    {
+      "component": "base:mbedtls",
+      "entries": 1347,
+      "plan_file": "adapter_plans/base_mbedtls.lmx",
+      "catalog_file": "catalog/base_mbedtls.lmx",
+      "binding_file": "bindings/base_mbedtls.lm3",
+      "plan_sha256": "7131e0eacf1a6217eba1b3d27485beddabec714090cdb87970356b64e593018d",
+      "catalog_sha256": "3f5e03f3ca9dadbaddd79e3e388ed60cf35d04a4dd94d1f230d2146ee0685f83",
+      "binding_sha256": "46bd1902e58e0039815654c5f287043e8934c6f18068f941f080df6cf0182d66"
+    },
+    {
+      "component": "base:mpdecimal",
+      "entries": 347,
+      "plan_file": "adapter_plans/base_mpdecimal.lmx",
+      "catalog_file": "catalog/base_mpdecimal.lmx",
+      "binding_file": "bindings/base_mpdecimal.lm3",
+      "plan_sha256": "d6d49f234f0eca75f214858e11cadea0b325bc02b4f0817f4df2d9256f2c7511",
+      "catalog_sha256": "e7c94667911eabd2be192c1f0ee9ddc8e1c51e360bd82f106a6493bdc0e498e7",
+      "binding_sha256": "b10e24a05621040d0425c20acd30b67430a244bdcb3ec5be2b652a6ef5e97e30"
+    },
+    {
+      "component": "base:sljit",
+      "entries": 135,
+      "plan_file": "adapter_plans/base_sljit.lmx",
+      "catalog_file": "catalog/base_sljit.lmx",
+      "binding_file": "bindings/base_sljit.lm3",
+      "plan_sha256": "a535dea9140fd5e8dbd8d53d8da9b99662bce3228d8e16dc167f6e57403c8154",
+      "catalog_sha256": "0206ff2d176bb443fe5069a4c6df77e93db18ee9698da4bf5387128dc3acbffc",
+      "binding_sha256": "f6aff4c87e0233666efea2112ba2a26fb8defef7f8ed1359234b1d43ca9a3429"
+    },
+    {
+      "component": "base:sobol",
+      "entries": 18,
+      "plan_file": "adapter_plans/base_sobol.lmx",
+      "catalog_file": "catalog/base_sobol.lmx",
+      "binding_file": "bindings/base_sobol.lm3",
+      "plan_sha256": "17be7bcc5807afdbd4b86b16aea87125ef8053e13f12645241f7d2f23c49d2c4",
+      "catalog_sha256": "37c4c7c410b76d17fcffe1c9c5b39b99b0bc3b4e8805d25d78d04c8b34c74c70",
+      "binding_sha256": "dea30f897525d8a448758b03d86b8d7b3956ae44c99632b73240d31a32982453"
+    },
+    {
+      "component": "base:sparse_grid_hw",
+      "entries": 118,
+      "plan_file": "adapter_plans/base_sparse_grid_hw.lmx",
+      "catalog_file": "catalog/base_sparse_grid_hw.lmx",
+      "binding_file": "bindings/base_sparse_grid_hw.lm3",
+      "plan_sha256": "4591712eb998c68b92cd253f6c7172bde3a8acc2842cc90498682f02d9753a80",
+      "catalog_sha256": "a6553f36e0397c21ce73d144459b8943f5d026693c28da0a720cbd5659325483",
+      "binding_sha256": "7221ab3badf19807129e2b04d2b8522713bbf3acd922dfd3a89470e40e185f28"
+    },
+    {
+      "component": "base:sqlite3",
+      "entries": 477,
+      "plan_file": "adapter_plans/base_sqlite3.lmx",
+      "catalog_file": "catalog/base_sqlite3.lmx",
+      "binding_file": "bindings/base_sqlite3.lm3",
+      "plan_sha256": "343aaedf923deee2cb70e5b1ade5229398a0bf97e2a05e8fcab76624878e9697",
+      "catalog_sha256": "1ccf348e8d031b7eaf58fe80ad994d03cdff84608364df55e28dcba2df422a31",
+      "binding_sha256": "95e7690dba0f2b2216af2a13335e8c9336b807fee311b69f77f987005beaa64d"
+    },
+    {
+      "component": "base:stb",
+      "entries": 1563,
+      "plan_file": "adapter_plans/base_stb.lmx",
+      "catalog_file": "catalog/base_stb.lmx",
+      "binding_file": "bindings/base_stb.lm3",
+      "plan_sha256": "66f76a84c0ef0bada2d30a55eb44bbcf460d08e0a75766f52591a748038391f4",
+      "catalog_sha256": "c6edb7ae33d6a065e06d8669d1f9b90585139a4a5e1a4d841d055cceda9c8d1f",
+      "binding_sha256": "123a2e5981055729fc4e9a0a9c453cdd175aa6119d13151a5076eb5758ae6982"
+    },
+    {
+      "component": "base:stc",
+      "entries": 561,
+      "plan_file": "adapter_plans/base_stc.lmx",
+      "catalog_file": "catalog/base_stc.lmx",
+      "binding_file": "bindings/base_stc.lm3",
+      "plan_sha256": "981b656231965ffd1daefbef22c68db0ff2ea592291cb2c249c7a428f2bd5abf",
+      "catalog_sha256": "1696ece5a3bd63307b7544126300175ed19f729d2f368fcfc0f179ac69363d9b",
+      "binding_sha256": "a551148a9c2e0b7a8c78b1ec4a5ef668bff6f4d175704859a0411e88a1276d3e"
+    },
+    {
+      "component": "base:stroud_rule",
+      "entries": 544,
+      "plan_file": "adapter_plans/base_stroud_rule.lmx",
+      "catalog_file": "catalog/base_stroud_rule.lmx",
+      "binding_file": "bindings/base_stroud_rule.lm3",
+      "plan_sha256": "94354d143f550896f51e83af0c6fb6e7f67bc486b155d1188d20bfa8af8d4043",
+      "catalog_sha256": "bc7992a44397eaa5b0fb74be77b18e6269e4246caa2576be533fb21581ea804f",
+      "binding_sha256": "910031db05a4424021e5ffd3c908c9001b4ad8f8dd8f516a52b02406d43a1742"
+    },
+    {
+      "component": "base:tinyspline",
+      "entries": 106,
+      "plan_file": "adapter_plans/base_tinyspline.lmx",
+      "catalog_file": "catalog/base_tinyspline.lmx",
+      "binding_file": "bindings/base_tinyspline.lm3",
+      "plan_sha256": "814b8ff018e4c9d57273611099522f67ef802d61c8fa053e2468db2ad898de67",
+      "catalog_sha256": "bf3829d17e4cb86a83f515d5edd77979edc4f9267aacd7cfa61bcb121a1dddd6",
+      "binding_sha256": "8d35f7485ab6f9aa95501fe9945a68625988178daa790ec0bc7110dc637b0cd0"
+    },
+    {
+      "component": "base:wavelib",
+      "entries": 69,
+      "plan_file": "adapter_plans/base_wavelib.lmx",
+      "catalog_file": "catalog/base_wavelib.lmx",
+      "binding_file": "bindings/base_wavelib.lm3",
+      "plan_sha256": "742974c7e75e68c6d2d008713272c5ec75cb166f92b3a43d2b75f70c25593835",
+      "catalog_sha256": "775473fd3fde1551672ae8f24e4a7eade514c57e3e0b0a14aa2bd0691a48dde1",
+      "binding_sha256": "22d0d008dc6e00c37459390f41aaa08036714456d5d4509b9010d9fc8ee87652"
+    },
+    {
+      "component": "base:xoshiro",
+      "entries": 8,
+      "plan_file": "adapter_plans/base_xoshiro.lmx",
+      "catalog_file": "catalog/base_xoshiro.lmx",
+      "binding_file": "bindings/base_xoshiro.lm3",
+      "plan_sha256": "ebcd9e3084f07908fcdfe83f51ee966450c5e9dc3fa54ffe1c0ad23f5f40cf85",
+      "catalog_sha256": "64b12643dac6c0d8ba24341a7dec14875b0e140d0f07852a24858cac9dd5aa50",
+      "binding_sha256": "d2ddd82eebc5b6fb467e62241677b1e0b152390d0c9534498a40c0e2f207e972"
+    },
+    {
+      "component": "base:zlib",
+      "entries": 120,
+      "plan_file": "adapter_plans/base_zlib.lmx",
+      "catalog_file": "catalog/base_zlib.lmx",
+      "binding_file": "bindings/base_zlib.lm3",
+      "plan_sha256": "4e25b95678a5b5aa147ae217a442468bffe9af31d23cf4d4bd9456ad62d4c993",
+      "catalog_sha256": "265f4ea804ca281a714e7e4d5d9dc45be817a8b85dbde3ece25b7b59cee6aa8c",
+      "binding_sha256": "67ba79dc1dee7dd9eba5506811b7c3011e814bcb5905b73f166330fbda05f5d0"
+    },
+    {
+      "component": "bundles_extra:cute_aseprite",
+      "entries": 40,
+      "plan_file": "adapter_plans/bundles_extra_cute_aseprite.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_aseprite.lmx",
+      "binding_file": "bindings/bundles_extra_cute_aseprite.lm3",
+      "plan_sha256": "0aadb5b02e41256b177b2e45b2b0f7fb2f96f121684c67dc7e26cb5847c4f105",
+      "catalog_sha256": "e49265c0967ddb6a8392865212b473f5a0b0a96a004131b22427db0d71b27eab",
+      "binding_sha256": "b2c662168879015fa0617d7709296037f7d5908b59ac01285388d8cb216701ef"
+    },
+    {
+      "component": "bundles_extra:cute_c2",
+      "entries": 116,
+      "plan_file": "adapter_plans/bundles_extra_cute_c2.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_c2.lmx",
+      "binding_file": "bindings/bundles_extra_cute_c2.lm3",
+      "plan_sha256": "6ed0734635450e0a8263b3b9c7aa7d367be1ecad5f48240d2d59c9f6b5e0f933",
+      "catalog_sha256": "5efb34f9f427e028ad1925ad2b306717e9d00f3dc8d9f305df119ee93754f3f2",
+      "binding_sha256": "7e032ef69e1c9bb41ea9996ff67072417191d769730526370255a3eb72d27d7f"
+    },
+    {
+      "component": "bundles_extra:cute_net",
+      "entries": 502,
+      "plan_file": "adapter_plans/bundles_extra_cute_net.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_net.lmx",
+      "binding_file": "bindings/bundles_extra_cute_net.lm3",
+      "plan_sha256": "f2913eb7d5bc8e2c8c94cf6642a8c7d86aff9bf8cfe73ec7c1bb7588a52cd6ba",
+      "catalog_sha256": "0a14cace9c756ac4cbbede5374a63472ae49628938b52663aac3a2538ad55fae",
+      "binding_sha256": "ac6bbdd3b8e4f1e5b86aceed8617c308499544d67fbf9d9004a298a4ed3ff95c"
+    },
+    {
+      "component": "bundles_extra:cute_png",
+      "entries": 71,
+      "plan_file": "adapter_plans/bundles_extra_cute_png.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_png.lmx",
+      "binding_file": "bindings/bundles_extra_cute_png.lm3",
+      "plan_sha256": "140ab20b699a8d077ce9cfe54e81e1b57ced7973b3380dec6ccb10f51d3f0aeb",
+      "catalog_sha256": "22eadfbbe51b2ac2cf6ca4030bebb4f9c116f8197e7d14c7b70b52f455fdefb2",
+      "binding_sha256": "3809609ad4ff76df53d5d5bf6c4ad7cce98ee45a2b0bc9862b8bd56549737b0c"
+    },
+    {
+      "component": "bundles_extra:cute_sound",
+      "entries": 142,
+      "plan_file": "adapter_plans/bundles_extra_cute_sound.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_sound.lmx",
+      "binding_file": "bindings/bundles_extra_cute_sound.lm3",
+      "plan_sha256": "e1915416af82ff646abf871e16f85cb933ef8ff90b8535df19d565c49b634920",
+      "catalog_sha256": "92e0c3c18cdd9a5623bc87264ec95579548a798e77f04643c95aef00bf1ddd17",
+      "binding_sha256": "4e3bd2526c5a34bb7a8b689cde3e3a863b3140755122862dfc8078bf9181074f"
+    },
+    {
+      "component": "bundles_extra:cute_spritebatch",
+      "entries": 71,
+      "plan_file": "adapter_plans/bundles_extra_cute_spritebatch.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_spritebatch.lmx",
+      "binding_file": "bindings/bundles_extra_cute_spritebatch.lm3",
+      "plan_sha256": "4788b4e249c93742de159a4cdc50dd8bb529c19380d6c799ba6fe9f67ebf4f70",
+      "catalog_sha256": "abd898759636c5bdb49dc0f3e63b736208fa78ec51db3dc83bc16f1e785e80ff",
+      "binding_sha256": "3df27c5f65ce0fc836b7cc1c1d9b4bdff26fe0874d864b17026e15635dd5cee4"
+    },
+    {
+      "component": "bundles_extra:cute_sync",
+      "entries": 54,
+      "plan_file": "adapter_plans/bundles_extra_cute_sync.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_sync.lmx",
+      "binding_file": "bindings/bundles_extra_cute_sync.lm3",
+      "plan_sha256": "3ec7f8201bc6d42135ba6c7c873c7c3d160a4218d89166854541dca620af1510",
+      "catalog_sha256": "d24f760c69c1c6b0deee83158c103fc482a86a49d9507a690ec55655ed0420cb",
+      "binding_sha256": "f868ad78d0ad1182e72980a7f5ea6ee8b4c659f92e493996b50c40378cb84f7d"
+    },
+    {
+      "component": "bundles_extra:cute_tiled",
+      "entries": 97,
+      "plan_file": "adapter_plans/bundles_extra_cute_tiled.lmx",
+      "catalog_file": "catalog/bundles_extra_cute_tiled.lmx",
+      "binding_file": "bindings/bundles_extra_cute_tiled.lm3",
+      "plan_sha256": "281a2354be8cdab352fb9d363b5e518aefd4385bb3be84fdd5dfcf7c62cac430",
+      "catalog_sha256": "4c87ab359abdd5f13197f7c3ad02a17c83d808cac43b3d1c5ad2bfe29c61c23c",
+      "binding_sha256": "4b0c6e923962f1e28ddde9de8424961f53ef08a823a47001cece52a65563e6ac"
+    },
+    {
+      "component": "bundles_extra:ea_libc",
+      "entries": 80,
+      "plan_file": "adapter_plans/bundles_extra_ea_libc.lmx",
+      "catalog_file": "catalog/bundles_extra_ea_libc.lmx",
+      "binding_file": "bindings/bundles_extra_ea_libc.lm3",
+      "plan_sha256": "5f464d13894a94f72eaf3f8ef58adea038ba831e535bc948fec2fa8947605344",
+      "catalog_sha256": "f18b325685f1e022a9c87981e42f347798091114498f26cd666b0130cef17f15",
+      "binding_sha256": "aea7a308a0289337aa4ad6ce962349a14d2e10dc53a3f3941e317eb5287ce8cf"
+    },
+    {
+      "component": "bundles_extra:gb",
+      "entries": 585,
+      "plan_file": "adapter_plans/bundles_extra_gb.lmx",
+      "catalog_file": "catalog/bundles_extra_gb.lmx",
+      "binding_file": "bindings/bundles_extra_gb.lm3",
+      "plan_sha256": "886b4de920c58cacb7e1ae837bfcf6189db359f4b5c6ddcc3bb182aa1a8ad82b",
+      "catalog_sha256": "62efda863774f85b3e212d9b6f9bc0523032197abb37f456644be2bc54345c6f",
+      "binding_sha256": "3dfa94cb5ae530ab7d535fecff97fc20be0893444909a8940fd7393a737f0e5c"
+    },
+    {
+      "component": "channel_codes:libcorrect",
+      "entries": 42,
+      "plan_file": "adapter_plans/channel_codes_libcorrect.lmx",
+      "catalog_file": "catalog/channel_codes_libcorrect.lmx",
+      "binding_file": "bindings/channel_codes_libcorrect.lm3",
+      "plan_sha256": "42c1f402bdccdd058a091ce44a7e5ed669f296b3a5b94b5acc89554daec963e1",
+      "catalog_sha256": "e88372ac6ddf8a928f7eed7402a48be542b0cdf6cceaafdf35a1c4ab9ae77982",
+      "binding_sha256": "e849ec45de574eb02e15541544689dc6c33093d566bb0eee323fb45df486432b"
+    },
+    {
+      "component": "control_extra:coremqtt",
+      "entries": 116,
+      "plan_file": "adapter_plans/control_extra_coremqtt.lmx",
+      "catalog_file": "catalog/control_extra_coremqtt.lmx",
+      "binding_file": "bindings/control_extra_coremqtt.lm3",
+      "plan_sha256": "f1c75e2ce2041d903c1fddcbeecc563e2429de233e8561bbf520f80593034247",
+      "catalog_sha256": "95949376e5134220a50efed876ef65d8c66c9d509fd623ce969e2f463ee17481",
+      "binding_sha256": "90bdc96ca00f74bad365293b9ceb37b849abed0175efca2a1ec9227849a26a57"
+    },
+    {
+      "component": "control_extra:fixkalman",
+      "entries": 31,
+      "plan_file": "adapter_plans/control_extra_fixkalman.lmx",
+      "catalog_file": "catalog/control_extra_fixkalman.lmx",
+      "binding_file": "bindings/control_extra_fixkalman.lm3",
+      "plan_sha256": "fdc8bebb19fcb74a15258556f9db42dd86ca68923fcf8c3841a499b4f17fb82f",
+      "catalog_sha256": "dcbabf1120460ab7382ea50e7ddb0fdeb5b4fb907b5be47bc4475f61b4317db6",
+      "binding_sha256": "e92c10db261329b949cafe997312b3677c8f5f58875c522ab48cf5dc1ea7c983"
+    },
+    {
+      "component": "control_extra:fusion",
+      "entries": 56,
+      "plan_file": "adapter_plans/control_extra_fusion.lmx",
+      "catalog_file": "catalog/control_extra_fusion.lmx",
+      "binding_file": "bindings/control_extra_fusion.lm3",
+      "plan_sha256": "664a2061de9672b7e8b25d461bac5bdc584ef4979e6fc2fc254c3f915d29b16b",
+      "catalog_sha256": "4257edbafa0ff1fc1051e5de457cfe9ba2f0c25b795512ef3e848c18ab036899",
+      "binding_sha256": "70dc65d55eadab83bd9f8c2eca6c3564da594731aa856f63bfadbe60237e9395"
+    },
+    {
+      "component": "control_extra:libcanard",
+      "entries": 32,
+      "plan_file": "adapter_plans/control_extra_libcanard.lmx",
+      "catalog_file": "catalog/control_extra_libcanard.lmx",
+      "binding_file": "bindings/control_extra_libcanard.lm3",
+      "plan_sha256": "2bfff044f07da961b81cf0f043a6dc36c6fe143c3663ff20ad175b66fa3aaad9",
+      "catalog_sha256": "42ba4239069c8731f9eb445daccd8343a7b323fab3ac70dc203c26c19c405a4b",
+      "binding_sha256": "1c8339bc02960d2938d5d8ccfd3753484d9290c2610afabdc1e50efcb3cfe870"
+    },
+    {
+      "component": "control_extra:lwip",
+      "entries": 1256,
+      "plan_file": "adapter_plans/control_extra_lwip.lmx",
+      "catalog_file": "catalog/control_extra_lwip.lmx",
+      "binding_file": "bindings/control_extra_lwip.lm3",
+      "plan_sha256": "7054f7b18253103a2715c413c03e744c4a07d7bef0a81391475031d972bffacc",
+      "catalog_sha256": "4cc5c93942923b6a86f922b48f696592f2cdd4f31beead60aaa7be4a3affb89f",
+      "binding_sha256": "be5bdafc135bbb3407b3b1e1ce5acc356befe0756ae5ff72bae1a600a95eef92"
+    },
+    {
+      "component": "control_extra:nanomodbus",
+      "entries": 51,
+      "plan_file": "adapter_plans/control_extra_nanomodbus.lmx",
+      "catalog_file": "catalog/control_extra_nanomodbus.lmx",
+      "binding_file": "bindings/control_extra_nanomodbus.lm3",
+      "plan_sha256": "d10f7a850f193eec29d02efb940ff8edf36ac05550d668a47bf09fcf99ec8b96",
+      "catalog_sha256": "4c4dfdedb953dd5851a94ca38fd247e48f2e776a0caae42da70136d2f9692e01",
+      "binding_sha256": "e6348a43a8f7b28110d777a2fe0a275314cee79a82e96968b4554c87c0d6594e"
+    },
+    {
+      "component": "control_extra:pid",
+      "entries": 2,
+      "plan_file": "adapter_plans/control_extra_pid.lmx",
+      "catalog_file": "catalog/control_extra_pid.lmx",
+      "binding_file": "bindings/control_extra_pid.lm3",
+      "plan_sha256": "7a181988978049b549598a246d5b624f06c55bc5bc65d351ef475482b4c572b2",
+      "catalog_sha256": "9f2ca37bff96a10038afe87dd4f6639b1e5070fba4b8b8a415d36b537ecc0dd6",
+      "binding_sha256": "c0d13d2517ff983a373036c2a2e81fc6ab2fcb0b9004a59ac13461f7b0872b9b"
+    },
+    {
+      "component": "core_helpers:ryu",
+      "entries": 12,
+      "plan_file": "adapter_plans/core_helpers_ryu.lmx",
+      "catalog_file": "catalog/core_helpers_ryu.lmx",
+      "binding_file": "bindings/core_helpers_ryu.lm3",
+      "plan_sha256": "26837ba18d61db6ea86d15e9b9c46df487eaa101d4ebcc85beda7dcc2fb156f5",
+      "catalog_sha256": "4b2bc7a4575f28db0d7be38d61f23db98269818d1015004efbd6261c690088cf",
+      "binding_sha256": "b400f306f76f02fe81f5a61359ae2989dd137765cbed8bf98b43a116b89f2a83"
+    },
+    {
+      "component": "core_helpers:tlsf",
+      "entries": 21,
+      "plan_file": "adapter_plans/core_helpers_tlsf.lmx",
+      "catalog_file": "catalog/core_helpers_tlsf.lmx",
+      "binding_file": "bindings/core_helpers_tlsf.lm3",
+      "plan_sha256": "fc429832f78f8f6d8b89da9103f37340f8e2b5612287cabefbb794c466ec7771",
+      "catalog_sha256": "5d49df50aadcef054171afb0f625dc4556a060911bdefa6e80714f101d221470",
+      "binding_sha256": "07be09d6f38bb1eeb13b14c80753877f0caa0753984c87cb3fbb0a5517b79ed2"
+    },
+    {
+      "component": "databases:hiredis",
+      "entries": 488,
+      "plan_file": "adapter_plans/databases_hiredis.lmx",
+      "catalog_file": "catalog/databases_hiredis.lmx",
+      "binding_file": "bindings/databases_hiredis.lm3",
+      "plan_sha256": "d713b66e2abc0b3947269a70b43f791175ac5019c193e61e4600bbc57d945065",
+      "catalog_sha256": "f7e54a582cf01442511a93b56b84423fc8af1d44a5ef655250ba106a34f0f3b3",
+      "binding_sha256": "4f46c41b3df6f5c7ba6a90885de9c5deb4dd28871b6f700a1b90c63785e1dfa2"
+    },
+    {
+      "component": "databases:mongo_c_driver",
+      "entries": 2466,
+      "plan_file": "adapter_plans/databases_mongo_c_driver.lmx",
+      "catalog_file": "catalog/databases_mongo_c_driver.lmx",
+      "binding_file": "bindings/databases_mongo_c_driver.lm3",
+      "plan_sha256": "a2c806a8945b56a5b2a22c6a9696e950d599607d4866d89c309c0bef7b525cdb",
+      "catalog_sha256": "9a538680bf43be13a419ef0b63c8c30c8d40eef94958d307f92f84a50ec376b5",
+      "binding_sha256": "690736f03d241f599fc46c4df0585757c64d4da7106c0af874247313792b85e2"
+    },
+    {
+      "component": "documents:cgltf",
+      "entries": 206,
+      "plan_file": "adapter_plans/documents_cgltf.lmx",
+      "catalog_file": "catalog/documents_cgltf.lmx",
+      "binding_file": "bindings/documents_cgltf.lm3",
+      "plan_sha256": "8d9c947fd1ab87890a09cce7ea7c97f02e5192f5620813da38d81f3f08905739",
+      "catalog_sha256": "21de9d4f2e95386c1e11a1e228b2b245995b5db5322ac8c757c7dd0aff4a1346",
+      "binding_sha256": "a34413e0498fc424850d1fc7b67c89229abaeb32aef6cc546a58250162e6720d"
+    },
+    {
+      "component": "documents:ezxml",
+      "entries": 28,
+      "plan_file": "adapter_plans/documents_ezxml.lmx",
+      "catalog_file": "catalog/documents_ezxml.lmx",
+      "binding_file": "bindings/documents_ezxml.lm3",
+      "plan_sha256": "9120bc4200e7f54fbcb8da03d02ff54dca5fc91caecf3af83735452a5c7a778b",
+      "catalog_sha256": "b4c20b40654f43b6e300dc95878c400c5430f7b33186f6cf2d79c51efd514f54",
+      "binding_sha256": "0feb84f4f594f6d6f0715b0a8593cc776f2656813d142132b3a8a45f75ef6db2"
+    },
+    {
+      "component": "documents:fast_obj",
+      "entries": 63,
+      "plan_file": "adapter_plans/documents_fast_obj.lmx",
+      "catalog_file": "catalog/documents_fast_obj.lmx",
+      "binding_file": "bindings/documents_fast_obj.lm3",
+      "plan_sha256": "73f7e2cc12b157a8de1917805d03512d611b3e86908afd9d79dfa1db880bfe57",
+      "catalog_sha256": "5b68aa5a46ad2285e6d2f719caae13f2f2d96171d743f79b69a4a19c5d696afa",
+      "binding_sha256": "9517707b205ff2dde1a6c37f1bc8772d859d90c496487ef2cb76cfefa7e7347f"
+    },
+    {
+      "component": "documents:gumbo",
+      "entries": 14,
+      "plan_file": "adapter_plans/documents_gumbo.lmx",
+      "catalog_file": "catalog/documents_gumbo.lmx",
+      "binding_file": "bindings/documents_gumbo.lm3",
+      "plan_sha256": "ef7c478baf99a52006faf3f34e07407f980264844c5c0cd45dc9ace9773fbb1f",
+      "catalog_sha256": "e536cc05f19ce67f03b1210c6d1087dd2221c5b79b838b52a5deec0b4696201a",
+      "binding_sha256": "ab94fcfe0304a479c16290a2e0b94678f0f94233f59e78f24580044d8de741cc"
+    },
+    {
+      "component": "documents:libyaml",
+      "entries": 53,
+      "plan_file": "adapter_plans/documents_libyaml.lmx",
+      "catalog_file": "catalog/documents_libyaml.lmx",
+      "binding_file": "bindings/documents_libyaml.lm3",
+      "plan_sha256": "bd588a8541361f60880782f71356a2455c6343c7a9a85335d75e81dae154c077",
+      "catalog_sha256": "50d6892af24f8a7025687b82eff2026951b21687a5057d0826c28e9e41187f26",
+      "binding_sha256": "6c042b1065fd0e782fd4f46c289e34183b81fdf7faff4ff381ef89c601a790f4"
+    },
+    {
+      "component": "documents:md4c",
+      "entries": 9,
+      "plan_file": "adapter_plans/documents_md4c.lmx",
+      "catalog_file": "catalog/documents_md4c.lmx",
+      "binding_file": "bindings/documents_md4c.lm3",
+      "plan_sha256": "2bc8ecaa3bb8680894edcb44aa66614cc02a56702bcd28e630fe0f39e6bca881",
+      "catalog_sha256": "40fa0d9a5f675311b3c00b73c12d7e5e0d7ed10d088eab7ac5594a06998e7314",
+      "binding_sha256": "10f4c6509cea10398d90f80882411ab60d7c3592ed1a8c1f4d69ee7b2f794c53"
+    },
+    {
+      "component": "documents:pdfgen",
+      "entries": 33,
+      "plan_file": "adapter_plans/documents_pdfgen.lmx",
+      "catalog_file": "catalog/documents_pdfgen.lmx",
+      "binding_file": "bindings/documents_pdfgen.lm3",
+      "plan_sha256": "ea633de1df90812e92c82bc2cdb783d441a41222bb27878e7dc14aac1624a00d",
+      "catalog_sha256": "bd3cdf176cefd8b9b89348400382491390798950b5c4da7086eda7e7b39a7b91",
+      "binding_sha256": "30fb3802b9928ffcbab3765692aa9f2b970d0e1f11e71646175cd5a655211489"
+    },
+    {
+      "component": "documents:tomlc99",
+      "entries": 38,
+      "plan_file": "adapter_plans/documents_tomlc99.lmx",
+      "catalog_file": "catalog/documents_tomlc99.lmx",
+      "binding_file": "bindings/documents_tomlc99.lm3",
+      "plan_sha256": "cf51bfc8e58c6bfe2c7962e002518c68fab4c84609d22f20895d819a32a14e06",
+      "catalog_sha256": "427d41d7960c518167eea18d46450bf483fe1d564e850b9cd972b36cf886d29d",
+      "binding_sha256": "a19b73ddeb05929855280388e9a5fdfd2b5b1f297f1cb7d0b9f49a2adf993f4f"
+    },
+    {
+      "component": "documents:yxml",
+      "entries": 4,
+      "plan_file": "adapter_plans/documents_yxml.lmx",
+      "catalog_file": "catalog/documents_yxml.lmx",
+      "binding_file": "bindings/documents_yxml.lm3",
+      "plan_sha256": "39cfe2f12d9e9f2045d97dd6d7da13d59e57eacf4641baaecad851cc5558e18d",
+      "catalog_sha256": "d9d24c9069c25830d7eda8a5e5cb4905065487a0a2e9c208fcdf0d9cbb4837be",
+      "binding_sha256": "e924231c3bb1515d2814c0ad4aaa40e38714a65334c43030065bf7f29f31c562"
+    },
+    {
+      "component": "embeddings:static_embeddings",
+      "entries": 2,
+      "plan_file": "adapter_plans/embeddings_static_embeddings.lmx",
+      "catalog_file": "catalog/embeddings_static_embeddings.lmx",
+      "binding_file": "bindings/embeddings_static_embeddings.lm3",
+      "plan_sha256": "3dfbb07a96131a5ff478c3a8e4319b68732795421297043bccd094d0547784a0",
+      "catalog_sha256": "c48a903371e2a51426f65d205f8d3d638f516cba0c8124d2c5689f5011ac68cf",
+      "binding_sha256": "f5afd04c505552d929f3ec7873a6bfd0271e8b2b983b6f345acbed5054a1fe3d"
+    },
+    {
+      "component": "extras:cglm",
+      "entries": 2530,
+      "plan_file": "adapter_plans/extras_cglm.lmx",
+      "catalog_file": "catalog/extras_cglm.lmx",
+      "binding_file": "bindings/extras_cglm.lm3",
+      "plan_sha256": "8ccd47b984c85c91ae58dfb97ffdc896f8113483af627dcb6b5d18ecca9de40e",
+      "catalog_sha256": "5622682693973e0eb7fb5ba2ad733532f6ab75b1b1f05adfa71ea47c151a5f6a",
+      "binding_sha256": "ae9c4e88e92c945476bf52063031b30e887cad2f677a13ddf5c84119dc307739"
+    },
+    {
+      "component": "extras:qrcodegen",
+      "entries": 14,
+      "plan_file": "adapter_plans/extras_qrcodegen.lmx",
+      "catalog_file": "catalog/extras_qrcodegen.lmx",
+      "binding_file": "bindings/extras_qrcodegen.lm3",
+      "plan_sha256": "a4bacb407e097dc1be63b4bc9949ca7c3806312b9e50da7c5ae79f17b41b205a",
+      "catalog_sha256": "ec75b977f5c07d2eb9cf2a79736641499651f8ae8535b8b29a96239dc58d8163",
+      "binding_sha256": "c6612d452c8e2b7beabbc71e276cdb669ccab803fb643644666b65bf1e2366ca"
+    },
+    {
+      "component": "extras:quirc",
+      "entries": 11,
+      "plan_file": "adapter_plans/extras_quirc.lmx",
+      "catalog_file": "catalog/extras_quirc.lmx",
+      "binding_file": "bindings/extras_quirc.lm3",
+      "plan_sha256": "5cb00e5583fdcb0fe3e1a8d12c5401bdc00695f4ab9c7efefe7516cc2156f4d9",
+      "catalog_sha256": "e704394a7e3eefad851a55a371e4dccbc86e8f6e5c88b7549c19110106e40bb5",
+      "binding_sha256": "67656cb676f0239ff8d2cef23f5071c5ff6f5e48d12bb3d1da17a7cdef2929eb"
+    },
+    {
+      "component": "extras:tiny_regex_c",
+      "entries": 3,
+      "plan_file": "adapter_plans/extras_tiny_regex_c.lmx",
+      "catalog_file": "catalog/extras_tiny_regex_c.lmx",
+      "binding_file": "bindings/extras_tiny_regex_c.lm3",
+      "plan_sha256": "fbc8fc742a55abd4ef5a957ebbb81f71f239437efe6e6a252726b88994aeffea",
+      "catalog_sha256": "ab337144e6ef8f2dd1a9b7220429259b061d4124cf5589bfcc6443dfa717987e",
+      "binding_sha256": "955b8889afaa42989106686e637fd8a3e085b72cefac7e798f48738495f17023"
+    },
+    {
+      "component": "extras:tinyfiledialogs",
+      "entries": 24,
+      "plan_file": "adapter_plans/extras_tinyfiledialogs.lmx",
+      "catalog_file": "catalog/extras_tinyfiledialogs.lmx",
+      "binding_file": "bindings/extras_tinyfiledialogs.lm3",
+      "plan_sha256": "d0a308039283b21a6db190228db1f519ec43325bea5195598a23289bf7d2acb3",
+      "catalog_sha256": "a78f52488f12f35f9d3cef6bbf6e886dead8c8f2344827b6e6534db31b269244",
+      "binding_sha256": "8997b1d6e9ec1f41329ee6d5cc3836337aa8299842d0715ce844a6b967647e3f"
+    },
+    {
+      "component": "extras:whereami",
+      "entries": 4,
+      "plan_file": "adapter_plans/extras_whereami.lmx",
+      "catalog_file": "catalog/extras_whereami.lmx",
+      "binding_file": "bindings/extras_whereami.lm3",
+      "plan_sha256": "ff03a1cc46433490d702066492e9e5fc4a06d84c3638cda3271cabb1f8e16030",
+      "catalog_sha256": "185fdf0edf2f63f7b8689071b67abb41f3f9f8bc519f73b81fa6143377e142d0",
+      "binding_sha256": "2d02f6771631817f4a1dbb9284a4cec92ec276344ca5b5888447baf5b833c5dc"
+    },
+    {
+      "component": "genann:genann",
+      "entries": 17,
+      "plan_file": "adapter_plans/genann_genann.lmx",
+      "catalog_file": "catalog/genann_genann.lmx",
+      "binding_file": "bindings/genann_genann.lm3",
+      "plan_sha256": "871cfb5afd3ca322cc33f82c3b14d06a775f55045da1e06432a0f8404d50f78b",
+      "catalog_sha256": "18732e1e36ad0eecf1d57c8e34e84f0b14119a5e6a5c34e6d56c05b4559f002a",
+      "binding_sha256": "60ac3bd6edaad8b77c728186a5dae46361f4cae03677b0df00452842aea4bba0"
+    },
+    {
+      "component": "geospatial:geodesic",
+      "entries": 22,
+      "plan_file": "adapter_plans/geospatial_geodesic.lmx",
+      "catalog_file": "catalog/geospatial_geodesic.lmx",
+      "binding_file": "bindings/geospatial_geodesic.lm3",
+      "plan_sha256": "a7f51c234a12868782392ccfd1ea59c14a1240daebbe07d8e2bc8978573e4b52",
+      "catalog_sha256": "ec9b3a8b916345a95ba9817613b853bd8f3fac26904f4720adc615aac27738a1",
+      "binding_sha256": "82cb303813b67e7043d1ade4103605cb666f3b8d01ec19423bbf638d0b1c0852"
+    },
+    {
+      "component": "geospatial:h3",
+      "entries": 84,
+      "plan_file": "adapter_plans/geospatial_h3.lmx",
+      "catalog_file": "catalog/geospatial_h3.lmx",
+      "binding_file": "bindings/geospatial_h3.lm3",
+      "plan_sha256": "6e490de86621f3f4392adda53e49b4b5cf3e856e49eee96b5552180a580c7c1b",
+      "catalog_sha256": "90e6497f5c1d90979e4cb5ea5928927f4b6437e3797ed0ac4b2453246896200c",
+      "binding_sha256": "7b1d69ff2785e829a03f882207ed654947ce9bef6cdd8bd566953547dfe65166"
+    },
+    {
+      "component": "geospatial:minmea",
+      "entries": 21,
+      "plan_file": "adapter_plans/geospatial_minmea.lmx",
+      "catalog_file": "catalog/geospatial_minmea.lmx",
+      "binding_file": "bindings/geospatial_minmea.lm3",
+      "plan_sha256": "ceed645ecc947daeaece0f73474c1e5a5c13a7b1dd727885ead70c5fc3584e48",
+      "catalog_sha256": "89fb1e7fc69951c246c311f599ea54e3a1e3b08552a3ecacaddbb7ed139b89ac",
+      "binding_sha256": "40f8980da96a4d85d99bea0ce9e985fdfc9a78767b91d8fac9dfce65f3281fa0"
+    },
+    {
+      "component": "geospatial:rtree",
+      "entries": 14,
+      "plan_file": "adapter_plans/geospatial_rtree.lmx",
+      "catalog_file": "catalog/geospatial_rtree.lmx",
+      "binding_file": "bindings/geospatial_rtree.lm3",
+      "plan_sha256": "28942074629e5ae914ff6024607d7ba8a9eaf603fcc6867294e511d22b8c9dbf",
+      "catalog_sha256": "a22c33eea8910a76146ce569d12a22403005b1de7ecefb5964abf7c1a8a5f184",
+      "binding_sha256": "84c562d3b6aa5acf49a009037ea3a146976fdf0c93489bdfeeba179a4b1403e6"
+    },
+    {
+      "component": "geospatial:shapelib",
+      "entries": 89,
+      "plan_file": "adapter_plans/geospatial_shapelib.lmx",
+      "catalog_file": "catalog/geospatial_shapelib.lmx",
+      "binding_file": "bindings/geospatial_shapelib.lm3",
+      "plan_sha256": "f7a4487be76eb730626ccced2d7f5eca2c8524831e8dd5307274497591c9c7c9",
+      "catalog_sha256": "507f5ae01d8fac173f38b30d3bf5cf18abac0b05b69386b5e8b1ad90356bfe8e",
+      "binding_sha256": "ed1da735a53dcb07addb12a5dab7995158d0fcb5a6e5dcc8d29bc6454dc7c3a4"
+    },
+    {
+      "component": "graphics:gifdec",
+      "entries": 9,
+      "plan_file": "adapter_plans/graphics_gifdec.lmx",
+      "catalog_file": "catalog/graphics_gifdec.lmx",
+      "binding_file": "bindings/graphics_gifdec.lm3",
+      "plan_sha256": "1f8883a36e780cadb82c7f374d667a8b81c9abdccac627fae14ca4d7a0677d8f",
+      "catalog_sha256": "f4c50c698e107f2ee005308c80b6911f928e6f00fb9034ca838b0b959b92c05b",
+      "binding_sha256": "441c3b17602e90e15c316786c341c271aff1b559ee81b139d6e7577c003b3c11"
+    },
+    {
+      "component": "graphics:libspng",
+      "entries": 71,
+      "plan_file": "adapter_plans/graphics_libspng.lmx",
+      "catalog_file": "catalog/graphics_libspng.lmx",
+      "binding_file": "bindings/graphics_libspng.lm3",
+      "plan_sha256": "dfa41bcd4c2c0c577a7e9e9f318074a7d01d0dcdad7a8515eb0812c279e1e695",
+      "catalog_sha256": "7a5566e8056270121ccecdc6b3be3172e259c72227d912b1791b5175d1230eac",
+      "binding_sha256": "8a4ed7f0956b8efff2ab528bf1e88adbbe182626b6c34a8e9ecca624b42d3582"
+    },
+    {
+      "component": "graphics:lodepng",
+      "entries": 79,
+      "plan_file": "adapter_plans/graphics_lodepng.lmx",
+      "catalog_file": "catalog/graphics_lodepng.lmx",
+      "binding_file": "bindings/graphics_lodepng.lm3",
+      "plan_sha256": "f9589a7486346a97ae58c8c98295b96770a3808517aed9f9f9dc952dc463fd4b",
+      "catalog_sha256": "c2094b4903b5ff731d8019c17389ea35cb4862c19d378c55eed39c5a251eae38",
+      "binding_sha256": "5db842615d0ddb0a5de0b65965355979123bf66946579e6c3aff592c40be85e9"
+    },
+    {
+      "component": "graphics:microui",
+      "entries": 78,
+      "plan_file": "adapter_plans/graphics_microui.lmx",
+      "catalog_file": "catalog/graphics_microui.lmx",
+      "binding_file": "bindings/graphics_microui.lm3",
+      "plan_sha256": "f549f9855a071db9b4de879a727645c3493d1718e5b2db07def65ce833c437ed",
+      "catalog_sha256": "f8424ba417e9b392a19e3a8257728c52f728f3bf6c84268e403985d8e43c95d3",
+      "binding_sha256": "e4b8d7021bc6a0b02e51f90bac42230d6abec5a5c7d88d77664e2175fc4b8eb8"
+    },
+    {
+      "component": "graphics:msf_gif",
+      "entries": 21,
+      "plan_file": "adapter_plans/graphics_msf_gif.lmx",
+      "catalog_file": "catalog/graphics_msf_gif.lmx",
+      "binding_file": "bindings/graphics_msf_gif.lm3",
+      "plan_sha256": "dda4f926eee8ae69b400089adb2bac7107da6ff73085628a54568989750ead83",
+      "catalog_sha256": "f5d17b0d75b9e134ea32fff7cd95dd6133e11c258098aedbe93387e908f6f6f7",
+      "binding_sha256": "85b380bf4e319667354c00abede6d11594e1db649fb93965bf03be6bab5b7387"
+    },
+    {
+      "component": "graphics:nanojpeg",
+      "entries": 40,
+      "plan_file": "adapter_plans/graphics_nanojpeg.lmx",
+      "catalog_file": "catalog/graphics_nanojpeg.lmx",
+      "binding_file": "bindings/graphics_nanojpeg.lm3",
+      "plan_sha256": "408544fc6c3416b9d50f4c384fb1c5c3642a77b9997f75c4e87e93ef21d05032",
+      "catalog_sha256": "d51ac64fc4ce274b368762fc8865af50a5d62ac1c35e3de307fb5f6125cf0ab8",
+      "binding_sha256": "ea06eab5498f6a3179666b1dc523c50f335b3f73cdf9f69aea0ef404c6619afc"
+    },
+    {
+      "component": "graphics:nuklear",
+      "entries": 1036,
+      "plan_file": "adapter_plans/graphics_nuklear.lmx",
+      "catalog_file": "catalog/graphics_nuklear.lmx",
+      "binding_file": "bindings/graphics_nuklear.lm3",
+      "plan_sha256": "0043118bcde83e0c16c2058ada0822221b3f2937c93c4ab040876e1c1b2f92be",
+      "catalog_sha256": "d19342c9a943e7060e6f072ba43f4ec4509b6289dd80941b6f8866c4c4179204",
+      "binding_sha256": "c16040a29fd0e988b24a44cca9801df390c708827ec4933e02d8cc7ce62809aa"
+    },
+    {
+      "component": "graphics:olive",
+      "entries": 34,
+      "plan_file": "adapter_plans/graphics_olive.lmx",
+      "catalog_file": "catalog/graphics_olive.lmx",
+      "binding_file": "bindings/graphics_olive.lm3",
+      "plan_sha256": "5b26e2e396b1f66332312f06e1ecbd101fd7c1cd671fa19cd5bc8f613acc6180",
+      "catalog_sha256": "13f1f8a2127a6e4810d340d28b9422b076ce95c9e6c4e37843e8df44e4d350c9",
+      "binding_sha256": "57b46461f06732a0e6e53c8451594271416d82bc3d441d5092703b86d587f0bf"
+    },
+    {
+      "component": "graphics:qoi",
+      "entries": 10,
+      "plan_file": "adapter_plans/graphics_qoi.lmx",
+      "catalog_file": "catalog/graphics_qoi.lmx",
+      "binding_file": "bindings/graphics_qoi.lm3",
+      "plan_sha256": "631fa70039da39c73b5152ccb320f1c5238c8cde1c91b1484311cbcca00aa26c",
+      "catalog_sha256": "86097b00662939eb7b6bb99d53d399b32b353136be4e935141fa9881881a9b45",
+      "binding_sha256": "da0d5da0f3bc3b7835719b335e9bb081b586f9207fb0ff9b526dd48bcb75588f"
+    },
+    {
+      "component": "graphics:sokol",
+      "entries": 2293,
+      "plan_file": "adapter_plans/graphics_sokol.lmx",
+      "catalog_file": "catalog/graphics_sokol.lmx",
+      "binding_file": "bindings/graphics_sokol.lm3",
+      "plan_sha256": "16c5b9ba6e8c6b234eb89693854c39b1e341ee613b5fabb8bda30a0c409a550e",
+      "catalog_sha256": "8a7c58141d6e0e86b1279dd1d067a13020d334c384933bb49a4628f8a8f96114",
+      "binding_sha256": "3c819cf14964de404a88710fbee1435cefec1bf727dec98f1af8796364370397"
+    },
+    {
+      "component": "graphics:tjpgdec",
+      "entries": 3,
+      "plan_file": "adapter_plans/graphics_tjpgdec.lmx",
+      "catalog_file": "catalog/graphics_tjpgdec.lmx",
+      "binding_file": "bindings/graphics_tjpgdec.lm3",
+      "plan_sha256": "a5065bf2f75af7884f848d6a26e96111e2bd7a566aaadf03f2ae9e4785f0b324",
+      "catalog_sha256": "4bdb3f27a6bdab49560a6f190fd8ceeceef0934222dcd93d76ece06675c87131",
+      "binding_sha256": "7a7cacda10a0590b1698ffbac923ac04a5947a3b624c3274868bb8ee7b2ef9e0"
+    },
+    {
+      "component": "graphics:tpng",
+      "entries": 1,
+      "plan_file": "adapter_plans/graphics_tpng.lmx",
+      "catalog_file": "catalog/graphics_tpng.lmx",
+      "binding_file": "bindings/graphics_tpng.lm3",
+      "plan_sha256": "aad8229c46f0accabc116f23d98ed9cfd889382e41ffa58d7ed6eee256691278",
+      "catalog_sha256": "e6b3deaa4f5fdb663861ade01eb946d18bfb77d08a4d14a35a6803dee88d5674",
+      "binding_sha256": "6f7498f799f3a46949314ef2612facb35892b55451ba13f0b93e5a888d0d86d5"
+    },
+    {
+      "component": "http_parser:llhttp",
+      "entries": 45,
+      "plan_file": "adapter_plans/http_parser_llhttp.lmx",
+      "catalog_file": "catalog/http_parser_llhttp.lmx",
+      "binding_file": "bindings/http_parser_llhttp.lm3",
+      "plan_sha256": "c3022be4b3a0df75034347027eaaa3b1eef9f0f961f8f43a8f49ae25e66e176c",
+      "catalog_sha256": "da429bde63455fd6ed6e78f92d9520c72f165b72a897c2c1f4fa0404b0e7b46a",
+      "binding_sha256": "80b5de9479039bfd5a46af001030dca5de8044ecc3a2c59846a996f5b6f73333"
+    },
+    {
+      "component": "kann:kann",
+      "entries": 138,
+      "plan_file": "adapter_plans/kann_kann.lmx",
+      "catalog_file": "catalog/kann_kann.lmx",
+      "binding_file": "bindings/kann_kann.lm3",
+      "plan_sha256": "59460c1a873dda66e3f0b743d88fdb5c6cd1675031c2098379cb36b61ada8c57",
+      "catalog_sha256": "403d98c5311b0a94eea65f13053adf8f6ae38d7efbe4db67ea6dc1caf4ce938b",
+      "binding_sha256": "d5098722b6993cd8c1d6f85c29ad3900721511866cff262d7a14eacb53d7538e"
+    },
+    {
+      "component": "knowledge_extra:libdmtx",
+      "entries": 82,
+      "plan_file": "adapter_plans/knowledge_extra_libdmtx.lmx",
+      "catalog_file": "catalog/knowledge_extra_libdmtx.lmx",
+      "binding_file": "bindings/knowledge_extra_libdmtx.lm3",
+      "plan_sha256": "0461d3a7ca7ef1920fa88e4248299f081e927c3005eac5a1783992b1bb53524c",
+      "catalog_sha256": "950c062d97b63931f1e87f939ace8211d18fb83675695249752960b06ccb5744",
+      "binding_sha256": "1fa7cb5879c187d889e7387bb4169b3d8c4108cbe273c4260dc5c0df6ac60d52"
+    },
+    {
+      "component": "knowledge_extra:liblbfgs",
+      "entries": 7,
+      "plan_file": "adapter_plans/knowledge_extra_liblbfgs.lmx",
+      "catalog_file": "catalog/knowledge_extra_liblbfgs.lmx",
+      "binding_file": "bindings/knowledge_extra_liblbfgs.lm3",
+      "plan_sha256": "375f25fa3a8d40ebb24dd0f2bfe5f04ef2a1e2a57b40957724914432c717f728",
+      "catalog_sha256": "db40c669dc3e54b090e477395f2b8ea7e266c0b211056a11875b4f2a13a68b8f",
+      "binding_sha256": "96c9c67773940956b3ab02fbb15efbd7518909de5e7ea5b65ef4a09fed73b90e"
+    },
+    {
+      "component": "knowledge_extra:libtiff",
+      "entries": 224,
+      "plan_file": "adapter_plans/knowledge_extra_libtiff.lmx",
+      "catalog_file": "catalog/knowledge_extra_libtiff.lmx",
+      "binding_file": "bindings/knowledge_extra_libtiff.lm3",
+      "plan_sha256": "73441bcbbf6420219bdd46893f85f25817110578217edb3e368dcccdc0e8692b",
+      "catalog_sha256": "a0ffac501e55a616c8ac62ae74eae65075c0d11dd2699e6db6dd29edc565807e",
+      "binding_sha256": "5fe6ebf26b235bc1d33954340c77dabf5bf951802d9324d491e280611fc8c2f1"
+    },
+    {
+      "component": "knowledge_extra:libxls",
+      "entries": 34,
+      "plan_file": "adapter_plans/knowledge_extra_libxls.lmx",
+      "catalog_file": "catalog/knowledge_extra_libxls.lmx",
+      "binding_file": "bindings/knowledge_extra_libxls.lm3",
+      "plan_sha256": "d4f4c242c710d65cf21e0f570401c1fb5476d343a89b41c9db63ce3b26321e18",
+      "catalog_sha256": "1d44021001d7b10ace478e8288a9162d968d64ad39590405a0f043e1907b57c6",
+      "binding_sha256": "2c9fb2f2c71cfdf3e5f9cc5d6d1595d2b8a85655e53dc1f1d9b3910e24c5b9f7"
+    },
+    {
+      "component": "knowledge_extra:matio",
+      "entries": 67,
+      "plan_file": "adapter_plans/knowledge_extra_matio.lmx",
+      "catalog_file": "catalog/knowledge_extra_matio.lmx",
+      "binding_file": "bindings/knowledge_extra_matio.lm3",
+      "plan_sha256": "f06357771d9080e34396d798b1f92bbf3e997f73e94f2cff260c7b32e10d9975",
+      "catalog_sha256": "5473abf2104cc6d957f0540053f7afe13ee6d5108cd256155577b0539feede9e",
+      "binding_sha256": "96ec5442d8b86b0c5a09b8fbcaedd56b22ba2ebff9368a5394f269c7e38725c9"
+    },
+    {
+      "component": "knowledge_extra:pcre2",
+      "entries": 255,
+      "plan_file": "adapter_plans/knowledge_extra_pcre2.lmx",
+      "catalog_file": "catalog/knowledge_extra_pcre2.lmx",
+      "binding_file": "bindings/knowledge_extra_pcre2.lm3",
+      "plan_sha256": "04071a4efdae87b65122b858827b0a224006b91c9c0e32b50a8155c7e63b2f96",
+      "catalog_sha256": "4c3296260f284dbba6bc71afb1256cd28295dcf5f45282bae51c9160ac9ac547",
+      "binding_sha256": "57cb442335c726ec5befc94e93ece57c09a1166cef99a8df0958f219c433a69c"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "entries": 109,
+      "plan_file": "adapter_plans/media_TinySoundFont.lmx",
+      "catalog_file": "catalog/media_TinySoundFont.lmx",
+      "binding_file": "bindings/media_TinySoundFont.lm3",
+      "plan_sha256": "4487097cbfae59c583ee2141bfd9b2bc7e2724726a7636c3f3f482c602b4f4e1",
+      "catalog_sha256": "3cdeb033bf183605dcba71adf71cd4b54c8868e00dfb2cf31bb94cca05747945",
+      "binding_sha256": "eff29ae08021e4ecf160d2b348d6289d81c1f4ee5b9b42b18b4c2ab917d317f9"
+    },
+    {
+      "component": "media:dr_flac",
+      "entries": 297,
+      "plan_file": "adapter_plans/media_dr_flac.lmx",
+      "catalog_file": "catalog/media_dr_flac.lmx",
+      "binding_file": "bindings/media_dr_flac.lm3",
+      "plan_sha256": "a1e803316c3514e7fb95da5dd738b0d9a354e08be6981803289a3463fc4ce7ec",
+      "catalog_sha256": "2ac3d68fb6c94abb522e98e7b8fe38fdb9b32d6c59c74b214df322ac97531bcd",
+      "binding_sha256": "1719493dadac24c1443d5965b44028656ed353d9acd4883c1373a14b4cbc7ca8"
+    },
+    {
+      "component": "media:dr_mp3",
+      "entries": 180,
+      "plan_file": "adapter_plans/media_dr_mp3.lmx",
+      "catalog_file": "catalog/media_dr_mp3.lmx",
+      "binding_file": "bindings/media_dr_mp3.lm3",
+      "plan_sha256": "d94f02cd755c5b79f49ceae279efb833db7512e1bf1d934bd8ae7b03fcd89a37",
+      "catalog_sha256": "6265bb480c651575519b454a405996fe91172917ca0afb67aebb7e475c7f8f6e",
+      "binding_sha256": "65a538cdf408319476bfc11fd4a0d0fbb10b1c2a4201cdf59141da7993c3501d"
+    },
+    {
+      "component": "media:dr_wav",
+      "entries": 260,
+      "plan_file": "adapter_plans/media_dr_wav.lmx",
+      "catalog_file": "catalog/media_dr_wav.lmx",
+      "binding_file": "bindings/media_dr_wav.lm3",
+      "plan_sha256": "675b71c712c21bec54a0e27267c4fdea8b51fc20c41575d3661ca54899c1946d",
+      "catalog_sha256": "a9e2ffe5f6798f111f192bbb5cf3ece36b54d4901614c294ddbf0e26a11cb325",
+      "binding_sha256": "85c53e2736d4a717d31ab12e7fe9f278c76b94708940a96c6f4d19519ea79723"
+    },
+    {
+      "component": "media:h264bsd",
+      "entries": 140,
+      "plan_file": "adapter_plans/media_h264bsd.lmx",
+      "catalog_file": "catalog/media_h264bsd.lmx",
+      "binding_file": "bindings/media_h264bsd.lm3",
+      "plan_sha256": "efed50f62093d0d1d5ad1c9c154e973a4f1d3f0dcda672183f3d222beb3afcb6",
+      "catalog_sha256": "44269df6fda638dd76a044765e792a850969798c16427504a01b4095835e310e",
+      "binding_sha256": "99385c189d920005b908173edeea2e1ea496b1924748bf75a7c9aaefed3a20c9"
+    },
+    {
+      "component": "media:jo_gif",
+      "entries": 7,
+      "plan_file": "adapter_plans/media_jo_gif.lmx",
+      "catalog_file": "catalog/media_jo_gif.lmx",
+      "binding_file": "bindings/media_jo_gif.lm3",
+      "plan_sha256": "c33a7a5f97668c67b49db3fa5d2110644b30ee8fbfb0b822c0747c3c6da572b7",
+      "catalog_sha256": "1304e93ac6995faa1934d12c398f1c92361f9f61f17248952a1bf57879ad04ee",
+      "binding_sha256": "2fe800953a928a4fcb537fd70bb16e0019857914a6d093739beba108d856f827"
+    },
+    {
+      "component": "media:jo_mp1",
+      "entries": 2,
+      "plan_file": "adapter_plans/media_jo_mp1.lmx",
+      "catalog_file": "catalog/media_jo_mp1.lmx",
+      "binding_file": "bindings/media_jo_mp1.lm3",
+      "plan_sha256": "5ec8826b61939c45235c64e16926d2ece7d0f4bb03d1fd689188b762dec9a3d7",
+      "catalog_sha256": "305d3534becbed84165aa0f25e2325dff87fe55fb0e4981e158bde842e79b904",
+      "binding_sha256": "cecd2d1df7928620216afffb3c3ac0d9ccb2a431d029566eabf643f5ee2ea1b9"
+    },
+    {
+      "component": "media:jo_mpeg",
+      "entries": 4,
+      "plan_file": "adapter_plans/media_jo_mpeg.lmx",
+      "catalog_file": "catalog/media_jo_mpeg.lmx",
+      "binding_file": "bindings/media_jo_mpeg.lm3",
+      "plan_sha256": "1251804a4b7c2f091647df34b9936a4b8806c054421c38bcde16bb7a95044c7a",
+      "catalog_sha256": "79c718bfc58df2d988fb5442a95f156f3b8a1bf0bd2618ffb4c32f06b4867e84",
+      "binding_sha256": "86421dfb198d4e79d7fdb86e148e34b72f7d683d95a523c1e3f5c28b3a322617"
+    },
+    {
+      "component": "media:libwebp",
+      "entries": 153,
+      "plan_file": "adapter_plans/media_libwebp.lmx",
+      "catalog_file": "catalog/media_libwebp.lmx",
+      "binding_file": "bindings/media_libwebp.lm3",
+      "plan_sha256": "7c4fdcfd4f1e5a5f484973b523b9b04481cb0ec1de76265b1882360930be7d31",
+      "catalog_sha256": "b3be69bec4e30d321e503512005045a6aeb69c5bb397f2ddf69abc9bb3eeebab",
+      "binding_sha256": "80809c1d0476b1379bf0fbc6cb7678fbc6276c07c348b26c89d9c6fcdcf24b2a"
+    },
+    {
+      "component": "media:miniaudio",
+      "entries": 3775,
+      "plan_file": "adapter_plans/media_miniaudio.lmx",
+      "catalog_file": "catalog/media_miniaudio.lmx",
+      "binding_file": "bindings/media_miniaudio.lm3",
+      "plan_sha256": "800b38a2268fe8a654b9f1ae64767a0834fffa2602ac420c93229a6b76ed7eca",
+      "catalog_sha256": "54adc2179425e65d6ea890002408cf3368d4ebc9252248541f4e5470c0d1dcb2",
+      "binding_sha256": "6a824ec4130d3bd42f8cd84d8e75ea4337aac9792aa4674d274b5f227fc81898"
+    },
+    {
+      "component": "media:minih264",
+      "entries": 288,
+      "plan_file": "adapter_plans/media_minih264.lmx",
+      "catalog_file": "catalog/media_minih264.lmx",
+      "binding_file": "bindings/media_minih264.lm3",
+      "plan_sha256": "54e5d273057deb92a771f8211aa49fbabeaabefc4607b3d2f190c47fb97b0236",
+      "catalog_sha256": "b7972120ab60a3191f76d5703784cefd5648afcb7bc0058c3f688525e4ca13af",
+      "binding_sha256": "37e26823c7f27de10313f0bbac69007545f711e9d643e21e1ed8ce105da62b1d"
+    },
+    {
+      "component": "media:minimp3",
+      "entries": 134,
+      "plan_file": "adapter_plans/media_minimp3.lmx",
+      "catalog_file": "catalog/media_minimp3.lmx",
+      "binding_file": "bindings/media_minimp3.lm3",
+      "plan_sha256": "6c966008f8a69b888e153bb341a75f56c76eb40910e5291830f0404e5857f6f9",
+      "catalog_sha256": "178f62b62fab2aa7d18ac3e49128614f574bdeb45be35fba5bed972a97b3b68d",
+      "binding_sha256": "9745da01eba889d58e5609defcc22dcd477d27a0c6399243d6034bdf32adcc8f"
+    },
+    {
+      "component": "media:nestegg",
+      "entries": 42,
+      "plan_file": "adapter_plans/media_nestegg.lmx",
+      "catalog_file": "catalog/media_nestegg.lmx",
+      "binding_file": "bindings/media_nestegg.lm3",
+      "plan_sha256": "22e2293e2a4e9c7962061dda0bfb705b377a5541c2ddcb83f1db667bb5a7edc5",
+      "catalog_sha256": "a9ca9cabcc9fe8a5f81bb8fdb79d410ded77690625c9eb8506bf6721a2789f7f",
+      "binding_sha256": "706139bee252f824dfdf8a41fc09645d9f126e00ab36689a05d281bc7eb5def8"
+    },
+    {
+      "component": "media:pl_mpeg",
+      "entries": 149,
+      "plan_file": "adapter_plans/media_pl_mpeg.lmx",
+      "catalog_file": "catalog/media_pl_mpeg.lmx",
+      "binding_file": "bindings/media_pl_mpeg.lm3",
+      "plan_sha256": "5b401af7ca32dd45945df2a13f8aa665296fb5b88c9f0d83d6e6a1919d2b1f3a",
+      "catalog_sha256": "68444bde27ac91a8e3c416ff113689104dd36db5cf04dda0de11717355fa30ad",
+      "binding_sha256": "5238170c934995a308869c87dcef475bf57e2678fb957177585958f0e34eefe2"
+    },
+    {
+      "component": "micro_mlp:afan_neural_network",
+      "entries": 12,
+      "plan_file": "adapter_plans/micro_mlp_afan_neural_network.lmx",
+      "catalog_file": "catalog/micro_mlp_afan_neural_network.lmx",
+      "binding_file": "bindings/micro_mlp_afan_neural_network.lm3",
+      "plan_sha256": "8579a77f2bbe27a51d495a900810ed283898c468a98240ec9b10f80462205b1d",
+      "catalog_sha256": "9b122fc573ca07b97ab3ea7e43400ec7288d8a9ae9fa74ef6ba7e5b2a8f70953",
+      "binding_sha256": "39aa76314730a0bf07a2115ef6e299fbd7504a4d40b29ed183073934fe160fb2"
+    },
+    {
+      "component": "micro_mlp:tinn",
+      "entries": 7,
+      "plan_file": "adapter_plans/micro_mlp_tinn.lmx",
+      "catalog_file": "catalog/micro_mlp_tinn.lmx",
+      "binding_file": "bindings/micro_mlp_tinn.lm3",
+      "plan_sha256": "1507bd0567eb43e5227db5d27e3635ea13c30fce62f9f94e313dbfb4634756ad",
+      "catalog_sha256": "f88cd0878ca1de8867d6a35eae5ab0331b9b7b389047ba584646e3b9580fe7aa",
+      "binding_sha256": "d64972ab436b869c616ca005fe83a9e2c8643f92da45812298033e560b75bd26"
+    },
+    {
+      "component": "netsurf_extra:libcss",
+      "entries": 215,
+      "plan_file": "adapter_plans/netsurf_extra_libcss.lmx",
+      "catalog_file": "catalog/netsurf_extra_libcss.lmx",
+      "binding_file": "bindings/netsurf_extra_libcss.lm3",
+      "plan_sha256": "069cb69ef6ab5ce2aa5b2fde75d92459da05578d574e9e069dcc58f1cfce19cb",
+      "catalog_sha256": "a4048a3aae5e425c1f646b21b93993ca32e561d09be2dd68d6756f63ba664d60",
+      "binding_sha256": "23a5aead3facfb4155d5a67554ff58a1ebd65b20e59731147da487748dc35107"
+    },
+    {
+      "component": "netsurf_extra:libdom",
+      "entries": 1286,
+      "plan_file": "adapter_plans/netsurf_extra_libdom.lmx",
+      "catalog_file": "catalog/netsurf_extra_libdom.lmx",
+      "binding_file": "bindings/netsurf_extra_libdom.lm3",
+      "plan_sha256": "db7701d9fd418e858bdd2000bf4e83dc09934a288f190ec3f7cc67f88fc56773",
+      "catalog_sha256": "2940f23f6a4dbe03138ba0502cfdfb7ef97030bdb456415d907aaeea0c747dd8",
+      "binding_sha256": "d9c1b219bde2052a6a3ff618fa80ef0233674df0095eb494caa49a62501938e9"
+    },
+    {
+      "component": "netsurf_extra:libhubbub",
+      "entries": 28,
+      "plan_file": "adapter_plans/netsurf_extra_libhubbub.lmx",
+      "catalog_file": "catalog/netsurf_extra_libhubbub.lmx",
+      "binding_file": "bindings/netsurf_extra_libhubbub.lm3",
+      "plan_sha256": "b21f6adc6ec0cd36822639ea7779862427975c6f9d98017edc315f203adc8b65",
+      "catalog_sha256": "9bb99790b3f1656d743935ef86036638932ba989ff1994d0142170100db50e0c",
+      "binding_sha256": "c5d445899d0251d39bc7c8297882f5827c9518dccb090586f2ec2b8845176041"
+    },
+    {
+      "component": "netsurf_extra:libnsbmp",
+      "entries": 13,
+      "plan_file": "adapter_plans/netsurf_extra_libnsbmp.lmx",
+      "catalog_file": "catalog/netsurf_extra_libnsbmp.lmx",
+      "binding_file": "bindings/netsurf_extra_libnsbmp.lm3",
+      "plan_sha256": "b7703c54e4fa4e00b10f59db95ae4c4ef4570ab23ba4520b050693ea7fb992bf",
+      "catalog_sha256": "14218d2d9a8f00e424c2b2a66e4b6e55020f920e4f9b7e0613269508f7a06b8e",
+      "binding_sha256": "b5e1e271fdc9269d791bc7d90f2ce30a980cace4b6e452eb089cd57edee485fe"
+    },
+    {
+      "component": "netsurf_extra:libnsgif",
+      "entries": 21,
+      "plan_file": "adapter_plans/netsurf_extra_libnsgif.lmx",
+      "catalog_file": "catalog/netsurf_extra_libnsgif.lmx",
+      "binding_file": "bindings/netsurf_extra_libnsgif.lm3",
+      "plan_sha256": "62f49bd60122569a3ecc43c384d5035bffebd9efb308cfeff562fbad530b8883",
+      "catalog_sha256": "ac8bc3dc7cd42dc561d0e06a4afb6a1c2470e343386f0defa6e5903f07d52d50",
+      "binding_sha256": "1a2341750e8f7f1cec39eaf604eaff4e99ab9668d31783ab2c5f0cbb8f8db5f2"
+    },
+    {
+      "component": "netsurf_extra:libparserutils",
+      "entries": 57,
+      "plan_file": "adapter_plans/netsurf_extra_libparserutils.lmx",
+      "catalog_file": "catalog/netsurf_extra_libparserutils.lmx",
+      "binding_file": "bindings/netsurf_extra_libparserutils.lm3",
+      "plan_sha256": "c96aed020762de7f97fabb3a9549cda953f86de4ece83b7271ac2ee1b0c3d43c",
+      "catalog_sha256": "8cdf1ea8a9530ac113f2a2a84fedbb8bf60e276cbc5a8f7aef5ac94a04344b12",
+      "binding_sha256": "f381fda06be06ec0861145d3b936e030399cdaf0312e0ed4fbab06c7ece818d7"
+    },
+    {
+      "component": "netsurf_extra:libsvgtiny",
+      "entries": 7,
+      "plan_file": "adapter_plans/netsurf_extra_libsvgtiny.lmx",
+      "catalog_file": "catalog/netsurf_extra_libsvgtiny.lmx",
+      "binding_file": "bindings/netsurf_extra_libsvgtiny.lm3",
+      "plan_sha256": "3815c29215425b3e992299141e28dafb72eddc3c1058d55705b6a05d398de150",
+      "catalog_sha256": "bece40d99ee572bf831dc75c3c3cc3db27d45b9c147e1af67650176613e0e3d8",
+      "binding_sha256": "9245e3db480864d6cfd018646c35aebdf7d79a56e4609e2a3740ec9ac2e97e4e"
+    },
+    {
+      "component": "netsurf_extra:libwapcaplet",
+      "entries": 18,
+      "plan_file": "adapter_plans/netsurf_extra_libwapcaplet.lmx",
+      "catalog_file": "catalog/netsurf_extra_libwapcaplet.lmx",
+      "binding_file": "bindings/netsurf_extra_libwapcaplet.lm3",
+      "plan_sha256": "e979dd42328d2e71a4f8a582384a6b21266db4dbaaaa475b2f9e91f8bcf166da",
+      "catalog_sha256": "e8c4c0a98828d0b76b7d87b0470d022fb339d0acddee5c799bb29c25a9c2bb57",
+      "binding_sha256": "13040bf39a9969ff4702fbdc32b8bbc19686735b0b1121a41c531257cd30fb8a"
+    },
+    {
+      "component": "network_extra:cares",
+      "entries": 206,
+      "plan_file": "adapter_plans/network_extra_cares.lmx",
+      "catalog_file": "catalog/network_extra_cares.lmx",
+      "binding_file": "bindings/network_extra_cares.lm3",
+      "plan_sha256": "a3e19967119b2f90df35648ce7572883b4bf22ef2553024896dba2192c4ae688",
+      "catalog_sha256": "aa944e1ed069139649551918b70f8bf747f61543aa5c61aef195ae2a7af4b274",
+      "binding_sha256": "d067b6e1a734f9addd7168344096c76ac573b6064756c8fb32498e67da0849dc"
+    },
+    {
+      "component": "network_extra:libevent",
+      "entries": 579,
+      "plan_file": "adapter_plans/network_extra_libevent.lmx",
+      "catalog_file": "catalog/network_extra_libevent.lmx",
+      "binding_file": "bindings/network_extra_libevent.lm3",
+      "plan_sha256": "eaf35a1cdbe6ff13661188bfae622c3c6a042d0e27006c491847cfccdd003245",
+      "catalog_sha256": "04b6e6569205e61c76ee7720f64c58a63f128bfa9b472ef0707e5fb6ffb0a9bb",
+      "binding_sha256": "183d59eb6150fd95ef0d240873de1b4105855fcbef9d54ee916883d86c844355"
+    },
+    {
+      "component": "network_extra:mdns",
+      "entries": 51,
+      "plan_file": "adapter_plans/network_extra_mdns.lmx",
+      "catalog_file": "catalog/network_extra_mdns.lmx",
+      "binding_file": "bindings/network_extra_mdns.lm3",
+      "plan_sha256": "c62124eab660f49c894fa30bde912bf1eba53f6606f1bb78537071bc03a408e1",
+      "catalog_sha256": "ec30e9e17f9d3149373f442ea6940ff595df104c653fecaa64dba7c46497dca7",
+      "binding_sha256": "d618c458d5b365999fab6ec93e24a48de04406561907fead338ba71873f55ad8"
+    },
+    {
+      "component": "nnabla_c_runtime:nnabla_c_runtime",
+      "entries": 714,
+      "plan_file": "adapter_plans/nnabla_c_runtime_nnabla_c_runtime.lmx",
+      "catalog_file": "catalog/nnabla_c_runtime_nnabla_c_runtime.lmx",
+      "binding_file": "bindings/nnabla_c_runtime_nnabla_c_runtime.lm3",
+      "plan_sha256": "9375e36845f4641bf4c8a85aa9f081e775ef3b077f821c3a8e8aa2c7c5d0abfe",
+      "catalog_sha256": "f2e7937c1c21164217158783f5d70ba8777f37416bae4b31a91df70faf2f4af8",
+      "binding_sha256": "caba90933ef8193984fdb6133fba824058e43d0d4fc1413a43ad7781cb854fd0"
+    },
+    {
+      "component": "nnom:nnom",
+      "entries": 267,
+      "plan_file": "adapter_plans/nnom_nnom.lmx",
+      "catalog_file": "catalog/nnom_nnom.lmx",
+      "binding_file": "bindings/nnom_nnom.lm3",
+      "plan_sha256": "8606517d1bc2d62f156db5f61927b995c4c830dbfa7840e7ba284b6146819756",
+      "catalog_sha256": "3fee5795946b7898577658c1544481315fcfaba6a26ce27153e99ac033683305",
+      "binding_sha256": "907d3d1b6dc0df34e3cb8a37675fca3179a577b54a5c517c3c5fac3b4f8662e1"
+    },
+    {
+      "component": "numeric_extra:cminpack",
+      "entries": 33,
+      "plan_file": "adapter_plans/numeric_extra_cminpack.lmx",
+      "catalog_file": "catalog/numeric_extra_cminpack.lmx",
+      "binding_file": "bindings/numeric_extra_cminpack.lm3",
+      "plan_sha256": "d1c1fc42279da4436a36099be13a3435a511324314488b0ca04f16cf1a6cf6a3",
+      "catalog_sha256": "e0e2b0dadc67cb27952f82587da9547083d8b7f4fdd8954b4c1a2ffa78704d6c",
+      "binding_sha256": "d52e0a5196a9c993d94c053bbe6695e9837406e14ed42c1c6dd00122f83e2cd0"
+    },
+    {
+      "component": "numeric_extra:fp16",
+      "entries": 10,
+      "plan_file": "adapter_plans/numeric_extra_fp16.lmx",
+      "catalog_file": "catalog/numeric_extra_fp16.lmx",
+      "binding_file": "bindings/numeric_extra_fp16.lm3",
+      "plan_sha256": "120b3de8bcc1389d8f9e7d40469718232eb8ede11f3d4c2d414c025006077dde",
+      "catalog_sha256": "4c091657334acda9d732468636290edba0c5f59e4e0391e6e9deb327ab22c6fa",
+      "binding_sha256": "09b3d40cebea767aa8fc312bca0040dedc3e1a2d0ea8a4647ebe7f9daaa04ee2"
+    },
+    {
+      "component": "numeric_extra:imath",
+      "entries": 118,
+      "plan_file": "adapter_plans/numeric_extra_imath.lmx",
+      "catalog_file": "catalog/numeric_extra_imath.lmx",
+      "binding_file": "bindings/numeric_extra_imath.lm3",
+      "plan_sha256": "19999a5f8dfd07f3416728b7e0c87d73091eea3585ab0dd114f7e1246c3c73e8",
+      "catalog_sha256": "2b0886277f32be5499f508c7685621718bb5c6b81b903e97e01244d72deb27b0",
+      "binding_sha256": "b92d68eece73c6fe7af1f0389afe4d983b34315b5889caa752bda3e8c85b5b08"
+    },
+    {
+      "component": "numeric_extra:libbf",
+      "entries": 162,
+      "plan_file": "adapter_plans/numeric_extra_libbf.lmx",
+      "catalog_file": "catalog/numeric_extra_libbf.lmx",
+      "binding_file": "bindings/numeric_extra_libbf.lm3",
+      "plan_sha256": "2a525324ecdec6501a9e0c4531311ec1ac2d337c0fc6259121326bde6018348a",
+      "catalog_sha256": "524d30d2bb0b25e2cf5956c865b01ddfc60cd65d7f3d78b760d284dab49150e4",
+      "binding_sha256": "00ac76d561b54c0f84a36d88343335ee0cf3fc414a021a33638b94ec4cc4eb30"
+    },
+    {
+      "component": "numeric_extra:libfixmath",
+      "entries": 54,
+      "plan_file": "adapter_plans/numeric_extra_libfixmath.lmx",
+      "catalog_file": "catalog/numeric_extra_libfixmath.lmx",
+      "binding_file": "bindings/numeric_extra_libfixmath.lm3",
+      "plan_sha256": "10e7c797cf57cbecb81dca795d25856d8f74321c1299bdb2e07c845995994b92",
+      "catalog_sha256": "59031442a8c165b392d7eeafa9020ba5ca56ffb590e3b1cbcdac3f246f716578",
+      "binding_sha256": "28e5f2a87339c1f6324108e9d9b16ca373dc06fe05d9bd7a14b6ecec5c15093a"
+    },
+    {
+      "component": "numeric_extra:libfixmatrix",
+      "entries": 53,
+      "plan_file": "adapter_plans/numeric_extra_libfixmatrix.lmx",
+      "catalog_file": "catalog/numeric_extra_libfixmatrix.lmx",
+      "binding_file": "bindings/numeric_extra_libfixmatrix.lm3",
+      "plan_sha256": "87fda6ea3c5a61e3d4541fa525a5e267c4606dfda62ada17ebbcc7f06429c9e2",
+      "catalog_sha256": "e0022de5c985e95a0e35e3cb798d3233b1bbf806f54273839ffe64f5262261d9",
+      "binding_sha256": "027d35b7634cc8418047c368ad8b70e595330305146e30f1d60f1c9a02c4d25d"
+    },
+    {
+      "component": "numeric_extra:libtomfloat",
+      "entries": 56,
+      "plan_file": "adapter_plans/numeric_extra_libtomfloat.lmx",
+      "catalog_file": "catalog/numeric_extra_libtomfloat.lmx",
+      "binding_file": "bindings/numeric_extra_libtomfloat.lm3",
+      "plan_sha256": "4ebcee3b9f17d62fde328225f8d7f07290148fb782f2bddef19930d03314d75d",
+      "catalog_sha256": "b9d8921ec2bc056464cde3ed8eadecd8a55a76bea6cf9568d365f8361837d59f",
+      "binding_sha256": "539bcd68ef5a40f0313a0124375e60f5a268827a4b8e7ea48d6064a00fffc192"
+    },
+    {
+      "component": "numeric_extra:pcg-c",
+      "entries": 324,
+      "plan_file": "adapter_plans/numeric_extra_pcg_c.lmx",
+      "catalog_file": "catalog/numeric_extra_pcg_c.lmx",
+      "binding_file": "bindings/numeric_extra_pcg_c.lm3",
+      "plan_sha256": "de64f3cac360b1195d2ee40606899b50cdce1b774a0418b200c34591c5bc7c4a",
+      "catalog_sha256": "7e4db015b77c6065bf35945f797d3580efc7881574096dc01ea9edd439cf60b0",
+      "binding_sha256": "984059ab057284a12ff1d3d5e8741960450c7450c5514d365d81fb8865d26b37"
+    },
+    {
+      "component": "numeric_extra:pffft",
+      "entries": 46,
+      "plan_file": "adapter_plans/numeric_extra_pffft.lmx",
+      "catalog_file": "catalog/numeric_extra_pffft.lmx",
+      "binding_file": "bindings/numeric_extra_pffft.lm3",
+      "plan_sha256": "fc47035bb4102178188999281b27dbfa489e50732610c12d3ec9d06ae2b911a5",
+      "catalog_sha256": "fcd51efd521cc5707634dd7a4d3e097feebaadaa6d9c64f29d28a35e114b8a67",
+      "binding_sha256": "c3f9472bcd817b991d2e70d83a685b2ce793f850c984b206ce99cc1c551691f3"
+    },
+    {
+      "component": "numeric_extra:softfloat",
+      "entries": 222,
+      "plan_file": "adapter_plans/numeric_extra_softfloat.lmx",
+      "catalog_file": "catalog/numeric_extra_softfloat.lmx",
+      "binding_file": "bindings/numeric_extra_softfloat.lm3",
+      "plan_sha256": "19cac8fbb451f76c6fc78fd0d5e41b545b6b639bade920385471004786bfcb03",
+      "catalog_sha256": "e50ebffe82aaf12dc07d1d7e9a1fd1ab76f1f87f6142bedc1523dc7c0ff38cb0",
+      "binding_sha256": "0861de91d092e1330545e1428673d17114ed6e36361a558dda69bc3ec81cb7c6"
+    },
+    {
+      "component": "orbits:sgp4",
+      "entries": 14,
+      "plan_file": "adapter_plans/orbits_sgp4.lmx",
+      "catalog_file": "catalog/orbits_sgp4.lmx",
+      "binding_file": "bindings/orbits_sgp4.lm3",
+      "plan_sha256": "4b558f014ea143d437202b355d60631c448c5a90479440739ddbf148db25d016",
+      "catalog_sha256": "650192cf7c3afd8337e4667064eecfd6340cd2fed9dc4991224eeead7001efc1",
+      "binding_sha256": "0472a58bf16d0800b590ed8c093239cf40cdf0e7c266e108d859b55dd50e8dfb"
+    },
+    {
+      "component": "pdf_extra:pdfio",
+      "entries": 223,
+      "plan_file": "adapter_plans/pdf_extra_pdfio.lmx",
+      "catalog_file": "catalog/pdf_extra_pdfio.lmx",
+      "binding_file": "bindings/pdf_extra_pdfio.lm3",
+      "plan_sha256": "b7f0ec1f5337f7128d23c3c98f87d421aed959b3bd930a248586e0b48d1f352e",
+      "catalog_sha256": "38d25d8301225e5b09a7c8dbf9a51492bcd4d2549fb0b40139e37355d0cd5eda",
+      "binding_sha256": "f125338248d42f2dfd93a7062fcac377a481087c9ca3571b8a38f86627ce7603"
+    },
+    {
+      "component": "platform_extra:apr",
+      "entries": 756,
+      "plan_file": "adapter_plans/platform_extra_apr.lmx",
+      "catalog_file": "catalog/platform_extra_apr.lmx",
+      "binding_file": "bindings/platform_extra_apr.lm3",
+      "plan_sha256": "b5a666d9aba1638fbe82284b76d14df3dcf41cccee012171514e4d42d4498308",
+      "catalog_sha256": "aa361b6b6e98b93961cf20c313127793c95def4afdc257c3ee62a5896d5ebef3",
+      "binding_sha256": "e3eb46dc334a6c18c989d4dd4101bbb7167266a06e6b8776c6a5d30d654eea7e"
+    },
+    {
+      "component": "platform_extra:apr_util",
+      "entries": 405,
+      "plan_file": "adapter_plans/platform_extra_apr_util.lmx",
+      "catalog_file": "catalog/platform_extra_apr_util.lmx",
+      "binding_file": "bindings/platform_extra_apr_util.lm3",
+      "plan_sha256": "e8d16a8fb86545afb9b138ac8a9eb65e0e46289e56e06e1316939bb71e0c52dc",
+      "catalog_sha256": "30c32c4ba214a1581a22f36f2a2dc6fe39071c9e62709c3cf4712bf22363d34d",
+      "binding_sha256": "486a17bb92694fa60a4e30a70267c8a52e4037dad682ae39360a7506bff8cf16"
+    },
+    {
+      "component": "platform_extra:sdl3",
+      "entries": 9217,
+      "plan_file": "adapter_plans/platform_extra_sdl3.lmx",
+      "catalog_file": "catalog/platform_extra_sdl3.lmx",
+      "binding_file": "bindings/platform_extra_sdl3.lm3",
+      "plan_sha256": "52efb0742944b362644b1b4606f4defb5a0451b1854ddc76178856f0a4b7050c",
+      "catalog_sha256": "56ee1bd184df88d82f03fd4022ea9e9407e70f132d71105612ce06a2848b7ac2",
+      "binding_sha256": "af052271668d6e4dc1eb2d4f69c571191bd288f5c6d16b5b81237919a527142c"
+    },
+    {
+      "component": "postgresql:postgresql-libpq",
+      "entries": 203,
+      "plan_file": "adapter_plans/postgresql_postgresql_libpq.lmx",
+      "catalog_file": "catalog/postgresql_postgresql_libpq.lmx",
+      "binding_file": "bindings/postgresql_postgresql_libpq.lm3",
+      "plan_sha256": "5c29f383a9620c845511ffa262c78ca1f83abbcf1b2abab9009f1f12386a6eb1",
+      "catalog_sha256": "94deb8f36defa8baba76fa5b40536a48587fcd0bdf001c7d900ba5305f7a5496",
+      "binding_sha256": "24318529242644b0f357ecf35774e318db779a4779fbb24b9a2470baaa271b9e"
+    },
+    {
+      "component": "science_extra:erfa",
+      "entries": 259,
+      "plan_file": "adapter_plans/science_extra_erfa.lmx",
+      "catalog_file": "catalog/science_extra_erfa.lmx",
+      "binding_file": "bindings/science_extra_erfa.lm3",
+      "plan_sha256": "35c56b25114ee78ce15a932fbc417c8e4a79b0fdfff60f0170440719adfd69e6",
+      "catalog_sha256": "2442e9ec715758a580f2ec440b9bfd74cebf830dc4de05174e4b08daeb4d4df6",
+      "binding_sha256": "3d3fc421dccfd9713711b30e3800c7637af043ae46d64ae8284f05d31d283f99"
+    },
+    {
+      "component": "science_extra:liblsoda",
+      "entries": 8,
+      "plan_file": "adapter_plans/science_extra_liblsoda.lmx",
+      "catalog_file": "catalog/science_extra_liblsoda.lmx",
+      "binding_file": "bindings/science_extra_liblsoda.lm3",
+      "plan_sha256": "dfe060630ade6f75453e033334f02153e4fde8411ad8cc7c4daa6edb59ed7f28",
+      "catalog_sha256": "705d45a2d65c42c93f03cea7e61e2d52a75eb7de89aae7fd71f72c935df1d070",
+      "binding_sha256": "1d55e416d0f92054e17548833b0b8c5963b8178f279526e4e6076cea81f3b619"
+    },
+    {
+      "component": "scientific_formats:hdf5",
+      "entries": 1525,
+      "plan_file": "adapter_plans/scientific_formats_hdf5.lmx",
+      "catalog_file": "catalog/scientific_formats_hdf5.lmx",
+      "binding_file": "bindings/scientific_formats_hdf5.lm3",
+      "plan_sha256": "0cb003f9382f8fe91d901a031f895eb827254a8f453d9e25ccbd02499924049b",
+      "catalog_sha256": "8eb563bb91b91c7be3484b522f6179b1a3d6d73c93840d2f2b2e909bb760161c",
+      "binding_sha256": "9603e159c7798cd19c2263c12bbad505fe805f51ab91a6341ff4bee601091514"
+    },
+    {
+      "component": "scientific_formats:libxml2",
+      "entries": 1574,
+      "plan_file": "adapter_plans/scientific_formats_libxml2.lmx",
+      "catalog_file": "catalog/scientific_formats_libxml2.lmx",
+      "binding_file": "bindings/scientific_formats_libxml2.lm3",
+      "plan_sha256": "03bb9a4615c22b73d0af98aa7ecf0aca85c4f4e8509cf43162140441d7302713",
+      "catalog_sha256": "5e462efbb624d32d1a92bdc198878eebc6e6e480a69b9ce8370f26d783a46fae",
+      "binding_sha256": "2f1d46b26717497a6d20b7266acf457a26f0df89631dff7b4e76a50c1e390342"
+    },
+    {
+      "component": "scientific_formats:netcdf",
+      "entries": 631,
+      "plan_file": "adapter_plans/scientific_formats_netcdf.lmx",
+      "catalog_file": "catalog/scientific_formats_netcdf.lmx",
+      "binding_file": "bindings/scientific_formats_netcdf.lm3",
+      "plan_sha256": "e442fc9a802913e8379f428bca5c621121d06aa8c1f97e7f5f3531919ec73415",
+      "catalog_sha256": "6cd78dd6349462e752d4e20fd8b22f9623bc0f56e97b9b9f3797714b4eaaf545",
+      "binding_sha256": "cd6d1e83786a7ea8a499dc0d7d46bf7496b25cc369ab3ad1f0e97be6c657989e"
+    },
+    {
+      "component": "scientific_formats:pnetcdf",
+      "entries": 925,
+      "plan_file": "adapter_plans/scientific_formats_pnetcdf.lmx",
+      "catalog_file": "catalog/scientific_formats_pnetcdf.lmx",
+      "binding_file": "bindings/scientific_formats_pnetcdf.lm3",
+      "plan_sha256": "3f028163e8d655e8a1dad8b41182edde8da3a57e2b31dc7133ca4516408d3cac",
+      "catalog_sha256": "8240863e26f6f83330115fd6ba58832b38812a10d6cce477a1f26cebd709d6b6",
+      "binding_sha256": "7d1df365437f1636f8e9a5a02a3a5fd25cb79fed0069df5061f07f22154f4f63"
+    },
+    {
+      "component": "sqlite_vec:sqlite_vec",
+      "entries": 28,
+      "plan_file": "adapter_plans/sqlite_vec_sqlite_vec.lmx",
+      "catalog_file": "catalog/sqlite_vec_sqlite_vec.lmx",
+      "binding_file": "bindings/sqlite_vec_sqlite_vec.lm3",
+      "plan_sha256": "6da894614fac59c4031e37f23cc905eedb17e53c7a683f179a10d8b568757cb1",
+      "catalog_sha256": "bb8296b99f7a927d3feacef936cdfbc1875513b8d0975c26df4c374f2f91c060",
+      "binding_sha256": "da618134054e61de94b63fc80b3ba436b1cdbc68149d01290e84d745931aa9bf"
+    },
+    {
+      "component": "storage_extra:fatfs",
+      "entries": 61,
+      "plan_file": "adapter_plans/storage_extra_fatfs.lmx",
+      "catalog_file": "catalog/storage_extra_fatfs.lmx",
+      "binding_file": "bindings/storage_extra_fatfs.lm3",
+      "plan_sha256": "0f01f725862a1853db0f199cb4b8270d1fd668611e54bbe68a150ebf79d8529e",
+      "catalog_sha256": "1cec4da4ca2870f021851ca4a62dd4f5c136b1f234860534b04990b7cd178017",
+      "binding_sha256": "c76cbc286e6fb0b26c9a37262e58cc82c767173b33814c61694f935ba182f657"
+    },
+    {
+      "component": "storage_extra:flashdb",
+      "entries": 44,
+      "plan_file": "adapter_plans/storage_extra_flashdb.lmx",
+      "catalog_file": "catalog/storage_extra_flashdb.lmx",
+      "binding_file": "bindings/storage_extra_flashdb.lm3",
+      "plan_sha256": "bed5fbd906691a8de147bc68850a875f584d2b5e4aa8687d5b2a104c224f16b2",
+      "catalog_sha256": "32dce94291d8adb8a3aad23d6013a2905352784f3fcff099d90bd2e6b30c2ddc",
+      "binding_sha256": "6827e89ecd642159dd6ab2151da1b7aaa5fcf63f30b04ab16e889023095e3ae4"
+    },
+    {
+      "component": "storage_extra:heatshrink",
+      "entries": 18,
+      "plan_file": "adapter_plans/storage_extra_heatshrink.lmx",
+      "catalog_file": "catalog/storage_extra_heatshrink.lmx",
+      "binding_file": "bindings/storage_extra_heatshrink.lm3",
+      "plan_sha256": "892339e6a83ab573f5d68b937799926ef58b0ff0c5816c2874506e1f1595d357",
+      "catalog_sha256": "4e5f89915b752e417cb32aaa084c997c1fbfc8776e6df27d245c9cb833c54171",
+      "binding_sha256": "65ad1820f0f6275af96d9653e59a89fc2f6fdf03172fee9befe9e6b8a5ec0ab4"
+    },
+    {
+      "component": "storage_extra:littlefs",
+      "entries": 66,
+      "plan_file": "adapter_plans/storage_extra_littlefs.lmx",
+      "catalog_file": "catalog/storage_extra_littlefs.lmx",
+      "binding_file": "bindings/storage_extra_littlefs.lm3",
+      "plan_sha256": "4a1135c51c97c4389d1174e3715569ebd303c202f3ab4520fefa2d81e0cb35b0",
+      "catalog_sha256": "006d219301105b637ed1d60e4ba637da179af08dc9b7ea80d21c0d9fff77d43d",
+      "binding_sha256": "8045a38c87fb277f13d35b0e118ee4aa852ede8738b3129556bf8fb76b1a081c"
+    },
+    {
+      "component": "storage_extra:qcbor",
+      "entries": 450,
+      "plan_file": "adapter_plans/storage_extra_qcbor.lmx",
+      "catalog_file": "catalog/storage_extra_qcbor.lmx",
+      "binding_file": "bindings/storage_extra_qcbor.lm3",
+      "plan_sha256": "b8fc5208458669deca44fc1afe7a34c7a4351add7d1faeb92aa23a9bd9125bbd",
+      "catalog_sha256": "47db87c38e0b32f429ff0b35715bdadd98dac9c2b009c5e5bf89c54394c085df",
+      "binding_sha256": "6f5f51a8c3dc40ed417be4d268c4c0b0fa1bcb537df4fb7a39ea3b6c63cb2ee4"
+    },
+    {
+      "component": "storage_extra:spiffs",
+      "entries": 53,
+      "plan_file": "adapter_plans/storage_extra_spiffs.lmx",
+      "catalog_file": "catalog/storage_extra_spiffs.lmx",
+      "binding_file": "bindings/storage_extra_spiffs.lm3",
+      "plan_sha256": "9498ba8056d3a028821b60600056a4f64c77d1a04bc69fd45f49f7dbbc568e00",
+      "catalog_sha256": "fb1f2ff832b2c3c9945fe0181b989b45439393b7a4dae846c9e38fe8f22aa691",
+      "binding_sha256": "0b6f5a7c09114b7e1fb2d18b9c8104fc4ce79f9302ab8a96ebd18c71b65702bd"
+    },
+    {
+      "component": "storage_extra:tinycbor",
+      "entries": 105,
+      "plan_file": "adapter_plans/storage_extra_tinycbor.lmx",
+      "catalog_file": "catalog/storage_extra_tinycbor.lmx",
+      "binding_file": "bindings/storage_extra_tinycbor.lm3",
+      "plan_sha256": "960e70a7fe623ef733b63d2f97da958c077cf3e2f8e53f50136eee820fea88ee",
+      "catalog_sha256": "086c06ba289aa910bd576f9329533ecdb8be3da10427bac301d22d1f2f4a50be",
+      "binding_sha256": "f463c3d6ed9beaa6f853573fb322eca1d4b53c0f4b95145797689c6889d4a5b7"
+    },
+    {
+      "component": "systems:cjson",
+      "entries": 99,
+      "plan_file": "adapter_plans/systems_cjson.lmx",
+      "catalog_file": "catalog/systems_cjson.lmx",
+      "binding_file": "bindings/systems_cjson.lm3",
+      "plan_sha256": "6e4475f8671c6b3a4f4239f47ab1cfac705a2a336c98db07fbda51351179f50e",
+      "catalog_sha256": "4b5d58a20d1d92a999423fc2629a1f638cf71477facce08bbd951742b8c3db48",
+      "binding_sha256": "01a552c1b1ee06483872e410e189e957d536c5c6a34da2581004c6c1ee8ece68"
+    },
+    {
+      "component": "systems:dyad",
+      "entries": 31,
+      "plan_file": "adapter_plans/systems_dyad.lmx",
+      "catalog_file": "catalog/systems_dyad.lmx",
+      "binding_file": "bindings/systems_dyad.lm3",
+      "plan_sha256": "d561d40ab227589cfbddf7cbc057943aaa0997034fb96803cc1f46c4d561b7bb",
+      "catalog_sha256": "e92ecac9c3a35a4ff6314424c49149631741da6916b1f1263e74060305ded930",
+      "binding_sha256": "7f96aba5751e0f715b89dbb014f2c0561c646ec21893bf7a047fae3b48587aa4"
+    },
+    {
+      "component": "systems:enet",
+      "entries": 111,
+      "plan_file": "adapter_plans/systems_enet.lmx",
+      "catalog_file": "catalog/systems_enet.lmx",
+      "binding_file": "bindings/systems_enet.lm3",
+      "plan_sha256": "7b991f05ca3ca392832a3f785e60931b656918a58c477a530919a3e8665aad83",
+      "catalog_sha256": "7f932253bd73fc8a8d9c74ac520a257cf85902b1360e546d3ea7a1827b65fd2d",
+      "binding_sha256": "04800f81baa55915da092ff9d22fa01a2d75b3d5908ba111621409ff996a0873"
+    },
+    {
+      "component": "systems:jsmn",
+      "entries": 6,
+      "plan_file": "adapter_plans/systems_jsmn.lmx",
+      "catalog_file": "catalog/systems_jsmn.lmx",
+      "binding_file": "bindings/systems_jsmn.lm3",
+      "plan_sha256": "41838262eef39cf250b8afb662e4e568945b62651f3181d36503ee9917ff3297",
+      "catalog_sha256": "89122ea77defa51820bcb8b271fd3c8dbd876abf60d3a33bf686ef66a1d3a3f4",
+      "binding_sha256": "0dfb4754b5add6d697cf6fd7084cf6966a360ce6f6ced980f2806000a3b02997"
+    },
+    {
+      "component": "systems:libssh2",
+      "entries": 219,
+      "plan_file": "adapter_plans/systems_libssh2.lmx",
+      "catalog_file": "catalog/systems_libssh2.lmx",
+      "binding_file": "bindings/systems_libssh2.lm3",
+      "plan_sha256": "a89a536be7fbfcb503d58055f2290c1ccc23bccaf48205df74390890788aa787",
+      "catalog_sha256": "80bd343e27cec4a7b46d11b0fb6576306b0e79f5a937de896ec6a6eabd3ef660",
+      "binding_sha256": "27e2e41d7d23b7ebb86b6bc6dbc258ce173c12065b8b66445cd56fbcfa880799"
+    },
+    {
+      "component": "systems:libvterm",
+      "entries": 111,
+      "plan_file": "adapter_plans/systems_libvterm.lmx",
+      "catalog_file": "catalog/systems_libvterm.lmx",
+      "binding_file": "bindings/systems_libvterm.lm3",
+      "plan_sha256": "4a7e0a0f6b381a8f226645acc46ae0a974d0374d4baad442d891cb6e9e837c2e",
+      "catalog_sha256": "d48426719a0be2c12e2f8794be4d25a610067b0aca0ba93b51bb8e926d81c58b",
+      "binding_sha256": "4c34e6954062f658889b97d68b8148d4c1aaab3e848abca1649048d6cf27396c"
+    },
+    {
+      "component": "systems:lz4",
+      "entries": 133,
+      "plan_file": "adapter_plans/systems_lz4.lmx",
+      "catalog_file": "catalog/systems_lz4.lmx",
+      "binding_file": "bindings/systems_lz4.lm3",
+      "plan_sha256": "6163bd1f2da999a5b3561123f0be2ac8738acc7015c1d73ab69323edf27b0f32",
+      "catalog_sha256": "75d89175970d07bfdbd7e6ca2d23d1e94488c0b3ca1087c02d8da488647285b1",
+      "binding_sha256": "4689163624338714907c91c6ce502057998f5be6e1d4ce6939d0ecb2e1b5d96f"
+    },
+    {
+      "component": "systems:microtar",
+      "entries": 18,
+      "plan_file": "adapter_plans/systems_microtar.lmx",
+      "catalog_file": "catalog/systems_microtar.lmx",
+      "binding_file": "bindings/systems_microtar.lm3",
+      "plan_sha256": "843452a5801a1c470f4fde549a0a1fb7728390b44cf884cc2d651c1432281b11",
+      "catalog_sha256": "a7c9c3481f6930f8d69e073b335d5c62a8911a8749ad20d2bfcfa855d5ba3444",
+      "binding_sha256": "9dc83a9bc4708492e2a71569002ba0048b735e463f076404b16e2a9093b639e7"
+    },
+    {
+      "component": "systems:miniz",
+      "entries": 165,
+      "plan_file": "adapter_plans/systems_miniz.lmx",
+      "catalog_file": "catalog/systems_miniz.lmx",
+      "binding_file": "bindings/systems_miniz.lm3",
+      "plan_sha256": "f2828e559f7485a0028ecfa1b864c31315a6d9d6b1d3e3560c09772f0f570d5b",
+      "catalog_sha256": "79bb57871c3c7d9261127aefea9bd4e4467475e8cb79601d5cac4e8847ca4047",
+      "binding_sha256": "c46e7cb6c5853aa5c911def4961637816e2aa43e75e8a03fd727cd4ca6a859b1"
+    },
+    {
+      "component": "systems:monocypher",
+      "entries": 61,
+      "plan_file": "adapter_plans/systems_monocypher.lmx",
+      "catalog_file": "catalog/systems_monocypher.lmx",
+      "binding_file": "bindings/systems_monocypher.lm3",
+      "plan_sha256": "3c353bcaf73dd619944e876942f1d36f8de754b8f15dedb4394601eb81cd40ba",
+      "catalog_sha256": "691dd318663c02b34ebe419f76014db971c0bf88abf2febfd64c5933ee332f54",
+      "binding_sha256": "93147c00fcbd21f0f01f7f8ee4ca383b00c5091e30fe8c9f13b84f597955902a"
+    },
+    {
+      "component": "systems:tinycthread",
+      "entries": 28,
+      "plan_file": "adapter_plans/systems_tinycthread.lmx",
+      "catalog_file": "catalog/systems_tinycthread.lmx",
+      "binding_file": "bindings/systems_tinycthread.lm3",
+      "plan_sha256": "9543212e8c985d879eaf520560441b4654cabd6e0fb1c018b0598baa9cd562f6",
+      "catalog_sha256": "b59404297e2002a0d8fb29471576ea1121aebc56590e1b6ed8e0b785f04c4a89",
+      "binding_sha256": "189d0ff655b22b99d724fad9d462fb3ec142928c81cf0ec10c58d5d91b49f844"
+    },
+    {
+      "component": "systems:tinydir",
+      "entries": 14,
+      "plan_file": "adapter_plans/systems_tinydir.lmx",
+      "catalog_file": "catalog/systems_tinydir.lmx",
+      "binding_file": "bindings/systems_tinydir.lm3",
+      "plan_sha256": "cc9070ba3eee5032efe035a81e1ffb90dac3d270dc94cd0676cd40a1595d32ca",
+      "catalog_sha256": "298eed729acc3ee6fbf049bbcf7143ffafe4174ca6e72380556fafc8fbecf10f",
+      "binding_sha256": "4f1992e8aabbc76a41e7523c301194d53921f2a958beecbc07c1d01684326f10"
+    },
+    {
+      "component": "tensors:mint",
+      "entries": 116,
+      "plan_file": "adapter_plans/tensors_mint.lmx",
+      "catalog_file": "catalog/tensors_mint.lmx",
+      "binding_file": "bindings/tensors_mint.lm3",
+      "plan_sha256": "79615e6fe77b194dddb3a851bd2e86c5a3f44e05d4abecf0235ff1bf3bd3fae9",
+      "catalog_sha256": "db3ea9f9e1119c27f2aa93286a3900fec24cb0516a7e516cb0d63054b2deec90",
+      "binding_sha256": "18d68cea3e9f57bd703d07697169b216df63fb37fc756667ba3037f3d333fc0b"
+    },
+    {
+      "component": "tensors:utensil",
+      "entries": 137,
+      "plan_file": "adapter_plans/tensors_utensil.lmx",
+      "catalog_file": "catalog/tensors_utensil.lmx",
+      "binding_file": "bindings/tensors_utensil.lm3",
+      "plan_sha256": "103bfb7c69acd422f9f1bdac52fb8fbf83faebac7aeee05903f75bdde7ca36c9",
+      "catalog_sha256": "9091e8d120a0168268a1e725dfa0d54f85edd4fb88c01954975546e0abdd4fc1",
+      "binding_sha256": "aaf4b8c465d3b6228e5980044f5c21402d51fdb7b0b2ecf6683de297fd1ef2ca"
+    },
+    {
+      "component": "text_hash_extra:inih",
+      "entries": 7,
+      "plan_file": "adapter_plans/text_hash_extra_inih.lmx",
+      "catalog_file": "catalog/text_hash_extra_inih.lmx",
+      "binding_file": "bindings/text_hash_extra_inih.lm3",
+      "plan_sha256": "75eb10fa8c87d58b430b1155aa73d689488d648a8c6be87ec3a94a3af5872f7a",
+      "catalog_sha256": "8c410cc34083ac2750c4d7bb3c85dfd5e8dc66ee5f5d077edf67f8970e8615ef",
+      "binding_sha256": "b01ada9d90c600d710fa37a8fec7ad37535e9e83e91df66d1d7b773aa841236e"
+    },
+    {
+      "component": "text_hash_extra:isocline",
+      "entries": 92,
+      "plan_file": "adapter_plans/text_hash_extra_isocline.lmx",
+      "catalog_file": "catalog/text_hash_extra_isocline.lmx",
+      "binding_file": "bindings/text_hash_extra_isocline.lm3",
+      "plan_sha256": "2579f1dc634a3e4261e185609720ad119fa5cffccdf1ea4cbe48b7af43e997bd",
+      "catalog_sha256": "f74daa93274808da69bf31b0195bdbc379161e170abea397901de422b9769cdc",
+      "binding_sha256": "ef092b2bca66d63bfa396248a26462f25aa9bc8c0419646ec73d32482bde7718"
+    },
+    {
+      "component": "text_hash_extra:libccd",
+      "entries": 51,
+      "plan_file": "adapter_plans/text_hash_extra_libccd.lmx",
+      "catalog_file": "catalog/text_hash_extra_libccd.lmx",
+      "binding_file": "bindings/text_hash_extra_libccd.lm3",
+      "plan_sha256": "b393ee2b222da21289b9e20204eec8645aada3070564126b83340d3d15a048fa",
+      "catalog_sha256": "74001427e227a67d314378180325d7da8712bdf315be873332465bb1ebef36d5",
+      "binding_sha256": "f15edecf282269477f332c2b4bbcfe49e47c7cfe424a2d2332fcf0f4a899448d"
+    },
+    {
+      "component": "text_hash_extra:libdivsufsort",
+      "entries": 16,
+      "plan_file": "adapter_plans/text_hash_extra_libdivsufsort.lmx",
+      "catalog_file": "catalog/text_hash_extra_libdivsufsort.lmx",
+      "binding_file": "bindings/text_hash_extra_libdivsufsort.lm3",
+      "plan_sha256": "e5162d69b5968b4b93a093f130494975ca912d091c33c3f9740d0a788bdfffc6",
+      "catalog_sha256": "9c4265c994cd807f2dbbc817012f5c21f02025cc73966ac2d03989fb0db7fe34",
+      "binding_sha256": "2c454189d44b7b3a7c95e6ddf0ed473e79dffae70d450e5ce65f81f9fbe1af97"
+    },
+    {
+      "component": "text_hash_extra:libtess2",
+      "entries": 15,
+      "plan_file": "adapter_plans/text_hash_extra_libtess2.lmx",
+      "catalog_file": "catalog/text_hash_extra_libtess2.lmx",
+      "binding_file": "bindings/text_hash_extra_libtess2.lm3",
+      "plan_sha256": "74625d9579b62e6bb4bdc82f51d8266255d9bc2042d4b640df5212cfd1c20afe",
+      "catalog_sha256": "1685163a089b15cb21f63637cf2ea539fab05003dc84f9cb1c979f534e3d24a2",
+      "binding_sha256": "c55b212754035648c364ef65d0608b3b7c776c532b3087d7882f9312ac8fe2fd"
+    },
+    {
+      "component": "text_hash_extra:libunibreak",
+      "entries": 21,
+      "plan_file": "adapter_plans/text_hash_extra_libunibreak.lmx",
+      "catalog_file": "catalog/text_hash_extra_libunibreak.lmx",
+      "binding_file": "bindings/text_hash_extra_libunibreak.lm3",
+      "plan_sha256": "3341c013831cfd4910e5de73bde73177050fc541220ef269e38398d6cea27d8d",
+      "catalog_sha256": "faf87e17dc41fb2adc7319790ed4c955fae0021133d5a6efb82055eac66fbe8d",
+      "binding_sha256": "f7887649ebbba5dca28e8cdbceb0ac27744bd05413fc612f4b85a0effb3e4d5c"
+    },
+    {
+      "component": "text_hash_extra:xxhash_modern",
+      "entries": 202,
+      "plan_file": "adapter_plans/text_hash_extra_xxhash_modern.lmx",
+      "catalog_file": "catalog/text_hash_extra_xxhash_modern.lmx",
+      "binding_file": "bindings/text_hash_extra_xxhash_modern.lm3",
+      "plan_sha256": "df21e2b7d4a40425c60308795ac596a4932becce9cba02ea405381f4e56bd09c",
+      "catalog_sha256": "dc74a4532a51ce3b2062ea9b7ac337d920efb304e885af7798c583317f40bcfe",
+      "binding_sha256": "d462408045d7bc3a0f00e6763b189774e87585cc0a538b09600d8ed509209ebc"
+    },
+    {
+      "component": "text_paths:cwalk",
+      "entries": 26,
+      "plan_file": "adapter_plans/text_paths_cwalk.lmx",
+      "catalog_file": "catalog/text_paths_cwalk.lmx",
+      "binding_file": "bindings/text_paths_cwalk.lm3",
+      "plan_sha256": "1dac264eee6a982be111b93a56025d32e8d44dfb9b7ac145fc67de57ae3b2473",
+      "catalog_sha256": "c7819a52b68c573d2c6c3849a381bc3154006acf582a3d119a1da89527551c2f",
+      "binding_sha256": "bc3233792109c296af126ad82813d68083dd90e704ca61c20a67b97e1f306b83"
+    },
+    {
+      "component": "text_paths:utf8",
+      "entries": 41,
+      "plan_file": "adapter_plans/text_paths_utf8.lmx",
+      "catalog_file": "catalog/text_paths_utf8.lmx",
+      "binding_file": "bindings/text_paths_utf8.lm3",
+      "plan_sha256": "ecf840eb37310dd269ff0d33fbf64e077de474b81f287778d52d2d989b072679",
+      "catalog_sha256": "f9a2b41c03141d5a16ea365a7a52e1aacf9170ebe0ef22df01ec97ece5a5cf91",
+      "binding_sha256": "5146784ce7ba22a7a51c88875c4396f136f0872aeec7b88a0b72f89c148d0877"
+    },
+    {
+      "component": "xlsxio:expat",
+      "entries": 120,
+      "plan_file": "adapter_plans/xlsxio_expat.lmx",
+      "catalog_file": "catalog/xlsxio_expat.lmx",
+      "binding_file": "bindings/xlsxio_expat.lm3",
+      "plan_sha256": "08da8a586994820c2cc504cd1ff6870b89510c11f7fc574100d77f0a03efda6c",
+      "catalog_sha256": "49459e2da2982bfe016702bf1d5265cfbd62ef95b1867f5ac60712051cfe1fc3",
+      "binding_sha256": "fa7d0995a8f118b6015c5f50de3a13edb39a22615795eb17d0faca9a95b25ccc"
+    },
+    {
+      "component": "xlsxio:minizip",
+      "entries": 77,
+      "plan_file": "adapter_plans/xlsxio_minizip.lmx",
+      "catalog_file": "catalog/xlsxio_minizip.lmx",
+      "binding_file": "bindings/xlsxio_minizip.lm3",
+      "plan_sha256": "875c4426bad9beab53f2b24ce47c6b957dff51f8dd4a2183447dfef499edf64c",
+      "catalog_sha256": "4d0f827d373a9181dea92f199bf27c2d6f6436966808e8e661c716a961713a72",
+      "binding_sha256": "aa0bdbf878dc5e4601adf658e003bdf4eebfbe3d3c0d30362b33fdc947a6f9e0"
+    },
+    {
+      "component": "xlsxio:xlsxio",
+      "entries": 40,
+      "plan_file": "adapter_plans/xlsxio_xlsxio.lmx",
+      "catalog_file": "catalog/xlsxio_xlsxio.lmx",
+      "binding_file": "bindings/xlsxio_xlsxio.lm3",
+      "plan_sha256": "6f4e57fb816a219088c9176937bc2a6fa17672e5174552b8e70c8de72e5d8423",
+      "catalog_sha256": "a482a02e28d14e9134f7a41588410d20ac0af681502f66fe3a78fd23f7094c78",
+      "binding_sha256": "0f10b3073e5af18db83c97395fb060e39fe0fcaa2498ec960bbffee3a1a9a02b"
+    }
+  ],
+  "generator_inputs": {
+    "tools/build_adapter_drafts.py": "88928771b4bc5bdea7e2d14dca8610cb173f610de918995c51120f0848124a10",
+    "tools/build_c_catalog.py": "fa3fcb94e9f95aa26fc24cb4fb501cad63477329234e8f7120f48f54961380d1",
+    "tools/extract_inventory.py": "0f25a175069f77e4d4950d4477a999bc983645dcec327bf83eba3ca889cdbb69",
+    "types/c_abi_types.py": "39324988adad51d959a0e35b656bd2976c0c50ea0b6afa2797f5fa63076292dd",
+    "tools/signature_callbacks.py": "8e1532540ecc20dfad1df5d5fd530ffb3738652d2491f64f0d7a99eb3cf54297"
+  },
+  "closer_normalizer": {
+    "file": "../tools/normalize_lmx_closers.py",
+    "sha256": "84eb66bc76d6c1029280376d609dd47506dd3b35585c7236bac43557331f9653"
+  },
+  "schema_sha256": "0e190808911a03e07eed14081f08eaa5797f143da2b4fe29309c94588ec57bf4",
+  "typed_request_sha256": "2210bc204d414b3e2a996a20615b7b1da8f0468fa6209fa62fbda7784ac077b2",
+  "typed_plans": "PRESERVED_BYTE_FOR_BYTE",
+  "source_header_scan": "NOT_RUN",
+  "runtime": "NOT_RUN",
+  "native_abi_coverage": "NOT_PROVED_BY_METADATA"
+}

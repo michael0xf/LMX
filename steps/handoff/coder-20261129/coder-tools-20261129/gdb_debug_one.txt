@@ -1,0 +1,8 @@
+set pagination off
+set confirm off
+break lm_p0_count_line_breaks
+break lm_p0_find_matching_paren
+break lm_p0_probe_group
+run
+info breakpoints
+quit

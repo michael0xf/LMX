@@ -1,0 +1,21 @@
+# CONTROL for declsel_t02c: the field of One is named x (carries the formal's name); the call passes: seen 9.
+@: Observed (
+    int: seen 0
+)
+@: HArea (
+    int: x
+    return: int
+    h(
+        return: x
+    )
+)
+@: main_case (
+    @: One (
+        int: x 9
+    )
+    main:
+        int: k 0
+        Observed\seen := HArea\h(One)
+    end: main
+)
+main_case\main()

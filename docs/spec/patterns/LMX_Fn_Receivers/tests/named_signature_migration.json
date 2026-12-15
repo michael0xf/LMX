@@ -1,0 +1,35 @@
+{
+  "revision": "2026-12-13",
+  "change": "DATA variable requirement extraction and one-right-argument operator ABI",
+  "runtime_executed": false,
+  "named_declaration_call_relation": "preserved",
+  "type_constructor": "Input-first/result-last: T0 -> (T1 R); ->(T0; T1; R)",
+  "reflection": "signature(operation := @F)",
+  "operand_shapes": "signature_operand_shapes.json",
+  "architecture": {
+    "grouper": "Select one occurrence on each supplied side without execution; preserve groups and original context.",
+    "application_adapter": "The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.",
+    "consumer": "The selected operation consumes value/place/unevaluated source and may inspect one whole group under its own contract.",
+    "lmx": "Any obtained nonoperator lmx expands at the current position, including computed results; resume first inserted element, with no replay. Anonymous groups are not lmx.",
+    "target": "Choose same-named structures explicitly by index; never choose a target by alternative actual readings.",
+    "runtime_status": "NOT_RUN"
+  },
+  "composed_expression": {
+    "source": "f :: int -> (int int)",
+    "grouping": "f :: (int -> (int int))",
+    "input_types": [
+      "int",
+      "int"
+    ],
+    "result_type": "int",
+    "runtime_status": "NOT_RUN"
+  },
+  "explicit_value_path": {
+    "source": [
+      "@: description (int -> (int int))",
+      "f :: description"
+    ],
+    "runtime_status": "NOT_RUN"
+  },
+  "data_frame": "Build ordered DATA places first; bind actual array by position/name; preserve active DATA on omitted inputs. Same-position named assignment advances cursor; out-of-position disables positional mode."
+}

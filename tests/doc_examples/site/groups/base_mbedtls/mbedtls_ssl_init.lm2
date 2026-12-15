@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\tls\mbedtls\mbedtls_ssl_init(ssl)
+    settingsChanged := 0

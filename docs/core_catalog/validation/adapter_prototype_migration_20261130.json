@@ -1,0 +1,94 @@
+{
+  "status": "NARROW_ROUTE_MIGRATION_PASS",
+  "changed_entries": [
+    {
+      "id": "capi_d2635788711bcae8",
+      "component": "base:klib",
+      "symbol": "knet_win32_destroy",
+      "signature": "void knet_win32_destroy ( )",
+      "old_route": "C99Direct_capi_d2635788711bcae8\\invoke",
+      "new_route": "C99Typed_capi_d2635788711bcae8\\invoke",
+      "prepared": "C99Calls_base_klib\\capi_d2635788711bcae8",
+      "c_gate": "c.lmx_bridge_knet_win32_destroy_d2635788711bcae8"
+    },
+    {
+      "id": "capi_55800a160677fdd8",
+      "component": "base:klib",
+      "symbol": "knet_win32_init",
+      "signature": "int knet_win32_init ( )",
+      "old_route": "C99Direct_capi_55800a160677fdd8\\invoke",
+      "new_route": "C99Typed_capi_55800a160677fdd8\\invoke",
+      "prepared": "C99Calls_base_klib\\capi_55800a160677fdd8",
+      "c_gate": "c.lmx_bridge_knet_win32_init_55800a160677fdd8"
+    },
+    {
+      "id": "capi_9c5dbab43042a659",
+      "component": "numeric_extra:pffft",
+      "symbol": "pffastconv_simd_size",
+      "signature": "PFFASTCONV_EXPORT int pffastconv_simd_size ( )",
+      "old_route": "C99Direct_capi_9c5dbab43042a659\\invoke",
+      "new_route": "C99Typed_capi_9c5dbab43042a659\\invoke",
+      "prepared": "C99Calls_numeric_extra_pffft\\capi_9c5dbab43042a659",
+      "c_gate": "c.lmx_bridge_pffastconv_simd_size_9c5dbab43042a659"
+    },
+    {
+      "id": "capi_08308df63450de47",
+      "component": "numeric_extra:pffft",
+      "symbol": "pffftd_simd_size",
+      "signature": "PFFFT_EXPORT int pffftd_simd_size ( )",
+      "old_route": "C99Direct_capi_08308df63450de47\\invoke",
+      "new_route": "C99Typed_capi_08308df63450de47\\invoke",
+      "prepared": "C99Calls_numeric_extra_pffft\\capi_08308df63450de47",
+      "c_gate": "c.lmx_bridge_pffftd_simd_size_08308df63450de47"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/core_catalog/catalog/base_klib.lmx",
+      "before_sha256": "90a2d1ea69a10fc21d47e9735aa0450080ec8f27fe703780d13a645814d8c78c",
+      "after_sha256": "a6627f016d292cfe26053daf5d4cb9982a6b6aefdff6cb30e9ff4351841c942b"
+    },
+    {
+      "path": "docs/core_catalog/adapter_plans/base_klib.lmx",
+      "before_sha256": "4d1c49dac51341e715edf56d28f48d5a15fb8f0b8a75ebbcad9a0903dc800258",
+      "after_sha256": "951cf93a9f3e3c3c846708f49e707a06bc4ff17f7d15c04521acef7f4d2dbd06"
+    },
+    {
+      "path": "docs/core_catalog/bindings/base_klib.lm3",
+      "before_sha256": "a4208a26335351187bf12bd152aff7da25142f38be508be308a2e8217744dd9b",
+      "after_sha256": "6a690dd5c318776b60d3c1f9dcaea0ac04446f00a0b1706bb2b7ab298910b7b2"
+    },
+    {
+      "path": "docs/core_catalog/reference/base_klib.md",
+      "before_sha256": "9e3b890ed659520bbf81258314e53de6a20c1ae9cc3a33f201b04142799c6f08",
+      "after_sha256": "e506a3f6f1bf3e307a87e004b817466c064c7445014ef299d794f30263576638"
+    },
+    {
+      "path": "docs/core_catalog/catalog/numeric_extra_pffft.lmx",
+      "before_sha256": "97a0942dcb0d081ea77595045d57de792b12009ace623cf6cedd08332e7069c1",
+      "after_sha256": "fcd51efd521cc5707634dd7a4d3e097feebaadaa6d9c64f29d28a35e114b8a67"
+    },
+    {
+      "path": "docs/core_catalog/adapter_plans/numeric_extra_pffft.lmx",
+      "before_sha256": "d5e326bad77042f319534d3f278e09ac29f8b273628708ee83571b0cbab5faff",
+      "after_sha256": "fc47035bb4102178188999281b27dbfa489e50732610c12d3ec9d06ae2b911a5"
+    },
+    {
+      "path": "docs/core_catalog/bindings/numeric_extra_pffft.lm3",
+      "before_sha256": "f8d16d461e1b81d228d278638fca65b2582bf3001533b8479f785425fffb9286",
+      "after_sha256": "e0bc97e3b4bb5da77d5ab7e01a05e7e8d5f66afbf5f4fc08a92a2b45b60b8e6d"
+    },
+    {
+      "path": "docs/core_catalog/reference/numeric_extra_pffft.md",
+      "before_sha256": "144ed288149e1fd86ad9087bdffdd6bf033c92b9698943e3592a78f3fa3bc988",
+      "after_sha256": "ff7f3177c14352ff061b13eeeafa0ab33a259a912495bcae9eff0e1f93340da0"
+    }
+  ],
+  "canonical_source_facts": "PRESERVED",
+  "parameter_and_return_ABI_records": "PRESERVED",
+  "direct_scalar_delta": -4,
+  "typed_facade_delta": 4,
+  "entries_delta": 0,
+  "callables_delta": 0,
+  "runtime": "NOT_RUN"
+}

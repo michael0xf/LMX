@@ -1,0 +1,5 @@
+use:
+    a :size_t 1U
+    finally:
+        v :size_t 2U
+    return: 1

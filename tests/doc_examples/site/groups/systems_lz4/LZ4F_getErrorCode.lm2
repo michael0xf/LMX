@@ -1,0 +1,5 @@
+ReadLZ4FGetErrorCode:
+    functionResult :size_t
+    return: archive\lz4\LZ4F_errorCodes
+    run:
+        return: archive\lz4\LZ4F_getErrorCode(functionResult)

@@ -1,0 +1,3 @@
+int:
+    measured := image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
+    atLeast16 := measured >= 16

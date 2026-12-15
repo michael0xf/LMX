@@ -1,0 +1,11 @@
+# ulong_write: a write into the clean graph stores a second literal (ulong).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    ulong: x 3UL
+)
+S\x := 4UL
+int: a 41
+if: S\x = 4UL
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

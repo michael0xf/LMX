@@ -1,0 +1,3 @@
+if: hasItem
+    math\linear\libfixmatrix\mf16_fill(dest givenValue)
+    calls += 1

@@ -1,0 +1,2 @@
+measured :uint32_t text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,24 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/document.lm2"
+
+  JsonBuildRoundtrip:
+      return: int
+      run:
+          []char:
+              nameKey := "name\0"
+              personName := "Ada \"L.\"\0"
+              tasksKey := "tasks\0"
+          root :@document\json\cjson\cJSON document\json\CreateObject()
+          Standard\assert(root != 0)
+          Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+          Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+          encoded :@char document\json\PrintUnformatted(root)
+          Standard\assert(encoded != 0)
+          Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+          restored :@document\json\cjson\cJSON document\json\Parse(encoded)
+          Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
+          Standard\puts(encoded)
+          document\json\Delete(restored)
+          document\json\free(encoded)
+          document\json\Delete(root)
+          return: 0

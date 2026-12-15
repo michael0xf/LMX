@@ -1,0 +1,6 @@
+CompressionMargin:
+    return: archive\zlib\uLong
+    run:
+        sourceBytes :archive\zlib\uLong 100
+        capacity :archive\zlib\uLong archive\zlib\compressBound(sourceBytes)
+        return: capacity - sourceBytes

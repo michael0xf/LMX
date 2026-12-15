@@ -1,0 +1,1 @@
+double: observed := math\cephes\struve(v x), difference := observed - reference

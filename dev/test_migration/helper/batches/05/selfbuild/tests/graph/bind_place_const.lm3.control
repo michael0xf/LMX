@@ -1,0 +1,25 @@
+# CONTROL: the refused construction is fixed - exit 0 with the former value expected.
+# const x refuses the write, 4.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    return: int
+    callee(
+        x := 6
+        return: x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: r CalleeArea\callee()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

@@ -1,0 +1,9 @@
+# uint8_novalue_admitted_frame: a declaration admits a record without a value (uint8).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    uint8: x
+)
+uint8: v S\x
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

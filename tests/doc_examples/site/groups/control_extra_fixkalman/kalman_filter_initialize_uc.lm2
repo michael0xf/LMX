@@ -1,0 +1,3 @@
+if: settingsChanged
+    math\filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
+    settingsChanged := 0

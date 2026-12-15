@@ -1,0 +1,5 @@
+input	verb	entry	input_sha256	exit_or_phase	after_sha256	expected_observation
+link_print.lm3	run	Case\assign	6a0426af49615e63e193a39f6843eb6878d9ba0c968722f0e2d80e8f6d12133b	ok	03b8b515d0b8903327919ecae2ee00fb76c176341ff973283d8a2a2b7f33fcab	int: x 9; @: first @Model; @: second @Model; int: seen 9
+assign.lm3	run	Case\reread	03b8b515d0b8903327919ecae2ee00fb76c176341ff973283d8a2a2b7f33fcab	build-2		bare := requires its Expression projection
+data.lm3	check		f0b855ddf3056d1ce8675945504a4eee753e73360f1a7045748bf6866fec4cab	ok	ec01f98f1d1a9d4519589dfa7e9ae54ef5f196233decbbc811e88d813665b583	int: x 9; @: first (@ Model); @: second (@ Model); int: seen 9
+with-consumer.lm3	run	Case\reread	f0cdb6cb2ef7744f70671a2c4d592b2f572856370cb0537586e3475ed905ea25	ok	66641f65f836d2d43c070364b62054a5998e2a9ef365a4d113911d311720060c	int: x 12; @: first @Model; @: second @Model; int: seen 12

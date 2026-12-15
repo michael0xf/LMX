@@ -1,0 +1,2 @@
+const: address :@char text\apr\pescape_urlencoded(p str)
+hasAddress :int (address != 0)

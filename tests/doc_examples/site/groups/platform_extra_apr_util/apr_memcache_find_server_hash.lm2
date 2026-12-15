@@ -1,0 +1,2 @@
+address :@db\apr_util\apr_memcache_server_t db\apr_util\memcache_find_server_hash(mc hash)
+hasAddress :int (address != 0)

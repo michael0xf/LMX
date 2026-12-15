@@ -1,0 +1,392 @@
+{
+  "base": "06268bfb404ea31d945a29b22df7b5c3dd69d302",
+  "scope": "Only existing acceptance case/expected wording; IDs, mode statuses, fixture coverage and source links unchanged.",
+  "files": [
+    {
+      "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/uploaded_spec_acceptance.json",
+      "leaf_changes": 33,
+      "all_non_case_expected_values_unchanged": true,
+      "changes": [
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            0,
+            "case"
+          ],
+          "before": "`[]: variable`",
+          "after": "`variable :[]`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            0,
+            "expected"
+          ],
+          "before": "Валидная uninit-переменная «любой массив», не конкретное []@-требование и не пустой Array.",
+          "after": "Объявленное место «любой массив» заполняется по обычным правилам аргументов и default. Отсутствие обязательного источника — ошибка; декларация не создаёт uninit:Array, пустой Array или конкретное []@-требование."
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            1,
+            "case"
+          ],
+          "before": "В завершённом объявляющем Frame `[](variable)` и `[]: variable`",
+          "after": "В завершённом объявляющем Frame `[](variable)` и `variable :[]`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            2,
+            "case"
+          ],
+          "before": "В завершённом объявляющем Frame `@(name)` и `@: name`",
+          "after": "В завершённом объявляющем Frame `@(name)` и `name :@`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            4,
+            "case"
+          ],
+          "before": "`@Struct: p` и `@(1)Struct: p`",
+          "after": "`p :@Struct` и `p :@(1)Struct`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            12,
+            "case"
+          ],
+          "before": "`[]: Name`, `[]: [data]`, `[]: Name [data]`",
+          "after": "`Name :[]`, `[]: [data]`, `Name :[] [data]`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            12,
+            "expected"
+          ],
+          "before": "Неинициализированное место, безымянное значение и инициализированное место различаются по исходной форме.",
+          "after": "Место без собственного initializer, безымянное значение и место с явным initializer различаются по исходной форме. Место без initializer получает значение обычным заполнением; отсутствие обязательного источника не создаёт пустого массива."
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            13,
+            "case"
+          ],
+          "before": "`[]: Name` против `[]: [Name]`; имя уже существует",
+          "after": "`Name :[]` против `[]: [Name]`; имя уже существует"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            19,
+            "case"
+          ],
+          "before": "`@int: p @value`",
+          "after": "`p :@int @value`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            19,
+            "expected"
+          ],
+          "before": "Типовая голова, сырое имя и адресный initializer имеют свои обычные границы; @ перед value не поглощён как продолжение имени.",
+          "after": "Имя слева, явное требование :@int и адресный initializer имеют свои обычные границы; @ перед value не поглощён как продолжение имени."
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            23,
+            "case"
+          ],
+          "before": "`[](3): pending` и `[](3)int: intPending`",
+          "after": "`pending :[](3)` и `intPending :[](3)int`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            23,
+            "expected"
+          ],
+          "before": "Обычные именованные объявления без инициализатора: оба места uninit, payload значения отсутствует. Rank=3 не задаёт length, не выбирает размеры осей и не выделяет элементы; у первого места нет модели элементов, у второго она int.",
+          "after": "Обычные именованные Array-места без собственного initializer заполняются по общим правилам аргументов/default; отсутствие обязательного источника — ошибка, не uninit:Array и не пустое значение. Rank=3 не выбирает размеры осей. У первого требования не задана модель элементов, у второго она int; дескриптор экземпляра существует у полученного значения массива."
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            37,
+            "case"
+          ],
+          "before": "`[]int: values [2 3 7]`",
+          "after": "`values :[]int [2 3 7]`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            38,
+            "case"
+          ],
+          "before": "`[]int: values` против `[]int: values []`",
+          "after": "`values :[]int` против `values :[]int []`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            38,
+            "expected"
+          ],
+          "before": "Uninit с нулём payload против готового пустого массива.",
+          "after": "Первое место требует обычного заполнения из допустимого источника и отказывает при его отсутствии. Второе имеет явный initializer пустого int-массива. Отсутствующий источник не превращается в пустой Array."
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            44,
+            "case"
+          ],
+          "before": "`[]: array [data]` и `@: array [data]` в независимых примерах",
+          "after": "`array :[] [data]` и `array :@ [data]` в независимых примерах"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            47,
+            "case"
+          ],
+          "before": "`@: p`, `@Struct: p` и `@Struct: p 0`",
+          "after": "`p :@`, `p :@Struct` и `p :@Struct 0`"
+        },
+        {
+          "path": [
+            "specifications",
+            "types",
+            "cases",
+            50,
+            "case"
+          ],
+          "before": "`@@Struct: p` и `@(2)Struct: p`",
+          "after": "`p :@@Struct` и `p :@(2)Struct`"
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            6,
+            "case"
+          ],
+          "before": "Построить `[]int: values [0 -2 5]` и безымянный `[]int: [0 -2 5]`; отдельно `[]int: []`.",
+          "after": "Построить `values :[]int [0 -2 5]` и безымянный `[]int: [0 -2 5]`; отдельно `[]int: []`."
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            54,
+            "case"
+          ],
+          "before": "Владелец метода хранит saved=3; метод читает явно `node\\saved`. Получить метод shallow select и project; затем изменить saved только исходного владельца на 9 и отдельно вызвать сохранённые методы.",
+          "after": "Владелец метода хранит saved=3; метод читает явно `\\saved`. Получить метод shallow select и project; затем изменить saved только исходного владельца на 9 и отдельно вызвать сохранённые методы."
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            69,
+            "case"
+          ],
+          "before": "int: answer 1 + (int: temporary 5)",
+          "after": "answer :int (1 + (temporary :int 5))"
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            70,
+            "case"
+          ],
+          "before": "int: answer 2 * (int: temporary 3 + 4)",
+          "after": "answer :int (2 * (temporary :int (3 + 4)))"
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            72,
+            "case"
+          ],
+          "before": "Сравнить исполненное объявление в Expression и декларационный actual g(int: item producer()) с неиспользуемым item",
+          "after": "Сравнить исполненное объявление в Expression и декларационный actual g(item :int producer()) с неиспользуемым item"
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            77,
+            "case"
+          ],
+          "before": "Объявить `[]: pending` и `[]@: refs`; через any-array принять отдельно плотный []int и обычную Structure. Проверить достигнутое использование до и после инициализации.",
+          "after": "Объявить `pending :[]` и `refs :[]@` без собственных initializer; заполнить их обычными допустимыми аргументами. Через any-array принять отдельно плотный []int и обычную Structure; отдельно проверить отсутствие обязательного источника и явно пустое значение."
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            77,
+            "expected"
+          ],
+          "before": "Any-array принимает оба значения и использует фактический тип; конкретное требование []@ сохраняется отдельно. Uninit не становится пустой последовательностью; полученный плотный Array не превращается в []@.",
+          "after": "Any-array принимает оба значения и использует фактический тип; конкретное требование []@ сохраняется отдельно. Отсутствие обязательного источника вызывает ошибку заполнения, не создаёт uninit:Array или пустую последовательность; полученный плотный Array не превращается в []@."
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            80,
+            "case"
+          ],
+          "before": "`[]: Name`, `[]: [data]`, `[]: Name [data]` и `[]: [Name]`; отдельно bare `[](Name)` / `@(Name)`.",
+          "after": "`Name :[]`, `[]: [data]`, `Name :[] [data]` и `[]: [Name]`; отдельно bare `[](Name)` / `@(Name)`."
+        },
+        {
+          "path": [
+            "specifications",
+            "sequences",
+            "cases",
+            80,
+            "expected"
+          ],
+          "before": "Имя, группа и initializer различаются до lookup; содержимое Name не переключает ветвь. В завершённом объявляющем Frame compact-формы равны []: Name / @: Name. В роли TYPE присоединённая группа задаёт число осей/размеры после [] или глубину после @, независимо от наличия следующей модели. Поэтому [](3) — полный TYPE void-массива ранга 3, а [](3)Struct дополнительно требует элементы Struct. Описанием основы группа не бывает; глобального whitespace-переключателя нет.",
+          "after": "Имя, группа и initializer различаются до lookup; содержимое Name не переключает ветвь. В завершённом объявляющем Frame compact-формы равны Name :[] / Name :@. В роли TYPE присоединённая группа задаёт число осей/размеры после [] или глубину после @, независимо от наличия следующей модели. Поэтому [](3) — полный TYPE void-массива ранга 3, а [](3)Struct дополнительно требует элементы Struct. Описанием основы группа не бывает; глобального whitespace-переключателя нет."
+        },
+        {
+          "path": [
+            "specifications",
+            "patterns",
+            "cases",
+            29,
+            "case"
+          ],
+          "before": "В sequence/choice передано отсутствующее значение после `[]: parts` либо `[]Pattern: parts`; отдельно передан готовый пустой массив",
+          "after": "В sequence/choice пытаются передать отсутствующее значение после `parts :[]` либо `parts :[]Pattern` без допустимого источника заполнения; отдельно передан готовый пустой массив"
+        },
+        {
+          "path": [
+            "specifications",
+            "patterns",
+            "cases",
+            29,
+            "expected"
+          ],
+          "before": "Отсутствующее значение не читается как пустой массив и не даёт identity/failure шаблонов: действует обычный отказ использования. Для действительно пустого массива остаются emptyPattern/neverPattern из §5.2",
+          "after": "Отсутствие обязательного источника вызывает обычный отказ заполнения, не создаёт uninit:Array и не читается как пустой массив. Оно не даёт identity/failure шаблонов. Для действительно пустого массива остаются emptyPattern/neverPattern из §5.2"
+        },
+        {
+          "path": [
+            "specifications",
+            "patterns",
+            "cases",
+            32,
+            "case"
+          ],
+          "before": "`[]Pattern: [copy(S)]` и именованный `[]Pattern: parts [copy(S)]` получают S из двух готовых шаблонов; отдельно проверить heads `[]Struct: tail` и `@Struct: ptr` из §3",
+          "after": "`[]Pattern: [copy(S)]` и именованный `parts :[]Pattern [copy(S)]` получают S из двух готовых шаблонов; отдельно проверить объявления `tail :[]Struct` и `ptr :@Struct` из §3"
+        },
+        {
+          "path": [
+            "specifications",
+            "patterns",
+            "cases",
+            33,
+            "case"
+          ],
+          "before": "Для готовых P=literal(\"cat\") и Q=literal(\"dog\") получить части через безымянное `[]: [P Q]`, `[]: parts [P Q]`, `@: parts [P Q]` и DATA-декларации `Parts(P Q)` / `Parts: P Q` в отдельных fixtures; сопоставить с `[]: parts` без initializer",
+          "after": "Для готовых P=literal(\"cat\") и Q=literal(\"dog\") получить части через безымянное `[]: [P Q]`, `parts :[] [P Q]`, `parts :@ [P Q]` и DATA-декларации `Parts(P Q)` / `Parts: P Q` в отдельных fixtures; сопоставить с `parts :[]` без initializer"
+        },
+        {
+          "path": [
+            "specifications",
+            "patterns",
+            "cases",
+            33,
+            "expected"
+          ],
+          "before": "Группа создаёт готовую Structure / массив ссылок; имя без initializer объявляет отсутствующее значение. Различие определяется исходной формой первого аргумента до вычисления и не меняется из-за значения resolvedName. Готовые формы непосредственно пригодны для sequence/choice: sequence сопоставляет catdog, choice сохраняет порядок cat, dog. DATA-декларация не вызывает тела P/Q; её имя постоянно, а ссылочная переменная допускает обычное присваивание",
+          "after": "Группа создаёт готовую Structure / массив ссылок; место без собственного initializer заполняется по обычным правилам, а отсутствие обязательного источника вызывает отказ. Различие определяется исходной формой до вычисления и не меняется из-за значения resolvedName. Готовые формы непосредственно пригодны для sequence/choice: sequence сопоставляет catdog, choice сохраняет порядок cat, dog. DATA-декларация не вызывает тела P/Q; её имя постоянно, а ссылочная переменная допускает обычное присваивание"
+        },
+        {
+          "path": [
+            "specifications",
+            "patterns",
+            "cases",
+            34,
+            "case"
+          ],
+          "before": "Передать одну готовую Structure S непосредственно, затем через `[]: arrayParts S` и `@: referenceParts S`; сравнить identities и результаты sequence/choice",
+          "after": "Передать одну готовую Structure S непосредственно, затем через `arrayParts :[] S` и `referenceParts :@ S`; сравнить identities и результаты sequence/choice"
+        }
+      ]
+    },
+    {
+      "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/adapter_acceptance.json",
+      "leaf_changes": 1,
+      "all_non_case_expected_values_unchanged": true,
+      "changes": [
+        {
+          "path": [
+            "cases",
+            8,
+            "expected"
+          ],
+          "before": "The receiving declaration enables caller namespace lookup. An ordinary caller source supplies reads/autofill; direct dynamic writes additionally require dynamic on the selected source and ordinary lexical write admissibility. An own formal remains its own place. Unmarked receiving inputs remain lexical; explicit actuals remain valid. dynamic:x in DATA is a full formal with a computed type, not an erased argument.",
+          "after": "The receiving declaration enables caller namespace lookup. An ordinary caller source supplies reads/autofill; direct external writes additionally require context on the selected source and ordinary lexical write admissibility. An own formal remains its own place. Unmarked receiving inputs remain lexical; explicit actuals remain valid. With a preceding T :lmx, context: x :T in DATA is a full formal with a computed type, not an erased argument."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "lmx-call-arguments-source-revision-v1",
+  "revision": "2026-12-07",
+  "revision_name": "call-arguments-whitespace-and-comma-2026-12-07",
+  "status": "SOURCE_AND_PUBLICATION_SYNC_PASS_WITH_KNOWN_BASELINE_GAPS",
+  "authoritative_input": "git:86896f9b47869c523763fcc777e52cf3c7d81ba3:docs/spec",
+  "authoritative_input_sha256": "6cacf5ea8d90ba10a4c7d5d569803231376ad00ff79e36dbf231d7937a245255",
+  "input_digest_method": "SHA-256 of git archive --format=tar 86896f9b47869c523763fcc777e52cf3c7d81ba3 docs/spec",
+  "source_baseline_commit": "86896f9b47869c523763fcc777e52cf3c7d81ba3",
+  "scope": "Current source call notation, normative and example mirrors, pattern statistics and live PDF/XLSX publications, and doc_examples source traceability. Archive hashes describe current bytes; old runtime receipts are not fresh acceptance evidence.",
+  "changes": [
+    "Simple ordinary call actuals use whitespace; compound actual expressions use commas.",
+    "Structure field delimiters and shortform terminators retain their semicolons.",
+    "Current LMX source examples, canonical producers, prose examples, generated books and source companions are synchronized.",
+    "Existing metric functions recount full current source text; all 21 live PDF/XLSX pairs use the shared current publication model.",
+    "Changed doc_examples text receives new source identities; old source versions and their execution observations remain retired history.",
+    "The variadic C contract uses one ordinary []lmx argument array; normative backend declarations remain separate from native call admission."
+  ],
+  "checks": {
+    "patterns_spelling": {
+      "status": "PASS",
+      "source_markdown_files": 1041,
+      "residual_classification": {
+        "shortform": 4
+      },
+      "nonstructural_residuals": [],
+      "closure_json_fields_checked": 18,
+      "foreign_source_changes": []
+    },
+    "fn_static": {
+      "public_names": 215,
+      "variants": 227,
+      "prepared_assertions": 222,
+      "errors": []
+    },
+    "style_variants": {
+      "passed": 145,
+      "failed": 0
+    },
+    "receiver_revision": {
+      "passed": 530,
+      "failed": 0
+    },
+    "publication": {
+      "status": "PASS",
+      "expected_workbooks": 21,
+      "verified_workbooks": 21,
+      "passed_workbooks": 21,
+      "expected_pdfs": 21,
+      "verified_pdfs": 21,
+      "passed_pdfs": 21,
+      "data_cells": 3662,
+      "numeric_count_cells": 1921,
+      "formula_totals": 71,
+      "green_xlsx_winner_cells": 589,
+      "tied_xlsx_groups": 45,
+      "failed_files": []
+    },
+    "doc_examples": {
+      "merge": "PASS",
+      "check": "PASS",
+      "independent_audit": "PASS",
+      "active_texts": 488,
+      "active_places": 1083,
+      "file_places": 358,
+      "block_places": 725,
+      "byte_matches": 1083,
+      "issues": 0,
+      "new_ids": 291,
+      "retired_versions": 971,
+      "parser_runtime_executed": false,
+      "snapshot_sha256": "441c5dc49befabda5f57c5b51c0eba4df0a9a9c5e7cb7da0670f990c331f4c74"
+    },
+    "group09_publication": {
+      "passed": 103,
+      "failed": 2,
+      "total": 105,
+      "report": "docs/spec/patterns/09_functional_computation/validation_2026-12-07.json"
+    },
+    "visual_review": "Current interface/navigation workbook inspected: readable labels, count columns, explanatory notes and green winning values."
+  },
+  "known_baseline_gaps": [
+    {
+      "record_id": 84,
+      "styles": [
+        "procedural",
+        "functional"
+      ],
+      "source": "docs/spec/patterns/09_functional_computation/patterns.json",
+      "checker": "docs/spec/patterns/09_functional_computation/tools/check_publication.py",
+      "actual_in_head": {
+        "procedural": [
+          "eval()",
+          "lib\\eval(3)"
+        ],
+        "functional": [
+          "eval()",
+          "lib\\eval(3)"
+        ]
+      },
+      "actual_current": {
+        "procedural": [
+          "eval()",
+          "lib\\eval(3)"
+        ],
+        "functional": [
+          "eval()",
+          "lib\\eval(3)"
+        ]
+      },
+      "checker_already_requires_eval_x_in_head": true,
+      "comparison_commands": [
+        "git show HEAD:docs/spec/patterns/09_functional_computation/patterns.json",
+        "git show HEAD:docs/spec/patterns/09_functional_computation/tools/check_publication.py"
+      ],
+      "decision": "Preserve source semantics and checker expectation; report two baseline mismatches rather than weakening the gate."
+    }
+  ],
+  "evidence": [
+    "docs/spec/patterns/validation/publication_checks.json",
+    "docs/spec/patterns/validation/pdf_publication_20261207.json",
+    "docs/spec/patterns/validation/workbook_publication_20261207.json",
+    "docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json",
+    "docs/spec/patterns/examples/validation/style_variants_expansion.json",
+    "docs/spec/patterns/examples/validation/receiver_revision.json",
+    "docs/spec/patterns/09_functional_computation/validation_2026-12-07.json"
+  ],
+  "reproduction": {
+    "publication_check": "python3 -B docs/spec/patterns/tools/verify_publication.py",
+    "doc_examples_check": "python3 -B tests/doc_examples/tools/author/merge_doc_examples.py . --baseline \"$LMX_BASELINE_ROOT\" --revision 2026-12-07 --check",
+    "doc_examples_audit": "python3 -B tests/doc_examples/tools/author/audit_merged_catalogue.py . --output /tmp/lmx-doc-examples-audit.json",
+    "group09_check": "python3 -B docs/spec/patterns/09_functional_computation/tools/check_publication.py --report-date 2026-12-07",
+    "immutable_baseline": "LMX_BASELINE_ROOT must point at an immutable export of source_baseline_commit containing docs/spec and tests/doc_examples."
+  },
+  "language_execution": {
+    "LMX_patterns": "NOT_RUN",
+    "foreign": "NOT_RUN_BY_THIS_REVISION",
+    "parser_or_runtime_results_in_companion_index": "historical observations only"
+  },
+  "historical_runtime_receipts_used_for_acceptance": false
+}

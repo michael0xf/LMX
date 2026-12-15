@@ -1,0 +1,11 @@
+# f32_write: a write into the clean graph stores a second literal (f32).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    f32: x 1.5f
+)
+S\x := 2.5f
+int: a 41
+if: S\x = 2.5f
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

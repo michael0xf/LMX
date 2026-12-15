@@ -1,0 +1,8 @@
+# T04_accept: the declaration is accepted
+# Form: []int: values
+# Norm: TYPE_DECLARATION_FORMS section 1
+Case:
+    int: seen 0
+    run:
+        []int: values
+        data\seen := 42

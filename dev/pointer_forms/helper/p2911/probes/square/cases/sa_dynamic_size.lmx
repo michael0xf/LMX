@@ -1,0 +1,2 @@
+int: n 3
+[n]int: dyn [0 0 0]

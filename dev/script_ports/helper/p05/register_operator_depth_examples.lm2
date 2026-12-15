@@ -1,0 +1,954 @@
+# Port of docs/spec/tools/register_operator_depth_examples.py on L2, with
+# existing operations only. The script synchronizes the documented depth
+# cohort into doc_examples format; it never runs an LMX parser. The shared
+# part register_examples_common.lm2 carries the strict UTF-8 read, the
+# normalization, the CSV writer, splitlines counting, isspace rstrip, the
+# buffer, compare-or-write, the begin-marker search and the argparse machine
+# for the single --check option. Parity rules kept from Python: outputs are
+# compared after universal-newline translation and written through a
+# text-mode FILE*; argparse refusals exit with code 2; a check with
+# differences exits with code 1. The regenerated catalog README names the
+# LMX program instead of Python: recorded difference against the reference.
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
+
+# ---------- JSON re-render at the json.dumps(indent=2) layout ----------
+
+
+# The next member of an object at its source position. pos stands right
+# after the opening brace or a comma. 0 member read, 1 closed, -1 invalid.
+
+# Emit the value at `at` the way json.dumps(indent=2) renders it. Strings
+# and literals are copied as their canonical source spans; containers are
+# rebuilt with one member per line and two spaces per depth.
+
+# ---------- the depth cohort ----------
+
+# The catalog README text; the regeneration line names the LMX program
+# (recorded difference against the Python reference output).
+fn: rd_catalog_readme () char@
+    return: "# Дополнительный doc_examples: глубина обхода операций\n\nПять полных исходников и десять мест текста: каждый отдельный `.lm3` также\nприведён целиком в README рядом с ним. Формат `src`, `index.tsv`, `places.tsv`\nсохраняет действующую схему каталога; стабильные ID начинаются operator_depth__.\nПути в places.tsv относительны директории, содержащей docs. При слиянии\nдополнительной группы в общий каталог прежние ID и receipts не заменяются.\n\nЭто регистрация исходников и Markdown, **не запуск P0 или LMX**. В графах\np0/build/run стоят `-`, класс — «не проверен»; строка #graph сообщает NOT_RUN.\nНегативные формы перечислены отдельно в [cases.json](../cases.json), они не\nпредставляются как положительные parser fixtures.\n\nПовторная синхронизация: `spec/tools/register_operator_depth_examples.exe`\nиз docs; проверка без записи — та же команда с `--check`.\nSHA-256 и ожидаемые наблюдения: [отчёт](../../../validation/operator_depth_examples_20261127.json).\n"
+end: rd_catalog_readme
+
+fn: rd_run (char@: tools_dir; int: check_flag) int
+    char@: prog rs_prog_name()
+    char@: spec_dir os_path_dirname(tools_dir)
+    char@: docs_dir os_path_dirname(spec_dir)
+    char@: examples_dir txt_cat3(spec_dir, "/examples/operator_depth", "")
+    char@: catalog_dir txt_cat3(examples_dir, "/doc_examples", "")
+    char@: readme_path txt_cat3(examples_dir, "/README.md", "")
+    char@: cases_path txt_cat3(examples_dir, "/cases.json", "")
+    size_t: cases_len 0U
+    char@: cases_data 0
+    size_t: doc_at 0U
+    size_t: doc_after 0U
+    size_t: pos_at 0U
+    size_t: pos_after 0U
+    size_t: neg_at 0U
+    size_t: neg_after 0U
+    size_t: i 0U
+    size_t: count 0U
+    char@@: sorted 0
+    char@@: cases 0
+    size_t@: case_from 0
+    size_t@: case_to 0
+    char@@: ids 0
+    size_t@: id_lens 0
+    char@@: notes 0
+    size_t@: note_lens 0
+    char@@: sources 0
+    size_t@: source_lens 0
+    char@@: names 0
+    char@@: rels 0
+    char@@: hexes 0
+    size_t@: first_lines 0
+    char@: rm_data 0
+    size_t: rm_len 0U
+    size_t: rm_cap 0U
+    char@: readme_raw 0
+    size_t: readme_len 0U
+    size_t: begin_at 0U
+    char@: head 0
+    size_t: head_len 0U
+    char@: ix_data 0
+    size_t: ix_len 0U
+    size_t: ix_cap 0U
+    char@: pl_data 0
+    size_t: pl_len 0U
+    size_t: pl_cap 0U
+    char@: js_data 0
+    size_t: js_len 0U
+    size_t: js_cap 0U
+    char@@: rc_data 0
+    size_t@: rc_len 0
+    char@@: codes 0
+    size_t@: code_lens 0
+    char@@: row c.calloc(9U, sizeof(char@))
+    char@@: prow c.calloc(5U, sizeof(char@))
+    char@@: changed c.calloc(24U, sizeof(char@))
+    size_t: changed_n 0U
+    if: spec_dir = 0 || docs_dir = 0 || examples_dir = 0 || catalog_dir = 0 || readme_path = 0 || cases_path = 0 || row = 0 || prow = 0 || changed = 0
+        c.fprintf(c.stderr, "%s: error: cannot resolve the working directories\n", prog)
+        return: 1
+    ---
+    if: rs_read_text(cases_path, @ cases_data, @ cases_len) != 0
+        c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, cases_path)
+        return: 1
+    ---
+    if: dj_document(cases_data, cases_len, @ doc_at, @ doc_after) = 0
+        c.fprintf(c.stderr, "%s: error: invalid %s\n", prog, cases_path)
+        return: 1
+    ---
+    if: dj_property(cases_data, cases_len, doc_at, "positive", @ pos_at, @ pos_after) != 1
+        c.fprintf(c.stderr, "%s: error: no positive cases in %s\n", prog, cases_path)
+        return: 1
+    ---
+    if: dj_property(cases_data, cases_len, doc_at, "negative", @ neg_at, @ neg_after) != 1
+        c.fprintf(c.stderr, "%s: error: no negative cases in %s\n", prog, cases_path)
+        return: 1
+    ---
+    # count and collect the positive cases in document order
+    size_t: ef 0U
+    size_t: et 0U
+    size_t: ma 0U
+    size_t: walk pos_at
+    int: st 0
+    count := 0U
+    st := 0
+    if: cases_data[walk] = 123
+        size_t: eobj 0U
+        if: dj_span(cases_data, cases_len, walk, @ eobj) = 0
+            return: 1
+        ---
+        if: dj_ws(cases_data, cases_len, walk + 1U) + 1U = eobj
+            st := 2
+        ---
+    ---
+    if: st = 0 && cases_data[walk] = 34
+        char@: dstr 0
+        size_t: dlen 0U
+        size_t: daft 0U
+        if: rs_jstr_decode(cases_data, cases_len, walk, @ dstr, @ dlen, @ daft) != 0
+            return: 1
+        ---
+        if: dlen = 0U
+            st := 2
+        ---
+        c.free(dstr)
+    ---
+    if: st = 0
+        st := 1
+    ---
+    if: cases_data[walk] = 91
+        size_t: after_arr 0U
+        if: dj_span(cases_data, cases_len, walk, @ after_arr) != 3
+            c.fprintf(c.stderr, "%s: error: positive is not an array\n", prog)
+            return: 1
+        ---
+        walk := dj_ws(cases_data, cases_len, walk + 1U)
+        st := 2
+        if: cases_data[walk] != 93
+            count := 1U
+            size_t: elem_end 0U
+            if: dj_span(cases_data, cases_len, walk, @ elem_end) = 0
+                st := 1
+            else:
+                st := dj_array_next(cases_data, cases_len, elem_end, @ walk)
+                while: st = 0
+                    if: cases_data[walk] = 93
+                        st := 2
+                    else:
+                        count := count + 1U
+                        if: dj_span(cases_data, cases_len, walk, @ elem_end) = 0
+                            st := 1
+                        else:
+                            st := dj_array_next(cases_data, cases_len, elem_end, @ walk)
+                        ---
+                    ---
+                ---
+            ---
+        ---
+    ---
+    if: st != 2
+        c.fprintf(c.stderr, "%s: error: positive is not an array\n", prog)
+        return: 1
+    ---
+    sorted := c.calloc(count + 1U, sizeof(char@))
+    cases := c.calloc(count + 1U, sizeof(char@))
+    case_from := c.calloc(count + 1U, c.sizeof(c.size_t))
+    case_to := c.calloc(count + 1U, c.sizeof(c.size_t))
+    ids := c.calloc(count + 1U, sizeof(char@))
+    id_lens := c.calloc(count + 1U, c.sizeof(c.size_t))
+    notes := c.calloc(count + 1U, sizeof(char@))
+    note_lens := c.calloc(count + 1U, c.sizeof(c.size_t))
+    sources := c.calloc(count + 1U, sizeof(char@))
+    source_lens := c.calloc(count + 1U, c.sizeof(c.size_t))
+    names := c.calloc(count + 1U, sizeof(char@))
+    rels := c.calloc(count + 1U, sizeof(char@))
+    hexes := c.calloc(count + 1U, sizeof(char@))
+    first_lines := c.calloc(count + 1U, c.sizeof(c.size_t))
+    rc_data := c.calloc(count + 1U, sizeof(char@))
+    rc_len := c.calloc(count + 1U, c.sizeof(c.size_t))
+    codes := c.calloc(count + 1U, sizeof(char@))
+    code_lens := c.calloc(count + 1U, c.sizeof(c.size_t))
+    if: sorted = 0 || cases = 0 || case_from = 0 || case_to = 0 || ids = 0 || id_lens = 0 || notes = 0 || note_lens = 0 || sources = 0 || source_lens = 0 || names = 0 || rels = 0 || hexes = 0 || first_lines = 0 || rc_data = 0 || rc_len = 0 || codes = 0 || code_lens = 0
+        return: 1
+    ---
+    walk := pos_at
+    if: cases_data[walk] = 91
+        walk := dj_ws(cases_data, cases_len, walk + 1U)
+        i := 0U
+        while: i < count
+            size_t: cf 0U
+            size_t: ct 0U
+            if: dj_span(cases_data, cases_len, walk, @ ct) = 0
+                return: 1
+            ---
+            cf := dj_ws(cases_data, cases_len, walk)
+            case_from[i] := cf
+            case_to[i] := ct
+            cases[i] := cases_data
+            walk := dj_ws(cases_data, cases_len, ct)
+            if: dj_array_next(cases_data, cases_len, ct, @ walk) != 0
+                i := count
+            ---
+            i := i + 1U
+        ---
+    ---
+    i := 0U
+    while: i < count
+        char@: dec 0
+        size_t: dlen 0U
+        size_t: va 0U
+        size_t: va2 0U
+        if: dj_property(cases_data, cases_len, case_from[i], "id", @ va, @ va2) != 1
+            c.fprintf(c.stderr, "%s: error: a case has no id\n", prog)
+            return: 1
+        ---
+        size_t: idpos dj_ws(cases_data, cases_len, va)
+        if: cases_data[idpos] != 34
+            c.fprintf(c.stderr, "%s: error: id is not a string\n", prog)
+            return: 1
+        ---
+        if: rs_jstr_decode(cases_data, cases_len, idpos, @ dec, @ dlen, @ va2) != 0
+            c.fprintf(c.stderr, "%s: error: invalid id string\n", prog)
+            return: 1
+        ---
+        ids[i] := txt_cat3("operator_depth__", dec, "")
+        id_lens[i] := 16 + dlen
+        c.free(dec)
+        if: dj_property(cases_data, cases_len, case_from[i], "note_ru", @ va, @ va2) != 1
+            c.fprintf(c.stderr, "%s: error: a case has no note_ru\n", prog)
+            return: 1
+        ---
+        size_t: npos dj_ws(cases_data, cases_len, va)
+        char: nc cases_data[npos]
+        if: nc = 34
+            if: rs_jstr_decode(cases_data, cases_len, npos, @ dec, @ dlen, @ va2) != 0
+                c.fprintf(c.stderr, "%s: error: invalid note_ru string\n", prog)
+                return: 1
+            ---
+            notes[i] := dec
+            note_lens[i] := dlen
+        else:
+            size_t: nt 0U
+            if: dj_span(cases_data, cases_len, npos, @ nt) = 0
+                return: 1
+            ---
+            if: nc = 116 || nc = 102 || nc = 110
+                if: nc = 116
+                    notes[i] := txt_dup("True")
+                ---
+                if: nc = 102
+                    notes[i] := txt_dup("False")
+                ---
+                if: nc = 110
+                    notes[i] := txt_dup("None")
+                ---
+            else:
+                char@: nb 0
+                size_t: nbl 0U
+                size_t: nbc 0U
+                if: rs_jnum(cases_data, npos, nt, @ nb, @ nbl, @ nbc) != 0
+                    return: 1
+                ---
+                nb[nbl] := (cast: (char) 0)
+                notes[i] := txt_dup(nb)
+                c.free(nb)
+            ---
+            note_lens[i] := c.strlen(notes[i])
+        ---
+        if: dj_property(cases_data, cases_len, case_from[i], "source", @ va, @ va2) != 1
+            c.fprintf(c.stderr, "%s: error: a case has no source\n", prog)
+            return: 1
+        ---
+        size_t: spos dj_ws(cases_data, cases_len, va)
+        if: cases_data[spos] != 34
+            c.fprintf(c.stderr, "%s: error: source is not a string\n", prog)
+            return: 1
+        ---
+        if: rs_jstr_decode(cases_data, cases_len, spos, @ dec, @ dlen, @ va2) != 0
+            c.fprintf(c.stderr, "%s: error: invalid source string\n", prog)
+            return: 1
+        ---
+        sources[i] := dec
+        source_lens[i] := dlen
+        # pathlib: split on / and \, drop empty parts and ".", keep "..";
+        # the name is the part after the last separator; an absolute source
+        # refuses later at relative_to (both sides exit 1 before writing)
+        size_t: sl dlen
+        size_t: lastp 0U
+        size_t: k 0U
+        while: k < sl
+            if: dec[k] = 47 || dec[k] = 92
+                lastp := k + 1U
+            ---
+            k := k + 1U
+        ---
+        names[i] := txt_dup(dec + lastp)
+        size_t: plen 0U
+        size_t: pcap 0U
+        char@: pbuf 0
+        if: rs_buf_str(@ pbuf, @ plen, @ pcap, "spec/examples/operator_depth") != 0
+            return: 1
+        ---
+        k := 0U
+        size_t: part_from 0U
+        while: k <= sl
+            if: k = sl || dec[k] = 47 || dec[k] = 92
+                size_t: plen_part k - part_from
+                int: keep 1
+                if: plen_part = 0U
+                    keep := 0
+                ---
+                if: keep != 0 && plen_part = 1U && dec[part_from] = 46
+                    keep := 0
+                ---
+                if: keep != 0
+                    if: rs_buf_str(@ pbuf, @ plen, @ pcap, "/") != 0 || rs_buf_put(@ pbuf, @ plen, @ pcap, dec + part_from, plen_part) != 0
+                        return: 1
+                    ---
+                ---
+                part_from := k + 1U
+            ---
+            k := k + 1U
+        ---
+        rels[i] := pbuf
+        i := i + 1U
+    ---
+    i := 0U
+    while: i < count
+        size_t: rlen 0U
+        size_t: rcap 0U
+        char@: path 0
+        size_t: k 0U
+        size_t: sl source_lens[i]
+        char@: dec sources[i]
+        if: rs_buf_str(@ path, @ rlen, @ rcap, examples_dir) != 0
+            return: 1
+        ---
+        size_t: part_from 0U
+        while: k <= sl
+            if: k = sl || dec[k] = 47 || dec[k] = 92
+                size_t: plen_part k - part_from
+                int: keep 1
+                if: plen_part = 0U
+                    keep := 0
+                ---
+                if: keep != 0 && plen_part = 1U && dec[part_from] = 46
+                    keep := 0
+                ---
+                if: keep != 0
+                    if: rs_buf_str(@ path, @ rlen, @ rcap, "/") != 0 || rs_buf_put(@ path, @ rlen, @ rcap, dec + part_from, plen_part) != 0
+                        return: 1
+                    ---
+                ---
+                part_from := k + 1U
+            ---
+            k := k + 1U
+        ---
+        if: c.memchr(sources[i], 0, source_lens[i]) != 0
+            c.fprintf(c.stderr, "%s: error: a path contains NUL\n", prog)
+            return: 1
+        ---
+        size_t: raw_len 0U
+        char@: raw 0
+        char@: norm 0
+        size_t: norm_len 0U
+        if: rs_read_text(path, @ raw, @ raw_len) != 0
+            c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, path)
+            return: 1
+        ---
+        if: rs_normalized(raw, raw_len, @ norm, @ norm_len) != 0
+            return: 1
+        ---
+        sorted[i] := txt_dup(sources[i])
+        codes[i] := norm
+        code_lens[i] := norm_len
+        hexes[i] := c.malloc(65U)
+        if: hexes[i] = 0 || sha256_bytes(norm, norm_len, hexes[i]) != 0
+            return: 1
+        ---
+        c.free(raw)
+        c.free(path)
+        i := i + 1U
+    ---
+    if: rs_read_text(readme_path, @ readme_raw, @ readme_len) != 0
+        c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, readme_path)
+        return: 1
+    ---
+    begin_at := rs_find_begin(readme_raw, readme_len, "<!-- generated-source-blocks:start -->")
+    if: begin_at = (cast: (size_t) -1)
+        head := txt_ndup(readme_raw, readme_len)
+        head_len := readme_len
+    else:
+        head := txt_ndup(readme_raw, begin_at)
+        head_len := begin_at
+    ---
+    if: head = 0
+        return: 1
+    ---
+    size_t: strip_n head_len
+    rs_rstrip_ws(head, strip_n, @ head_len)
+    if: rs_buf_put(@ rm_data, @ rm_len, @ rm_cap, head, head_len) != 0
+        return: 1
+    ---
+    if: rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n\n") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "<!-- generated-source-blocks:start -->") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n\n## Полные листинги\n") != 0
+        return: 1
+    ---
+    i := 0U
+    while: i < count
+        if: rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n### ") != 0 || rs_buf_put(@ rm_data, @ rm_len, @ rm_cap, names[i], c.strlen(names[i])) != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n\n") != 0 || rs_buf_put(@ rm_data, @ rm_len, @ rm_cap, notes[i], note_lens[i]) != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n\n```lmx\n") != 0
+            return: 1
+        ---
+        first_lines[i] := rs_count_lf(rm_data, rm_len) + 1U
+        if: rs_buf_put(@ rm_data, @ rm_len, @ rm_cap, codes[i], code_lens[i]) != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "```\n") != 0
+            return: 1
+        ---
+        i := i + 1U
+    ---
+    if: rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "<!-- generated-source-blocks:end -->") != 0 || rs_buf_str(@ rm_data, @ rm_len, @ rm_cap, "\n") != 0
+        return: 1
+    ---
+    # the receipt objects, members in document order
+    # the receipt objects: case members in first-position order with
+    # id, source, sha256, markdown, block, line and source_markdown_sync
+    # replaced on their own places, the rest re-emitted from parsed values
+    i := 0U
+    while: i < count
+        size_t: rlen 0U
+        size_t: rcap 0U
+        char@: rbuf 0
+        char@: hexs hexes[i]
+        char@: fpath txt_dup(rels[i])
+        char@: fnum txt_int((cast: (int) (i + 1U)))
+        char@: flnum txt_int((cast: (int) first_lines[i]))
+        int: first 1
+        int: have_sha 0
+        int: have_md 0
+        int: have_block 0
+        int: have_line 0
+        int: have_sms 0
+        if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "{") != 0
+            return: 1
+        ---
+        size_t: mi 0U
+        size_t: wkf 0U
+        size_t: wkt 0U
+        size_t: wvf 0U
+        size_t: wvt 0U
+        size_t: wma 0U
+        int: wst rs_obj_next(cases_data, cases_len, case_from[i] + 1U, @ wkf, @ wkt, @ wvf, @ wvt, @ wma)
+        while: wst = 0
+            size_t: dkf 0U
+            size_t: dkt 0U
+            size_t: dvf 0U
+            size_t: dvt 0U
+            size_t: dma 0U
+            int: dup rs_jobj_find_key(cases_data, cases_len, case_from[i], wkf, mi, @ dkf, @ dkt, @ dvf, @ dvt, @ dma)
+            if: dup < 0
+                return: 1
+            ---
+            if: dup != 0
+                char@: kdec 0
+                size_t: kdlen 0U
+                size_t: kaft 0U
+                if: rs_jstr_decode(cases_data, cases_len, wkf, @ kdec, @ kdlen, @ kaft) != 0
+                    return: 1
+                ---
+                int: special 0
+                char@: myval 0
+                size_t: mylen 0U
+                int: quoted 1
+                if: kdlen = 2U && c.memcmp(kdec, "id", 2U) = 0
+                    special := 1
+                    myval := ids[i]
+                    mylen := id_lens[i]
+                ---
+                if: special = 0 && kdlen = 6U && c.memcmp(kdec, "source", 6U) = 0
+                    special := 1
+                    myval := fpath
+                    mylen := c.strlen(fpath)
+                ---
+                if: special = 0 && kdlen = 6U && c.memcmp(kdec, "sha256", 6U) = 0
+                    special := 1
+                    myval := hexs
+                    mylen := 64U
+                    have_sha := 1
+                ---
+                if: special = 0 && kdlen = 8U && c.memcmp(kdec, "markdown", 8U) = 0
+                    special := 1
+                    myval := "spec/examples/operator_depth/README.md"
+                    mylen := 38U
+                    have_md := 1
+                ---
+                if: special = 0 && kdlen = 5U && c.memcmp(kdec, "block", 5U) = 0
+                    special := 1
+                    quoted := 0
+                    myval := fnum
+                    mylen := c.strlen(fnum)
+                    have_block := 1
+                ---
+                if: special = 0 && kdlen = 4U && c.memcmp(kdec, "line", 4U) = 0
+                    special := 1
+                    quoted := 0
+                    myval := flnum
+                    mylen := c.strlen(flnum)
+                    have_line := 1
+                ---
+                if: special = 0 && kdlen = 20U && c.memcmp(kdec, "source_markdown_sync", 20U) = 0
+                    special := 1
+                    myval := "PASS"
+                    mylen := 4U
+                    have_sms := 1
+                ---
+                size_t: lvf 0U
+                size_t: lvt 0U
+                if: special = 0
+                    int: lastv rs_jobj_last_value(cases_data, cases_len, case_from[i], wkf, @ lvf, @ lvt)
+                    if: lastv != 0
+                        return: 1
+                    ---
+                ---
+                if: first != 0
+                    if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\n      ") != 0
+                        return: 1
+                    ---
+                    first := 0
+                else:
+                    if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      ") != 0
+                        return: 1
+                    ---
+                ---
+                if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\"") != 0
+                    return: 1
+                ---
+                if: rs_jstr_encode(@ rbuf, @ rlen, @ rcap, kdec, kdlen) != 0
+                    return: 1
+                ---
+                if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\": ") != 0
+                    return: 1
+                ---
+                if: special != 0
+                    if: quoted != 0
+                        if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\"") != 0 || rs_buf_put(@ rbuf, @ rlen, @ rcap, myval, mylen) != 0 || rs_buf_str(@ rbuf, @ rlen, @ rcap, "\"") != 0
+                            return: 1
+                        ---
+                    else:
+                        if: rs_buf_put(@ rbuf, @ rlen, @ rcap, myval, mylen) != 0
+                            return: 1
+                        ---
+                    ---
+                else:
+                    if: rs_jemit(cases_data, cases_len, lvf, 3, @ rbuf, @ rlen, @ rcap) != 0
+                        return: 1
+                    ---
+                ---
+                c.free(kdec)
+            ---
+            mi := mi + 1U
+            wst := rs_obj_next(cases_data, cases_len, wma, @ wkf, @ wkt, @ wvf, @ wvt, @ wma)
+        ---
+        if: wst != 1
+            return: 1
+        ---
+        # the appended members in the receipt literal order, only the ones
+        # the case did not carry itself; sha256 is the computed hash
+        if: first != 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\n      \"sha256\": \"") != 0
+                return: 1
+            ---
+            first := 0
+        else:
+            if: have_sha = 0
+                if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"sha256\": \"") != 0
+                    return: 1
+                ---
+            ---
+        ---
+        if: have_sha = 0
+            if: rs_buf_put(@ rbuf, @ rlen, @ rcap, hexs, 64U) != 0
+                return: 1
+            ---
+        ---
+        if: have_sha = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\"") != 0
+                return: 1
+            ---
+        ---
+        if: have_md = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"markdown\": \"spec/examples/operator_depth/README.md\"") != 0
+                return: 1
+            ---
+        ---
+        if: have_block = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"block\": ") != 0 || rs_buf_put(@ rbuf, @ rlen, @ rcap, fnum, c.strlen(fnum)) != 0
+                return: 1
+            ---
+        ---
+        if: have_line = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"line\": ") != 0 || rs_buf_put(@ rbuf, @ rlen, @ rcap, flnum, c.strlen(flnum)) != 0
+                return: 1
+            ---
+        ---
+        if: have_sms = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"source_markdown_sync\": \"PASS\"") != 0
+                return: 1
+            ---
+        ---
+        if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\n    }") != 0
+            return: 1
+        ---
+        rc_data[i] := rbuf
+        rc_len[i] := rlen
+        c.free(fpath)
+        c.free(fnum)
+        c.free(flnum)
+        i := i + 1U
+    ---
+    row[0] := "id"
+    row[1] := "kind"
+    row[2] := "places"
+    row[3] := "p0"
+    row[4] := "build"
+    row[5] := "run"
+    row[6] := "class"
+    row[7] := "step_or_fix"
+    row[8] := "note"
+    if: rs_csv_row(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+        return: 1
+    ---
+    row[0] := "#graph"
+    row[1] := "-"
+    row[2] := "-"
+    row[3] := "label=NOT_RUN"
+    row[4] := "-"
+    row[5] := "-"
+    row[6] := "-"
+    row[7] := "-"
+    row[8] := "No production parser/compiler/runtime was executed for this cohort"
+    if: rs_csv_row(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+        return: 1
+    ---
+    prow[0] := "id"
+    prow[1] := "doc"
+    prow[2] := "kind"
+    prow[3] := "block"
+    prow[4] := "line"
+    if: rs_csv_row(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+        return: 1
+    ---
+    i := 0U
+    while: i < count
+        char@: src_doc txt_cat3("docs/", rels[i], "")
+        char@: fident ids[i]
+        char@: fnum txt_int((cast: (int) (i + 1U)))
+        char@: flnum txt_int((cast: (int) first_lines[i]))
+        row[0] := fident
+        row[1] := "fragment"
+        row[2] := "2"
+        row[3] := "-"
+        row[4] := "-"
+        row[5] := "-"
+        row[6] := "не проверен"
+        row[7] := "2026-11-27"
+        row[8] := "Normative source; P0/translator/LMX runtime NOT_RUN"
+        if: rs_csv_row(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+            return: 1
+        ---
+        prow[0] := fident
+        prow[1] := src_doc
+        prow[2] := "file"
+        prow[3] := "-"
+        prow[4] := "1"
+        if: rs_csv_row(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+            return: 1
+        ---
+        prow[0] := fident
+        prow[1] := "docs/spec/examples/operator_depth/README.md"
+        prow[2] := "block"
+        prow[3] := fnum
+        prow[4] := flnum
+        if: rs_csv_row(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+            return: 1
+        ---
+        c.free(src_doc)
+        c.free(fnum)
+        c.free(flnum)
+        i := i + 1U
+    ---
+    char@: ex_n txt_int((cast: (int) count))
+    char@: pl_n txt_int((cast: (int) (2U * count)))
+    if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "{\n  \"revision\": \"2026-11-27\",\n  \"status\": \"SOURCE_MD_SYNC_PASS\",\n  \"scope\": \"Additive depth cohort; no production execution\",\n  \"examples\": ") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ex_n) != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n  \"places\": ") != 0 || rs_buf_str(@ js_data, @ js_len, @ js_cap, pl_n) != 0
+        return: 1
+    ---
+    if: count = 0U
+        if: rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n  \"cases\": [],\n  \"negative_cases\": ") != 0
+            return: 1
+        ---
+    else:
+        if: rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n  \"cases\": [") != 0
+            return: 1
+        ---
+        i := 0U
+        while: i < count
+            if: i = 0U
+                if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "\n    ") != 0
+                    return: 1
+                ---
+            else:
+                if: rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n    ") != 0
+                    return: 1
+                ---
+            ---
+            if: rs_buf_put(@ js_data, @ js_len, @ js_cap, rc_data[i], rc_len[i]) != 0
+                return: 1
+            ---
+            i := i + 1U
+        ---
+        if: rs_buf_str(@ js_data, @ js_len, @ js_cap, "\n  ],\n  \"negative_cases\": ") != 0
+            return: 1
+        ---
+    ---
+    if: rs_jemit(cases_data, cases_len, neg_at, 1, @ js_data, @ js_len, @ js_cap) != 0
+        return: 1
+    ---
+    if: rs_buf_str(@ js_data, @ js_len, @ js_cap, ",\n  \"invalid_depth\": \"Translator/interpreter diagnostic, not an LMX throw\"\n}\n") != 0
+        return: 1
+    ---
+    i := 0U
+    while: i < count
+        int: later 0
+        size_t: j2 0U
+        while: j2 < count
+            if: j2 > i && id_lens[j2] = id_lens[i] && c.memcmp(ids[j2], ids[i], id_lens[i]) = 0
+                later := 1
+            ---
+            j2 := j2 + 1U
+        ---
+        if: later != 0
+            i := i + 1U
+            continue
+        ---
+        size_t: rln 0U
+        size_t: rcp 0U
+        char@: rlb 0
+        if: rs_buf_str(@ rlb, @ rln, @ rcp, "spec/examples/operator_depth/doc_examples/src/") != 0
+            return: 1
+        ---
+        size_t: q 0U
+        while: q < id_lens[i]
+            char: ic ids[i][q]
+            if: ic = 92
+                ic := (cast: (char) 47)
+            ---
+            if: rs_buf_put(@ rlb, @ rln, @ rcp, @ ic, 1U) != 0
+                return: 1
+            ---
+            q := q + 1U
+        ---
+        if: rs_buf_str(@ rlb, @ rln, @ rcp, ".lm3") != 0
+            return: 1
+        ---
+        char@: out_path txt_cat3(catalog_dir, "/src/", ids[i])
+        char@: out_path2 txt_cat3(out_path, ".lm3", "")
+        char@: rel rlb
+        if: rs_compare_or_write(out_path2, codes[i], code_lens[i], check_flag, changed, @ changed_n, rel, prog) != 0
+            return: 1
+        ---
+        c.free(out_path)
+        c.free(out_path2)
+        c.free(rel)
+        i := i + 1U
+    ---
+    if: rs_compare_or_write(readme_path, rm_data, rm_len, check_flag, changed, @ changed_n, "spec/examples/operator_depth/README.md", prog) != 0
+        return: 1
+    ---
+    char@: ix_path txt_cat3(catalog_dir, "/index.tsv", "")
+    if: rs_compare_or_write(ix_path, ix_data, ix_len, check_flag, changed, @ changed_n, "spec/examples/operator_depth/doc_examples/index.tsv", prog) != 0
+        return: 1
+    ---
+    char@: pl_path txt_cat3(catalog_dir, "/places.tsv", "")
+    if: rs_compare_or_write(pl_path, pl_data, pl_len, check_flag, changed, @ changed_n, "spec/examples/operator_depth/doc_examples/places.tsv", prog) != 0
+        return: 1
+    ---
+    char@: crm rd_catalog_readme()
+    char@: crm_path txt_cat3(catalog_dir, "/README.md", "")
+    if: rs_compare_or_write(crm_path, crm, c.strlen(crm), check_flag, changed, @ changed_n, "spec/examples/operator_depth/doc_examples/README.md", prog) != 0
+        return: 1
+    ---
+    char@: vj_path txt_cat3(spec_dir, "/validation/operator_depth_examples_20261127.json", "")
+    if: rs_compare_or_write(vj_path, js_data, js_len, check_flag, changed, @ changed_n, "spec/validation/operator_depth_examples_20261127.json", prog) != 0
+        return: 1
+    ---
+    int: failed 0
+    if: check_flag != 0 && changed_n > 0U
+        failed := 1
+    ---
+    if: failed != 0
+        c.fprintf(c.stdout, "{\"status\": \"FAIL\", \"examples\": 5, \"locations\": 10, \"changed\": [")
+    else:
+        c.fprintf(c.stdout, "{\"status\": \"PASS\", \"examples\": 5, \"locations\": 10, \"changed\": [")
+    ---
+    size_t: k 0U
+    while: k < changed_n
+        if: k > 0U
+            c.fprintf(c.stdout, ", ")
+        ---
+        char@: eb 0
+        size_t: el 0U
+        size_t: ec 0U
+        if: rs_buf_str(@ eb, @ el, @ ec, "") != 0
+            return: 1
+        ---
+        if: rs_jstr_encode(@ eb, @ el, @ ec, changed[k], c.strlen(changed[k])) != 0
+            return: 1
+        ---
+        eb[el] := (cast: (char) 0)
+        c.fprintf(c.stdout, "\"%s\"", eb)
+        c.free(eb)
+        k := k + 1U
+    ---
+    c.fprintf(c.stdout, "], \"production_execution\": \"NOT_RUN\"}\n")
+    return: failed
+end: rd_run
+
+fn: rd_cli (int: argc; char@@: argv) int
+    char@: full os_self()
+    size_t: full_bytes 0U
+    if: full = 0 && argc > 0
+        if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
+            full := 0
+        ---
+    ---
+    if: full = 0
+        c.fprintf(c.stderr, "Cannot resolve the executable path.\n")
+        return: 1
+    ---
+    char@: tools_dir os_path_dirname(full)
+    char@: prog rs_prog_name()
+    int: check_flag 0
+    int: exit_code 0
+    if: tools_dir = 0 || prog = 0
+        return: 1
+    ---
+    if: rs_args_parse(argc, argv, prog, "Synchronize documented depth examples; never execute a production parser.", @ check_flag, @ exit_code) != 0
+        return: exit_code
+    ---
+    return: rd_run(tools_dir, check_flag)
+end: rd_cli
+
+os:
+    win:
+        include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
+        fn: os_from_native (c.void@: pointer) char@
+            c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
+            char@: text 0
+            if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
+                return: 0
+            return: text
+        end: os_from_native
+        fn: os_cwd () char@
+            unsigned: count c.GetCurrentDirectoryW(0U, 0)
+            if: count = 0U
+                return: 0
+            c.WCHAR@: wide c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+            if: wide = 0
+                return: 0
+            unsigned: got c.GetCurrentDirectoryW(count, wide)
+            char@: text 0
+            if: got != 0U && got < count
+                text := os_from_native((cast: (@) wide))
+            c.free(wide)
+            return: text
+        end: os_cwd
+        fn: os_dir_make (char@: path) int
+            c.void@: wpath os_native(path)
+            if: wpath = 0
+                return: 1
+            c.CreateDirectoryW((cast: (c.WCHAR@) wpath), 0)
+            c.free(wpath)
+            return: 0
+        end: os_dir_make
+        fn: os_self () char@
+            unsigned: cap 260U
+            unsigned: n 0U
+            c.WCHAR@: w 0
+            char@: s 0
+            while: cap < 65536U
+                w := c.calloc((cast: (size_t) cap), c.sizeof(c.WCHAR))
+                if: w = 0
+                    return: 0
+                ---
+                n := c.GetModuleFileNameW(0, w, cap)
+                if: n > 0U && n < cap
+                    s := os_from_native((cast: (@) w))
+                    c.free(w)
+                    return: s
+                ---
+                c.free(w)
+                if: n = 0U
+                    return: 0
+                ---
+                cap := 2U * cap
+            return: 0
+        end: os_self
+        fn: main (int: ansi_count; char@@: ansi_args) int
+            int: argc 0
+            c.WCHAR@@: wide c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
+            if: wide = 0 || argc < 1
+                return: 1
+            char@@: argv c.calloc((cast: (size_t) argc), sizeof(char@))
+            if: argv = 0
+                c.LocalFree(wide)
+                return: 1
+            int: i 0
+            while: i < argc
+                if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
+                    break
+                i := i + 1
+            ---
+            int: rc 1
+            if: i = argc
+                rc := rd_cli(argc, argv)
+            while: i > 0
+                i := i - 1
+                c.free(argv[i])
+            ---
+            c.free(argv)
+            c.LocalFree(wide)
+            return: rc
+        end: main
+    default:
+        include: "<sys/stat.h>"
+        fn: os_cwd () char@
+            return: fp_posix_cwd()
+        end: os_cwd
+        fn: os_dir_make (char@: path) int
+            return: fp_posix_dir_make(path)
+        end: os_dir_make
+        fn: os_self () char@
+            return: fp_posix_self()
+        end: os_self
+        fn: main (int: ansi_count; char@@: ansi_args) int
+            return: rd_cli(ansi_count, ansi_args)
+        end: main

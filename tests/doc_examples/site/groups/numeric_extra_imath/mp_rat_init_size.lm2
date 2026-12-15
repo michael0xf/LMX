@@ -1,0 +1,7 @@
+ReadMpRatInitSize:
+    r :number\bigint\imath\mp_rat
+    n_prec :number\bigint\imath\mp_size
+    d_prec :number\bigint\imath\mp_size
+    return: number\bigint\imath\mp_result
+    run:
+        return: number\bigint\imath\mp_rat_init_size(r n_prec d_prec)

@@ -1,0 +1,2 @@
+interval :int 1
+accepted :native_bool ui\window\sdl\GL_SetSwapInterval(interval)

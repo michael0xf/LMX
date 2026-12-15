@@ -1,0 +1,10 @@
+PlaceRotation:
+    return: @
+    run:
+        throws: copy(@(`:=`\throws))
+        int:
+            a := 1
+            b := 2
+            c := 3
+        (a b c) := (b c a)
+        return: (a b c)

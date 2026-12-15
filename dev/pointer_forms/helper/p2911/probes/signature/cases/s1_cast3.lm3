@@ -1,0 +1,10 @@
+# s1_cast3, 4 Dec 2026 (helper, Request CODER-HELPER-S1-SIG-CONSTRUCTORS-20261204-S1):
+# the system receiver `cast` with THREE operands (`cast: int x y` -- one actual too many).
+# Norm: cast: int takes the value and the target type; three actuals are too many.
+Case:
+    int: x 1
+    int: y 2
+    int: seen 0
+    run:
+        cast: int x y
+        data\seen := 42

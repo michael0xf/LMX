@@ -1,0 +1,72 @@
+# DATA fragment. Load it normally, then call a named CODE in CatchExamples.
+
+SharedHandlers:
+    return: int
+    run:
+        catch:
+            value :int 0
+            return: int
+            Read:
+                return: value
+            Double:
+                saved :int value
+                value *= 2
+                return: value + saved
+            Chain:
+                int:
+                    saved := value
+                    result := Double(value + 1)
+                return: result + Read() + saved
+        ---
+        return: 41
+
+CatchDeliveryState:
+    trace :int 0
+
+CatchDelivery:
+    selected :int 0
+    return: int
+    raise:
+        throws: First Second Third
+        if: selected = 1
+            throw: First(1)
+        if: selected = 2
+            throw: Second(1)
+        if: selected = 3
+            throw: Third(1)
+        return: 0
+    run:
+        CatchDeliveryState\trace := 0
+        raise(selected)
+        catch:
+            value :int 9
+            First:
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value
+            Second:
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value * 2
+            Third:
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value * 3
+        ---
+        CatchDeliveryState\trace += 100
+        return: CatchDeliveryState\trace
+
+CatchExamples:
+    return: int
+    ordinary:
+        return: SharedHandlers\run\catch\Chain(3)
+    omitted:
+        value :int 100
+        return: SharedHandlers\run\catch\Read()
+    reference:
+        target :@ @(SharedHandlers\run\catch\Double)
+        return: target(4)
+    initialPass:
+        return: SharedHandlers\run()
+    noFailure:
+        return: CatchDelivery\run(0)
+    firstFailure:
+        return: CatchDelivery\run(1)
+    secondFailure:
+        return: CatchDelivery\run(2)
+    thirdFailure:
+        return: CatchDelivery\run(3)

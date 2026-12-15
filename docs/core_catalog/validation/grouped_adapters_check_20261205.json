@@ -1,0 +1,70 @@
+{
+  "status": "ADAPTER_CONSISTENCY_PASS",
+  "checks": {
+    "canonical_route_and_profile": 54970,
+    "identity_fields": 219880,
+    "parameter_declarations": 141770,
+    "metadata_only_without_gate": 21714,
+    "callable_gates": 33256,
+    "real_aliases": 66512,
+    "typed_facades": 32155,
+    "static_files": 390
+  },
+  "entries": 54970,
+  "plans": 54970,
+  "errors": [],
+  "argument_vector_fixtures": [
+    {
+      "case": "empty",
+      "arity": 0,
+      "pass": true
+    },
+    {
+      "case": "scalar_singleton",
+      "arity": 1,
+      "pass": true
+    },
+    {
+      "case": "reject_transparent_singleton",
+      "arity": 1,
+      "pass": true
+    },
+    {
+      "case": "reject_native_local_address",
+      "arity": 1,
+      "pass": true
+    },
+    {
+      "case": "reject_scalar_physical_store",
+      "arity": 1,
+      "pass": true
+    },
+    {
+      "case": "resource_singleton",
+      "arity": 1,
+      "pass": true
+    },
+    {
+      "case": "mixed",
+      "arity": 3,
+      "pass": true
+    },
+    {
+      "case": "reject_reordered_actuals",
+      "arity": 3,
+      "pass": true
+    },
+    {
+      "case": "formal_name_collision",
+      "arity": 2,
+      "pass": true
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "C_ABI_validation": "NOT_ESTABLISHED_BY_THIS_CHECK",
+  "tools_sha256": {
+    "check_adapter_drafts.py": "b52b9a8245aab6b5d6ec6893e3afbf55e61000371a19009027f0d2f36b69e5e6",
+    "build_adapter_drafts.py": "fc096569db6805de2979bd4865ea8e4f4a6e9a9513826ee4968108057d399972",
+    "c_abi_types.py": "39324988adad51d959a0e35b656bd2976c0c50ea0b6afa2797f5fa63076292dd"
+  }
+}

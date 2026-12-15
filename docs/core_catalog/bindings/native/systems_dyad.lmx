@@ -1,0 +1,435 @@
+C99Native_systems_dyad:
+    component :[]char "systems:dyad"
+    Types:
+        lmx_systems_dyad_readonly_char_716ec40706:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_systems_dyad_readonly_char_78e439935d:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_systems_dyad_readonly_void_eb8a416c28:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_68440d9d1f7e342e:
+            symbol :[]char "dyad_addListener"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_addListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 83
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_ca09e4186464a2bb:
+            symbol :[]char "dyad_atPanic"
+            header :[]char "dyad.h"
+            signature :[]char "dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "dyad_PanicCallback"
+            line :size_t 76
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_8b31b3ea8acb4da9:
+            symbol :[]char "dyad_close"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_close ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 89
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_630ddf05ab68f9ec:
+            symbol :[]char "dyad_connect"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_connect ( dyad_Stream * stream , const char * host , int port )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 82
+            Aliases:
+                item0 :[]char "lmx_systems_dyad_readonly_char_78e439935d"
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_5162133b7573cf20:
+            symbol :[]char "dyad_end"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_end ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 88
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_9017edee0747072a:
+            symbol :[]char "dyad_getAddress"
+            header :[]char "dyad.h"
+            signature :[]char "const char * dyad_getAddress ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 96
+            Aliases:
+                item0 :[]char "lmx_systems_dyad_readonly_char_716ec40706"
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_080bdce2df9904b4:
+            symbol :[]char "dyad_getBytesReceived"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_getBytesReceived ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 99
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_5d416440fd4f8901:
+            symbol :[]char "dyad_getBytesSent"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_getBytesSent ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 98
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_f486148b4b283820:
+            symbol :[]char "dyad_getPort"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_getPort ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 97
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_bc0802f1d25621ff:
+            symbol :[]char "dyad_getSocket"
+            header :[]char "dyad.h"
+            signature :[]char "dyad_Socket dyad_getSocket ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "dyad_Socket"
+            line :size_t 100
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_eb501fb38ddf8645:
+            symbol :[]char "dyad_getState"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_getState ( dyad_Stream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 95
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_c4c65c183a0edbeb:
+            symbol :[]char "dyad_getStreamCount"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_getStreamCount ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 73
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_afb91618be6565a4:
+            symbol :[]char "dyad_getTime"
+            header :[]char "dyad.h"
+            signature :[]char "double dyad_getTime ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 72
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_881aefd1e87296ff:
+            symbol :[]char "dyad_getVersion"
+            header :[]char "dyad.h"
+            signature :[]char "const char * dyad_getVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 71
+            Aliases:
+                item0 :[]char "lmx_systems_dyad_readonly_char_716ec40706"
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_f3883e3d797134ff:
+            symbol :[]char "dyad_init"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_init ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 68
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_03653648ed0903e6:
+            symbol :[]char "dyad_listen"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_listen ( dyad_Stream * stream , int port )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 79
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_790a2019d66ce168:
+            symbol :[]char "dyad_listenEx"
+            header :[]char "dyad.h"
+            signature :[]char "int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int backlog )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 80
+            Aliases:
+                item0 :[]char "lmx_systems_dyad_readonly_char_78e439935d"
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_82f44c29c13d60b5:
+            symbol :[]char "dyad_newStream"
+            header :[]char "dyad.h"
+            signature :[]char "dyad_Stream * dyad_newStream ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "dyad_Stream *"
+            line :size_t 78
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_d99ba88aa0fa73fb:
+            symbol :[]char "dyad_removeAllListeners"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_removeAllListeners ( dyad_Stream * stream , int event )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 87
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_3e7dd30bcd6cc18a:
+            symbol :[]char "dyad_removeListener"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 85
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_38999bb868130675:
+            symbol :[]char "dyad_setNoDelay"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_setNoDelay ( dyad_Stream * stream , int opt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 94
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_fc57773ffeb3deb7:
+            symbol :[]char "dyad_setTickInterval"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_setTickInterval ( double seconds )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 74
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_982ae3c518460d9d:
+            symbol :[]char "dyad_setTimeout"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_setTimeout ( dyad_Stream * stream , double seconds )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 93
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_5b61c4462fba5bdb:
+            symbol :[]char "dyad_setUpdateTimeout"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_setUpdateTimeout ( double seconds )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 75
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_ee3b2ae7082936e1:
+            symbol :[]char "dyad_shutdown"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_shutdown ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 70
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_3b09078e8b02fff1:
+            symbol :[]char "dyad_update"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_update ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 69
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_8532646cddeca41c:
+            symbol :[]char "dyad_vwritef"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 91
+            Aliases:
+                item0 :[]char "lmx_systems_dyad_readonly_char_78e439935d"
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_f98987410de1e9b6:
+            symbol :[]char "dyad_write"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_write ( dyad_Stream * stream , const void * data , int size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 90
+            Aliases:
+                item0 :[]char "lmx_systems_dyad_readonly_void_eb8a416c28"
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+        capi_0e33c3e6a20bce52:
+            symbol :[]char "dyad_writef"
+            header :[]char "dyad.h"
+            signature :[]char "void dyad_writef ( dyad_Stream * stream , const char * fmt , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 92
+            Aliases:
+                item0 :[]char "lmx_systems_dyad_readonly_char_78e439935d"
+            Conditions:
+                item0 :[]char "ifndef DYAD_H"
+            Targets:
+                item0 :[]char "LMX::dyad"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"

@@ -1,0 +1,2869 @@
+[
+  {
+    "id": "more_systems_circle_contact",
+    "component": "bundles_extra:cute_c2",
+    "method": "capi_c7c06695b6a0cf60",
+    "methods": [
+      "capi_61ba49f01970b4b9"
+    ],
+    "title": {
+      "ru": "Найти глубину пересечения двух кругов",
+      "en": "Find the penetration depth of two circles"
+    },
+    "ru": [
+      "Два круга радиуса 1 стоят на расстоянии 1,5. Проверим пересечение и получим контакт: нормаль указывает направление раздвижения, глубина — величину наложения.",
+      "Глубина равна 0,5. После переноса второго центра в точку (3, 0) круги больше не пересекаются."
+    ],
+    "en": [
+      "Place two unit circles 1.5 units apart. Test overlap and obtain a contact: its normal gives the separation direction and its depth measures penetration.",
+      "The penetration depth is 0.5. Moving the second centre to (3, 0) makes the circles disjoint."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_circle_contact.c",
+    "lmx": "docs/core_catalog/examples/more_systems_circle_contact.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/bundles_extra/src/cute_c2.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cute_headers"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "circle penetration = 0.5; moved circles are disjoint\n"
+  },
+  {
+    "id": "more_systems_qoi_pixels",
+    "component": "graphics:qoi",
+    "method": "capi_de18374fa8b80584",
+    "methods": [
+      "capi_3d56ff4bdb00c6eb"
+    ],
+    "title": {
+      "ru": "Сохранить прозрачные пиксели в QOI",
+      "en": "Preserve transparent pixels in QOI"
+    },
+    "ru": [
+      "Закодируем три пикселя RGBA в памяти. RGBA хранит красный, зелёный, синий каналы и прозрачность отдельными байтами.",
+      "После декодирования размеры, число каналов и все 12 байтов совпадают. Освободим оба выделенных библиотекой буфера."
+    ],
+    "en": [
+      "Encode three RGBA pixels in memory. RGBA stores red, green, blue and opacity as separate bytes.",
+      "Decoding preserves the dimensions, channel count and all 12 bytes. Release both buffers allocated by the library."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_qoi_pixels.c",
+    "lmx": "docs/core_catalog/examples/more_systems_qoi_pixels.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/graphics/src/qoi.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/qoi"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "QOI: 3 RGBA pixels preserved\n"
+  },
+  {
+    "id": "more_systems_olive_clipped_rect",
+    "component": "graphics:olive",
+    "method": "capi_4d08bfbc3e4edc02",
+    "methods": [
+      "capi_df883c9ef71b0a37",
+      "capi_259a65bacebe7e97"
+    ],
+    "title": {
+      "ru": "Обрезать прямоугольник по краю изображения",
+      "en": "Clip a rectangle to the image boundary"
+    },
+    "ru": [
+      "Создадим изображение 4 × 3 из 32-битных пикселей и нарисуем непрозрачный прямоугольник, начинающийся за левым краем.",
+      "Закрашены ровно четыре видимых пикселя в двух нижних строках. Остальные сохраняют цвет фона."
+    ],
+    "en": [
+      "Create a 4 × 3 image of 32-bit pixels and draw an opaque rectangle that starts beyond its left edge.",
+      "Exactly four visible pixels in the bottom two rows are painted. The remaining pixels retain the background colour."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_olive_clipped_rect.c",
+    "lmx": "docs/core_catalog/examples/more_systems_olive_clipped_rect.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/graphics/src/olive_impl.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/olive"
+      ],
+      "defines": [
+        "OLIVECDEF="
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "clipped rectangle: 4 pixels\n"
+  },
+  {
+    "id": "more_systems_tlsf_resize",
+    "component": "core_helpers:tlsf",
+    "method": "capi_2240c27fdeb3c84b",
+    "methods": [
+      "capi_461df9bc6b916efa",
+      "capi_c81c88dc3c771f71",
+      "capi_f0d9f2e58c0cf353",
+      "capi_31a02f439095fba3",
+      "capi_6cd6e0531a558856",
+      "capi_7f5bb61fc008155c"
+    ],
+    "title": {
+      "ru": "Изменить размер блока в собственном пуле",
+      "en": "Resize an allocation inside a private pool"
+    },
+    "ru": [
+      "Отдадим TLSF область из 8192 байтов и запишем сообщение в небольшой блок. Пул — область памяти, из которой распределитель выдаёт отдельные блоки.",
+      "Увеличение до 128 байтов сохраняет сообщение. После освобождения блока проверка внутренних связей пула завершается без ошибок."
+    ],
+    "en": [
+      "Give TLSF 8192 bytes and store a message in a small allocation. A pool is a memory region from which the allocator supplies individual blocks.",
+      "Growing the allocation to 128 bytes preserves the message. After freeing it, the pool consistency check reports no errors."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_tlsf_resize.c",
+    "lmx": "docs/core_catalog/examples/more_systems_tlsf_resize.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tlsf/tlsf.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tlsf"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "TLSF: message preserved after growth\n"
+  },
+  {
+    "id": "more_systems_tar_member",
+    "component": "systems:microtar",
+    "method": "capi_0ee291788cf66b28",
+    "methods": [
+      "capi_b20585f4eb9815a5",
+      "capi_a77791e16179c5fb",
+      "capi_111876a16fbcacac",
+      "capi_cca171f37c2023c0",
+      "capi_11a12f4594220cea",
+      "capi_423c7d59fa1ed388"
+    ],
+    "title": {
+      "ru": "Записать именованный файл в TAR и найти его",
+      "en": "Write and locate a named TAR member"
+    },
+    "ru": [
+      "Создадим TAR с файлом notes.txt и строкой «milk, bread». Завершение архива записывает конечные пустые блоки формата.",
+      "Поиск по имени возвращает правильную длину; чтение восстанавливает все 11 байтов. Закроем архив и удалим временный файл."
+    ],
+    "en": [
+      "Create a TAR archive containing notes.txt and the text “milk, bread”. Finalizing writes the format’s terminating empty blocks.",
+      "Looking up the member by name returns its length, and reading restores all 11 bytes. Close the archive and remove the temporary file."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_tar_member.c",
+    "lmx": "docs/core_catalog/examples/more_systems_tar_member.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/microtar/src/microtar.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/microtar/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "TAR: notes.txt contains 11 bytes\n"
+  },
+  {
+    "id": "more_systems_thread_local_slot",
+    "component": "systems:tinycthread",
+    "method": "capi_f5f067a9a75ec3c2",
+    "methods": [
+      "capi_93e89d85a219885b",
+      "capi_1647d13164c4813b",
+      "capi_3dc0631076aa5509"
+    ],
+    "title": {
+      "ru": "Хранить контекст в локальном слоте потока",
+      "en": "Keep context in a thread-local slot"
+    },
+    "ru": [
+      "Создадим ключ локального хранилища потока и привяжем к нему адрес счётчика. Такой слот позволяет вспомогательному коду найти контекст текущего потока.",
+      "Повторное чтение возвращает тот же адрес и значение 42. После очистки слот пуст; ключ освобождается отдельно от самого счётчика."
+    ],
+    "en": [
+      "Create a thread-local storage key and associate it with a counter’s address. Such a slot lets helper code find the current thread’s context.",
+      "Reading the slot returns the same address and the value 42. Clearing it leaves an empty slot; deleting the key does not free the counter."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_thread_local_slot.c",
+    "lmx": "docs/core_catalog/examples/more_systems_thread_local_slot.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tinycthread/source"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "thread-local slot: 42, then empty\n"
+  },
+  {
+    "id": "more_systems_tinydir_file",
+    "component": "systems:tinydir",
+    "method": "capi_e12a950a0a52ddda",
+    "methods": [],
+    "title": {
+      "ru": "Выделить имя и расширение существующего файла",
+      "en": "Read the name and extension of an existing file"
+    },
+    "ru": [
+      "Создадим небольшой файл report.csv и запросим его описание через tinydir. Проверка касается реального файла в рабочем каталоге.",
+      "Описание различает обычный файл и каталог, возвращает имя report.csv и расширение csv. После проверки временный файл удаляется."
+    ],
+    "en": [
+      "Create a small report.csv file and ask tinydir for its description. The lookup inspects a real file in the working directory.",
+      "The description identifies a regular file and returns report.csv as its name and csv as its extension. Remove the temporary file after checking it."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_tinydir_file.c",
+    "lmx": "docs/core_catalog/examples/more_systems_tinydir_file.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tinydir"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "file = report.csv; extension = csv\n"
+  },
+  {
+    "id": "more_systems_executable_directory",
+    "component": "extras:whereami",
+    "method": "capi_5f8b741ff264264e",
+    "methods": [],
+    "title": {
+      "ru": "Получить каталог выполняемой программы",
+      "en": "Locate the running program’s directory"
+    },
+    "ru": [
+      "Сначала запросим длину пути исполняемого файла, затем выделим буфер с дополнительным байтом для завершающего нуля.",
+      "Повторный запрос заполняет абсолютный путь и смещение конца каталога. Проверим разделитель и существование файла, не привязываясь к имени временного каталога."
+    ],
+    "en": [
+      "Query the executable path length, then allocate a buffer with one extra byte for the terminating zero.",
+      "The second query returns an absolute path and the directory boundary. Check the separator and the file’s existence without assuming a temporary directory name."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_executable_directory.c",
+    "lmx": "docs/core_catalog/examples/more_systems_executable_directory.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/whereami/src"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "executable path and directory boundary found\n"
+  },
+  {
+    "id": "more_systems_modbus_crc",
+    "component": "control_extra:nanomodbus",
+    "method": "capi_bce7824b23c58671",
+    "methods": [],
+    "title": {
+      "ru": "Проверить контрольную сумму запроса Modbus",
+      "en": "Check a Modbus request checksum"
+    },
+    "ru": [
+      "Возьмём RTU-запрос чтения десяти регистров у устройства 1: байты 01 03 00 00 00 0A. CRC обнаруживает изменение байтов при передаче.",
+      "Для исходного запроса nanomodbus возвращает 0xC5CD: старший байт результата отправляется первым. Изменение количества регистров меняет сумму."
+    ],
+    "en": [
+      "Use the RTU request 01 03 00 00 00 0A to read ten registers from device 1. Its CRC detects changes to the transmitted bytes.",
+      "nanomodbus returns 0xC5CD for this request, with the high result byte sent first. Changing the register count changes the checksum."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_modbus_crc.c",
+    "lmx": "docs/core_catalog/examples/more_systems_modbus_crc.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/nanomodbus/nanomodbus.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/nanomodbus"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Modbus request CRC = C5 CD\n"
+  },
+  {
+    "id": "more_systems_h264_golomb",
+    "component": "media:h264bsd",
+    "method": "capi_a886825cfffaf152",
+    "methods": [
+      "capi_d9def4e63af4b46b"
+    ],
+    "title": {
+      "ru": "Прочитать три числа из битового потока H.264",
+      "en": "Read three numbers from an H.264 bitstream"
+    },
+    "ru": [
+      "Код Экспоненциального Голомба записывает малые целые короткими цепочками битов. Поместим коды 1, 010 и 011 в один байт 0xA6.",
+      "Декодер последовательно получает 0, 1 и 2 и расходует семь битов. Последний нулевой бит остаётся непрочитанным."
+    ],
+    "en": [
+      "An exponential Golomb code represents small integers with short bit sequences. Pack the codes 1, 010 and 011 into the byte 0xA6.",
+      "The decoder reads 0, 1 and 2 in order, consuming seven bits. The final zero bit remains unread."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_h264_golomb.c",
+    "lmx": "docs/core_catalog/examples/more_systems_h264_golomb.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.c",
+        "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.c",
+        "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/h264bsd/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Exp-Golomb values = 0, 1, 2; bits = 7\n"
+  },
+  {
+    "id": "more_systems_mp3_pcm_quantize",
+    "component": "media:dr_mp3",
+    "method": "capi_bca8f284b0f812cd",
+    "methods": [],
+    "title": {
+      "ru": "Перевести звуковые отсчёты в 16-битный PCM",
+      "en": "Convert audio samples to 16-bit PCM"
+    },
+    "ru": [
+      "Преобразуем плавающие отсчёты от −1 до 1 в целые отсчёты PCM. PCM хранит амплитуду каждого момента времени без сжатия.",
+      "Ноль остаётся нулём, крайние значения становятся −32768 и 32767, а половинные амплитуды — −16384 и 16384."
+    ],
+    "en": [
+      "Convert floating samples from −1 to 1 into integer PCM samples. PCM stores each sample’s amplitude without compression.",
+      "Zero stays zero, the endpoints become −32768 and 32767, and half-amplitude samples become −16384 and 16384."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_mp3_pcm_quantize.c",
+    "lmx": "docs/core_catalog/examples/more_systems_mp3_pcm_quantize.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/dr_mp3.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/dr_libs"
+      ],
+      "defines": [
+        "DR_MP3_NO_SIMD"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "PCM16 = -32768, -16384, 0, 16384, 32767\n"
+  },
+  {
+    "id": "more_systems_wav_memory",
+    "component": "media:dr_wav",
+    "method": "capi_f98514bfe0f9373f",
+    "methods": [
+      "capi_0e5eff81e939f0e6",
+      "capi_ca3865903a08d756",
+      "capi_6ed06742887fccb8",
+      "capi_320367d21209cd34",
+      "capi_4a4b1f85831acf7e"
+    ],
+    "title": {
+      "ru": "Записать и прочитать четыре отсчёта WAV",
+      "en": "Write and read four WAV samples"
+    },
+    "ru": [
+      "Создадим монофонический WAV в памяти: 8000 отсчётов в секунду, по 16 бит на отсчёт. Закрытие записи завершает заголовок контейнера.",
+      "Читатель видит один канал и четыре отсчёта; значения −1000, 0, 1000 и 2000 сохраняются точно. Контекст и буфер освобождаются отдельно."
+    ],
+    "en": [
+      "Create a mono WAV in memory at 8000 samples per second with 16-bit samples. Closing the writer completes the container header.",
+      "The reader sees one channel and four samples; −1000, 0, 1000 and 2000 are preserved exactly. Release the reader and its backing buffer separately."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_wav_memory.c",
+    "lmx": "docs/core_catalog/examples/more_systems_wav_memory.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/dr_wav.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/dr_libs"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "WAV: 8000 Hz mono, 4 samples preserved\n"
+  },
+  {
+    "id": "more_systems_mdns_name",
+    "component": "network_extra:mdns",
+    "method": "capi_b09883d699f0366e",
+    "methods": [
+      "capi_642a96e44e5c447d"
+    ],
+    "title": {
+      "ru": "Упаковать доменное имя в формат mDNS",
+      "en": "Pack a domain name into mDNS wire format"
+    },
+    "ru": [
+      "Имя printer.local. передаётся как цепочка меток с длинами, а не как обычная строка. Запишем его в буфер без отправки пакета.",
+      "Обратное чтение возвращает исходное имя, а смещение сдвигается ровно за завершающий нулевой байт."
+    ],
+    "en": [
+      "The name printer.local. travels as length-prefixed labels rather than an ordinary string. Encode it in a buffer without sending a packet.",
+      "Reading it back restores the original name and advances the offset just past the terminating zero byte."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_mdns_name.c",
+    "lmx": "docs/core_catalog/examples/more_systems_mdns_name.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/mdns"
+      ],
+      "defines": [
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "mDNS name: printer.local.; wire bytes = 15\n"
+  },
+  {
+    "id": "more_systems_microui_input",
+    "component": "graphics:microui",
+    "method": "capi_1369b8d08ade99f6",
+    "methods": [
+      "capi_9337684adb90e6e7",
+      "capi_eedd50edf66365f2",
+      "capi_042c8cf174be87d0"
+    ],
+    "title": {
+      "ru": "Накопить текст и состояние клавиш для интерфейса",
+      "en": "Collect text and key state for an interface"
+    },
+    "ru": [
+      "Передадим MicroUI две порции текста и нажатия Shift и Ctrl. Текстовый ввод и удерживаемые клавиши хранятся раздельно.",
+      "Текст складывается в «hello». Отпускание Shift оставляет Ctrl нажатым; отдельная маска нажатий сохраняет оба события."
+    ],
+    "en": [
+      "Feed MicroUI two text chunks and presses of Shift and Ctrl. Text input and held keys are stored separately.",
+      "The text becomes “hello”. Releasing Shift leaves Ctrl held, while the pressed-key mask retains both press events."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_microui_input.c",
+    "lmx": "docs/core_catalog/examples/more_systems_microui_input.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/microui/src/microui.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/microui/src"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "MicroUI: hello; Ctrl held; Shift released\n"
+  },
+  {
+    "id": "more_systems_nuklear_utf8_edit",
+    "component": "graphics:nuklear",
+    "method": "capi_b447b950c2ca3d52",
+    "methods": [
+      "capi_b944ea843a35d78a",
+      "capi_0d50edddd812c115",
+      "capi_6d099b19ea273bb1",
+      "capi_d03bf49accdd465c",
+      "capi_8c5438742e7f03ec",
+      "capi_b9bac94579067d58"
+    ],
+    "title": {
+      "ru": "Удалить символ UTF-8 из редакторского буфера",
+      "en": "Delete a UTF-8 character from an editing buffer"
+    },
+    "ru": [
+      "Поместим строку «AéB» в строковый буфер Nuklear. В ней три символа, но четыре байта UTF-8: буква é занимает два байта.",
+      "Удаление символа с индексом 1 даёт «AB». Счётчики символов и байтов после удаления равны двум."
+    ],
+    "en": [
+      "Put “AéB” in a Nuklear string buffer. It contains three characters but four UTF-8 bytes because é occupies two bytes.",
+      "Deleting character 1 leaves “AB”. Both the character count and byte count then equal two."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_nuklear_utf8_edit.c",
+    "lmx": "docs/core_catalog/examples/more_systems_nuklear_utf8_edit.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/graphics/src/nuklear.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/nuklear"
+      ],
+      "defines": [
+        "NK_INCLUDE_FIXED_TYPES"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Nuklear UTF-8 edit: AéB -> AB\n"
+  },
+  {
+    "id": "more_systems_terminal_cursor",
+    "component": "systems:libvterm",
+    "method": "capi_89640449f9e1bbb3",
+    "methods": [
+      "capi_1a9f4034070d4c76",
+      "capi_5ce61d39f0b6a75b",
+      "capi_1c04d5e5b12cc7e6",
+      "capi_b3d6ef158424b050",
+      "capi_34ca528ffcc31c4e",
+      "capi_d1da4cd62d5f5846",
+      "capi_07121186a227ba91"
+    ],
+    "title": {
+      "ru": "Применить возврат каретки к экрану терминала",
+      "en": "Apply carriage return to a terminal screen"
+    },
+    "ru": [
+      "Передадим виртуальному терминалу «abc», возврат каретки и «X». Возврат каретки переводит курсор в начало текущей строки.",
+      "На экране остаётся «Xbc», а курсор стоит в столбце 1. Экран хранится в памяти и не требует настоящего терминального окна."
+    ],
+    "en": [
+      "Feed a virtual terminal “abc”, a carriage return and “X”. A carriage return moves the cursor to the start of the current row.",
+      "The screen contains “Xbc” and the cursor is at column 1. The screen lives in memory and requires no terminal window."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_terminal_cursor.c",
+    "lmx": "docs/core_catalog/examples/more_systems_terminal_cursor.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libvterm/src/encoding.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/keyboard.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/mouse.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/parser.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/pen.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/screen.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/state.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/unicode.c",
+        "third_party/lmx_c99_compact/vendor/libvterm/src/vterm.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libvterm/include",
+        "third_party/lmx_c99_compact/vendor/libvterm/src"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "terminal text = Xbc; cursor = (0, 1)\n"
+  },
+  {
+    "id": "more_systems_isocline_utf8_positions",
+    "component": "text_hash_extra:isocline",
+    "method": "capi_9281e5076b28b044",
+    "methods": [
+      "capi_7bf81d9788fd6f6e"
+    ],
+    "title": {
+      "ru": "Перемещаться по символам строки UTF-8",
+      "en": "Move through UTF-8 characters"
+    },
+    "ru": [
+      "В строке «Aé猫» кодовые точки занимают один, два и три байта. Попросим isocline найти границы следующего и предыдущего символа.",
+      "Смещения вперёд равны 1, 3 и 6, назад — 3, 1 и 0. Попытка выйти за конец или начало возвращает −1."
+    ],
+    "en": [
+      "The code points in “Aé猫” occupy one, two and three bytes. Ask isocline for the next and previous character boundaries.",
+      "Forward offsets are 1, 3 and 6; backward offsets are 3, 1 and 0. Moving beyond either end returns −1."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_isocline_utf8_positions.c",
+    "lmx": "docs/core_catalog/examples/more_systems_isocline_utf8_positions.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/isocline/src/isocline.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/isocline/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "UTF-8 boundaries = 0, 1, 3, 6\n"
+  },
+  {
+    "id": "more_systems_enet_packet_resize",
+    "component": "systems:enet",
+    "method": "capi_fb15a872bee1a47c",
+    "methods": [
+      "capi_f5b2ccadcaf39144",
+      "capi_bc4f91bd7cb1a65d"
+    ],
+    "title": {
+      "ru": "Дополнить пакет ENet перед отправкой",
+      "en": "Extend an ENet packet before sending it"
+    },
+    "ru": [
+      "Создадим надёжный пакет из четырёх байтов и расширим его до шести. Пакет владеет копией полезных данных; сетевое соединение здесь не нужно.",
+      "Первые четыре байта сохраняются, последние два заполняются приложением. После проверки длины и содержимого пакет уничтожается."
+    ],
+    "en": [
+      "Create a reliable four-byte packet and expand it to six bytes. The packet owns a copy of its payload; no network connection is needed.",
+      "The first four bytes survive resizing and the application fills the final two. Check the length and contents, then destroy the packet."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_enet_packet_resize.c",
+    "lmx": "docs/core_catalog/examples/more_systems_enet_packet_resize.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/enet/packet.c",
+        "third_party/lmx_c99_compact/vendor/enet/callbacks.c",
+        "third_party/lmx_c99_compact/vendor/enet/unix.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/enet/include"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "HAS_SOCKLEN_T=1",
+        "HAS_GETADDRINFO=1",
+        "HAS_GETNAMEINFO=1",
+        "HAS_INET_PTON=1",
+        "HAS_INET_NTOP=1",
+        "HAS_POLL=1",
+        "HAS_FCNTL=1",
+        "HAS_MSGHDR_FLAGS=1"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "ENet packet: 6 bytes, reliable flag preserved\n"
+  },
+  {
+    "id": "more_systems_reed_solomon_repair",
+    "component": "channel_codes:libcorrect",
+    "method": "capi_97379cf98839f8c8",
+    "methods": [
+      "capi_320400d09ffa620f",
+      "capi_bb61b7190aef74af",
+      "capi_b72530ca8e8be5f3"
+    ],
+    "title": {
+      "ru": "Восстановить сообщение с двумя повреждёнными байтами",
+      "en": "Repair a message with two corrupted bytes"
+    },
+    "ru": [
+      "Добавим к 247 байтам сообщения восемь проверочных байтов Рида—Соломона. Такой код способен исправить до четырёх неизвестных повреждений байтов в блоке.",
+      "Испортим два байта закодированного блока. Декодирование вернёт исходные 247 байтов сообщения."
+    ],
+    "en": [
+      "Add eight Reed–Solomon parity bytes to a 247-byte message. This code can correct up to four unknown byte errors in a block.",
+      "Corrupt two bytes of the encoded block. Decoding recovers the original 247 message bytes."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_reed_solomon_repair.c",
+    "lmx": "docs/core_catalog/examples/more_systems_reed_solomon_repair.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libcorrect/src/reed-solomon/decode.c",
+        "third_party/lmx_c99_compact/vendor/libcorrect/src/reed-solomon/encode.c",
+        "third_party/lmx_c99_compact/vendor/libcorrect/src/reed-solomon/polynomial.c",
+        "third_party/lmx_c99_compact/vendor/libcorrect/src/reed-solomon/reed-solomon.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libcorrect/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Reed-Solomon: 2 corrupted bytes repaired\n"
+  },
+  {
+    "id": "more_systems_sokol_arguments",
+    "component": "graphics:sokol",
+    "method": "capi_2571d1b93ea694fe",
+    "methods": [
+      "capi_222b6bf6e6ff7fc2",
+      "capi_b586ff9c91aedc3c",
+      "capi_fe8abf2eb106b130",
+      "capi_f89beab4a60f10ac",
+      "capi_994190245292b1f9",
+      "capi_bbb9f8b48e5a2bb7"
+    ],
+    "title": {
+      "ru": "Разобрать параметры запуска без графического окна",
+      "en": "Parse launch settings without a graphics window"
+    },
+    "ru": [
+      "Передадим sokol_args параметры width=640 и vsync=true. Этот модуль Sokol разбирает пары ключ=значение независимо от рендерера.",
+      "Ширина прочитана как строка «640», вертикальная синхронизация включена, а отсутствующий title получает заданное значение по умолчанию."
+    ],
+    "en": [
+      "Pass width=640 and vsync=true to sokol_args. This Sokol module parses key=value pairs independently of the renderer.",
+      "The width is read as “640”, vertical synchronization is enabled, and the missing title uses the supplied default."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_sokol_arguments.c",
+    "lmx": "docs/core_catalog/examples/more_systems_sokol_arguments.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/sokol"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Sokol args: width=640; vsync=true; title=Preview\n"
+  },
+  {
+    "id": "more_systems_tinyfd_console_settings",
+    "component": "extras:tinyfiledialogs",
+    "method": "capi_5ac89950768b6cae",
+    "methods": [
+      "capi_320c029b6afce95d"
+    ],
+    "title": {
+      "ru": "Временно выбрать консольный режим диалогов",
+      "en": "Temporarily select console dialog mode"
+    },
+    "ru": [
+      "Сохраним настройку tinyfd_forceConsole и включим консольный режим для последующего вызова диалога. Обращение по имени позволяет настроить библиотеку через её публичные функции.",
+      "Чтение возвращает установленное значение 1. Неизвестное имя отвергается значением −1, а исходная настройка восстанавливается."
+    ],
+    "en": [
+      "Save tinyfd_forceConsole and enable console mode for a later dialog call. Access by name configures the library through its public functions.",
+      "Reading returns the selected value 1. An unknown setting is rejected with −1, and the original setting is restored."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_tinyfd_console_settings.c",
+    "lmx": "docs/core_catalog/examples/more_systems_tinyfd_console_settings.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tinyfiledialogs"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "dialog console preference set and restored\n"
+  },
+  {
+    "id": "more_systems_mp3_silent_frame",
+    "component": "media:minimp3",
+    "method": "capi_826d8c880af3e96c",
+    "methods": [
+      "capi_78e4e0e0ed659329"
+    ],
+    "title": {
+      "ru": "Декодировать бесшумный кадр MP3",
+      "en": "Decode a silent MP3 frame"
+    },
+    "ru": [
+      "Составим кадр MPEG-1 Layer III с частотой 44,1 кГц и нулевыми аудиоданными. Декодер получает один целый кадр из 417 байтов.",
+      "Результат — 1152 стереоотсчёта на канал, все значения PCM равны нулю. Метаданные показывают два канала и частоту 44100 Гц."
+    ],
+    "en": [
+      "Construct an MPEG-1 Layer III frame at 44.1 kHz with zero audio data. Give the decoder one complete 417-byte frame.",
+      "It returns 1152 samples per channel, all zero in PCM. The frame metadata reports two channels and a 44100 Hz sample rate."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_mp3_silent_frame.c",
+    "lmx": "docs/core_catalog/examples/more_systems_mp3_silent_frame.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/minimp3.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/minimp3"
+      ],
+      "defines": [
+        "MINIMP3_NO_SIMD"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "MP3: 1152 silent stereo samples at 44100 Hz\n"
+  },
+  {
+    "id": "more_systems_jpeg_gray",
+    "component": "graphics:nanojpeg",
+    "method": "capi_c0e83c8c0708b7a8",
+    "methods": [
+      "capi_1fe68c07d348c766",
+      "capi_ce856e10ad48ded1",
+      "capi_37f50cffca86a3bb",
+      "capi_782971db28315e2c",
+      "capi_6f2a7ce8bcc9359a",
+      "capi_837502caa5cd4d3b",
+      "capi_7ebc52cc054eafed"
+    ],
+    "title": {
+      "ru": "Декодировать серое изображение JPEG",
+      "en": "Decode a grey JPEG image"
+    },
+    "ru": [
+      "Откроем из памяти JPEG размером 8 × 8 с постоянной яркостью 128. Для серого изображения декодер выдаёт один байт на пиксель.",
+      "Размер результата — 64 байта, каждый равен 128. Завершение работы освобождает внутреннее изображение декодера."
+    ],
+    "en": [
+      "Decode an 8 × 8 JPEG of constant intensity 128 from memory. A greyscale image produces one output byte per pixel.",
+      "The output contains 64 bytes, all equal to 128. Finishing releases the decoder’s internal image."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_jpeg_gray.c",
+    "lmx": "docs/core_catalog/examples/more_systems_jpeg_gray.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/nanojpeg"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "JPEG: 8x8 grey, all pixels = 128\n"
+  },
+  {
+    "id": "more_systems_jpeg_blocks",
+    "component": "graphics:tjpgdec",
+    "method": "capi_2d369764c2d816c7",
+    "methods": [
+      "capi_ad25fd77f65640fe"
+    ],
+    "title": {
+      "ru": "Принять блоки декодированного JPEG",
+      "en": "Receive decoded JPEG blocks"
+    },
+    "ru": [
+      "Дадим TJpgDec рабочую память и два обратных вызова: первый читает исходные байты, второй принимает прямоугольники RGB-пикселей.",
+      "Декодирование изображения 8 × 8 передаёт 64 пикселя. Обратный вызов проверяет, что все три канала каждого пикселя равны 128."
+    ],
+    "en": [
+      "Give TJpgDec workspace and two callbacks: one supplies encoded bytes and the other receives rectangles of RGB pixels.",
+      "Decoding the 8 × 8 image delivers 64 pixels. The output callback checks that all three channels of every pixel equal 128."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_jpeg_blocks.c",
+    "lmx": "docs/core_catalog/examples/more_systems_jpeg_blocks.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tjpgdec/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "TJpgDec: 64 RGB pixels received\n"
+  },
+  {
+    "id": "more_systems_tpng_rgba",
+    "component": "graphics:tpng",
+    "method": "capi_fccffc9fb2add23b",
+    "methods": [],
+    "title": {
+      "ru": "Прочитать прозрачность из PNG",
+      "en": "Read PNG opacity"
+    },
+    "ru": [
+      "Передадим tPNG два пикселя PNG: непрозрачный красный и наполовину прозрачный зелёный. Буфер результата содержит RGBA независимо от способа хранения PNG.",
+      "Размер равен 2 × 1, каналы красного пикселя — (255, 0, 0, 255), зелёного — (0, 255, 0, 128). Буфер освобождается приложением."
+    ],
+    "en": [
+      "Give tPNG a two-pixel PNG: opaque red and half-transparent green. The result contains RGBA pixels independently of the PNG storage layout.",
+      "The dimensions are 2 × 1. The pixels are (255, 0, 0, 255) and (0, 255, 0, 128). The application frees the output buffer."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_tpng_rgba.c",
+    "lmx": "docs/core_catalog/examples/more_systems_tpng_rgba.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tpng/tpng.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tpng"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "PNG: opaque red and translucent green\n"
+  },
+  {
+    "id": "more_systems_gif_single_frame",
+    "component": "graphics:gifdec",
+    "method": "capi_3f53eb9c0fa1f275",
+    "methods": [
+      "capi_d4936fc32c91ea9e",
+      "capi_7201a249ce2ea2f3",
+      "capi_873df9178571cf2c",
+      "capi_4de055fe79192dc9"
+    ],
+    "title": {
+      "ru": "Прочитать кадр GIF и вернуться к началу",
+      "en": "Read a GIF frame and rewind"
+    },
+    "ru": [
+      "Запишем минимальный GIF с красным пикселем во временный файл. gifdec читает кадры последовательно; палитра преобразуется в RGB.",
+      "Первый кадр даёт (255, 0, 0), затем наступает конец. После перемотки тот же кадр снова доступен."
+    ],
+    "en": [
+      "Write a minimal one-red-pixel GIF to a temporary file. gifdec reads frames sequentially and expands its palette into RGB.",
+      "The first frame produces (255, 0, 0), followed by end of stream. Rewinding makes that frame available again."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_gif_single_frame.c",
+    "lmx": "docs/core_catalog/examples/more_systems_gif_single_frame.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/gifdec/gifdec.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/gifdec"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "GIF: red frame, end, rewind\n"
+  },
+  {
+    "id": "more_systems_flac_samples",
+    "component": "media:dr_flac",
+    "method": "capi_69054cdaa7adc713",
+    "methods": [
+      "capi_155ab251e562252f",
+      "capi_fd74c21c47a41fe2"
+    ],
+    "title": {
+      "ru": "Восстановить четыре отсчёта FLAC",
+      "en": "Restore four FLAC samples"
+    },
+    "ru": [
+      "Декодируем из памяти короткий FLAC с монофоническим звуком 8000 Гц. FLAC сохраняет целые звуковые отсчёты без потерь.",
+      "Чтение выдаёт −1000, 0, 1000 и 2000; следующее чтение возвращает ноль кадров. Закроем декодер после проверки конца потока."
+    ],
+    "en": [
+      "Decode a short in-memory FLAC containing mono audio at 8000 Hz. FLAC preserves integer audio samples losslessly.",
+      "Reading returns −1000, 0, 1000 and 2000; the next read returns zero frames. Close the decoder after checking the end of stream."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_flac_samples.c",
+    "lmx": "docs/core_catalog/examples/more_systems_flac_samples.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/dr_flac.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/dr_libs"
+      ],
+      "defines": [
+        "DR_FLAC_NO_SIMD"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "FLAC samples = -1000, 0, 1000, 2000\n"
+  },
+  {
+    "id": "more_systems_webm_signature",
+    "component": "media:nestegg",
+    "method": "capi_10edd758cdb5fa82",
+    "methods": [
+      "capi_66f52b7e9b1664f1"
+    ],
+    "title": {
+      "ru": "Отличить WebM по заголовку EBML",
+      "en": "Identify WebM from its EBML header"
+    },
+    "ru": [
+      "EBML хранит поля с идентификатором и длиной; поле DocType сообщает тип контейнера. Передадим минимальный заголовок с DocType=webm.",
+      "Проверка WebM принимает заголовок, проверка Matroska его не принимает. Обрезанный до четырёх байтов ввод также не распознаётся как WebM."
+    ],
+    "en": [
+      "EBML stores fields with identifiers and lengths; its DocType field names the container format. Supply a minimal header with DocType=webm.",
+      "The WebM probe accepts it and the Matroska probe does not. A four-byte truncated input is not identified as WebM either."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_webm_signature.c",
+    "lmx": "docs/core_catalog/examples/more_systems_webm_signature.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/nestegg/src/nestegg.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/nestegg/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "EBML DocType: WebM accepted, Matroska rejected\n"
+  },
+  {
+    "id": "more_systems_spng_decode",
+    "component": "graphics:libspng",
+    "method": "capi_392bf2aedb4d1f23",
+    "methods": [
+      "capi_552c6bea3d2b8eb0",
+      "capi_990f3d70ee3bd816",
+      "capi_ff43f251bf1564b7",
+      "capi_c6d7dccb26ef706d"
+    ],
+    "title": {
+      "ru": "Рассчитать буфер и декодировать PNG через libspng",
+      "en": "Size a buffer and decode PNG with libspng"
+    },
+    "ru": [
+      "Привяжем к контексту PNG из двух пикселей и запросим размер результата в RGBA8. Число 8 в RGBA8 означает восемь бит на канал.",
+      "Нужно восемь байтов. Декодирование сохраняет прозрачность зелёного пикселя и все остальные каналы; контекст освобождается отдельно от буфера приложения."
+    ],
+    "en": [
+      "Attach a two-pixel PNG to a context and ask for the output size in RGBA8. The 8 in RGBA8 means eight bits per channel.",
+      "Eight output bytes are required. Decoding preserves the green pixel’s opacity and all other channels; the context is released separately from the application buffer."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_spng_decode.c",
+    "lmx": "docs/core_catalog/examples/more_systems_spng_decode.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libspng/spng/spng.c",
+        "third_party/lmx_c99_compact/vendor/zlib/adler32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/crc32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/deflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inffast.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inftrees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/trees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/zutil.c",
+        "third_party/lmx_c99_compact/vendor/zlib/compress.c",
+        "third_party/lmx_c99_compact/vendor/zlib/uncompr.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libspng/spng",
+        "third_party/lmx_c99_compact/vendor/zlib"
+      ],
+      "defines": [
+        "SPNG_STATIC",
+        "SPNG_DISABLE_OPT=1",
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "libspng: 8 RGBA bytes decoded\n"
+  },
+  {
+    "id": "more_systems_quirc_read_code",
+    "component": "extras:quirc",
+    "method": "capi_10f25b8a0ab13248",
+    "methods": [
+      "capi_b1a990fe277e9878",
+      "capi_03f6ef7bc55621cb",
+      "capi_8de134e55c0f39b8",
+      "capi_ec93b02db9ed6c17",
+      "capi_924cbcce0b44151b",
+      "capi_e61edb7fe7deb593",
+      "capi_4138438764bdc40f",
+      "capi_8accdad006b01311",
+      "capi_be22a293de9daf6d",
+      "capi_a122e965b5e2274b"
+    ],
+    "title": {
+      "ru": "Прочитать QR-код из изображения в памяти",
+      "en": "Read a QR code from an in-memory image"
+    },
+    "ru": [
+      "Построим QR-код строки «LMX» и нарисуем его чёрными квадратами с белой рамкой. quirc получает обычное серое изображение, по одному байту на пиксель.",
+      "Детектор находит один QR-код; декодирование возвращает три исходных байта LMX. Масштаб 4 × 4 делает каждый модуль хорошо различимым."
+    ],
+    "en": [
+      "Build a QR code for “LMX” and draw black squares with a white border. quirc receives an ordinary greyscale image with one byte per pixel.",
+      "The detector finds one QR code and decoding returns the three original bytes LMX. A 4 × 4 scale makes each module clear."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_quirc_read_code.c",
+    "lmx": "docs/core_catalog/examples/more_systems_quirc_read_code.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.c",
+        "third_party/lmx_c99_compact/vendor/quirc/lib/identify.c",
+        "third_party/lmx_c99_compact/vendor/quirc/lib/decode.c",
+        "third_party/lmx_c99_compact/vendor/quirc/lib/version_db.c",
+        "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/quirc/lib",
+        "third_party/lmx_c99_compact/vendor/qrcodegen/c"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "QR decoded text = LMX\n"
+  },
+  {
+    "id": "more_systems_cute_png_alpha",
+    "component": "bundles_extra:cute_png",
+    "method": "capi_45d4b590b141bf91",
+    "methods": [
+      "capi_1a750512c208ee2c",
+      "capi_6e4e61fa1afc35de",
+      "capi_4f6ded70ef9f9e9e"
+    ],
+    "title": {
+      "ru": "Умножить цвет PNG на прозрачность",
+      "en": "Premultiply PNG colour by opacity"
+    },
+    "ru": [
+      "Прочитаем PNG из двух пикселей и умножим цветовые каналы на альфа-канал. Такое представление удобно для последующего смешивания изображений.",
+      "Зелёный канал полупрозрачного пикселя меняется с 255 на 128, его альфа остаётся 128. Запись и повторное чтение PNG сохраняют эти байты."
+    ],
+    "en": [
+      "Decode a two-pixel PNG and multiply its colour channels by alpha. This representation is useful for subsequent image compositing.",
+      "The translucent pixel’s green channel changes from 255 to 128 while alpha stays 128. Encoding and decoding PNG preserves these bytes."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_cute_png_alpha.c",
+    "lmx": "docs/core_catalog/examples/more_systems_cute_png_alpha.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/bundles_extra",
+        "options": [
+          "-DLMX_BUNDLES_EXTRA_BUILD_TESTS=OFF",
+          "-DLMX_BUNDLES_WITH_SOUND=OFF"
+        ],
+        "targets": [
+          "lmx_cute_png"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_cute_png.a"
+        ]
+      }
+    },
+    "stdout": "premultiplied green = 128; alpha = 128\n"
+  },
+  {
+    "id": "more_systems_cute_endpoint",
+    "component": "bundles_extra:cute_net",
+    "method": "capi_6d407134d422aa73",
+    "methods": [
+      "capi_5fe3b37bea1cc0a4",
+      "capi_250538f5fde876c0"
+    ],
+    "title": {
+      "ru": "Разобрать адрес узла и сравнить конечные точки",
+      "en": "Parse a node address and compare endpoints"
+    },
+    "ru": [
+      "Конечная точка — IP-адрес вместе с номером порта. Разберём 127.0.0.1:4000, затем преобразуем результат обратно в текст.",
+      "Повторный разбор даёт равную конечную точку. Адрес с портом 4001 отличается, а недопустимый текст отвергается; сокеты не открываются."
+    ],
+    "en": [
+      "An endpoint combines an IP address and a port number. Parse 127.0.0.1:4000 and format the result back as text.",
+      "Parsing that text produces an equal endpoint. Port 4001 identifies a different endpoint, and invalid text is rejected; no socket is opened."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_cute_endpoint.c",
+    "lmx": "docs/core_catalog/examples/more_systems_cute_endpoint.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/bundles_extra",
+        "options": [
+          "-DLMX_BUNDLES_EXTRA_BUILD_TESTS=OFF",
+          "-DLMX_BUNDLES_WITH_SOUND=OFF"
+        ],
+        "targets": [
+          "lmx_cute_net"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_cute_net.a"
+        ]
+      }
+    },
+    "stdout": "endpoint = 127.0.0.1:4000; port change detected\n"
+  },
+  {
+    "id": "more_systems_cute_semaphore",
+    "component": "bundles_extra:cute_sync",
+    "method": "capi_152910621df72896",
+    "methods": [
+      "capi_324231e1dc372afe",
+      "capi_2cbf2cb43b92c277",
+      "capi_68cf45f9d492a2f7"
+    ],
+    "title": {
+      "ru": "Учитывать свободные места семафором",
+      "en": "Track available slots with a semaphore"
+    },
+    "ru": [
+      "Семафор хранит число доступных разрешений. Создадим два разрешения и будем забирать их неблокирующим вызовом try.",
+      "Первые две попытки успешны, третья сообщает отсутствие места. Возврат одного разрешения делает следующую попытку успешной."
+    ],
+    "en": [
+      "A semaphore counts available permits. Start with two permits and acquire them using the nonblocking try operation.",
+      "The first two attempts succeed and the third reports no available slot. Returning one permit lets the next attempt succeed."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_cute_semaphore.c",
+    "lmx": "docs/core_catalog/examples/more_systems_cute_semaphore.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/bundles_extra",
+        "options": [
+          "-DLMX_BUNDLES_EXTRA_BUILD_TESTS=OFF",
+          "-DLMX_BUNDLES_WITH_SOUND=OFF"
+        ],
+        "targets": [
+          "lmx_cute_sync"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_cute_sync.a"
+        ]
+      }
+    },
+    "stdout": "semaphore: 2 permits consumed, 1 returned and consumed\n"
+  },
+  {
+    "id": "more_systems_tiled_map",
+    "component": "bundles_extra:cute_tiled",
+    "method": "capi_597aeaa91faaf2d4",
+    "methods": [
+      "capi_b46b2bb3d9a209b6"
+    ],
+    "title": {
+      "ru": "Прочитать клеточный слой карты Tiled",
+      "en": "Read a tile layer from a Tiled map"
+    },
+    "ru": [
+      "Разберём JSON карты Tiled шириной в две клетки и высотой в одну. Слой хранит идентификаторы тайлов — изображений, размещаемых в клетках карты.",
+      "Получим размеры 2 × 1, размер тайла 16 × 16 и идентификаторы 1 и 2. После чтения карта освобождается одним вызовом."
+    ],
+    "en": [
+      "Parse a Tiled JSON map two cells wide and one cell high. Its layer stores tile identifiers: images placed in map cells.",
+      "The result has dimensions 2 × 1, 16 × 16 tiles and identifiers 1 and 2. One call releases the parsed map."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_tiled_map.c",
+    "lmx": "docs/core_catalog/examples/more_systems_tiled_map.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/bundles_extra",
+        "options": [
+          "-DLMX_BUNDLES_EXTRA_BUILD_TESTS=OFF",
+          "-DLMX_BUNDLES_WITH_SOUND=OFF"
+        ],
+        "targets": [
+          "lmx_cute_tiled"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_cute_tiled.a"
+        ]
+      }
+    },
+    "stdout": "Tiled: 2x1 cells, tile IDs 1 and 2\n"
+  },
+  {
+    "id": "more_systems_gb_string_growth",
+    "component": "bundles_extra:gb",
+    "method": "capi_49cac947d39ce7ab",
+    "methods": [
+      "capi_37586b9166e0c1d4",
+      "capi_1a8916caeac40b05",
+      "capi_cf1b3d794194c742",
+      "capi_c8e3e369da87deb5"
+    ],
+    "title": {
+      "ru": "Нарастить строку с принадлежащей ей памятью",
+      "en": "Grow a string that owns its storage"
+    },
+    "ru": [
+      "Создадим строку «Moon» распределителем памяти gb и допишем « base». При увеличении строка может переместиться, поэтому сохраним возвращённый адрес.",
+      "Результат — «Moon base» длиной 9 байтов. Освободим строку функцией gb_string_free, которая использует сохранённый распределитель."
+    ],
+    "en": [
+      "Create “Moon” with a gb allocator and append “ base”. Growing the string may move its storage, so retain the returned address.",
+      "The result is “Moon base”, nine bytes long. Release it with gb_string_free, which uses the allocator stored with the string."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_gb_string_growth.c",
+    "lmx": "docs/core_catalog/examples/more_systems_gb_string_growth.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/bundles_extra",
+        "options": [
+          "-DLMX_BUNDLES_EXTRA_BUILD_TESTS=OFF",
+          "-DLMX_BUNDLES_WITH_SOUND=OFF"
+        ],
+        "targets": [
+          "lmx_bundle_gb"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_bundle_gb.a"
+        ]
+      }
+    },
+    "stdout": "gb string = Moon base; length = 9\n"
+  },
+  {
+    "id": "more_systems_ea_overlap_move",
+    "component": "bundles_extra:ea_libc",
+    "method": "capi_4b4594aaf822e48b",
+    "methods": [
+      "capi_0dafa6ac0fc5efb1",
+      "capi_a801a34c83a6bb99"
+    ],
+    "title": {
+      "ru": "Удалить префикс с перекрытием областей памяти",
+      "en": "Remove a prefix using overlapping memory ranges"
+    },
+    "ru": [
+      "В строке «prefix:value» найдём двоеточие и сдвинем значение к началу. memmove корректно работает, когда исходная и целевая области перекрываются.",
+      "Получится строка «value» длиной 5. Завершающий нулевой байт переносится вместе с содержимым."
+    ],
+    "en": [
+      "Find the colon in “prefix:value” and move the value to the beginning. memmove handles overlapping source and destination ranges.",
+      "The result is “value”, five bytes long. Move the terminating zero byte together with the content."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_ea_overlap_move.c",
+    "lmx": "docs/core_catalog/examples/more_systems_ea_overlap_move.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/extensions/bundles_extra/include"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/bundles_extra",
+        "options": [
+          "-DLMX_BUNDLES_EXTRA_BUILD_TESTS=OFF",
+          "-DLMX_BUNDLES_WITH_SOUND=OFF"
+        ],
+        "targets": [
+          "lmx_ea_libc"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_ea_libc.a"
+        ]
+      }
+    },
+    "stdout": "overlapping move: prefix:value -> value\n"
+  },
+  {
+    "id": "more_systems_mqtt_topic_filter",
+    "component": "control_extra:coremqtt",
+    "method": "capi_629031c47f1f59fa",
+    "methods": [],
+    "title": {
+      "ru": "Проверить фильтры подписки MQTT",
+      "en": "Match MQTT subscription filters"
+    },
+    "ru": [
+      "Сравним тему home/kitchen/temp с фильтрами подписки. Знак + заменяет один уровень темы, а # — оставшуюся часть пути.",
+      "Фильтры home/+/temp и home/# подходят. home/+/humidity и другой корневой уровень не подходят."
+    ],
+    "en": [
+      "Compare home/kitchen/temp with subscription filters. A + matches one topic level and # matches the remaining path.",
+      "The filters home/+/temp and home/# match. home/+/humidity and a different root level do not."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_mqtt_topic_filter.c",
+    "lmx": "docs/core_catalog/examples/more_systems_mqtt_topic_filter.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt.c",
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt_state.c",
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt_serializer.c",
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt_prop_serializer.c",
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt_prop_deserializer.c",
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt_serializer_private.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/include",
+        "third_party/lmx_c99_compact/vendor/coremqtt/source/interface"
+      ],
+      "defines": [
+        "MQTT_DO_NOT_USE_CUSTOM_CONFIG"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "MQTT filters: 2 matches, 2 nonmatches\n"
+  },
+  {
+    "id": "more_systems_lwip_ipv4_text",
+    "component": "control_extra:lwip",
+    "method": "capi_0810ebfd7bd991e2",
+    "methods": [
+      "capi_af029e02368b0c3a",
+      "capi_d07e10ad3700a329"
+    ],
+    "title": {
+      "ru": "Разобрать IPv4-адрес и проверить маску сети",
+      "en": "Parse an IPv4 address and validate its netmask"
+    },
+    "ru": [
+      "Преобразуем адрес 192.0.2.25 из текста и обратно. Маска IPv4 допустима, когда её единичные биты образуют непрерывный префикс.",
+      "Адрес сохраняется, маска 255.255.255.0 допустима, а 255.0.255.0 — нет. Для этих операций сетевой интерфейс не требуется."
+    ],
+    "en": [
+      "Convert 192.0.2.25 from text and back. An IPv4 netmask is valid when its one bits form a contiguous prefix.",
+      "The address is preserved, 255.255.255.0 is a valid mask and 255.0.255.0 is not. These operations require no network interface."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_lwip_ipv4_text.c",
+    "lmx": "docs/core_catalog/examples/more_systems_lwip_ipv4_text.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4_addr.c",
+        "third_party/lmx_c99_compact/vendor/lwip/src/core/def.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/extensions/control_extra/port/lwip",
+        "third_party/lmx_c99_compact/vendor/lwip/src/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "IPv4 preserved; /24 mask valid; broken mask rejected\n"
+  },
+  {
+    "id": "more_systems_audio_buffer_loop",
+    "component": "media:miniaudio",
+    "method": "capi_dcde4e4616583748",
+    "methods": [
+      "capi_79fc9e7e632c09e1",
+      "capi_b120547913871bf7",
+      "capi_a725d87e0b80cab1"
+    ],
+    "title": {
+      "ru": "Прочитать аудиобуфер с повтором",
+      "en": "Read an audio buffer with looping"
+    },
+    "ru": [
+      "Создадим представление четырёх монофонических PCM-отсчётов без копирования. Представление хранит текущую позицию чтения, а исходными данными владеет приложение.",
+      "Чтение шести кадров с повтором выдаёт 10, 20, 30, 40, 10, 20. После перехода к четвёртому кадру обычное чтение возвращает только один оставшийся кадр."
+    ],
+    "en": [
+      "Create a view over four mono PCM samples without copying them. The view tracks the read position while the application owns the original data.",
+      "Reading six frames with looping returns 10, 20, 30, 40, 10, 20. Seeking to the fourth frame and reading without looping returns only the one remaining frame."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_audio_buffer_loop.c",
+    "lmx": "docs/core_catalog/examples/more_systems_audio_buffer_loop.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/miniaudio.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/miniaudio"
+      ],
+      "defines": [
+        "MA_NO_DEVICE_IO",
+        "MA_NO_ENGINE",
+        "MA_NO_RESOURCE_MANAGER",
+        "MA_NO_DECODING",
+        "MA_NO_ENCODING",
+        "MA_NO_SSE2",
+        "MA_NO_AVX2",
+        "MA_NO_NEON",
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "looped PCM = 10, 20, 30, 40, 10, 20\n"
+  },
+  {
+    "id": "more_systems_dyad_listener_lifetime",
+    "component": "systems:dyad",
+    "method": "capi_f3883e3d797134ff",
+    "methods": [
+      "capi_5b61c4462fba5bdb",
+      "capi_82f44c29c13d60b5",
+      "capi_c4c65c183a0edbeb",
+      "capi_68440d9d1f7e342e",
+      "capi_3e7dd30bcd6cc18a",
+      "capi_3b09078e8b02fff1",
+      "capi_ee3b2ae7082936e1"
+    ],
+    "title": {
+      "ru": "Снять обработчик до уничтожения потока Dyad",
+      "en": "Remove a listener before a Dyad stream is destroyed"
+    },
+    "ru": [
+      "Создадим два ещё не подключённых потока и назначим обработчик уничтожения каждому. У второго потока снимем обработчик до прохода цикла событий.",
+      "Цикл удаляет оба закрытых потока, но счётчик вызывается только один раз. Регистрация обработчика и время жизни потока учитываются независимо."
+    ],
+    "en": [
+      "Create two unconnected streams and attach a destruction listener to each. Remove the second stream’s listener before running the event loop.",
+      "The loop releases both closed streams but increments the callback counter only once. Listener registration and stream lifetime are managed separately."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_dyad_listener_lifetime.c",
+    "lmx": "docs/core_catalog/examples/more_systems_dyad_listener_lifetime.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/dyad/src/dyad.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/dyad/src"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Dyad: 2 streams released, 1 listener called\n"
+  },
+  {
+    "id": "more_systems_mbedtls_base64",
+    "component": "base:mbedtls",
+    "method": "capi_55baa4e72d26a738",
+    "methods": [
+      "capi_64f8e213c87f1545"
+    ],
+    "title": {
+      "ru": "Передать двоичные байты в тексте Base64",
+      "en": "Represent binary bytes as Base64 text"
+    },
+    "ru": [
+      "Закодируем байты 00 FF 41 в Base64. Сначала спросим требуемую ёмкость, включая место для завершающего нуля.",
+      "Получится текст AP9B; обратное преобразование восстанавливает три байта, включая нулевой. Недопустимый символ $ вызывает ошибку декодирования."
+    ],
+    "en": [
+      "Encode the bytes 00 FF 41 as Base64. First ask for the required capacity, including space for the terminating zero.",
+      "The text is AP9B, and decoding restores all three bytes, including zero. An invalid $ character causes a decoding error."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_mbedtls_base64.c",
+    "lmx": "docs/core_catalog/examples/more_systems_mbedtls_base64.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/mbedtls/library/base64.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/mbedtls/include",
+        "third_party/lmx_c99_compact/vendor/mbedtls/library"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Base64: 00 FF 41 -> AP9B -> 00 FF 41\n"
+  },
+  {
+    "id": "more_systems_sljit_sum",
+    "component": "base:sljit",
+    "method": "capi_a4af95035a7ed909",
+    "methods": [
+      "capi_b9e11618c06dbbf5",
+      "capi_cee8276803d6605e",
+      "capi_27c67c56ff6514d4",
+      "capi_19caaac27d8c7c51",
+      "capi_7dfaf473734e3b73",
+      "capi_9501204662de9933"
+    ],
+    "title": {
+      "ru": "Скомпилировать сложение двух аргументов в памяти",
+      "en": "Compile an addition of two arguments in memory"
+    },
+    "ru": [
+      "SLJIT создаёт машинный код во время работы программы. Опишем функцию с двумя целыми аргументами, сложением и возвратом результата.",
+      "Сгенерированный код вычисляет 20 + 22 = 42 и −3 + 4 = 1. Память компилятора и исполняемый код освобождаются отдельными вызовами."
+    ],
+    "en": [
+      "SLJIT produces machine machineCode while the program runs. Describe a function with two integer arguments, an addition and a return value.",
+      "The generated machineCode computes 20 + 22 = 42 and −3 + 4 = 1. Release the compiler and executable machineCode with separate calls."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_sljit_sum.c",
+    "lmx": "docs/core_catalog/examples/more_systems_sljit_sum.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/sljit/sljit_src"
+      ],
+      "defines": [
+        "_DEFAULT_SOURCE",
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "JIT sums: 20 + 22 = 42; -3 + 4 = 1\n"
+  },
+  {
+    "id": "more_systems_canard_frame",
+    "component": "control_extra:libcanard",
+    "method": "capi_076a70152a96d111",
+    "methods": [
+      "capi_746362f4d7058aec",
+      "capi_8a00fee45bf17b3d",
+      "capi_f2b5fba630c4bf1f",
+      "capi_0fa886432a59bebe",
+      "capi_6517eaa0e95eb228"
+    ],
+    "title": {
+      "ru": "Собрать короткое сообщение в кадр CAN",
+      "en": "Serialize a short message into a CAN frame"
+    },
+    "ru": [
+      "Создадим узел Cyphal/CAN с адресом 11 и поставим три байта в очередь передачи. Вместо оборудования обратный вызов копирует готовый кадр в память.",
+      "После poll очередь пуста: переданы три байта и хвост 0xE7, отмечающий начало, конец и номер передачи 7. Уничтожение узла возвращает всю выделенную память."
+    ],
+    "en": [
+      "Create a Cyphal/CAN node with ID 11 and queue a three-byte payload. A callback copies the completed frame into memory instead of hardware.",
+      "After poll the queue is empty: the frame contains three payload bytes and tail 0xE7, marking start, end and transfer ID 7. Destroying the node releases every allocation."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_canard_frame.c",
+    "lmx": "docs/core_catalog/examples/more_systems_canard_frame.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libcanard/libcanard",
+        "third_party/lmx_c99_compact/vendor/libcanard/lib/cavl2"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "CAN frame: 0A 14 1E E7; queue drained\n"
+  },
+  {
+    "id": "more_systems_aseprite_pixel",
+    "component": "bundles_extra:cute_aseprite",
+    "method": "capi_99b452c5565428c3",
+    "methods": [
+      "capi_eb71cc28916198ee"
+    ],
+    "title": {
+      "ru": "Прочитать слой и пиксель Aseprite",
+      "en": "Read an Aseprite layer and pixel"
+    },
+    "ru": [
+      "Дадим загрузчику небольшой файл Aseprite с одним кадром и одним слоем. Кадр длится 100 мс и содержит единственный пиксель RGBA.",
+      "Размеры равны 1 × 1, а цвет — (23, 67, 101, 255). Освобождение объекта также освобождает его кадры и слои."
+    ],
+    "en": [
+      "Give the loader a small Aseprite file with one frame and one layer. The frame lasts 100 ms and contains a single RGBA pixel.",
+      "The dimensions are 1 × 1 and the colour is (23, 67, 101, 255). Releasing the object also releases its frames and layers."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_aseprite_pixel.c",
+    "lmx": "docs/core_catalog/examples/more_systems_aseprite_pixel.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/bundles_extra/src/cute_aseprite.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cute_headers"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Aseprite: 1 frame, 100 ms, RGBA (23,67,101,255)\n"
+  },
+  {
+    "id": "more_systems_spritebatch_reuse",
+    "component": "bundles_extra:cute_spritebatch",
+    "method": "capi_ae053d8d071335f5",
+    "methods": [
+      "capi_a71dca423fcf2f97",
+      "capi_91dda54fc45d72ef",
+      "capi_edf027e54d5ea7ce",
+      "capi_5465e17ef7c86d30"
+    ],
+    "title": {
+      "ru": "Собрать три спрайта с общей текстурой",
+      "en": "Batch three sprites sharing one texture"
+    },
+    "ru": [
+      "Отправим в пакет три экземпляра изображения 2 × 2. Обратные вызовы предоставляют пиксели и учитывают создание, отправку и удаление текстур без графического устройства.",
+      "Отправлены все три спрайта, но текстура создана один раз. Завершение пакета освобождает этот единственный ресурс."
+    ],
+    "en": [
+      "Queue three instances of a 2 × 2 image. Callbacks supply pixels and count texture creation, submission and deletion without a graphics device.",
+      "All three sprites are submitted but only one texture is created. Terminating the batch releases that single resource."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_spritebatch_reuse.c",
+    "lmx": "docs/core_catalog/examples/more_systems_spritebatch_reuse.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/bundles_extra",
+        "options": [
+          "-DLMX_BUNDLES_EXTRA_BUILD_TESTS=OFF",
+          "-DLMX_BUNDLES_WITH_SOUND=OFF"
+        ],
+        "targets": [
+          "lmx_cute_spritebatch"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_cute_spritebatch.a"
+        ]
+      }
+    },
+    "stdout": "sprites submitted = 3; textures created/freed = 1/1\n"
+  },
+  {
+    "id": "more_systems_msf_gif_memory",
+    "component": "graphics:msf_gif",
+    "method": "capi_a98b7ab22c3a203c",
+    "methods": [
+      "capi_3ceab790ef2a7849",
+      "capi_e362bf5394bf3291",
+      "capi_5cc2ad6823eafb44",
+      "capi_063ce5573bf961ee",
+      "capi_9f0f827715e7044d"
+    ],
+    "title": {
+      "ru": "Собрать GIF в памяти и прочитать его кадр",
+      "en": "Build a GIF in memory and read its frame"
+    },
+    "ru": [
+      "Закодируем красное изображение 2 × 2 в GIF с задержкой 10 сотых секунды. Готовый буфер прочитаем через stb_image, который поддерживает локальную палитру GIF.",
+      "Читатель восстанавливает красный кадр нужного размера. Освободим GIF-буфер специальной функцией msf_gif_free."
+    ],
+    "en": [
+      "Encode a red 2 × 2 image as GIF with a delay of ten hundredths of a second. Read the result with stb_image, which supports GIF local palettes.",
+      "The reader restores a red frame with the expected dimensions. Release the encoded buffer with msf_gif_free."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_msf_gif_memory.c",
+    "lmx": "docs/core_catalog/examples/more_systems_msf_gif_memory.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/src/stb/stb_image.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/stb"
+      ],
+      "defines": [
+        "STBI_ONLY_GIF"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=graphics"
+        ],
+        "targets": [
+          "lmx_graphics_msf_gif"
+        ],
+        "include_dirs": [
+          "graphics/generated"
+        ],
+        "archives": [
+          "graphics/liblmx_graphics_msf_gif.a"
+        ]
+      }
+    },
+    "stdout": "GIF memory encode: 2x2 red, delay = 10 cs\n"
+  },
+  {
+    "id": "more_systems_midi_note_duration",
+    "component": "media:TinySoundFont",
+    "method": "capi_8f224458342e90f4",
+    "methods": [
+      "capi_4ad8a8d6d2152512",
+      "capi_5afbbd2e0744d75a"
+    ],
+    "title": {
+      "ru": "Прочитать длительность ноты из MIDI",
+      "en": "Read a note’s duration from MIDI"
+    },
+    "ru": [
+      "MIDI хранит события нот, а не звуковую волну. Загрузим одну ноту C4: включение в момент 0 и выключение через 96 делений при 96 делениях на четверть.",
+      "При стандартном темпе длительность равна 500 мс. Список содержит включение и выключение ноты 60; освобождается весь исходный список."
+    ],
+    "en": [
+      "MIDI stores note events rather than a waveform. Load one C4 note: on at time zero, then off after 96 ticks at 96 ticks per quarter note.",
+      "At the default tempo its duration is 500 ms. The list contains note-on and note-off events for note 60; release the original list as a whole."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_midi_note_duration.c",
+    "lmx": "docs/core_catalog/examples/more_systems_midi_note_duration.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=media"
+        ],
+        "targets": [
+          "lmx_media_tinysoundfont"
+        ],
+        "include_dirs": [
+          "media/generated",
+          "media/generated/tinysoundfont"
+        ],
+        "archives": [
+          "media/liblmx_media_tinysoundfont.a"
+        ]
+      }
+    },
+    "stdout": "MIDI: note 60 lasts 500 ms\n"
+  },
+  {
+    "id": "more_systems_jo_gif_file",
+    "component": "media:jo_gif",
+    "method": "capi_004a3b6330597532",
+    "methods": [
+      "capi_d0152a072505d0ae",
+      "capi_b51b879aeb0dccae",
+      "capi_3f53eb9c0fa1f275",
+      "capi_d4936fc32c91ea9e",
+      "capi_7201a249ce2ea2f3",
+      "capi_4de055fe79192dc9"
+    ],
+    "title": {
+      "ru": "Записать кадр GIF с локальной палитрой",
+      "en": "Write a GIF frame with its palette"
+    },
+    "ru": [
+      "Создадим красный кадр 4 × 4 и передадим его jo_gif. Палитра — таблица цветов, к которой обращаются пиксели GIF.",
+      "После закрытия файла gifdec читает красный кадр 4 × 4 с задержкой 5 сотых секунды. Цвет проверяется с учётом округления при подборе палитры."
+    ],
+    "en": [
+      "Create a red 4 × 4 frame and pass it to jo_gif. A palette is the colour table referenced by GIF pixels.",
+      "After closing the file, gifdec reads a red 4 × 4 frame with a delay of five hundredths of a second. Allow for palette quantization when checking colour."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_jo_gif_file.c",
+    "lmx": "docs/core_catalog/examples/more_systems_jo_gif_file.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/gifdec/gifdec.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/gifdec"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=media"
+        ],
+        "targets": [
+          "lmx_media_jo_gif"
+        ],
+        "include_dirs": [
+          "media/generated",
+          "media/generated/tinysoundfont"
+        ],
+        "archives": [
+          "media/liblmx_media_jo_gif.a"
+        ]
+      }
+    },
+    "stdout": "jo_gif: red 4x4 frame, delay = 5 cs\n"
+  },
+  {
+    "id": "more_systems_mp1_silent_frame",
+    "component": "media:jo_mp1",
+    "method": "capi_dd7db9a5c2d6654c",
+    "methods": [],
+    "title": {
+      "ru": "Декодировать бесшумный кадр MPEG Layer I",
+      "en": "Decode a silent MPEG Layer I frame"
+    },
+    "ru": [
+      "Подадим короткий кадр MPEG-1 Layer I с нулевым распределением битов по частотным полосам. Его декодирование даёт тишину в двух каналах.",
+      "Возвращаются 768 целых значений PCM: по 384 на канал при 44100 Гц. Все значения равны нулю; полученный буфер освобождается приложением."
+    ],
+    "en": [
+      "Supply a short MPEG-1 Layer I frame with zero bit allocations across frequency bands. It decodes to silence in two channels.",
+      "The result contains 768 PCM values: 384 per channel at 44100 Hz. Every value is zero, and the application frees the returned buffer."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_mp1_silent_frame.c",
+    "lmx": "docs/core_catalog/examples/more_systems_mp1_silent_frame.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=media"
+        ],
+        "targets": [
+          "lmx_media_jo_mp1"
+        ],
+        "include_dirs": [
+          "media/generated",
+          "media/generated/tinysoundfont"
+        ],
+        "archives": [
+          "media/liblmx_media_jo_mp1.a"
+        ]
+      }
+    },
+    "stdout": "MPEG Layer I: 384 silent stereo samples at 44100 Hz\n"
+  },
+  {
+    "id": "more_systems_mpeg_gray_clip",
+    "component": "media:jo_mpeg",
+    "method": "capi_4b1df25f0240a045",
+    "methods": [
+      "capi_b246fecd1b92d4d0",
+      "capi_f49d2556caf8a110",
+      "capi_ef8a04937f5a9069",
+      "capi_290974573333634c",
+      "capi_750e93cb9e6d0a73",
+      "capi_28c98a79871b5fe4",
+      "capi_82a6cf1cf026f9fe"
+    ],
+    "title": {
+      "ru": "Закодировать короткий серый ролик MPEG-1",
+      "en": "Encode a short grey MPEG-1 clip"
+    },
+    "ru": [
+      "Запишем четыре серых кадра RGBX размером 16 × 16 при 25 кадрах в секунду. Затем передадим временный файл низкоуровневому декодеру pl_mpeg.",
+      "Декодер возвращает четыре кадра с теми же размерами и частотой. Все каналы восстановленных пикселей близки к 128; небольшой допуск учитывает потери сжатия."
+    ],
+    "en": [
+      "Write four grey 16 × 16 RGBX frames at 25 frames per second, then give the temporary file to the low-level pl_mpeg video decoder.",
+      "The decoder returns four frames with the same dimensions and frame rate. All restored pixel channels are close to 128; a small tolerance allows for lossy compression."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_mpeg_gray_clip.c",
+    "lmx": "docs/core_catalog/examples/more_systems_mpeg_gray_clip.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=media"
+        ],
+        "targets": [
+          "lmx_media_jo_mpeg",
+          "lmx_media_pl_mpeg"
+        ],
+        "include_dirs": [
+          "media/generated"
+        ],
+        "archives": [
+          "media/liblmx_media_jo_mpeg.a",
+          "media/liblmx_media_pl_mpeg.a"
+        ]
+      }
+    },
+    "stdout": "MPEG-1: 4 grey 16x16 frames at 25 fps\n"
+  },
+  {
+    "id": "more_systems_plmpeg_yuv_rgb",
+    "component": "media:pl_mpeg",
+    "method": "capi_28c98a79871b5fe4",
+    "methods": [],
+    "title": {
+      "ru": "Преобразовать плоскости яркости и цвета в RGB",
+      "en": "Convert luma and chroma planes into RGB"
+    },
+    "ru": [
+      "Кадр YCbCr хранит яркость отдельно от цветовых разностей. Создадим четыре серых пикселя: две крайние яркости 16 и 235, цветовые компоненты по 128.",
+      "Преобразование даёт чёрные пиксели (0, 0, 0) и белые (254, 254, 254). Значение 254 возникает при целочисленном округлении преобразования."
+    ],
+    "en": [
+      "A YCbCr frame stores luma separately from colour differences. Create four neutral pixels with luma levels 16 and 235 and chroma components of 128.",
+      "Conversion produces black (0, 0, 0) and white (254, 254, 254). The value 254 reflects integer rounding in the conversion."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.c",
+    "lmx": "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=media"
+        ],
+        "targets": [
+          "lmx_media_pl_mpeg"
+        ],
+        "include_dirs": [
+          "media/generated",
+          "media/generated/tinysoundfont"
+        ],
+        "archives": [
+          "media/liblmx_media_pl_mpeg.a"
+        ]
+      }
+    },
+    "stdout": "YCbCr -> RGB: black 0, white 254\n"
+  },
+  {
+    "id": "more_systems_webp_lossless",
+    "component": "media:libwebp",
+    "method": "capi_9c0f880d78e94f4e",
+    "methods": [
+      "capi_bc8d3e78c0477a13",
+      "capi_3cb9e938104f69fa"
+    ],
+    "title": {
+      "ru": "Сохранить RGBA без потерь в WebP",
+      "en": "Preserve RGBA losslessly in WebP"
+    },
+    "ru": [
+      "Закодируем два RGBA-пикселя через WebPEncodeLosslessRGBA. Передадим шаг строки 8 байтов — расстояние от начала одной строки до следующей.",
+      "Декодирование восстанавливает размеры 2 × 1 и все восемь байтов. Оба выделенных буфера освобождаются через WebPFree."
+    ],
+    "en": [
+      "Encode two RGBA pixels with WebPEncodeLosslessRGBA. Supply an eight-byte stride: the distance between the starts of consecutive rows.",
+      "Decoding restores the 2 × 1 dimensions and all eight bytes. Release both allocated buffers with WebPFree."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_webp_lossless.c",
+    "lmx": "docs/core_catalog/examples/more_systems_webp_lossless.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=media"
+        ],
+        "targets": [
+          "webp"
+        ],
+        "include_dirs": [
+          "media/generated/webp/src"
+        ],
+        "archives": [
+          "media/webp/libwebp.a",
+          "media/webp/libsharpyuv.a"
+        ]
+      }
+    },
+    "stdout": "WebP lossless: 2 RGBA pixels preserved\n"
+  },
+  {
+    "id": "more_systems_h264_key_frame",
+    "component": "media:minih264",
+    "method": "capi_456860c95259f83f",
+    "methods": [
+      "capi_2f2d699135e1cf63",
+      "capi_dc0749b163baf200"
+    ],
+    "title": {
+      "ru": "Закодировать ключевой кадр H.264",
+      "en": "Encode an H.264 key frame"
+    },
+    "ru": [
+      "Подадим серый кадр YUV420 размером 16 × 16. Яркость занимает полную плоскость, две цветовые плоскости имеют половинный размер по каждой оси.",
+      "Кодировщик создаёт параметры последовательности SPS, параметры кадра PPS и ключевой кадр IDR. Исходные пиксели остаются равными 128; выходной буфер принадлежит рабочей памяти кодировщика."
+    ],
+    "en": [
+      "Supply a grey 16 × 16 YUV420 frame. Luma uses a full-size plane, while both chroma planes have half the width and height.",
+      "The encoder produces sequence parameters SPS, picture parameters PPS and an IDR key frame. Input pixels remain 128; the output buffer belongs to the encoder workspace."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_h264_key_frame.c",
+    "lmx": "docs/core_catalog/examples/more_systems_h264_key_frame.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=media"
+        ],
+        "targets": [
+          "lmx_media_minih264"
+        ],
+        "include_dirs": [
+          "media/generated",
+          "media/generated/tinysoundfont"
+        ],
+        "archives": [
+          "media/liblmx_media_minih264.a"
+        ]
+      }
+    },
+    "stdout": "H.264 key frame: SPS, PPS and IDR present\n"
+  },
+  {
+    "id": "more_systems_curl_url_parts",
+    "component": "base:curl",
+    "method": "capi_c6d8a63c6aafabe5",
+    "methods": [
+      "capi_f5e5d0ca05df4fe6",
+      "capi_9361f87c1683fde4",
+      "capi_570104005b07b024",
+      "capi_4c6a748e9b425ef1"
+    ],
+    "title": {
+      "ru": "Изменить путь URL с правильным экранированием",
+      "en": "Change a URL path with correct escaping"
+    },
+    "ru": [
+      "Разберём URL с переходом a/../b, затем заменим путь на «/red blue». curl хранит части URL отдельно и кодирует пробел при записи пути.",
+      "Начальный путь нормализуется до /b. Полный URL становится https://example.test/red%20blue, а запрос декодированного пути возвращает «/red blue»."
+    ],
+    "en": [
+      "Parse a URL containing a/../b, then replace its path with “/red blue”. curl stores URL components separately and escapes the space when setting the path.",
+      "The initial path normalizes to /b. The full URL becomes https://example.test/red%20blue, while requesting a decoded path returns “/red blue”."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_curl_url_parts.c",
+    "lmx": "docs/core_catalog/examples/more_systems_curl_url_parts.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/curl/include",
+        "third_party/lmx_c99_compact/vendor/libssh2/include"
+      ],
+      "defines": [
+        "CURL_STATICLIB",
+        "LIBSSH2_STATIC"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=transport"
+        ],
+        "targets": [
+          "libcurl_static"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "lmx-curl/lib/libcurl.a",
+          "lmx-libssh2/src/libssh2.a",
+          "lmx-mbedtls/library/libmbedtls.a",
+          "lmx-mbedtls/library/libmbedx509.a",
+          "lmx-mbedtls/library/libmbedcrypto.a",
+          "lmx-mbedtls/3rdparty/everest/libeverest.a",
+          "lmx-mbedtls/3rdparty/p256-m/libp256m.a",
+          "lmx-zlib/libz.a"
+        ]
+      }
+    },
+    "stdout": "URL = https://example.test/red%20blue\n"
+  },
+  {
+    "id": "more_systems_sodium_authentication",
+    "component": "base:libsodium",
+    "method": "capi_868b576cb986a044",
+    "methods": [
+      "capi_15608a5ff450979b",
+      "capi_d46596dc5f5c23c9",
+      "capi_389c19e5a11ae6ca"
+    ],
+    "title": {
+      "ru": "Проверить сообщение по ключевой контрольной метке",
+      "en": "Verify a message with a keyed authentication tag"
+    },
+    "ru": [
+      "Создадим HMAC-SHA-256 для сообщения amount=10 и фиксированного учебного ключа. HMAC связывает метку с сообщением и секретным ключом.",
+      "Проверка исходного сообщения успешна, изменение последней цифры отвергается. После проверки байты ключа очищаются через sodium_memzero."
+    ],
+    "en": [
+      "Create an HMAC-SHA-256 tag for amount=10 using a fixed example key. HMAC binds a tag to both the message and a secret key.",
+      "The original message verifies, but changing the final digit is rejected. Clear the key bytes with sodium_memzero after checking."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_sodium_authentication.c",
+    "lmx": "docs/core_catalog/examples/more_systems_sodium_authentication.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "SODIUM_STATIC"
+      ],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=sodium"
+        ],
+        "targets": [
+          "lmx_sodium_build"
+        ],
+        "include_dirs": [
+          "libsodium-stage/include"
+        ],
+        "archives": [
+          "libsodium-stage/lib/libsodium.a"
+        ]
+      }
+    },
+    "stdout": "HMAC: original accepted, changed amount rejected\n"
+  },
+  {
+    "id": "more_systems_cute_sound_wav",
+    "component": "bundles_extra:cute_sound",
+    "method": "capi_f27bdb9f5215efae",
+    "methods": [
+      "capi_702e3d9a649549bb",
+      "capi_148441c4effa8003",
+      "capi_ea9c8edf52ca843e",
+      "capi_03bdf989d069450c"
+    ],
+    "title": {
+      "ru": "Загрузить WAV-источник без звукового устройства",
+      "en": "Load a WAV source without an audio device"
+    },
+    "ru": [
+      "Прочитаем из памяти WAV с четырьмя монофоническими отсчётами. Загрузка источника отдельно от воспроизведения позволяет подготовить звук заранее.",
+      "Источник сообщает частоту 8000 Гц, один канал и четыре отсчёта. Обрезанный заголовок отвергается; успешный источник освобождается без запуска устройства."
+    ],
+    "en": [
+      "Read an in-memory WAV containing four mono samples. Loading a source separately from playback lets an application prepare audio in advance.",
+      "The source reports 8000 Hz, one channel and four samples. A truncated header is rejected; release the valid source without starting a device."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_cute_sound_wav.c",
+    "lmx": "docs/core_catalog/examples/more_systems_cute_sound_wav.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "pthread",
+        "dl",
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=sound"
+        ],
+        "targets": [
+          "lmx_cute_sound"
+        ],
+        "include_dirs": [
+          "bundles/generated",
+          "platform/c99-views/sdl3/include"
+        ],
+        "archives": [
+          "bundles/liblmx_cute_sound.a",
+          "platform/sdl3/libSDL3.a"
+        ]
+      }
+    },
+    "stdout": "cute_sound source: 8000 Hz, mono, 4 samples\n"
+  },
+  {
+    "id": "more_systems_cares_dns_packet",
+    "component": "network_extra:cares",
+    "method": "capi_3a55036aae11e3df",
+    "methods": [
+      "capi_d7c7020a8feffb51",
+      "capi_8f93739099bd771c",
+      "capi_9ee4bebf729fdf66",
+      "capi_9b15b418c478e2b5",
+      "capi_fbe2e96ca80ea351",
+      "capi_4218afbeac84ae3a",
+      "capi_feb5df27859f4cd1",
+      "capi_3a08efdb6d63d01c",
+      "capi_c49114d93684ea26",
+      "capi_d80d92fb038d9e2e"
+    ],
+    "title": {
+      "ru": "Собрать и разобрать DNS-вопрос без сети",
+      "en": "Serialize and parse a DNS question offline"
+    },
+    "ru": [
+      "Создадим DNS-вопрос типа A для sensor.local с идентификатором 0x1234. Тип A запрашивает IPv4-адрес; запись в буфер не отправляет пакет.",
+      "После разбора сохраняются идентификатор, имя, тип и класс IN. Оба объекта сообщения и выделенный буфер освобождаются отдельно."
+    ],
+    "en": [
+      "Create a DNS question of type A for sensor.local with ID 0x1234. Type A asks for an IPv4 address; serializing does not send the packet.",
+      "Parsing preserves the ID, name, type and IN class. Release both message objects and the allocated wire buffer separately."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_cares_dns_packet.c",
+    "lmx": "docs/core_catalog/examples/more_systems_cares_dns_packet.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cares/include"
+      ],
+      "defines": [
+        "CARES_STATICLIB"
+      ],
+      "libraries": [
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/network_extra",
+        "options": [
+          "-DBUILD_TESTING=OFF"
+        ],
+        "targets": [
+          "c-ares"
+        ],
+        "include_dirs": [
+          "cares",
+          "cares/include"
+        ],
+        "archives": [
+          "cares/src/lib/libcares.a"
+        ]
+      }
+    },
+    "stdout": "DNS: sensor.local A IN, ID = 0x1234\n"
+  },
+  {
+    "id": "more_systems_event_split_lines",
+    "component": "network_extra:libevent",
+    "method": "capi_a3988625fe2c8b6e",
+    "methods": [
+      "capi_b0e425fd988ccb6a",
+      "capi_ba96eb7180da3634",
+      "capi_72cf4e02aeee7df6",
+      "capi_11158103da0a59d2"
+    ],
+    "title": {
+      "ru": "Читать строки, разделитель которых пришёл частями",
+      "en": "Read lines whose delimiter arrives in pieces"
+    },
+    "ru": [
+      "В evbuffer сначала поступает «alpha» и возврат каретки, затем перевод строки и «beta». Строгий режим CRLF ждёт оба байта разделителя.",
+      "До получения LF готовой строки нет. Затем извлекаются «alpha» и «beta», а буфер становится пустым."
+    ],
+    "en": [
+      "An evbuffer first receives “alpha” and a carriage return, then a line feed and “beta”. Strict CRLF mode waits for both delimiter bytes.",
+      "No complete line is available before LF arrives. The next reads return “alpha” and “beta”, leaving the buffer empty."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_event_split_lines.c",
+    "lmx": "docs/core_catalog/examples/more_systems_event_split_lines.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/network_extra",
+        "options": [
+          "-DBUILD_TESTING=OFF"
+        ],
+        "targets": [
+          "event_core_static"
+        ],
+        "include_dirs": [
+          "generated/libevent/include",
+          "event/include"
+        ],
+        "archives": [
+          "event/lib/libevent_core.a"
+        ]
+      }
+    },
+    "stdout": "buffered lines = alpha, beta; remaining = 0\n"
+  },
+  {
+    "id": "more_systems_apr_hash_pool",
+    "component": "platform_extra:apr",
+    "method": "capi_ec6699cedc87f849",
+    "methods": [
+      "capi_4c29962c25cfc890",
+      "capi_beac14c3a147531e",
+      "capi_7b5b408b917fc627",
+      "capi_3abbbeae1e474cb4",
+      "capi_ca121922ef57bf4f",
+      "capi_228191a45a91b2fd",
+      "capi_e088ee009e819d70"
+    ],
+    "title": {
+      "ru": "Хранить настройки в хеш-таблице пула APR",
+      "en": "Store settings in an APR pool hash table"
+    },
+    "ru": [
+      "Создадим пул APR и хеш-таблицу с настройками host и port. Пул объединяет время жизни служебных выделений таблицы.",
+      "Поиск возвращает port=8080; запись NULL удаляет ключ host. Уничтожение пула освобождает саму таблицу и связанные с ней выделения."
+    ],
+    "en": [
+      "Create an APR pool and a hash table containing host and port settings. The pool groups the lifetime of the table’s internal allocations.",
+      "Lookup returns port=8080; setting host to NULL removes that key. Destroying the pool releases the table and its associated allocations."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_apr_hash_pool.c",
+    "lmx": "docs/core_catalog/examples/more_systems_apr_hash_pool.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_GNU_SOURCE"
+      ],
+      "libraries": [
+        "pthread",
+        "dl",
+        "m",
+        "crypt",
+        "expat"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/platform_extra",
+        "options": [
+          "-DLMX_HEADLESS=ON",
+          "-DLMX_PLATFORM_SDL_X11=OFF",
+          "-DLMX_PLATFORM_EXTRA_BUILD_TESTS=OFF"
+        ],
+        "targets": [
+          "lmx_apr_build"
+        ],
+        "include_dirs": [
+          "apr-install/include/apr-1",
+          "apu-install/include/apr-1"
+        ],
+        "archives": [
+          "apr-install/lib/libapr-1.a"
+        ]
+      }
+    },
+    "stdout": "APR settings: port=8080; host removed\n"
+  },
+  {
+    "id": "more_systems_apu_uri_components",
+    "component": "platform_extra:apr_util",
+    "method": "capi_3e5d83a8f4dbb99d",
+    "methods": [
+      "capi_264d6a2fe0d67480",
+      "capi_ec6699cedc87f849",
+      "capi_4c29962c25cfc890",
+      "capi_228191a45a91b2fd",
+      "capi_e088ee009e819d70"
+    ],
+    "title": {
+      "ru": "Собрать публичный URL из разобранных частей",
+      "en": "Build a public URL from parsed components"
+    },
+    "ru": [
+      "Разберём URL с именем пользователя, портом и строкой запроса. apr_uri_unparse позволяет выбрать, какие части включать в новую строку.",
+      "Новая строка https://example.test:8443/a сохраняет узел, порт и путь, а данные пользователя и запрос опускаются. Все строки живут до уничтожения пула."
+    ],
+    "en": [
+      "Parse a URL containing a user name, port and query. apr_uri_unparse selects which components to include in a new string.",
+      "The new URL https://example.test:8443/a preserves the host, port and path while omitting user information and the query. All strings live until the pool is destroyed."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_apu_uri_components.c",
+    "lmx": "docs/core_catalog/examples/more_systems_apu_uri_components.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_GNU_SOURCE"
+      ],
+      "libraries": [
+        "pthread",
+        "dl",
+        "m",
+        "crypt",
+        "expat"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/platform_extra",
+        "options": [
+          "-DLMX_HEADLESS=ON",
+          "-DLMX_PLATFORM_SDL_X11=OFF",
+          "-DLMX_PLATFORM_EXTRA_BUILD_TESTS=OFF"
+        ],
+        "targets": [
+          "lmx_apu_build"
+        ],
+        "include_dirs": [
+          "apr-install/include/apr-1",
+          "apu-install/include/apr-1"
+        ],
+        "archives": [
+          "apu-install/lib/libaprutil-1.a",
+          "apr-install/lib/libapr-1.a"
+        ]
+      }
+    },
+    "stdout": "public URL = https://example.test:8443/a\n"
+  },
+  {
+    "id": "more_systems_sdl_rect_intersection",
+    "component": "platform_extra:sdl3",
+    "method": "capi_82ef3dccbbe72076",
+    "methods": [
+      "capi_e5c29ab4ea1ee0b0"
+    ],
+    "title": {
+      "ru": "Найти область пересечения прямоугольников",
+      "en": "Find the intersection of two rectangles"
+    },
+    "ru": [
+      "Два прямоугольника описывают области изображения. Найдём их общую часть средствами SDL без создания окна или инициализации видеосистемы.",
+      "Пересечение начинается в (6, 3) и имеет размер 4 × 5. После переноса второго прямоугольника вправо общей области нет."
+    ],
+    "en": [
+      "Two rectangles describe image regions. Find their overlap with SDL without creating a window or initializing video.",
+      "Their intersection starts at (6, 3) and measures 4 × 5. Moving the second rectangle to the right removes the overlap."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_sdl_rect_intersection.c",
+    "lmx": "docs/core_catalog/examples/more_systems_sdl_rect_intersection.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "pthread",
+        "dl",
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=sound"
+        ],
+        "targets": [
+          "SDL3-static"
+        ],
+        "include_dirs": [
+          "bundles/generated",
+          "platform/c99-views/sdl3/include"
+        ],
+        "archives": [
+          "platform/sdl3/libSDL3.a"
+        ]
+      }
+    },
+    "stdout": "SDL rectangle intersection = (6,3), 4x5\n"
+  },
+  {
+    "id": "more_systems_ssh_known_host",
+    "component": "systems:libssh2",
+    "method": "capi_d2e2a72555aba9ee",
+    "methods": [
+      "capi_6c838e22d303555a",
+      "capi_3d2af56b34609659",
+      "capi_7dabfdfc1ca7606c",
+      "capi_16a9392296e547b5",
+      "capi_b648ae195fcbd073",
+      "capi_1b35217636878d6a"
+    ],
+    "title": {
+      "ru": "Проверить ключ узла по списку known_hosts",
+      "en": "Check a host key against known_hosts"
+    },
+    "ru": [
+      "Загрузим одну строку known_hosts с ключом Ed25519 для example.test. Проверка списка выполняется локально, без SSH-соединения.",
+      "Тот же узел и ключ дают совпадение, другое имя — отсутствие записи. Контейнер известных узлов освобождается перед сессией."
+    ],
+    "en": [
+      "Load one known_hosts line containing an Ed25519 key for example.test. The list is checked locally without an SSH connection.",
+      "The same host and key match, while a different host name has no entry. Release the known-host collection before the session."
+    ],
+    "c99": "docs/core_catalog/examples/more_systems_ssh_known_host.c",
+    "lmx": "docs/core_catalog/examples/more_systems_ssh_known_host.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/curl/include",
+        "third_party/lmx_c99_compact/vendor/libssh2/include"
+      ],
+      "defines": [
+        "CURL_STATICLIB",
+        "LIBSSH2_STATIC"
+      ],
+      "libraries": [
+        "m",
+        "pthread",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_systems",
+        "options": [
+          "-DLMX_WORKED_GROUP=transport"
+        ],
+        "targets": [
+          "libcurl_static"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "lmx-curl/lib/libcurl.a",
+          "lmx-libssh2/src/libssh2.a",
+          "lmx-mbedtls/library/libmbedtls.a",
+          "lmx-mbedtls/library/libmbedx509.a",
+          "lmx-mbedtls/library/libmbedcrypto.a",
+          "lmx-mbedtls/3rdparty/everest/libeverest.a",
+          "lmx-mbedtls/3rdparty/p256-m/libp256m.a",
+          "lmx-zlib/libz.a"
+        ]
+      }
+    },
+    "stdout": "known_hosts: example.test matches; other.test absent\n"
+  }
+]

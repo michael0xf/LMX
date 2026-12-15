@@ -1,0 +1,2 @@
+status :db\flash\flashdb\fdb_err_t db\flash\flashdb\fdb_kv_set_default(testStore)
+restored :int (status = 0)

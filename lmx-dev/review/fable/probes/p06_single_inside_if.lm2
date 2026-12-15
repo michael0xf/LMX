@@ -1,0 +1,11 @@
+# expect: 4
+# A single declaration inside a branch: the smallest program for the place where
+# the static check of kernel-3 stops (kernel/actual_attempt.lm2:109).
+Demo:
+    return: int
+    run:
+        r :int 0
+        if: r = 0
+            t :int 4
+            r := t
+        return: r

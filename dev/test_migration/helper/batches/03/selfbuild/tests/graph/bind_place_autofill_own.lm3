@@ -1,0 +1,26 @@
+# Autofill fills the callee's own place (book #binding-autofill): it reads 5, writes 9 into its own cell; the caller keeps 5.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    int: x
+    return: int
+    callee(
+        int: before x
+        x := 9
+        return: before * 10 + x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: r CalleeArea\callee()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

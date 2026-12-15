@@ -1,0 +1,88 @@
+C99Help_graphics_lodepng:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "graphics:lodepng"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/graphics_lodepng.lmx"
+    methodGuide :[]char "help/graphics_lodepng.md#method-capi_40c443e47b01356f"
+    Brief:
+        title :[]char "PNG color modes"
+        summary :[]char "LodePNG handles PNG compression, decompression and explicit input/output color modes."
+        operation :[]char "Eight-bit RGBA has 32 bits per pixel."
+        nativeSymbol :[]char "lodepng_get_bpp"
+        cDeclaration :[]char "unsigned lodepng_get_bpp ( const LodePNGColorMode * info )"
+        nativeResult :[]char "unsigned"
+        resultModel :[]char "uint"
+        adapterResult :[]char "uint"
+        version :[]char "7b2893e35891"
+        license :[]char "zlib"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Цветовые режимы PNG"
+            summary :[]char "Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима."
+            operation :[]char "RGBA с 8 битами на канал занимает 32 бита на пиксель."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use a correctly initialized mode and clean up owned palette storage after the fixture."
+    ---
+    Fixture:
+        entry :[]char "capi_40c443e47b01356f"
+        adapter :[]char "image\\lodepng_get_bpp"
+        call :[]char "image\\lodepng_get_bpp"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "info"
+            meaning :[]char "Initialized LodePNGColorMode with colortype=LCT_RGBA and bitdepth=8."
+    ---
+    Examples:
+        usage:
+            const: info :@image\lodepng\LodePNGColorMode
+            return: uint
+            run:
+                return: image\lodepng_get_bpp(info)
+    ---
+    Tests:
+        file :[]char "graphics_lodepng.help.lm2"
+        entry :[]char "C99Help_graphics_lodepng\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_graphics_lodepng\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Eight-bit RGBA has 32 bits per pixel."
+        behavior:
+            const: info :@image\lodepng\LodePNGColorMode
+            return: int
+            check:
+                const: input00_00 :@image\lodepng\LodePNGColorMode info
+                actual00 :uint C99Help_graphics_lodepng\Examples\usage\run(input00_00)
+                if: actual00 != (32)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp"
+            line :int 3050
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "lodepng_get_bpp delegates to color-type channel count times bit depth."
+            sha256 :[]char "32cdd7a395b5476a3fe4615305a99066dc4d37aaea6988643cca8b4eccc352cc"
+        upstream000:
+            url :[]char "https://codeload.github.com/lvandeve/lodepng/tar.gz/7b2893e35891c0c85bee5595caafaf3c2044b409"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/lvandeve/lodepng"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp"
+            line :int 3051
+            kind :[]char "c_compatible_source"
+            symbol :[]char "lodepng_get_bpp"
+            sha256 :[]char "32cdd7a395b5476a3fe4615305a99066dc4d37aaea6988643cca8b4eccc352cc"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3051"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3051"

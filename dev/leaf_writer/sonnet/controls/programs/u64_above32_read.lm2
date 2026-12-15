@@ -1,0 +1,10 @@
+# u64_above32_read: a path reads a value above 32 bits (u64).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    u64: x 5000000000U
+)
+int: a 41
+if: S\x = 5000000000U
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

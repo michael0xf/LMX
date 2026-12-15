@@ -1,0 +1,49 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    int: made 0
+Shelf:
+    int: item 3
+    Tail: item
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    add:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    end: add
+    keep_left:
+        Observed\calls := Observed\calls + 1
+        return: \left
+    end: keep_left
+    keep_right:
+        Observed\calls := Observed\calls + 1
+        return: \right
+    end: keep_right
+Chain: 1 Ops\add 2 Ops\add 3 Ops\add 4 Ops\add 5
+Factory:
+    return: lmx
+    tail:
+        Observed\made := Observed\made + 1
+        return: @Shelf\Tail
+    end: tail
+
+Case:
+    lexical:
+        int: item 9
+        Observed\seen := (2 Ops\add Shelf\Tail)
+    repeated:
+        Observed\seen := (Shelf\Tail Ops\add Shelf\Tail)
+    long_chain:
+        Observed\seen := (1 Ops\add Chain)
+    two_calls:
+        Observed\seen := (Factory\tail() Ops\add Factory\tail())
+    unused_right:
+        Observed\seen := (2 Ops\keep_left Factory\tail())
+    unused_left:
+        Observed\seen := (Factory\tail() Ops\keep_right 4)
+    skipped:
+        Observed\seen := 0 && (Shelf\Tail Ops\add Factory\tail())

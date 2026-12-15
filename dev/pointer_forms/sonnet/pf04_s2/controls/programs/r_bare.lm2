@@ -1,0 +1,2 @@
+fn: ctl_bare (@char: p) @
+    return: (cast: (@) p)

@@ -1,0 +1,6 @@
+LikeSample:
+    sample :double
+    type(sample): arg
+    return: type(sample)
+    identity:
+        return: arg

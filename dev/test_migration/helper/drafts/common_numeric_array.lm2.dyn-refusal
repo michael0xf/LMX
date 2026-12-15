@@ -1,0 +1,32 @@
+# A ready ULONG survives Array storage and readback, and its RHS runs once.
+# This ordinary program tests checked transport in walked execution; native L2 carries no checks.
+# The separate machine-local Array pin remains OPEN at the existing collector limit.
+@: CnArrayRhsArea (
+    @: seen int
+    return: ulong
+    cn_array_rhs(
+        seen[0U] := seen[0U] + 1
+        ulong: result 0U
+        return: ~ result
+    )
+)
+@: CnArrayStoreArea (
+    return: int
+    cn_array_store(
+        []: ulong items 2
+        []: int seen 1
+        seen[0U] := 0
+        size_t: at 1U
+        items[at] := CnArrayRhsArea\cn_array_rhs(@ seen[0U])
+        if: seen[0U] != 1
+            return: 11
+        ulong: expected 0U
+        expected := ~ expected
+        if: items[at] != expected
+            return: 12
+        return: 7
+    )
+)
+
+send: exit(exit_code: CnArrayStoreArea\cn_array_store(); stdout: ""; stderr: "")
+return

@@ -1,0 +1,2 @@
+# str_adjacent: two ordinary literals with no separator between them (plan, first task, row 10: without the required separator -- a refusal).
+x: "a""b"

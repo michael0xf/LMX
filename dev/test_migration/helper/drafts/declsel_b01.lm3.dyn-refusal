@@ -1,0 +1,27 @@
+# Witness: two declarations of one name with different formal counts; a call with two values selects the two-formal one.
+# Правило 29/45 (-52): повтор имени — затенение; видимая последняя пара (два формала) даёт тот же выбор, что прежний выбор по числу аргументов.
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        return: a
+    )
+)
+@: FArea (
+    int: a
+    int: b
+    return: int
+    f(
+        return: a * 10 + b
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := FArea\f(3; 4)
+    )
+)
+MainArea\main()

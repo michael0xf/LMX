@@ -1,0 +1,3 @@
+int:
+    observed := image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
+    matches := observed = expected

@@ -1,0 +1,3 @@
+if: settingsChanged
+    io\input\sdl\SetModState(modstate)
+    settingsChanged := 0

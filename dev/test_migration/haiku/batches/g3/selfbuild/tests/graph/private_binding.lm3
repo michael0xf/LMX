@@ -1,0 +1,30 @@
+    # The field marker must survive the ordinary GraphTool image. Its value is readable lexically and explicitly;
+    # no dynamic source takes it, and where a method sees it lexically no dynamic source replaces it (book #binding-decisions).
+@: Library_case (
+    int: x 10
+    return: int
+    read(
+        return: x
+    )
+)
+@: Observed (
+    int: private_result 0
+    int: library_source 0
+)
+@: code_private_case (
+    return: int
+    CodePrivate(
+        int: x 20
+        x := 21
+        return: x * 100 + Library_case\read()
+    )
+)
+@: main_case (
+    main(
+        Observed\private_result := code_private_case\CodePrivate()
+        Observed\library_source := Library_case\x
+    )
+)
+main_case\main()
+int: private_result Observed\private_result
+int: library_source Observed\library_source

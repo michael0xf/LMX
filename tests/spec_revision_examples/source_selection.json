@@ -1,0 +1,103 @@
+{
+  "schema": "lmx-spec-revision-source-selection-v1",
+  "scope": "All current LMX fences in the explicitly listed specification chapters, including contextual fragments and deliberate negative forms. Exact unchanged texts retain their IDs; changed bytes receive new identities. A copied source or fence is not an execution verdict.",
+  "documents": [
+    {
+      "doc": "docs/spec/GENERIC_EQUALITY.md",
+      "blocks": "all",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/GENERIC_EQUALITY.md"
+      ]
+    },
+    {
+      "doc": "docs/spec/GENERIC_OPERATIONS.md",
+      "blocks": "all",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md"
+      ]
+    },
+    {
+      "doc": "docs/spec/MONADIC_OPERATIONS.md",
+      "blocks": "all",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/MONADIC_OPERATIONS.md"
+      ]
+    },
+    {
+      "doc": "docs/spec/TENSOR_EXPRESSIONS.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/TENSOR_EXPRESSIONS.md#view-context"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/ARRAY_STORAGE.en.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/ARRAY_STORAGE.en.md"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/ARRAY_STORAGE.ru.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/ARRAY_STORAGE.ru.md"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/LMX_semantics.en.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/LMX_semantics.en.md"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/LMX_semantics.ru.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/LMX_semantics.ru.md"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/TYPE_DECLARATION_FORMS.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/TYPE_DECLARATION_FORMS.md"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/CORE.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/CORE.md"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/L2_L3_CODING_INSTRUCTION.md"
+      ],
+      "blocks": "all"
+    },
+    {
+      "doc": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md",
+      "fixture_kind": "fragment",
+      "authority": [
+        "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md"
+      ],
+      "blocks": "all"
+    }
+  ],
+  "revision": "2026-12-14"
+}

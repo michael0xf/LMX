@@ -1,0 +1,229 @@
+{
+  "status": "SOURCE_CONSISTENCY_PASS",
+  "date_utc": "2026-11-29T12:53:54.815232+00:00",
+  "scope": "Only P24 explicit Trace helper, source/JSON/Markdown/stats consistency and 084 helper equality; no runtime or binary publication execution",
+  "checks": [
+    {
+      "check": "observable input/result fixtures unchanged",
+      "pass": true
+    },
+    {
+      "check": "foreign control and core/lifecycle contracts unchanged",
+      "pass": true
+    },
+    {
+      "check": "both current source/JSON variants valid",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "procedural limited syntax/indentation check",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "procedural common helper has typed explicit arguments",
+      "pass": true
+    },
+    {
+      "check": "procedural all three callbacks pass explicit stages",
+      "pass": true
+    },
+    {
+      "check": "procedural journal reads and writes explicit Trace state",
+      "pass": true
+    },
+    {
+      "check": "procedural retired local stage transport absent",
+      "pass": true
+    },
+    {
+      "check": "procedural shared failure bank points to actual helper",
+      "pass": true
+    },
+    {
+      "check": "procedural resource fields preserved",
+      "pass": true
+    },
+    {
+      "check": "procedural shared helper equals 084",
+      "pass": true
+    },
+    {
+      "check": "procedural fenced Markdown equals canonical source",
+      "pass": true
+    },
+    {
+      "check": "functional limited syntax/indentation check",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "functional common helper has typed explicit arguments",
+      "pass": true
+    },
+    {
+      "check": "functional all three callbacks pass explicit stages",
+      "pass": true
+    },
+    {
+      "check": "functional journal reads and writes explicit Trace state",
+      "pass": true
+    },
+    {
+      "check": "functional retired local stage transport absent",
+      "pass": true
+    },
+    {
+      "check": "functional shared failure bank points to actual helper",
+      "pass": true
+    },
+    {
+      "check": "functional resource fields preserved",
+      "pass": true
+    },
+    {
+      "check": "P24 variants share byte-identical helper",
+      "pass": true
+    },
+    {
+      "check": "functional shared helper equals 084",
+      "pass": true
+    },
+    {
+      "check": "functional fenced Markdown equals canonical source",
+      "pass": true
+    },
+    {
+      "check": "procedural Use/finally restored from published contract",
+      "pass": true
+    },
+    {
+      "check": "functional bracket retained",
+      "pass": true
+    },
+    {
+      "check": "existing prepare/write_sources reproduces both complete files",
+      "pass": true
+    },
+    {
+      "check": "existing client renderer reproduces full P24 page",
+      "pass": true
+    },
+    {
+      "check": "current P24 per-style stats match full sources",
+      "pass": true
+    },
+    {
+      "check": "current compatibility stats LMX",
+      "pass": true
+    },
+    {
+      "check": "current compatibility stats Perl",
+      "pass": true
+    },
+    {
+      "check": "suite style totals match full entries",
+      "pass": true,
+      "detail": {
+        "procedural": 10932,
+        "functional": 5989,
+        "foreign": 3963
+      }
+    },
+    {
+      "check": "procedural CSV metric/hash row",
+      "pass": true
+    },
+    {
+      "check": "functional CSV metric/hash row",
+      "pass": true
+    },
+    {
+      "check": "frozen root publication model unchanged",
+      "pass": true
+    },
+    {
+      "check": "frozen publication metrics equal both final P24 styles",
+      "pass": true
+    },
+    {
+      "check": "existing validation receipts preserved",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "Perl control source byte-identical",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "check_count": 36,
+  "source_sha256": {
+    "examples.json": "3e550f1b1a975bb095c1775ccb4c6c1835bf6cb31f46cda8f27925074af3afce",
+    "source/lmx/P24.lm3": "33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f",
+    "source/lmx/procedural/P24.lm3": "aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e",
+    "P24_comparision.md": "5a02b50e0f8fcc4f9b1a4986fc2a39e9db53b91e6aa1d4df7dc8a1588eced4f9",
+    "statistics.json": "d87b65eb612282584d34b836c15e45e90da6ced3cea324a02fe416a6ea10bd3b",
+    "statistics.csv": "45f1f739905c52e243911a13cc174a304ab07c114a0ece5dea767c4a103bd452",
+    "README.md": "49d2a5d7a6273fa28c5405eced6d0364b0f7b2522291ce2da494b2b24d4efe66",
+    "LMX_Comparison_Perl.md": "b8e99e0d78c21c187d96970f39e38ea226061036f06fe92f81451fd98a68000b",
+    "validation/lmx_acceptance_cases.json": "dab276f38df44655e42839f00336b4569112d5ceceb436d221c4965ded9e93e6"
+  },
+  "publication_model_sha256": "32451c29031696e5c5239e1819be2be12db2fce30d93a22f979dd6e536acb62a",
+  "metrics": {
+    "procedural": {
+      "characters": 800,
+      "characters_with_whitespace": 1304,
+      "nonblank_lines": 53,
+      "utf8_bytes": 1304,
+      "sha256": "aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e"
+    },
+    "functional": {
+      "characters": 678,
+      "characters_with_whitespace": 1117,
+      "nonblank_lines": 45,
+      "utf8_bytes": 1117,
+      "sha256": "33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f"
+    }
+  },
+  "style_totals": {
+    "procedural": 10932,
+    "functional": 5989,
+    "foreign": 3963
+  },
+  "preserved_fixture_outputs": [
+    {
+      "args": [
+        0
+      ],
+      "expected": [
+        50,
+        123
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        0,
+        123
+      ]
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    }
+  ],
+  "lmx_execution": "NOT_RUN",
+  "perl_rerun": false,
+  "historical_receipts_rewritten": false,
+  "procedural_mirror_repaired": "Source file restored to the already published JSON/Markdown Use/finally variant before applying the common helper edit",
+  "pdf_xlsx": "Published centrally by the publication owner from the frozen root model"
+}

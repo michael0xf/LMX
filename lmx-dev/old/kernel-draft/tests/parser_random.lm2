@@ -1,0 +1,3102 @@
+include: "<stddef.h>"
+# parser_random (author, 8 Dec: a generator of sources, not hand-made cases). Each source is written from the rules of the
+# grammar together with its expected GraphDump text. Seed k is 88172645463325252 + 7919 * k for k from 0 to 15, and each
+# seed writes 64 sources from one xorshift64 stream, so every failure reproduces from its seed and index. A source the
+# parser reads differently, or refuses, is printed with its seed, its index, the source, the expected dump and the actual
+# dump. Each graph also goes round sys\toLmx: the printed text read again must give the same dump.
+# Word bytes: the set written out in grammar 1.2; every other byte, including @, $, _ and non-ASCII, is a word byte.
+# The sign and structure lists are those of grammar 1.2 (commit 8b6c65e0b).
+# A dot inside a word is a byte of the word (7.3): inside, at the end and doubled; only a leading dot is the sign. Strings keep their spelling as written.
+# A point directly before a digit starts a number wherever it stands (1.3, 2.4, NS-46): a line-start number is written by dotnumber;
+# in dotted notation a number after the level dots is glued to the last of them (..5) or follows them with a space (. 5).
+# One family per source: source i has the family 1 + i mod 13 (the families numbered in the comments below) and the base
+# constructs, which every source may hold. A construct of another family in a source is a generator fault, counted as kind 7.
+ParserRandomCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        size_t: failures 0U
+        size_t: seed_index 0U
+        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(10U, sizeof(size_t)))
+        size_t: zero_at 0U
+        while: zero_at < 10U
+            kinds[zero_at] := 0U
+            zero_at := zero_at + 1U
+        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(160U, sizeof(size_t)))
+        @size_t: code_hits (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
+        size_t: zero_hit 0U
+        while: zero_hit < 160U
+            family_hits[zero_hit] := 0U
+            zero_hit := zero_hit + 1U
+        size_t: zero_code 0U
+        while: zero_code < 128U
+            code_hits[zero_code] := 0U
+            zero_code := zero_code + 1U
+        while: seed_index < 16U
+            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits)
+            seed_index := seed_index + 1U
+        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused")
+        ParserRandomCheck\sequence\summary\line(kinds, 1U, "graph dump differs")
+        ParserRandomCheck\sequence\summary\line(kinds, 2U, "printer gives no text")
+        ParserRandomCheck\sequence\summary\line(kinds, 3U, "printed text refused")
+        ParserRandomCheck\sequence\summary\line(kinds, 4U, "printed text reads back differently")
+        ParserRandomCheck\sequence\summary\line(kinds, 5U, "comment lost by the printer")
+        ParserRandomCheck\sequence\summary\line(kinds, 6U, "a printed literal reads back with another TYPE")
+        ParserRandomCheck\sequence\summary\line(kinds, 7U, "a construct of another family is in the source")
+        ParserRandomCheck\sequence\summary\line(kinds, 8U, "a source the grammar refuses is accepted")
+        ParserRandomCheck\sequence\summary\line(kinds, 9U, "refused as expected (family 8; not a mismatch)")
+        ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
+        @char: total_text ParserRandomCheck\sequence\digits\make(failures)
+        Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
+        Platform\text\line(total_text)
+        Memory\address\free(total_text)
+        Memory\address\free(kinds)
+        Memory\address\free(family_hits)
+        Memory\address\free(code_hits)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 6
+        if: failures != 0U
+            return: 1
+        Platform\text\line("kernel parser random: PASS")
+        return: 0
+    sequence:
+        @KernelArena: arena
+        ulonglong: seed
+        @size_t: kinds
+        @size_t: family_hits
+        @size_t: code_hits
+        return: size_t
+        ulonglong: state 0ULL
+        @char: text 0
+        size_t: text_used 0U
+        size_t: text_room 0U
+        @char: dump 0
+        size_t: dump_used 0U
+        size_t: dump_room 0U
+        @size_t: st_mode 0
+        @size_t: st_closer 0
+        @size_t: st_left 0
+        @size_t: st_depth 0
+        @size_t: st_indent 0
+        @size_t: st_first 0
+        @size_t: st_root 0
+        size_t: st_top 0U
+        size_t: failures 0U
+        size_t: case_index 0U
+        @size_t: st_level 0
+        @size_t: st_prev 0
+        @size_t: st_skip 0
+        @size_t: st_nocomma 0
+        @size_t: st_short 0
+        @size_t: family_used 0
+        size_t: pending_skip 0U
+        size_t: popped 0U
+        size_t: current_family 0U
+        size_t: expect_refused 0U
+        size_t: escape_value 0U
+        size_t: char_at 0U
+        size_t: escape_guard 0U
+        size_t: sign_next 0U
+        size_t: num_end 0U
+        size_t: glue_ok 0U
+        size_t: after_group 0U
+        size_t: wrapped 0U
+        size_t: block_body 0U
+        size_t: block_body_at 0U
+        size_t: wrap_blocks 0U
+        size_t: wrap_fields 0U
+        size_t: wrap_body 0U
+        size_t: wrap_depth 0U
+        size_t: marker_first 0U
+        size_t: marker_first_at 0U
+        size_t: anon_first 0U
+        size_t: anon_first_at 0U
+        size_t: closed_by 0U
+        size_t: path_left 0U
+        size_t: path_at 0U
+        size_t: path_glue 0U
+        size_t: path_forced 0U
+        size_t: depth_next 0U
+        size_t: glue_depth 0U
+        size_t: prev_word 0U
+        size_t: dotted 0U
+        @char: rec 0
+        size_t: rec_used 0U
+        size_t: rec_room 0U
+        size_t: after_block 0U
+        size_t: dot_lead 0U
+        size_t: dot_glue 0U
+        size_t: sign_again 0U
+        size_t: sign_forced 0U
+        size_t: sign_last 0U
+        run:
+            state := seed
+            st_mode := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_closer := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_left := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_depth := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_indent := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_first := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_root := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_level := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_prev := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            # one slot for each family 0..13: the families are numbered 1..13 and the other-family gate reads every slot
+            family_used := (cast: (@size_t) Memory\count_size\allocate(14U, sizeof(size_t)))
+            pending_skip := 0U
+            case_index := 0U
+            failures := 0U
+            while: case_index < 64U
+                one_source()
+                check\run()
+                case_index := case_index + 1U
+            Memory\address\free(st_mode)
+            Memory\address\free(st_closer)
+            Memory\address\free(st_left)
+            Memory\address\free(st_depth)
+            Memory\address\free(st_indent)
+            Memory\address\free(st_first)
+            Memory\address\free(st_root)
+            Memory\address\free(st_level)
+            Memory\address\free(st_prev)
+            Memory\address\free(st_skip)
+            Memory\address\free(st_nocomma)
+            Memory\address\free(st_short)
+            Memory\address\free(family_used)
+            if: rec != 0
+                Memory\address\free(rec)
+            rec := 0
+            rec_room := 0
+            rec_used := 0
+            Memory\address\free(text)
+            Memory\address\free(dump)
+            return: failures
+        # one source and its expected dump, written with an explicit stack of open bodies (no recursion)
+        repeat_byte:
+            size_t: amount
+            size_t: code
+            run:
+                size_t: at 0U
+                while: at < amount
+                    text_byte\add((cast: (char) code))
+                    at := at + 1U
+        ---
+        ending:
+            run:
+                size_t: kind_e pick\value(3U)
+                if: kind_e = 0U
+                    text_str\add("\n")
+                if: kind_e = 1U
+                    repeat_byte\run(1U, 13U)
+                if: kind_e = 2U
+                    repeat_byte\run(1U, 13U)
+                    text_str\add("\n")
+        ---
+        fence:
+            size_t: which_family
+            run:
+                # 2.6.1: a fence has 3 to 80 dashes; family 10 writes both ends of that range
+                size_t: dashes 3U
+                if: which_family = 10U && pick\value(2U) = 0U
+                    dashes := 80U
+                repeat_byte\run(dashes, 45U)
+        ---
+        source_form:
+            size_t: which
+            run:
+                family_mark\add(9U)
+                # 7.1: LF, CR and CRLF line endings are retained as written, and one source may mix them
+                if: which = 0U
+                    dump_str\add("structure fields=3\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"a\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"n\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"b\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"c\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"d\"\n")
+                    text_str\add("a")
+                    ending\run()
+                    text_str\add("n:")
+                    ending\run()
+                    text_str\add("    b")
+                    ending\run()
+                    text_str\add("    c")
+                    ending\run()
+                    text_str\add("d")
+                    ending\run()
+                # 2.4: tabs and spaces are indentation; each deeper indentation opens one level whatever its width
+                if: which = 1U
+                    dump_str\add("structure fields=2\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"p\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("frame head=\"n\" body=structure fields=2\n")
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"r\"\n")
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"s\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"t\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"u\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"v\"\n")
+                    text_str\add("p:\n\tn:\n\t\tr\n\t\ts\nt:\n   u\n   v\n")
+                # 2.7: a pure column-zero line of N asterisks (3 to 80) opens a raw file comment and an equally long pure line closes it;
+                # inside, brackets, indentation, a blank line, a shorter run and a word of more than N asterisks are text
+                if: which = 2U
+                    size_t: stars_n 3U + pick\value(78U)
+                    dump_str\add("structure fields=2\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"x\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"y\"\n")
+                    text_str\add("x\n")
+                    repeat_byte\run(stars_n, 42U)
+                    if: pick\value(2U) = 0U
+                        text_str\add(" ")
+                    text_str\add("\n")
+                    text_str\add("( [ ) ]\n")
+                    text_str\add("    f: {x\n")
+                    text_str\add("w")
+                    repeat_byte\run(stars_n + 1U + pick\value(3U), 42U)
+                    text_str\add("w\n")
+                    text_str\add("\n")
+                    repeat_byte\run(stars_n - 1U, 42U)
+                    text_str\add("\n")
+                    text_str\add("--- inside\n")
+                    # 2.7: a raw file comment admits any character, the character with code 0 included; the comment is not in the dump
+                    if: pick\value(2U) = 0U
+                        text_byte\add((cast: (char) 0))
+                        text_str\add("\n")
+                    repeat_byte\run(stars_n, 42U)
+                    text_str\add("\t\n")
+                    text_str\add("y\n")
+                # 2.8: a Mix document is a field of its own, inline, trailing, leading, on a separate line or indented (2.8.1); a
+                # mark is a document of its own, {end: blue} and {end} included (2.6.2, 2.8.2); the closing brace ends a line comment
+                if: which = 3U
+                    size_t: mix_pick pick\value(8U)
+                    if: mix_pick = 0U
+                        dump_str\add("structure fields=2\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"x\" body=structure fields=3\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"a\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=0\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"b\"\n")
+                        dump_indent\add(1U)
+                        dump_str\add("atom \"z\"\n")
+                        text_str\add("x: a {# )} b\nz\n")
+                    if: mix_pick = 1U
+                        dump_str\add("structure fields=2\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"x\" body=structure fields=3\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"a\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("frame head=\"end\" body=structure fields=1\n")
+                        dump_indent\add(4U)
+                        dump_str\add("atom \"blue\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"b\"\n")
+                        dump_indent\add(1U)
+                        dump_str\add("atom \"z\"\n")
+                        text_str\add("x: a {end: blue} b\nz\n")
+                    if: mix_pick = 2U
+                        dump_str\add("structure fields=2\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"x\" body=structure fields=3\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"a\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("frame head=\"color\" body=structure fields=1\n")
+                        dump_indent\add(4U)
+                        dump_str\add("atom \"red\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"b\"\n")
+                        dump_indent\add(1U)
+                        dump_str\add("atom \"z\"\n")
+                        text_str\add("x: a {color: red} b\nz\n")
+                    if: mix_pick = 3U
+                        dump_str\add("structure fields=2\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"x\" body=structure fields=3\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"a\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"b\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("frame head=\"end\" body=structure fields=1\n")
+                        dump_indent\add(4U)
+                        dump_str\add("atom \"blue\"\n")
+                        dump_indent\add(1U)
+                        dump_str\add("atom \"z\"\n")
+                        text_str\add("x: a b {end: blue}\nz\n")
+                    # 2.8.1.12: in relaxed notation the leading mark's width is part of the item's column: the item at column 16 is deeper
+                    # than the root, so the mark and the item are one anonymous Structure (Opus: the parser is right; reference mix_leading)
+                    if: mix_pick = 4U
+                        dump_str\add("structure fields=1\n")
+                        dump_indent\add(1U)
+                        dump_str\add("structure fields=2\n")
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("frame head=\"color\" body=structure fields=1\n")
+                        dump_indent\add(4U)
+                        dump_str\add("atom \"red\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("frame head=\"item\" body=structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("atom \"value\"\n")
+                        text_str\add("{color: red}    item: value\n")
+                    if: mix_pick = 5U
+                        dump_str\add("structure fields=2\n")
+                        dump_indent\add(1U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"end\"\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"item\" body=structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"value\"\n")
+                        text_str\add("{end}\nitem: value\n")
+                    if: mix_pick = 6U
+                        dump_str\add("structure fields=2\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"item\" body=structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"value\"\n")
+                        dump_indent\add(1U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("frame head=\"end\" body=structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("atom \"blue\"\n")
+                        text_str\add("item: value\n{end: blue}\n")
+                    if: mix_pick = 7U
+                        dump_str\add("structure fields=1\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"x\" body=structure fields=2\n")
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("frame head=\"end\" body=structure fields=1\n")
+                        dump_indent\add(4U)
+                        dump_str\add("atom \"blue\"\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"y\"\n")
+                        text_str\add("x:\n    {end: blue}\n    y\n")
+                # 2.6.4: a blank physical line, empty or of spaces and tabs, closes every block to the root; a later line with the
+                # old indentation is read relative to the new root: the blank line is a fence at level 0 (2.6.4), so an indented line
+                # after it opens an anonymous Structure at the root (2.6.1); the next line at column zero is a root field
+                if: which = 4U
+                    size_t: variant pick\value(2U)
+                    size_t: blank_kind pick\value(4U)
+                    if: variant = 0U
+                        dump_str\add("structure fields=3\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"n0\" body=structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("frame head=\"n1\" body=structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("atom \"leaf\"\n")
+                        text_str\add("n0:\n    n1:\n        leaf\n")
+                    if: variant = 1U
+                        dump_str\add("structure fields=3\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"n0\" body=structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"leaf\"\n")
+                        text_str\add("n0:\n    leaf\n")
+                    if: blank_kind = 1U
+                        text_str\add("  ")
+                    if: blank_kind = 2U
+                        text_str\add("\t")
+                    if: blank_kind = 3U
+                        text_str\add("  \t")
+                    text_str\add("\n")
+                    if: variant = 0U
+                        text_str\add("        leaf2\n")
+                    if: variant = 1U
+                        text_str\add("    leaf2\n")
+                    text_str\add("next\n")
+                    dump_indent\add(1U)
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"leaf2\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"next\"\n")
+                # quoted heads (grammar 1.2, quoted_head: a character constant, an ordinary string or a raw quoted string):
+                # each head is its spelling with its quotes, as written, and its body is one atom
+                if: which = 5U
+                    dump_str\add("structure fields=4\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"'s'\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"v\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"\"t\"\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"w\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"\"\"\"u\"\"\"\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"x\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"'a\\'b'\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"y\"\n")
+                    text_str\add("'s': v")
+                    ending\run()
+                    text_str\add("\"t\": w")
+                    ending\run()
+                    text_str\add("\"\"\"u\"\"\": x")
+                    ending\run()
+                    text_str\add("'a\\'b': y")
+                    ending\run()
+        ---
+        boundary:
+            size_t: which
+            run:
+                family_mark\add(10U)
+                # 2.4: each deeper indentation opens one level; fifty levels are fifty colon frames, each the only field of its parent
+                if: which = 0U
+                    size_t: level 0U
+                    dump_str\add("structure fields=1\n")
+                    while: level < 50U
+                        repeat_byte\run(2U * level, 32U)
+                        text_str\add("c")
+                        text_num\add(level)
+                        text_str\add(":\n")
+                        dump_indent\add(level + 1U)
+                        dump_str\add("frame head=\"c")
+                        dump_num\add(level)
+                        dump_str\add("\" body=structure fields=1\n")
+                        level := level + 1U
+                    repeat_byte\run(100U, 32U)
+                    text_str\add("leaf\n")
+                    dump_indent\add(51U)
+                    dump_str\add("atom \"leaf\"\n")
+                # 1.2: a bare name is a run of bytes; this one is 4000 bytes long
+                if: which = 1U
+                    size_t: word_at text_used
+                    repeat_byte\run(4000U, 97U)
+                    text_str\add("\n")
+                    text_str\add("last\n")
+                    dump_str\add("structure fields=2\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(word_at, 4000U)
+                    dump_str\add("\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"last\"\n")
+                # 2.3: fields in one body are separated by spaces; this body has 500 of them
+                if: which = 2U
+                    size_t: fieldn 0U
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"f\" body=structure fields=500\n")
+                    text_str\add("f:")
+                    while: fieldn < 500U
+                        text_str\add(" v")
+                        text_num\add(fieldn)
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"v")
+                        dump_num\add(fieldn)
+                        dump_str\add("\"\n")
+                        fieldn := fieldn + 1U
+                    text_str\add("\n")
+                # 1.4.2: exactly N quotes close the text, and an interior run of M > N quotes loses one: N is 80, M is 81
+                if: which = 3U
+                    dump_str\add("structure fields=2\n")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("hello")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"\"hello\"\"\n")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("a")
+                    repeat_byte\run(81U, 34U)
+                    text_str\add("b")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"\"a")
+                    size_t: quote_k 0U
+                    while: quote_k < 80U
+                        dump_str\add("\\\"")
+                        quote_k := quote_k + 1U
+                    dump_str\add("b\"\"\n")
+        ---
+        space_sep:
+            run:
+                # 2.3: a separator with no comma: a space, two spaces or a tab
+                size_t: which_space pick\value(3U)
+                if: which_space = 0U
+                    text_str\add(" ")
+                if: which_space = 1U
+                    text_str\add("  ")
+                if: which_space = 2U
+                    text_str\add("\t")
+        ---
+        vertical_lines:
+            size_t: which
+            run:
+                family_mark\add(11U)
+                # 2.3: a line break adds no boundary, so the lines of a vertical body are one sequence of fields, and the grouping of
+                # expressions, not the parser, separates what a line starts from what the line before ends; a Frame is one field
+                # whatever its head; a := is an operator, a sign of its own
+                if: which = 0U
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"values\" body=structure fields=4\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"1\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"-\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"2\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"3\"\n")
+                    text_str\add("values:\n    1\n    -2\n    3\n")
+                if: which = 1U
+                    dump_str\add("structure fields=7\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"x\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \":=\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"1\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"\\\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"radix\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \":=\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"base\"\n")
+                    text_str\add("x := 1\n\\radix := base\n")
+                if: which = 2U
+                    dump_str\add("structure fields=5\n")
+                    dump_indent\add(1U)
+                    dump_str\add("Square structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"1\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"2\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("Square structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"1\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"2\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"-\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"3\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"z\"\n")
+                    text_str\add("[1 2]\n[1 2] - 3\nz\n")
+                if: which = 3U
+                    dump_str\add("structure fields=3\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"f\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"-\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"2\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"+\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"3\"\n")
+                    text_str\add("f: - 2\n+ 3\n")
+                # 2.4.6: a dot after indentation before an item is the ordinary atom .; Point's body holds the atom and the Frame int
+                if: which = 4U
+                    text_str\add("Point:\n    . int: x 4\n")
+                    dump_str\add("structure fields=1\n  frame head=\"Point\" body=structure fields=2\n    atom \".\"\n    frame head=\"int\" body=structure fields=2\n      atom \"x\"\n      atom \"4\"\n")
+        ---
+        segment_forms:
+            size_t: which
+            run:
+                family_mark\add(12U)
+                # 2.3.7: a segment may span several nonblank lines at its level and ends at a semicolon or at its body's end;
+                # 2.3.9: in a vertical body a semicolon divides the contents into segments, each an anonymous Structure;
+                # 2.3.11: a comma segment with a sign at its own level is an anonymous Structure, so the boundary after a computed value is clear;
+                # 2.3.12: := opens no short form, and each comma segment that holds := is a named actual; 2.3.13: a semicolon is not an actual separator;
+                # 2.3.15: one trailing separator is allowed and adds no field
+                size_t: pos pick\value(2U)
+                if: which = 0U
+                    if: pos = 0U
+                        text_str\add("subtract(right + 1, left)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    structure fields=3\n      atom \"right\"\n      atom \"+\"\n      atom \"1\"\n    atom \"left\"\n")
+                    if: pos = 1U
+                        text_str\add("subtract(left, right + 1)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    atom \"left\"\n    structure fields=3\n      atom \"right\"\n      atom \"+\"\n      atom \"1\"\n")
+                if: which = 1U
+                    if: pos = 0U
+                        text_str\add("f(a := 1, b := 2)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=3\n      atom \"a\"\n      atom \":=\"\n      atom \"1\"\n    structure fields=3\n      atom \"b\"\n      atom \":=\"\n      atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("f(a := 1, b)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=3\n      atom \"a\"\n      atom \":=\"\n      atom \"1\"\n    atom \"b\"\n")
+                if: which = 2U
+                    if: pos = 0U
+                        text_str\add("f(1; 2)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"1\"\n    structure fields=1\n      atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("f(a, b; c)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      atom \"c\"\n")
+                if: which = 3U
+                    if: pos = 0U
+                        text_str\add("(a, b,)\n")
+                        dump_str\add("structure fields=1\n  structure fields=2\n    atom \"a\"\n    atom \"b\"\n")
+                    if: pos = 1U
+                        text_str\add("(1; 2;)\n")
+                        dump_str\add("structure fields=1\n  structure fields=2\n    structure fields=1\n      atom \"1\"\n    structure fields=1\n      atom \"2\"\n")
+                if: which = 4U
+                    if: pos = 0U
+                        text_str\add("f:\n    a b; c\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      atom \"c\"\n")
+                    if: pos = 1U
+                        text_str\add("f:\n    1; 2\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"1\"\n    structure fields=1\n      atom \"2\"\n")
+                if: which = 5U
+                    if: pos = 0U
+                        text_str\add("(a bc\n    d; efgh sdf; ddg g)\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    structure fields=3\n      atom \"a\"\n      atom \"bc\"\n      atom \"d\"\n    structure fields=2\n      atom \"efgh\"\n      atom \"sdf\"\n    structure fields=2\n      atom \"ddg\"\n      atom \"g\"\n")
+                    if: pos = 1U
+                        text_str\add("(a b\n    c)\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n")
+                # 2.3.12: with no comma nothing is grouped: f(a := 1 b := 2) is six fields, and f(a := 1 b) is four (the operator takes its neighbours)
+                if: which = 12U
+                    if: pos = 0U
+                        text_str\add("f(a := 1 b := 2)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=6\n    atom \"a\"\n    atom \":=\"\n    atom \"1\"\n    atom \"b\"\n    atom \":=\"\n    atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("f(a := 1 b)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=4\n    atom \"a\"\n    atom \":=\"\n    atom \"1\"\n    atom \"b\"\n")
+                # 2.3.15 and 2.3.9: a trailing separator at the root adds no field, and a line break after a comma bounds the line with no position;
+                # a semicolon at the root divides its line into segments, each an anonymous Structure
+                if: which = 13U
+                    size_t: root_form pick\value(3U)
+                    if: root_form = 0U
+                        text_str\add("a, b,\n")
+                        dump_str\add("structure fields=2\n  atom \"a\"\n  atom \"b\"\n")
+                    if: root_form = 1U
+                        text_str\add("a,\nb\n")
+                        dump_str\add("structure fields=2\n  atom \"a\"\n  atom \"b\"\n")
+                    if: root_form = 2U
+                        text_str\add("a; b;\n")
+                        dump_str\add("structure fields=2\n  structure fields=1\n    atom \"a\"\n  structure fields=1\n    atom \"b\"\n")
+                # 2.5.6: vertical lines inside parentheses: a line one level deeper opens a nested Structure, and the lines are fields
+                if: which = 6U
+                    if: pos = 0U
+                        text_str\add("D: (\n    a\n    b\n        c\n    d\n)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=4\n      atom \"a\"\n      atom \"b\"\n      structure fields=1\n        atom \"c\"\n      atom \"d\"\n")
+                    if: pos = 1U
+                        text_str\add("D: (\n    a\n        b\n    c\n)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      atom \"a\"\n      structure fields=1\n        atom \"b\"\n      atom \"c\"\n")
+                # 1.1.2: each field position is a separate occurrence, even when its name or value is repeated
+                if: which = 7U
+                    if: pos = 0U
+                        text_str\add("values:\n    1\n    1\n")
+                        dump_str\add("structure fields=1\n  frame head=\"values\" body=structure fields=2\n    atom \"1\"\n    atom \"1\"\n")
+                    if: pos = 1U
+                        text_str\add("(a a a)\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"a\"\n    atom \"a\"\n    atom \"a\"\n")
+                # 1.2.12: no name is reserved: node is parsed in the same way as field
+                if: which = 8U
+                    if: pos = 0U
+                        text_str\add("node: 5\nfield: 5\n")
+                        dump_str\add("structure fields=2\n  frame head=\"node\" body=structure fields=1\n    atom \"5\"\n  frame head=\"field\" body=structure fields=1\n    atom \"5\"\n")
+                    if: pos = 1U
+                        text_str\add("node\nfield\n")
+                        dump_str\add("structure fields=2\n  atom \"node\"\n  atom \"field\"\n")
+                # 1.3.6: numeric-looking text enclosed in backticks is an exact name; the exact name keeps its backticks in the dump (exact\run)
+                if: which = 9U
+                    if: pos = 0U
+                        text_str\add("`12`\n")
+                        dump_str\add("structure fields=1\n  atom \"`12`\"\n")
+                    if: pos = 1U
+                        text_str\add("`3.5`\n")
+                        dump_str\add("structure fields=1\n  atom \"`3.5`\"\n")
+                # 1.4.1.7: a backslash immediately followed by a physical line ending splices that ending out of the value; spaces on the next line are contents
+                if: which = 10U
+                    if: pos = 0U
+                        text_str\add("\"ab\\\ncd\"\n")
+                        dump_str\add("structure fields=1\n  atom \"\"abcd\"\"\n")
+                    if: pos = 1U
+                        text_str\add("\"a\\\n    b\"\n")
+                        dump_str\add("structure fields=1\n  atom \"\"a    b\"\"\n")
+                # 1.4.1.12: quoted strings separated by spaces after :=, the example str := "a" "b" "c" (ASCII in place of the Cyrillic example)
+                if: which = 11U
+                    if: pos = 0U
+                        text_str\add("str := \"a\" \"b\" \"c\"\n")
+                        dump_str\add("structure fields=5\n  atom \"str\"\n  atom \":=\"\n  atom \"\"a\"\"\n  atom \"\"b\"\"\n  atom \"\"c\"\"\n")
+                    if: pos = 1U
+                        text_str\add("str := \"a\" \"b\"\n")
+                        dump_str\add("structure fields=4\n  atom \"str\"\n  atom \":=\"\n  atom \"\"a\"\"\n  atom \"\"b\"\"\n")
+        ---
+        trailer_forms:
+            size_t: which
+            run:
+                family_mark\add(13U)
+                # 2.6.2: the parser retains written end and return forms as ordinary Frames at the level of their line (end: head included)
+                # 2.6.3: return and until remain at their written level; 2.6.4: a blank line or an unindented --- line closes to the root
+                size_t: pos pick\value(2U)
+                if: which = 0U
+                    if: pos = 0U
+                        text_str\add("D:\n    Point:\n        Inner:\n            int: x 4\n    end: Point\n    int: y 2\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=3\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"Inner\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n    frame head=\"end\" body=structure fields=1\n      atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("D:\n    Point:\n        Inner:\n            int: x 4\n    int: y 2\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=2\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"Inner\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n")
+                if: which = 1U
+                    if: pos = 0U
+                        text_str\add("SquareData:\n    int: x\n    return: int\n    square:\n        return: x * x\n")
+                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=3\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        atom \"x\"\n        atom \"*\"\n        atom \"x\"\n")
+                    if: pos = 1U
+                        text_str\add("SquareData:\n    int: x\n    square:\n        return: x * x\n")
+                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=2\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        atom \"x\"\n        atom \"*\"\n        atom \"x\"\n")
+                if: which = 2U
+                    if: pos = 0U
+                        text_str\add("loop:\n    step: 1\nuntil: done\n")
+                        dump_str\add("structure fields=2\n  frame head=\"loop\" body=structure fields=1\n    frame head=\"step\" body=structure fields=1\n      atom \"1\"\n  frame head=\"until\" body=structure fields=1\n    atom \"done\"\n")
+                    if: pos = 1U
+                        text_str\add("loop:\n    step: 1\n    until: done\n")
+                        dump_str\add("structure fields=1\n  frame head=\"loop\" body=structure fields=2\n    frame head=\"step\" body=structure fields=1\n      atom \"1\"\n    frame head=\"until\" body=structure fields=1\n      atom \"done\"\n")
+                if: which = 3U
+                    if: pos = 0U
+                        text_str\add("end: x\n")
+                        dump_str\add("structure fields=1\n  frame head=\"end\" body=structure fields=1\n    atom \"x\"\n")
+                    if: pos = 1U
+                        text_str\add("end\nreturn\n")
+                        dump_str\add("structure fields=2\n  atom \"end\"\n  atom \"return\"\n")
+                # 2.6.4.2 and 2.6.4.5: a blank line is equivalent to a --- fence at level 0, and the unindented fence has the same boundary
+                if: which = 4U
+                    if: pos = 0U
+                        text_str\add("Root:\n    Child:\n        Leaf:\n            int: value 1\n\nNext:\n    int: value 2\n")
+                    if: pos = 1U
+                        text_str\add("Root:\n    Child:\n        Leaf:\n            int: value 1\n---\nNext:\n    int: value 2\n")
+                    dump_str\add("structure fields=2\n  frame head=\"Root\" body=structure fields=1\n    frame head=\"Child\" body=structure fields=1\n      frame head=\"Leaf\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"value\"\n          atom \"1\"\n  frame head=\"Next\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"2\"\n")
+                # 2.6.4.7: leading and repeated blank lines add no field and leave the level at 0
+                if: which = 5U
+                    if: pos = 0U
+                        text_str\add("\n\nvalues: 1\n")
+                        dump_str\add("structure fields=1\n  frame head=\"values\" body=structure fields=1\n    atom \"1\"\n")
+                    if: pos = 1U
+                        text_str\add("a\n\n\nb\n")
+                        dump_str\add("structure fields=2\n  atom \"a\"\n  atom \"b\"\n")
+                # 2.5.8 and 2.5.9: a bounded group is a Structure; a group before a colon is the complete head, printed by head_text (graph_dump.lm2)
+                if: which = 6U
+                    if: pos = 0U
+                        text_str\add("(): value\n")
+                        dump_str\add("structure fields=1\n  frame head=\"()\" body=structure fields=1\n    atom \"value\"\n")
+                    if: pos = 1U
+                        text_str\add("(Model): p\n")
+                        dump_str\add("structure fields=1\n  frame head=\"(Model)\" body=structure fields=1\n    atom \"p\"\n")
+                # 2.5.8 and 2.6.2.3: a square head is printed as [], and a named head as its name
+                if: which = 7U
+                    if: pos = 0U
+                        text_str\add("[]: matrix\n")
+                        dump_str\add("structure fields=1\n  frame head=\"[]\" body=structure fields=1\n    atom \"matrix\"\n")
+                    if: pos = 1U
+                        text_str\add("dataset: harvest\n")
+                        dump_str\add("structure fields=1\n  frame head=\"dataset\" body=structure fields=1\n    atom \"harvest\"\n")
+                # 2.5.8: an empty group is a bounded Structure with no fields, and it occupies one field of its body
+                if: which = 8U
+                    if: pos = 0U
+                        text_str\add("()\n")
+                        dump_str\add("structure fields=1\n  structure fields=0\n")
+                    if: pos = 1U
+                        text_str\add("x: ()\n")
+                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=0\n")
+                # 2.6.2.7: Name :: description is an ordinary expression with its operands and the :: token; :: is a composite operator token (3.2)
+                if: which = 9U
+                    if: pos = 0U
+                        text_str\add("Name :: description\n")
+                        dump_str\add("structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"description\"\n")
+                    if: pos = 1U
+                        text_str\add("Name::description\n")
+                        dump_str\add("structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"description\"\n")
+                # 7.2.1.3, 7.2.1.4, 7.2.1.5: int: value 5 is a terminal primitive field, printed as the Frame of its type; int: value other is a Frame with two fields
+                if: which = 10U
+                    if: pos = 0U
+                        text_str\add("Plain:\n    int: value 5\nStructured:\n    int: value other\n")
+                        dump_str\add("structure fields=2\n  frame head=\"Plain\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"5\"\n  frame head=\"Structured\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"other\"\n")
+                    if: pos = 1U
+                        text_str\add("int: value 5\nint: value other\n")
+                        dump_str\add("structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"other\"\n")
+                # 2.8.1.2: levels inside braces are measured from column zero (P0, ef55f6b74): a and b at column 8 are one level, so they
+                # are one anonymous Structure in the Mix; the closer at column 4 returns to the opener's level (2.5)
+                # 2.6.4.14 and 2.8.1.18: a blank line inside Mix closes the blocks to the local Mix root and keeps the wrapper; the closer is still needed
+                if: which = 11U
+                    if: pos = 0U
+                        text_str\add("x:\n    y: {\n        a\n        b\n    }\n")
+                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"y\" body=structure fields=1\n      MIX structure fields=1\n        structure fields=2\n          atom \"a\"\n          atom \"b\"\n")
+                    if: pos = 1U
+                        text_str\add("x: {\na:\n    b\n\nc}\n")
+                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      frame head=\"a\" body=structure fields=1\n        atom \"b\"\n      atom \"c\"\n")
+                # 2.8.1.2: levels inside braces are measured from column zero (P0): a line four spaces in is one level, so its fields are
+                # one anonymous Structure in the Mix; a field on the opening line is at level zero beside the Structure
+                if: which = 12U
+                    if: pos = 0U
+                        text_str\add("{\n    a\n    b\n}\n")
+                        dump_str\add("structure fields=1\n  MIX structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n")
+                    if: pos = 1U
+                        text_str\add("{a\n    b}\n")
+                        dump_str\add("structure fields=1\n  MIX structure fields=2\n    atom \"a\"\n    structure fields=1\n      atom \"b\"\n")
+        ---
+        sign_atom:
+            run:
+                # 1.2: a sign is an atom of its own; the signs here are those of the grammar except : . \ , ; ( ) [ ] { } # and the quotes
+                size_t: sign pick\value(14U)
+                if: current_family = 5U && pick\value(2U) = 0U
+                    sign := 0U
+                if: sign_forced = 1U
+                    sign := 0U
+                sign_last := sign
+                if: sign = 0U
+                    text_str\add("=")
+                if: sign = 1U
+                    text_str\add("?")
+                if: sign = 2U
+                    text_str\add("+")
+                if: sign = 3U
+                    text_str\add("-")
+                if: sign = 4U
+                    text_str\add("*")
+                if: sign = 5U
+                    text_str\add("/")
+                if: sign = 6U
+                    text_str\add("%")
+                if: sign = 7U
+                    text_str\add("!")
+                if: sign = 8U
+                    text_str\add("<")
+                if: sign = 9U
+                    text_str\add(">")
+                if: sign = 10U
+                    text_str\add("&")
+                if: sign = 11U
+                    text_str\add("|")
+                if: sign = 12U
+                    text_str\add("^")
+                if: sign = 13U
+                    text_str\add("~")
+        ---
+        one_source:
+            text_used := 0U
+            dump_used := 0U
+            st_top := 0U
+            current_family := 1U + case_index % 13U
+            expect_refused := 0U
+            after_group := 0U
+            wrapped := 0U
+            block_body := 0U
+            wrap_blocks := 0U
+            marker_first := 0U
+            anon_first := 0U
+            path_left := 0U
+            path_forced := 0U
+            closed_by := 0U
+            depth_next := 0U
+            prev_word := 0U
+            size_t: fam_clear 0U
+            while: fam_clear < 14U
+                family_used[fam_clear] := 0U
+                fam_clear := fam_clear + 1U
+            popped := 0U
+            # 2.4: in dotted notation the leading dots give the level and the spaces between them do not;
+            # in indented notation each deeper indentation opens one level, whatever its width
+            dotted := 0U
+            if: current_family = 1U
+                dotted := pick\value(2U)
+            rec_used := 0U
+            after_block := 0U
+            # families 9 and 10 are written from their rules as source forms and boundaries (chapters 1, 2 and 7)
+            if: current_family = 11U
+                vertical_lines\run(pick\value(5U))
+                return: text_used
+            if: current_family = 12U
+                segment_forms\run(pick\value(14U))
+                return: text_used
+            if: current_family = 13U
+                trailer_forms\run(pick\value(13U))
+                return: text_used
+            if: current_family = 9U
+                source_form\run(pick\value(6U))
+                return: text_used
+            if: current_family = 10U && pick\value(2U) = 0U
+                boundary\run(pick\value(4U))
+                return: text_used
+            size_t: roots 1U + pick\value(6U)
+            dump_str\add("structure fields=")
+            dump_num\add(roots)
+            dump_str\add("\n")
+            push\add(0U, 1U, roots, 1U, 0U, 1U, 0U)
+            while: st_top != 0U
+                size_t: top st_top - 1U
+                if: st_left[top] = 0U
+                    after_group := 0U
+                    sign_next := 0U
+                    sign_again := 0U
+                    if: st_closer[top] != 0U && st_first[top] = 1U && current_family = 6U && pick\value(3U) = 0U
+                        family_mark\add(6U)
+                        text_str\add(",")
+                    if: st_closer[top] = 1U
+                        text_str\add(")")
+                    if: st_closer[top] = 2U
+                        text_str\add("]")
+                    if: st_root[top] = 1U
+                        text_str\add("\n")
+                    if: current_family = 8U && st_root[top] = 1U
+                        family8_text\add(pick\value(23U))
+                    if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
+                        # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
+                        repeat_byte\run(81U, 45U)
+                        text_str\add("\n")
+                        expect_refused := 1U
+                    if: st_mode[top] = 1U
+                        popped := 1U
+                    closed_by := st_closer[top]
+                    prev_word := 0U
+                    st_top := top
+                    continue
+                # 2.3: a leading separator can skip the first position: the body starts with a comma, and the skipped position comes first
+                if: st_skip[top] = 1U && st_first[top] = 0U && st_mode[top] = 0U && st_left[top] >= 2U && st_nocomma[top] = 0U && pick\value(2U) = 0U
+                    family_mark\add(6U)
+                    text_str\add(",")
+                    dump_indent\add(st_depth[top])
+                    dump_str\add("PositionalSkip atom \"\"\n")
+                    st_skip[top] := 0U
+                    st_left[top] := st_left[top] - 1U
+                    continue
+                # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
+                if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U && st_nocomma[top] = 0U
+                    family_mark\add(6U)
+                    text_str\add(",,")
+                    dump_indent\add(st_depth[top])
+                    dump_str\add("PositionalSkip atom \"\"\n")
+                    st_skip[top] := 0U
+                    st_first[top] := 0U
+                    st_left[top] := st_left[top] - 1U
+                    continue
+                size_t: depth st_depth[top]
+                size_t: last 0U
+                if: st_left[top] = 1U
+                    last := 1U
+                size_t: kind pick\value(15U)
+                dot_lead := 0U
+                dot_glue := 0U
+                sign_forced := 0U
+                if: depth >= 6U || st_top >= 60U
+                    kind := pick\value(6U)
+                if: st_mode[top] = 0U && kind >= 11U
+                    kind := 0U
+                # 2.3 and 2.6: a short Frame inline is closed by a semicolon when a field follows it; as the last field of the tail
+                # of another short Frame it is refused here, so that the semicolon closes the form it follows
+                if: st_mode[top] = 0U && kind = 10U && last = 1U && st_closer[top] = 0U
+                    kind := 0U
+                # 2.4: a deeper line after a scalar opens an anonymous Structure field; its lines follow, unmarked
+                if: kind = 13U && st_prev[top] = 0U
+                    kind := 0U
+                # 1.4.3: a block text has no level of its own: it is read one level below the innermost open head. Where no head
+                # is open it is a root field; after a short frame of its body it is an anonymous Structure beside the frame's tail
+                # (wrap_blocks, announced by the frame). Its fences start at column zero.
+                if: kind = 14U && current_family != 3U
+                    kind := 0U
+                if: kind = 14U && st_short[top] = 1U
+                    kind := 0U
+                if: kind = 14U && st_short[top] = 0U && popped = 1U
+                    kind := 0U
+                if: kind = 14U && st_short[top] = 0U && st_root[top] = 0U
+                    kind := 0U
+                # the innermost open head takes the blocks that follow it: a short frame directly in its planned tail is not one
+                if: kind = 10U && wrap_blocks > 0U && top = wrap_body
+                    kind := 0U
+                # once the tail of the planned head is closed, the next field of its mode-1 body is a block, as many as announced
+                if: wrap_blocks > 0U && st_top <= wrap_body && st_mode[top] = 1U
+                    kind := 14U
+                    wrapped := 1U
+                # 1.4.3: the first field of the body of a vertical head in family 3 is its block text
+                if: block_body = 1U && top = block_body_at
+                    kind := 14U
+                    block_body := 0U
+                # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, so the first line of an anonymous
+                # Structure written after a scalar is never a marker there: the marker form of that field is written instead
+                if: kind = 12U && anon_first = 1U && top = anon_first_at
+                    kind := 0U
+                if: marker_first = 1U && top = marker_first_at
+                    kind := 12U
+                    marker_first := 0U
+                # 6.1: a path in an inline body: the backslash, a sign and an atom of its own, then the name after it
+                path_forced := 0U
+                if: path_left = 1U && top = path_at
+                    kind := 0U
+                    path_left := 0U
+                    path_forced := 1U
+                if: path_left = 2U && top = path_at
+                    kind := 15U
+                    path_left := 1U
+                    path_forced := 1U
+                # 5.6: a depth modifier is a field of its own; in family 7 it is written in an inline body, glued or spaced
+                depth_next := 0U
+                if: kind = 6U && current_family = 7U && st_mode[top] = 0U && pick\value(3U) = 0U
+                    depth_next := 1U
+                    glue_depth := pick\value(2U)
+                # one family per source: a construct of family f is written only in a source of family f, else its base form
+                if: kind = 5U && current_family != 5U
+                    kind := 0U
+                if: kind = 11U && current_family != 1U && current_family != 3U
+                    kind := 10U
+                if: kind = 11U && current_family = 3U && pick\value(3U) != 0U
+                    kind := 10U
+                if: kind = 13U && current_family != 1U
+                    kind := 0U
+                if: kind = 12U && current_family != 1U && current_family != 10U
+                    kind := 0U
+                # 2.3 and 6.1: in family 7 a plain field of an inline body may be a segment that starts with a sign after a comma;
+                # the segment is one anonymous Structure of the sign and its name, written with its own comma (kind 16)
+                if: kind = 0U && current_family = 7U && path_left = 0U && path_forced = 0U && st_mode[top] = 0U && st_first[top] = 1U && st_short[top] = 0U && st_nocomma[top] = 0U && pick\value(3U) = 0U
+                    kind := 16U
+                # 1.2 and 1.3: a sign is an atom of its own (the parser knows no unary operators); it may be glued to the field
+                # before it and to the field after it
+                # 2.3: a sign is a comma segment of its own only in a list that holds a comma: a body with commas gets the comma on both
+                # sides of the sign (the separator and after_group below), so that body needs another field; family 6 writes skipped positions
+                size_t: sign_ok 0U
+                if: st_nocomma[top] = 1U
+                    sign_ok := 1U
+                if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_first[top] = 1U
+                    sign_ok := 1U
+                if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_left[top] >= 2U
+                    sign_ok := 1U
+                # 1.2 and 1.3: a sign may be glued to the sign before it (a sign is an atom of its own): == is two atoms =, =
+                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
+                    kind := 17U
+                # 1.2 and family 5: == is two atoms = glued together; after a = that asks for it, the glued next field is a =
+                if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U
+                    kind := 17U
+                    sign_forced := 1U
+                    sign_again := 0U
+                if: sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && kind != 17U
+                    kind := 0U
+                    if: current_family = 5U && pick\value(2U) = 0U
+                        kind := 5U
+                # 1.3 and 2.4 (NS-46): a point directly before a digit starts a number wherever it stands. In family 5 a number
+                # may begin a line, after indentation too (.5, .25, .5e3). In family 1 a number after the level dots is glued to the last
+                # of them (..5) or follows them with a space (. 5)
+                if: kind = 0U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 5U && pick\value(3U) = 0U
+                    kind := 5U
+                    dot_lead := 1U
+                    family_mark\add(5U)
+                if: kind < 4U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 1U && dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
+                    kind := 5U
+                    dot_lead := pick\value(2U)
+                    dot_glue := dot_lead
+                    family_mark\add(1U)
+                if: kind = 13U
+                    family_mark\add(1U)
+                    st_left[top] := st_left[top] - 1U
+                    st_first[top] := 1U
+                    # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, with no second Structure around
+                    # it. That field is the marker's own: its body holds the marker alone, and the marker writes the header at the
+                    # depth of the scalar. Otherwise the field has its own header, and its first line is not a marker
+                    size_t: anon_marker pick\value(3U)
+                    if: anon_marker = 0U
+                        push\add(0U, 1U, 1U, depth, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                        marker_first_at := st_top - 1U
+                        marker_first := 1U
+                    if: anon_marker != 0U
+                        dump_indent\add(depth)
+                        dump_str\add("structure fields=")
+                        size_t: anon_fields 1U + pick\value(3U)
+                        dump_num\add(anon_fields)
+                        dump_str\add("\n")
+                        push\add(0U, 1U, anon_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                        anon_first_at := st_top - 1U
+                        anon_first := 1U
+                    st_prev[top] := 0U
+                    st_short[top] := 0U
+                    continue
+                if: st_mode[top] = 1U
+                    # 2.6: a fence at the level that stays open completes the open tail; no field
+                    if: popped = 1U && current_family = 1U && pick\value(3U) = 0U
+                        text_str\add("\n")
+                        prefix\add(top)
+                        text_str\add("---")
+                        family_mark\add(1U)
+                    if: st_first[top] = 1U || st_root[top] = 0U
+                        # 2.7: a trailing comment ends the previous line of this body; a comment-only line is not blank
+                        if: st_first[top] = 1U && after_block = 0U && current_family = 2U && pick\value(5U) = 0U
+                            family_mark\add(2U)
+                            text_str\add(" # ")
+                            size_t: body_at text_used
+                            word\run(0U)
+                            rec_put\add(text + body_at, text_used - body_at)
+                        if: st_first[top] = 1U && dotted = 0U && current_family = 2U && pick\value(6U) = 0U
+                            family_mark\add(2U)
+                            text_str\add("\n")
+                            prefix\add(top)
+                            text_str\add("# ")
+                            size_t: body_at text_used
+                            word\run(0U)
+                            rec_put\add(text + body_at, text_used - body_at)
+                        if: pick\value(4U) = 0U
+                            text_str\add("  ")
+                        text_str\add("\n")
+                        # 2.6.1: a line of level dots alone, optionally followed by a comment (2.6.1.1), marks its own level; no
+                        # children follow it at the next level, so it separates the section and adds no field (2.6.1.3)
+                        # the dots line is not put before a block text, a fence or a marker: those begin their own lines
+                        if: current_family = 1U && dotted != 0U && st_level[top] != 0U && kind < 12U && pick\value(4U) = 0U
+                            family_mark\add(1U)
+                            dots\add(st_level[top])
+                            if: pick\value(2U) = 0U
+                                text_str\add(" # ")
+                                size_t: dot_comment text_used
+                                word\run(0U)
+                                rec_put\add(text + dot_comment, text_used - dot_comment)
+                            text_str\add("\n")
+                        if: kind != 14U
+                            prefix\add(top)
+                # 2.5: a square after a closing bracket is a free [ with or without a space; 6.1: a glued path has no separator
+                size_t: glued 0U
+                # 2.3: a semicolon closes an open short Frame at this depth (2.6: ; with an open short form completes that form)
+                if: st_short[top] = 1U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
+                    size_t: semi_pick pick\value(3U)
+                    if: semi_pick = 0U
+                        text_str\add(";")
+                    if: semi_pick = 1U
+                        text_str\add("; ")
+                    if: semi_pick = 2U
+                        text_str\add(" ;")
+                    glued := 1U
+                # 1.2 and 1.3: a sign has no separator from a word or a number that ends the number (glue_ok), and the field after a sign has none
+                if: kind = 17U && glue_ok = 1U && st_mode[top] = 0U && st_first[top] = 1U && st_nocomma[top] = 1U && pick\value(2U) = 0U
+                    glued := 1U
+                if: sign_next = 1U && st_mode[top] = 0U && st_first[top] = 1U
+                    glued := 1U
+                    sign_next := 0U
+                if: closed_by != 0U && kind = 8U && current_family = 7U
+                    glued := 1U
+                if: path_forced = 1U && path_glue = 0U
+                    glued := 1U
+                # 5.6: a depth modifier after a word or after a closing bracket may be glued to it (1.3, 7.3)
+                if: depth_next = 1U && glue_depth = 0U && closed_by != 0U
+                    glued := 1U
+                if: depth_next = 1U && glue_depth = 0U && prev_word = 1U
+                    glued := 1U
+                # 2.3: a part that starts with a sign after a comma runs to the next comma or semicolon, so the field after it
+                # is preceded by a comma: a new part. The comma is written here and the ordinary separator is left out
+                if: after_group = 1U && kind != 16U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
+                    after_group := 0U
+                    size_t: group_end pick\value(3U)
+                    if: group_end = 0U
+                        text_str\add(",")
+                    if: group_end = 1U
+                        text_str\add(", ")
+                    if: group_end = 2U
+                        text_str\add(" , ")
+                    glued := 1U
+                if: kind = 16U
+                    glued := 1U
+                # 6.1: inside a path the separator is a space: a comma before the sign would make the sign a segment (kind 16)
+                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 1U
+                    size_t: path_space pick\value(3U)
+                    if: path_space = 0U
+                        text_str\add(" ")
+                    if: path_space = 1U
+                        text_str\add("  ")
+                    if: path_space = 2U
+                        text_str\add("\t")
+                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 1U
+                    space_sep\run()
+                # 2.3: the sign of a body with commas is a comma segment of its own: the comma before it is written here
+                if: kind = 17U && st_nocomma[top] = 0U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U
+                    size_t: sign_comma pick\value(3U)
+                    if: sign_comma = 0U
+                        text_str\add(",")
+                    if: sign_comma = 1U
+                        text_str\add(", ")
+                    if: sign_comma = 2U
+                        text_str\add(" , ")
+                    glued := 1U
+                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 0U
+                    separator\run()
+                popped := 0U
+                st_first[top] := 1U
+                st_left[top] := st_left[top] - 1U
+                after_block := 0U
+                field\run(kind, depth, top)
+                closed_by := 0U
+                prev_word := 0U
+                if: kind < 4U
+                    prev_word := 1U
+                glue_ok := 0U
+                if: kind < 4U || (kind = 5U && num_end <= 1U)
+                    glue_ok := 1U
+                depth_next := 0U
+                if: anon_first = 1U && top = anon_first_at
+                    anon_first := 0U
+                if: kind != 10U && kind != 14U
+                    st_short[top] := 0U
+                st_prev[top] := 0U
+                if: kind < 6U
+                    st_prev[top] := 1U
+            return: text_used
+        # one field of the body on top: its text goes to the source, its dump lines to the expected dump
+        field:
+            size_t: kind
+            size_t: depth
+            size_t: top
+            run:
+                # 6.1: a backslash is a sign, an atom of its own
+                if: kind = 15U
+                    text_str\add("\\")
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"\\\"\n")
+                    return
+                # 1.2: a sign is one atom, written as its character; it may be glued to the field after it (sign_next)
+                if: kind = 17U
+                    size_t: sign_at text_used
+                    sign_atom\run()
+                    # 2.3: a comma part of one field stays that field; in a body with commas the sign is a segment of one field,
+                    # an atom, and no field is glued to it
+                    if: st_nocomma[top] = 0U
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"")
+                        dump_slice\add(sign_at, text_used - sign_at)
+                        dump_str\add("\"\n")
+                        after_group := 1U
+                        return
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    dump_slice\add(sign_at, text_used - sign_at)
+                    dump_str\add("\"\n")
+                    sign_next := pick\value(2U)
+                    sign_again := 0U
+                    if: sign_forced = 0U && sign_last = 0U && current_family = 5U && pick\value(3U) = 0U
+                        sign_again := 1U
+                        sign_next := 1U
+                    return
+                # 2.3 and 6.1: a segment of family 7 that starts with a sign after a comma is one anonymous Structure, whose
+                # header is at this depth and whose two fields, the sign and its name, are one level below
+                if: kind = 16U
+                    family_mark\add(7U)
+                    size_t: comma_pick pick\value(3U)
+                    if: comma_pick = 0U
+                        text_str\add(",")
+                    if: comma_pick = 1U
+                        text_str\add(", ")
+                    if: comma_pick = 2U
+                        text_str\add(" , ")
+                    dump_indent\add(depth)
+                    dump_str\add("structure fields=2\n")
+                    text_str\add("\\")
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"\\\"\n")
+                    size_t: sign_glue pick\value(2U)
+                    if: sign_glue = 1U
+                        text_str\add(" ")
+                    size_t: name_at text_used
+                    size_t: name_ats 0U
+                    if: pick\value(2U) = 0U
+                        name_ats := 1U + pick\value(3U)
+                    size_t: name_k 0U
+                    while: name_k < name_ats
+                        text_str\add("@")
+                        name_k := name_k + 1U
+                    word\run(1U)
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(name_at, text_used - name_at)
+                    dump_str\add("\"\n")
+                    after_group := 1U
+                    return
+                # 2.6.1: a marker or fence with children opens an anonymous Structure at its level; at level 0 only a fence
+                if: kind = 12U
+                    family_mark\add(current_family)
+                    if: dotted = 0U || st_level[top] = 0U
+                        fence\run(current_family)
+                    if: dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
+                        fence\run(current_family)
+                    # 2.6.1.11: a fence may be followed by horizontal whitespace and a comment (family 1); the children follow on their lines
+                    if: current_family = 1U && pick\value(4U) = 0U
+                        text_str\add(" ")
+                        text_str\add("# ")
+                        size_t: fence_comment text_used
+                        word\run(0U)
+                        rec_put\add(text + fence_comment, text_used - fence_comment)
+                    size_t: marker_fields 1U + pick\value(3U)
+                    dump_indent\add(depth)
+                    dump_str\add("structure fields=")
+                    dump_num\add(marker_fields)
+                    dump_str\add("\n")
+                    push\add(0U, 1U, marker_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                    return
+                size_t: start text_used
+                size_t: width 0U
+                size_t: fields 0U
+                if: kind = 14U
+                    family_mark\add(3U)
+                    size_t: atom_depth depth
+                    if: wrapped = 1U
+                        # the innermost open head counts this block, not the parent: the parent field the loop took for it is given back
+                        st_left[top] := st_left[top] + 1U
+                        st_short[top] := 1U
+                        atom_depth := wrap_depth + 1U
+                        if: wrap_blocks = wrap_fields
+                            dump_indent\add(wrap_depth)
+                            dump_str\add("structure fields=")
+                            dump_num\add(wrap_fields)
+                            dump_str\add("\n")
+                        wrap_blocks := wrap_blocks - 1U
+                    wrapped := 0U
+                    dump_indent\add(atom_depth)
+                    dump_str\add("atom \"\"")
+                    blocktext\run()
+                    dump_str\add("\"\"\n")
+                    after_block := 1U
+                    return
+                if: kind < 4U
+                    size_t: how_atom pick\value(4U)
+                    if: how_atom = 0U && current_family != 4U
+                        how_atom := 1U
+                    # 7.3: a word of family 7 does not end with a dot, so a depth modifier after it is glued to it (5.6)
+                    size_t: dotless_word 0U
+                    if: current_family = 7U
+                        dotless_word := 1U
+                    # 1.2: @ is an ordinary word character, so a run of @ before a word is part of the one word (family 7)
+                    if: how_atom != 0U && current_family = 7U && pick\value(3U) = 0U
+                        size_t: ats 1U + pick\value(3U)
+                        size_t: at_sign 0U
+                        while: at_sign < ats
+                            text_str\add("@")
+                            at_sign := at_sign + 1U
+                        family_mark\add(7U)
+                    if: how_atom = 0U
+                        exact\run()
+                    if: how_atom != 0U
+                        word\run(dotless_word)
+                    width := text_used - start
+                    # 6.1: the backslash and the name after this atom are the next two fields of an inline body, glued or spaced
+                    if: current_family = 7U && path_left = 0U && st_mode[top] = 0U && st_left[top] >= 2U && st_nocomma[top] = 1U && pick\value(3U) = 0U
+                        family_mark\add(7U)
+                        path_left := 2U
+                        path_at := top
+                        path_glue := pick\value(2U)
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\"\n")
+                    return
+                if: kind = 4U
+                    size_t: shape pick\value(4U)
+                    if: shape = 0U && current_family != 3U
+                        shape := 1U
+                    if: shape = 0U
+                        family_mark\add(3U)
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"\"")
+                        multiline\run()
+                        dump_str\add("\"\"\n")
+                        return
+                    # 1.4.1: a single-quoted character constant is a character of TYPE character, which the printer writes as 'x'
+                    # (literal.lm2 character; graph_dump.lm2 literal), so the atom holds the quotes and the character
+                    if: shape = 3U
+                        char_constant\run()
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"'")
+                        dump_slice\add(char_at, 1U)
+                        dump_str\add("'\"\n")
+                        return
+                    # 1.4.1: a string keeps its value, which the dump prints in the printer's form (graph_dump.lm2 quoted and
+                    # string_count_element): the atom's quotes and the string's quotes, and an L before a wide string (literal.lm2)
+                    size_t: wide 0U
+                    if: pick\value(6U) = 0U
+                        wide := 1U
+                    if: wide = 0U
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"\"")
+                        quoted\run(0U)
+                        dump_str\add("\"\"\n")
+                        return
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"L\"")
+                    quoted\run(1U)
+                    dump_str\add("\"\"\n")
+                    return
+                if: kind = 5U
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    if: dot_lead = 0U
+                        numspell\run(st_mode[top])
+                    if: dot_lead = 1U
+                        dotnumber\run()
+                    dump_str\add("\"\n")
+                    return
+                if: kind = 6U
+                    size_t: shape_seg pick\value(4U)
+                    if: shape_seg = 0U && current_family != 6U
+                        shape_seg := 1U
+                    if: shape_seg = 0U
+                        segmented\run(depth)
+                        return
+                    # 2.7: a # right before the opening bracket of an anonymous Structure disables it; it is named #
+                    size_t: hashed pick\value(5U)
+                    if: hashed = 0U && current_family != 2U
+                        hashed := 1U
+                    size_t: depth_head 0U
+                    if: depth_next = 1U
+                        depth_head := 1U
+                        hashed := 1U
+                        family_mark\add(7U)
+                    if: hashed = 0U
+                        family_mark\add(2U)
+                        text_str\add("#")
+                    if: depth_head = 1U
+                        text_str\add(".")
+                    text_str\add("(")
+                    fields := pick\value(4U)
+                    size_t: skipped 0U
+                    if: fields >= 2U && current_family = 6U && pick\value(3U) = 0U
+                        fields := fields + 1U
+                        skipped := 1U
+                    pending_skip := skipped
+                    if: skipped != 0U
+                        family_mark\add(6U)
+                    dump_indent\add(depth)
+                    if: hashed = 0U
+                        dump_str\add("frame head=\"#\" body=structure fields=")
+                    if: depth_head = 1U
+                        dump_str\add("frame head=\".\" body=structure fields=")
+                    if: hashed != 0U && depth_head = 0U
+                        dump_str\add("structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
+                    return
+                if: kind = 7U
+                    headword\run(pick\value(8U))
+                    width := text_used - start
+                    text_str\add("(")
+                    fields := pick\value(4U)
+                    dump_indent\add(depth)
+                    dump_str\add("frame head=\"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\" body=structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
+                    return
+                if: kind = 8U
+                    text_str\add("[")
+                    fields := pick\value(4U)
+                    dump_indent\add(depth)
+                    dump_str\add("Square structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
+                    return
+                if: kind = 9U
+                    size_t: at_head 0U
+                    if: current_family = 7U && pick\value(2U) = 0U
+                        at_head := 1U
+                        family_mark\add(7U)
+                    if: at_head = 1U
+                        text_str\add("@")
+                    if: at_head = 0U
+                        word\run(1U)
+                    width := text_used - start
+                    text_str\add("[")
+                    fields := pick\value(4U)
+                    dump_indent\add(depth)
+                    dump_str\add("frame head=\"")
+                    dump_slice\add(start, width)
+                    dump_str\add("[\" body=structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
+                    return
+                if: kind = 10U
+                    headword\run(pick\value(8U))
+                    width := text_used - start
+                    text_str\add(": ")
+                    size_t: tail 1U + pick\value(3U)
+                    size_t: fields_here tail
+                    st_short[top] := 1U
+                    # 1.4.3: the innermost open head takes the blocks that follow it, here this frame. The blocks may follow when
+                    # every body from this frame up to the nearest vertical body is the tail of a short frame (closer 0, so no
+                    # parenthesized form closes the head first) and that vertical body has a field left; the frame counts the
+                    # anonymous Structure of the blocks (family 3)
+                    size_t: walk_at top
+                    size_t: walk_ok 1U
+                    while: st_mode[walk_at] = 0U
+                        if: st_closer[walk_at] != 0U
+                            walk_ok := 0U
+                        walk_at := walk_at - 1U
+                    # the frame must be the last field of its body: a field after it is preceded by a semicolon, which closes the
+                    # frame before any block (P0, Sonnet: X: z y: i;v w keeps y at one field); st_left[top] is the fields left after this one
+                    if: current_family = 3U && wrap_blocks = 0U && walk_ok = 1U && st_left[walk_at] > 0U && st_left[top] = 0U && pick\value(3U) = 0U
+                        wrap_blocks := 1U + pick\value(2U)
+                        wrap_fields := wrap_blocks
+                        wrap_body := st_top
+                        wrap_depth := depth + 1U
+                        fields_here := tail + 1U
+                    dump_indent\add(depth)
+                    dump_str\add("frame head=\"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\" body=structure fields=")
+                    dump_num\add(fields_here)
+                    dump_str\add("\n")
+                    push\add(0U, 0U, tail, depth + 1U, 0U, 0U, st_level[top])
+                    return
+                headword\run(pick\value(8U))
+                width := text_used - start
+                text_str\add(":")
+                size_t: head_fields pick\value(4U)
+                # 1.4.3, the reference record block: in family 3 the body of the head is its block text alone, read one level
+                # below the head; the other families write a vertical body of family 1
+                if: current_family = 3U
+                    head_fields := 1U
+                    block_body := 1U
+                    block_body_at := st_top
+                dump_indent\add(depth)
+                dump_str\add("frame head=\"")
+                dump_slice\add(start, width)
+                dump_str\add("\" body=structure fields=")
+                dump_num\add(head_fields)
+                dump_str\add("\n")
+                if: current_family = 1U
+                    family_mark\add(1U)
+                push\add(0U, 1U, head_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+        # the separator of two fields in one inline body: spaces, a tab or a comma, with optional spaces around it
+        ---
+        separator:
+            run:
+                size_t: choice pick\value(6U)
+                if: choice = 0U
+                    text_str\add(" ")
+                if: choice = 1U
+                    text_str\add("  ")
+                if: choice = 2U
+                    text_str\add("\t")
+                if: choice = 3U
+                    text_str\add(",")
+                if: choice = 4U
+                    text_str\add(", ")
+                if: choice = 5U
+                    text_str\add(" , ")
+        # a word: 1 to 8 scalar values; the first is not a digit or a dot, a dot is never last and never doubled
+        ---
+        word:
+            size_t: dotless
+            run:
+                size_t: count 1U + pick\value(8U)
+                size_t: index 0U
+                size_t: code 0U
+                size_t: first_flag 0U
+                while: index < count
+                    first_flag := 0U
+                    if: index = 0U
+                        first_flag := 1U
+                    code := codepoint\draw(first_flag, 0U)
+                    if: code = 46U && index + 1U = count && dotless = 1U
+                        code := 97U
+                    utf8\put(code)
+                    index := index + 1U
+        ---
+        exact:
+            run:
+                # 1.2: an exact identifier is the whole token from its opening backtick to its closing one, backticks included;
+                # a doubled backtick inside keeps both characters; code 0 and line breaks are not written here
+                family_mark\add(4U)
+                size_t: empty pick\value(8U)
+                text_str\add("`")
+                if: empty = 0U
+                    text_str\add("`")
+                    return
+                size_t: count 1U + pick\value(6U)
+                size_t: doubled pick\value(3U)
+                size_t: k 0U
+                while: k < count
+                    size_t: code 32U + pick\value(95U)
+                    if: code = 96U
+                        code := 97U
+                    size_t: wide pick\value(4U)
+                    if: wide = 0U
+                        code := codepoint\draw(0U, 1U)
+                        while: code < 160U || code = 8232U || code = 8233U
+                            code := codepoint\draw(0U, 1U)
+                    if: k = 1U && count >= 3U && doubled = 0U
+                        text_str\add("``")
+                    if: k != 1U || count < 3U || doubled != 0U
+                        utf8\put(code)
+                    k := k + 1U
+                text_str\add("`")
+        ---
+        headword:
+            size_t: how
+            run:
+                # 2.7: a # right before the head of a Frame disables it, its head is written #name; 1.2: a head may be an exact name
+                size_t: style how
+                if: style = 0U && current_family != 2U
+                    style := 2U
+                if: style = 1U && current_family != 4U
+                    style := 2U
+                if: style = 0U
+                    family_mark\add(2U)
+                    text_str\add("#")
+                if: style = 1U
+                    exact\run()
+                if: style != 1U
+                    word\run(1U)
+        ---
+        # 1.3 and NS-46: a point directly before a digit starts a number. .5 is 0.5, .25 is 0.25 and .5e3 is 500, which the
+        # dump writes as 5e+02 (the %g form of the value)
+        dotnumber:
+            run:
+                size_t: spelled pick\value(3U)
+                num_end := 0U
+                if: spelled = 0U
+                    text_str\add(".5")
+                    dump_str\add("0.5")
+                if: spelled = 1U
+                    text_str\add(".25")
+                    dump_str\add("0.25")
+                if: spelled = 2U
+                    text_str\add(".5e3")
+                    dump_str\add("5e+02")
+        ---
+        numspell:
+            size_t: vertical
+            run:
+                # 1.3 and graph_dump.lm2: a number is a typed record, and the dump prints it in the printer's form (literal:
+                # the suffix of its TYPE, value_radix; floating_width). TYPE by the C99 model: an integer without a suffix is int
+                # when it fits; u is uint, UL ulong, ll longlong, ULL ulonglong; a floating constant is double without a suffix,
+                # float for f or F, long double for L or l. Forms derived here:
+                #   decimal integer: its decimal digits, then the suffix of its TYPE (U, UL, LL, ULL; none for int);
+                #   octal integer: 0 and the lowercase significant digits of its value, no suffix; zero has none, so the
+                #   octal constant zero is spelled and printed 0 (C99; the printers print 00 today: a finding for toLmx, counted here);
+                #   hexadecimal integer: 0x and the lowercase digits of its value without leading zeros (0x0 for zero), no suffix;
+                #   floating constant: the %g form of its value with the fewest digits that read back (the digits of the literal
+                #   without trailing zeros), a point appended to a form without a point or an exponent, no suffix;
+                #   a leading-dot constant .5 is written inside a line; the line-start forms .5, .25 and .5e3 are written by dotnumber (NS-46); 12e3 has no point.
+                # the number is a construct of family 5 in a family 5 source; in a family 1 source it is a dot-level construct, marked there
+                if: current_family = 5U
+                    family_mark\add(5U)
+                # 1.3: a number that ends with a digit or a point takes a sign after it; num_end 0 digits, 1 a point, 2 neither
+                num_end := 2U
+                size_t: form pick\value(8U)
+                # 1.3: a literal no TYPE can hold stays a literal spelling leaf, printed as written: now and then one is written
+                if: pick\value(10U) = 0U
+                    form := 8U + pick\value(2U)
+                # 1.3: a spelling that names no number is one field, kept as its spelling and printed as written
+                if: pick\value(12U) = 0U
+                    form := 10U + pick\value(4U)
+                if: form = 0U
+                    num_end := 0U
+                    size_t: plain pick\value(10000U)
+                    if: pick\value(8U) = 0U
+                        plain := 0U
+                    text_num\add(plain)
+                    dump_num\add(plain)
+                if: form = 1U
+                    num_end := 0U
+                    text_str\add("0")
+                    size_t: octal pick\value(5U)
+                    size_t: value_o 0U
+                    size_t: at 0U
+                    while: at < octal
+                        size_t: digit_o pick\value(8U)
+                        text_byte\add((cast: (char) (48U + digit_o)))
+                        value_o := value_o * 8U + digit_o
+                        at := at + 1U
+                    dump_str\add("0")
+                    if: value_o != 0U
+                        radix_text\add((cast: (ulonglong) value_o), 8ULL)
+                if: form = 2U
+                    text_str\add("0x")
+                    size_t: hexes 1U + pick\value(4U)
+                    size_t: value_h 0U
+                    size_t: at 0U
+                    while: at < hexes
+                        value_h := value_h * 16U + hexdigit\add()
+                        at := at + 1U
+                    dump_str\add("0x")
+                    radix_text\add((cast: (ulonglong) value_h), 16ULL)
+                if: form = 3U
+                    size_t: plain_s pick\value(10000U)
+                    if: pick\value(8U) = 0U
+                        plain_s := 0U
+                    text_num\add(plain_s)
+                    dump_num\add(plain_s)
+                    size_t: suffix pick\value(4U)
+                    if: suffix = 0U
+                        text_str\add("u")
+                        dump_str\add("U")
+                    if: suffix = 1U
+                        text_str\add("UL")
+                        dump_str\add("UL")
+                    if: suffix = 2U
+                        text_str\add("ll")
+                        dump_str\add("LL")
+                    if: suffix = 3U
+                        text_str\add("ULL")
+                        dump_str\add("ULL")
+                if: form = 4U
+                    size_t: whole pick\value(1000U)
+                    text_num\add(whole)
+                    text_str\add(".")
+                    size_t: f_digits pick\value(4U)
+                    ulonglong: mant (cast: (ulonglong) whole)
+                    size_t: at 0U
+                    while: at < f_digits
+                        size_t: dg pick\value(10U)
+                        text_byte\add((cast: (char) (48U + dg)))
+                        mant := mant * 10ULL + (cast: (ulonglong) dg)
+                        at := at + 1U
+                    long: expo_sum 0L
+                    if: pick\value(2U) = 0U
+                        expo_sum := expo\add()
+                    if: pick\value(3U) = 0U
+                        fsuffix\add()
+                    floatprint\add(mant, expo_sum - (cast: (long) f_digits))
+                if: form = 5U && vertical = 0U
+                    text_str\add(".")
+                    size_t: f5 1U + pick\value(3U)
+                    ulonglong: mant5 0ULL
+                    size_t: at5 0U
+                    while: at5 < f5
+                        size_t: dg5 pick\value(10U)
+                        text_byte\add((cast: (char) (48U + dg5)))
+                        mant5 := mant5 * 10ULL + (cast: (ulonglong) dg5)
+                        at5 := at5 + 1U
+                    long: expo5 0L
+                    if: pick\value(2U) = 0U
+                        expo5 := expo\add()
+                    if: pick\value(3U) = 0U
+                        fsuffix\add()
+                    floatprint\add(mant5, expo5 - (cast: (long) f5))
+                if: form = 5U && vertical != 0U
+                    size_t: plain_v pick\value(10000U)
+                    if: pick\value(8U) = 0U
+                        plain_v := 0U
+                    text_num\add(plain_v)
+                    dump_num\add(plain_v)
+                if: form = 6U
+                    size_t: jv pick\value(100U)
+                    text_num\add(jv)
+                    long: expo6 expo\add()
+                    if: pick\value(3U) = 0U
+                        fsuffix\add()
+                    floatprint\add((cast: (ulonglong) jv), expo6)
+                if: form = 7U
+                    text_str\add("0x")
+                    size_t: h1 hexdigit\add()
+                    text_str\add(".")
+                    size_t: h2 hexdigit\add()
+                    text_str\add("p")
+                    size_t: psign pick\value(3U)
+                    size_t: pe pick\value(10U)
+                    if: psign = 1U
+                        text_str\add("+")
+                    if: psign = 2U
+                        text_str\add("-")
+                    text_num\add(pe)
+                    ulonglong: m7 (cast: (ulonglong) (16U * h1 + h2))
+                    long: q7 (cast: (long) pe)
+                    if: psign = 2U
+                        q7 := 0L - q7
+                    q7 := q7 - 4L
+                    long: e7 0L
+                    if: q7 >= 0L
+                        size_t: t7 0U
+                        while: t7 < (cast: (size_t) q7)
+                            m7 := m7 * 2ULL
+                            t7 := t7 + 1U
+                    if: q7 < 0L
+                        e7 := q7
+                        size_t: t7b 0U
+                        while: t7b < (cast: (size_t) (0L - q7))
+                            m7 := m7 * 5ULL
+                            t7b := t7b + 1U
+                    floatprint\add(m7, e7)
+                if: form = 8U
+                    # an f or F literal beyond the range of float: forty digits and a point, its spelling printed as written
+                    size_t: over_at text_used
+                    size_t: over_digit 0U
+                    while: over_digit < 40U
+                        size_t: over_value pick\value(10U)
+                        if: over_digit = 0U && over_value = 0U
+                            over_value := 1U
+                        text_byte\add((cast: (char) (48U + over_value)))
+                        over_digit := over_digit + 1U
+                    text_str\add(".0")
+                    size_t: over_suffix pick\value(2U)
+                    if: over_suffix = 0U
+                        text_str\add("F")
+                    if: over_suffix != 0U
+                        text_str\add("f")
+                    dump_slice\add(over_at, text_used - over_at)
+                # 1.3: 08 names no octal number, 0x no hexadecimal one and 1e no floating one: each is one spelling field
+                if: form = 10U
+                    size_t: spell_08 text_used
+                    text_str\add("08")
+                    dump_slice\add(spell_08, text_used - spell_08)
+                if: form = 11U
+                    size_t: spell_0x text_used
+                    text_str\add("0x")
+                    dump_slice\add(spell_0x, text_used - spell_0x)
+                if: form = 12U
+                    size_t: spell_1e text_used
+                    text_str\add("1e")
+                    dump_slice\add(spell_1e, text_used - spell_1e)
+                # 1.3: 1.+2 begins with the number 1., a decimal number with a point and no digits after it
+                if: form = 13U
+                    size_t: whole13 pick\value(1000U)
+                    text_num\add(whole13)
+                    text_str\add(".")
+                    # 1.3 and graph_dump.lm2: a floating constant is printed as its %g form (floatprint, as the other floating forms):
+                    # 320. is 3.2e+02, and 5. stays 5.
+                    floatprint\add((cast: (ulonglong) whole13), 0L)
+                    num_end := 1U
+                if: form = 9U
+                    # an integer beyond ulonglong: twenty-one to twenty-four digits and no suffix, its spelling printed as written
+                    size_t: wide_at text_used
+                    size_t: wide_digits 21U + pick\value(4U)
+                    size_t: wide_digit 0U
+                    while: wide_digit < wide_digits
+                        size_t: wide_value pick\value(10U)
+                        if: wide_digit = 0U && wide_value = 0U
+                            wide_value := 1U
+                        text_byte\add((cast: (char) (48U + wide_value)))
+                        wide_digit := wide_digit + 1U
+                    dump_slice\add(wide_at, text_used - wide_at)
+        ---
+        # the digits of a value in a radix, lowercase, without leading zeros (graph_dump.lm2, value_radix; zero is one digit)
+        radix_text:
+            ulonglong: value
+            ulonglong: radix
+            add:
+                ulonglong: scale 1ULL
+                while: value / scale >= radix
+                    scale := scale * radix
+                while: scale != 0ULL
+                    size_t: digit (cast: (size_t) (value / scale % radix))
+                    if: digit < 10U
+                        dump_byte\add((cast: (char) (48U + digit)))
+                    if: digit >= 10U
+                        dump_byte\add((cast: (char) (97U + digit - 10U)))
+                    scale := scale / radix
+        ---
+        hexdigit:
+            return: size_t
+            add:
+                size_t: nibble pick\value(16U)
+                size_t: upper pick\value(2U)
+                if: nibble < 10U
+                    text_byte\add((cast: (char) (48U + nibble)))
+                if: nibble >= 10U && upper = 0U
+                    text_byte\add((cast: (char) (97U + nibble - 10U)))
+                if: nibble >= 10U && upper != 0U
+                    text_byte\add((cast: (char) (65U + nibble - 10U)))
+                return: nibble
+        ---
+        expo:
+            return: long
+            add:
+                size_t: letter pick\value(2U)
+                if: letter = 0U
+                    text_str\add("e")
+                if: letter != 0U
+                    text_str\add("E")
+                size_t: sign pick\value(3U)
+                # within 29 in either direction every float value is normal: an f or F literal never overflows or is denormal
+                size_t: magnitude pick\value(30U)
+                long: ev (cast: (long) magnitude)
+                if: sign = 1U
+                    text_str\add("+")
+                if: sign = 2U
+                    text_str\add("-")
+                    ev := 0L - ev
+                text_num\add(magnitude)
+                return: ev
+        ---
+        fsuffix:
+            add:
+                size_t: which pick\value(5U)
+                if: which = 0U
+                    text_str\add("f")
+                if: which = 1U
+                    text_str\add("F")
+                if: which = 2U
+                    text_str\add("L")
+                if: which = 3U
+                    text_str\add("l")
+        ---
+        floatprint:
+            ulonglong: mantissa
+            long: exponent
+            add:
+                # the %g form of mantissa times ten to the exponent (floating_width): the fewest significant digits that read
+                # back, trailing zeros of the digits not significant; scientific below 1e-4 or from the tenth power of the digits;
+                # a point appended to a fixed form without a point
+                ulonglong: m mantissa
+                long: e exponent
+                if: m = 0ULL
+                    dump_str\add("0.")
+                    return
+                while: m % 10ULL = 0ULL
+                    m := m / 10ULL
+                    e := e + 1L
+                size_t: k 1U
+                ulonglong: top 1ULL
+                while: m / top >= 10ULL
+                    top := top * 10ULL
+                    k := k + 1U
+                long: x e + (cast: (long) (k - 1U))
+                long: bound 0L
+                bound := bound - 4L
+                size_t: scientific 0U
+                if: x < bound || x >= (cast: (long) k)
+                    scientific := 1U
+                if: scientific != 0U
+                    dump_byte\add((cast: (char) (48ULL + m / top)))
+                    if: k > 1U
+                        dump_str\add(".")
+                    size_t: j 1U
+                    while: j < k
+                        dump_byte\add((cast: (char) (48U + digitat\digit(m, k, j))))
+                        j := j + 1U
+                    if: x < 0L
+                        dump_str\add("e-")
+                    if: x >= 0L
+                        dump_str\add("e+")
+                    long: ax x
+                    if: x < 0L
+                        ax := 0L - x
+                    if: ax < 10L
+                        dump_str\add("0")
+                    dump_num\add((cast: (size_t) ax))
+                if: scientific = 0U && x >= 0L
+                    size_t: whole_end (cast: (size_t) x)
+                    size_t: w 0U
+                    while: w <= whole_end
+                        if: w < k
+                            dump_byte\add((cast: (char) (48U + digitat\digit(m, k, w))))
+                        if: w >= k
+                            dump_str\add("0")
+                        w := w + 1U
+                    if: whole_end + 1U < k
+                        dump_str\add(".")
+                        size_t: fw whole_end + 1U
+                        while: fw < k
+                            dump_byte\add((cast: (char) (48U + digitat\digit(m, k, fw))))
+                            fw := fw + 1U
+                    if: whole_end + 1U >= k
+                        dump_str\add(".")
+                if: scientific = 0U && x < 0L
+                    long: zeros 0L - x
+                    zeros := zeros - 1L
+                    dump_str\add("0.")
+                    size_t: zi 0U
+                    while: zi < (cast: (size_t) zeros)
+                        dump_str\add("0")
+                        zi := zi + 1U
+                    size_t: di 0U
+                    while: di < k
+                        dump_byte\add((cast: (char) (48U + digitat\digit(m, k, di))))
+                        di := di + 1U
+        ---
+        digitat:
+            ulonglong: value
+            size_t: count
+            size_t: at
+            return: size_t
+            digit:
+                if: at >= count
+                    return: 0U
+                size_t: powers count - 1U - at
+                ulonglong: scale 1ULL
+                size_t: r 0U
+                while: r < powers
+                    scale := scale * 10ULL
+                    r := r + 1U
+                return: (cast: (size_t) (value / scale % 10ULL))
+        ---
+        dump_byte:
+            char: value
+            add:
+                @char: one (cast: (@char) Memory\count_size\allocate(1U, 1U))
+                one[0] := value
+                dump_put\add(one, 1U)
+                Memory\address\free(one)
+        ---
+        flat_skip:
+            size_t: depth
+            run:
+                family_mark\add(6U)
+                size_t: n0 1U + pick\value(3U)
+                size_t: n1 1U + pick\value(3U)
+                text_str\add("(")
+                dump_indent\add(depth)
+                dump_str\add("structure fields=")
+                dump_num\add(n0 + 1U + n1)
+                dump_str\add("\n")
+                size_t: a 0U
+                while: a < n0
+                    if: a > 0U
+                        text_str\add(" ")
+                    size_t: start text_used
+                    word\run(0U)
+                    size_t: width text_used - start
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\"\n")
+                    a := a + 1U
+                text_str\add(",;")
+                dump_indent\add(depth + 1U)
+                dump_str\add("PositionalSkip atom \"\"\n")
+                size_t: b 0U
+                while: b < n1
+                    if: b > 0U
+                        text_str\add(" ")
+                    size_t: start_b text_used
+                    word\run(0U)
+                    size_t: width_b text_used - start_b
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start_b, width_b)
+                    dump_str\add("\"\n")
+                    b := b + 1U
+                text_str\add(")")
+        ---
+        segmented:
+            size_t: depth
+            run:
+                family_mark\add(6U)
+                # 2.3: in a bounded body with no open short form, a semicolon divides the contents into segments, each an
+                # anonymous Structure; repeated semicolons keep a skipped position, written PositionalSkip between the segments
+                # 2.3 (P0, as Sonnet reads it): a comma followed by a semicolon keeps the skipped position, and the semicolon after that
+                # position divides nothing: the two groups are fields of the body, flat, with the PositionalSkip between them
+                size_t: comma_first pick\value(3U)
+                if: comma_first = 0U
+                    flat_skip\run(depth)
+                    return
+                size_t: real 2U + pick\value(2U)
+                size_t: skip_at pick\value(3U)
+                size_t: segs real
+                if: skip_at = 0U
+                    segs := real + 1U
+                text_str\add("(")
+                dump_indent\add(depth)
+                dump_str\add("structure fields=")
+                dump_num\add(segs)
+                dump_str\add("\n")
+                size_t: s 0U
+                while: s < real
+                    size_t: atoms_in 1U + pick\value(3U)
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("structure fields=")
+                    dump_num\add(atoms_in)
+                    dump_str\add("\n")
+                    size_t: a 0U
+                    while: a < atoms_in
+                        if: a > 0U
+                            text_str\add(" ")
+                        size_t: start text_used
+                        word\run(0U)
+                        size_t: width text_used - start
+                        dump_indent\add(depth + 2U)
+                        dump_str\add("atom \"")
+                        dump_slice\add(start, width)
+                        dump_str\add("\"\n")
+                        a := a + 1U
+                    if: s + 1U < real
+                        if: skip_at = 0U && s = 0U
+                            # 2.3: repeated separators keep a skipped position: ;; and ;, (a comma before a semicolon is flat, flat_skip above)
+                            size_t: skip_sep pick\value(2U)
+                            if: skip_sep = 0U
+                                text_str\add(";;")
+                            if: skip_sep = 1U
+                                text_str\add(";,")
+                            dump_indent\add(depth + 1U)
+                            dump_str\add("PositionalSkip atom \"\"\n")
+                        if: skip_at != 0U || s != 0U
+                            text_str\add("; ")
+                    s := s + 1U
+                text_str\add(")")
+        ---
+        # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n \r; a raw line ending is an error (1.4.1)
+        ---
+        quoted:
+            size_t: wide
+            run:
+                # 1.4.1: the graph keeps the value, and the dump prints it in the printer's form (graph_dump.lm2 quoted and
+                # string_count_element); the source keeps the escapes; a wide string takes an L (literal.lm2, a wchar_t element)
+                # and its characters are printable ASCII, escapes below 128, or code points up to 0xFFFF without surrogates (one
+                # wchar_t each, decoded from the source: the printer writes each as the UTF-8 of its code point)
+                if: wide != 0U
+                    text_str\add("L")
+                text_str\add("\"")
+                size_t: count pick\value(7U)
+                size_t: index 0U
+                size_t: code 0U
+                while: index < count
+                    size_t: escape pick\value(8U)
+                    if: escape = 0U
+                        quoted_escape\run(wide)
+                        size_t: at_e text_used
+                        utf8\put(escape_value)
+                        canon\add(escape_value, text + at_e, text_used - at_e)
+                        text_used := at_e
+                        if: escape_guard = 1U
+                            canon\add(122U, text + (at_e - 1U), 1U)
+                    if: escape != 0U
+                        if: wide != 0U
+                            code := 32U + pick\value(95U)
+                            if: pick\value(2U) = 0U
+                                code := codepoint\draw(0U, 1U)
+                                while: code > 65535U || (code >= 55296U && code <= 57343U)
+                                    code := codepoint\draw(0U, 1U)
+                        if: wide = 0U
+                            code := codepoint\draw(0U, 1U)
+                        size_t: at_r text_used
+                        utf8\put(code)
+                        canon\add(code, text + at_r, text_used - at_r)
+                        if: code = 34U
+                            text_used := at_r
+                            text_str\add("\\\"")
+                        if: code = 92U
+                            text_used := at_r
+                            text_str\add("\\\\")
+                        if: code = 9U
+                            text_used := at_r
+                            text_str\add("\\t")
+                        if: code = 10U
+                            text_used := at_r
+                            text_str\add("\\n")
+                        if: code = 13U
+                            text_used := at_r
+                            text_str\add("\\r")
+                    index := index + 1U
+                text_str\add("\"")
+        ---
+        quoted_escape:
+            size_t: wide
+            run:
+                # 1.4.1: an octal escape takes at most three digits (values 0 to 127); a hexadecimal escape takes the hexadecimal digits
+                # that follow, so a plain z follows it; a universal name takes four digits after \u and eight after \U; the simple
+                # escapes are those of C; a wide string takes every form but the eight-digit one, whose value is above 0xFFFF
+                escape_guard := 0U
+                size_t: form pick\value(5U)
+                if: wide != 0U && form = 3U
+                    form := 0U
+                if: form = 0U
+                    size_t: o1 pick\value(2U)
+                    size_t: o2 pick\value(8U)
+                    size_t: o3 pick\value(8U)
+                    text_str\add("\\")
+                    text_byte\add((cast: (char) (48U + o1)))
+                    text_byte\add((cast: (char) (48U + o2)))
+                    text_byte\add((cast: (char) (48U + o3)))
+                    escape_value := o1 * 64U + o2 * 8U + o3
+                if: form = 1U
+                    size_t: x1 pick\value(8U)
+                    size_t: x2 pick\value(16U)
+                    text_str\add("\\x")
+                    text_byte\add((cast: (char) (48U + x1)))
+                    if: x2 < 10U
+                        text_byte\add((cast: (char) (48U + x2)))
+                    if: x2 >= 10U
+                        text_byte\add((cast: (char) (87U + x2)))
+                    # 1.4.1: the guard z is an ordinary character of the string, so the caller writes it into the value after the escape
+                    escape_guard := 1U
+                    text_str\add("z")
+                    escape_value := x1 * 16U + x2
+                if: form = 2U
+                    size_t: which_u pick\value(3U)
+                    if: which_u = 0U
+                        text_str\add("\\u00E9")
+                        escape_value := 233U
+                    if: which_u = 1U
+                        text_str\add("\\u03bb")
+                        escape_value := 955U
+                    if: which_u = 2U
+                        text_str\add("\\u20AC")
+                        escape_value := 8364U
+                if: form = 3U
+                    text_str\add("\\U0001F600")
+                    escape_value := 128512U
+                if: form = 4U
+                    size_t: simple pick\value(6U)
+                    if: simple = 0U
+                        text_str\add("\\a")
+                        escape_value := 7U
+                    if: simple = 1U
+                        text_str\add("\\b")
+                        escape_value := 8U
+                    if: simple = 2U
+                        text_str\add("\\f")
+                        escape_value := 12U
+                    if: simple = 3U
+                        text_str\add("\\v")
+                        escape_value := 11U
+                    if: simple = 4U
+                        text_str\add("\\?")
+                        escape_value := 63U
+                    if: simple = 5U
+                        text_str\add("\\'")
+                        escape_value := 39U
+        ---
+        char_constant:
+            run:
+                # 1.4.1: a single-quoted character constant is a character of TYPE character (literal.lm2 character); one ASCII letter here
+                size_t: letter 97U + pick\value(26U)
+                text_str\add("'")
+                char_at := text_used
+                text_byte\add((cast: (char) letter))
+                text_str\add("'")
+        ---
+        canon:
+            size_t: code
+            @char: bytes
+            size_t: count
+            add:
+                # the string form of the dump (graph_dump.lm2, quoted): NUL, LF, CR and TAB are escaped, the mark " and the backslash too
+                if: code = 0U
+                    dump_str\add("\\0")
+                if: code = 10U
+                    dump_str\add("\\n")
+                if: code = 13U
+                    dump_str\add("\\r")
+                if: code = 9U
+                    dump_str\add("\\t")
+                if: code = 34U || code = 92U
+                    dump_str\add("\\")
+                    dump_put\add(bytes, count)
+                if: code != 0U && code != 9U && code != 10U && code != 13U && code != 34U && code != 92U
+                    dump_put\add(bytes, count)
+        ---
+        multiline:
+            run:
+                # 1.4.2: the value is the text between the opening and the closing run; an interior run of M > N marks
+                # loses one mark (M = N would close the text, it is not written); the dump prints the value in the printer's
+                # string form, which writes its own quotes inside the atom's (graph_dump.lm2, string_count_element)
+                size_t: which pick\value(2U)
+                size_t: marks 3U + pick\value(3U)
+                size_t: mark 34U
+                if: which = 1U
+                    mark := 39U
+                size_t: at 0U
+                while: at < marks
+                    utf8\put(mark)
+                    at := at + 1U
+                size_t: pieces 1U + pick\value(3U)
+                size_t: piece 0U
+                while: piece < pieces
+                    size_t: plain 1U + pick\value(3U)
+                    size_t: k 0U
+                    while: k < plain
+                        size_t: code codepoint\draw(0U, 1U)
+                        while: code = mark
+                            code := codepoint\draw(0U, 1U)
+                        # 1.4.2: the raw text may contain the character with code 0; canon writes it in the dump as \0
+                        if: k = 0U && pick\value(3U) = 0U
+                            code := 0U
+                        size_t: at_c text_used
+                        utf8\put(code)
+                        canon\add(code, text + at_c, text_used - at_c)
+                        k := k + 1U
+                    if: piece + 1U < pieces
+                        size_t: run_marks 0U
+                        size_t: choice pick\value(3U)
+                        if: choice = 0U
+                            run_marks := marks + 1U
+                        if: choice = 1U
+                            run_marks := marks + 2U
+                        if: choice > 1U
+                            run_marks := 1U + pick\value(marks - 1U)
+                        size_t: value_marks run_marks
+                        if: run_marks > marks
+                            value_marks := run_marks - 1U
+                        size_t: first_mark text_used
+                        at := 0U
+                        while: at < run_marks
+                            utf8\put(mark)
+                            at := at + 1U
+                        at := 0U
+                        while: at < value_marks
+                            canon\add(mark, text + first_mark, 1U)
+                            at := at + 1U
+                    piece := piece + 1U
+                at := 0U
+                while: at < marks
+                    utf8\put(mark)
+                    at := at + 1U
+        ---
+        blocktext:
+            run:
+                # 1.4.3: two pure lines of N '=' enclose the raw lines; the fences and the line break before the closing fence are
+                # not in the value: the value is the lines joined by LF (an empty line before the fence ends it with LF);
+                # a line of M > N signs loses one sign
+                size_t: fence_marks 3U + pick\value(3U)
+                size_t: at 0U
+                while: at < fence_marks
+                    utf8\put(61U)
+                    at := at + 1U
+                text_str\add("\n")
+                size_t: lines pick\value(4U)
+                size_t: line 0U
+                while: line < lines
+                    size_t: shape pick\value(4U)
+                    if: shape = 3U
+                        shape := 1U
+                    if: shape = 0U
+                        size_t: signs fence_marks + 1U + pick\value(2U)
+                        at := 0U
+                        while: at < signs
+                            utf8\put(61U)
+                            at := at + 1U
+                        at := 0U
+                        while: at + 1U < signs
+                            dump_str\add("=")
+                            at := at + 1U
+                    # 7.4.2: a block fence closes only with its original length; a line of fewer signs than the fence is text
+                    if: shape = 2U
+                        size_t: short_signs fence_marks - 1U
+                        at := 0U
+                        while: at < short_signs
+                            utf8\put(61U)
+                            dump_str\add("=")
+                            at := at + 1U
+                    if: shape = 1U
+                        if: pick\value(2U) = 0U
+                            text_str\add("  ")
+                            dump_str\add("  ")
+                        size_t: chars pick\value(7U)
+                        size_t: k 0U
+                        while: k < chars
+                            size_t: code 32U + pick\value(94U)
+                            if: code = 61U
+                                code := 62U
+                            # 1.4.3: the text may contain the character with code 0; canon writes it in the dump as \0
+                            if: pick\value(12U) = 0U
+                                code := 0U
+                            size_t: at_c text_used
+                            utf8\put(code)
+                            canon\add(code, text + at_c, text_used - at_c)
+                            k := k + 1U
+                    text_str\add("\n")
+                    line := line + 1U
+                    if: line < lines
+                        dump_str\add("\\n")
+                at := 0U
+                while: at < fence_marks
+                    utf8\put(61U)
+                    at := at + 1U
+        ---
+        ---
+        # a scalar value: printable ASCII or a scalar above 127, never a surrogate; for a word (quoted = 0) also not a
+        # forbidden byte, and for the first byte of a word not a digit and not a dot
+        ---
+        codepoint:
+            size_t: first
+            size_t: quoted
+            return: size_t
+            draw:
+                size_t: code 0U
+                size_t: tries 0U
+                while: tries < 256U
+                    tries := tries + 1U
+                    size_t: ascii_choice pick\value(2U)
+                    if: ascii_choice = 0U
+                        code := 1U + pick\value(127U)
+                    if: ascii_choice != 0U
+                        code := 128U + pick\value((cast: (size_t) (1114112U - 128U)))
+                    if: code >= 55296U && code <= 57343U
+                        continue
+                    if: quoted = 1U
+                        return: code
+                    if: forbidden\is(code) != 0
+                        continue
+                    if: first != 0U && code >= 48U && code <= 57U
+                        continue
+                    if: first != 0U && code = 46U
+                        continue
+                    return: code
+                return: 97U
+        # the bytes a word may not contain: controls, space, and the ASCII punctuation except the dot, the dollar sign, the underscore
+        # and the at sign
+        ---
+        forbidden:
+            size_t: code
+            return: int
+            is:
+                if: code = 9U || code = 10U || code = 13U || code = 32U
+                    return: 1
+                if: code > 127U
+                    return: 0
+                @char: list "\"#'(),;[]{}`!%&*+-/:<=>?\\^|~"
+                size_t: at 0U
+                size_t: total Memory\text\measure(list)
+                while: at < total
+                    if: (cast: (size_t) list[at]) = code
+                        return: 1
+                    at := at + 1U
+                return: 0
+        # one scalar value as UTF-8 bytes on the source
+        ---
+        utf8:
+            size_t: code
+            put:
+                if: code < 128U
+                    text_byte\add((cast: (char) code))
+                    return
+                if: code < 2048U
+                    text_byte\add((cast: (char) (192U + code / 64U)))
+                    text_byte\add((cast: (char) (128U + code % 64U)))
+                    return
+                if: code < 65536U
+                    text_byte\add((cast: (char) (224U + code / 4096U)))
+                    text_byte\add((cast: (char) (128U + code / 64U % 64U)))
+                    text_byte\add((cast: (char) (128U + code % 64U)))
+                    return
+                text_byte\add((cast: (char) (240U + code / 262144U)))
+                text_byte\add((cast: (char) (128U + code / 4096U % 64U)))
+                text_byte\add((cast: (char) (128U + code / 64U % 64U)))
+                text_byte\add((cast: (char) (128U + code % 64U)))
+        # the expected dump against the parser, the graph dump, and the printer round trip
+        ---
+        check:
+            run:
+                # one family per source: a construct of another family in it is a generator fault
+                size_t: other 1U
+                while: other < 14U
+                    if: other != current_family && family_used[other] != 0U
+                        report\run(7U, "a construct of another family is in the source", "", 0)
+                        return
+                    other := other + 1U
+                # family 8, and a family 10 source with an 81-dash line: the grammar refuses the source, so the parser must refuse it too (any code)
+                if: current_family = 8U || expect_refused = 1U
+                    @lmx: refused_graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
+                    if: refused_graph != 0
+                        report\run(8U, "a source the grammar refuses is accepted", "", 0)
+                        return
+                    @P0Document: expected_refusal Parser\arena_source_count\parse(arena, text, text_used)
+                    kinds[9] := kinds[9] + 1U
+                    if: expected_refusal != 0
+                        size_t: expected_code (cast: (size_t) expected_refusal\code)
+                        if: expected_code < 128U
+                            code_hits[expected_code] := code_hits[expected_code] + 1U
+                        Parser\document\close(expected_refusal)
+                    return
+                @lmx: graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
+                if: graph = 0
+                    @P0Document: refusal Parser\arena_source_count\parse(arena, text, text_used)
+                    report\run(0U, "the parser refuses a generated source", "", refusal)
+                    Parser\document\close(refusal)
+                    return
+                @char: actual GraphDump\arena_structure\print(arena, graph)
+                if: Memory\left_right\compare(dump, actual) != 0
+                    report\run(1U, "the graph dump differs", actual, 0)
+                    Memory\address\free(actual)
+                    return
+                Memory\address\free(actual)
+                @lmx: printed sys\toLmx(graph)
+                if: printed = 0
+                    report\run(2U, "the printer gives no text", "", 0)
+                    return
+                # 2.7: comments remain in the retained graph for source printing: each comment body is printed, in order
+                @char: printed_text (cast: (@char) printed\storage)
+                size_t: printed_count length(printed)
+                size_t: rec_at 0U
+                size_t: found_from 0U
+                while: rec_at < rec_used
+                    size_t: needle_count Memory\text\measure(rec + rec_at)
+                    size_t: where comment_find\find(printed_text, printed_count, found_from, rec + rec_at, needle_count)
+                    if: where >= printed_count
+                        report\run(5U, "a comment of the source is missing from the printed text", rec + rec_at, 0)
+                        return
+                    found_from := where + needle_count
+                    rec_at := rec_at + needle_count + 1U
+                @lmx: again sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
+                if: again = 0
+                    @P0Document: printed_refusal Parser\arena_source_count\parse(arena, (cast: (@char) printed\storage), length(printed))
+                    @char: printed_copy slice_copy\make(printed_text, 0U, printed_count)
+                    report\run(3U, "the printed text is refused", printed_copy, printed_refusal)
+                    Memory\address\free(printed_copy)
+                    Parser\document\close(printed_refusal)
+                    return
+                @char: round GraphDump\arena_structure\print(arena, again)
+                if: Memory\left_right\compare(dump, round) != 0
+                    report\run(4U, "the printed text reads back differently", round, 0)
+                    Memory\address\free(round)
+                    return
+                Memory\address\free(round)
+                # 1.3: a printed literal reads back with the same TYPE; the first typed leaf with another TYPE is reported
+                size_t: type_leaf typewalk\same(arena, graph, again)
+                if: type_leaf != 0U
+                    Platform\text\line("the typed leaf of the source, counted from 1:")
+                    @char: leaf_text digits\make(type_leaf)
+                    Platform\text\line(leaf_text)
+                    Memory\address\free(leaf_text)
+                    report\run(6U, "a printed literal reads back with another TYPE", "", 0)
+                    return
+        # a mismatch: the seed, the index, the source, the expected dump and the actual one
+        ---
+        # a copy of count characters of a text from from, with a NUL at its end, for a line of the report
+        slice_copy:
+            @char: source
+            size_t: from
+            size_t: count
+            return: @char
+            make:
+                @char: out (cast: (@char) Memory\count_size\allocate(count + 1U, 1U))
+                size_t: at 0U
+                while: at < count
+                    out[at] := source[from + at]
+                    at := at + 1U
+                out[count] := 0
+                return: out
+        ---
+        # the first line where the expected dump and the actual one differ: its number, and the expected and the actual line
+        first_difference:
+            @char: expected
+            @char: actual
+            lines:
+                size_t: number 1U
+                size_t: start 0U
+                size_t: at 0U
+                while: expected[at] != 0 && actual[at] != 0 && expected[at] = actual[at]
+                    if: expected[at] = 10
+                        number := number + 1U
+                        start := at + 1U
+                    at := at + 1U
+                size_t: end_expected at
+                while: expected[end_expected] != 0 && expected[end_expected] != 10
+                    end_expected := end_expected + 1U
+                size_t: end_actual at
+                while: actual[end_actual] != 0 && actual[end_actual] != 10
+                    end_actual := end_actual + 1U
+                @char: number_text digits\make(number)
+                @char: expected_line slice_copy\make(expected, start, end_expected - start)
+                @char: actual_line slice_copy\make(actual, start, end_actual - start)
+                Platform\text\line("first difference at line")
+                Platform\text\line(number_text)
+                Platform\text\line("expected line")
+                Platform\text\line(expected_line)
+                Platform\text\line("actual line")
+                Platform\text\line(actual_line)
+                Memory\address\free(number_text)
+                Memory\address\free(expected_line)
+                Memory\address\free(actual_line)
+        ---
+        report:
+            size_t: kind
+            @char: reason
+            @char: actual
+            @P0Document: refusal
+            run:
+                failures := failures + 1U
+                kinds[kind] := kinds[kind] + 1U
+                # one family per source: at most three examples for each kind and family
+                size_t: pair kind * 16U + current_family
+                family_hits[pair] := family_hits[pair] + 1U
+                if: kind = 0U && refusal != 0
+                    size_t: code_seen (cast: (size_t) refusal\code)
+                    if: code_seen < 128U
+                        code_hits[code_seen] := code_hits[code_seen] + 1U
+                if: family_hits[pair] > 3U
+                    return
+                @char: seed_text digits\make((cast: (size_t) seed))
+                @char: index_text digits\make(case_index)
+                @char: family_text digits\make(current_family)
+                Platform\text\line("parser random mismatch")
+                Platform\text\line(reason)
+                Platform\text\line("seed")
+                Platform\text\line(seed_text)
+                Platform\text\line("index")
+                Platform\text\line(index_text)
+                Platform\text\line("family of the source")
+                Platform\text\line(family_text)
+                Platform\text\line("source")
+                Platform\text\line(text)
+                Platform\text\line("expected dump")
+                Platform\text\line(dump)
+                if: kind = 3U
+                    Platform\text\line("printed text")
+                if: kind != 3U
+                    Platform\text\line("actual dump")
+                Platform\text\line(actual)
+                if: kind = 1U
+                    first_difference\lines(dump, actual)
+                if: refusal = 0
+                    Platform\text\line("no diagnostic record from the parser")
+                if: refusal != 0
+                    @char: code_text digits\make((cast: (size_t) refusal\code))
+                    @char: line_text digits\make(refusal\line)
+                    @char: column_text digits\make(refusal\column)
+                    Platform\text\line("refusal code")
+                    Platform\text\line(code_text)
+                    Platform\text\line("refusal line")
+                    Platform\text\line(line_text)
+                    Platform\text\line("refusal column")
+                    Platform\text\line(column_text)
+                    Platform\text\line("refusal message")
+                    Platform\text\line(refusal\message)
+                    Memory\address\free(code_text)
+                    Memory\address\free(line_text)
+                    Memory\address\free(column_text)
+                Memory\address\free(seed_text)
+                Memory\address\free(index_text)
+                Memory\address\free(family_text)
+        ---
+        summary:
+            @size_t: counts
+            size_t: slot
+            const: @char: label
+            line:
+                @char: count_text digits\make(counts[slot])
+                Platform\text\line(label)
+                Platform\text\line(count_text)
+                Memory\address\free(count_text)
+        # the mismatches by kind and by the family of their source, and the refusal codes
+        hit_summary:
+            @size_t: family_hits
+            @size_t: code_hits
+            lines:
+                size_t: kind 0U
+                while: kind < 10U
+                    size_t: fam 1U
+                    while: fam < 14U
+                        size_t: count_hit family_hits[kind * 16U + fam]
+                        if: count_hit != 0U
+                            @char: kind_text digits\make(kind)
+                            @char: fam_text digits\make(fam)
+                            @char: count_text digits\make(count_hit)
+                            Platform\text\line("kind")
+                            Platform\text\line(kind_text)
+                            Platform\text\line("family")
+                            Platform\text\line(fam_text)
+                            Platform\text\line("mismatches")
+                            Platform\text\line(count_text)
+                            Memory\address\free(kind_text)
+                            Memory\address\free(fam_text)
+                            Memory\address\free(count_text)
+                        fam := fam + 1U
+                    kind := kind + 1U
+                size_t: code 0U
+                while: code < 128U
+                    size_t: code_count code_hits[code]
+                    if: code_count != 0U
+                        @char: code_text digits\make(code)
+                        @char: code_n digits\make(code_count)
+                        Platform\text\line("refusal code")
+                        Platform\text\line(code_text)
+                        Platform\text\line("refusals with this code")
+                        Platform\text\line(code_n)
+                        Memory\address\free(code_text)
+                        Memory\address\free(code_n)
+                    code := code + 1U
+        ---
+        # a body on the stack: its closer (0 none, 1 parenthesis, 2 square), its mode (1 vertical), the fields left,
+        # the dump depth of its fields, the source indentation of its lines, and whether it is the root
+        ---
+        push:
+            size_t: closer
+            size_t: mode
+            size_t: left
+            size_t: depth
+            size_t: indent
+            size_t: root
+            size_t: level
+            add:
+                if: st_top >= 64U
+                    return
+                st_closer[st_top] := closer
+                st_mode[st_top] := mode
+                st_left[st_top] := left
+                st_depth[st_top] := depth
+                st_indent[st_top] := indent
+                st_first[st_top] := 0U
+                # 2.3 (cd2946a68): a comma segment that holds a sign is an anonymous Structure; so a body with a sign has no comma,
+                # and the family 6 bodies, which write the skipped positions, are the bodies with commas
+                st_nocomma[st_top] := pick\value(2U)
+                if: current_family = 6U
+                    st_nocomma[st_top] := 0U
+                st_root[st_top] := root
+                st_level[st_top] := level
+                st_skip[st_top] := pending_skip
+                st_short[st_top] := 0U
+                pending_skip := 0U
+                st_prev[st_top] := 0U
+                st_top := st_top + 1U
+        ---
+        # family 8: one error written after the root; the grammar refuses the source, and the rule is named at each error
+        family8_text:
+            size_t: which
+            add:
+                # 2.5 and 2.6 (end of input): a bracket that needs its closer is not completed at the end of input
+                if: which = 0U
+                    text_str\add("(a b")
+                if: which = 1U
+                    text_str\add("[a")
+                # 1.4.1: a closing ordinary quote is required; an unescaped physical newline before it is an error
+                if: which = 2U
+                    text_str\add("x \"open")
+                # 1.4.2: exactly N matching quotes close the text; a run of three opens and needs three to close
+                if: which = 3U
+                    text_str\add("x \"\"\"open")
+                if: which = 4U
+                    text_str\add("x \"ab\ncd\"")
+                # 2.6.1: a marker two or more levels below the deepest open level is refused: a level cannot be skipped
+                if: which = 5U
+                    text_str\add("a\n. .")
+                # 2.5: a closing bracket without an opener is an error
+                if: which = 6U
+                    text_str\add(")")
+                # 2.5: a different closing device cannot supply a missing bracket
+                if: which = 7U
+                    text_str\add("(a]")
+                # 2.5 and 2.8: a bracket inside Mix closes no outer pair, and a grammar error inside Mix outside a string is an error
+                if: which = 8U
+                    text_str\add("x: a {)} b")
+                if: which = 9U
+                    text_str\add("{(}")
+                # 1.2, 1.4, 1.4.3, 2.5, 2.6.4, 2.7: each of these sources is refused; the rule is named at each error
+                # 1.2: the closing backtick is required
+                if: which = 10U
+                    text_str\add("`abc")
+                # 1.2: the character with code 0 is not allowed in a name
+                if: which = 11U
+                    text_str\add("`a")
+                    text_byte\add((cast: (char) 0))
+                    text_str\add("b`")
+                # 1.4.1: a closing ordinary quote must be followed by a field boundary
+                if: which = 12U
+                    text_str\add("\"a\"b")
+                # 1.4.3: a closing fence is required
+                if: which = 13U
+                    text_str\add("===\nabc")
+                # 2.7: a # followed by anything else than whitespace or the line end is an error
+                if: which = 14U
+                    text_str\add("#abc")
+                # 2.7: fences do not nest; a closing fence is required
+                if: which = 15U
+                    text_str\add("***\nabc")
+                # 2.6.4: an unmatched bracket pair at a block boundary is an error
+                if: which = 16U
+                    text_str\add("(a b\n\nz")
+                # 2.5: only a line beginning with the matching closer may return to the opener's level
+                if: which = 17U
+                    text_str\add("x: (a\nb)")
+                # 2.5 and 2.6.4: a blank line inside a bounded form reports a missing internal closer
+                # 1.2 and 1.4.1: the byte with code 0 belongs to no name and is refused outside raw text and comments (459cc2b67):
+                # a bare word with a raw byte 0, and an ordinary string with one, are refused
+                if: which = 21U
+                    text_str\add("a")
+                    text_byte\add((cast: (char) 0))
+                    text_str\add("b")
+                if: which = 22U
+                    text_str\add("\"a")
+                    text_byte\add((cast: (char) 0))
+                    text_str\add("b\"")
+                # 2.6.4.14: the outer wrapper of a Mix still needs its closing brace; at the end of input the unclosed Mix is not completed
+                if: which = 20U
+                    text_str\add("x: {\na:\n    b\n\nc\n")
+                # 2.4.19: extra colons do not allow a nesting level to be skipped: a dotted line two levels below a line with colons is an invalid jump
+                if: which = 19U
+                    text_str\add("a: b: c\n.. d\n")
+                if: which = 18U
+                    text_str\add("(a\n\nb)")
+        ---
+        # the grammar family (1 to 6) of a construct written into the current source, for the report of its mismatch
+        family_mark:
+            size_t: which
+            add:
+                family_used[which] := 1U
+        ---
+        pick:
+            size_t: bound
+            return: size_t
+            value:
+                ulonglong: x state
+                x := x ^ (x << 13U)
+                x := x ^ (x >> 7U)
+                x := x ^ (x << 17U)
+                state := x
+                return: (cast: (size_t) (x % (cast: (ulonglong) bound)))
+        ---
+        text_str:
+            @char: bytes
+            add:
+                text_put\add(bytes, Memory\text\measure(bytes))
+        ---
+        text_byte:
+            char: value
+            add:
+                @char: one (cast: (@char) Memory\count_size\allocate(1U, 1U))
+                one[0] := value
+                text_put\add(one, 1U)
+                Memory\address\free(one)
+        ---
+        text_num:
+            size_t: value
+            add:
+                @char: digit_text digits\make(value)
+                text_str\add(digit_text)
+                Memory\address\free(digit_text)
+        ---
+        text_put:
+            @char: bytes
+            size_t: count
+            add:
+                if: text_used + count + 1U > text_room
+                    size_t: wider (text_used + count + 1U) * 2U
+                    @char: grown (cast: (@char) Memory\count_size\allocate(wider, 1U))
+                    if: grown = 0
+                        return
+                    if: text_used != 0U
+                        Memory\destination_source_count\copy(grown, text, text_used)
+                    if: text != 0
+                        Memory\address\free(text)
+                    text := grown
+                    text_room := wider
+                if: count != 0U
+                    Memory\destination_source_count\copy(text + text_used, bytes, count)
+                text_used := text_used + count
+                text[text_used] := 0
+        ---
+        rec_put:
+            @char: bytes
+            size_t: count
+            add:
+                if: rec_used + count + 1U > rec_room
+                    size_t: wider (rec_used + count + 1U) * 2U
+                    @char: grown (cast: (@char) Memory\count_size\allocate(wider, 1U))
+                    if: grown = 0
+                        return
+                    if: rec_used != 0U
+                        Memory\destination_source_count\copy(grown, rec, rec_used)
+                    if: rec != 0
+                        Memory\address\free(rec)
+                    rec := grown
+                    rec_room := wider
+                if: count != 0U
+                    Memory\destination_source_count\copy(rec + rec_used, bytes, count)
+                rec[rec_used + count] := 0
+                rec_used := rec_used + count + 1U
+        ---
+        comment_find:
+            @char: text_bytes
+            size_t: text_count
+            size_t: start_at
+            @char: needle
+            size_t: needle_count
+            return: size_t
+            find:
+                size_t: at start_at
+                while: at + needle_count <= text_count
+                    if: Memory\left_right_count\compare(text_bytes + at, needle, needle_count) = 0
+                        return: at
+                    at := at + 1U
+                return: text_count
+        ---
+        typewalk:
+            @KernelArena: arena
+            @lmx: left
+            @lmx: right
+            return: size_t
+            same:
+                # 1.3: the TYPE of each typed leaf is the TypeRef of its value record; the graph of the source and the graph read
+                # from its printed text give every slot the same TypeRef. The answer is the number, counted from 1, of the first
+                # slot with another TypeRef (or whose structure differs in shape), and 0 when they agree
+                size_t: room 16U
+                @@lmx: left_branches (cast: (@@lmx) Memory\count_size\allocate(room, sizeof(@)))
+                @@lmx: right_branches (cast: (@@lmx) Memory\count_size\allocate(room, sizeof(@)))
+                @size_t: slots_at (cast: (@size_t) Memory\count_size\allocate(room, sizeof(size_t)))
+                size_t: depth 1U
+                size_t: leaf 0U
+                size_t: answer 0U
+                left_branches[0] := left
+                right_branches[0] := right
+                slots_at[0] := 0U
+                while: depth != 0U
+                    @lmx: lb left_branches[depth - 1U]
+                    @lmx: rb right_branches[depth - 1U]
+                    size_t: at slots_at[depth - 1U]
+                    if: at = length(lb)
+                        depth := depth - 1U
+                        continue
+                    slots_at[depth - 1U] := at + 1U
+                    if: length(rb) != length(lb)
+                        answer := leaf + 1U
+                        break
+                    @@: slots_l (cast: (@@) lb\storage)
+                    @@: slots_r (cast: (@@) rb\storage)
+                    @byte: value_l (cast: (@byte) slots_l[at])
+                    @byte: value_r (cast: (@byte) slots_r[at])
+                    @lmx: type_l Records\value\type_of(value_l)
+                    @lmx: type_r Records\value\type_of(value_r)
+                    leaf := leaf + 1U
+                    if: type_l != type_r
+                        answer := leaf
+                        break
+                    @KernelTypeFields: fields_l (cast: (@KernelTypeFields) type_l\storage)
+                    if: fields_l\family = Types\arena_to_ref_lmx\structure(arena)
+                        if: depth = room
+                            @@lmx: left_more (cast: (@@lmx) Memory\count_size\allocate(room * 2U, sizeof(@)))
+                            @@lmx: right_more (cast: (@@lmx) Memory\count_size\allocate(room * 2U, sizeof(@)))
+                            @size_t: slots_more (cast: (@size_t) Memory\count_size\allocate(room * 2U, sizeof(size_t)))
+                            size_t: copy_at 0U
+                            while: copy_at < room
+                                left_more[copy_at] := left_branches[copy_at]
+                                right_more[copy_at] := right_branches[copy_at]
+                                slots_more[copy_at] := slots_at[copy_at]
+                                copy_at := copy_at + 1U
+                            Memory\address\free(left_branches)
+                            Memory\address\free(right_branches)
+                            Memory\address\free(slots_at)
+                            left_branches := left_more
+                            right_branches := right_more
+                            slots_at := slots_more
+                            room := room * 2U
+                        left_branches[depth] := (cast: (@lmx) value_l)
+                        right_branches[depth] := (cast: (@lmx) value_r)
+                        slots_at[depth] := 0U
+                        depth := depth + 1U
+                Memory\address\free(left_branches)
+                Memory\address\free(right_branches)
+                Memory\address\free(slots_at)
+                return: answer
+        ---
+        dump_str:
+            @char: bytes
+            add:
+                dump_put\add(bytes, Memory\text\measure(bytes))
+        ---
+        dump_num:
+            size_t: value
+            add:
+                @char: digit_text digits\make(value)
+                dump_str\add(digit_text)
+                Memory\address\free(digit_text)
+        ---
+        dump_slice:
+            size_t: start
+            size_t: count
+            add:
+                dump_put\add(text + start, count)
+        ---
+        dump_indent:
+            size_t: level
+            add:
+                size_t: columns 2U * level
+                while: columns != 0U
+                    dump_str\add(" ")
+                    columns := columns - 1U
+        ---
+        dots:
+            size_t: count
+            add:
+                size_t: at 0U
+                while: at < count
+                    if: at != 0U
+                        text_str\add(" ")
+                    text_str\add(".")
+                    at := at + 1U
+        ---
+        prefix:
+            size_t: top
+            add:
+                if: dotted = 0U
+                    indent_text\add(st_indent[top])
+                if: dotted != 0U && st_level[top] != 0U
+                    family_mark\add(1U)
+                    dots\add(st_level[top])
+                    # 2.4 (NS-46): a number that begins with a point follows the level dots directly: ..5
+                    if: dot_glue = 0U
+                        text_str\add(" ")
+        ---
+        indent_text:
+            size_t: columns
+            add:
+                while: columns != 0U
+                    text_str\add(" ")
+                    columns := columns - 1U
+        ---
+        dump_put:
+            @char: bytes
+            size_t: count
+            add:
+                if: dump_used + count + 1U > dump_room
+                    size_t: wider (dump_used + count + 1U) * 2U
+                    @char: grown (cast: (@char) Memory\count_size\allocate(wider, 1U))
+                    if: grown = 0
+                        return
+                    if: dump_used != 0U
+                        Memory\destination_source_count\copy(grown, dump, dump_used)
+                    if: dump != 0
+                        Memory\address\free(dump)
+                    dump := grown
+                    dump_room := wider
+                if: count != 0U
+                    Memory\destination_source_count\copy(dump + dump_used, bytes, count)
+                dump_used := dump_used + count
+                dump[dump_used] := 0
+        # the decimal digits of a value, as a new text
+        ---
+        digits:
+            size_t: value
+            return: @char
+            make:
+                @char: out (cast: (@char) Memory\count_size\allocate(24U, 1U))
+                size_t: rest value
+                size_t: count 0U
+                if: rest = 0U
+                    out[0] := (cast: (char) 48)
+                    count := 1U
+                while: rest != 0U
+                    out[count] := (cast: (char) (48U + rest % 10U))
+                    rest := rest / 10U
+                    count := count + 1U
+                size_t: low 0U
+                size_t: high count - 1U
+                while: low < high
+                    char: swap out[low]
+                    out[low] := out[high]
+                    out[high] := swap
+                    low := low + 1U
+                    high := high - 1U
+                out[count] := 0
+                return: out

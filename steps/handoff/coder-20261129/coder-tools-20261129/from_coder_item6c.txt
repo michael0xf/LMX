@@ -1,0 +1,33 @@
+   6b. **П1.1 — В РАБОТЕ (код с 11:46; Sol с Астрой согласовали П1.1 как частичный шаг в 11:40 и уточнили в 12:05).**
+      Решение по NAMES-3 (`DESIGN-NAMES-3.md`): общие предпосылки — П1 обычное значение `[]char` (Array<Char>), П2
+      вставка поля в ТОТ ЖЕ экземпляр Structure (первая реализация договора книги `sys\reserve`/`sys\resize`), обычный
+      `sys\member` — через заполненную системную Structure (отдельной таблицы диспетчеризации НЕТ); `sys\place`/`sys\field`
+      — рабочие имена, их код — только после точного контроля общего PLACE и обычного пути sys. Проект П1.1 —
+      `DESIGN-P1-1.md`. **Код лежит в рабочем дереве НЕЗАКОММИЧЕННЫМ (пять файлов + манифест):**
+      `selfbuild/src/l2src/l2_graph_build.lm2` (база `char` в `lm_graph_build_type_reference`; затвор «квадратный
+      литерал»; статический допуск элементов строкой char `lm_graph_char_literals`), `lmx_graph.lm2` (`lmx_graph_length`
+      знает Array<Char>), `lmx_graph_run.lm2` (`lmx_graph_array_chars`; Array<Char> проходит как значение; слово-литерал
+      как значение → `lmx_graph_literal_chars`; декодер разделён: `lmx_graph_string_bytes` — байты и длина, нуль —
+      данные; `lmx_graph_string_value` — договор имени, отказывает нулю), `lmx_types.lm2` (фиксированные описания
+      `char` и `[]char` рядом с `int`/`[]int`; `lmx_types_reference`, `lmx_types_composed_base`,
+      `lmx_types_reference_details` знают базу char), `selfbuild/tools/build.lm2` (два поля `char_type_ref`,
+      `char_array_type_ref` в записи `LmxTypes`), `selfbuild/inputs.sha256`.
+      Кандидаты: `stage-p1-01` / `coder-p101` (значение литерала работает: p03, p04, p07, p11; написанные массивы — нет:
+      база char не составляла тип), `stage-p1-02` / `coder-p102` (build answered 1: `lmx_types_composed_base` знает
+      только int), `stage-p1-03` / `coder-p103` — цепочка запущена 12:26 (журнал
+      `build2/coder-grammar-20261127/p1-03/chain.out`, конец — `CHAIN-DONE`).
+      Проверки с ожиданиями до запуска: `python -I p1-01/p1_check.py BASE_GRAPH CAND_GRAPH OUT` (сверена базой самой
+      с собой в 11:54: 13 отказов новых ожиданий, 7 проходов прежних; p11 исправлено до первого прогона: 3, не 4).
+      gdb-измерения (скрипт `gdb_array.txt` в Temp, точка входа `lmx_graph_length`): `"a+b"` — 61 2B 62, `"A\\B"` —
+      41 5C 42, `""` — 0, `"a\0b"` — 61 00 62. Временный литерал из поставщика: напрямую (`length(Provider\Make())`,
+      `Make(return: "a+b")`) — 3; удержанный в `@:` месте — ответ 4 и на базе для готового массива int (q03): граница
+      маршрута. Hosted: 40 исходников `tests/dyn` со строками — L1 равно базе (`p1-01/p1_hosted_sweep.py`).
+      После третьей цепочки: `p1_check.py`, gdb по написанным массивам, `g1a_light.sh`, набор фикстур графа
+      (`graph_set.sh … hosted-assign-01/accept/graph/graph-rows`), полный hosted-обход, свидетельство, коммит, пуш,
+      широкие проверки на копии стадии.
+      **Если сеанс оборвётся до публикации:** вернуть шесть файлов к HEAD (`git checkout HEAD --
+      selfbuild/src/l2src/l2_graph_build.lm2 selfbuild/src/l2src/lmx_graph.lm2
+      selfbuild/src/l2src/lmx_graph_run.lm2 selfbuild/src/l2src/lmx_types.lm2 selfbuild/tools/build.lm2
+      selfbuild/inputs.sha256`); стадии и сценарии сохранены.
+      HEAD = origin/main = `c11c83761` (11:41: широкие проверки набора `coder-assign02` записаны; под ним `c136ef40f`
+      Sol — реорганизация: ТЗ в `projects/graph-input.md`, договор в `docs/spec/reference/field-name-keys.md`).

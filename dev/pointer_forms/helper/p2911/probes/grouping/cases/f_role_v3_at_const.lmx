@@ -1,0 +1,14 @@
+# v3 bare @ + const
+Case:
+    int: seen 0
+    myOp:
+        left: @
+        depth: int
+        right: @
+        const: PRIORITY 100
+    run:
+        int: p sys\priority("myOp")
+        if: p = 100
+            data\seen := p
+        else:
+            data\seen := 1 / 0

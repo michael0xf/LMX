@@ -1,0 +1,82 @@
+C99Native_graphics_qoi:
+    component :[]char "graphics:qoi"
+    Types:
+        lmx_graphics_qoi_readonly_char_cb6b0f6e1b:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_graphics_qoi_readonly_qoi_desc_32e89d4622:
+            source :[]char "const qoi_desc *"
+            role :[]char "parameter"
+        lmx_graphics_qoi_readonly_void_6c3fac0109:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_3d56ff4bdb00c6eb:
+            symbol :[]char "qoi_decode"
+            header :[]char "qoi.h"
+            signature :[]char "void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )"
+            source :[]char "third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 289
+            Aliases:
+                item0 :[]char "lmx_graphics_qoi_readonly_void_6c3fac0109"
+            Conditions:
+                item0 :[]char "ifndef QOI_H"
+            Targets:
+                item0 :[]char "LMX::qoi"
+        capi_de18374fa8b80584:
+            symbol :[]char "qoi_encode"
+            header :[]char "qoi.h"
+            signature :[]char "void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 278
+            Aliases:
+                item0 :[]char "lmx_graphics_qoi_readonly_void_6c3fac0109"
+                item1 :[]char "lmx_graphics_qoi_readonly_qoi_desc_32e89d4622"
+            Conditions:
+                item0 :[]char "ifndef QOI_H"
+            Targets:
+                item0 :[]char "LMX::qoi"
+        capi_0f9e4e5c78e5c435:
+            symbol :[]char "qoi_read"
+            header :[]char "qoi.h"
+            signature :[]char "void * qoi_read ( const char * filename , qoi_desc * desc , int channels )"
+            source :[]char "third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 265
+            Aliases:
+                item0 :[]char "lmx_graphics_qoi_readonly_char_cb6b0f6e1b"
+            Conditions:
+                item0 :[]char "ifndef QOI_H"
+                item1 :[]char "ifndef QOI_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::qoi"
+        capi_fcd773a6b86139d2:
+            symbol :[]char "qoi_write"
+            header :[]char "qoi.h"
+            signature :[]char "int qoi_write ( const char * filename , const void * data , const qoi_desc * desc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 252
+            Aliases:
+                item0 :[]char "lmx_graphics_qoi_readonly_char_cb6b0f6e1b"
+                item1 :[]char "lmx_graphics_qoi_readonly_void_6c3fac0109"
+                item2 :[]char "lmx_graphics_qoi_readonly_qoi_desc_32e89d4622"
+            Conditions:
+                item0 :[]char "ifndef QOI_H"
+                item1 :[]char "ifndef QOI_NO_STDIO"
+            Targets:
+                item0 :[]char "LMX::qoi"

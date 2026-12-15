@@ -1,0 +1,182 @@
+# Numeric conveniences use the selected scalar arithmetic/comparison profile.
+# Values travel as explicit type/value records. A shared loop consumes the
+# actual finite typed Array and invokes one ordinary binary operation per item.
+# Default seeds are int zero/one; callers may supply their profile's own record.
+FxNumericFold:
+    @: items initial
+    multiply :int
+    return: @
+    fold:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        @: heldItems := items, total := initial
+        product :int multiply
+        FxSeqInfo\get(heldItems)
+        i :int 0
+        while: i < length(heldItems)
+            value :@ FxSeqRead\read(heldItems i)
+            if: product != 0
+                total := (record((total@ * value@)))
+            else:
+                total := (record((total@ + value@)))
+            i += 1
+        return: total
+
+FxSum:
+    @: items initial := (record(0))
+    return: @
+    sum:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        return: FxNumericFold\fold(items initial 0)
+
+FxProduct:
+    @: items initial := (record(1))
+    return: @
+    product:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        return: FxNumericFold\fold(items initial 1)
+
+FxNumericExtreme:
+    items :@
+    greatest :int
+    return: @
+    find:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        FxSeqInfo\get(items)
+        if: length(items) = 0
+            throw: SequenceSize()
+        value :@ FxSeqRead\read(items 0)
+        int: at := 0, i := 1
+        while: i < length(items)
+            @:
+                candidate := FxSeqRead\read(items i)
+                selected := FxNumericPair\choose(value candidate greatest)
+            if: selected != value
+                value := selected
+                at := i
+            i += 1
+        return: FxTwo\make(value, (record(at)))
+
+FxMinimum:
+    items :@
+    return: @
+    minimum:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        result :@ FxNumericExtreme\find(items 0)
+        return: result[0]
+
+FxMaximum:
+    items :@
+    return: @
+    maximum:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        result :@ FxNumericExtreme\find(items 1)
+        return: result[0]
+
+FxArgMin:
+    items :@
+    return: int
+    argMin:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        result :@ FxNumericExtreme\find(items 0)
+        return: result[1]@
+
+FxArgMax:
+    items :@
+    return: int
+    argMax:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        result :@ FxNumericExtreme\find(items 1)
+        return: result[1]@
+
+FxExtrema:
+    items :@
+    return: @
+    extrema:
+        throws: copy(@(FxThrows\sequence)) FxRecordArity
+        return: FxTwo\make(FxMinimum\minimum(items), FxMaximum\maximum(items))
+
+FxNumericPair:
+    @: first second
+    greatest :int
+    return: @
+    choose:
+        order :int ((second@ > first@) - (second@ < first@))
+        if: (greatest = 0 && order < 0) || (greatest != 0 && order > 0)
+            return: second
+        return: first
+
+FxMin:
+    @: first second
+    return: @
+    min:
+        return: FxNumericPair\choose(first second 0)
+
+FxMax:
+    @: first second
+    return: @
+    max:
+        return: FxNumericPair\choose(first second 1)
+
+FxMinMax:
+    @: first second
+    return: @
+    minMax:
+        if: second@ < first@
+            return: FxTwo\make(second first)
+        return: FxTwo\make(first second)
+
+FxClamp:
+    @: value lower upper
+    return: @
+    clamp:
+        throws: NumericDomain
+        if: upper@ < lower@
+            throw: NumericDomain()
+        return: FxMin\min(FxMax\max(value lower), upper)
+
+FxSign:
+    value :@
+    return: int
+    sign:
+        return: (value@ > 0) - (value@ < 0)
+
+# Exact integer helpers select bigint explicitly, avoiding MIN_INT negation
+# and intermediate machine overflow. Machine narrowing is a caller conversion.
+FxGcd:
+    bigint: first second
+    return: bigint
+    gcd:
+        if: first < 0
+            first := -first
+        if: second < 0
+            second := -second
+        while: second != 0
+            rest :bigint (first % second)
+            first := second
+            second := rest
+        return: first
+
+FxLcm:
+    bigint: first second
+    return: bigint
+    lcm:
+        if: first = 0 || second = 0
+            return: 0
+        result :bigint ((first / FxGcd\gcd(first second)) * second)
+        if: result < 0
+            result := -result
+        return: result
+
+# Floor quotient, unlike the target C99 truncating division for negative input.
+FxDivMod:
+    bigint: dividend divisor
+    return: @
+    divMod:
+        throws: NumericDomain
+        if: divisor = 0
+            throw: NumericDomain()
+        bigint: quotient := dividend / divisor, remainder := dividend % divisor
+        if: remainder != 0 && ((remainder < 0) != (divisor < 0))
+            quotient -= 1
+            remainder += divisor
+        return: (quotient; remainder)

@@ -1,0 +1,17 @@
+{
+  "parser": "lmx-dev/js-parser",
+  "profile": "repair-2026-12-14",
+  "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+  "results": [
+    {
+      "source": "tests/l2/current/os_twins/recursion_os.lm2",
+      "status": "parsed",
+      "statements": 30,
+      "tokens": 112,
+      "errors": [],
+      "unsupported": []
+    }
+  ],
+  "execution": "completed",
+  "result": "accepted"
+}

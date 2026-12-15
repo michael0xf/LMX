@@ -1,0 +1,7 @@
+ReadBmpAnalyse:
+    bmp :@image\libnsbmp\bmp_image
+    size :size_t
+    data :@uint8_t
+    return: image\libnsbmp\bmp_result
+    run:
+        return: image\libnsbmp\bmp_analyse(bmp size data)

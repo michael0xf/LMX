@@ -1,0 +1,7 @@
+WriteCaption:
+    terminal :@ui\terminal\libvterm\VTerm
+    const: bytes :@char
+    return: size_t
+    run:
+        length :size_t 3
+        return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)

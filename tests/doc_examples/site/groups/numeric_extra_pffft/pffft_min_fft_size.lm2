@@ -1,0 +1,3 @@
+int:
+    measured := math\transform\pffft\pffft_min_fft_size(transform)
+    atLeast16 := measured >= 16

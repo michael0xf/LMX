@@ -1,0 +1,1 @@
+int: observed := image\tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected

@@ -1,0 +1,1 @@
+int: bytes := document\xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2

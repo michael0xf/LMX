@@ -1,0 +1,12 @@
+# Z3 probe (helper, 5 Dec 2026): comparison of two raw quoted series only.
+# same = ("""a""" = """a"""), diff = ("""a""" = """b"""). Answer as-is if the comparison refuses.
+(
+    Observed:
+        int: same 0
+        int: diff 0
+)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\same := ("""a""" = """a""")
+    shared\Observed\diff := ("""a""" = """b""")
+main()

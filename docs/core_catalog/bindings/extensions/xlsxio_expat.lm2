@@ -1,0 +1,56 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "../../examples/more_data_expat_events.h"
+
+ExpatNative:
+    Events:
+        lmxType :[]char "Events"
+        cType :[]char "more_data_xml_events"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_data_expat_events.h"
+        binding :[]char "native_alias"
+        component :[]char "xlsxio:expat"
+        target :[]char "LMX::expat"
+        source :[]char "docs/core_catalog/examples/more_data_expat_events.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    StartCallbackCall:
+        return: document\markup\expat\XML_StartElementHandler
+        run:
+            return: c.more_data_xml_start
+    ---
+    StartCallbackCallSignature :: StartCallbackCall
+    startCallback :@StartCallbackCallSignature @(StartCallbackCall\run)
+    EndCallbackCall:
+        return: document\markup\expat\XML_EndElementHandler
+        run:
+            return: c.more_data_xml_end
+    ---
+    EndCallbackCallSignature :: EndCallbackCall
+    endCallback :@EndCallbackCallSignature @(EndCallbackCall\run)
+    TextCallbackCall:
+        return: document\markup\expat\XML_CharacterDataHandler
+        run:
+            return: c.more_data_xml_text
+    ---
+    TextCallbackCallSignature :: TextCallbackCall
+    textCallback :@TextCallbackCallSignature @(TextCallbackCall\run)
+    XML_FALSECall:
+        return: int
+        run:
+            return: c.XML_FALSE
+    ---
+    XML_FALSECallSignature :: XML_FALSECall
+    XML_FALSE :@XML_FALSECallSignature @(XML_FALSECall\run)
+    XML_STATUS_OKCall:
+        return: document\markup\expat\enum_XML_Status
+        run:
+            return: c.XML_STATUS_OK
+    ---
+    XML_STATUS_OKCallSignature :: XML_STATUS_OKCall
+    XML_STATUS_OK :@XML_STATUS_OKCallSignature @(XML_STATUS_OKCall\run)
+    XML_TRUECall:
+        return: int
+        run:
+            return: c.XML_TRUE
+    ---
+    XML_TRUECallSignature :: XML_TRUECall
+    XML_TRUE :@XML_TRUECallSignature @(XML_TRUECall\run)

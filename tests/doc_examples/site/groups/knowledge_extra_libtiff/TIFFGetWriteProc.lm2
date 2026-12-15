@@ -1,0 +1,5 @@
+ReadTIFFGetWriteProc:
+    inputTIFF1 :@image\tiff\libtiff\TIFF
+    return: image\tiff\libtiff\TIFFReadWriteProc
+    run:
+        return: image\tiff\libtiff\TIFFGetWriteProc(inputTIFF1)

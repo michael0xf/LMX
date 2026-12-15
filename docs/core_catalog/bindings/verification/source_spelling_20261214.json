@@ -1,0 +1,139 @@
+{
+  "format": "lmx.binding-source-spelling-migration.v1",
+  "baseline_commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+  "status": "EXACT_SYS_STORAGE_SPELLING_CHANGE",
+  "scope": "Every changed indexed native adapter equals its retained base bytes with sys\\storage( replaced by sys.storage(. C contracts, DATA, aliases and call arguments are unchanged. No native or LMX execution.",
+  "sources": [
+    {
+      "source": "bindings/archive.lm2",
+      "before": "42f8e9add8258bae5f43bd484cb3958b7c01b9d1d73b5e59874cd2d9ae33e517",
+      "after": "8058aa691fbf4f7975ff1bc62ade359191e4467a34ed2318c83c3cdee3949e70",
+      "substitutions": 4
+    },
+    {
+      "source": "bindings/astro.lm2",
+      "before": "93c788144007a2103553557b233c2dcb72d5a63e38e931756f7ef18195b644a3",
+      "after": "e48df82ef27dcb2dcbb67eb486820eabb90fada20113cd2ab23056ad01066370",
+      "substitutions": 213
+    },
+    {
+      "source": "bindings/audio.lm2",
+      "before": "41f722b9b413ddd0eeaa5fdc8250a6f6f1a36a209e300c8574706d591a0c14f5",
+      "after": "f78f137b80197b3514e9fa6ad91b6788c02b228d287f1c1eb567f35e44cefb77",
+      "substitutions": 4
+    },
+    {
+      "source": "bindings/code.lm2",
+      "before": "0d1a7bc71e10a86e5023ddfbdb8c999e21ce3db6d828303ead61a22ec88d7a5c",
+      "after": "b5f5bb2eedc92f99480b28d82cc8d24f4fc687a27de76b236ec832df69f0c072",
+      "substitutions": 1
+    },
+    {
+      "source": "bindings/crypto.lm2",
+      "before": "34f74f4b4f227ceb00839ab06685b5614ffe2e45baac13c36a0275462449a6c0",
+      "after": "f934a2c1d2fd2e4c3000343e1a18dc2ca2e4f4ce556a9d63aa8080e21cad4cd3",
+      "substitutions": 287
+    },
+    {
+      "source": "bindings/db.lm2",
+      "before": "1d1027623a04784eac7f1ce904e84dd9209ab6097618d109bacd8106ba0c29d0",
+      "after": "25e6e3313ca3e63ec59f0df8da8e4a2d06711ed509cb1cf1bb4afab7607e20a6",
+      "substitutions": 1
+    },
+    {
+      "source": "bindings/document.lm2",
+      "before": "8aed6d1170fb8eabcfc6dbbdb97fb496229c0c0382fabc7c8458c2c7f16210a5",
+      "after": "79b5c0b5d80746cbdfbe81e58812f943d6b6cb5a00206725bc1d59d01b64db2b",
+      "substitutions": 289
+    },
+    {
+      "source": "bindings/fs.lm2",
+      "before": "af3210021921a78983273b2ca9e7bf99efc2199f75d406670c51acbcd50b2467",
+      "after": "41c08d6880b427c3cb3b8da383b52c8b596215a9c1cfb938ffb091f91abcc6d1",
+      "substitutions": 1
+    },
+    {
+      "source": "bindings/geo.lm2",
+      "before": "1a9aa1e2c11d8c89219f415e9be5aafb0b6479f2d68f18e7aef670b4d64322e1",
+      "after": "91ddc0d96bbd5af5719f32c1a7b9f961fa075bbdc0ee41cf17166a57dd2053aa",
+      "substitutions": 3
+    },
+    {
+      "source": "bindings/hash.lm2",
+      "before": "4ee29939ac1984e548639f95188e2732f2e10f6d06865eebc87d45b239f16b66",
+      "after": "017c0ded0cbf2795436e4057f29fbe482cd3a5696a95d18a2fed24c4ce641479",
+      "substitutions": 14
+    },
+    {
+      "source": "bindings/image.lm2",
+      "before": "fc13178e6fa6871ad32d7c01ebda75764a4ca14e4ff24182f713720b3e994cff",
+      "after": "21ca5b4a9f72752100fcbe77a2c082da7a3003b093abb0b7269fd3046a2c4095",
+      "substitutions": 50
+    },
+    {
+      "source": "bindings/math.lm2",
+      "before": "a6de46955ddf83e0990efb5db8f3ee3a1b92c7592a64757d6d68150ef672e1b0",
+      "after": "85124dfb468e32dc0043a2a4ceeb5fea9d17fa95cd3b47650832c107802ca896",
+      "substitutions": 544
+    },
+    {
+      "source": "bindings/net.lm2",
+      "before": "d1f111c1b21b5f0577697e19143ca4a8b43837da56efa07dd64a5d4620bab55e",
+      "after": "9ace06f31de0b86c861838e587ae71b80a40c763d6365c8d6ccfabf7b1d4477b",
+      "substitutions": 8
+    },
+    {
+      "source": "bindings/number.lm2",
+      "before": "9b80b53c833a3b1cb82ce8f391b5c75cb5c4a6cf1e9c1b9478db2181f4a2f70f",
+      "after": "b88ce75972299131a03d0cc9054f08360b2102feb173629abac1bc23d4c48b5e",
+      "substitutions": 2
+    },
+    {
+      "source": "bindings/orbit.lm2",
+      "before": "8cb9c7f6f7b926b4eb6652b38fcaf0d1ba2859ed71f51c59c44c250b61faa389",
+      "after": "91a9d1a86272bfc188d26d2acb10a76b5573af1a2252d67c3f60e23076619f67",
+      "substitutions": 4
+    },
+    {
+      "source": "bindings/os.lm2",
+      "before": "a9c38018aebf20d0685fa8bdd5be659fca42b09d02a8678be6b26743cbfef4a1",
+      "after": "bff4381e65b26a84d6dad8c916d126b0f8c5d4e1e251ad07327761febf2700d4",
+      "substitutions": 2
+    },
+    {
+      "source": "bindings/random.lm2",
+      "before": "7e2000492b29006bfa38a7aad3217ab638f7079c56d96a93a0b8617d4c9d6c39",
+      "after": "b46515ed2a16ad69cbebf9378f782ba6ecdc23e1f260d4e8269d4dce7a7bc24c",
+      "substitutions": 5
+    },
+    {
+      "source": "bindings/seq.lm2",
+      "before": "31d0c253e341e611c714bd674ab8788b95d808211ab3e857d4fdd6db68bbd59f",
+      "after": "6c42a1052406a98da09501f99dd74155be2ee5dc6934a8f74fce6d91a3681f9a",
+      "substitutions": 10
+    },
+    {
+      "source": "bindings/text.lm2",
+      "before": "6e6911547fec7663476ce56ff45f73078cb0a9412e64d3287a36e2407cb17e93",
+      "after": "e3844fa058cd946c4b50a9e298efb6ba06a420dfc159bfad82febcf48a865ae1",
+      "substitutions": 1
+    },
+    {
+      "source": "bindings/ui.lm2",
+      "before": "7a4859094ee71d6dd4cc3ba7dfa879b2c7ee5f7a98a3e44be4752a7ca5d5e74e",
+      "after": "e4abf9fd10ca727427ead02249b9ba94dcf39fc54b1dbc37ef831ba800c3fc16",
+      "substitutions": 4
+    },
+    {
+      "source": "bindings/video.lm2",
+      "before": "e502bbcfa2bd109922a4fd3e8dc429571f7b7477601627035670cdd3055756d5",
+      "after": "1d7d490deb488279a9b1519ab121a0e9ca7e6310de58e096c9ab5ba719f7687d",
+      "substitutions": 3
+    }
+  ],
+  "binding_index_sha256_before": "edd7d3020b6601d973fc57ca96cb977058ca0cfe269dee13c842913d3faa81ed",
+  "binding_index_sha256_after_source_update": "d225fd9a175367439f9b0d367a7aff059c4f4a15fd49012048dbdaec6e6d7bf4",
+  "production_p0": "NOT_RUN",
+  "translator": "NOT_RUN",
+  "runtime": "NOT_RUN"
+}

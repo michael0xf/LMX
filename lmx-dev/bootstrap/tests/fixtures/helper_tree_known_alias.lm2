@@ -1,0 +1,18 @@
+include: "<stdlib.h>"
+
+probe:
+    helper:
+        pointer :@int
+        return: int
+        read:
+            return: pointer@
+    wrapped:
+        pointer :@int
+        return: int
+        read:
+            return: helper\read(pointer)
+    run:
+        opaque :@int c.calloc(1U, sizeof(int))
+        wrapped\read(opaque)
+        value :int
+        wrapped\read(@value)

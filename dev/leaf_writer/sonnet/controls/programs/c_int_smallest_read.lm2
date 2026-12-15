@@ -1,0 +1,10 @@
+# c_int_smallest_read: a path reads the smallest value (c.int).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    c.int: x -2147483648
+)
+int: a 41
+if: S\x = -2147483648
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

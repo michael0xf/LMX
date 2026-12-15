@@ -1,0 +1,22 @@
+# Legacy bootstrap probe, syntax and observed behavior of 6 December 2026.
+# New target: inside 1507, outside 2. The second apply inherits factor 1 from both.
+# See REPORT.md for the version comparison.
+probe:
+    scale:
+        factor_value:
+            int: factor 1
+            int: value 0
+            return: int
+            apply:
+                return: factor * value
+            both:
+                int: first apply(3 5)
+                int: second apply(value := 7)
+                return: first * 100 + second
+    ---
+    Seen:
+        int: inside 0
+        int: outside 0
+    run:
+        Seen\inside := scale\factor_value\both()
+        Seen\outside := scale\factor_value\apply(value := 2)

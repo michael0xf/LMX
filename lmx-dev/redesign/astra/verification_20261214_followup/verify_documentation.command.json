@@ -1,0 +1,21 @@
+{
+  "name": "verify_documentation",
+  "cwd": "/workspace/scratch/1e645dba9ee8/LMX",
+  "argv": [
+    "python3",
+    "-B",
+    "docs/spec/tools/verify_documentation.py",
+    "--root",
+    "/workspace/scratch/1e645dba9ee8/LMX/docs/spec",
+    "--report",
+    "/workspace/scratch/79fc3ca11f58/final-doc-checks/verify_documentation.json"
+  ],
+  "started_at_utc": "2026-12-14T21:18:18.942842+00:00",
+  "finished_at_utc": "2026-12-14T21:18:21.780447+00:00",
+  "elapsed_seconds": 2.838,
+  "returncode": 0,
+  "status": "PASS",
+  "report": "/workspace/scratch/79fc3ca11f58/final-doc-checks/verify_documentation.json",
+  "stdout_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/verify_documentation.stdout.log",
+  "stderr_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/verify_documentation.stderr.log"
+}

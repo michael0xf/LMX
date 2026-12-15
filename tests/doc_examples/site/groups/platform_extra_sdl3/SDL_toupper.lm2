@@ -1,0 +1,5 @@
+UppercaseInitial:
+    return: int
+    run:
+        ascii :int 122
+        return: text\sdl\toupper(ascii)

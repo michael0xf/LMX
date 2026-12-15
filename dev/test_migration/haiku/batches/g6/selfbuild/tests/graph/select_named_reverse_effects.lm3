@@ -1,0 +1,35 @@
+# #callable-observations C30: named actuals written in the reverse order, with effects: the map changes, the effects run
+# once, in written order (book #callable-observations).
+@: Observed (
+    int: seen 0
+    int: r 0
+)
+@: t1_case (
+    return: int
+    t1:
+        Observed\seen := Observed\seen * 10 + 1
+        return: 1
+    end: t1
+)
+@: t2_case (
+    return: int
+    t2:
+        Observed\seen := Observed\seen * 10 + 2
+        return: 2
+    end: t2
+)
+@: f_case (
+    int: a
+    int: b
+    return: int
+    f:
+        return: a * 10 + b
+    end: f
+)
+@: main_case (
+    main:
+        Observed\r := f_case\f(b := t1_case\t1(); a := t2_case\t2())
+    end: main
+)
+main_case\main()
+

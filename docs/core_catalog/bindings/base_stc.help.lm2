@@ -1,0 +1,88 @@
+C99Help_base_stc:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:stc"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "seq.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_stc.lmx"
+    methodGuide :[]char "help/base_stc.md#method-capi_db858b3d4647e394"
+    Brief:
+        title :[]char "STC containers and regular expressions"
+        summary :[]char "Typed C container templates, strings, views and regular expressions. Compiled regex programs are owned objects released with cregex_drop."
+        operation :[]char "Count the explicit capturing groups in (a)(b)."
+        nativeSymbol :[]char "cregex_captures"
+        cDeclaration :[]char "int cregex_captures ( const cregex * re )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "5.0"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "STC — контейнеры и регулярные выражения"
+            summary :[]char "Типизированные шаблоны C-контейнеров, строки, представления и регулярные выражения. Скомпилированное выражение освобождается через cregex_drop."
+            operation :[]char "Подсчёт явных захватывающих групп в (a)(b)."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Check compilation success and retain the regex program through the query; release it with cregex_drop afterward."
+    ---
+    Fixture:
+        entry :[]char "capi_db858b3d4647e394"
+        adapter :[]char "seq\\cregex_captures"
+        call :[]char "seq\\cregex_captures"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "re"
+            meaning :[]char "A cregex successfully compiled from the exact pattern (a)(b) with default flags."
+    ---
+    Examples:
+        usage:
+            const: re :@seq\stc\cregex
+            return: int
+            run:
+                return: seq\cregex_captures(re)
+    ---
+    Tests:
+        file :[]char "base_stc.help.lm2"
+        entry :[]char "C99Help_base_stc\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_stc\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Count the explicit capturing groups in (a)(b)."
+        behavior:
+            const: re :@seq\stc\cregex
+            return: int
+            check:
+                const: input00_00 :@seq\stc\cregex re
+                actual00 :int C99Help_base_stc\Examples\usage\run(input00_00)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/stc/include/stc/priv/cregex_prv.c"
+            line :int 1283
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns prog->nsubids; the entire-match slot is added separately by the matching routine."
+            sha256 :[]char "ebbe3553c8c829e76b8be1307781e4680dc524245b48ad67d227fa9d18d1afea"
+        upstream000:
+            url :[]char "https://codeload.github.com/stclib/STC/tar.gz/refs/tags/v5.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/stclib/STC/releases/tag/v5.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/stc/include/stc/priv/cregex_prv.c"
+            line :int 1283
+            kind :[]char "c_source"
+            symbol :[]char "cregex_captures"
+            sha256 :[]char "ebbe3553c8c829e76b8be1307781e4680dc524245b48ad67d227fa9d18d1afea"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1283"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1283"

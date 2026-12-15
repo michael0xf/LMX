@@ -1,0 +1,21 @@
+[coder] Drop the three exact attribute rules of the deleted documentation packets; keep the patch pattern
+
+The author's commit b23b7b834 removed the old documentation packets of
+docs/tasks (22-Nov-2026*, 23-Nov-2026, -2, -4). The three exact rules of
+.gitattributes that kept one document of each of them byte for byte now name
+absent paths; they are removed with their comment.
+
+The general pattern docs/tasks/**/*.patch -text stays with its comment: it was
+introduced by f6bfe9ff87 as a general rule (the patches of the author's packets
+are stored byte for byte with their own line ends), and the deletion of the old
+snapshots did not change the format of a future import. No tracked file matches
+it today; git check-attr still answers text: unset for any .patch under
+docs/tasks.
+
+Checks: python tools/check_docs.py OK; the tool's docs check OK (index 298).
+No build: .gitattributes and the records only.
+
+Decision of Sol: CODER-D4-CTRL-DONE-20261125-01-ATTR-ANSWER.
+Records: plan 29.5, current, the C99 witness.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

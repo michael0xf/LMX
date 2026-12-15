@@ -1,0 +1,24 @@
+batch	name	base	attempt	new_min_lines	new_answer	old_min_lines	old_answer	new_file	old_file
+g3	path_write_native_level2.lm2	PASS	run 3	5	run answered 3	2	PASS	path_write_native_level2.new.lm2	path_write_native_level2.old.lm2
+g4	receiver_code_refused.lm3	run 3	PASS	2	PASS	1	run answered 3	receiver_code_refused.new.lm3	receiver_code_refused.old.lm3
+g4	receiver_data_refused.lm3	run 3	PASS	2	PASS	1	run answered 3	receiver_data_refused.new.lm3	receiver_data_refused.old.lm3
+g5	root_callable_before_line.lm3	PASS	run 3	5	run answered 3	1	PASS	root_callable_before_line.new.lm3	root_callable_before_line.old.lm3
+g5	saved_address.lm3	PASS	run 3	3	run answered 3	2	PASS	saved_address.new.lm3	saved_address.old.lm3
+g5	scan_callable_below_call.lm3	PASS	run 3	5	run answered 3	2	PASS	scan_callable_below_call.new.lm3	scan_callable_below_call.old.lm3
+g5	scan_free_name_address_assigned.lm3	PASS	run 4	9	run answered 4	2	PASS	scan_free_name_address_assigned.new.lm3	scan_free_name_address_assigned.old.lm3
+g5	scan_free_name_address_first_use.lm3	PASS	run 3	3	run answered 3	2	PASS	scan_free_name_address_first_use.new.lm3	scan_free_name_address_first_use.old.lm3
+g6	select_both_one_decl.lm3	run 3	run 5	9	run answered 5	4	run answered 3	select_both_one_decl.new.lm3	select_both_one_decl.old.lm3
+g6	select_both_one_field.lm3	run 3	run 5	18	run answered 5	15	run answered 3	select_both_one_field.new.lm3	select_both_one_field.old.lm3
+g6	select_named_whole.lm3	PASS	run 4	26	none	15	none	select_named_whole.new.lm3	select_named_whole.old.lm3
+g6	select_nested_carried.lm3	PASS	run 5	60	none	26	none	select_nested_carried.new.lm3	select_nested_carried.old.lm3
+g6	select_nested_inner_ambiguous.lm3	run 3	run 5	47	none	22	none	select_nested_inner_ambiguous.new.lm3	select_nested_inner_ambiguous.old.lm3
+g6	select_opened_name_field.lm3	run 3	run 4	21	none	15	none	select_opened_name_field.new.lm3	select_opened_name_field.old.lm3
+g6	select_opened_value_field.lm3	PASS	run 4	27	none	15	none	select_opened_value_field.new.lm3	select_opened_value_field.old.lm3
+g7	select_receiver_sole_ref.lm3	run 3	run 5	19	none	14	none	select_receiver_sole_ref.new.lm3	select_receiver_sole_ref.old.lm3
+g7	select_receiver_two_ref.lm3	PASS	run 5	20	none	14	none	select_receiver_two_ref.new.lm3	select_receiver_two_ref.old.lm3
+g7	select_required_hidden.lm3	PASS	run 5	25	none	14	none	select_required_hidden.new.lm3	select_required_hidden.old.lm3
+g7	select_required_none.lm3	run 5	PASS	17	none	12	none	select_required_none.new.lm3	select_required_none.old.lm3
+g7	select_w_e_two_decls.lm3	run 3	PASS	28	none	18	none	select_w_e_two_decls.new.lm3	select_w_e_two_decls.old.lm3
+g7	select_whole_w.lm3	PASS	run 5	18	none	13	none	select_whole_w.new.lm3	select_whole_w.old.lm3
+g7	selector_collision.lm3	PASS	run 3	43	none	42	none	selector_collision.new.lm3	selector_collision.old.lm3
+g9	trailer_return_fn_structure_type.lm3	PASS	run 5	17	none	11	none	trailer_return_fn_structure_type.new.lm3	trailer_return_fn_structure_type.old.lm3

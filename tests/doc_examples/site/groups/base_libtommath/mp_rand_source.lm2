@@ -1,0 +1,3 @@
+if: hasItem
+    number\bigint\libtommath\rand_source(source)
+    calls += 1

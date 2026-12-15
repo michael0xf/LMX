@@ -1,0 +1,16 @@
+# CONTROL for head_primitive_refused: значение читается без вызова; запись через путь проходит.
+@: Observed (
+    int: effects 0
+    int: out 0
+)
+@: Holder (
+    int: value 4
+)
+@: main_case (
+    main:
+        int: k 0
+        Holder\value := TouchArea\touch()
+        Observed\out := Holder\value
+    end: main
+)
+main_case\main()

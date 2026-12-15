@@ -1,0 +1,2 @@
+observed :uint audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+matches :int (observed = expected)

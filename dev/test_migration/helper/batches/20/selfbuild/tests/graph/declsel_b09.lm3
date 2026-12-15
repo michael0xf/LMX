@@ -1,0 +1,19 @@
+# Witness: every input is optional: a formal without argument and default does not refuse the call.
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    int: a
+    int: b
+    return: int
+    f(
+        return: a
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := FArea\f(7)
+    )
+)
+MainArea\main()

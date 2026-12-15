@@ -1,0 +1,530 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+MemoryCheck:
+    return: int
+    run:
+        @KernelArena: canonical := Message\chunk_size\open(1024U)
+        if: canonical = 0
+            return: 1
+        @KernelRootFields: canonical_roots := (cast: (@KernelRootFields) canonical\root\storage)
+        @lmx: canonical_owner := (cast: (@lmx) \canonical_roots\owner)
+        @MessageFields: canonical_message := Message\item_to_ref_MessageFields\fields(canonical_owner)
+        if: canonical_message = 0
+            return: 5
+        @lmx: canonical_graph := (cast: (@lmx) \canonical_message\graph)
+        if: canonical_graph = 0 || canonical_graph = canonical\root || length(canonical_graph) != 0U || parent(canonical_graph) != 0 || Records\value\type_of((cast: (@byte) canonical_graph)) != Types\arena_to_ref_lmx\structure(canonical)
+            return: 6
+        @KernelArena:
+            arena := Message\canonical_chunk_size\open(canonical 1024U)
+            scratch := Message\canonical_chunk_size\open(canonical 1024U)
+        if: arena = 0 || scratch = 0
+            return: 2
+        @lmx:
+            graph := Graph\arena_parent_count\create(arena 0 5U)
+            owner := Message\arena_graph\plain(arena graph)
+            scratch_owner := Message\arena_graph\plain(scratch scratch\root)
+        if: graph = 0 || owner = 0 || scratch_owner = 0
+            return: 3
+        # "One logical arena belongs to a Message." (docs/spec/CORE.md#base-contracts, contract 9). The arena opened by
+        # Message\canonical_chunk_size\open takes as its root owner the Message that the plain graph has just given it.
+        @KernelRootFields: arena_roots := (cast: (@KernelRootFields) arena\root\storage)
+        if: \arena_roots\owner != owner || Message\item_to_ref_MessageFields\fields(owner) = 0
+            return: 7
+        int: result := canonical_arena_scratch_graph\all(canonical arena scratch graph)
+        if: result != 0
+            return: result
+        result := canonical_to_int\index(canonical)
+        if: result != 0
+            return: result
+        result := canonical_to_int\scalars(canonical)
+        if: result != 0
+            return: result
+        result := canonical_to_int\strings(canonical)
+        if: result != 0
+            return: result
+        result := canonical_to_int\elements(canonical)
+        if: result != 0
+            return: result
+        result := canonical_to_int\past(canonical)
+        if: result != 0
+            return: result
+        if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 4
+        Platform\text\line("kernel memory: PASS")
+        return: 0
+    canonical_to_int:
+        @KernelArena: canonical
+        return: int
+        index:
+            # An arena's page index says what its chains say: it holds its own records and no one else's, and after a
+            # revert, a sweep and an attach it holds exactly the chunks it then has
+            @KernelArena:
+                arena := Message\canonical_chunk_size\open(canonical 1024U)
+                other := Message\canonical_chunk_size\open(canonical 1024U)
+                scratch := Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || other = 0 || scratch = 0
+                return: 80
+            @lmx: graph := Graph\arena_parent_count\create(arena 0 1U)
+            if: Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0 || Message\arena_graph\plain(scratch scratch\root) = 0
+                return: 81
+            @int: value := RuntimeRecords\arena_value_to_ref_int\make(arena 7)
+            Retention\arena_to_int\open(arena)
+            @byte: sealed := Arena\arena_count_alignment\allocate(arena 8192U sys\alignof(@))
+            Retention\arena_to_int\close(arena)
+            if: value = 0 || sealed = 0 || Graph\arena_owner_index_value\put(arena, graph, 0U, (cast: (@byte) value)) != 0
+                return: 82
+            int: elsewhere := 0
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) value)) != 1 || Arena\arena_address\held_address(arena sealed) != 1 || Arena\arena_address\held_address(arena, (cast: (@byte) @elsewhere)) != 0
+                return: 83
+            @lmx: point := Checkpoint\scratch_arena\mark(scratch arena)
+            @byte: reverted := Arena\arena_count_alignment\allocate(arena 8192U sys\alignof(@))
+            if: point = 0 || reverted = 0 || Arena\arena_address\held_address(arena reverted) != 1 || Arena\arena_address\held_address(other reverted) != 0
+                return: 84
+            if: Checkpoint\arena_point\revert(arena point) != 0 || Arena\arena_address\held_address(arena reverted) != 0
+                return: 85
+            @byte: dead := Arena\arena_count_alignment\allocate(arena 8192U sys\alignof(@))
+            if: dead = 0 || Arena\arena_address\held_address(arena dead) != 1
+                return: 86
+            if: Collection\arena_thread\collect(arena 0) != 0 || Arena\arena_address\held_address(arena dead) != 0
+                return: 87
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) value)) != 1 || Arena\arena_address\held_address(arena sealed) != 1
+                return: 88
+            @byte: moved := Arena\arena_count_alignment\allocate(other 8192U sys\alignof(@))
+            if: moved = 0 || Arena\arena_address\held_address(arena moved) != 0 || Ownership\destination_source_to_int\attach(arena other) != 0
+                return: 89
+            if: Arena\arena_address\held_address(arena moved) != 1 || Arena\arena_address\owns_address(arena moved) != 1
+                return: 90
+            if: Ownership\arena\release(other) != 0 || Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0
+                return: 91
+            return: 0
+        # A pointer to a string, to a character inside it and an Array of such pointers hold the Array of the characters:
+        # a copy takes it, the pointers keeping their places, a branch that holds them holds it, and a collection keeps it
+        # with its length and its NUL
+        strings:
+            @KernelArena:
+                arena := Message\canonical_chunk_size\open(canonical 1024U)
+                other := Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || other = 0
+                return: 95
+            @lmx: graph := Graph\arena_parent_count\create(arena 0 3U)
+            if: Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0
+                return: 96
+            # 3000 characters take chunks of their own, and the fillers leave their Array's chunk nothing else
+            @char: text := (cast: (@char) Memory\count_size\allocate(3000U 1U))
+            if: text = 0
+                return: 97
+            Memory\destination_value_count\fill(text 'q' 3000U)
+            @byte: string := Literal\arena_bytes_count\text(arena text 3000U)
+            @lmx: pointer := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+            @byte:
+                before := Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+                record := Admission\arena_type_literal_negate\record(arena pointer string 0)
+                behind := Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+            Memory\address\free(text)
+            if: string = 0 || before = 0 || record = 0 || behind = 0
+                return: 98
+            @@: first := (cast: (@@) record)
+            @: characters := \first
+            @byte:
+                inner := (cast: (@byte) characters) + 1000U
+                into := Records\arena_description_source\write(arena pointer @inner)
+            @lmx: pointers := Admission\arena_element_count\terminated(arena pointer 2U)
+            if: into = 0 || pointers = 0
+                return: 99
+            @@: held_pointers := (cast: (@@) pointers\storage)
+            held_pointers[0] := characters
+            held_pointers[1] := inner
+            if: Graph\arena_owner_index_value\put(arena graph 0U record) != 0 || Graph\arena_owner_index_value\put(arena graph 1U into) != 0 || Graph\arena_owner_index_value\put(arena graph 2U (cast: (@byte) pointers)) != 0
+                return: 99
+            @lmx: copied := GraphTransfer\source_destination_graph_eternal_roots\copy(arena other graph 0)
+            if: copied = 0
+                return: 100
+            @@: slots := (cast: (@@) copied\storage)
+            @byte: moved := (cast: (@byte) slots[0])
+            @@: moved_first := (cast: (@@) moved), moved_inner := (cast: (@@) slots[1])
+            @byte: bytes := (cast: (@byte) \moved_first)
+            if: bytes = (cast: (@byte) characters) || Arena\arena_address\held_address(other bytes) != 1 || bytes[0] != 'q' || bytes[2999] != 'q' || bytes[3000] != 0 || (cast: (@byte) \moved_inner) != bytes + 1000U
+                return: 101
+            @KernelOwned: copied_region := Arena\arena_address_to_ref_KernelOwned\held(other bytes)
+            @lmx: moved_pointers := (cast: (@lmx) slots[2])
+            @@: moved_held := (cast: (@@) moved_pointers\storage)
+            if: copied_region = 0 || copied_region\start != bytes || length(copied_region\owner) != 3000U || (cast: (@byte) moved_held[0]) != bytes || (cast: (@byte) moved_held[1]) != bytes + 1000U
+                return: 117
+            @KernelArena: scratch := Message\canonical_chunk_size\open(canonical 1024U)
+            if: scratch = 0 || Message\arena_graph\plain(scratch scratch\root) = 0 || Retention\scratch_owner_branch\collect(scratch arena graph) = 0
+                return: 102
+            # the pointers alone hold the Array: its header, whose chunk nothing else keeps, and its characters. The collection reads
+            # the TYPE of a record where the record's own word holds it, an address that is never freed or moved, and asks no
+            # registry of TYPEs: the head of the canonical list is gone while it runs
+            @KernelRootFields: canonical_roots := (cast: (@KernelRootFields) canonical\root\storage)
+            @: listed := \canonical_roots\type_rows
+            \canonical_roots\type_rows := 0
+            int: collected := Collection\arena_thread\collect(arena 0)
+            \canonical_roots\type_rows := listed
+            if: collected != 0
+                return: 103
+            bytes := (cast: (@byte) characters)
+            @KernelOwned: region := Arena\arena_address_to_ref_KernelOwned\held(arena bytes)
+            if: region = 0 || region\start != bytes || length(region\owner) != 3000U || Arena\arena_address\held_value(arena, (cast: (@byte) region\owner)) != 1 || bytes[0] != 'q' || bytes[2999] != 'q' || bytes[3000] != 0
+                return: 104
+            if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(other) != 0 || Ownership\arena\release(arena) != 0
+                return: 105
+            return: 0
+        ---
+        # A pointer to an element holds its Array as a pointer to a string does; once no pointer does, the Array goes
+        elements:
+            @KernelArena:
+                arena := Message\canonical_chunk_size\open(canonical 1024U)
+                other := Message\canonical_chunk_size\open(canonical 1024U)
+                scratch := Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || other = 0 || scratch = 0
+                return: 118
+            @lmx: graph := Graph\arena_parent_count\create(arena 0 1U)
+            if: Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0 || Message\arena_graph\plain(scratch scratch\root) = 0
+                return: 119
+            @byte: before := Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+            @lmx: array := Admission\arena_element_count\terminated(arena, Types\arena_to_ref_lmx\integer(arena), 3000U)
+            @byte: behind := Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+            if: before = 0 || array = 0 || behind = 0
+                return: 120
+            @int: values := (cast: (@int) array\storage)
+            values[1000] := 77
+            @int: element := values + 1000U
+            @lmx: int_pointer := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\integer(arena))
+            @byte: record := Records\arena_description_source\write(arena int_pointer @element)
+            if: record = 0 || Graph\arena_owner_index_value\put(arena graph 0U record) != 0
+                return: 121
+            @lmx: copied := GraphTransfer\source_destination_graph_eternal_roots\copy(arena other graph 0)
+            if: copied = 0
+                return: 122
+            @@: slots := (cast: (@@) copied\storage), moved := (cast: (@@) slots[0])
+            @int: moved_element := (cast: (@int) \moved)
+            @KernelOwned: copied_region := Arena\arena_address_to_ref_KernelOwned\held(other, (cast: (@byte) moved_element))
+            if: moved_element = element || \moved_element != 77 || copied_region = 0 || length(copied_region\owner) != 3000U || moved_element != (cast: (@int) copied_region\start) + 1000U
+                return: 123
+            if: Retention\scratch_owner_branch\collect(scratch arena graph) = 0
+                return: 124
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 125
+            @KernelOwned: region := Arena\arena_address_to_ref_KernelOwned\held(arena, (cast: (@byte) element))
+            if: region = 0 || region\owner != array || Arena\arena_address\held_value(arena, (cast: (@byte) array)) != 1 || \element != 77
+                return: 126
+            @lmx: spare := Graph\arena_parent_count\create(arena 0 0U)
+            if: spare = 0 || Graph\arena_owner_index_value\put(arena graph 0U (cast: (@byte) spare)) != 0 || Collection\arena_thread\collect(arena 0) != 0
+                return: 127
+            if: Arena\arena_address\owns_address(arena, (cast: (@byte) element)) != 0
+                return: 128
+            if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(other) != 0 || Ownership\arena\release(arena) != 0
+                return: 129
+            return: 0
+        ---
+        # A plain pointer to a scalar addresses dense storage, whose elements carry no TYPE. A collection keeps the chunk its
+        # target lies in by the TYPE the pointer carries, never by a TYPE it reads from the target, and releases that chunk
+        # once no root reaches it
+        # A pointer one past the storage of an Array is the Array's, as the owned region of the arena says: a retention holds it, a copy
+        # puts it one past the copied storage, at the same offset, and a collection keeps the Array that only it holds and lets it go
+        # with the pointer. The end of the bytes of an ordinary record is no pointer into it: only the storage of an Array has one
+        past:
+            @KernelArena:
+                arena := Message\canonical_chunk_size\open(canonical 1024U)
+                other := Message\canonical_chunk_size\open(canonical 1024U)
+                scratch := Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || other = 0 || scratch = 0
+                return: 130
+            @lmx: graph := Graph\arena_parent_count\create(arena 0 1U)
+            if: graph = 0 || Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0 || Message\arena_graph\plain(scratch scratch\root) = 0
+                return: 131
+            @byte: before := Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+            @lmx: array := Admission\arena_element_count\terminated(arena, Types\arena_to_ref_lmx\integer(arena), 3000U)
+            @byte: behind := Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+            if: before = 0 || array = 0 || behind = 0
+                return: 132
+            @KernelOwned: region := Arena\arena_address_to_ref_KernelOwned\read(arena, (cast: (@byte) array\storage))
+            if: region = 0 || region\owner != array
+                return: 133
+            @byte: first := region\start, beyond := region\start + region\bytes
+            @lmx: int_pointer := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\integer(arena))
+            @byte: record := Records\arena_description_source\write(arena int_pointer @beyond)
+            if: int_pointer = 0 || record = 0 || Graph\arena_owner_index_value\put(arena graph 0U record) != 0
+                return: 134
+            if: Retention\scratch_owner_branch\collect(scratch arena graph) = 0
+                return: 135
+            @lmx: copied := GraphTransfer\source_destination_graph_eternal_roots\copy(arena other graph 0)
+            if: copied = 0
+                return: 136
+            @@: slots := (cast: (@@) copied\storage), moved := (cast: (@@) slots[0])
+            @byte: address := (cast: (@byte) \moved)
+            @KernelOwned: copied_region := Arena\arena_address_to_ref_KernelOwned\read(other address)
+            if: copied_region = 0 || copied_region\bytes != region\bytes || address != copied_region\start + copied_region\bytes || address = beyond
+                return: 137
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 138
+            @KernelOwned: kept := Arena\arena_address_to_ref_KernelOwned\read(arena beyond)
+            if: kept = 0 || kept\owner != array || Arena\arena_address\held_value(arena, (cast: (@byte) array)) != 1
+                return: 139
+            @lmx: spare := Graph\arena_parent_count\create(arena 0 0U)
+            if: spare = 0 || Graph\arena_owner_index_value\put(arena graph 0U (cast: (@byte) spare)) != 0 || Collection\arena_thread\collect(arena 0) != 0
+                return: 140
+            if: Arena\arena_address\owns_address(arena first) != 0
+                return: 141
+            if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(other) != 0 || Ownership\arena\release(arena) != 0
+                return: 142
+            return: 0
+        scalars:
+            @KernelArena: arena := Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0
+                return: 106
+            @lmx: graph := Graph\arena_parent_count\create(arena 0 2U)
+            if: Message\arena_graph\plain(arena graph) = 0
+                return: 107
+            @byte: raw := Arena\arena_count_alignment\allocate(arena 3000U sys\alignof(byte))
+            if: raw = 0
+                return: 108
+            @char: text := (cast: (@char) raw)
+            Memory\destination_value_count\fill(text 'q' 3000U)
+            @lmx: pointer := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+            if: pointer = 0
+                return: 109
+            @byte:
+                inner := (cast: (@byte) raw) + 1000U
+                element := Records\arena_description_source\write(arena pointer @inner)
+                copy := Records\arena_description_source\write(arena pointer @raw)
+            if: element = 0 || copy = 0 || Graph\arena_owner_index_value\put(arena graph 0U element) != 0 || Graph\arena_owner_index_value\put(arena graph 1U copy) != 0
+                return: 110
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 111
+            if: Arena\arena_address\owns_address(arena raw) = 0 || inner[0] != 'q' || raw[2999] != 'q'
+                return: 112
+            @lmx: spare := Graph\arena_parent_count\create(arena 0 0U)
+            if: spare = 0 || Graph\arena_owner_index_value\put(arena graph 0U (cast: (@byte) spare)) != 0 || Graph\arena_owner_index_value\put(arena graph 1U (cast: (@byte) spare)) != 0
+                return: 113
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 114
+            if: Arena\arena_address\owns_address(arena raw) != 0
+                return: 115
+            if: Ownership\arena\release(arena) != 0
+                return: 116
+            return: 0
+        ---
+    canonical_arena_scratch_graph:
+        @KernelArena: canonical arena scratch
+        @lmx: graph
+        return: int
+        arena_to_size_t:
+            @KernelArena: arena
+            return: size_t
+            count:
+                size_t: result := 0U
+                @KernelChunk: chunk := arena\first
+                while: chunk != 0
+                    result += 1U
+                    chunk := chunk\next
+                return: result
+            fill:
+                size_t: available := arena\last\capacity - arena\last\used
+                if: available != 0U
+                    if: Arena\arena_count_alignment\allocate(arena available sys\alignof(byte)) = 0
+                        return: 1U
+                    ---
+                return: 0U
+            ---
+        all:
+            int: result := checkpoint()
+            if: result != 0
+                return: result
+            result := walker()
+            if: result != 0
+                return: result
+            return: collection()
+        checkpoint:
+            @lmx: point := Checkpoint\scratch_arena\mark(scratch arena)
+            if: point = 0 || Checkpoint\scratch_arena\mark(scratch canonical) != 0 || Checkpoint\scratch_arena\mark(arena arena) != 0
+                return: 10
+            @KernelChunk: previous := arena\last
+            size_t: used := previous\used
+            @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+            @: native := \roots\native, execution_roots := \roots\execution_roots
+            @byte: extra := Arena\arena_count_alignment\allocate(arena 16384U sys\alignof(@))
+            @lmx: value := Graph\arena_parent_count\create(arena 0 0U)
+            if: extra = 0 || value = 0 || Tables\arena_key_value\native(arena graph value) != 0
+                return: 11
+            @lmx: token := ExecutionRoots\arena_value\retain(arena, (cast: (@byte) value))
+            if: token = 0
+                return: 17
+            if: Checkpoint\arena_point\revert(arena point) = 0 || ExecutionRoots\arena_token\release(arena token) != 0
+                return: 18
+            @lmx: spelling := Names\arena_bytes_count\intern(arena "after checkpoint" 16U)
+            if: spelling = 0 || \roots\native = native || arena\last = previous
+                return: 12
+            if: Checkpoint\arena_point\revert(canonical point) = 0
+                return: 13
+            if: Checkpoint\arena_point\revert(arena point) != 0 || arena\last != previous || previous\used != used
+                return: 14
+            if: \roots\native != native || \roots\execution_roots != execution_roots || Tables\arena_key\native(arena graph) != 0 || Arena\arena_address\owns_address(arena extra) != 0
+                return: 15
+            if: Names\arena_bytes_count\intern(arena "after checkpoint" 16U) != spelling || Ownership\arena\valid_chain(arena) = 0
+                return: 16
+            @lmx: admitted := Checkpoint\scratch_arena\mark(scratch arena)
+            if: Retention\arena_to_int\open(arena) != 0
+                return: 19
+            @lmx: retained_branch := Graph\arena_parent_count\create(arena 0 0U)
+            if: Retention\arena_to_int\close(arena) != 0 || admitted = 0 || retained_branch = 0 || Retention\arena_branch\check(arena retained_branch) != 0
+                return: 19
+            if: Checkpoint\arena_point\revert(arena admitted) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) retained_branch)) = 0
+                return: 20
+            Platform\text\line("memory checkpoint: allocation rollback and canonical interning PASS")
+            return: 0
+        walker:
+            if: Retention\arena_to_int\open(arena) != 0
+                return: 60
+            @lmx:
+                independent := Graph\arena_parent_count\create(arena 0 1U)
+                immutable := Graph\arena_parent_count\create(arena independent 1U)
+                declaration := Graph\arena_parent_count\create(arena immutable 1U)
+            int: sealed_number := 41
+            @byte: leaf := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @sealed_number)
+            if: Retention\arena_to_int\close(arena) != 0 || independent = 0 || immutable = 0 || declaration = 0 || leaf = 0
+                return: 60
+            @@:
+                top := (cast: (@@) independent\storage)
+                middle := (cast: (@@) immutable\storage)
+                inner := (cast: (@@) declaration\storage)
+            top[0] := immutable
+            middle[0] := declaration
+            inner[0] := leaf
+            if: Retention\arena_branch\check(arena independent) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) declaration)) = 0 || Arena\arena_address\owns_value(arena leaf) = 0
+                return: 61
+            @lmx: stray := Graph\arena_parent_count\create(arena 0 0U)
+            inner[0] := stray
+            if: stray = 0 || Retention\arena_branch\check(arena independent) = 0
+                return: 68
+            inner[0] := leaf
+            if: arena_to_size_t\fill(arena) != 0U
+                return: 62
+            @lmx: junk := Graph\arena_parent_count\create(arena 0 0U)
+            if: junk = 0 || arena_to_size_t\fill(arena) != 0U
+                return: 62
+            @lmx:
+                holder := Graph\arena_parent_count\create(arena 0 1U)
+                token := ExecutionRoots\arena_value\retain(arena, (cast: (@byte) holder))
+            if: holder = 0 || token = 0
+                return: 62
+            @@: holder_slots := (cast: (@@) holder\storage)
+            holder_slots[0] := independent
+            if: Names\arena_slot_bytes_count\bind(arena @holder_slots[0] "independent" 11U) != 0 || Names\arena_slot_bytes_count\bind(arena @top[0] "immutable" 9U) != 0
+                return: 66
+            if: Names\arena_structure\find(arena independent) != 0 || Names\arena_structure\find(arena immutable) != @top[0]
+                return: 66
+            inner[0] := junk
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 63
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) junk)) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) holder)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) independent)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) declaration)) = 0 || middle[0] != declaration
+                return: 64
+            @lmx: word := Names\arena_slot\lookup(arena @top[0])
+            if: word = 0 || length(word) != 9U || Memory\left_right_count\compare(word\storage "immutable" 9U) != 0 || Names\arena_structure\find(arena immutable) != @top[0]
+                return: 67
+            inner[0] := leaf
+            if: ExecutionRoots\arena_token\release(arena token) != 0
+                return: 65
+            return: 0
+        collection:
+            int: expected := 81
+            @byte: value := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @expected)
+            @lmx:
+                dense := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) graph 32768U)
+                declared := Graph\arena_parent_count\create(arena graph 0U)
+            if: value = 0 || dense = 0 || declared = 0
+                return: 30
+            Memory\destination_value_count\fill(dense\storage 0 length(dense))
+            if: Graph\arena_owner_index_value\put(arena graph 0U value) != 0 || Graph\arena_owner_index_value\put(arena, graph, 1U, (cast: (@byte) dense)) != 0 || Graph\arena_owner_index_value\put(arena graph 2U value) != 0 || Graph\arena_owner_index_value\put(arena graph 3U value) != 0 || Graph\arena_owner_index_value\put(arena, graph, 4U, (cast: (@byte) declared)) != 0
+                return: 31
+            @@: graph_slots := (cast: (@@) graph\storage)
+            if: Names\arena_slot_bytes_count\bind(arena @graph_slots[1] "dense" 5U) != 0
+                return: 32
+            @lmx: dense_name := Names\arena_slot\lookup(arena @graph_slots[1])
+            if: dense_name = 0 || Names\arena_structure\find(arena dense) != 0
+                return: 54
+            if: Names\arena_slot_bytes_count\bind(arena @graph_slots[4] "declared" 8U) != 0 || Names\arena_structure\find(arena declared) != @graph_slots[4]
+                return: 55
+            if: arena_to_size_t\fill(arena) != 0U
+                return: 33
+            @lmx: dead := Graph\arena_parent_count\create(arena 0 0U)
+            if: dead = 0 || Tables\arena_key_value\native(arena dead graph) != 0 || arena_to_size_t\fill(arena) != 0U
+                return: 34
+            @lmx: metadata_value := Graph\arena_parent_count\create(arena 0 0U)
+            if: metadata_value = 0 || Tables\arena_key_value\native(arena graph metadata_value) != 0
+                return: 35
+            @byte: garbage := Arena\arena_count_alignment\allocate(arena 65536U sys\alignof(@))
+            if: garbage = 0
+                return: 36
+            if: Retention\arena_to_int\open(arena) != 0
+                return: 37
+            @lmx:
+                retained := Graph\arena_parent_count\create(arena 0 4U)
+                retained_bytes := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) retained 8U)
+            @byte: retained_value := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @expected)
+            if: retained = 0 || retained_bytes = 0 || retained_value = 0
+                return: 37
+            Memory\destination_value_count\fill(retained_bytes\storage 0 8U)
+            @: retained_interior := (cast: (@byte) retained_bytes\storage) + 1U
+            @byte: retained_pointer := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @retained_interior)
+            if: Retention\arena_to_int\close(arena) != 0 || retained_pointer = 0 || Graph\arena_owner_index_value\put(arena, retained, 0U, (cast: (@byte) retained)) != 0 || Graph\arena_owner_index_value\put(arena retained 1U retained_value) != 0 || Graph\arena_owner_index_value\put(arena, retained, 2U, (cast: (@byte) retained_bytes)) != 0 || Graph\arena_owner_index_value\put(arena retained 3U retained_pointer) != 0
+                return: 37
+            if: Retention\arena_branch\check(arena retained) != 0
+                return: 38
+            if: Graph\arena_owner_index_value\put(arena, graph, 2U, (cast: (@byte) retained)) != 0
+                return: 53
+            if: arena_to_size_t\fill(arena) != 0U
+                return: 48
+            @lmx:
+                continuation := Graph\arena_parent_count\create(arena 0 0U)
+                root_token := ExecutionRoots\arena_value\retain(arena, (cast: (@byte) continuation))
+            if: continuation = 0 || root_token = 0 || arena_to_size_t\fill(arena) != 0U
+                return: 49
+            size_t: before := arena_to_size_t\count(arena)
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 39
+            size_t: after := arena_to_size_t\count(arena)
+            if: after >= before || Arena\arena_address\owns_address(arena garbage) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) dead)) != 0
+                return: 40
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) continuation)) = 0 || Ownership\arena\release(arena) = 0
+                return: 50
+            if: Tables\arena_key\native(arena dead) != 0 || Tables\arena_key\native(arena graph) != metadata_value
+                return: 41
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) metadata_value)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) retained)) = 0 || Records\owner_index_to_ref\read(retained 0U) != retained
+                return: 42
+            if: Records\owner_index_to_ref\read(graph 0U) != value || \(cast: (@int) value) != expected || length(dense) != 32768U || Arena\arena_address\owns_address(arena, (cast: (@byte) dense\storage)) = 0
+                return: 43
+            if: Names\arena_slot\lookup(arena @graph_slots[1]) != dense_name || Names\arena_structure\find(arena declared) != @graph_slots[4] || Ownership\arena\valid_chain(arena) = 0
+                return: 44
+            if: ExecutionRoots\arena_token\release(arena root_token) != 0 || ExecutionRoots\arena_token\release(arena root_token) = 0
+                return: 51
+            if: Collection\arena_thread\collect(arena 0) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) continuation)) != 0
+                return: 52
+            # a pointer without a target TYPE into bytes that no Array owns cannot be judged: the collection refuses and
+            # releases nothing
+            @byte: raw := Arena\arena_count_alignment\allocate(arena 64U sys\alignof(@))
+            @: interior := raw + 1U
+            @byte:
+                address := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @interior)
+                delayed := Arena\arena_count_alignment\allocate(arena 65536U sys\alignof(@))
+            if: raw = 0 || address = 0 || delayed = 0 || Graph\arena_owner_index_value\put(arena graph 3U address) != 0
+                return: 45
+            before := arena_to_size_t\count(arena)
+            if: Collection\arena_thread\collect(arena 0) != 1 || arena_to_size_t\count(arena) != before || Arena\arena_address\owns_address(arena delayed) = 0
+                return: 46
+            if: Graph\arena_owner_index_value\put(arena graph 3U value) != 0 || Collection\arena_thread\collect(arena 0) != 0 || Arena\arena_address\owns_address(arena delayed) != 0
+                return: 47
+            @lmx: canonical_value := Graph\arena_parent_count\create(canonical 0 0U)
+            if: canonical_value = 0
+                return: 56
+            @lmx: canonical_token := ExecutionRoots\arena_value\retain(canonical, (cast: (@byte) canonical_value))
+            if: canonical_token = 0
+                return: 57
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 58
+            if: ExecutionRoots\arena_token\release(canonical canonical_token) != 0
+                return: 59
+            Platform\text\line("memory collection: stable values, raw backing, weak metadata, retention, partial refusal PASS")
+            return: 0

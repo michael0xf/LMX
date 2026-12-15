@@ -1,0 +1,12 @@
+fn: probe_value (c.double: v) int
+    if: v < (cast: (c.double) 5)
+        v := (cast: (c.double) 7)
+    ---
+    return: (cast: (int) v)
+end: probe_value
+fn: main () int
+    if: probe_value((cast: (c.double) 3)) != 7
+        return: 1
+    ---
+    return: 0
+end: main

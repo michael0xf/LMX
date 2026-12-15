@@ -1,0 +1,7 @@
+# Load after common_models, abi_types and bridge/typed_request.
+# These descriptions reuse the actual DATA of the ordinary LMX methods.
+# They neither copy bodies/defaults nor implement a missing native provider.
+C99HandwrittenSignatures:
+    MakeRequest :: BridgeDraftRequest
+    ValidateIntegerText :: BridgeAbiIntegerText
+    MakeInteger :: BridgeAbiIntegerMake

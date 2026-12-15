@@ -1,0 +1,18 @@
+# Required DATA declarations all need explicit actuals, including declarations with defaults.
+# Expected: missing-actual refusal; main() does not execute its body.
+(
+    Observed:
+        int: seen 0
+)
+sub: main () (
+    required: int: a 1; int: b 2
+    required(int: c 3; int: d 4)
+    required:
+        int: e 5
+        int: f 6
+    required: int: g 7
+    required(int: h 8)
+)
+    @: shared node[0]
+    shared\Observed\seen := a * 10000000 + b * 1000000 + c * 100000 + d * 10000 + e * 1000 + f * 100 + g * 10 + h
+main()

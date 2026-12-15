@@ -1,0 +1,27 @@
+include: "<stdlib.h>"
+include: "<stdint.h>"
+probe:
+    Seen:
+        int: value 0
+        int: address 0
+        int: offsets 0
+        int: recursive 0
+    run:
+        c.BootstrapHeader: empty sys\c\zero(c.BootstrapHeader)
+        if: empty\parent != 0 || empty\length != 0 || empty\storage != 0
+            c.exit(31)
+        @c.BootstrapHeader: header c.malloc(sizeof(c.BootstrapHeader))
+        header\parent := 0
+        header\length := 7
+        header\storage := 0
+        @size_t: count @header\length
+        \count += 4
+        probe\Seen\value := header\length
+        probe\Seen\address := (cast: (uintptr_t) count) = (cast: (uintptr_t) header) + sys\offsetof(c.BootstrapHeader length)
+        probe\Seen\offsets := sys\offsetof(c.BootstrapHeader parent) = 0 && sys\offsetof(c.BootstrapHeader storage) > sys\offsetof(c.BootstrapHeader length) && sys\offsetof(c.BootstrapHeaderAlignment value) > 0
+        @c.BootstrapLink: link c.malloc(sizeof(c.BootstrapLink))
+        link\next := link
+        link\value := 9.5
+        probe\Seen\recursive := link\next = link && link\next\value = 9.5
+        c.free(link)
+        c.free(header)

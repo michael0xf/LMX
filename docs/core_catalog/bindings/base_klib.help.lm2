@@ -1,0 +1,82 @@
+C99Help_base_klib:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:klib"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "seq.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_klib.lmx"
+    methodGuide :[]char "help/base_klib.md#method-capi_1d8797c65cb29796"
+    Brief:
+        title :[]char "klib algorithms and containers"
+        summary :[]char "Small C utilities, containers and numerical helpers. Container macro instantiations are separate types; the illustrated math helper is a plain scalar function."
+        operation :[]char "Evaluate the complementary error function at zero."
+        nativeSymbol :[]char "kf_erfc"
+        cDeclaration :[]char "double kf_erfc ( double x )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "snapshot 97a0fcb790b4"
+        license :[]char "MIT; LICENSE.txt and per-file notices retained"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "klib — алгоритмы и контейнеры"
+            summary :[]char "Компактные C-утилиты, контейнеры и численные операции. Макросы контейнеров порождают отдельные типы; в примере используется обычная скалярная математическая функция."
+            operation :[]char "Вычисление дополнительной функции ошибок в нуле."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_1d8797c65cb29796"
+        adapter :[]char "seq\\kf_erfc"
+        call :[]char "seq\\kf_erfc"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            x :double 0.0
+            return: double
+            run:
+                return: seq\kf_erfc(x)
+    ---
+    Tests:
+        file :[]char "base_klib.help.lm2"
+        entry :[]char "C99Help_base_klib\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_klib\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Evaluate the complementary error function at zero."
+        behavior:
+            return: int
+            check:
+                double:
+                    input00_00 := 0.0
+                    actual00 := C99Help_base_klib\Examples\usage\run(input00_00)
+                if: actual00 < (1.0) - (0.000000000001)
+                    return: 0
+                if: (actual00 <= (1.0) + (0.000000000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/klib/kmath.c"
+            line :int 287
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "AS66 complementary-error-function implementation; its x=0 rational coefficients give one."
+            sha256 :[]char "892b488162ac38c0140ba7652f7cd0965b8483a526ceccf6a8d066d5237c96d3"
+        upstream000:
+            url :[]char "https://codeload.github.com/attractivechaos/klib/tar.gz/97a0fcb790b43b9e5da8994f4671021fec036f19"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/klib/kmath.c"
+            line :int 287
+            kind :[]char "c_source"
+            symbol :[]char "kf_erfc"
+            sha256 :[]char "892b488162ac38c0140ba7652f7cd0965b8483a526ceccf6a8d066d5237c96d3"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-287"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-287"

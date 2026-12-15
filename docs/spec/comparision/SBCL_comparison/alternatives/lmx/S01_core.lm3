@@ -1,0 +1,8 @@
+Example:
+    items :[]int
+    int: gain offset
+    return: @
+    run:
+        throws: copy(@(sum\throws))
+        calibrated :[]int (items * gain + offset)
+        return: (calibrated; sum(calibrated)@)

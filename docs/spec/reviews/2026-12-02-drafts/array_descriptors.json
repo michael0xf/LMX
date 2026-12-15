@@ -1,0 +1,52 @@
+{
+  "revision": "2026-12-02-v5",
+  "scope": "C99 descriptor query algorithm over explicit host test doubles; no production LMX execution",
+  "status": "PASS",
+  "groups": 17,
+  "observations": [
+    "PASS canonical_type_and_axes_shared",
+    "PASS fixed_shape_and_read_only_queries",
+    "PASS single_unknown_derived_without_type_narrowing",
+    "PASS different_lengths_same_shared_type",
+    "PASS constraint_length_mismatch",
+    "PASS multiple_unknowns_and_no_partial_export",
+    "PASS fixed_zero_preserves_other_axes",
+    "PASS known_zero_does_not_invent_unknown_extent",
+    "PASS rank_one_uses_length",
+    "PASS empty_unknown_without_known_product_overflow",
+    "PASS zero_suffix_before_stride_multiplication",
+    "PASS known_zero_suffix_precedes_unresolved_extent",
+    "PASS empty_array_does_not_hide_native_stride_overflow",
+    "PASS axis_and_explicit_output_length_checks",
+    "PASS invalid_description_and_null_source_refused",
+    "PASS explicit_transient_native_shape_export",
+    "PASS address_slot_abi LMX_POINTER_SIZE=8 sizeof_size_t=8"
+  ],
+  "source_sha256": {
+    "probe.c": "90ab63dbda61bab94cbf79e8091e2d57113c30020871478c0cc21cfa2dcd53f0",
+    "reference.c": "9c97bc657d50963e5f214d8e63b9ab007bd066aedb7a73b1969189b528cabc96",
+    "reference.h": "ca334eebcf129a430b80851d64763f2b510ebc55e1544bdc0ed7b541dbd7e981"
+  },
+  "compile_command": [
+    "cc",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "reference.c",
+    "probe.c"
+  ],
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "runtime_p0_translator": "NOT_RUN",
+  "real_arena_admission": "NOT_RUN",
+  "view_provider": "REQUIRE_IMPLEMENTATION",
+  "platform_pointer_size": "LMX_POINTER_SIZE = sizeof(AdTypeRef) in bytes; no equality requirement with sizeof(size_t)",
+  "independent_review": {
+    "reviewers": 2,
+    "resolved": [
+      "known zero suffix determines stride before unresolved extent refusal",
+      "stable deterministic metadata readers explicitly required for two-pass no-partial-write export"
+    ]
+  }
+}

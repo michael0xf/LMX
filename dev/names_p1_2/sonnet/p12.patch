@@ -1,0 +1,238 @@
+diff --git a/selfbuild/src/l2src/lmx_graph_run.lm2 b/selfbuild/src/l2src/lmx_graph_run.lm2
+index 7814b9430..90311a662 100644
+--- a/selfbuild/src/l2src/lmx_graph_run.lm2
++++ b/selfbuild/src/l2src/lmx_graph_run.lm2
+@@ -364,15 +364,22 @@ fn: lmx_graph_work_snapshot_value (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWa
+     else:
+         if: value\present = 0
+             return: 4
+-        # The activation's binding cell is mutable even when its selected
+-        # value was immutable. Graph's managed Lmx reference has its existing
+-        # pool type; the semantic Value keeps the native LMX representation.
+-        c.memcpy((cast: (@) storage), (cast: (const: @) value), c.sizeof(c.LmxWalkValue))
+-        storage\type := c.lmx_type_base(value\type)
+-        if: storage\kind = c.LMX_WALK_VALUE_REFERENCE && storage\type = c.LMX_TYPE_LMX
+-            storage\type := c.LMX_TYPE_GRAPH_LMX_REF
+-        if: c.lmx_walk_value_materialize(g\arena, storage, @ cell) != c.LMX_WALK_OK
+-            return: 4
++        if: value\kind = c.LMX_WALK_VALUE_REFERENCE && value\type = c.LMX_TYPE_DESC && value\ref != 0
++            # An Array already has an addressable header: the row holds the Array
++            # itself, as a reached local Array place does, and makes no cell. The
++            # Value stays in the row for the readers that take it whole.
++            cell := value\ref
++        else:
++            # The activation's binding cell is mutable even when its selected
++            # value was immutable. Graph's managed Lmx reference has its existing
++            # pool type; the semantic Value keeps the native LMX representation.
++            c.memcpy((cast: (@) storage), (cast: (const: @) value), c.sizeof(c.LmxWalkValue))
++            storage\type := c.lmx_type_base(value\type)
++            if: storage\kind = c.LMX_WALK_VALUE_REFERENCE && storage\type = c.LMX_TYPE_LMX
++                storage\type := c.LMX_TYPE_GRAPH_LMX_REF
++            if: c.lmx_walk_value_materialize(g\arena, storage, @ cell) != c.LMX_WALK_OK
++                return: 4
++            ---
+         ---
+     ---
+     if: cell = 0
+@@ -4561,9 +4568,29 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
+     int: kind (cast: (int) c.lmx_graph_kind(g, formal))
+     int: status 0
+     int: number 0
++    int: own 0
+     if: out = 0
+         return: 4
+-    if: lmx_graph_own_kind(g, formal) = 1
++    own := lmx_graph_own_kind(g, formal)
++    # A formal declared with an array type receives an Array itself, by the relation of the module of types. A typed
++    # pointer declared without a value shares own kind 10: the relation answers -1 for it, and it keeps the path below.
++    if: own = 10
++        c.Lmx@: required c.lmx_types_record_reference(g\arena, c.lmx_graph_binding_leaf(g, formal))
++        c.Lmx@: supplied_type c.lmx_types_array_record(g\arena, actual)
++        size_t: items 0U
++        if: supplied_type != 0
++            items := c.lmx_graph_count((cast: (c.Lmx@) actual))
++        ---
++        int: admitted c.lmx_types_array_admits(g\arena, required, supplied_type, items)
++        if: admitted = 1
++            out[0] := actual
++            return: 0
++        ---
++        if: admitted = 0
++            return: 4
++        ---
++    ---
++    if: own = 1
+         if: c.lmx_graph_value_int(g, actual, @ number) != 0
+             return: 4
+         return: lmx_graph_admit_int(g, number, out)
+@@ -4625,9 +4652,10 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
+         # describe another C scalar; it is not proof for reading these bytes.
+         abi := (cast: (@) out\scalar_abi)
+         return: lmx_graph_result_receive_as(g, c.LMX_TYPE_INT, abi, out)
+-    # Graph admission consumes the selected Structure itself. Its native LMX
+-    # pointer storage is not a Graph reference cell and must not be substituted.
+-    if: out\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_graph_kind(g, (cast: (@) out\ref)) = 4
++    # Graph admission consumes the selected Structure itself, and an Array
++    # itself, which the transport tags as a descriptor. Their native LMX pointer
++    # storage is not a Graph reference cell and must not be substituted.
++    if: out\kind = c.LMX_WALK_VALUE_REFERENCE && (c.lmx_graph_kind(g, (cast: (@) out\ref)) = 4 || out\type = c.LMX_TYPE_DESC)
+         cell := out\ref
+     else:
+         if: c.lmx_walk_value_materialize(g\arena, out, @ cell) != c.LMX_WALK_OK
+diff --git a/selfbuild/src/l2src/lmx_types.lm2 b/selfbuild/src/l2src/lmx_types.lm2
+index 4d0a2aa1c..20d49510b 100644
+--- a/selfbuild/src/l2src/lmx_types.lm2
++++ b/selfbuild/src/l2src/lmx_types.lm2
+@@ -805,6 +805,112 @@ fn: lmx_types_reference_details (c.LmxArena@: arena; @: value; size_t@@: axes; s
+     return: found
+ end: lmx_types_reference_details
+ 
++# What each axis of an Array of item_count elements gives: out[i] is the extent of axis i, or -1 when it is not
++# available. An axis the type fixes is available as written. An open axis (written -1) is available when it is the only
++# open one, the product of the other axes is positive and item_count divides by it exactly. A null axes with rank 1 is
++# one open axis, as the fixed descriptions of []int and []char carry it. 1 when out is filled; 0 for invalid input and
++# for a product of the written axes beyond size_t.
++fn: lmx_types_available_axes (const: (size_t@: axes); size_t: rank; size_t: item_count; size_t@: out) int
++    if: out = 0 || rank = 0U || (axes = 0 && rank != 1U)
++        return: 0
++    ---
++    size_t: product 1U
++    size_t: open_count 0U
++    size_t: i 0U
++    while: i < rank
++        if: axes = 0 || axes[i] = (cast: (size_t) -1)
++            open_count := open_count + 1U
++        else:
++            if: axes[i] != 0U && product > ((cast: (size_t) -1) / axes[i])
++                return: 0
++            ---
++            product := product * axes[i]
++        ---
++        i := i + 1U
++    ---
++    i := 0U
++    while: i < rank
++        if: axes != 0 && axes[i] != (cast: (size_t) -1)
++            out[i] := axes[i]
++        else:
++            out[i] := (cast: (size_t) -1)
++            if: open_count = 1U && product != 0U && item_count % product = 0U
++                out[i] := item_count / product
++            ---
++        ---
++        i := i + 1U
++    ---
++    return: 1
++end: lmx_types_available_axes
++
++# Does an Array of the description actual that holds item_count elements satisfy the Array requirement of the
++# description required? 1 admitted, 0 refused, -1 when required is no Array requirement: rank 0 or no description.
++# The same description admits. Otherwise the element requirement, base and depth, must be equal. A requirement of one
++# axis takes a value of any rank, and the size it writes is compared with item_count. A requirement of two or more axes
++# needs a value of the same rank, and each axis it writes must equal the available extent of the value. Admission runs
++# from the more specific type to the more general one (ARRAY_STORAGE; the author 2026-11-29). Nothing is cached.
++fn: lmx_types_array_admits (c.LmxArena@: arena; c.Lmx@: required; c.Lmx@: actual; size_t: item_count) int
++    size_t@: want 0
++    size_t: want_rank 0U
++    size_t: want_depth 0U
++    int: want_base c.LMX_TYPE_NONE
++    if: lmx_types_reference_details(arena, (cast: (@) required), @ want, @ want_rank, @ want_depth, @ want_base) = 0 || want_rank = 0U
++        return: -1
++    ---
++    if: required = actual
++        return: 1
++    ---
++    size_t@: have 0
++    size_t: have_rank 0U
++    size_t: have_depth 0U
++    int: have_base c.LMX_TYPE_NONE
++    if: lmx_types_reference_details(arena, (cast: (@) actual), @ have, @ have_rank, @ have_depth, @ have_base) = 0
++        return: 0
++    ---
++    if: have_rank = 0U || have_base != want_base || have_depth != want_depth
++        return: 0
++    ---
++    if: want_rank = 1U
++        if: want != 0 && want[0] != (cast: (size_t) -1)
++            return: (cast: (int) (want[0] = item_count))
++        ---
++        return: 1
++    ---
++    if: have_rank != want_rank
++        return: 0
++    ---
++    size_t@: extents (cast: (size_t@) c.malloc(have_rank * c.sizeof(c.size_t)))
++    if: extents = 0
++        return: 0
++    ---
++    int: admitted lmx_types_available_axes(have, have_rank, item_count, extents)
++    size_t: i 0U
++    while: i < want_rank && admitted != 0
++        if: want[i] != (cast: (size_t) -1) && extents[i] != want[i]
++            admitted := 0
++        ---
++        i := i + 1U
++    ---
++    c.free((cast: (@) extents))
++    return: admitted
++end: lmx_types_array_admits
++
++# The description of a ready Array record at value, or 0 for a null address and for any other record. One answer of the
++# range index gives both the kind of the record's pool and the TypeRef prefix before the record, as lmx_l3_type reads the
++# kind and the code from one answer. The kind test is the existing transition point of the array admission: plan §29.8.2
++# removes it.
++fn: lmx_types_array_record (c.LmxArena@: arena; @: value) c.Lmx@
++    if: arena = 0 || value = 0
++        return: 0
++    ---
++    c.LmxPool@: pool c.lmx_range_cell_pool(arena, value)
++    if: pool = 0 || pool\kind != c.LMX_KIND_ARRAY || pool\type_ref = 0
++        return: 0
++    ---
++    c.Lmx@@: prefix (cast: (c.Lmx@@) ((cast: (char@) value) - sizeof(@)))
++    return: prefix[0]
++end: lmx_types_array_record
++
+ fn: lmx_types_uninit_array (c.LmxArena@: arena; c.Lmx@: type_ref) @
+     size_t: rank 0U
+     if: lmx_types_reference_parts(arena, (cast: (@) type_ref), 0, @ rank, 0) = 0 || rank = 0U
+diff --git a/selfbuild/tools/build.lm2 b/selfbuild/tools/build.lm2
+index 4037c32d8..302d5950d 100644
+--- a/selfbuild/tools/build.lm2
++++ b/selfbuild/tools/build.lm2
+@@ -1335,6 +1335,8 @@ fn: decl_types (c.FILE@: f) int
+         return: 1
+     if: c.fputs("    fn: lmx_types_composed_reference (@: LmxArena arena; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_reference_parts (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth) int\n    fn: lmx_types_uninit_array (@: LmxArena arena; @: Lmx type_ref) @: void\n    fn: lmx_types_composed_base (@: LmxArena arena; int: base; size_t: depth; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_reference_details (@: LmxArena arena; @: void value; @@: size_t axes; @: size_t rank; @: size_t depth; @: int base) int\n    fn: lmx_types_uninit_composed (@: LmxArena arena; @: Lmx type_ref) @: void\n", f) < 0
+         return: 1
++    if: c.fputs("    fn: lmx_types_array_admits (@: LmxArena arena; @: Lmx required; @: Lmx actual; size_t: item_count) int\n    fn: lmx_types_array_record (@: LmxArena arena; @: void value) @: Lmx\n", f) < 0
++        return: 1
+     if: c.fputs("    fn: lmx_types_intern (int: ctor; int: operand) int\n", f) < 0
+         return: 1
+     if: c.fputs("    fn: lmx_types_intern_model (@: LmxArena arena; @: Lmx model) int\n", f) < 0
+@@ -2346,7 +2348,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@:
+     char@@: value_names c.calloc(64U, sizeof(char@))
+     char@@: source_names c.calloc(16U, sizeof(char@))
+     char@@: ids_names c.calloc(6U, sizeof(char@))
+-    char@@: types_names c.calloc(20U, sizeof(char@))
++    char@@: types_names c.calloc(22U, sizeof(char@))
+     char@@: gc_graph_names c.calloc(5U, sizeof(char@))
+     char@@: implements_names c.calloc(78U, sizeof(char@))
+     char@@: copy_names c.calloc(32U, sizeof(char@))
+@@ -3429,6 +3431,8 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@:
+     types_names[17] := "lmx_types_composed_base"
+     types_names[18] := "lmx_types_reference_details"
+     types_names[19] := "lmx_types_uninit_composed"
++    types_names[20] := "lmx_types_array_admits"
++    types_names[21] := "lmx_types_array_record"
+     gc_graph_names[0] := "lmx_gc_note"
+     gc_graph_names[1] := "lmx_gc_cells"
+     gc_graph_names[2] := "lmx_gc_mark_value"
+@@ -3478,7 +3482,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@:
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
+         return: 1
+     # The type context (Р155) declares its functions itself: decls_write_all wrote lmx_types.h.lm1.
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 20, 0) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 22, 0) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_source_names", source_names, 16, 0) != 0
+         return: 1

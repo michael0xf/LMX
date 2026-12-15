@@ -1,0 +1,4 @@
+probe:
+    run:
+        a :[4]int
+        n :int length(a)

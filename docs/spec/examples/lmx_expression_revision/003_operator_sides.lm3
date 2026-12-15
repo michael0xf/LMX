@@ -1,0 +1,22 @@
+operators:
+    T :lmx
+    T: left right
+    return: T
+    acceleration:
+        if: left = nil
+            required: right
+            return: right / 2
+        else:
+            return: left * 2
+
+Example:
+    return: []int
+    run:
+        import: operators
+        int:
+            prefix := `acceleration`8
+            suffix := 8`acceleration`
+            both := 8 acceleration 3
+            zero := 0 `acceleration`8
+            again := `acceleration`8
+        return: [prefix suffix both zero again]

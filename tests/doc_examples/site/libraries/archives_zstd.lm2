@@ -1,0 +1,5 @@
+HasZstd16:
+    return: int
+    run:
+        version :uint archive\zstd\versionNumber()
+        return: version >= 10600

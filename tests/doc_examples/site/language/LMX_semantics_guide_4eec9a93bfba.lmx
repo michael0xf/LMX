@@ -1,0 +1,5 @@
+SumContext:
+    int: lhs rhs
+    return: int
+    sum:
+        return: lhs + rhs

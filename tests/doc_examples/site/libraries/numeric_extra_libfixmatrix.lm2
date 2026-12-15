@@ -1,0 +1,6 @@
+DotProduct:
+    const: first :@math\linear\libfixmatrix\v2d
+    const: second :@math\linear\libfixmatrix\v2d
+    return: math\linear\libfixmatrix\fix16_t
+    run:
+        return: math\linear\libfixmatrix\v2d_dot(first second)

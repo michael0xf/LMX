@@ -1,0 +1,12 @@
+# Required needs an explicit actual on every call; default b=9 does not admit f().
+# Expected: missing-actual refusal before f returns or Observed is assigned.
+(
+    Observed:
+        int: seen 0
+)
+fn: f (required: int: b 9) int
+    return: b
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := f()
+main()

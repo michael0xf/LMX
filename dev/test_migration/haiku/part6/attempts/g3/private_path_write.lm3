@@ -1,0 +1,49 @@
+# The field marker is removed (rule 13); the lexical binding of Library and the explicit read Library\x (rule 20).
+# Values kept: CodePrivate 21 * 100 + 10 = 2110, DataPrivate 2110, Library\x 10.
+@: Observed (
+    int: private_result 0
+    int: public_result 0
+    int: library_source 0
+    int: header_result 0
+)
+@: Library (
+    int: x 10
+    @: read_case (
+        return: int
+        read:
+            return: x
+        end: read
+    )
+)
+@: CodePrivate_case (
+    return: int
+    CodePrivate:
+        int: x 20
+        x := 21
+        return: x * 100 + Library\read_case\read()
+    end: CodePrivate
+)
+@: CodePublic_case (
+    return: int
+    CodePublic:
+        int: x 20
+        x := 21
+        return: x * 100 + Library\read_case\read()
+    end: CodePublic
+)
+@: DataPrivate_case (
+    int: x 20
+    return: int
+    DataPrivate:
+        return: x * 100 + Library\read_case\read()
+    end: DataPrivate
+)
+@: main_case (
+    main:
+        Observed\private_result := CodePrivate_case\CodePrivate()
+        Observed\public_result := CodePublic_case\CodePublic()
+        Observed\library_source := Library\x
+        Observed\header_result := DataPrivate_case\DataPrivate()
+    end: main
+)
+main_case\main()

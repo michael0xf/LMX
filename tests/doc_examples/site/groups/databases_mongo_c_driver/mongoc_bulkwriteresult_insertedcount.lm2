@@ -1,0 +1,2 @@
+observed :int64_t db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
+matches :int (observed = expected)

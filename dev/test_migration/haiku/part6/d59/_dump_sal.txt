@@ -1,0 +1,36 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d59/slot_atom_lexical.r23.lm3 
+Observed:
+    int: seen 7
+end: Observed
+main_case:
+    A:
+        int: value 1
+    end: A
+    B:
+        int: value 7
+    end: B
+    Slots:
+        B:
+            int: value 7
+        end: B
+    end: Slots
+    main:
+        patch_case:
+            int: A
+            return: int
+            patch:
+                :=: (Slots [] 0) B
+                return: ((Slots [] 0) \ value)
+            end: patch
+        end: patch_case
+        :=: (Observed \ seen) patch_case\patch(9)
+    end: main
+end: main_case
+main_case\main()
+int: seen (Observed \ seen)
+observe_case:
+    observe: (:= (Observed \ seen) seen)
+end: observe_case
+observe_case\observe()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2159

@@ -1,0 +1,11 @@
+# S4C_read_u8_into_int_refused: the TYPE of the read is u8: an int place takes it by the table, which has no pair u8 -> int: refused (answer 11), no longer by the gate (answer 2)
+# Form: int: k; k := \pc
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        u8: c 5
+        @u8: pc @c
+        int: k 0
+        k := \pc
+        data\seen := 1

@@ -1,0 +1,97 @@
+# The conversion table through descriptor addresses: the system TYPEs are found once by their spellings, and every check
+# compares descriptors by address. The table is written in the words of the closed set: a pair has a row where the table names it,
+# and is admitted where its row does not forbid it. Each failing check returns its own code.
+ConversionCheck:
+    return: int
+    run:
+        @KernelArena: arena Arena\chunk_size\create(128U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            return: 2
+        @lmx: int_type Types\arena_spelled_description\get(arena "int")
+        @lmx: long_type Types\arena_spelled_description\get(arena "long")
+        @lmx: void_type Types\arena_spelled_description\get(arena "void")
+        @lmx: missing Types\arena_spelled_description\get(arena "u32")
+        if: int_type = 0 || long_type = 0 || void_type = 0
+            return: 3
+        if: missing != 0
+            return: 4
+        if: ConversionTable\admits\allowed(arena int_type int_type) != 1
+            return: 5
+        # the index of the rows by their from: the int rows are found, the newest of them leads to int, the identity rows exist
+        @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+        @lmx: from_row Names\head_index_key\find(roots\conversion_head roots\conversion_index int_type)
+        if: from_row = 0
+            return: 20
+        @KernelNameRowFields: from_fields (cast: (@KernelNameRowFields) from_row\storage)
+        @lmx: newest (cast: (@lmx) from_fields\value)
+        @KernelConversionFields: newest_fields (cast: (@KernelConversionFields) newest\storage)
+        if: newest_fields\from != int_type
+            return: 21
+        if: ConversionTable\row\find(arena int_type int_type) = 0
+            return: 22
+        if: Names\head_index_key\find(roots\conversion_head roots\conversion_index long_type) = 0
+            return: 23
+        if: ConversionTable\row\find(arena int_type long_type) = 0
+            return: 6
+        if: ConversionTable\admits\allowed(arena int_type long_type) != 1
+            return: 7
+        if: ConversionTable\row\find(arena void_type int_type) = 0
+            return: 8
+        if: ConversionTable\admits\allowed(arena int_type missing) != 0
+            return: 9
+        if: ConversionTable\row\find(arena missing int_type) != 0
+            return: 10
+        if: ConversionTable\admits\allowed(arena void_type int_type) != 0
+            return: 11
+        if: Types\item_to_ref_lmx\numeric(void_type) != 0
+            return: 12
+        if: Types\item_to_ref_lmx\numeric(int_type) != Types\arena_to_ref_lmx\signed_class(arena)
+            return: 13
+        # a spelling the closed set has not is an error, and stores nothing
+        if: ConversionTable\add\row(arena "u32" "int") != 1 || ConversionTable\add\forbidden(arena "int" "u32") != 1
+            return: 14
+        # a pair the table names is admitted, one it forbids is not, one it does not name is not
+        @lmx: double_type Types\arena_spelled_description\get(arena "double")
+        @lmx: uchar_type Types\arena_spelled_description\get(arena "uchar")
+        @lmx: size_type Types\arena_spelled_description\get(arena "size_t")
+        @lmx: signed_size_type Types\arena_spelled_description\get(arena "ssize_t")
+        @lmx: uint_type Types\arena_spelled_description\get(arena "uint")
+        if: double_type = 0 || uchar_type = 0 || size_type = 0 || signed_size_type = 0 || uint_type = 0
+            return: 15
+        if: ConversionTable\admits\allowed(arena double_type int_type) != 1 || ConversionTable\admits\allowed(arena int_type double_type) != 1
+            return: 16
+        if: ConversionTable\admits\allowed(arena uint_type int_type) != 1 || ConversionTable\admits\allowed(arena int_type size_type) != 1
+            return: 17
+        if: ConversionTable\admits\allowed(arena signed_size_type size_type) != 1
+            return: 18
+        if: ConversionTable\admits\allowed(arena int_type uchar_type) != 0 || ConversionTable\admits\allowed(arena uchar_type int_type) != 0
+            return: 19
+        if: ConversionTable\row\find(arena int_type uchar_type) != 0
+            return: 24
+        # int and long on each data model, whatever the host: the TYPEs are one description by their fields where long is as wide as int
+        # (llp64: no row is asked for) and two where it is wider (lp64: the rows admit the pair both ways, the widening and the narrowing
+        # the run checks); a signed and an unsigned one are two on both, and the table names no row between uint and long
+        @KernelTypeFields: long_fields (cast: (@KernelTypeFields) long_type\storage)
+        @KernelTypeFields: int_fields (cast: (@KernelTypeFields) int_type\storage)
+        size_t: host_width \long_fields\bytes
+        size_t: int_width \int_fields\bytes
+        \long_fields\bytes := int_width
+        if: Admission\arena_left_right_to_int\same(arena int_type long_type) != 1
+            return: 25
+        if: Admission\arena_into_from_to_int\admitted(arena int_type long_type) != 1 || Admission\arena_into_from_to_int\admitted(arena long_type int_type) != 1
+            return: 26
+        if: Admission\arena_into_from_to_int\admitted(arena long_type uint_type) != 0
+            return: 27
+        \long_fields\bytes := int_width + int_width
+        if: Admission\arena_left_right_to_int\same(arena int_type long_type) != 0
+            return: 28
+        if: ConversionTable\row\find(arena int_type long_type) = 0 || ConversionTable\row\find(arena long_type int_type) = 0
+            return: 29
+        if: Admission\arena_into_from_to_int\admitted(arena int_type long_type) != 1 || Admission\arena_into_from_to_int\admitted(arena long_type int_type) != 1
+            return: 30
+        if: Admission\arena_into_from_to_int\admitted(arena long_type uint_type) != 0
+            return: 31
+        \long_fields\bytes := host_width
+        return: 0

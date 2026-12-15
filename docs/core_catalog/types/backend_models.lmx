@@ -1,0 +1,1633 @@
+# Все компоненты текущего SOURCES.json (181) сопоставлены общим моделям данных.
+# Это план адаптации; он не утверждает, что каждый API уже прошёл L3 приёмку.
+# Наличие модели не заменяет точную сигнатуру, ownership и проверки конкретного API.
+BackendModels:
+    component_001:
+        component :[]char "base:curl"
+        profile :[]char "network"
+        models :[]char "Buffer Resource Callback Packet Error KeyValue"
+        converters :[]char "span cString resource callback numericNarrow"
+        policy :[]char "Native connection stays with one owner; explicit retained buffer/callback lifetime."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_002:
+        component :[]char "base:mbedtls"
+        profile :[]char "crypto"
+        models :[]char "Buffer Secret Resource Callback Time Error"
+        converters :[]char "span secret resource callback time"
+        policy :[]char "Select exact algorithm and key/nonce/tag lengths; no reinterpretation across providers."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_003:
+        component :[]char "base:zlib"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_004:
+        component :[]char "base:sqlite3"
+        profile :[]char "database"
+        models :[]char "DbValue DbRow DbRows Resource Buffer Time Error"
+        converters :[]char "database cString span resource time"
+        policy :[]char "Preserve null/absent/text/binary/decimal distinctions; cursor memory copied before next step."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_005:
+        component :[]char "base:stb"
+        profile :[]char "av"
+        models :[]char "Image Audio Encoded Buffer Resource Callback Time Error Tensor"
+        converters :[]char "imageBackend pcmToFloat floatToPcm tensorLayout span resource callback time tensorBackend"
+        policy :[]char "Encoded packets, decoded frames, timestamp timebase and decoder ownership are separate. stb is a collection: pixel/audio/font/packing/data APIs all remain in the API catalogue."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_006:
+        component :[]char "base:klib"
+        profile :[]char "containers"
+        models :[]char "Buffer Resource Callback Error"
+        converters :[]char "span callback resource"
+        policy :[]char "Adapt to existing LMX Arrays/Structures; no duplicate high-level container ontology."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_007:
+        component :[]char "base:stc"
+        profile :[]char "containers"
+        models :[]char "Buffer Resource Callback Error"
+        converters :[]char "span callback resource"
+        policy :[]char "Adapt to existing LMX Arrays/Structures; no duplicate high-level container ontology."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_008:
+        component :[]char "base:decnumber"
+        profile :[]char "decimal"
+        models :[]char "DecimalContext NumericStatus Buffer Error"
+        converters :[]char "decimalToDecNumber decimalFromDecNumber cString numericNarrow"
+        policy :[]char "One semantic decimal, MPDecimal primary; alternate decimal formats use explicit conversion."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_009:
+        component :[]char "base:libsodium"
+        profile :[]char "crypto"
+        models :[]char "Buffer Secret Resource Callback Time Error"
+        converters :[]char "span secret resource callback time"
+        policy :[]char "Select exact algorithm and key/nonce/tag lengths; no reinterpretation across providers."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_010:
+        component :[]char "base:sljit"
+        profile :[]char "native"
+        models :[]char "Resource Buffer Callback Error"
+        converters :[]char "resource span callback numericNarrow"
+        policy :[]char "Low-level allocator/JIT/thread ABI requires owner-side bridge; no raw C pointer exported in L3. Executable addresses and C calling conventions stay behind the specific trusted JIT service."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_011:
+        component :[]char "base:linmath"
+        profile :[]char "numeric"
+        models :[]char "Tensor NumericStatus Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        policy :[]char "Small fixed-size float vectors/matrices share Tensor; verify native row/column order and alignment, exact dimensions, input/output aliasing and numeric narrowing. Signed/broadcast views require admitted pack or explicit rejection; fixed-size routines do not implement general matrix functions."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_012:
+        component :[]char "base:kissfft"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex ComplexBuffer NumericStatus Resource Error"
+        converters :[]char "tensorLayout tensorBackend complexBackend numericNarrow resource"
+        policy :[]char "Complex component conversion preserves the exact float/double/fixed-point build and transform normalization. No cast of arbitrary Complex Structure; setup lifetime, input/output overlap, alignment and lengths follow the selected FFT API."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_013:
+        component :[]char "base:tinyspline"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_014:
+        component :[]char "base:wavelib"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_015:
+        component :[]char "base:cephes"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_016:
+        component :[]char "base:cmpfit"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_017:
+        component :[]char "base:xoshiro"
+        profile :[]char "rng"
+        models :[]char "RandomState Buffer Error"
+        converters :[]char "span numericNarrow"
+        policy :[]char "State is explicit; deterministic PRNG is not cryptographic entropy."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_018:
+        component :[]char "base:libtommath"
+        profile :[]char "bigint"
+        models :[]char "NumericStatus Buffer Error"
+        converters :[]char "integerText numericNarrow span"
+        policy :[]char "One semantic bigint, LibTomMath primary; never narrow through double."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_019:
+        component :[]char "base:mpdecimal"
+        profile :[]char "decimal"
+        models :[]char "DecimalContext NumericStatus Buffer Error"
+        converters :[]char "decimalToDecNumber decimalFromDecNumber cString numericNarrow"
+        policy :[]char "One semantic decimal, MPDecimal primary; alternate decimal formats use explicit conversion."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_020:
+        component :[]char "base:cquadpack"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_021:
+        component :[]char "base:stroud_rule"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_022:
+        component :[]char "base:sparse_grid_hw"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_023:
+        component :[]char "base:sobol"
+        profile :[]char "numeric"
+        models :[]char "Tensor Complex NumericStatus Callback Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow callback"
+        policy :[]char "Keep scalar profile and precision explicit; callback returns/error protocol exactly typed."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_024:
+        component :[]char "systems:dyad"
+        profile :[]char "network"
+        models :[]char "Buffer Resource Callback Packet Error KeyValue"
+        converters :[]char "span cString resource callback numericNarrow"
+        policy :[]char "Native connection stays with one owner; explicit retained buffer/callback lifetime."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_025:
+        component :[]char "systems:enet"
+        profile :[]char "network"
+        models :[]char "Buffer Resource Callback Packet Error KeyValue"
+        converters :[]char "span cString resource callback numericNarrow"
+        policy :[]char "Native connection stays with one owner; explicit retained buffer/callback lifetime."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_026:
+        component :[]char "systems:libssh2"
+        profile :[]char "network"
+        models :[]char "Buffer Resource Callback Packet Error KeyValue"
+        converters :[]char "span cString resource callback numericNarrow"
+        policy :[]char "Native connection stays with one owner; explicit retained buffer/callback lifetime."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_027:
+        component :[]char "systems:monocypher"
+        profile :[]char "crypto"
+        models :[]char "Buffer Secret Resource Callback Time Error"
+        converters :[]char "span secret resource callback time"
+        policy :[]char "Select exact algorithm and key/nonce/tag lengths; no reinterpretation across providers."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_028:
+        component :[]char "systems:miniz"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_029:
+        component :[]char "systems:lz4"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_030:
+        component :[]char "systems:microtar"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_031:
+        component :[]char "systems:jsmn"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_032:
+        component :[]char "systems:cjson"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_033:
+        component :[]char "systems:tinydir"
+        profile :[]char "text"
+        models :[]char "Buffer Error"
+        converters :[]char "cString span textBackend"
+        policy :[]char "Text remains exact []char; encoding and embedded NUL handling depend on the selected API."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_034:
+        component :[]char "systems:tinycthread"
+        profile :[]char "native"
+        models :[]char "Resource Buffer Callback Error"
+        converters :[]char "resource span callback numericNarrow"
+        policy :[]char "Low-level allocator/JIT/thread ABI requires owner-side bridge; no raw C pointer exported in L3."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_035:
+        component :[]char "systems:libvterm"
+        profile :[]char "gui"
+        models :[]char "Resource Tensor Image Buffer Callback KeyValue Error"
+        converters :[]char "resource callback tensorLayout imageBackend cString span"
+        policy :[]char "Widget/render state belongs to its owner; application supplies supported device/window context."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_036:
+        component :[]char "http_parser:llhttp"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_037:
+        component :[]char "graphics:sokol"
+        profile :[]char "gui"
+        models :[]char "Resource Tensor Image Buffer Callback KeyValue Error"
+        converters :[]char "resource callback tensorLayout imageBackend cString span"
+        policy :[]char "Widget/render state belongs to its owner; application supplies supported device/window context."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_038:
+        component :[]char "graphics:nuklear"
+        profile :[]char "gui"
+        models :[]char "Resource Tensor Image Buffer Callback KeyValue Error"
+        converters :[]char "resource callback tensorLayout imageBackend cString span"
+        policy :[]char "Widget/render state belongs to its owner; application supplies supported device/window context."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_039:
+        component :[]char "graphics:microui"
+        profile :[]char "gui"
+        models :[]char "Resource Tensor Image Buffer Callback KeyValue Error"
+        converters :[]char "resource callback tensorLayout imageBackend cString span"
+        policy :[]char "Widget/render state belongs to its owner; application supplies supported device/window context."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_040:
+        component :[]char "graphics:olive"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_041:
+        component :[]char "graphics:qoi"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_042:
+        component :[]char "graphics:lodepng"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_043:
+        component :[]char "graphics:libspng"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_044:
+        component :[]char "graphics:tpng"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_045:
+        component :[]char "graphics:tjpgdec"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_046:
+        component :[]char "graphics:nanojpeg"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_047:
+        component :[]char "graphics:gifdec"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_048:
+        component :[]char "graphics:msf_gif"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_049:
+        component :[]char "media:miniaudio"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_050:
+        component :[]char "media:dr_wav"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_051:
+        component :[]char "media:dr_mp3"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_052:
+        component :[]char "media:dr_flac"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_053:
+        component :[]char "media:minimp3"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_054:
+        component :[]char "media:TinySoundFont"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_055:
+        component :[]char "media:pl_mpeg"
+        profile :[]char "av"
+        models :[]char "Image Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "imageBackend pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Encoded packets, decoded frames, timestamp timebase and decoder ownership are separate."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_056:
+        component :[]char "media:jo_mpeg"
+        profile :[]char "av"
+        models :[]char "Image Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "imageBackend pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Encoded packets, decoded frames, timestamp timebase and decoder ownership are separate."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_057:
+        component :[]char "media:jo_gif"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_058:
+        component :[]char "media:jo_mp1"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_059:
+        component :[]char "media:minih264"
+        profile :[]char "av"
+        models :[]char "Image Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "imageBackend pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Encoded packets, decoded frames, timestamp timebase and decoder ownership are separate."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_060:
+        component :[]char "media:nestegg"
+        profile :[]char "av"
+        models :[]char "Image Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "imageBackend pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Encoded packets, decoded frames, timestamp timebase and decoder ownership are separate."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_061:
+        component :[]char "media:h264bsd"
+        profile :[]char "av"
+        models :[]char "Image Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "imageBackend pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Encoded packets, decoded frames, timestamp timebase and decoder ownership are separate."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_062:
+        component :[]char "media:libwebp"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_063:
+        component :[]char "documents:pdfgen"
+        profile :[]char "gui"
+        models :[]char "Resource Tensor Image Buffer Callback KeyValue Error"
+        converters :[]char "resource callback tensorLayout imageBackend cString span"
+        policy :[]char "Widget/render state belongs to its owner; application supplies supported device/window context."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_064:
+        component :[]char "documents:md4c"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_065:
+        component :[]char "documents:gumbo"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_066:
+        component :[]char "documents:yxml"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_067:
+        component :[]char "documents:ezxml"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_068:
+        component :[]char "documents:tomlc99"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_069:
+        component :[]char "documents:libyaml"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_070:
+        component :[]char "documents:cgltf"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error Tensor Image"
+        converters :[]char "textBackend cString span resource callback tensorBackend imageBackend"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit. Mesh attributes use Tensor; parsed asset/resource lifetimes remain explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_071:
+        component :[]char "documents:fast_obj"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error Tensor"
+        converters :[]char "textBackend cString span resource callback tensorBackend"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit. Vertex/index arrays use Tensor with typed indices and declared coordinate convention."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_072:
+        component :[]char "archives:kuba_zip"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_073:
+        component :[]char "archives:zstd"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_074:
+        component :[]char "archives:lzma_sdk"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_075:
+        component :[]char "archives:cmp"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_076:
+        component :[]char "archives:mpack"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_077:
+        component :[]char "archives:nanopb"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_078:
+        component :[]char "xlsxio:xlsxio"
+        profile :[]char "database"
+        models :[]char "DbValue DbRow DbRows Resource Buffer Time Error"
+        converters :[]char "database cString span resource time"
+        policy :[]char "Preserve null/absent/text/binary/decimal distinctions; cursor memory copied before next step."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_079:
+        component :[]char "xlsxio:expat"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_080:
+        component :[]char "xlsxio:minizip"
+        profile :[]char "archive"
+        models :[]char "Buffer Encoded Resource Callback Time KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Compressed bytes and decompressed storage remain distinct; matched release and expansion budget."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_081:
+        component :[]char "databases:hiredis"
+        profile :[]char "database"
+        models :[]char "DbValue DbRow DbRows Resource Buffer Time Error"
+        converters :[]char "database cString span resource time"
+        policy :[]char "Preserve null/absent/text/binary/decimal distinctions; cursor memory copied before next step."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_082:
+        component :[]char "databases:mongo_c_driver"
+        profile :[]char "database"
+        models :[]char "DbValue DbRow DbRows Resource Buffer Time Error"
+        converters :[]char "database cString span resource time"
+        policy :[]char "Preserve null/absent/text/binary/decimal distinctions; cursor memory copied before next step."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_083:
+        component :[]char "postgresql:postgresql-libpq"
+        profile :[]char "database"
+        models :[]char "DbValue DbRow DbRows Resource Buffer Time Error"
+        converters :[]char "database cString span resource time"
+        policy :[]char "Preserve null/absent/text/binary/decimal distinctions; cursor memory copied before next step."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_084:
+        component :[]char "sqlite_vec:sqlite_vec"
+        profile :[]char "database"
+        models :[]char "DbValue DbRow DbRows Resource Buffer Time Error"
+        converters :[]char "database cString span resource time"
+        policy :[]char "Preserve null/absent/text/binary/decimal distinctions; cursor memory copied before next step."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_085:
+        component :[]char "extras:tinyfiledialogs"
+        profile :[]char "gui"
+        models :[]char "Resource Tensor Image Buffer Callback KeyValue Error"
+        converters :[]char "resource callback tensorLayout imageBackend cString span"
+        policy :[]char "Widget/render state belongs to its owner; application supplies supported device/window context."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_086:
+        component :[]char "extras:whereami"
+        profile :[]char "text"
+        models :[]char "Buffer Error"
+        converters :[]char "cString span textBackend"
+        policy :[]char "Text remains exact []char; encoding and embedded NUL handling depend on the selected API."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_087:
+        component :[]char "extras:cglm"
+        profile :[]char "numeric"
+        models :[]char "Tensor NumericStatus Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow"
+        policy :[]char "Call, inline and struct forms stay distinct in ABI metadata. Fixed-size float matrices share Tensor with checked column/row order, alignment, aliasing and actual dimensions; no unchecked double-to-float cast, reverse-stride borrow or general-shape solver claim."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_088:
+        component :[]char "extras:quirc"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_089:
+        component :[]char "extras:qrcodegen"
+        profile :[]char "image"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback"
+        policy :[]char "One canonical pixel model; convert channel/color/alpha/origin/stride, use matching decoder free."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_090:
+        component :[]char "extras:tiny_regex_c"
+        profile :[]char "text"
+        models :[]char "Buffer Error"
+        converters :[]char "cString span textBackend"
+        policy :[]char "Text remains exact []char; encoding and embedded NUL handling depend on the selected API."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_091:
+        component :[]char "geospatial:geodesic"
+        profile :[]char "geo"
+        models :[]char "GeoPoint Vector3 Tensor Resource Callback Error"
+        converters :[]char "coordinates tensorLayout span resource callback"
+        policy :[]char "Latitude/longitude order, radians/degrees and reference system must be explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_092:
+        component :[]char "geospatial:h3"
+        profile :[]char "geo"
+        models :[]char "GeoPoint Vector3 Tensor Resource Callback Error"
+        converters :[]char "coordinates tensorLayout span resource callback"
+        policy :[]char "Latitude/longitude order, radians/degrees and reference system must be explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_093:
+        component :[]char "geospatial:rtree"
+        profile :[]char "geo"
+        models :[]char "GeoPoint Vector3 Tensor Resource Callback Error"
+        converters :[]char "coordinates tensorLayout span resource callback"
+        policy :[]char "Latitude/longitude order, radians/degrees and reference system must be explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_094:
+        component :[]char "geospatial:shapelib"
+        profile :[]char "geo"
+        models :[]char "GeoPoint Vector3 Tensor Resource Callback Error DbRow DbValue"
+        converters :[]char "coordinates tensorLayout span resource callback database"
+        policy :[]char "Latitude/longitude order, radians/degrees and reference system must be explicit. Shape geometry and DBF row values use separate canonical models."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_095:
+        component :[]char "geospatial:minmea"
+        profile :[]char "geo"
+        models :[]char "GeoPoint Vector3 Tensor Resource Callback Error Time CivilTime"
+        converters :[]char "coordinates tensorLayout span resource callback time"
+        policy :[]char "Latitude/longitude order, radians/degrees and reference system must be explicit. NMEA fixed-point fractions and invalid fixes convert explicitly; no silent 0-coordinate substitution."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_096:
+        component :[]char "core_helpers:ryu"
+        profile :[]char "text"
+        models :[]char "Buffer Error NumericStatus"
+        converters :[]char "cString span textBackend numericNarrow"
+        policy :[]char "Text remains exact []char; encoding and embedded NUL handling depend on the selected API. Shortest-roundtrip formatting describes machine floats; it is not arbitrary decimal arithmetic."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_097:
+        component :[]char "core_helpers:tlsf"
+        profile :[]char "native"
+        models :[]char "Resource Buffer Callback Error"
+        converters :[]char "resource span callback numericNarrow"
+        policy :[]char "Low-level allocator/JIT/thread ABI requires owner-side bridge; no raw C pointer exported in L3."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_098:
+        component :[]char "genann:genann"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource Callback Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource callback"
+        policy :[]char "Map dtype/rank/layout/stride/retention; quantized types need explicit scale and rounding."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_099:
+        component :[]char "kann:kann"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource Callback Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource callback"
+        policy :[]char "Map dtype/rank/layout/stride/retention; quantized types need explicit scale and rounding."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_100:
+        component :[]char "acoustic:liquid_dsp"
+        profile :[]char "audio_and_linear_algebra"
+        models :[]char "Audio Encoded Tensor SparseMatrix ComplexBuffer NumericStatus Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout tensorBackend complexBackend sparseMatrixBackend numericNarrow span resource callback time"
+        policy :[]char "Audio and matrix capabilities are separately admitted. Dense real/complex variants retain native precision, row order and exact transpose/adjoint behavior. Sparse handles use constructor/fill/owner/destroy, never a CSR struct cast; check unsigned-short coordinate widths and duplicate replacement policy before packing. Sparse multiply outputs must not alias inputs; smatrixb uses GF(2), not Boolean OR/AND reduction."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_101:
+        component :[]char "acoustic:quiet"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_102:
+        component :[]char "acoustic:jansson"
+        profile :[]char "parse"
+        models :[]char "ParseNode Buffer Resource Callback Error"
+        converters :[]char "textBackend cString span resource callback"
+        policy :[]char "External format only; source offsets/encoding/borrowed views and nesting budget explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_103:
+        component :[]char "orbits:sgp4"
+        profile :[]char "orbit"
+        models :[]char "OrbitState Vector3 Time CivilTime Tensor Error"
+        converters :[]char "coordinates time tensorLayout cString"
+        policy :[]char "Preserve epoch/time scale, TEME frame, km and km/s; no implicit Earth-fixed conversion."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_104:
+        component :[]char "tensors:utensil"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource NumericStatus Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource"
+        policy :[]char "Admit actual dtype/rank/shape, signed element strides, owner/refcount and CPU/GPU location. Native stride/index widths are checked; unsupported reverse/broadcast views pack explicitly. A native data field does not prove CPU accessibility, nonaliasing, or safe retention."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_105:
+        component :[]char "tensors:mint"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource NumericStatus Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource"
+        policy :[]char "Check native maximum rank, every dimension and dimension product, exact mt_float build and contiguous layout. Arbitrary strided/reverse/broadcast views require explicit packing. Retain owner through native work and publish output only after successful typed unpack."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_106:
+        component :[]char "text_paths:cwalk"
+        profile :[]char "text"
+        models :[]char "Buffer Error"
+        converters :[]char "cString span textBackend"
+        policy :[]char "Text remains exact []char; encoding and embedded NUL handling depend on the selected API."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_107:
+        component :[]char "text_paths:utf8"
+        profile :[]char "text"
+        models :[]char "Buffer Error"
+        converters :[]char "cString span textBackend"
+        policy :[]char "Text remains exact []char; encoding and embedded NUL handling depend on the selected API."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_108:
+        component :[]char "micro_mlp:tinn"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource Callback Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource callback"
+        policy :[]char "Map dtype/rank/layout/stride/retention; quantized types need explicit scale and rounding."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_109:
+        component :[]char "micro_mlp:afan_neural_network"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource Callback Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource callback"
+        policy :[]char "Map dtype/rank/layout/stride/retention; quantized types need explicit scale and rounding."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_110:
+        component :[]char "nnom:nnom"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource Callback Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource callback"
+        policy :[]char "Map dtype/rank/layout/stride/retention; quantized types need explicit scale and rounding. q7/q15 and x4-packed weights require explicit packing; tensor shape alone is insufficient."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_111:
+        component :[]char "embeddings:static_embeddings"
+        profile :[]char "tensor"
+        models :[]char "Tensor Resource Callback Quantization Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource callback"
+        policy :[]char "Map dtype/rank/layout/stride/retention; quantized types need explicit scale and rounding."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_112:
+        component :[]char "channel_codes:libcorrect"
+        profile :[]char "audio"
+        models :[]char "Audio Encoded Buffer Resource Callback Time Error"
+        converters :[]char "pcmToFloat floatToPcm tensorLayout span resource callback time"
+        policy :[]char "Sample representation/rate/channel layout explicit; async device callback cannot access foreign arena. FEC operates on bytes/bits; Audio is only an upstream modem integration context, not input to every FEC function."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_113:
+        component :[]char "numeric_extra:libbf"
+        profile :[]char "arbitrary_real"
+        models :[]char "RealContext DecimalContext NumericStatus Resource Buffer"
+        converters :[]char "realText realToBinary64 alternateNumber resource"
+        policy :[]char "Canonical arbitrary binary real; owner context lifetime and budget explicit. bfdec_t remains alternate decimal representation; no double intermediary."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_114:
+        component :[]char "numeric_extra:softfloat"
+        profile :[]char "ieee_arithmetic"
+        models :[]char "ScalarCell Buffer Tensor RealContext NumericStatus"
+        converters :[]char "span tensorLayout numericNarrow binaryFloatFormat"
+        policy :[]char "Fixed IEEE formats, not Quantization scaling. Admit exact format words, rounding/tininess modes, nonfinite payload policy and build options. Upstream global or thread-local status must be saved, mapped and restored under owner-side synchronization; no arbitrary-precision or per-call context claim."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_115:
+        component :[]char "numeric_extra:libfixmath"
+        profile :[]char "fixed_point"
+        models :[]char "ScalarCell Tensor Quantization NumericStatus"
+        converters :[]char "fixedPoint numericNarrow tensorLayout"
+        policy :[]char "Q16.16 profile; explicit saturation, overflow sentinel and rounding; no separate library-named LMX scalar."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_116:
+        component :[]char "numeric_extra:libfixmatrix"
+        profile :[]char "fixed_matrix"
+        models :[]char "Tensor Quantization NumericStatus Error"
+        converters :[]char "fixedPoint tensorLayout tensorBackend numericNarrow"
+        policy :[]char "Shared Tensor with bounded native matrix dimensions. Pack Q16.16 using explicit range/rounding/saturation policy, inspect native error bits and avoid reserved sentinels. The native arithmetic does not saturate; conversion saturation does not change that. Check transpose/order, output aliasing and precision before native work; integer storage is not an unscaled integer matrix."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_117:
+        component :[]char "numeric_extra:fp16"
+        profile :[]char "half_formats"
+        models :[]char "ScalarCell Buffer Tensor RealContext NumericStatus"
+        converters :[]char "binaryFloatFormat numericNarrow tensorLayout span"
+        policy :[]char "IEEE half versus ARM alternative half must be explicit: identical words can denote different values. Preserve signed zero, subnormal and NaN/Inf policies and only supported rounding. Format bits are not scaled Q-format integers; this converter is not a half-precision matrix arithmetic backend."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_118:
+        component :[]char "numeric_extra:cminpack"
+        profile :[]char "nonlinear_solver"
+        models :[]char "Tensor Callback ScalarCell NumericStatus Error"
+        converters :[]char "tensorLayout tensorBackend callback numericNarrow"
+        policy :[]char "Residual/Jacobian callbacks are synchronous exact C signatures. Check all work-array lengths, leading dimensions and native int products; preserve input/output roles, convergence status and callback failure. Internal QR does not itself provide a public general LU/SVD/Schur backend."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_119:
+        component :[]char "numeric_extra:imath"
+        profile :[]char "exact_rational"
+        models :[]char "Rational NumericStatus Buffer"
+        converters :[]char "integerText alternateNumber"
+        policy :[]char "Independent bigint/rational backend; native IMath typedefs are incompatible with LibTomMath typedefs. Convert values in isolated translation units."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_120:
+        component :[]char "numeric_extra:pffft"
+        profile :[]char "fft"
+        models :[]char "Tensor ComplexBuffer Audio Resource Error"
+        converters :[]char "tensorLayout tensorBackend complexBackend numericNarrow resource"
+        policy :[]char "Independent FFT backend with selected float/double ABI; explicit transform length, packed or ordered complex layout, required alignment and inverse normalization. Setup lifetime owned; pack unsupported views and respect input/output overlap rules."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_121:
+        component :[]char "numeric_extra:pcg-c"
+        profile :[]char "random"
+        models :[]char "RandomState ScalarCell Buffer"
+        converters :[]char "randomState numericNarrow span"
+        policy :[]char "Explicit-state seeded stream and jump-ahead; no hidden global RNG; 128-bit-state compiler extension disabled; bounded range must be positive."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_122:
+        component :[]char "numeric_extra:libtomfloat"
+        profile :[]char "experimental_real"
+        models :[]char "RealContext NumericStatus Resource Buffer"
+        converters :[]char "alternateNumber realText resource"
+        policy :[]char "Experimental independent arbitrary-real implementation. Missing mpf_from_string/to_string are declared but unimplemented; rounding/exponent capabilities do not equal LibBF context. Generated fixes cover sqrt0 and signed-long constants only."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_123:
+        component :[]char "text_hash_extra:libdivsufsort"
+        profile :[]char "suffix_index"
+        models :[]char "Buffer Tensor ScalarCell Error"
+        converters :[]char "span tensorLayout numericNarrow"
+        policy :[]char "Byte input and signed index arrays have checked lengths; 32/64-bit variants selected explicitly; no new string ontology."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_124:
+        component :[]char "text_hash_extra:libtess2"
+        profile :[]char "tessellation"
+        models :[]char "Tensor Vector3 Resource Callback Error"
+        converters :[]char "tensorLayout tensorBackend resource callback"
+        policy :[]char "Polygon contour coordinates and vertex/index output use shared Tensor; allocator, winding rule, dimensions and cleanup are explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_125:
+        component :[]char "text_hash_extra:libccd"
+        profile :[]char "collision"
+        models :[]char "Tensor Vector3 Callback Resource Error"
+        converters :[]char "tensorLayout tensorBackend callback resource"
+        policy :[]char "Convex support callbacks and native vector structs use checked geometry mapping, not pointer casts between arbitrary arrays."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_126:
+        component :[]char "text_hash_extra:inih"
+        profile :[]char "configuration"
+        models :[]char "KeyValue ParseNode Buffer Callback Error"
+        converters :[]char "cString textBackend span callback"
+        policy :[]char "INI names/values mapped to text/KeyValue; transient parser views copied and line errors preserved."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_127:
+        component :[]char "text_hash_extra:isocline"
+        profile :[]char "interactive_text"
+        models :[]char "Buffer Resource Callback Error"
+        converters :[]char "cString span resource callback textBackend"
+        policy :[]char "Terminal and completion state owned; callbacks may retain data, user input is exact text, native allocation matched with release."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_128:
+        component :[]char "text_hash_extra:libunibreak"
+        profile :[]char "unicode_breaks"
+        models :[]char "Buffer Tensor ScalarCell Error"
+        converters :[]char "span textBackend numericNarrow"
+        policy :[]char "UTF-8/16/32 units distinguished; break-position Array counted in corresponding input units, never guessed byte offsets."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_129:
+        component :[]char "text_hash_extra:xxhash_modern"
+        profile :[]char "noncryptographic_hash"
+        models :[]char "Buffer Resource ScalarCell"
+        converters :[]char "span resource numericNarrow"
+        policy :[]char "Modern namespaced xxHash independent of legacy embedded implementation; stateful/one-shot paths share Buffer; digest width and canonical byte order explicit, not cryptographic Secret."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_130:
+        component :[]char "network_extra:cares"
+        profile :[]char "dns"
+        models :[]char "Buffer Packet NetworkAddress Resource Callback Time Duration Error"
+        converters :[]char "cString span resource callback time networkAddress numericNarrow"
+        policy :[]char "Asynchronous DNS request lifetime and cancellation owned; callbacks are delivered by the selected event loop; packet bytes and decoded names remain distinct."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_131:
+        component :[]char "network_extra:libevent"
+        profile :[]char "event_loop"
+        models :[]char "Resource Callback Buffer Packet NetworkAddress Time Duration Error"
+        converters :[]char "resource callback span time networkAddress numericNarrow"
+        policy :[]char "Event loop and event/bufferevent resources have one owner; callback thread and unregister/quiescence explicit; monotonic timeout separate from civil time."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_132:
+        component :[]char "network_extra:mdns"
+        profile :[]char "discovery"
+        models :[]char "Packet Buffer NetworkAddress Resource Callback Time Duration KeyValue Error"
+        converters :[]char "span cString resource callback time networkAddress"
+        policy :[]char "Multicast discovery parses bounded DNS packets and interface-specific addresses; borrowed packet slices copied before callback return; TTL and cache lifetime explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_133:
+        component :[]char "storage_extra:littlefs"
+        profile :[]char "filesystem"
+        models :[]char "Resource Buffer Callback Time Error"
+        converters :[]char "resource span cString callback time"
+        policy :[]char "Flash geometry and read/program/erase/sync callbacks belong to the owner. Mount/file lifetime, bounded paths, short I/O and sync policy are explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_134:
+        component :[]char "storage_extra:fatfs"
+        profile :[]char "filesystem"
+        models :[]char "Resource Buffer Callback Time Error"
+        converters :[]char "resource span cString callback time"
+        policy :[]char "FAT/exFAT uses UTF-8 paths, block counts and code-page rules. disk_* are application hooks; optional absent APIs remain profile contracts."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_135:
+        component :[]char "storage_extra:spiffs"
+        profile :[]char "filesystem"
+        models :[]char "Resource Buffer Callback Error"
+        converters :[]char "resource span cString callback"
+        policy :[]char "Flat flash names and geometry are explicit. The selected cache-free profile is distinct from optional cached declarations."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_136:
+        component :[]char "storage_extra:heatshrink"
+        profile :[]char "compression"
+        models :[]char "Encoded Buffer Resource Error"
+        converters :[]char "span resource numericNarrow"
+        policy :[]char "Streaming compression keeps window/lookahead/framing explicit; sink/poll/finish may consume partial data and require a bounded owner workspace."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_137:
+        component :[]char "storage_extra:qcbor"
+        profile :[]char "binary_values"
+        models :[]char "ParseNode DbValue Buffer Tensor Resource Error"
+        converters :[]char "span textBackend database numericNarrow resource"
+        policy :[]char "CBOR tags, integer width, absent/null and nesting budget stay explicit. Bigfloat/decimal tags encode values but do not implement arithmetic primitives."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_138:
+        component :[]char "storage_extra:tinycbor"
+        profile :[]char "binary_values"
+        models :[]char "ParseNode DbValue Buffer Tensor Resource Error"
+        converters :[]char "span textBackend database numericNarrow resource"
+        policy :[]char "Share canonical LMX values with QCBOR through encoded bytes and checked conversions; iterator/native-context structs are not interchangeable."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_139:
+        component :[]char "storage_extra:flashdb"
+        profile :[]char "flash_records"
+        models :[]char "Resource Buffer DbValue Time Callback Error"
+        converters :[]char "resource span database time callback"
+        policy :[]char "Native KV/time-series sector format; LMX defines value semantics. Database context, sector geometry, FILE/FAL backend and typed locking callbacks remain owner-bound."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_140:
+        component :[]char "control_extra:fusion"
+        profile :[]char "inertial_orientation"
+        models :[]char "Tensor Vector3 Time Duration Resource Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow time coordinates resource"
+        policy :[]char "IMU axes, unit scales, quaternion order, sample interval and coordinate convention are explicit. No implicit reinterpretation of native Fusion structs."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_141:
+        component :[]char "control_extra:fixkalman"
+        profile :[]char "fixed_filter"
+        models :[]char "Tensor Quantization Resource Error"
+        converters :[]char "tensorLayout tensorBackend fixedPoint numericNarrow resource"
+        policy :[]char "Q16.16 matrix dimensions and error/status are checked. Upstream static work matrices require serialization even for distinct filter instances."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_142:
+        component :[]char "control_extra:pid"
+        profile :[]char "controller"
+        models :[]char "Resource ScalarCell Duration NumericStatus Error"
+        converters :[]char "resource numericNarrow time"
+        policy :[]char "PID state has an explicit owner; time step, units, output bounds and derivative filtering are part of the contract. Selected build-view derivative-sign correction is preserved."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_143:
+        component :[]char "control_extra:libcanard"
+        profile :[]char "can_transport"
+        models :[]char "Packet Buffer Resource Callback Time Duration Error"
+        converters :[]char "span resource callback time numericNarrow"
+        policy :[]char "CAN frame and Cyphal transfer are different records. Transfer IDs, MTU, allocator/free pairing, deadlines and multi-interface queue ownership are explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_144:
+        component :[]char "control_extra:nanomodbus"
+        profile :[]char "device_protocol"
+        models :[]char "Packet Buffer Resource Callback Duration Error"
+        converters :[]char "span resource callback time numericNarrow"
+        policy :[]char "RTU/TCP framing, unit address, register/coil lengths and 16-bit register byte order are checked. Read/write callbacks may report partial I/O/timeouts."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_145:
+        component :[]char "control_extra:coremqtt"
+        profile :[]char "message_protocol"
+        models :[]char "Resource Buffer Packet Callback Time Duration KeyValue Error"
+        converters :[]char "resource span cString callback time"
+        policy :[]char "MQTT session, packet IDs, QoS state, bounded property lists and transport buffers belong to one owner. Retained callback views must be copied or pinned for their documented lifetime."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_146:
+        component :[]char "control_extra:lwip"
+        profile :[]char "ip_stack"
+        models :[]char "Resource Packet NetworkAddress Buffer Callback Time Duration Error"
+        converters :[]char "resource span networkAddress callback time"
+        policy :[]char "NO_SYS raw IPv4/IPv6 stack: one serialized owner, timers and pbuf reference counts; socket/netconn/ALTCP declarations are outside the selected profile."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_147:
+        component :[]char "knowledge_extra:pcre2"
+        profile :[]char "pattern_engine"
+        models :[]char "Buffer Resource Callback Error"
+        converters :[]char "textBackend span resource callback numericNarrow"
+        policy :[]char "Only selected 8-bit Unicode profile and POSIX facade. Offsets count code units; capture views retain subject lifetime. No JIT execution; 16/32-bit contracts remain unavailable profiles."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_148:
+        component :[]char "knowledge_extra:liblbfgs"
+        profile :[]char "optimization"
+        models :[]char "Tensor Callback Resource NumericStatus Error"
+        converters :[]char "tensorLayout tensorBackend callback numericNarrow resource"
+        policy :[]char "Objective/gradient callbacks are synchronous exact signatures. Vector length, alignment, scalar precision, convergence and cancellation statuses are explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_149:
+        component :[]char "knowledge_extra:libdmtx"
+        profile :[]char "barcode"
+        models :[]char "Image Tensor Buffer Resource Error"
+        converters :[]char "imageBackend tensorLayout span resource"
+        policy :[]char "Data Matrix ECC200 pixels, stride/orientation/color layout and output bytes are explicit. Decode budget and native image/region/message lifetimes are preserved."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_150:
+        component :[]char "knowledge_extra:libtiff"
+        profile :[]char "image_container"
+        models :[]char "Image Encoded Tensor Buffer Resource Callback Error"
+        converters :[]char "imageBackend tensorLayout span resource callback numericNarrow"
+        policy :[]char "TIFF/BigTIFF directory/tag types, endian, planar layout, sample depth and codec profile are explicit. Varargs tags require fixed typed adapters, not arbitrary L3 varargs."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_151:
+        component :[]char "knowledge_extra:libxls"
+        profile :[]char "spreadsheet"
+        models :[]char "DbRows DbRow DbValue Buffer Resource Error"
+        converters :[]char "database textBackend span resource"
+        policy :[]char "BIFF/OLE XLS read-only; cells/formula cached values and UTF-16 text are copied before workbook close. Older code pages without iconv remain a limitation."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_152:
+        component :[]char "knowledge_extra:matio"
+        profile :[]char "scientific_container"
+        models :[]char "Tensor SparseMatrix Hyperslab ComplexBuffer DbValue Resource Buffer Error"
+        converters :[]char "scientificSelection tensorLayout tensorBackend complexBackend sparseMatrixBackend numericNarrow database span resource"
+        policy :[]char "MAT4/5 arrays and configured MAT7.3/HDF5 retain full shape and native allocations. Map compressed sparse pointer/index arrays with checked mat_uint32_t widths and active nnz distinct from nzmax/nir/ndata capacity; explicit duplicate/zero policy; split complex values require component conversion. No implicit densification or native struct cast; cell/struct data keeps its own model."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_153:
+        component :[]char "science_extra:liblsoda"
+        profile :[]char "ode_solver"
+        models :[]char "Tensor Callback Resource Time Duration NumericStatus Error"
+        converters :[]char "tensorLayout tensorBackend callback time numericNarrow resource"
+        policy :[]char "Explicit solver context, O(n^2) dense-Jacobian work space and synchronous derivative callback. Time units, tolerance vectors and restart/status are preserved."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_154:
+        component :[]char "science_extra:erfa"
+        profile :[]char "astronomy"
+        models :[]char "Vector3 Tensor Time CivilTime OrbitState NumericStatus Error"
+        converters :[]char "coordinates time tensorLayout numericNarrow"
+        policy :[]char "Preserve reference frames, radians, epochs and split Julian dates to avoid precision loss. Leap-second table updates require serialization; EOP/observations are separate data."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_155:
+        component :[]char "pdf_extra:pdfio"
+        profile :[]char "document_container"
+        models :[]char "Resource ParseNode Buffer Image Time Callback Error"
+        converters :[]char "resource span textBackend imageBackend time callback"
+        policy :[]char "PDF file owns objects/pages/streams; copying pages between files needs explicit destination owner. No renderer implied. Encrypted CreationDate has a retained known-failure contract."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_156:
+        component :[]char "bundles_extra:gb"
+        profile :[]char "portable_runtime"
+        models :[]char "Resource Buffer Tensor Callback Time Duration Error"
+        converters :[]char "resource span cString tensorBackend callback time numericNarrow"
+        policy :[]char "Allocator procedures, arena lifetime, strings, file objects and thread state have exact contracts. gb.h and gb_ini.h are selected; standalone duplicate string API and C11-only math/GL headers are not separate C99 implementations."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_157:
+        component :[]char "bundles_extra:ea_libc"
+        profile :[]char "namespaced_c_runtime"
+        models :[]char "Buffer ScalarCell Resource Callback Time CivilTime Error"
+        converters :[]char "span cString numericNarrow resource callback time"
+        policy :[]char "Only the lmx_ea_* facade is a delivered public target. This does not replace the host C runtime. The curated permissive implementation excludes APSL material and does not advertise unimplemented upstream headers."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_158:
+        component :[]char "bundles_extra:cute_c2"
+        profile :[]char "collision_2d"
+        models :[]char "Tensor Vector3 Resource Error"
+        converters :[]char "tensorLayout tensorBackend numericNarrow resource"
+        policy :[]char "Shape kind, 2D coordinates, transform and time-of-impact units are explicit. Native shape unions and contact manifolds use typed pack/unpack, not a shared pointer cast."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_159:
+        component :[]char "bundles_extra:cute_tiled"
+        profile :[]char "tilemap_format"
+        models :[]char "ParseNode DbValue Buffer Resource Error"
+        converters :[]char "textBackend span resource cString"
+        policy :[]char "Tiled JSON is an external map format. The map owns linked arrays, strings, layers and properties; they must be copied or held until all consumers finish. This adds no alternate LMX configuration mechanism."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_160:
+        component :[]char "bundles_extra:cute_aseprite"
+        profile :[]char "sprite_format"
+        models :[]char "Image Tensor Buffer Time Resource Error"
+        converters :[]char "imageBackend tensorLayout span time resource"
+        policy :[]char "Aseprite layers, frames, palettes and animation duration are explicit. Native decode ownership and image limits apply before constructing common LMX frames."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_161:
+        component :[]char "bundles_extra:cute_png"
+        profile :[]char "image_codec"
+        models :[]char "Image Encoded Buffer Resource Error"
+        converters :[]char "imageBackend span resource"
+        policy :[]char "PNG pixels, palette, dimensions and row layout use the shared Image model. Compression output and decode allocations are released by their matching native owner."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_162:
+        component :[]char "bundles_extra:cute_spritebatch"
+        profile :[]char "sprite_batch"
+        models :[]char "Image Tensor Resource Callback Error"
+        converters :[]char "imageBackend tensorBackend resource callback"
+        policy :[]char "Texture callbacks, atlas allocation, sprite identifiers and graphics-context ownership are explicit. CPU batch construction does not choose a GPU API or make its native texture identifiers portable."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_163:
+        component :[]char "bundles_extra:cute_sync"
+        profile :[]char "synchronization"
+        models :[]char "Resource Callback Duration Error"
+        converters :[]char "resource callback time"
+        policy :[]char "Mutex/condition/semaphore and threadpool handles retain their owner. Shared package CODE does not imply that work contexts or native synchronization handles may be used without their protocol."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_164:
+        component :[]char "bundles_extra:cute_net"
+        profile :[]char "reliable_datagrams"
+        models :[]char "Packet NetworkAddress Buffer Resource Callback Time Duration Secret Error"
+        converters :[]char "span networkAddress resource callback time secret"
+        policy :[]char "Transport connection state, packet bounds, sequence and crypto context belong to one serialized owner. Local network use remains possible without an Internet service; native protocol state is not graph-serializable."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_165:
+        component :[]char "bundles_extra:cute_sound"
+        profile :[]char "audio_mixer"
+        models :[]char "Audio Encoded Buffer Resource Callback Duration Error"
+        converters :[]char "pcmToFloat floatToPcm span resource callback time"
+        policy :[]char "Mixer and SDL audio backend retain sample buffers and live voices. Callback thread rules, stop/completion, channel format and latency are separate from immutable package sharing."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_166:
+        component :[]char "netsurf_extra:libwapcaplet"
+        profile :[]char "interned_strings"
+        models :[]char "Buffer Resource Error"
+        converters :[]char "textBackend cString span resource"
+        policy :[]char "Interned strings preserve explicit reference counts and byte lengths. Pointer identity is local to the library instance; LMX string values do not expose or serialize that pointer."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_167:
+        component :[]char "netsurf_extra:libparserutils"
+        profile :[]char "text_input"
+        models :[]char "Buffer Resource Callback Error"
+        converters :[]char "textBackend span cString resource callback"
+        policy :[]char "Streaming input, charset conversion and buffer ownership are bounded. Encoding labels, replacement policy and partial sequences remain explicit."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_168:
+        component :[]char "netsurf_extra:libhubbub"
+        profile :[]char "html_parser"
+        models :[]char "ParseNode DbValue Buffer Resource Callback Error"
+        converters :[]char "textBackend span resource callback"
+        policy :[]char "HTML tokenization/tree building uses bounded parser state and typed callbacks. Tree ownership and insertion semantics stay explicit; this is a format parser, not a browser application."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_169:
+        component :[]char "netsurf_extra:libdom"
+        profile :[]char "document_tree"
+        models :[]char "ParseNode DbValue Buffer Resource Callback Error"
+        converters :[]char "textBackend span resource callback"
+        policy :[]char "DOM nodes, documents, event listeners and interned strings preserve reference counts and owner lifetimes. HTML and selected Expat XML bindings are explicit; no browser event loop or script runtime is implied."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_170:
+        component :[]char "netsurf_extra:libcss"
+        profile :[]char "stylesheet_engine"
+        models :[]char "ParseNode DbValue Buffer Resource Callback Error"
+        converters :[]char "textBackend span resource callback numericNarrow"
+        policy :[]char "Stylesheets, selectors and computed values are a document-specific engine. CSS units, fixed-point values, inheritance and selector callbacks have typed contracts; they do not become an LMX interpreter."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_171:
+        component :[]char "netsurf_extra:libsvgtiny"
+        profile :[]char "vector_format"
+        models :[]char "Image Tensor ParseNode Buffer Resource Error"
+        converters :[]char "imageBackend tensorBackend textBackend span resource"
+        policy :[]char "SVG parsing yields vector paths and paint data under a bounded document owner. Viewport, coordinates, supported subset and path command layout are explicit; no raster output is promised by parse alone."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_172:
+        component :[]char "netsurf_extra:libnsbmp"
+        profile :[]char "image_codec"
+        models :[]char "Image Encoded Buffer Resource Callback Error"
+        converters :[]char "imageBackend span resource callback"
+        policy :[]char "BMP/ICO decode and bitmap callbacks preserve pixel format, row order, allocation limits and native ownership."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_173:
+        component :[]char "netsurf_extra:libnsgif"
+        profile :[]char "image_codec"
+        models :[]char "Image Encoded Buffer Resource Callback Duration Error"
+        converters :[]char "imageBackend span resource callback time"
+        policy :[]char "GIF frame disposal, transparency, palette and timing are explicit. Decode buffers and callback-created bitmap objects remain owned until frame consumers finish."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_174:
+        component :[]char "platform_extra:apr"
+        profile :[]char "portable_runtime"
+        models :[]char "Resource Buffer Callback Time Duration NetworkAddress Error"
+        converters :[]char "resource span cString callback time networkAddress numericNarrow"
+        policy :[]char "Pools, files, sockets and threads preserve APR ownership, cleanup and parent-pool lifetimes. Global initialization is process-wide. Skiplist remains unavailable in the strict-C99 profile; selected APR IPv6 and DSO support are enabled, with explicit native capability checks."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_175:
+        component :[]char "platform_extra:apr_util"
+        profile :[]char "portable_utilities"
+        models :[]char "Resource Buffer ParseNode DbValue KeyValue Callback Error"
+        converters :[]char "resource span cString callback textBackend database secret"
+        policy :[]char "Pool-owned XML, URI, hash, DBM and utility results retain their pool. Selected Expat and SDBM providers are explicit; absent DBD/LDAP/crypto drivers are not implied by an abstract declaration."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_176:
+        component :[]char "platform_extra:sdl3"
+        profile :[]char "multimedia_platform"
+        models :[]char "Resource Image Audio Tensor Buffer Callback Time Duration Error"
+        converters :[]char "resource span imageBackend pcmToFloat floatToPcm tensorBackend callback time numericNarrow"
+        policy :[]char "Backend availability follows the configured SDL driver set. Video/event main-thread rules, GPU ownership, audio callback threads and cancellation remain explicit; native SDL structs are packed rather than cast from LMX data."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_177:
+        component :[]char "scientific_formats:hdf5"
+        profile :[]char "scientific_container"
+        models :[]char "Tensor Hyperslab Image DbRows ComplexBuffer DbValue Resource Buffer Callback MpiContext Error"
+        converters :[]char "scientificSelection tensorLayout tensorBackend imageBackend database span resource callback mpiResource"
+        policy :[]char "HDF5 core and high-level APIs share exact-kind file/dataset/datatype/dataspace/property-list resources. Selected MPI support and optional drivers follow the C99 profile; all HDF5 calls require one process-wide serialized owner because native thread-safety is disabled. HL images/tables/scales reuse Image/DbRows/Tensor rather than introducing primitives."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_178:
+        component :[]char "scientific_formats:pnetcdf"
+        profile :[]char "parallel_array_io"
+        models :[]char "Tensor Hyperslab Resource Buffer MpiContext Error"
+        converters :[]char "scientificSelection tensorLayout tensorBackend span resource mpiResource"
+        policy :[]char "PnetCDF is an MPI-dependent parallel array I/O backend. Collective ordering, independent mode, count/offset widths and pending request lifetimes are explicit. Same-process actor references may share owner-bound MPI resources; handles are not serialized across processes."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_179:
+        component :[]char "scientific_formats:netcdf"
+        profile :[]char "scientific_container"
+        models :[]char "Tensor Hyperslab DbValue Resource Buffer MpiContext Error"
+        converters :[]char "scientificSelection tensorLayout tensorBackend database span resource mpiResource"
+        policy :[]char "netCDF C dimensions, variables, groups and attributes use native-ID resources with explicit dataset owners. Classic/netCDF-4/remote/parallel capabilities follow the configured dispatch drivers, not merely header presence."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+    component_180:
+        component :[]char "scientific_formats:libxml2"
+        profile :[]char "document_parser"
+        models :[]char "ParseNode DbValue Buffer Resource Callback Error"
+        converters :[]char "textBackend span cString resource callback"
+        policy :[]char "C XML/HTML parsing and selected schema/XPath facilities serve external document formats, including netCDF DAP4. Parser/reader/writer/tree/context lifetimes, namespaces, encodings and resource budgets remain explicit; no alternate LMX configuration runtime is introduced."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"
+#
+#
+    component_181:
+        component :[]char "nnabla_c_runtime:nnabla_c_runtime"
+        profile :[]char "ml"
+        models :[]char "Resource Buffer Tensor Callback Error NNablaData.Model NNablaData.Session NNablaData.Variable"
+        converters :[]char "resource span tensorLayout callback numericNarrow"
+        policy :[]char "Keep validated NNB storage and native context alive together; exact dtype, fixed-point and callback contracts. Exported unimplemented stubs stay metadata only."
+        source :[]char "third_party/lmx_c99_compact/SOURCES.json"
+        status :[]char "DESIGN_REQUIRES_PER_API_REVIEW"

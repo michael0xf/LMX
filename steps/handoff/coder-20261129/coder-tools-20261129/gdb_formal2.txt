@@ -1,0 +1,4 @@
+set pagination off
+set confirm off
+set print address on
+source C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble/gdb_formal.py

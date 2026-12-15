@@ -1,0 +1,8 @@
+CounterMessage:
+    delta :int, total :int 0
+    return: int
+    add:
+        \total += delta
+        return: read()
+    read:
+        return: \total

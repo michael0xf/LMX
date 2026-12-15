@@ -1,0 +1,3 @@
+float:
+    observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+    difference := observed - reference

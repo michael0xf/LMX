@@ -1,0 +1,84 @@
+{
+  "binding_projection_sha256": "1e90c2d7dbb2381ce6fa1439514468d2790d3d4b83719210eab1534e77f3258d",
+  "counts": {
+    "native_methods": 32707,
+    "prefixed_references": 162,
+    "public_references": 32786,
+    "unavailable": 549
+  },
+  "format": "lmx.binding-alias-refresh.v1",
+  "group_library_priorities": {
+    "math": [
+      "sdl"
+    ]
+  },
+  "outputs": {
+    "bindings/archive.lm2": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689",
+    "bindings/astro.lm2": "a200fcedcd0f042a5db258c144cd2c6d7490da8d08c24e0a3db1e4c4204a56fe",
+    "bindings/audio.lm2": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703",
+    "bindings/code.lm2": "79897910ff572f6f0d8b4b7c748ef60026b3b43fbbcac6fa93df777b3c56ebad",
+    "bindings/control.lm2": "f7aeed85b3c08bc9306f14d0ba6b0b98eb6099b73eb38e041b10303ebde2a7a8",
+    "bindings/crypto.lm2": "bfd0468e17d144f51ffd429d6550fe3efdb639b70345007d3478df444f01c642",
+    "bindings/db.lm2": "5a2760ea02691d0ad4533bc2a16eedd07de314173b7d3d24c4023b350f5784b8",
+    "bindings/defaults.lmx": "3611062781099a7d71da325189431319104b452eca2942b3f04010ac4160ac44",
+    "bindings/document.lm2": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18",
+    "bindings/fs.lm2": "5389fba7a88ba506a2864288d6490a349b27b5f4e80c31e131b46167e0d831e3",
+    "bindings/geo.lm2": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d",
+    "bindings/hash.lm2": "40c64647618d472dc63da7ac07a05da7b4a652305f453722a32299da225b90f7",
+    "bindings/image.lm2": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a",
+    "bindings/io.lm2": "31f775de78ed23b2eeaa100012194a31a5067ea154bff622ebdc77ee5dce5e22",
+    "bindings/math.lm2": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1",
+    "bindings/ml.lm2": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d",
+    "bindings/net.lm2": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5",
+    "bindings/number.lm2": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c",
+    "bindings/orbit.lm2": "2ab5471d949ec3fb7a998d0ec371f52ddab4a6a50ec09a556daf452d39723068",
+    "bindings/os.lm2": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306",
+    "bindings/random.lm2": "8252308697db43d62d6b823ab793f344950aeb69f4354c79af16c99b83193e80",
+    "bindings/sensor.lm2": "1cd1fb012c222038a8d7c92ac1d626f342ac6eda8c0eae0eb263cd4069a41ef6",
+    "bindings/seq.lm2": "da4d7ebcf0beb6f06a4f23d1a391468651a4baf82c8a50bc194642ddf3a07d8f",
+    "bindings/tensor.lm2": "70ecce1802ecbf13220b9f440d688e4be68c581da7ce78d2686a78e11711ef30",
+    "bindings/text.lm2": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa",
+    "bindings/ui.lm2": "15a52c770da2dbd5d36b0911b083ce8424bc63e7db72c8796958c73a0175b0c8",
+    "bindings/video.lm2": "c47a5e8ecf9b07a6f948f13f311ed46f1890f770f6be2b4259095563dc6bd65c"
+  },
+  "preserved_source_without_public_references": {
+    "bindings/archive.lm2": "9d30c3c9e8a3d0b86019bf0e4339c968345401ce499405dcf4de6409b250a3a3",
+    "bindings/astro.lm2": "fbfb1c4593082c3dd856d846ef9a60f5590f335eef1feeee69699eb330dee685",
+    "bindings/audio.lm2": "b4dd2c7639d39628a4107036d018d2d1aa1f991fa3718d190cd76ce2cc5d585d",
+    "bindings/code.lm2": "c243ca3070f65eafc69e98b6a63436f4592f647646b2ff6d3ddc8b34b7909107",
+    "bindings/control.lm2": "4b860736dad83917d17194af318a1f48077effd4479a8de989de850d95594923",
+    "bindings/crypto.lm2": "dc54e0116c100042b70aa65c829fa436297383055d96d40f0dc1fbef96f238ae",
+    "bindings/db.lm2": "abc2174bf05225c254463fea5fd547a72d8b72dfbea7c2f73a2e6a20dae10997",
+    "bindings/document.lm2": "eee5550c5986b460ec98ee447a4ff6cf05915d292fcd5aa3713949ec0fbc5ca2",
+    "bindings/fs.lm2": "d38a3992edde0f5db4757ec675f3e5c77684ebd3e9a5e3974f20471f65c8dfa8",
+    "bindings/geo.lm2": "bcb6878e52441730c77f841b5aa714a129ea44385af729aa3b0a153c9d44e586",
+    "bindings/hash.lm2": "772991277ed5c8062837e466660fb7bf73f37b32d0708807610a567c89909421",
+    "bindings/image.lm2": "8d86448c4433a62829b7ba169a3df573d0eacaec37f887d8e5fc0a050976ab95",
+    "bindings/io.lm2": "e360c7d7b48308134271bd89864719249542a00d08465de5c51e949735b8856e",
+    "bindings/math.lm2": "af5f9b747db8f95ca86f8172f69e0c626f59b20d2942046b2fb0493bff6e67fc",
+    "bindings/ml.lm2": "98ebdc5b43c29210720e209011ac8eda9620d3881c443c4c3ab42b27e606f80b",
+    "bindings/net.lm2": "0c0c50cc69fb7925a0f599d20d0b3823fa742809b859269ca854da6dd589c52b",
+    "bindings/number.lm2": "bb8601de3c1207e98a2c3977632a74f5314ba079e1d9656b6e3f28f550ace915",
+    "bindings/orbit.lm2": "cf2651b6cc07dc6f66339241633b1cad1d8d4a7cf03ad27f8d088dd87b96f95a",
+    "bindings/os.lm2": "4ffd825edf55102162d4868a0a6a7c6ea8afa62ddedb8b68195e5e3383dcfa0f",
+    "bindings/random.lm2": "33cb9edef66b366aa0e54391fd6046d6dcc1420a73c5122a2f931764f058a497",
+    "bindings/sensor.lm2": "742008675b87d4075e0d799c54c4be393d07bd3732663acb10092ab8255aa203",
+    "bindings/seq.lm2": "49552e0685e9722be9dc38702699055ea4bf3b5a471db665cc5ec0ea5b3edda3",
+    "bindings/tensor.lm2": "2d8e35ef3b27d38721beb9819bd8b200c219c8962164ec4458d23dd31badef08",
+    "bindings/text.lm2": "1be76cefa39d62cb0eaa7c8595eb955864645b1db1d41aabb5184a193a459d90",
+    "bindings/ui.lm2": "ca9ad0d4d13a5fc8f93bc36fde36b817f42596511ff085d239b7b88d0f5b9c04",
+    "bindings/video.lm2": "7e693de91ba18b1695cc84ddc041677d3e2053f604c30acd113e2b7b09a09a67"
+  },
+  "scope": {
+    "header_scan": "NOT_RUN",
+    "method_help": "UNCHANGED",
+    "native_bodies_and_data": "BYTE_IDENTICAL",
+    "native_files": "UNCHANGED",
+    "runtime": "NOT_RUN"
+  },
+  "status": "ALIASES_MATCH_RETAINED_CONTRACTS",
+  "tools": {
+    "build_adapter_drafts.py": "5c5aaf9b6cab8011daabcd63a331cd1e1436a845ee8656231951ee2284b00d7d",
+    "refresh_binding_aliases.py": "5baaba5b2f89564ef2cbd4d920017c875a7fa2c28b3af81d28062070b840b592"
+  }
+}

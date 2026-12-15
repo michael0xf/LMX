@@ -1,0 +1,20 @@
+set pagination off
+set confirm off
+break lmx_qualify_profile_coverage
+run
+echo \n=== inside coverage\n
+info args
+print selected_profile
+watch status
+set $i = 0
+while $i < 10
+  continue
+  echo --- status changed at:\n
+  info line
+  print status
+  print i
+  print kind
+  print vtype
+  set $i = $i + 1
+end
+kill

@@ -1,0 +1,4 @@
+fn: test () int
+return:
+. 5 + 5
+return: test()

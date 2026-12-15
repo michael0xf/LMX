@@ -1,0 +1,7 @@
+# Historical fixture name: this is now executable. The retained DIV has a
+# valid interpreter fault, so native and walker must both throw, not enter C99
+# undefined division.
+int: r 0
+r: 7 / 0
+sendMessage: exit(exit_code: r; stdout: ""; stderr: "")
+return

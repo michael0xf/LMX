@@ -1,0 +1,11 @@
+# A foreign registry: <time.h> defines timespec and time_t. The receiver prints the include and never a body; the scalar fact of
+# time_t is checked by the C compiler, not taken on trust.
+layout:
+    timespec:
+        foreign: "<time.h>"
+        c.time_t: tv_sec
+        long: tv_nsec
+    time_t:
+        foreign: "<time.h>"
+        scalar: longlong
+sys\c\layout:

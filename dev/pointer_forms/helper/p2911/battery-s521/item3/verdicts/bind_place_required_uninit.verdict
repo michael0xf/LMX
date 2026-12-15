@@ -1,0 +1,1 @@
+exit 0 | interp=PASS native=PASS forced=PASS | interp:ans5 native:stop forced:stop | interp:3a1f64b75b1bb683 native:3a1f64b75b1bb683 forced:3a1f64b75b1bb683

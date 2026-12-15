@@ -1,0 +1,13 @@
+FxOperatorRegistration:
+    operation :@
+    template :lmx
+FxOperatorTemplates:
+    prefix:
+        left :int 0
+        right :int 1
+    suffix:
+        left :int 1
+        right :int 0
+    binary:
+        left :int 1
+        right :int 1

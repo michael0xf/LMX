@@ -1,0 +1,27 @@
+BfsProcedural:
+    graph :@
+    start :int
+    return: @
+    run:
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxSeqAllocate\make\throws)) ReceiverIndex
+        n :int length(graph)
+        distance :@ AlgorithmArray\make([]int, n, (record(-1)))
+        if: n = 0
+            return: distance
+        queue :@ FxSeqAllocate\make([]int n)
+        queue[0] := start
+        distance[start] := 0
+        int: head := 0, tail := 1
+        while: head < tail
+            vertex :int queue[head]
+            head += 1
+            row :@ graph[vertex]
+            i :int 0
+            while: i < length(row)
+                neighbor :int row[i]
+                if: distance[neighbor] = -1
+                    distance[neighbor] := distance[vertex] + 1
+                    queue[tail] := neighbor
+                    tail += 1
+                i += 1
+        return: distance

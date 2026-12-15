@@ -1,0 +1,5 @@
+fn: ctl_narrow (int: n) char
+    throws: range
+    if: n < 0
+        throw: range
+return: (cast: (char) n)

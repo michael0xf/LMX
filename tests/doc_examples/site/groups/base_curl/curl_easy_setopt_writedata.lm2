@@ -1,0 +1,2 @@
+received :size_t 0
+status :net\curl\CURLcode net\curl\curl_easy_setopt_writedata(easy, @received)

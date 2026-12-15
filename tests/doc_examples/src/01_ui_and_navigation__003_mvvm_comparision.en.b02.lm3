@@ -1,0 +1,19 @@
+Screen:
+    shown :int 0
+    value :int
+    show:
+        \shown := value
+
+ViewModel:
+    count :int 0
+    value :int
+    changed :@ @(Screen\show)
+    set:
+        \count := value
+        changed(value := \count * 2)
+
+Demo:
+    return: int
+    run:
+        ViewModel\set(value := 6)
+        return: Screen\shown

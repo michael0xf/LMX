@@ -1,0 +1,3 @@
+if: hasItem
+    random\pcg_c\pcg_mcg_8_step_r(rng)
+    calls += 1

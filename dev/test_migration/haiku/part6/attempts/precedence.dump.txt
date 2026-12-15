@@ -1,0 +1,14 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g3/precedence.lm3 
+Observed:
+    int: c 25
+end: Observed
+int: a 2
+int: b 3
+int: c (a + (b * 4))
+:=: c ((((c - 2)) * 2) + (b % 2))
+main_case:
+    main: (:= (Observed \ c) c)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-648

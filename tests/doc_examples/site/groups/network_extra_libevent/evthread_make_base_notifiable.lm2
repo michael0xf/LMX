@@ -1,0 +1,3 @@
+int:
+    status := net\event\libevent\evthread_make_base_notifiable(base)
+    succeeded := status = 0

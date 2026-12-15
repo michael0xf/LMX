@@ -1,0 +1,29 @@
+include: "<stdlib.h>"
+# sys\changeParent takes the admission of an assignment to a Structure reference: address zero is null in each written form
+# and in a zero value (semantics 8.1, the same mechanism). Each probe value is 1 when the new parent is null after the change.
+probe:
+    Seen:
+        int: hex 0
+        int: unsigned 0
+        int: computed 0
+        int: variable 0
+    run:
+        @lmx: top c.calloc(1U sizeof(lmx))
+        @lmx: child c.calloc(1U sizeof(lmx))
+        if: top = 0 || child = 0
+            c.exit(30)
+        sys\changeParent(child top)
+        sys\changeParent(child 0x0)
+        probe\Seen\hex := (cast: (int) (parent(child) = 0))
+        sys\changeParent(child top)
+        sys\changeParent(child 0U)
+        probe\Seen\unsigned := (cast: (int) (parent(child) = 0))
+        sys\changeParent(child top)
+        sys\changeParent(child (1 - 1))
+        probe\Seen\computed := (cast: (int) (parent(child) = 0))
+        sys\changeParent(child top)
+        int: zero 0
+        sys\changeParent(child zero)
+        probe\Seen\variable := (cast: (int) (parent(child) = 0))
+        c.free(child)
+        c.free(top)

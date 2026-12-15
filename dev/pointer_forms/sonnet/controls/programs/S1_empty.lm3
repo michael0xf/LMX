@@ -1,0 +1,11 @@
+# S1_empty: the explicit [] is an empty array
+# Form: []int: cells []
+# Norm: TYPE_DECLARATION_FORMS section 1 (an explicit empty initializer creates an empty Array, not absence)
+Case:
+    int: seen 0
+    run:
+        []int: cells []
+        if: cells = nil
+            data\seen := 1
+        else:
+            data\seen := 42 + length(cells)

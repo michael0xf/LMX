@@ -1,0 +1,30 @@
+@: Observed (
+    int: hits 0
+    int: after_bare 0
+    int: after_put 0
+)
+int: hits 4
+@: bare_case (
+    int: v
+    bare(
+        hits := v
+    )
+)
+@: put_case (
+    int: v
+    int: hits 0
+    put(
+        node\hits := v
+    )
+)
+bare_case\bare(5)
+int: after_bare hits
+put_case\put(9)
+@: main_case (
+    main(
+        Observed\hits := hits
+        Observed\after_bare := after_bare
+        Observed\after_put := put_case\hits
+    )
+)
+main_case\main()

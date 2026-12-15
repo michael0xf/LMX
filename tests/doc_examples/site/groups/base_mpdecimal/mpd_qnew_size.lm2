@@ -1,0 +1,2 @@
+address :@number\decimal\mpdecimal\mpd_t number\decimal\mpdecimal\qnew_size(nwords)
+hasAddress :int (address != 0)

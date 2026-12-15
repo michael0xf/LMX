@@ -1,0 +1,8 @@
+Parts:
+    first :int 2
+    second :int 3
+
+Producer:
+    return: lmx
+    make:
+        return: @Parts

@@ -1,0 +1,2 @@
+address :@tensor\mint\mt_tensor tensor\mint\mt_tensor_load_image(filename)
+hasAddress :int (address != 0)

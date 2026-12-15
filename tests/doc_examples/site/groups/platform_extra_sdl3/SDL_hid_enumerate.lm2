@@ -1,0 +1,2 @@
+address :@io\device\sdl\SDL_hid_device_info io\device\sdl\hid_enumerate(vendor_id product_id)
+hasAddress :int (address != 0)

@@ -1,0 +1,79 @@
+# Standalone component checks. Run the actual P0 and Builder before inspecting any slots.
+PrimitiveGraphCheck:
+    return: int
+    names:
+        return: mode\run(0)
+    folding:
+        return: mode\run(1)
+    mode:
+        fold :int
+        return: int
+        run:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 1
+            result :int 2
+            if: Types\arena_to_int\start(arena) = 0
+                result := 0
+                if: fold = 0
+                    result += probe\check(arena "2\n" "" "2" 0U 1U 2ULL)
+                    result += probe\check(arena "0x2\n" "" "0x2" 0U 1U 2ULL)
+                    result += probe\check(arena "2 2\n" "" "2" 1U 2U 2ULL)
+                    result += probe\check(arena "x + 2\n" "+" "2" 0U 2U 2ULL)
+                else:
+                    result += probe\check(arena "2 + 2\n" "" "4" 0U 1U 4ULL)
+                    result += probe\check(arena "x :int (2 + 2)\n" "" "x" 0U 1U 4ULL)
+                    result += probe\check(arena "send(2 + 2)\n" "send" "4" 0U 1U 4ULL)
+                    result += probe\check(arena "x := 2 + 2\n" ":=" "4" 0U 2U 4ULL)
+            Arena\arena\release(arena)
+            return: result
+    probe:
+        arena :@KernelArena
+        @char: source wrapper key
+        size_t: occurrence count
+        expected :ulonglong
+        return: int
+        check:
+            document :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document = 0
+                return: 1
+            error :int 1
+            if: document\code = 0 && document\root != 0
+                error := 2
+                if: Builder\arena_root\graph(arena document\root) = 0
+                    error := verify\leaf(document\root)
+            Parser\document\close(document)
+            if: error = 0
+                return: 0
+            Platform\text_code\line(source error)
+            return: 1
+        verify:
+            graph :@lmx
+            return: int
+            leaf:
+                owner :@lmx graph
+                if: wrapper[0] != 0
+                    head :@lmx Names\arena_bytes_count\intern(arena wrapper Memory\text\measure(wrapper))
+                    outer :@@ Names\arena_structure_name_index\field(arena graph head 0U)
+                    if: outer = 0 || Records\value\type_of((cast: (@byte) outer@)) != Types\arena_to_ref_lmx\structure(arena)
+                        return: 3
+                    owner := (cast: (@lmx) outer@)
+                    if: parent(owner) != graph
+                        return: 4
+                if: length(owner) != count
+                    return: 5
+                name :@lmx Names\arena_bytes_count\intern(arena key Memory\text\measure(key))
+                slot :@@ Names\arena_structure_name_index\field(arena owner name occurrence)
+                if: slot = 0 || Names\arena_slot\lookup(arena slot) != name
+                    return: 6
+                if: slot != Records\owner_index_to_ref_ref\address(owner count - 1U)
+                    return: 7
+                if: key[0] = 'x' && Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\integer(arena)
+                    return: 8
+                negative :int 0
+                magnitude :ulonglong 0ULL
+                if: Types\arena_record_to_int\integer(arena, (cast: (@byte) slot@), @negative, @magnitude) != 0
+                    return: 9
+                if: negative != 0 || magnitude != expected
+                    return: 10
+                return: 0

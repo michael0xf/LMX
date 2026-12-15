@@ -1,0 +1,7 @@
+ParseLoopback:
+    family :int
+    const: address :@char
+    bytes :@
+    return: int
+    run:
+        return: net\dns\cares\ares_inet_pton(family address bytes)

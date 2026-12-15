@@ -1,0 +1,2 @@
+address :@net\lwip\struct_tcp_pcb net\lwip\tcp_new()
+hasAddress :int (address != 0)

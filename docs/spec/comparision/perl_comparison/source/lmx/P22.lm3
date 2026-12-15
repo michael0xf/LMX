@@ -1,0 +1,18 @@
+Counter:
+    value :int 0
+    Add:
+        delta :int
+        return: int
+        add:
+            owner :@ parent()
+            owner\value += delta
+            return: owner\value
+
+Example:
+    initial :int
+    return: @
+    run:
+        @:
+            first := (merge(@Counter, (value :int initial)))
+            second := (merge(@Counter, (value :int 100)))
+        return: (first\Add\add(1); first\Add\add(3); second\Add\add(2); first\Add\add(-2))

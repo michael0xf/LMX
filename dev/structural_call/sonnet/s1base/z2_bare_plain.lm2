@@ -1,0 +1,10 @@
+# z2: the same without a qualifier: the control of z1.
+@: D (
+    return: int
+    Inner(return: 7)
+    Call(return: Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

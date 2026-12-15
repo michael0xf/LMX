@@ -1,0 +1,34 @@
+CollectCurrentCheck:
+    return: int
+    run:
+        # a Thread of an arena is made current; the arena is collected while it is current, and the next allocation counts on it.
+        # The current Thread is a root of the collection, so its record stays alive (ASan reports a use after free if it did not).
+        @KernelArena: root_canonical Message\chunk_size\open(4096U)
+        if: root_canonical = 0
+            return: 1
+        @KernelArena: root_arena Message\canonical_chunk_size\open(root_canonical 8192U)
+        if: root_arena = 0
+            return: 2
+        @lmx: root_graph Graph\arena_parent_count\create(root_arena 0 0U)
+        @lmx: root Thread\arena_graph_limit\create(root_arena root_graph 100000U)
+        if: root = 0
+            return: 3
+        Thread\item\make_current(root)
+        # unreferenced records fill more than one chunk of the arena, so the collection has chunks it may free
+        size_t: index 0U
+        while: index < 256U
+            if: RuntimeRecords\arena_value_to_ref_int\make(root_arena 1) = 0
+                return: 4
+            index += 1U
+        if: Collection\arena_thread\collect(root_arena 0) != 0
+            return: 5
+        if: Thread\ref_lmx\current() != root
+            return: 6
+        @KernelArena: probe Message\canonical_chunk_size\open(root_canonical 4096U)
+        if: probe = 0 || Ownership\arena\release(probe) != 0
+            return: 7
+        # R0 gives up current before its own arena, which holds it, is released
+        Thread\item\make_current(0)
+        if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
+            return: 8
+        return: 0

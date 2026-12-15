@@ -1,0 +1,67 @@
+Schedule:
+    state:
+        idle :int 0
+        waiting :int 1
+        overdue :int 2
+    arena_owner_limit:
+        arena :@KernelArena
+        owner :@KernelLmx
+        limit :ulong
+        return: @KernelLmx
+        create:
+            if: owner = 0 || limit = 0U
+                return: 0
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) owner)) = 0 || Message\item_to_int\is_thread(owner) = 0
+                return: 0
+            result :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, owner, sizeof(ScheduleFields) / sizeof(@))
+            if: result = 0
+                return: 0
+            fields :@ScheduleFields (cast: (@ScheduleFields) result\storage)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+            fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
+            fields\started := RuntimeRecords\arena_value_to_ref_ulong\make(arena 0U)
+            fields\limit := RuntimeRecords\arena_value_to_ref_ulong\make(arena limit)
+            fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\idle)
+            fields\lane := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            if: RuntimeRecords\item\complete(result) = 0
+                return: 0
+            return: result
+        ---
+    item_to_ref_ScheduleFields:
+        item :@KernelLmx
+        return: @ScheduleFields
+        fields:
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(ScheduleFields) / sizeof(@)
+                return: 0
+            return: (cast: (@ScheduleFields) item\storage)
+        ---
+    item_now:
+        item :@KernelLmx
+        now :ulong
+        return: int
+        wait:
+            fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+            if: fields = 0
+                return: 1
+            (fields\started)@ := now,
+            (fields\state)@ := state\waiting
+            return: 0
+        tick:
+            fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+            if: fields = 0 || (fields\limit)@ = 0U
+                return: 1
+            if: (fields\state)@ = state\waiting
+                if: Clock\stamp_now\read((fields\started)@ now) >= (fields\limit)@
+                    (fields\state)@ := state\overdue
+                ---
+            return: (fields\state)@
+        ---
+    item_to_int:
+        item :@KernelLmx
+        return: int
+        read:
+            fields :@ScheduleFields item_to_ref_ScheduleFields\fields(item)
+            if: fields = 0
+                return: 1
+            return: (fields\state)@

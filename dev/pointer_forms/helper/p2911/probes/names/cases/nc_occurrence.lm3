@@ -1,0 +1,11 @@
+# nc_occurrence: two same-named fields and the occurrence index S\[n]field (semantics #fields; check 3).
+# Expected: \[1]x reads 22, the write to \[0]x leaves it, seen = 22*100 + 33 = 2233.
+Owner:
+    int: x 11
+    int: x 22
+Case:
+    int: seen 0
+    run:
+        data\seen := Owner\[1]x
+        Owner\[0]x := 33
+        data\seen := data\seen * 100 + Owner\[0]x

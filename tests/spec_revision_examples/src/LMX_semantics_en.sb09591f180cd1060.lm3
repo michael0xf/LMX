@@ -1,0 +1,12 @@
+F:
+    required: a :int 5
+    return: int
+    f:
+        return: a
+
+G:
+    a :int 5
+    return: int
+    g:
+        required: a
+        return: a

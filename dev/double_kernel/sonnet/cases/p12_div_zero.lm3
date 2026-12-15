@@ -1,0 +1,3 @@
+@: Observed (double: r 0.0)
+double: x 1.0
+Observed\r := x / 0.0

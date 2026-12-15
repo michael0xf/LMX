@@ -1,0 +1,45 @@
+{
+  "format": "lmx.native-bindings.v2",
+  "status": "NATIVE_SOURCES_GENERATED",
+  "mode": "bindings-only",
+  "components": 181,
+  "counts": {
+    "entries": 54970,
+    "callable": 33256,
+    "parameters": 141770,
+    "typed_facades": 32155,
+    "direct_scalar": 1101
+  },
+  "grouping": {
+    "entries": 32707,
+    "unavailable": 549,
+    "source_candidates": 33256,
+    "data_groups": 22292,
+    "package_files": 26,
+    "default_choices": 84,
+    "prefixed_aliases": 162
+  },
+  "source_header_scan": "NOT_RUN",
+  "native_contracts": "RETAINED_DECLARATIONS_VALIDATED_NO_SOURCE_RESCAN",
+  "typed_plans": "GENERATION_PROVENANCE_ONLY_UNCHANGED",
+  "runtime": "NOT_RUN",
+  "native_abi_coverage": "NOT_PROVED_BY_METADATA",
+  "generator_inputs": {
+    "tools/build_adapter_drafts.py": "9302684b3abafa9ff2ba638516426b20c46f6e82057ea9faf48dd01074952fa8",
+    "tools/build_c_catalog.py": "3e8e3fe5a401763228484190e4319f82a57cd729001153e9fa911e341a42a07c",
+    "tools/extract_inventory.py": "986d52fb6da0cb92315b16c4df01820807d7fb7d499b1e037b3bcc714023e602",
+    "types/c_abi_types.py": "b8a1327775a6e4ed74baf1859471875ca9a02747c073200c9c288e090874c6b1",
+    "tools/signature_callbacks.py": "8e1532540ecc20dfad1df5d5fd530ffb3738652d2491f64f0d7a99eb3cf54297",
+    "tools/native_bindings.py": "330f7f2535d979046d332512cb827f3f0a01e4eff8cfd2fb11c5b3d86ddc4b9b",
+    "tools/native_type_table.py": "e5f27637dd21c57af9aa7dbcbfd7f28791361617c83a12bc9e8570e52171fb28",
+    "types/type_table.lmx": "7b01400c110019f6e97ff006dcc728b5d2b235dba79706ab2241522c7abe3e43",
+    "tools/native_type_resolution.py": "b2edd316dab20346944afdc382f7816ba3538fc105b2f5977d7db052fa4652e9",
+    "tools/method_help.py": "854fc225dd58ffec62d6a29a457d9904a092c1522910da59bcc70073999dd083",
+    "tools/argument_help.py": "b7dd41fd197f076ae26e2b77e17c2da1a8d4ce774c285d94e1444212a99fee58",
+    "tools/implementation_help.py": "2d40b14277a12d32b163144a0d11e8aa242d409560cee3a7501d6c304ed1e734",
+    "tools/source_implementations.py": "4fbc86f8b01242ed954891ec5ad1e0a2fccde8e550471120e307fbb2cb7c83c2",
+    "tools/source_implementation_namespaces.py": "a34d8687bb260a86c04659abb5d053bfaa44ef8d575ecc5e8f22bc8a5d9dc56b",
+    "bindings/method_help.ru.json": "fc3bd98e7a86f9d25ec71ba22bd74016ee88be9cf68e80fa31d3def7b6766287",
+    "bindings/argument_help_sources.json.gz": "ef81e3268a60d60faf58bffbd5610f7502e6c05b0b2430d334e93535fe05f5f3"
+  }
+}

@@ -1,0 +1,35 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_micro_mlp_tinn:
+    Facades:
+        xtbuild :: ml\tinn\case\int\nips_nhid_nops_to_Tinn
+        xtfree :: ml\tinn\case\Tinn_arguments\arg1_to_void
+        xtload :: ml\tinn\case\const_char_ptr\path_to_Tinn
+        xtpredict :: ml\tinn\case\mixed_Tinn_const_float_ptr\arg1_in_to_ref_float
+        xtprint :: ml\tinn\case\mixed_const_float_ptr_const_int\arr_size_to_void
+        xtsave :: ml\tinn\case\mixed_Tinn_const_char_ptr\arg1_path_to_void
+        xttrain :: ml\tinn\case\mixed_Tinn_const_float_ptr_const_float_ptr_float\arg1_in_tg_rate_to_float
+    Native:
+        xtbuild :: ml\tinn\case\int\nips_nhid_nops_to_Tinn
+        xtfree :: ml\tinn\case\Tinn_arguments\arg1_to_void
+        xtload :: ml\tinn\case\const_char_ptr\path_to_Tinn
+        xtpredict :: ml\tinn\case\mixed_Tinn_const_float_ptr\arg1_in_to_ref_float
+        xtprint :: ml\tinn\case\mixed_const_float_ptr_const_int\arr_size_to_void
+        xtsave :: ml\tinn\case\mixed_Tinn_const_char_ptr\arg1_path_to_void
+        xttrain :: ml\tinn\case\mixed_Tinn_const_float_ptr_const_float_ptr_float\arg1_in_tg_rate_to_float
+
+C99SignatureIndex_micro_mlp_tinn:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "micro_mlp:tinn"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_443aee4db27f1894 :@ ("xtpredict";"function";"C99Signatures_micro_mlp_tinn\\Facades\\xtpredict";"C99Signatures_micro_mlp_tinn\\Native\\xtpredict";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_micro_mlp_tinn\\Entries\\capi_443aee4db27f1894";"")
+        capi_4fb2d4d5251fa733 :@ ("xttrain";"function";"C99Signatures_micro_mlp_tinn\\Facades\\xttrain";"C99Signatures_micro_mlp_tinn\\Native\\xttrain";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_micro_mlp_tinn\\Entries\\capi_4fb2d4d5251fa733";"")
+        capi_6e5e534ece637e10 :@ ("xtprint";"function";"C99Signatures_micro_mlp_tinn\\Facades\\xtprint";"C99Signatures_micro_mlp_tinn\\Native\\xtprint";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_micro_mlp_tinn\\Entries\\capi_6e5e534ece637e10";"")
+        capi_9fbc28e9544b86e3 :@ ("xtsave";"function";"C99Signatures_micro_mlp_tinn\\Facades\\xtsave";"C99Signatures_micro_mlp_tinn\\Native\\xtsave";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_micro_mlp_tinn\\Entries\\capi_9fbc28e9544b86e3";"")
+        capi_d55539903135f7aa :@ ("xtfree";"function";"C99Signatures_micro_mlp_tinn\\Facades\\xtfree";"C99Signatures_micro_mlp_tinn\\Native\\xtfree";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_micro_mlp_tinn\\Entries\\capi_d55539903135f7aa";"")
+        capi_dc5efa89fe030619 :@ ("xtbuild";"function";"C99Signatures_micro_mlp_tinn\\Facades\\xtbuild";"C99Signatures_micro_mlp_tinn\\Native\\xtbuild";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_micro_mlp_tinn\\Entries\\capi_dc5efa89fe030619";"")
+        capi_eca9a9b4dece9642 :@ ("xtload";"function";"C99Signatures_micro_mlp_tinn\\Facades\\xtload";"C99Signatures_micro_mlp_tinn\\Native\\xtload";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_micro_mlp_tinn\\Entries\\capi_eca9a9b4dece9642";"")

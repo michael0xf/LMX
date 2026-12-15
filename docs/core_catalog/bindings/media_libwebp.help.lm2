@@ -1,0 +1,87 @@
+C99Help_media_libwebp:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "media:libwebp"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/media_libwebp.lmx"
+    methodGuide :[]char "help/media_libwebp.md#method-capi_b4fa37c89c11a23d"
+    Brief:
+        title :[]char "WebP decoder version"
+        summary :[]char "Decode WebP images and inspect the version of the linked decoder."
+        operation :[]char "The pinned retained decoder reports version 1.6.0, encoded as 67072."
+        nativeSymbol :[]char "WebPGetDecoderVersion"
+        cDeclaration :[]char "WEBP_EXTERN int WebPGetDecoderVersion ( void )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.6.0"
+        license :[]char "BSD-3-Clause AND LicenseRef-WebM-Patent-Grant"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Версия декодера WebP"
+            summary :[]char "Декодирование WebP и чтение версии подключённого декодера."
+            operation :[]char "Декодер версии 1.6.0 сообщает числовой код 67072."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        condition00 :[]char "This test intentionally identifies the pinned vendored decoder; a different admitted system version requires a separately declared expected version."
+    ---
+    Fixture:
+        entry :[]char "capi_b4fa37c89c11a23d"
+        adapter :[]char "image\\WebPGetDecoderVersion"
+        call :[]char "image\\WebPGetDecoderVersion"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: image\WebPGetDecoderVersion()
+    ---
+    Tests:
+        file :[]char "media_libwebp.help.lm2"
+        entry :[]char "C99Help_media_libwebp\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_media_libwebp\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "The pinned retained decoder reports version 1.6.0, encoded as 67072."
+        behavior:
+            return: int
+            check:
+                actual00 :int C99Help_media_libwebp\Examples\usage\run()
+                if: actual00 != (67072)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libwebp/src/dec/vp8i_dec.h"
+            line :int 37
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained decoder version constants are major=1, minor=6, revision=0."
+            sha256 :[]char "56422f4c59e25d44b0e7045a8e6c80f196862dcc77a9948054ac0b1e1c093d00"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libwebp/src/dec/vp8_dec.c"
+            line :int 36
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The version is packed as major<<16 | minor<<8 | revision."
+            sha256 :[]char "548c31dc8a3eae05b1ec285e2da750aba159079d4fadee4b5f0f73b34fba7856"
+        upstream000:
+            url :[]char "https://codeload.github.com/webmproject/libwebp/tar.gz/v1.6.0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/webmproject/libwebp"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libwebp/src/dec/vp8_dec.c"
+            line :int 36
+            kind :[]char "c_source"
+            symbol :[]char "WebPGetDecoderVersion"
+            sha256 :[]char "548c31dc8a3eae05b1ec285e2da750aba159079d4fadee4b5f0f73b34fba7856"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fvp8_dec.c&lang=en#line-36"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fvp8_dec.c&lang=ru#line-36"

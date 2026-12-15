@@ -1,0 +1,190 @@
+{
+  "schema": "lmx-required-actual-pending-v1",
+  "revision": "2026-12-14",
+  "source": "tests/required_actual/required_actual.lm2",
+  "sha256": "8926ea7abe293d1ad4a4e96b2dca90b52535985c581e6907430d720462700eea",
+  "previous_manifest_sha256_for_source": "8e543300983ef056aab8d742dc28d20a078d5f6cc0be12c4107d4745bd46ad28",
+  "status": "PENDING_KERNEL3",
+  "source_role": "DATA_FRAGMENT",
+  "setup": "Load the .lm2 source by the normal source-profile mechanism; invoke the listed CODE path in a fresh graph for each case.",
+  "runtime_modes_required": [
+    "interpreter",
+    "native",
+    "forced_interpreter"
+  ],
+  "cases": [
+    {
+      "id": "explicit_positional",
+      "entry": "RequiredCases\\explicit_positional",
+      "expected": {
+        "outcome": "return",
+        "return": 7,
+        "Observed\\entered": 1
+      },
+      "note": "DATA required accepts a positional actual.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "explicit_named",
+      "entry": "RequiredCases\\explicit_named",
+      "expected": {
+        "outcome": "return",
+        "return": 8,
+        "Observed\\entered": 1
+      },
+      "note": "DATA required accepts a named actual and overrides default 9.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "explicit_expression",
+      "entry": "RequiredCases\\explicit_expression",
+      "expected": {
+        "outcome": "return",
+        "return": 42,
+        "Observed\\entered": 1
+      },
+      "note": "An explicitly supplied expression result is an actual.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "explicit_copy",
+      "entry": "RequiredCases\\explicit_copy",
+      "expected": {
+        "outcome": "return",
+        "return": 43,
+        "Observed\\entered": 1
+      },
+      "note": "copy retains the original method DATA; its explicit actual is current.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "inline_override",
+      "entry": "RequiredCases\\inline_override",
+      "expected": {
+        "outcome": "return",
+        "return": 44,
+        "Observed\\entered": 1
+      },
+      "note": "A required declaration accepts explicit override despite its default.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "data_default_missing",
+      "entry": "RequiredCases\\data_default_missing",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "note": "A separate DATA required line rejects an omitted actual despite default 9.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "inline_default_missing",
+      "entry": "RequiredCases\\inline_default_missing",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "note": "A required declaration rejects omission despite default 9.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "code_default_missing",
+      "entry": "RequiredCases\\code_default_missing",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "note": "Reached CODE required rejects omission despite default 9.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "caller_visible_missing",
+      "entry": "RequiredCases\\caller_visible_missing",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "note": "An initialized same-name caller field is not an explicit actual.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "retained_missing",
+      "entry": "RequiredCases\\retained_missing",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 1
+      },
+      "note": "The outer frame receives 17. The first sibling receives its own explicit 31. The second has no explicit actual and reached CODE required rejects it; no first-callee copyback exists.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "recursive_missing",
+      "entry": "RequiredCases\\recursive_missing",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 1
+      },
+      "note": "A parent invocation actual does not supply the recursive invocation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "recursive_supplied",
+      "entry": "RequiredCases\\recursive_supplied",
+      "expected": {
+        "outcome": "return",
+        "return": 0,
+        "Observed\\entered": 4
+      },
+      "note": "Each recursive call explicitly supplies its own actual.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "ordinary_lexical_retained",
+      "entry": "RequiredCases\\ordinary_lexical_retained",
+      "expected": {
+        "outcome": "return",
+        "return": 17,
+        "Observed\\entered": 0
+      },
+      "note": "The outer retained frame receives 17. Its first read gets explicit 31 in a separate frame; the second read obtains the available lexical 17 by ordinary filling.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "explicit_absent_read",
+      "entry": "RequiredCases\\explicit_absent_read",
+      "expected": {
+        "outcome": "ordinary_absence_refusal",
+        "phase": "local declaration filling",
+        "Observed\\entered": 0
+      },
+      "note": "The local missing :int has no actual, available binding or default. Ordinary filling refuses before the attempted actual read or RequiredCode.read body.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "explicit_wrong_type",
+      "entry": "RequiredCases\\explicit_wrong_type",
+      "expected": {
+        "outcome": "ordinary_type_refusal",
+        "Observed\\entered": 0
+      },
+      "note": "The actual is explicit; a Structure does not satisfy the int receiver.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "explicit_null",
+      "entry": "RequiredPointerCases\\explicit_null",
+      "expected": {
+        "outcome": "return",
+        "return": "null pointer"
+      },
+      "note": "An explicitly passed null address satisfies required; no dereference is performed.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "validation": {
+    "static": "Source and semantic expectations revised to the current frame/declaration model; hashes checked by generator.",
+    "runtime": "NOT_RUN: new kernel-3 producer, serializer and runtime acceptance are pending."
+  },
+  "source_profile": "repair-2026-12-14"
+}

@@ -1,0 +1,35 @@
+Button:
+    value :int
+    return: int
+    render:
+        return: value
+
+Frame:
+    value :int
+    button :@
+    return: int
+    render:
+        return: value + button\render()
+
+Light:
+    return: @
+    button:
+        return: (merge(@Button, (value :int 1)))
+    frame:
+        return: (merge(@Frame, (value :int 10)))
+
+Dark:
+    return: @
+    button:
+        return: (merge(@Button, (value :int 2)))
+    frame:
+        return: (merge(@Frame, (value :int 20)))
+
+Client:
+    factory :@
+    return: int
+    render:
+        @: button := factory\button(), frame := factory\frame()
+        return: frame\render()
+    demo:
+        return: render(factory := @Light) + render(factory := @Dark)

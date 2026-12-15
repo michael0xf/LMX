@@ -1,0 +1,2 @@
+observed :uint64_t image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+matches :int (observed = expected)

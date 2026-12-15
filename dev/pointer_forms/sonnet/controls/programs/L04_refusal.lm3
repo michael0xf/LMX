@@ -1,0 +1,12 @@
+# L04_refusal: a Structure that does not satisfy Model is not admitted
+# Form: @Model: ptr Other
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (the head requires the target to satisfy Model)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    Other:
+        double: y 1.0
+    run:
+        @Model: ptr Other
+        data\seen := 1

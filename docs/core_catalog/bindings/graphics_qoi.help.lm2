@@ -1,0 +1,113 @@
+C99Help_graphics_qoi:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "graphics:qoi"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/graphics_qoi.lmx"
+    methodGuide :[]char "help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb"
+    Brief:
+        title :[]char "QOI image validation"
+        summary :[]char "Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer."
+        operation :[]char "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
+        nativeSymbol :[]char "qoi_decode"
+        cDeclaration :[]char "void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )"
+        nativeResult :[]char "void *"
+        resultModel :[]char "@"
+        adapterResult :[]char "@"
+        version :[]char "ffb2d2cb74a1"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Проверка QOI-изображения"
+            summary :[]char "Кодирование и декодирование Quite OK Image. Успешное декодирование возвращает выделенный буфер пикселей."
+            operation :[]char "Отклонение 22 нулевых байтов как неверного заголовка QOI до выделения памяти под пиксели."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_3d56ff4bdb00c6eb"
+        adapter :[]char "image\\qoi_decode"
+        call :[]char "image\\qoi_decode"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "data"
+            meaning :[]char "Exactly 22 readable bytes, all zero."
+        argument01:
+            name :[]char "size"
+            meaning :[]char "Actual byte length of data."
+            valueNotation :[]char "22"
+        argument02:
+            name :[]char "desc"
+            meaning :[]char "Writable live qoi_desc; its fields are not trusted after the rejected header."
+        argument03:
+            name :[]char "channels"
+            meaning :[]char "Request RGBA if input were valid."
+            valueNotation :[]char "4"
+    ---
+    Examples:
+        usage:
+            const: data :@
+            size :int
+            desc :@image\qoi\qoi_desc
+            channels :int
+            return: @
+            run:
+                return: image\qoi_decode(data size desc channels)
+    ---
+    Tests:
+        file :[]char "graphics_qoi.help.lm2"
+        entry :[]char "C99Help_graphics_qoi\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_graphics_qoi\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
+        behavior:
+            const: data :@
+            size :int
+            desc :@image\qoi\qoi_desc
+            channels :int
+            return: int
+            check:
+                const: input00_00 :@ data
+                input00_01 :int size
+                input00_02 :@image\qoi\qoi_desc desc
+                input00_03 :int channels
+                actual00 :@ C99Help_graphics_qoi\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                if: actual00 != 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            line :int 497
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The size must cover the header and padding before header fields are read."
+            sha256 :[]char "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            line :int 513
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Invalid dimensions, channels or magic return a null native pointer before pixel allocation."
+            sha256 :[]char "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
+        upstream000:
+            url :[]char "https://codeload.github.com/phoboslab/qoi/tar.gz/ffb2d2cb74a1de60819b21b939f7209aa53e91c1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/phoboslab/qoi"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            line :int 488
+            kind :[]char "header_implementation"
+            symbol :[]char "qoi_decode"
+            sha256 :[]char "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-488"

@@ -1,0 +1,7 @@
+TryPng:
+    const: signature :@uint8_t
+    @uint32_t: width height
+    return: @uint8_t
+    run:
+        size :uint32_t 8
+        return: image\tpng\tpng_get_rgba(signature size width height)

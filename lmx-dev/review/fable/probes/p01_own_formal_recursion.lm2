@@ -1,0 +1,14 @@
+# expect: 120
+# A call owns its formal.  The factor n is read after the inner call returns,
+# so one shared place for n would give 1.
+Demo:
+    return: int
+    math:
+        n :int
+        return: int
+        fact:
+            if: n <= 1
+                return: 1
+            return: fact(n - 1) * n
+    run:
+        return: math\fact(5)

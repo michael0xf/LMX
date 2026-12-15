@@ -1,0 +1,16 @@
+# nh_06 — acceptance check 6, the service name: a declared `node` key (projects/graph-input.md :29) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: projects/graph-input.md :29; docs/spec/LMX_grammar.ru.md :131 (the reserved meaning belongs to the bare
+# name node; `node` gives its own key, resolved in a user position by the ordinary rules); LMX_semantics :351.
+# Expected by the norm: `node` is declared where a user name is allowed and reads by its own key.
+# Today (section F): the frontend refuses it as a binding (lower.lm2:595); the probe records the refusal.
+Observed:
+    int: seen 0
+Case:
+    int: seen 0
+    run:
+        data\seen := 42
+    end: run
+end: Case
+M:
+    int: `node` 5

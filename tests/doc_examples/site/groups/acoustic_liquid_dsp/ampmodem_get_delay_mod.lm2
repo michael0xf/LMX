@@ -1,0 +1,2 @@
+observed :uint audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
+matches :int (observed = expected)

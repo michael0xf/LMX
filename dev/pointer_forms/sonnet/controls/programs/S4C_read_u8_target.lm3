@@ -1,0 +1,11 @@
+# S4C_read_u8_target: the read through a pointer to a u8 is the u8 of the target (TYPE u8): it fits a u8 place
+# Form: u8: k; k := \pc
+# Norm: LMX_semantics #pointer-assignment (the read through a pointer); LMX_grammar.en.md:846; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4c (Opus, 2 December)
+Case:
+    int: seen 0
+    run:
+        u8: c 5
+        @u8: pc @c
+        u8: k 0
+        k := \pc
+        data\seen := 42

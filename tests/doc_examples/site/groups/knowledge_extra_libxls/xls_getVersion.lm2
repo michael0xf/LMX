@@ -1,0 +1,2 @@
+const: address :@char document\sheet\libxls\xls_getVersion()
+hasAddress :int (address != 0)

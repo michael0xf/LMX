@@ -1,0 +1,6 @@
+fn: m (int: z) size_t
+    []: int buf 003
+    []: char letters 4
+    return: length(buf) + length(letters)
+end: m
+return: m(0)

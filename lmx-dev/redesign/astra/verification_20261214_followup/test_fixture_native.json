@@ -1,0 +1,98 @@
+[
+  {
+    "case": "recursion_unit",
+    "source": "tests/l2/current/os_twins/recursion_unit.lm2",
+    "sourceSha256": "7b3f04f914fdebc6e6184a3aafbdd366d09ba68ec7c713c4092f95c1edfa3f0f",
+    "expectedExit": 7,
+    "entry": "OsTwin\\run",
+    "backend": "temporary Python bootstrap, lp64 linux",
+    "kernel3Execution": "NOT_RUN",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "lmx-dev/bootstrap/bootstrap.py",
+      "tests/l2/current/os_twins/recursion_unit.lm2",
+      "--entry",
+      "OsTwin\\run",
+      "--data-model",
+      "lp64",
+      "--target-os",
+      "linux",
+      "-o",
+      "/workspace/scratch/79fc3ca11f58/native-test-repairs/recursion_unit.c"
+    ],
+    "translation": {
+      "exit": 0,
+      "diagnostic": "",
+      "stdout": ""
+    },
+    "compilation": {
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "nativeExecution": {
+      "exit": 7,
+      "stdout": "",
+      "stderr": "",
+      "expectedMatch": true
+    }
+  },
+  {
+    "case": "recursion_os",
+    "source": "tests/l2/current/os_twins/recursion_os.lm2",
+    "sourceSha256": "bacdc3bbc50f823920df1f2179a06a65ae20510c6c8e41de5e852350a2b54116",
+    "expectedExit": 13,
+    "entry": "OsTwin\\run",
+    "backend": "temporary Python bootstrap, lp64 linux",
+    "kernel3Execution": "NOT_RUN",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "lmx-dev/bootstrap/bootstrap.py",
+      "tests/l2/current/os_twins/recursion_os.lm2",
+      "--entry",
+      "OsTwin\\run",
+      "--data-model",
+      "lp64",
+      "--target-os",
+      "linux",
+      "-o",
+      "/workspace/scratch/79fc3ca11f58/native-test-repairs/recursion_os.c"
+    ],
+    "translation": {
+      "exit": 1,
+      "diagnostic": "bootstrap: recursion_os.lm2:20:9: an os branch is a platform name followed by a colon\n",
+      "stdout": ""
+    },
+    "limitation": "The bootstrap os-selector treats the explicit end: win completion node as a platform branch. Current JS syntax accepts this input. No production-language rejection or native result has been established."
+  },
+  {
+    "case": "os_bodies",
+    "source": "tests/l2/current/os/os_bodies.lm2",
+    "sourceSha256": "0b345644519ccffe67a7ae801b365f7a669f7caf48b512907817052ebc958bc2",
+    "expectedExit": 8,
+    "entry": "OsCase\\run",
+    "backend": "temporary Python bootstrap, lp64 linux",
+    "kernel3Execution": "NOT_RUN",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "lmx-dev/bootstrap/bootstrap.py",
+      "tests/l2/current/os/os_bodies.lm2",
+      "--entry",
+      "OsCase\\run",
+      "--data-model",
+      "lp64",
+      "--target-os",
+      "linux",
+      "-o",
+      "/workspace/scratch/79fc3ca11f58/native-test-repairs/os_bodies.c"
+    ],
+    "translation": {
+      "exit": 1,
+      "diagnostic": "bootstrap: os_bodies.lm2:43:9: an os branch is a platform name followed by a colon\n",
+      "stdout": ""
+    },
+    "limitation": "The bootstrap os-selector treats the explicit end: win completion node as a platform branch. Current JS syntax accepts this input. No production-language rejection or native result has been established."
+  }
+]

@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
+    succeeded := status = 0

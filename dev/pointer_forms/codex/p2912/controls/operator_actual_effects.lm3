@@ -1,0 +1,60 @@
+Observed:
+    int: seen 0
+    int: order 0
+    int: calls 0
+Field: 3
+Empty:
+Number:
+    return: int
+    get:
+        Observed\order := Observed\order * 10 + 1
+        return: 7
+    end: get
+Ops:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    right_only:
+        Observed\calls := Observed\calls + 1
+        return: \right
+    end: right_only
+Factory:
+    return: lmx
+    field:
+        Observed\order := Observed\order * 10 + 2
+        return: @Field
+    end: field
+    empty:
+        Observed\order := Observed\order * 10 + 2
+        return: @Empty
+    end: empty
+    op:
+        Observed\order := Observed\order * 10 + 2
+        return: @(Ops\right_only)
+    end: op
+One:
+    int: x
+    save:
+        Observed\seen := x
+    end: save
+Pair:
+    int: x
+    int: y
+    save:
+        Observed\seen := x * 10 + y
+    end: save
+Case:
+    ordinary:
+        Pair\save(Number\get(); Factory\field())
+    empty:
+        Pair\save(Number\get(); Factory\empty(); 3)
+    hidden_left:
+        One\save(Number\get() Factory\op() 3)
+    held_left:
+        One\save(Number\get() Ops\right_only 3)
+    skipped:
+        if: 0
+            Pair\save(Number\get(); Factory\field())
+        ---

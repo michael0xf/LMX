@@ -1,0 +1,23 @@
+[coder] Let an emitted Graph native caller carry a structural call's result
+
+Step 21.7 K4, accepted as a component. In an emitted native body (lm_graph_bodyN) a
+consumed call of an ordinary Structure no longer stops at the lmx_graph_fn_result
+check: the kernel's common evaluator reads it from the written record over the scope
+of the running native frame (lmx_call_code), as the interpreter does, and a `call`
+record read as a value keeps its whole Value (lmx_graph_eval_record). An ordinary fn
+proven at translation keeps its compiled dispatch; a statement call without a result,
+selection and fncall are unchanged. No new exports.
+
+Evidence: 7 rows in interp/native/forced (4 witnesses of the previous lead, 3 new:
+compiled dispatch next to the structural call, a head in the native frame's working
+storage, a call record as a number and as a cell); regression of 113 rows, 87 green on
+both sets and 26 red on the accepted set before the change with the same answers;
+native images byte-equal apart from the embedded run path for 97 of 110 rows; kernel
+self-tests 48 PASS with the same four known refusals of graph_call_frames; GDB stack
+lm_graph_method0 <- lm_graph_body0 <- lmx_graph_eval_record <-
+lmx_graph_launch_structure_value on the final executable; both sources passed the real
+lmx-dev P0; docs check OK. Built on a private stage: build-runtime 4.6 min,
+build-graph 0.8 min. The full suite, G1/G2 and fixedpoint were not run on this slice.
+Witness: steps/witnesses/graph-native-caller-20261124/notes.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

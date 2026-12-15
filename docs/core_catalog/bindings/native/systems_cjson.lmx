@@ -1,0 +1,1504 @@
+C99Native_systems_cjson:
+    component :[]char "systems:cjson"
+    Types:
+        lmx_systems_cjson_cJSON_const_978b1282f1:
+            source :[]char "cJSON * const"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_cJSON_8d0cc1e28d:
+            source :[]char "const cJSON *"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_cJSON_bool_65627fd002:
+            source :[]char "const cJSON_bool"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_cJSON_const_22a77aadf5:
+            source :[]char "const cJSON * const"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_char_16ec5bc7dd:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_char_794d39127f:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_systems_cjson_readonly_char_const_3ca6505563:
+            source :[]char "const char * const *"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_char_const_8054fafe87:
+            source :[]char "const char * const"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_char_e9f0fed220:
+            source :[]char "const char * *"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_double_7d5280293d:
+            source :[]char "const double"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_double_a0eee36a03:
+            source :[]char "const double *"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_float_427b5c73c8:
+            source :[]char "const float *"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_int_81d686fd1e:
+            source :[]char "const int *"
+            role :[]char "parameter"
+        lmx_systems_cjson_readonly_int_90e8d7dc8c:
+            source :[]char "const int"
+            role :[]char "parameter"
+    Entries:
+        capi_a07c7d30624aa936:
+            symbol :[]char "cJSONUtils_AddPatchToArray"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 42
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+                item2 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_6f3e6a0190bcb582:
+            symbol :[]char "cJSONUtils_ApplyPatches"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSON * const patches )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "int"
+            line :size_t 44
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_0d65ca09e311aefb:
+            symbol :[]char "cJSONUtils_ApplyPatchesCaseSensitive"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object , const cJSON * const patches )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "int"
+            line :size_t 45
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_49935e5612b8f5ae:
+            symbol :[]char "cJSONUtils_FindPointerFromObjectTo"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const object , const cJSON * const target )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "char *"
+            line :size_t 78
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_fb19933555533426:
+            symbol :[]char "cJSONUtils_GenerateMergePatch"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJSON * const to )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 74
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_fdea25977f4a30bd:
+            symbol :[]char "cJSONUtils_GenerateMergePatchCaseSensitive"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * const from , cJSON * const to )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 75
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_da0dc2df211ea13d:
+            symbol :[]char "cJSONUtils_GeneratePatches"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON * const to )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 39
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_c1342475a3494547:
+            symbol :[]char "cJSONUtils_GeneratePatchesCaseSensitive"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const from , cJSON * const to )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 40
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_1489abc5688aab5d:
+            symbol :[]char "cJSONUtils_GetPointer"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const char * pointer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 34
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_1081368bfd397ef5:
+            symbol :[]char "cJSONUtils_GetPointerCaseSensitive"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const object , const char * pointer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 35
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_3027d21dc7dec654:
+            symbol :[]char "cJSONUtils_MergePatch"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * const patch )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 70
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_5e58eb7d4eeafcb5:
+            symbol :[]char "cJSONUtils_MergePatchCaseSensitive"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , const cJSON * const patch )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 71
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_fefb9b455083d88c:
+            symbol :[]char "cJSONUtils_SortObject"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 81
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_9981830564d954f0:
+            symbol :[]char "cJSONUtils_SortObjectCaseSensitive"
+            header :[]char "cJSON_Utils.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 82
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON_Utils__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_c928ad112b484a48:
+            symbol :[]char "cJSON_AddArrayToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const char * const name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 278
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_ae503c3f6aa00f53:
+            symbol :[]char "cJSON_AddBoolToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const char * const name , const cJSON_bool boolean )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 273
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+                item2 :[]char "lmx_systems_cjson_readonly_cJSON_bool_65627fd002"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_619bfe8fef63a269:
+            symbol :[]char "cJSON_AddFalseToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddFalseToObject ( cJSON * const object , const char * const name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 272
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_b4e1b120b313bb47:
+            symbol :[]char "cJSON_AddItemReferenceToArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 235
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_ccb9c7b509eb5562:
+            symbol :[]char "cJSON_AddItemReferenceToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , const char * string , cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 236
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_ef79228db58cf768:
+            symbol :[]char "cJSON_AddItemToArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 228
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_a7bba9352476a968:
+            symbol :[]char "cJSON_AddItemToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObject ( cJSON * object , const char * string , cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 229
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_8f0b8b8e2e420729:
+            symbol :[]char "cJSON_AddItemToObjectCS"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const char * string , cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 233
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_0b051d5f7a7d4b73:
+            symbol :[]char "cJSON_AddNullToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const char * const name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 270
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_baa5a20a052977bd:
+            symbol :[]char "cJSON_AddNumberToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddNumberToObject ( cJSON * const object , const char * const name , const double number )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 274
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+                item2 :[]char "lmx_systems_cjson_readonly_double_7d5280293d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_ad1fcafe6f903629:
+            symbol :[]char "cJSON_AddObjectToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const char * const name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 277
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_2b2aade8d745c3fa:
+            symbol :[]char "cJSON_AddRawToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const char * const name , const char * const raw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 276
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_123a39cfe586905a:
+            symbol :[]char "cJSON_AddStringToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddStringToObject ( cJSON * const object , const char * const name , const char * const string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 275
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_96b4a336b95e6828:
+            symbol :[]char "cJSON_AddTrueToObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const char * const name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 271
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_8f265bd96daedb57:
+            symbol :[]char "cJSON_Compare"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON * const b , const cJSON_bool case_sensitive )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 261
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+                item1 :[]char "lmx_systems_cjson_readonly_cJSON_bool_65627fd002"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_ddc3525e2fb4c934:
+            symbol :[]char "cJSON_CreateArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateArray ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 209
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_12d7a6c318ff6b47:
+            symbol :[]char "cJSON_CreateArrayReference"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 218
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_0ec1f23e77ce61c8:
+            symbol :[]char "cJSON_CreateBool"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 204
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_6de62591e40aaef6:
+            symbol :[]char "cJSON_CreateDoubleArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 224
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_double_a0eee36a03"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_8d882cbd2e36b344:
+            symbol :[]char "cJSON_CreateFalse"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 203
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_73a73a8a11767810:
+            symbol :[]char "cJSON_CreateFloatArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 223
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_float_427b5c73c8"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_d868d9881e6c8bea:
+            symbol :[]char "cJSON_CreateIntArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 222
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_int_81d686fd1e"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_55eb6cb3082f6b16:
+            symbol :[]char "cJSON_CreateNull"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 201
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_72fec9bea70cfa89:
+            symbol :[]char "cJSON_CreateNumber"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 205
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_06f026ea9c0a7001:
+            symbol :[]char "cJSON_CreateObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateObject ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 210
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_4572a5afe012f72c:
+            symbol :[]char "cJSON_CreateObjectReference"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 217
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_15c90a02fae96779:
+            symbol :[]char "cJSON_CreateRaw"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 208
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_0896bc4d15671f96:
+            symbol :[]char "cJSON_CreateString"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateString ( const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 206
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_6a4825ad69241e2d:
+            symbol :[]char "cJSON_CreateStringArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringArray ( const char * const * strings , int count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 225
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_const_3ca6505563"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_572f2d4478e81705:
+            symbol :[]char "cJSON_CreateStringReference"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 214
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_c22f956b8c477581:
+            symbol :[]char "cJSON_CreateTrue"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 202
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_c285911607d0ab37:
+            symbol :[]char "cJSON_Delete"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 171
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_5516e9f341108c34:
+            symbol :[]char "cJSON_DeleteItemFromArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 241
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_6a81a6b560582431:
+            symbol :[]char "cJSON_DeleteItemFromObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 244
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_0f9e66223f1bfa29:
+            symbol :[]char "cJSON_DeleteItemFromObjectCaseSensitive"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 245
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_96fd59068a047c58:
+            symbol :[]char "cJSON_DetachItemFromArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 240
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_b7e2e074353e57a1:
+            symbol :[]char "cJSON_DetachItemFromObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 242
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_a7e695f9f8d08be0:
+            symbol :[]char "cJSON_DetachItemFromObjectCaseSensitive"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * object , const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 243
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_c0efa9342246610d:
+            symbol :[]char "cJSON_DetachItemViaPointer"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 239
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_bc19b8166d03b36f:
+            symbol :[]char "cJSON_Duplicate"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recurse )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 255
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_7ab11c51415909db:
+            symbol :[]char "cJSON_GetArrayItem"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 176
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_7996a557560719f4:
+            symbol :[]char "cJSON_GetArraySize"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "int"
+            line :size_t 174
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_34d6625128c4b72a:
+            symbol :[]char "cJSON_GetErrorPtr"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "const char *"
+            line :size_t 182
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_794d39127f"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_298964f847a81abd:
+            symbol :[]char "cJSON_GetNumberValue"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "double"
+            line :size_t 186
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_4fc6f4796a64735d:
+            symbol :[]char "cJSON_GetObjectItem"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , const char * const string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 178
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_d0b754680b26cd14:
+            symbol :[]char "cJSON_GetObjectItemCaseSensitive"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const object , const char * const string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 179
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+                item1 :[]char "lmx_systems_cjson_readonly_char_const_8054fafe87"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_262fa54ff6113e0d:
+            symbol :[]char "cJSON_GetStringValue"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "char *"
+            line :size_t 185
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_0c8915191b68c279:
+            symbol :[]char "cJSON_HasObjectItem"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 180
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+                item1 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_df737a5add77b3f8:
+            symbol :[]char "cJSON_InitHooks"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 150
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_0f91941d3da3dfc9:
+            symbol :[]char "cJSON_InsertItemInArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which , cJSON * newitem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 248
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_40f72071b318024b:
+            symbol :[]char "cJSON_IsArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 196
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_6a0ddea37a20d74e:
+            symbol :[]char "cJSON_IsBool"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 192
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_c571cb2e33aa3ded:
+            symbol :[]char "cJSON_IsFalse"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 190
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_f6edb7b8f71c3b58:
+            symbol :[]char "cJSON_IsInvalid"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 189
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_947bbfc53ed53b1c:
+            symbol :[]char "cJSON_IsNull"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 193
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_b9de74b4c3d2ce70:
+            symbol :[]char "cJSON_IsNumber"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 194
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_a563c3dcd6c9d40b:
+            symbol :[]char "cJSON_IsObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 197
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_3c12740fda6d7661:
+            symbol :[]char "cJSON_IsRaw"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 198
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_cfea6d78c22a84c5:
+            symbol :[]char "cJSON_IsString"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 195
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_451fad2f91a06a8f:
+            symbol :[]char "cJSON_IsTrue"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 191
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_const_22a77aadf5"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_b9b4174e0abfe58c:
+            symbol :[]char "cJSON_Minify"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 266
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_c222152e596a3f84:
+            symbol :[]char "cJSON_Parse"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 154
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_38d234b288ea6b0c:
+            symbol :[]char "cJSON_ParseWithLength"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buffer_length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 155
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_2f39b2e2b0a8865a:
+            symbol :[]char "cJSON_ParseWithLengthOpts"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t buffer_length , const char * * return_parse_end , cJSON_bool require_null_terminated )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 159
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+                item1 :[]char "lmx_systems_cjson_readonly_char_e9f0fed220"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_dd90774df991f74c:
+            symbol :[]char "cJSON_ParseWithOpts"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char * * return_parse_end , cJSON_bool require_null_terminated )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON *"
+            line :size_t 158
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+                item1 :[]char "lmx_systems_cjson_readonly_char_e9f0fed220"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_daa1ad85f1c3d335:
+            symbol :[]char "cJSON_Print"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "char *"
+            line :size_t 162
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_637eec934817bced:
+            symbol :[]char "cJSON_PrintBuffered"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer , cJSON_bool fmt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "char *"
+            line :size_t 166
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_f95daf60173b78e0:
+            symbol :[]char "cJSON_PrintPreallocated"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buffer , const int length , const cJSON_bool format )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 169
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_int_90e8d7dc8c"
+                item1 :[]char "lmx_systems_cjson_readonly_cJSON_bool_65627fd002"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_7a063f6659c8e1d6:
+            symbol :[]char "cJSON_PrintUnformatted"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "char *"
+            line :size_t 164
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_cJSON_8d0cc1e28d"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_e8fcbd1498ab55f2:
+            symbol :[]char "cJSON_ReplaceItemInArray"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which , cJSON * newitem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 250
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_b287c1ebacdd63b8:
+            symbol :[]char "cJSON_ReplaceItemInObject"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const char * string , cJSON * newitem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 251
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_91544beecd21763f:
+            symbol :[]char "cJSON_ReplaceItemInObjectCaseSensitive"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * object , const char * string , cJSON * newitem )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 252
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_e6ef052750e8a8e5:
+            symbol :[]char "cJSON_ReplaceItemViaPointer"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent , cJSON * const item , cJSON * replacement )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "cJSON_bool"
+            line :size_t 249
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_cJSON_const_978b1282f1"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_64fd9ff7160b37f2:
+            symbol :[]char "cJSON_SetNumberHelper"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "double"
+            line :size_t 283
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_e0fcbbfe16a474bd:
+            symbol :[]char "cJSON_SetValuestring"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * valuestring )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "char *"
+            line :size_t 286
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_16ec5bc7dd"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_f06f233d0a8ebb48:
+            symbol :[]char "cJSON_Version"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( const char * ) cJSON_Version ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "const char *"
+            line :size_t 147
+            Aliases:
+                item0 :[]char "lmx_systems_cjson_readonly_char_794d39127f"
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_82f823ad5301e890:
+            symbol :[]char "cJSON_free"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void ) cJSON_free ( void * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void"
+            line :size_t 300
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"
+        capi_a969b97d074e0f05:
+            symbol :[]char "cJSON_malloc"
+            header :[]char "cJSON.h"
+            signature :[]char "CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "exact_return_wrapper:CJSON_PUBLIC"
+            return_source :[]char "void *"
+            line :size_t 299
+            Conditions:
+                item0 :[]char "ifndef cJSON__h"
+            Targets:
+                item0 :[]char "LMX::cjson"

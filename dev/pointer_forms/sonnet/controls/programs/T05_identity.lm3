@@ -1,0 +1,11 @@
+# T05_identity: two references to the one Model
+# Form: []Model: arr [Model Model]
+# Norm: TYPE_DECLARATION_FORMS section 1 (both elements keep the reference identity of Model, no copy)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        []Model: arr [Model Model]
+        arr[0]\x := 20
+        data\seen := Model\x + arr[1]\x + length(arr)

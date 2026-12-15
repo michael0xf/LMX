@@ -1,0 +1,10 @@
+# c_long_largest_read: a path reads the largest value (c.long).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    c.long: x 2147483647L
+)
+int: a 41
+if: S\x = 2147483647L
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,27 @@
+# Witness: unwind по отказу через finally; второй finally отказывает (missing — свободное имя),
+# его остаток не применяется; корневой finally читает поле данных. Ожидание (вывод из текста):
+# trace = 21 (2, затем *10+1), result = 0 (отказ деления), root_trace = 21.
+# Перевод: тело — дочерняя failing: области Failing; finally остаются в CODE; поле данных —
+# поле области (путь Failing\trace); корневой finally — finally в main:.
+# Прогон не выполнялся (sonnet-02 п.3): только черновик.
+@: Observed (
+    int: result 0
+    int: root_trace 0
+)
+@: Failing (
+    int: trace 0
+    return: int
+    failing:
+        finally: trace := trace * 10 + 1
+        finally: (missing(); trace := trace * 10 + 2)
+        trace := 2
+        return: 1 / 0
+)
+@: main_case (
+    main:
+        int: k 0
+        finally: Observed\root_trace := Failing\trace
+        Observed\result := Failing\failing()
+    end: main
+)
+main_case\main()

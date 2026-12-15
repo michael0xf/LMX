@@ -1,0 +1,10 @@
+Example:
+    return: int
+    run:
+        @archive\zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+        if: options = 0
+            return: 0
+        archive\zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+        size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
+        c.ZSTD_freeCCtxParams(options)
+        return: c.ZSTD_isError(status) = 0

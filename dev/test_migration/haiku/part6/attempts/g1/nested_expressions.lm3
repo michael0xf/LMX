@@ -1,0 +1,78 @@
+@: Observed (
+    int: arithmetic 0
+    int: negative 0
+    int: boundary 0
+    int: unary 0
+    int: nested 0
+    int: through_path 0
+    int: call_parentheses 0
+    int: call_colon 0
+    int: candidate_inner_len 0
+)
+@: numeric_case (
+    int: x
+    int: y
+    return: int
+    numeric(
+        return: x * 10 + y
+    )
+)
+@: a_case (
+    int: x
+    return: int
+    a(
+        return: x + 1
+    )
+)
+@: mytest_case (
+    int: a
+    return: int
+    mytest(
+        return: a + 30
+    )
+)
+@: main_case (
+    @: Point (
+        Inner(int: y 0; int: x 0)
+    )
+    @: Candidate (
+        Inner(int: y 3)
+    )
+    @: Flat (
+        int: y 0
+    )
+    @: take_case (
+        @: p Point
+        int: q
+        return: int
+        take(
+            return: p\Inner\y * 10 + q
+        )
+    )
+    @: choose_case (
+        @: p Point
+        return: int
+        choose(
+            return: take_case\take(p, (1 + 2))
+        )
+    )
+    @: access_case (
+        @: value Flat
+        return: int
+        access(
+            return: value\y
+        )
+    )
+    main(
+        Observed\arithmetic := take_case\take(Candidate, 1 + 2)
+        Observed\negative := take_case\take(Candidate, -2)
+        Observed\nested := choose_case\choose(Candidate)
+        Observed\through_path := access_case\access(Candidate\Inner)
+        Observed\boundary := numeric_case\numeric(8 - 2; 3 * 4)
+        Observed\unary := -(2 + 3) * 4
+        Observed\call_parentheses := mytest_case\mytest(a_case\a(5))
+        Observed\call_colon := mytest_case\mytest(a_case\a(5))
+        Observed\candidate_inner_len := length(Candidate\Inner)
+    )
+)
+main_case\main()

@@ -1,0 +1,94 @@
+C99Help_extras_quirc:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "extras:quirc"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/extras_quirc.lmx"
+    methodGuide :[]char "help/extras_quirc.md#method-capi_ec93b02db9ed6c17"
+    Brief:
+        title :[]char "QR image decoding"
+        summary :[]char "Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder."
+        operation :[]char "Detect no QR grids in a uniform white 32 by 32 image."
+        nativeSymbol :[]char "quirc_count"
+        cDeclaration :[]char "int quirc_count ( const struct quirc * q )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "v1.2"
+        license :[]char "ISC"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Декодирование QR-изображений"
+            summary :[]char "Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc."
+            operation :[]char "Проверка отсутствия QR-сеток на однородном белом изображении 32 × 32."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Keep the decoder alive; do not call quirc_begin again until extracting any desired results. Destroy the decoder after the fixture."
+    ---
+    Fixture:
+        entry :[]char "capi_ec93b02db9ed6c17"
+        adapter :[]char "image\\code\\quirc_count"
+        call :[]char "image\\code\\quirc_count"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "q"
+            meaning :[]char "Live quirc instance after quirc_resize(q,32,32), quirc_begin, filling its 1024 grayscale bytes with 255, and quirc_end."
+    ---
+    Examples:
+        usage:
+            const: q :@image\code\quirc\struct_quirc
+            return: int
+            run:
+                return: image\code\quirc_count(q)
+    ---
+    Tests:
+        file :[]char "extras_quirc.help.lm2"
+        entry :[]char "C99Help_extras_quirc\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_extras_quirc\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Detect no QR grids in a uniform white 32 by 32 image."
+        behavior:
+            const: q :@image\code\quirc\struct_quirc
+            return: int
+            check:
+                const: input00_00 :@image\code\quirc\struct_quirc q
+                actual00 :int C99Help_extras_quirc\Examples\usage\run(input00_00)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/quirc/lib/quirc.c"
+            line :int 143
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "quirc_count returns the number of detected grids."
+            sha256 :[]char "0294b6c56f8c021b256c4c153d70483368164c6cf0cce643e1b6be03ed3585c0"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/quirc/lib/identify.c"
+            line :int 1080
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pixel thresholding keeps value 255 white; begin resets grid count and end detects finder patterns."
+            sha256 :[]char "c36e93edfbc92a795f3edc9ec42d9e89e4d00aa376a88d48cc2e8118542a5372"
+        upstream000:
+            url :[]char "https://codeload.github.com/dlbeer/quirc/tar.gz/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/dlbeer/quirc"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/quirc/lib/quirc.c"
+            line :int 143
+            kind :[]char "c_source"
+            symbol :[]char "quirc_count"
+            sha256 :[]char "0294b6c56f8c021b256c4c153d70483368164c6cf0cce643e1b6be03ed3585c0"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-143"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-143"

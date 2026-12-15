@@ -1,0 +1,2 @@
+address :@char net\curl\curl_pushheader_bynum(h num)
+hasAddress :int (address != 0)

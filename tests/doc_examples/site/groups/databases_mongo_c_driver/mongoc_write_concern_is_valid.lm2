@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
+if: flag
+    matches += 1

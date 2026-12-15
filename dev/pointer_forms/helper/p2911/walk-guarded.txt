@@ -1,0 +1,32 @@
+fn: lm_compiler_registry_validate () int
+    const: (char@@: src_cell (cast: (const: char@@) (@ c.l2_src)))
+    int@: e_n_cell (cast: (int@) (@ c.l2_e_n))
+    c.LmP0Field@@: e_fields_cell (cast: (c.LmP0Field@@) (@ c.l2_e_fields))
+    int: i 0
+    int: is_receiver 0
+    c.LmP0Node@: root_call 0
+    const: (c.LmP0Text@: head 0)
+    i := 0
+    while: i < e_n_cell[0]
+        is_receiver := 0
+        root_call := (cast: (c.LmP0Node@) c.lm_compiler_port249_0_LmP0Field_value((e_fields_cell[0] + i)))
+        if: root_call != 0
+            if: root_call\kind = c.LM_P0_NODE_STRUCTURE && root_call\as != 0 && root_call\as\structure != 0
+                return: (cast: (int) (c.lm_compiler_error(src_cell[0], root_call, "a registry unit declares a named Structure: it has no graph to hold it")))
+            head := c.lm_compiler_app_head((cast: (const: c.LmP0Node@) root_call))
+            if: head != 0 && head\length >= 6U && c.strncmp(head\data, "sys\\c\\", 6U) = 0
+                if: c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) head), "sys\\c\\define") != 0 || c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) head), "sys\\c\\layout") != 0 || c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) head), "sys\\c\\fn") != 0 || c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) head), "sys\\c\\prototype") != 0 || c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) head), "sys\\c\\alias") != 0
+                    is_receiver := 1
+                ---
+                if: is_receiver = 0
+                    return: (cast: (int) (c.lm_compiler_error_name(src_cell[0], root_call, "unknown prelude receiver: ", head\data, (cast: (size_t) head\length), "")))
+                ---
+            ---
+            if: is_receiver = 0
+                return: (cast: (int) (c.lm_compiler_error(src_cell[0], root_call, "a registry unit's root runs a statement: a header holds no entry")))
+            ---
+        ---
+        i := i + 1
+    ---
+    return: (cast: (int) (0))
+end: lm_compiler_registry_validate

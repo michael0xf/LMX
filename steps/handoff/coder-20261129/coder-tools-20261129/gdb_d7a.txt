@@ -1,0 +1,24 @@
+set pagination off
+set confirm off
+set print address off
+set print elements 40
+break lmx_call_note_walk_fail
+run
+up
+info line
+echo \n=== LOCALS OF m AT THE FAILURE\n
+p l2_mqcopy
+p l2_mqprofile
+p l2_mqhold
+p l2_mresult
+p l2_mops
+p l2_mprofiles
+p l2_mprofile_n0
+p l2_mlayout_answer0
+p l2_mqopaque
+p l2_mqleaves
+echo \n=== THE ARENA\n
+p *l2_program_arena
+echo \n=== FIRST POOL\n
+p *l2_program_arena->arrays
+kill

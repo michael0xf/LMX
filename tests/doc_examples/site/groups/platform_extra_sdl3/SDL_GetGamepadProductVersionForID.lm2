@@ -1,0 +1,5 @@
+ReadGetGamepadProductVersionForID:
+    instance_id :io\input\sdl\SDL_JoystickID
+    return: io\input\sdl\Uint16
+    run:
+        return: io\input\sdl\GetGamepadProductVersionForID(instance_id)

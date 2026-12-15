@@ -1,0 +1,13 @@
+# BindingCheck prints its actual result or refusal on mismatch with the empty expectation.
+# The return status reports the diagnostic attempt, not Binding acceptance.
+P6BindingDump:
+    return: int
+    run:
+        @char: source "A:\n    int: value 1\nB:\n    int: value 2\nTarget:\n    []@: values\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B))\n"
+        Platform\text\line("binding diagnostic begin")
+        int: matched BindingCheck\source_count_expected_bytes_target_bytes\matches(source Memory\text\measure(source) "" 0U "" 0U)
+        Platform\text\line("binding diagnostic end")
+        if: matched != 0
+            Platform\text\line("empty result matched the empty expectation")
+            return: 1
+        return: 0

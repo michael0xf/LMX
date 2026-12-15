@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
+    succeeded := status = 0

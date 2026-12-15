@@ -1,0 +1,17 @@
+name	kind	source	pin	entry	expectation_status
+explicit_positional	graph	tests/required_actual/rows/explicit_positional.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+explicit_named	graph	tests/required_actual/rows/explicit_named.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+explicit_expression	graph	tests/required_actual/rows/explicit_expression.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+explicit_copy	graph	tests/required_actual/rows/explicit_copy.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+inline_override	graph	tests/required_actual/rows/inline_override.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+data_default_missing	graph	tests/required_actual/rows/data_default_missing.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+inline_default_missing	graph	tests/required_actual/rows/inline_default_missing.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+code_default_missing	graph	tests/required_actual/rows/code_default_missing.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+caller_visible_missing	graph	tests/required_actual/rows/caller_visible_missing.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+retained_missing	graph	tests/required_actual/rows/retained_missing.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+recursive_missing	graph	tests/required_actual/rows/recursive_missing.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+recursive_supplied	graph	tests/required_actual/rows/recursive_supplied.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+ordinary_lexical_retained	graph	tests/required_actual/rows/ordinary_lexical_retained.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+explicit_absent_read	graph	tests/required_actual/rows/explicit_absent_read.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+explicit_wrong_type	graph	tests/required_actual/rows/explicit_wrong_type.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3
+explicit_null	graph	tests/required_actual/rows/explicit_null.lm2	NOT_RUN	Wrap\five	PENDING_KERNEL3

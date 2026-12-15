@@ -1,0 +1,91 @@
+C99Help_science_extra_erfa:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "science_extra:erfa"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "astro.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/science_extra_erfa.lmx"
+    methodGuide :[]char "help/science_extra_erfa.md#method-capi_d75e5c4f7bf302fb"
+    Brief:
+        title :[]char "ERFA: normalize a radian angle"
+        summary :[]char "Astronomical reference algorithms, including normalization of angles into standard ranges."
+        operation :[]char "Normalize -0.1 radians into the interval from zero inclusive to 2*pi exclusive."
+        nativeSymbol :[]char "eraAnp"
+        cDeclaration :[]char "double eraAnp ( double a )"
+        nativeResult :[]char "double"
+        resultModel :[]char "double"
+        adapterResult :[]char "double"
+        version :[]char "2.0.1"
+        license :[]char "BSD-3-Clause (ERFA/SOFA-derived notice retained)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "ERFA — нормализация угла"
+            summary :[]char "Астрономические эталонные алгоритмы, включая приведение углов к стандартным диапазонам."
+            operation :[]char "Приведение -0.1 радиана к диапазону [0, 2*pi)."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_d75e5c4f7bf302fb"
+        adapter :[]char "astro\\eraAnp"
+        call :[]char "astro\\eraAnp"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            a :double -0.1
+            return: double
+            run:
+                return: astro\eraAnp(a)
+    ---
+    Tests:
+        file :[]char "science_extra_erfa.help.lm2"
+        entry :[]char "C99Help_science_extra_erfa\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_science_extra_erfa\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Normalize -0.1 radians into the interval from zero inclusive to 2*pi exclusive."
+        behavior:
+            return: int
+            check:
+                double:
+                    input00_00 := -0.1
+                    actual00 := C99Help_science_extra_erfa\Examples\usage\run(input00_00)
+                if: actual00 < (6.183185307179587) - (0.00000000000001)
+                    return: 0
+                if: (actual00 <= (6.183185307179587) + (0.00000000000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            line :int 446
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for eraAnp."
+            sha256 :[]char "9549553b95ca2fbbcdcabcc69d82fb3cdd376c28b03c2793200138ff55727088"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/erfa/src/anp.c"
+            line :int 4
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Takes fmod(a,2*pi), then adds 2*pi only for a negative remainder."
+            sha256 :[]char "41f132914547ce4137edf024bc809fd7dfed3e0f5ff5b38f22313c884e8978e3"
+        upstream000:
+            url :[]char "https://github.com/liberfa/erfa"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/liberfa/erfa/tar.gz/refs/tags/v2.0.1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/erfa/src/anp.c"
+            line :int 4
+            kind :[]char "c_source"
+            symbol :[]char "eraAnp"
+            sha256 :[]char "41f132914547ce4137edf024bc809fd7dfed3e0f5ff5b38f22313c884e8978e3"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fanp.c&lang=en#line-4"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fanp.c&lang=ru#line-4"

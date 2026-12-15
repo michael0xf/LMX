@@ -1,0 +1,25 @@
+# До своего объявления x читается обычным внешним разрешением (5 вызывающего), после — своё 7: seen 507.
+# Норма: книга, #shadowing-levels, наблюдение B26.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    return: int
+    callee(
+        int: before x
+        int: x 7
+        return: before * 100 + x
+    )
+)
+@: FArea (
+    return: int
+    f(
+        int: x 5
+        return: CalleeArea\callee()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f()
+    )
+)
+MainArea\main()

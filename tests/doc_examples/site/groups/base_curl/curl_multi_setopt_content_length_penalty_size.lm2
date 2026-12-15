@@ -1,0 +1,2 @@
+bytes :net\curl\curl_off_t 1048576
+status :net\curl\CURLMcode net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)

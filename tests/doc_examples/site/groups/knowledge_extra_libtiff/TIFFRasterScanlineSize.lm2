@@ -1,0 +1,5 @@
+ReadTIFFRasterScanlineSize:
+    tif :@image\tiff\libtiff\TIFF
+    return: image\tiff\libtiff\tmsize_t
+    run:
+        return: image\tiff\libtiff\TIFFRasterScanlineSize(tif)

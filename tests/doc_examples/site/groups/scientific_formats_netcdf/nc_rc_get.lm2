@@ -1,0 +1,2 @@
+address :@char document\netcdf\netcdf\nc_rc_get(key)
+hasAddress :int (address != 0)

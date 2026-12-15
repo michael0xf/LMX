@@ -1,0 +1,78 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_documents_ezxml:
+    Facades:
+        ezxml_add_child :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr_size_t\xml_name_off
+        ezxml_attr :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_attr_to_const_char_ptr
+        ezxml_child :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_name
+        ezxml_cut :: document\markup\ezxml\case\ezxml_t_arguments\xml
+        ezxml_error :: document\markup\ezxml\case\ezxml_t_arguments\xml_to_const_char_ptr
+        ezxml_free :: document\markup\ezxml\case\ezxml_t_arguments\xml_to_void
+        ezxml_idx :: document\markup\ezxml\case\mixed_ezxml_t_int\xml_idx
+        ezxml_insert :: document\markup\ezxml\case\mixed_ezxml_t_ezxml_t_size_t\xml_dest_off
+        ezxml_new :: document\markup\ezxml\case\const_char_ptr\name_to_ezxml_t
+        ezxml_parse_fd :: document\markup\ezxml\case\int\fd_to_ezxml_t
+        ezxml_parse_file :: document\markup\ezxml\case\const_char_ptr\file_to_ezxml_t
+        ezxml_parse_fp :: document\markup\ezxml\case\ref_FILE\fp_to_ezxml_t
+        ezxml_parse_str :: document\markup\ezxml\case\mixed_ref_char_size_t\s_len_to_ezxml_t
+        ezxml_pi :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_target_to_const_char_ptr_ptr
+        ezxml_set_attr :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr_const_char_ptr\xml_name_value
+        ezxml_set_flag :: document\markup\ezxml\case\mixed_ezxml_t_short\xml_flag
+        ezxml_set_txt :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_txt
+        ezxml_toxml :: document\markup\ezxml\case\ezxml_t_arguments\xml_to_ref_char
+    Native:
+        ezxml_add_child :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr_size_t\xml_name_off
+        ezxml_attr :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_attr_to_const_char_ptr
+        ezxml_child :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_name
+        ezxml_cut :: document\markup\ezxml\case\ezxml_t_arguments\xml
+        ezxml_error :: document\markup\ezxml\case\ezxml_t_arguments\xml_to_const_char_ptr
+        ezxml_free :: document\markup\ezxml\case\ezxml_t_arguments\xml_to_void
+        ezxml_idx :: document\markup\ezxml\case\mixed_ezxml_t_int\xml_idx
+        ezxml_insert :: document\markup\ezxml\case\mixed_ezxml_t_ezxml_t_size_t\xml_dest_off
+        ezxml_new :: document\markup\ezxml\case\const_char_ptr\name_to_ezxml_t
+        ezxml_parse_fd :: document\markup\ezxml\case\int\fd_to_ezxml_t
+        ezxml_parse_file :: document\markup\ezxml\case\const_char_ptr\file_to_ezxml_t
+        ezxml_parse_fp :: document\markup\ezxml\case\ref_FILE\fp_to_ezxml_t
+        ezxml_parse_str :: document\markup\ezxml\case\mixed_ref_char_size_t\s_len_to_ezxml_t
+        ezxml_pi :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_target_to_const_char_ptr_ptr
+        ezxml_set_attr :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr_const_char_ptr\xml_name_value
+        ezxml_set_flag :: document\markup\ezxml\case\mixed_ezxml_t_short\xml_flag
+        ezxml_set_txt :: document\markup\ezxml\case\mixed_ezxml_t_const_char_ptr\xml_txt
+        ezxml_toxml :: document\markup\ezxml\case\ezxml_t_arguments\xml_to_ref_char
+
+C99SignatureIndex_documents_ezxml:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "documents:ezxml"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_135cae7524519903 :@ ("ezxml_set_attr_d";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_135cae7524519903";"")
+        capi_1db9d26b8a0fa878 :@ ("ezxml_parse_fp";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_parse_fp";"C99Signatures_documents_ezxml\\Native\\ezxml_parse_fp";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_1db9d26b8a0fa878";"")
+        capi_23e3cb58bf89e52b :@ ("ezxml_cut";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_cut";"C99Signatures_documents_ezxml\\Native\\ezxml_cut";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_23e3cb58bf89e52b";"")
+        capi_28ceaf2cde667c16 :@ ("ezxml_new_d";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_28ceaf2cde667c16";"")
+        capi_29727c81456c35c2 :@ ("ezxml_free";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_free";"C99Signatures_documents_ezxml\\Native\\ezxml_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_29727c81456c35c2";"")
+        capi_300ff6429366299e :@ ("ezxml_name";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_300ff6429366299e";"")
+        capi_3f78ca0b18a71760 :@ ("ezxml_toxml";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_toxml";"C99Signatures_documents_ezxml\\Native\\ezxml_toxml";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_3f78ca0b18a71760";"")
+        capi_465a455d60beba97 :@ ("ezxml_parse_file";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_parse_file";"C99Signatures_documents_ezxml\\Native\\ezxml_parse_file";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_465a455d60beba97";"")
+        capi_5e5993d402406093 :@ ("ezxml_add_child";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_add_child";"C99Signatures_documents_ezxml\\Native\\ezxml_add_child";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_5e5993d402406093";"")
+        capi_6f2046823b043242 :@ ("ezxml_insert";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_insert";"C99Signatures_documents_ezxml\\Native\\ezxml_insert";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_6f2046823b043242";"")
+        capi_72d18888701d1702 :@ ("ezxml_remove";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_72d18888701d1702";"")
+        capi_86d4489375cba7f7 :@ ("ezxml_txt";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_86d4489375cba7f7";"")
+        capi_98090be0e798bf9f :@ ("ezxml_pi";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_pi";"C99Signatures_documents_ezxml\\Native\\ezxml_pi";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_98090be0e798bf9f";"")
+        capi_992928b90745f64e :@ ("ezxml_child";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_child";"C99Signatures_documents_ezxml\\Native\\ezxml_child";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_992928b90745f64e";"")
+        capi_9bc2d779acaa09fb :@ ("ezxml_new";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_new";"C99Signatures_documents_ezxml\\Native\\ezxml_new";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_9bc2d779acaa09fb";"")
+        capi_b83feae46b165762 :@ ("ezxml_move";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_b83feae46b165762";"")
+        capi_bbe2b58e6c125af7 :@ ("ezxml_set_flag";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_set_flag";"C99Signatures_documents_ezxml\\Native\\ezxml_set_flag";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_bbe2b58e6c125af7";"")
+        capi_d0ca9d644086c769 :@ ("ezxml_add_child_d";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_d0ca9d644086c769";"")
+        capi_d1e703225cac16c7 :@ ("ezxml_set_txt";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_set_txt";"C99Signatures_documents_ezxml\\Native\\ezxml_set_txt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_d1e703225cac16c7";"")
+        capi_d40db43917262b03 :@ ("ezxml_attr";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_attr";"C99Signatures_documents_ezxml\\Native\\ezxml_attr";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_d40db43917262b03";"")
+        capi_de5b4a1fa60dd301 :@ ("ezxml_set_attr";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_set_attr";"C99Signatures_documents_ezxml\\Native\\ezxml_set_attr";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_de5b4a1fa60dd301";"")
+        capi_e05c0ef009c8dde9 :@ ("ezxml_parse_fd";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_parse_fd";"C99Signatures_documents_ezxml\\Native\\ezxml_parse_fd";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_e05c0ef009c8dde9";"")
+        capi_e15635c914c8e95e :@ ("ezxml_get";"function";"";"";"";"";"VARIADIC_NATIVE_USE_FINITE_LMX_ADAPTER";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_e15635c914c8e95e";"")
+        capi_e808c9fb7010b0a3 :@ ("ezxml_idx";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_idx";"C99Signatures_documents_ezxml\\Native\\ezxml_idx";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_e808c9fb7010b0a3";"")
+        capi_eca594524e4a7f1d :@ ("ezxml_next";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_eca594524e4a7f1d";"")
+        capi_f2a07c3379a62727 :@ ("ezxml_set_txt_d";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_f2a07c3379a62727";"")
+        capi_faee904cba24c597 :@ ("ezxml_error";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_error";"C99Signatures_documents_ezxml\\Native\\ezxml_error";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_faee904cba24c597";"")
+        capi_fda3a8e750816438 :@ ("ezxml_parse_str";"function";"C99Signatures_documents_ezxml\\Facades\\ezxml_parse_str";"C99Signatures_documents_ezxml\\Native\\ezxml_parse_str";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_documents_ezxml\\Entries\\capi_fda3a8e750816438";"")

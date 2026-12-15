@@ -1,0 +1,53 @@
+# Current DATA/CODE counterpart, 2026-11-30. P0/compiler/runtime: NOT_RUN.
+# DATA fragment for the L2 receiving profile; admit it during ordinary R0 setup.
+# OsCase\run() is a later ordinary call, not a selected host entrypoint.
+# The selected os branch retains its real source parent; no source-graph flattening.
+# Merge clones the method and its DATA through one map; no CODE-local capture is used.
+OsCase:
+    return: int
+    UnaryInt :: (x :int; return: int)
+    AdderProduct:
+        offset :int 0
+        Apply:
+            x :int
+            return: int
+            run:
+                return: offset + x
+            end: run
+        end: Apply
+    end: AdderProduct
+    os:
+        win:
+            Make:
+                n :int
+                return: @UnaryInt
+                run:
+                    product :@ (merge(@AdderProduct, ()))
+                    owner :@ parent(@(product\Apply))
+                    owner\offset := n
+                    return: @product\Apply\run
+                end: run
+            end: Make
+        end: win
+        default:
+            Make:
+                n :int
+                return: @UnaryInt
+                run:
+                    product :@ (merge(@AdderProduct, ()))
+                    owner :@ parent(@(product\Apply))
+                    owner\offset := n
+                    return: @product\Apply\run
+                end: run
+            end: Make
+        end: default
+    end: os
+    run:
+        add5 :@UnaryInt Make\run(5)
+        add9 :@UnaryInt Make\run(9)
+        if: add5(2) != 7
+            return: 81
+        if: add9(2) != 11
+            return: 82
+        return: add5(2)
+end: OsCase

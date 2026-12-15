@@ -1,0 +1,33 @@
+Ops:
+    int: left right
+    return: int
+    add:
+        return: left + right
+
+BinaryOperatorTemplate:
+    left :int 1
+    right :int 1
+
+OperatorRegistration:
+    operation :@ @(Ops\add)
+    template :lmx @BinaryOperatorTemplate
+
+# Run install before translating Probe; the record is ordinary graph data.
+OperatorSetup:
+    install:
+        position :size_t length(sys.operators)
+        sys.resize(sys.operators, position + 1)
+        sys.operators[position] := @OperatorRegistration
+
+Factory:
+    calls :int 0
+    return: lmx
+    produce:
+        \calls += 1
+        return: @(Ops\add)
+
+Probe:
+    return: int
+    run:
+        value :int (2 Factory\produce() 3)
+        return: value * 10 + Factory\calls

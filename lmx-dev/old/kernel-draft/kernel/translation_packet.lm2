@@ -1,0 +1,136 @@
+include: "<stddef.h>"
+
+# A bounded owner-local materialization. It does not implement the lazy provider or accept foreign mutable arenas.
+TranslationPacket:
+    packet:
+        @TranslationPacketState: packet
+        return: int
+        close:
+            if: packet = 0
+                return: 0
+            if: packet\map != 0 && TranslationMap\arena_to_int\owner(packet\map\arena) = 0
+                return: 1
+            if: packet\donor != 0
+                if: Ownership\arena\release(packet\donor) != 0
+                    return: 1
+                packet\donor := 0
+            if: packet\map != 0
+                TranslationMap\map\close(packet\map)
+                packet\map := 0
+            Memory\address\free(packet)
+            return: 0
+        ---
+    arena_roots_entries_number:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: entries
+        size_t: number
+        return: @TranslationPacketState
+        prepare:
+            if: arena = 0 || roots = 0 || entries = 0 || number = 0U || TranslationMap\arena_to_int\owner(arena) = 0
+                return: 0
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) roots)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) entries)) = 0 || Retention\owner_value\read(arena, (cast: (@byte) roots)) != Types\arena_to_ref_lmx\structure(arena) || Retention\owner_value\read(arena, (cast: (@byte) entries)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: length(entries) > (cast: (size_t) -1) / sizeof(@)
+                return: 0
+            if: length(entries) != 0U && Arena\arena_address_count\held(arena, (cast: (@byte) entries\storage), length(entries) * sizeof(@)) = 0
+                return: 0
+            @TranslationPacketState: packet (cast: (@TranslationPacketState) Memory\count_size\allocate(1U, sizeof(TranslationPacketState)))
+            if: packet = 0
+                return: 0
+            packet\map := TranslationMap\arena_roots\open(arena, roots)
+            if: packet\map = 0
+                TranslationPacket\packet\close(packet)
+                return: 0
+            packet\donor := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: packet\donor = 0
+                TranslationPacket\packet\close(packet)
+                return: 0
+            @lmx: context GraphTransfer\scratch_source_destination_eternal_roots\create(packet\map\scratch, arena, packet\donor, 0)
+            if: context = 0
+                TranslationPacket\packet\close(packet)
+                return: 0
+            @lmx: copied_roots (cast: (@lmx) GraphTransfer\context_value\copy(context, (cast: (@byte) roots)))
+            if: copied_roots = 0 || GraphTransfer\context\pointers(context) != 0
+                TranslationPacket\packet\close(packet)
+                return: 0
+            @TransferFields: transfer (cast: (@TransferFields) context\storage)
+            @lmx: pairs (cast: (@lmx) \transfer\pairs)
+            @@: rows (cast: (@@) pairs\storage)
+            size_t: i 0U
+            while: i < length(pairs)
+                @lmx: row (cast: (@lmx) rows[i])
+                @TransferPairFields: pair (cast: (@TransferPairFields) row\storage)
+                @lmx: original (cast: (@lmx) \pair\source)
+                # The roots container is the request's list, not a program node admitted from its elements.
+                if: original != roots && \pair\description = Types\arena_to_ref_lmx\structure(arena) && Retention\records_value\contains(packet\map\admitted, (cast: (@byte) original)) != 0
+                    if: TranslationMap\map_original_representation\intern(packet\map, original, (cast: (@lmx) \pair\value)) = 0U
+                        TranslationPacket\packet\close(packet)
+                        return: 0
+                    ---
+                i += 1U
+            if: TranslationMap\map_context_to_int\seal(packet\map, context) != 0
+                TranslationPacket\packet\close(packet)
+                return: 0
+            @lmx: nodes Graph\arena_parent_count\create(packet\donor, 0, packet\map\node_count)
+            @lmx: ids Graph\arena_parent_count\create(packet\donor, 0, length(entries))
+            packet\payload := Graph\arena_parent_count\create(packet\donor, 0, TranslationService\request_fields\count)
+            if: nodes = 0 || ids = 0 || packet\payload = 0
+                TranslationPacket\packet\close(packet)
+                return: 0
+            @@: represented (cast: (@@) nodes\storage)
+            i := 0U
+            while: i < packet\map\node_count
+                represented[i] := packet\map\nodes[i]\representation
+                i += 1U
+            @@: requested (cast: (@@) entries\storage)
+            @@: written (cast: (@@) ids\storage)
+            i := 0U
+            while: i < length(entries)
+                size_t: node_id 0U
+                size_t: j 0U
+                while: j < packet\map\node_count
+                    if: packet\map\nodes[j]\original = (cast: (@lmx) requested[i])
+                        node_id := j + 1U
+                        break
+                    j += 1U
+                if: node_id = 0U
+                    TranslationPacket\packet\close(packet)
+                    return: 0
+                written[i] := Records\arena_description_source\write(packet\donor, Types\arena_to_ref_lmx\size(packet\donor), @node_id)
+                if: written[i] = 0
+                    TranslationPacket\packet\close(packet)
+                    return: 0
+                i += 1U
+            @@: slots (cast: (@@) packet\payload\storage)
+            slots[TranslationService\request_fields\number] := Records\arena_description_source\write(packet\donor, Types\arena_to_ref_lmx\size(packet\donor), @number),
+            slots[TranslationService\request_fields\roots] := copied_roots,
+            slots[TranslationService\request_fields\nodes] := nodes,
+            slots[TranslationService\request_fields\entries] := ids
+            if: slots[TranslationService\request_fields\number] = 0
+                TranslationPacket\packet\close(packet)
+                return: 0
+            return: packet
+        ---
+    packet_asker_service:
+        @TranslationPacketState: packet
+        @lmx: asker
+        @lmx: service
+        return: int
+        send:
+            if: packet = 0 || packet\map = 0 || packet\donor = 0 || packet\payload = 0 || asker = 0 || service = 0 || Thread\ref_lmx\current() != asker
+                return: Post\status\invalid
+            if: Thread\item_to_ref_KernelArena\arena(asker) != packet\map\arena || TranslationMap\arena_to_int\owner(packet\map\arena) = 0
+                return: Post\status\invalid
+            if: packet\letter = 0
+                packet\letter := Deliver\arena_destination_payload\create(packet\donor, asker, packet\payload)
+            if: packet\letter = 0
+                return: Post\status\refused
+            int: status ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(service), service, packet\letter, packet\donor, Post\lane\inbox)
+            if: status != Post\status\ok
+                return: status
+            packet\donor := 0,
+            packet\payload := 0,
+            packet\letter := 0
+            return: Post\status\ok
+        ---

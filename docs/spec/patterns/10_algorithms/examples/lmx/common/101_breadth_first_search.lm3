@@ -1,0 +1,38 @@
+BfsState:
+    graph :@ 0
+    distance :@ 0
+    queue :@ 0
+    head :int 0
+    tail :int 1
+    nextDistance :int 0
+
+BreadthFirst:
+    graph :@
+    start :int
+    traverse :@
+    return: @
+    run:
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxApply\apply\throws)) ReceiverIndex
+        n :int length(graph)
+        state :@ (merge(@BfsState, ()))
+        state\graph := graph
+        state\distance := AlgorithmArray\make([]int, n, (record(-1)))
+        if: n = 0
+            return: state\distance
+        state\queue := FxSeqAllocate\make([]int, n)
+        state\queue[0] := start
+        state\distance[start] := 0
+        FxApply\apply(traverse, FxOne\make(state))
+        return: state\distance
+
+BfsDiscover:
+    state :@
+    int: tail vertex
+    return: int
+    run:
+        throws: ReceiverIndex
+        if: state\distance[vertex] = -1
+            state\distance[vertex] := state\nextDistance
+            state\queue[tail] := vertex
+            tail += 1
+        return: tail

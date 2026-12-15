@@ -1,0 +1,21 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "../../examples/more_data_md4c_output.h"
+
+Md4cNative:
+    OutputBuffer:
+        lmxType :[]char "OutputBuffer"
+        cType :[]char "more_data_html_buffer"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_data_md4c_output.h"
+        binding :[]char "native_alias"
+        component :[]char "documents:md4c"
+        target :[]char "LMX::md4c|LMX::md4c_html"
+        source :[]char "docs/core_catalog/examples/more_data_md4c_output.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    OutputCallbackCall:
+        return: document\markup\md4c\md_html_process_output_callback
+        run:
+            return: c.more_data_html_output
+    ---
+    OutputCallbackCallSignature :: OutputCallbackCall
+    outputCallback :@OutputCallbackCallSignature @(OutputCallbackCall\run)

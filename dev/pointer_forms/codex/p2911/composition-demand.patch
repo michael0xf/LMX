@@ -1,0 +1,426 @@
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -6359,6 +6359,34 @@
+     return: (cast: (@) 0)
+ end: lmx_graph_construct_binding
+
++# A written group with a composition still needs the scope of its receiver.
++# The graph constructor and the runtime ask the same question without running a producer.
++fn: lmx_graph_composition_field (c.LmxGraph@: g; @: raw) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    char@: head 0
++    if: c.lmx_graph_kind(g, raw) != 4
++        return: 0
++    head := c.lmx_graph_name_of(g, raw)
++    if: head = state\w_copy
++        return: 1
++    if: head = state\w_merge
++        return: 2
++    return: 0
++end: lmx_graph_composition_field
++
++fn: lmx_graph_group_composes (c.LmxGraph@: g; @: raw) int
++    c.Lmx@: group (cast: (c.Lmx@) raw)
++    size_t: i 0U
++    if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0
++        return: 0
++    while: i < c.lmx_graph_count(group)
++        if: lmx_graph_composition_field(g, c.lmx_graph_get_in(g, group, i)) != 0
++            return: lmx_graph_written_group(g, raw)
++        i := i + 1U
++    ---
++    return: 0
++end: lmx_graph_group_composes
++
+ # Pure Structure-value projection for a receiving reference. No generic read,
+ # target unwrap, index reference allocation or evaluator runs here. Each finite
+ # written selector chooses the same physical slot as the runtime reader.
+@@ -6375,7 +6403,7 @@
+         return: lmx_graph_construct_binding(g, holder, c.lmx_graph_word_text(g, raw), data, nd, codes, nc)
+     if: kind != 4
+         return: (cast: (@) 0)
+-    if: lmx_graph_construct_has(data, nd, path) != 0 && c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, raw)) = 0
++    if: lmx_graph_construct_has(data, nd, path) != 0 && c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, raw)) = 0 && lmx_graph_group_composes(g, raw) = 0
+         return: raw
+     if: c.lmx_graph_name_of(g, raw) != 0 || c.lmx_graph_count(path) != 3U
+         return: (cast: (@) 0)
+@@ -9632,8 +9660,11 @@
+     if: out = 0
+         return: 2
+     int: grouped 0
+-    if: kind = 4 && c.lmx_graph_name_of(g, raw) = state\w_copy
++    if: lmx_graph_composition_field(g, raw) = 1
+         return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) raw), 1, out)
++    ---
++    if: lmx_graph_group_composes(g, raw) != 0
++        return: lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) raw), 0, out)
+     ---
+     status := lmx_graph_mixed_region(g, scope, raw, @ result, @ grouped)
+     if: status != 0
+@@ -9765,14 +9796,6 @@
+                 if: status != 0
+                     return: status
+                 return: lmx_graph_result_cell(g, @ result, out)
+-            ---
+-            if: kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && lmx_graph_written_group(g, raw) != 0
+-                @: collected void 0
+-                status := lmx_graph_copy_group(g, scope, (cast: (c.Lmx@) raw), 0, @ collected)
+-                if: status != 0 || collected != raw
+-                    out[0] := collected
+-                    return: status
+-                ---
+             ---
+             if: kind = 4 && lmx_graph_group_expression(g, scope, raw) != 0
+                 expression := (cast: (c.Lmx@) raw)
+@@ -13686,7 +13709,6 @@
+ # Collect the written group once, in source order. Each reached copy supplies
+ # its prepared source slots. Every other field retains its written address.
+ fn: lmx_graph_copy_group (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: group; int: single; @@: out) int
+-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.LmxCopyMap: metadata
+     c.LmxExecutionRoots: sources_root
+     c.LmxExecutionRoots: result_root
+@@ -13699,16 +13721,21 @@
+     size_t: width 0U
+     size_t: i 0U
+     size_t: at 0U
++    int: operation 0
+     int: status 0
+     out[0] := 0
+     if: single != 0
+         n := 1U
+     else:
+-        while: i < n && c.lmx_graph_name_of(g, c.lmx_graph_get_in(g, group, i)) != state\w_copy
+-            i := i + 1U
+-        if: i = n
++        if: lmx_graph_group_composes(g, (cast: (@) group)) = 0
+             out[0] := (cast: (@) group)
+             return: 0
++        ---
++        if: n = 1U
++            field := (cast: (c.Lmx@) c.lmx_graph_get_in(g, group, 0U))
++            if: lmx_graph_composition_field(g, (cast: (@) field)) = 2
++                return: lmx_graph_eval_merge(g, scope, field, out)
++            return: lmx_graph_copy_group(g, scope, field, 1, out)
+         ---
+     ---
+     if: n > (cast: (size_t) -1) / sizeof(@)
+@@ -13728,12 +13755,17 @@
+         if: single = 0
+             field := (cast: (c.Lmx@) c.lmx_graph_get_in(g, group, i))
+         width := 1U
+-        if: c.lmx_graph_name_of(g, (cast: (@) field)) = state\w_copy && c.lmx_graph_kind(g, (cast: (@) field)) = 4
++        operation := lmx_graph_composition_field(g, (cast: (@) field))
++        if: operation != 0
+             if: single != 0
+                 status := lmx_graph_copy_source(g, scope, field, sources + i)
+             else:
+                 @: collected void 0
+-                status := lmx_graph_copy_group(g, scope, field, 1, @ collected)
++                if: operation = 2
++                    status := lmx_graph_eval_merge(g, scope, field, @ collected)
++                else:
++                    status := lmx_graph_copy_group(g, scope, field, 1, @ collected)
++                ---
+                 sources[i] := (cast: (c.Lmx@) collected)
+             ---
+             if: status = 0
+--- a/tests/dyn/graph_call_word.lm2
++++ b/tests/dyn/graph_call_word.lm2
+@@ -1,6 +1,6 @@
+ # Step 21.26 (b): the kernel's list of the words of the language and the one predicate that P0 and the kernel share. Written from the texts BEFORE the slice (the old literal of
+ # lmx_graph_receivers_in, the profile unit and receiver-table.tsv measured with the accepted Graph), not from a run of the new kernel:
+-#   - state\receivers holds 110 words in this order (s5: `nil`, a language receiver word, follows `end`): fn sub fm, the other 47 words of the literal, the 25 non-empty C names, the 35 names of the primitive profile;
++#   - state\receivers holds 111 words in this order (29.11.2: copy follows merge): fn sub fm, the other 48 words of the literal, the 25 non-empty C names, the 35 names of the primitive profile;
+ #   - lmx_language_call_word(text) is 1 for a word that P0 reads as a CALL and 0 for a declaration (fn, sub, fm, a primitive name with an unset cell, a user name);
+ #   - lmx_graph_language_receiver(interned word) is 1 for a word of the kernel's list, a C name and a primitive name with a set cell -- fn, sub, fm among them -- and 0 for the rest.
+ # Entry 7; the codes 1000+ name the failing word of the order, 2000+ the failing word of the table (call_word), 3000+ the failing word of the table (receiver).
+@@ -20,7 +20,7 @@
+     @: state c.LmxGraphState c.lmx_graph_state()
+     if: state = 0
+         return: 1
+-    if: state\receivers_count != 110U
++    if: state\receivers_count != 111U
+         return: 2
+     if: state\receivers[0U] != c.lmx_graph_intern("fn", 2U)
+         return: 1000
+@@ -68,179 +68,181 @@
+         return: 1021
+     if: state\receivers[22U] != c.lmx_graph_intern("merge", 5U)
+         return: 1022
+-    if: state\receivers[23U] != c.lmx_graph_intern("table", 5U)
++    if: state\receivers[23U] != c.lmx_graph_intern("copy", 4U)
++        return: 1200
++    if: state\receivers[24U] != c.lmx_graph_intern("table", 5U)
+         return: 1023
+-    if: state\receivers[24U] != c.lmx_graph_intern("args", 4U)
++    if: state\receivers[25U] != c.lmx_graph_intern("args", 4U)
+         return: 1024
+-    if: state\receivers[25U] != c.lmx_graph_intern("code", 4U)
++    if: state\receivers[26U] != c.lmx_graph_intern("code", 4U)
+         return: 1025
+-    if: state\receivers[26U] != c.lmx_graph_intern("data", 4U)
++    if: state\receivers[27U] != c.lmx_graph_intern("data", 4U)
+         return: 1026
+-    if: state\receivers[27U] != c.lmx_graph_intern("const", 5U)
++    if: state\receivers[28U] != c.lmx_graph_intern("const", 5U)
+         return: 1027
+-    if: state\receivers[28U] != c.lmx_graph_intern("immutable", 9U)
++    if: state\receivers[29U] != c.lmx_graph_intern("immutable", 9U)
+         return: 1028
+-    if: state\receivers[29U] != c.lmx_graph_intern("independent", 11U)
++    if: state\receivers[30U] != c.lmx_graph_intern("independent", 11U)
+         return: 1029
+-    if: state\receivers[30U] != c.lmx_graph_intern("satisfies", 9U)
++    if: state\receivers[31U] != c.lmx_graph_intern("satisfies", 9U)
+         return: 1030
+-    if: state\receivers[31U] != c.lmx_graph_intern("test", 4U)
++    if: state\receivers[32U] != c.lmx_graph_intern("test", 4U)
+         return: 1031
+-    if: state\receivers[32U] != c.lmx_graph_intern("post", 4U)
++    if: state\receivers[33U] != c.lmx_graph_intern("post", 4U)
+         return: 1032
+-    if: state\receivers[33U] != c.lmx_graph_intern("external", 8U)
++    if: state\receivers[34U] != c.lmx_graph_intern("external", 8U)
+         return: 1033
+-    if: state\receivers[34U] != c.lmx_graph_intern("send", 4U)
++    if: state\receivers[35U] != c.lmx_graph_intern("send", 4U)
+         return: 1034
+-    if: state\receivers[35U] != c.lmx_graph_intern("receive", 7U)
++    if: state\receivers[36U] != c.lmx_graph_intern("receive", 7U)
+         return: 1035
+-    if: state\receivers[36U] != c.lmx_graph_intern("adopt", 5U)
++    if: state\receivers[37U] != c.lmx_graph_intern("adopt", 5U)
+         return: 1036
+-    if: state\receivers[37U] != c.lmx_graph_intern("length", 6U)
++    if: state\receivers[38U] != c.lmx_graph_intern("length", 6U)
+         return: 1037
+-    if: state\receivers[38U] != c.lmx_graph_intern("typeof", 6U)
++    if: state\receivers[39U] != c.lmx_graph_intern("typeof", 6U)
+         return: 1038
+-    if: state\receivers[39U] != c.lmx_graph_intern("cast", 4U)
++    if: state\receivers[40U] != c.lmx_graph_intern("cast", 4U)
+         return: 1039
+-    if: state\receivers[40U] != c.lmx_graph_intern("sizeof", 6U)
++    if: state\receivers[41U] != c.lmx_graph_intern("sizeof", 6U)
+         return: 1040
+-    if: state\receivers[41U] != c.lmx_graph_intern("enum", 4U)
++    if: state\receivers[42U] != c.lmx_graph_intern("enum", 4U)
+         return: 1041
+-    if: state\receivers[42U] != c.lmx_graph_intern("struct", 6U)
++    if: state\receivers[43U] != c.lmx_graph_intern("struct", 6U)
+         return: 1042
+-    if: state\receivers[43U] != c.lmx_graph_intern("include", 7U)
++    if: state\receivers[44U] != c.lmx_graph_intern("include", 7U)
+         return: 1043
+-    if: state\receivers[44U] != c.lmx_graph_intern("import", 6U)
++    if: state\receivers[45U] != c.lmx_graph_intern("import", 6U)
+         return: 1044
+-    if: state\receivers[45U] != c.lmx_graph_intern("predef", 6U)
++    if: state\receivers[46U] != c.lmx_graph_intern("predef", 6U)
+         return: 1045
+-    if: state\receivers[46U] != c.lmx_graph_intern("prototype", 9U)
++    if: state\receivers[47U] != c.lmx_graph_intern("prototype", 9U)
+         return: 1046
+-    if: state\receivers[47U] != c.lmx_graph_intern("end", 3U)
++    if: state\receivers[48U] != c.lmx_graph_intern("end", 3U)
+         return: 1047
+-    if: state\receivers[48U] != c.lmx_graph_intern("nil", 3U)
++    if: state\receivers[49U] != c.lmx_graph_intern("nil", 3U)
+         return: 1048
+-    if: state\receivers[49U] != c.lmx_graph_intern("L2", 2U)
++    if: state\receivers[50U] != c.lmx_graph_intern("L2", 2U)
+         return: 1049
+-    if: state\receivers[50U] != c.lmx_graph_intern("c.char", 6U)
++    if: state\receivers[51U] != c.lmx_graph_intern("c.char", 6U)
+         return: 1050
+-    if: state\receivers[51U] != c.lmx_graph_intern("c.short", 7U)
++    if: state\receivers[52U] != c.lmx_graph_intern("c.short", 7U)
+         return: 1051
+-    if: state\receivers[52U] != c.lmx_graph_intern("c.int", 5U)
++    if: state\receivers[53U] != c.lmx_graph_intern("c.int", 5U)
+         return: 1052
+-    if: state\receivers[53U] != c.lmx_graph_intern("c.long", 6U)
++    if: state\receivers[54U] != c.lmx_graph_intern("c.long", 6U)
+         return: 1053
+-    if: state\receivers[54U] != c.lmx_graph_intern("c.float", 7U)
++    if: state\receivers[55U] != c.lmx_graph_intern("c.float", 7U)
+         return: 1054
+-    if: state\receivers[55U] != c.lmx_graph_intern("c.double", 8U)
++    if: state\receivers[56U] != c.lmx_graph_intern("c.double", 8U)
+         return: 1055
+-    if: state\receivers[56U] != c.lmx_graph_intern("c.signed", 8U)
++    if: state\receivers[57U] != c.lmx_graph_intern("c.signed", 8U)
+         return: 1056
+-    if: state\receivers[57U] != c.lmx_graph_intern("c.unsigned", 10U)
++    if: state\receivers[58U] != c.lmx_graph_intern("c.unsigned", 10U)
+         return: 1057
+-    if: state\receivers[58U] != c.lmx_graph_intern("c.size_t", 8U)
++    if: state\receivers[59U] != c.lmx_graph_intern("c.size_t", 8U)
+         return: 1058
+-    if: state\receivers[59U] != c.lmx_graph_intern("c.int8_t", 8U)
++    if: state\receivers[60U] != c.lmx_graph_intern("c.int8_t", 8U)
+         return: 1059
+-    if: state\receivers[60U] != c.lmx_graph_intern("c._Bool", 7U)
++    if: state\receivers[61U] != c.lmx_graph_intern("c._Bool", 7U)
+         return: 1060
+-    if: state\receivers[61U] != c.lmx_graph_intern("c._Bool", 7U)
++    if: state\receivers[62U] != c.lmx_graph_intern("c._Bool", 7U)
+         return: 1061
+-    if: state\receivers[62U] != c.lmx_graph_intern("c.uint8_t", 9U)
++    if: state\receivers[63U] != c.lmx_graph_intern("c.uint8_t", 9U)
+         return: 1062
+-    if: state\receivers[63U] != c.lmx_graph_intern("c.uint8_t", 9U)
++    if: state\receivers[64U] != c.lmx_graph_intern("c.uint8_t", 9U)
+         return: 1063
+-    if: state\receivers[64U] != c.lmx_graph_intern("c.uint16_t", 10U)
++    if: state\receivers[65U] != c.lmx_graph_intern("c.uint16_t", 10U)
+         return: 1064
+-    if: state\receivers[65U] != c.lmx_graph_intern("c.uint32_t", 10U)
++    if: state\receivers[66U] != c.lmx_graph_intern("c.uint32_t", 10U)
+         return: 1065
+-    if: state\receivers[66U] != c.lmx_graph_intern("c.uint64_t", 10U)
++    if: state\receivers[67U] != c.lmx_graph_intern("c.uint64_t", 10U)
+         return: 1066
+-    if: state\receivers[67U] != c.lmx_graph_intern("c.int8_t", 8U)
++    if: state\receivers[68U] != c.lmx_graph_intern("c.int8_t", 8U)
+         return: 1067
+-    if: state\receivers[68U] != c.lmx_graph_intern("c.int8_t", 8U)
++    if: state\receivers[69U] != c.lmx_graph_intern("c.int8_t", 8U)
+         return: 1068
+-    if: state\receivers[69U] != c.lmx_graph_intern("c.int16_t", 9U)
++    if: state\receivers[70U] != c.lmx_graph_intern("c.int16_t", 9U)
+         return: 1069
+-    if: state\receivers[70U] != c.lmx_graph_intern("c.int32_t", 9U)
++    if: state\receivers[71U] != c.lmx_graph_intern("c.int32_t", 9U)
+         return: 1070
+-    if: state\receivers[71U] != c.lmx_graph_intern("c.int64_t", 9U)
++    if: state\receivers[72U] != c.lmx_graph_intern("c.int64_t", 9U)
+         return: 1071
+-    if: state\receivers[72U] != c.lmx_graph_intern("c.float", 7U)
++    if: state\receivers[73U] != c.lmx_graph_intern("c.float", 7U)
+         return: 1072
+-    if: state\receivers[73U] != c.lmx_graph_intern("c.double", 8U)
++    if: state\receivers[74U] != c.lmx_graph_intern("c.double", 8U)
+         return: 1073
+-    if: state\receivers[74U] != c.lmx_graph_intern("c.FILE", 6U)
++    if: state\receivers[75U] != c.lmx_graph_intern("c.FILE", 6U)
+         return: 1074
+-    if: state\receivers[75U] != c.lmx_graph_intern("None", 4U)
++    if: state\receivers[76U] != c.lmx_graph_intern("None", 4U)
+         return: 1075
+-    if: state\receivers[76U] != c.lmx_graph_intern("void", 4U)
++    if: state\receivers[77U] != c.lmx_graph_intern("void", 4U)
+         return: 1076
+-    if: state\receivers[77U] != c.lmx_graph_intern("char", 4U)
++    if: state\receivers[78U] != c.lmx_graph_intern("char", 4U)
+         return: 1077
+-    if: state\receivers[78U] != c.lmx_graph_intern("schar", 5U)
++    if: state\receivers[79U] != c.lmx_graph_intern("schar", 5U)
+         return: 1078
+-    if: state\receivers[79U] != c.lmx_graph_intern("short", 5U)
++    if: state\receivers[80U] != c.lmx_graph_intern("short", 5U)
+         return: 1079
+-    if: state\receivers[80U] != c.lmx_graph_intern("int", 3U)
++    if: state\receivers[81U] != c.lmx_graph_intern("int", 3U)
+         return: 1080
+-    if: state\receivers[81U] != c.lmx_graph_intern("long", 4U)
++    if: state\receivers[82U] != c.lmx_graph_intern("long", 4U)
+         return: 1081
+-    if: state\receivers[82U] != c.lmx_graph_intern("llong", 5U)
++    if: state\receivers[83U] != c.lmx_graph_intern("llong", 5U)
+         return: 1082
+-    if: state\receivers[83U] != c.lmx_graph_intern("float", 5U)
++    if: state\receivers[84U] != c.lmx_graph_intern("float", 5U)
+         return: 1083
+-    if: state\receivers[84U] != c.lmx_graph_intern("double", 6U)
++    if: state\receivers[85U] != c.lmx_graph_intern("double", 6U)
+         return: 1084
+-    if: state\receivers[85U] != c.lmx_graph_intern("flong", 5U)
++    if: state\receivers[86U] != c.lmx_graph_intern("flong", 5U)
+         return: 1085
+-    if: state\receivers[86U] != c.lmx_graph_intern("signed", 6U)
++    if: state\receivers[87U] != c.lmx_graph_intern("signed", 6U)
+         return: 1086
+-    if: state\receivers[87U] != c.lmx_graph_intern("uchar", 5U)
++    if: state\receivers[88U] != c.lmx_graph_intern("uchar", 5U)
+         return: 1087
+-    if: state\receivers[88U] != c.lmx_graph_intern("ushort", 6U)
++    if: state\receivers[89U] != c.lmx_graph_intern("ushort", 6U)
+         return: 1088
+-    if: state\receivers[89U] != c.lmx_graph_intern("unsigned", 8U)
++    if: state\receivers[90U] != c.lmx_graph_intern("unsigned", 8U)
+         return: 1089
+-    if: state\receivers[90U] != c.lmx_graph_intern("uint", 4U)
++    if: state\receivers[91U] != c.lmx_graph_intern("uint", 4U)
+         return: 1090
+-    if: state\receivers[91U] != c.lmx_graph_intern("ulong", 5U)
++    if: state\receivers[92U] != c.lmx_graph_intern("ulong", 5U)
+         return: 1091
+-    if: state\receivers[92U] != c.lmx_graph_intern("ullong", 6U)
++    if: state\receivers[93U] != c.lmx_graph_intern("ullong", 6U)
+         return: 1092
+-    if: state\receivers[93U] != c.lmx_graph_intern("size_t", 6U)
++    if: state\receivers[94U] != c.lmx_graph_intern("size_t", 6U)
+         return: 1093
+-    if: state\receivers[94U] != c.lmx_graph_intern("Boolean", 7U)
++    if: state\receivers[95U] != c.lmx_graph_intern("Boolean", 7U)
+         return: 1094
+-    if: state\receivers[95U] != c.lmx_graph_intern("bool", 4U)
++    if: state\receivers[96U] != c.lmx_graph_intern("bool", 4U)
+         return: 1095
+-    if: state\receivers[96U] != c.lmx_graph_intern("_Bool", 5U)
++    if: state\receivers[97U] != c.lmx_graph_intern("_Bool", 5U)
+         return: 1096
+-    if: state\receivers[97U] != c.lmx_graph_intern("u8", 2U)
++    if: state\receivers[98U] != c.lmx_graph_intern("u8", 2U)
+         return: 1097
+-    if: state\receivers[98U] != c.lmx_graph_intern("uint8", 5U)
++    if: state\receivers[99U] != c.lmx_graph_intern("uint8", 5U)
+         return: 1098
+-    if: state\receivers[99U] != c.lmx_graph_intern("u16", 3U)
++    if: state\receivers[100U] != c.lmx_graph_intern("u16", 3U)
+         return: 1099
+-    if: state\receivers[100U] != c.lmx_graph_intern("u32", 3U)
++    if: state\receivers[101U] != c.lmx_graph_intern("u32", 3U)
+         return: 1100
+-    if: state\receivers[101U] != c.lmx_graph_intern("u64", 3U)
++    if: state\receivers[102U] != c.lmx_graph_intern("u64", 3U)
+         return: 1101
+-    if: state\receivers[102U] != c.lmx_graph_intern("i8", 2U)
++    if: state\receivers[103U] != c.lmx_graph_intern("i8", 2U)
+         return: 1102
+-    if: state\receivers[103U] != c.lmx_graph_intern("int8", 4U)
++    if: state\receivers[104U] != c.lmx_graph_intern("int8", 4U)
+         return: 1103
+-    if: state\receivers[104U] != c.lmx_graph_intern("i16", 3U)
++    if: state\receivers[105U] != c.lmx_graph_intern("i16", 3U)
+         return: 1104
+-    if: state\receivers[105U] != c.lmx_graph_intern("i32", 3U)
++    if: state\receivers[106U] != c.lmx_graph_intern("i32", 3U)
+         return: 1105
+-    if: state\receivers[106U] != c.lmx_graph_intern("i64", 3U)
++    if: state\receivers[107U] != c.lmx_graph_intern("i64", 3U)
+         return: 1106
+-    if: state\receivers[107U] != c.lmx_graph_intern("f32", 3U)
++    if: state\receivers[108U] != c.lmx_graph_intern("f32", 3U)
+         return: 1107
+-    if: state\receivers[108U] != c.lmx_graph_intern("f64", 3U)
++    if: state\receivers[109U] != c.lmx_graph_intern("f64", 3U)
+         return: 1108
+-    if: state\receivers[109U] != c.lmx_graph_intern("FILE", 4U)
++    if: state\receivers[110U] != c.lmx_graph_intern("FILE", 4U)
+         return: 1109
+     if: gw_call("fn") != 0
+         return: 2000
+@@ -334,6 +336,10 @@
+         return: 2022
+     if: gw_receiver("merge") != 1
+         return: 3022
++    if: gw_call("copy") != 1
++        return: 2200
++    if: gw_receiver("copy") != 1
++        return: 3200
+     if: gw_call("table") != 1
+         return: 2023
+     if: gw_receiver("table") != 1

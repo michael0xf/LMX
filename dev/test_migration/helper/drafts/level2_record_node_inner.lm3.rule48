@@ -1,0 +1,24 @@
+# Witness: inner под L2: читает node	otal (пин: seen 4).
+# Перевод (правило 48): запись L2: с вложенным методом; node непереносим — попытка.
+@: Observed (
+    int: seen 0
+)
+@: OuterArea (
+    int: total 4
+    int: r 0
+    return: int
+    outer(
+        L2:
+            fn: inner () int
+                return: node\total
+            r := inner()
+        return: r
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\seen := OuterArea\outer()
+    end: main
+)
+main_case\main()

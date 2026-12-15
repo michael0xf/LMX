@@ -1,0 +1,24 @@
+# A private receiving place takes no autofill (R05, book #binding-autofill item 4): x stays without a value and its read
+# refuses 5.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    private: int: x
+    return: int
+    callee(
+        return: x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 11
+        return: CalleeArea\callee()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

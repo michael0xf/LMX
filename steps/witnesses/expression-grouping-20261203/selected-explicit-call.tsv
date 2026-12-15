@@ -1,0 +1,41 @@
+entry	operation	expected	observed	duplicate	has_L1	verdict	source_sha256
+	check	ok	ok		0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_comma	run	run-2	run-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_comma	native	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_comma	forced	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_semicolon	run	run-2	run-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_semicolon	native	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_semicolon	forced	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_one	run	run-2	run-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_one	native	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_one	forced	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_named	run	run-2	run-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_named	native	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_named	forced	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_stored	run	run-2	run-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_stored	native	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_stored	forced	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_chain	run	run-2	run-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_chain	native	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\bad_chain	forced	emit-2	emit-2	v	0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\good_comma	run	ok	ok		0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\good_comma	native	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\good_comma	forced	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\replaced	run	ok	ok		0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\replaced	native	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\replaced	forced	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\effectful_args	run	ok	ok		0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\effectful_args	native	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\effectful_args	forced	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\effectful_later	run	ok	ok		0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\effectful_later	native	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\effectful_later	forced	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\unused	run	ok	ok		0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\unused	native	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\unused	forced	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\address_cell	run	run-5	run-5		0	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\address_cell	native	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\address_cell	forced	ok	ok		1	PASS	c4de371991cfe81c62c189096bb4625c68aeea61fb9da577c72227a9d51f2b25
+Use\run	run	ok	ok		0	PASS	f8b9b932554f9989142492ed771a6312cd070b991222ece68d9ba602bbfbc758
+Use\run	native	ok	ok		1	PASS	f8b9b932554f9989142492ed771a6312cd070b991222ece68d9ba602bbfbc758
+Use\run	forced	ok	ok		1	PASS	f8b9b932554f9989142492ed771a6312cd070b991222ece68d9ba602bbfbc758

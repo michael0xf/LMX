@@ -1,0 +1,20 @@
+# Both integer inputs are supplied explicitly.
+# fuse creates a fresh result; ordinary := then snapshots/admit/writes values.
+# With values=[1 2 3], scale=2, bias=1 the result is [3 5 7].
+
+FusedUpdate:
+    values :[]
+    int: scale bias
+    return: @
+    run:
+        throws: copy(@(fuse\throws)) copy(@(`:=`\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
+        values := fuse(values * scale + bias)
+        return: values
+
+ConditionalFusion:
+    values :[]
+    int: enabled scale bias
+    return: @
+    run:
+        throws: copy(@(fuse\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
+        return: fuse(enabled ? values * scale : values + bias)

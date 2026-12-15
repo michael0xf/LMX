@@ -1,0 +1,19 @@
+# Formerly: the launch gets Data, which has no y, so the name y is unknown -- answer 3.
+# Перевод (правило 48): CodeData/Code/Data в DATA main_case; форма call(Data; Code) сохранена.
+@: main_case (
+    @: CodeData (
+        int: x 1
+        int: y 2
+    )
+    @: Code (
+        x := x + 1
+        y := x * 2
+    )
+    @: Data (
+        int: x 10
+    )
+    main:
+        call(Data; Code)
+    end: main
+)
+main_case\main()

@@ -1,0 +1,243 @@
+include: "<string.h>"
+include: "<stdint.h>"
+
+Records:
+    arena_description_bytes_alignment_source:
+        @KernelArena: arena
+        @lmx: description
+        size_t: bytes alignment
+        @: source
+        return: @byte
+        write:
+            if: arena = 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
+                return: 0
+            size_t: held := bytes
+            if: arena\ready != 0
+                @KernelTypeFields: fields := (cast: (@KernelTypeFields) description\storage)
+                if: bytes != \fields\bytes || alignment != \fields\alignment
+                    return: 0
+                held := Types\arena_item_to_size_t\held(arena description)
+                if: held > bytes
+                    return: 0
+                ---
+            size_t: pointer_size := sizeof(@), record_alignment := alignment
+            if: record_alignment < sys\alignof(@)
+                record_alignment := sys\alignof(@)
+            size_t:
+                before := (record_alignment - (pointer_size % record_alignment)) % record_alignment
+                prefix_span := before + pointer_size
+            if: bytes > (cast: (size_t) -1) - prefix_span
+                return: 0
+            @byte: base := Arena\arena_count_alignment\allocate(arena, prefix_span + bytes, record_alignment)
+            if: base = 0
+                return: 0
+            # every byte of a record is defined: zeroes, then its description and value
+            Memory\destination_value_count\fill(base 0 prefix_span + bytes)
+            @byte: value
+            value := base + prefix_span
+            @@: prefix := (cast: (@@) (value - pointer_size))
+            \prefix := description
+            if: held != 0U && source != 0
+                Memory\destination_source_count\move(value source held)
+            return: value
+        ---
+    arena_description_place_source_count:
+        @KernelArena: arena
+        @lmx: description
+        @byte: place
+        @: source
+        size_t: count
+        return: int
+        put:
+            size_t:
+                bytes := Types\item\bytes(description)
+                held := Types\arena_item_to_size_t\held(arena description)
+            return: place_source_count_bytes_held\put(place source count bytes held)
+        ---
+    # Copy the defined bytes of each value and clear its padding after validating the layout.
+    place_source_count_bytes_held:
+        @byte: place
+        @: source
+        size_t: count bytes held
+        return: int
+        put:
+            if: held > bytes
+                return: 1
+            if: held = bytes
+                Memory\destination_source_count\move(place source count * bytes)
+                return: 0
+            size_t: i := 0U
+            while: i < count
+                Memory\destination_source_count\move(place + i * bytes, (cast: (@byte) source) + i * bytes, held)
+                Memory\destination_value_count\fill(place + i * bytes + held, 0, bytes - held)
+                i := i + 1U
+            return: 0
+        ---
+    arena_item:
+        @KernelArena: arena
+        @lmx: item
+        return: int
+        valid:
+            if: arena = 0 || item = 0 || arena\root = 0
+                return: 0
+            @KernelArena: canonical := Types\arena_to_ref_KernelArena\canonical(arena)
+            if: (cast: (uintptr_t) item) % sys\alignof(lmx) != 0U || Arena\arena_address\owns_value(canonical, (cast: (@byte) item)) = 0
+                return: 0
+            if: Arena\arena_address_count\owns(canonical, (cast: (@byte) item), sizeof(lmx)) = 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) item)) != Types\arena_to_ref_lmx\meta(arena)
+                return: 0
+            if: length(item) != sizeof(KernelTypeFields) / sizeof(@) || item\storage = 0
+                return: 0
+            if: (cast: (uintptr_t) item\storage) % sys\alignof(@) != 0U || Arena\arena_address_count\owns(canonical, (cast: (@byte) item\storage), sizeof(KernelTypeFields)) = 0
+                return: 0
+            @KernelTypeFields: fields := (cast: (@KernelTypeFields) item\storage)
+            if: Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\bytes), sizeof(size_t)) = 0 || Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\alignment), sizeof(size_t)) = 0
+                return: 0
+            if: (cast: (uintptr_t) fields\bytes) % sys\alignof(size_t) != 0U || (cast: (uintptr_t) fields\alignment) % sys\alignof(size_t) != 0U
+                return: 0
+            if: \fields\alignment = 0U || (\fields\alignment & (\fields\alignment - 1U)) != 0U
+                return: 0
+            return: 1
+        ---
+    arena_description_source:
+        @KernelArena: arena
+        @lmx: description
+        @: source
+        return: @byte
+        write:
+            @KernelTypeFields: fields := (cast: (@KernelTypeFields) description\storage)
+            return: arena_description_bytes_alignment_source\write(arena, description, \fields\bytes, \fields\alignment, source)
+        ---
+    value:
+        @byte: value
+        return: @lmx
+        type_of:
+            if: value = 0
+                return: 0
+            @@: prefix := (cast: (@@) (value - sizeof(@)))
+            return: (cast: (@lmx) \prefix)
+        ---
+    arena_description_parent_count:
+        @KernelArena: arena
+        @lmx: description parent
+        size_t: count
+        return: @lmx
+        create:
+            if: Types\item\bytes(description) != sizeof(lmx) || Types\item\alignment(description) != sys\alignof(lmx)
+                return: 0
+            @KernelTypeFields: fields := (cast: (@KernelTypeFields) description\storage)
+            size_t: element_size := sizeof(@), element_alignment := sys\alignof(@)
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                @lmx: target := (cast: (@lmx) \fields\target)
+                element_size := Types\item\bytes(target)
+                element_alignment := Types\item\alignment(target)
+                if: Types\arena_item_to_size_t\held(arena target) > element_size
+                    return: 0
+            else:
+                if: fields\family != Types\arena_to_ref_lmx\structure(arena) && fields\family != Types\arena_to_ref_lmx\meta(arena)
+                    return: 0
+                if: fields\family = Types\arena_to_ref_lmx\meta(arena) && count != sizeof(KernelTypeFields) / sizeof(@)
+                    return: 0
+                ---
+            @byte: backing := 0
+            if: count != 0U
+                if: element_size = 0U || count > (cast: (size_t) -1) / element_size
+                    return: 0
+                ---
+            @lmx: result := (cast: (@lmx) arena_description_source\write(arena description 0))
+            if: result = 0
+                return: 0
+            if: count != 0U
+                # the storage of an Array is entered as its own, so that a pointer into it finds the Array
+                @lmx: owner := 0
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    owner := result
+                backing := Arena\arena_count_alignment_owner\allocate(arena, count * element_size, element_alignment, owner)
+                if: backing = 0
+                    return: 0
+                ---
+            sys\changeParent(result parent)
+            result\length := count
+            result\storage := backing
+            return: result
+        ---
+    owner_index_to_ref_ref:
+        @lmx: owner
+        size_t: index
+        return: @@
+        address:
+            @@: fields := (cast: (@@) owner\storage)
+            return: @fields[index]
+        ---
+    owner_index_to_ref:
+        @lmx: owner
+        size_t: index
+        return: @
+        read:
+            @@: fields := (cast: (@@) owner\storage)
+            return: fields[index]
+        ---
+    arena_description:
+        @KernelArena: arena
+        @lmx: description
+        return: @byte
+        # a record without payload (an absence, a name atom) is one per description in an arena
+        intern:
+            if: Types\item\bytes(description) != 0U
+                return: 0
+            @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: row := (cast: (@lmx) \roots\absents)
+            while: row != 0
+                @KernelAbsentFields: values := (cast: (@KernelAbsentFields) row\storage)
+                if: values\description = description
+                    return: values\value
+                row := (cast: (@lmx) \values\next)
+            int: held := arena\run
+            arena\run := 0
+            @byte: result := arena_description_source\write(arena description 0)
+            @lmx: added := arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAbsentFields) / sizeof(@))
+            @byte: interned := 0
+            if: result != 0 && added != 0
+                @KernelAbsentFields: values := (cast: (@KernelAbsentFields) added\storage)
+                @: previous := \roots\absents
+                values\description := description
+                values\value := result
+                values\next := (cast: (@@) arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
+                if: values\next != 0
+                    \roots\absents := added
+                    interned := result
+                ---
+            arena\run := held
+            return: interned
+        ---
+    arena_value_source:
+        @KernelArena: arena
+        @byte: value
+        @: source
+        return: int
+        # a graph write into a record of a scalar or pointer TYPE: the bytes of the TYPE from source
+        assign:
+            if: arena = 0 || value = 0 || source = 0 || Arena\arena_address\held_value(arena value) = 0
+                return: 1
+            @lmx: description := Records\value\type_of(value)
+            @KernelTypeFields: fields := (cast: (@KernelTypeFields) description\storage)
+            if: fields\family != Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\scalar(arena description) = 0
+                return: 1
+            return: Records\arena_description_place_source_count\put(arena description value source 1U)
+    ---
+    value_destination_capacity:
+        @byte: value
+        @: destination
+        size_t: capacity
+        return: int
+        read:
+            if: value = 0
+                return: 1
+            @lmx: description := Records\value\type_of(value)
+            size_t: bytes := Types\item\bytes(description)
+            if: bytes > capacity || (bytes != 0U && destination = 0)
+                return: 1
+            if: bytes != 0U
+                Memory\destination_source_count\move(destination value bytes)
+            return: 0

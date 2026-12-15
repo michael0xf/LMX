@@ -1,0 +1,2 @@
+status :net\curl\CURLcode net\curl\curl_easy_setopt_stderr(easy stream)
+logSelected :int (status = 0)

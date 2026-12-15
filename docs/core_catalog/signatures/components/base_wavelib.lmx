@@ -1,0 +1,250 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_base_wavelib:
+    d_09e3a901e94ad97bad9a:
+        arg_obj :@BridgeAbi\NativeValue
+        arg_extension :@BridgeAbi\Pointer
+    d_0b0235b1d9638d974a33:
+        arg_x :@BridgeAbi\Pointer
+        arg_N :int
+        return: double
+    d_11041b3cc5369010c761:
+        arg_signal :@BridgeAbi\Pointer
+        int: arg_N arg_J
+        @BridgeAbi\Pointer: arg_wname arg_method arg_ext arg_thresh arg_level arg_denoised
+    d_11ed020a19a66b1f10f8:
+        arg_object :@BridgeAbi\NativeValue
+    d_220459529c17cfe87b9d:
+        int: arg_length arg_J
+        arg_wname :@BridgeAbi\Pointer
+        return: @BridgeAbi\NativeValue
+    d_2ef6e2b6701c394f1c69:
+        arg_obj :@BridgeAbi\NativeValue
+        arg_wmethod :@BridgeAbi\Pointer
+    d_8fd3ebb0fe16594c3acb:
+        arg_signal :@BridgeAbi\Pointer
+        int: arg_N arg_J
+        @BridgeAbi\Pointer: arg_wname arg_cmethod arg_ext arg_thresh arg_denoised
+    d_921d8a7709be9af3392c:
+        arg_obj :@BridgeAbi\NativeValue
+        arg_dmethod :@BridgeAbi\Pointer
+    d_9e36e92d1bef94ae9a87:
+        @BridgeAbi\Pointer: arg_coeff arg_length arg_ctype arg_ext
+        int: arg_level arg_J
+        @BridgeAbi\Pointer: arg_lpr arg_hpr
+        int: arg_lf arg_siglength
+        arg_reccoeff :@BridgeAbi\Pointer
+    d_a2886888a3ad82634892:
+        arg_obj :@BridgeAbi\NativeValue
+        @BridgeAbi\Pointer: arg_thresh arg_level
+    d_e364d10cb228281d3e37:
+        arg_obj :@BridgeAbi\NativeValue
+        @BridgeAbi\Pointer: arg_signal arg_denoised
+
+C99Signatures_base_wavelib:
+    Facades:
+        conv_init :: math\transform\wavelib\case\int\NL_to_conv_object
+        cwt :: math\transform\wavelib\case\mixed_cwt_object_const_double_ptr\wt_inp_to_void
+        cwt_free :: math\transform\wavelib\case\cwt_object_arguments\object_to_void
+        cwt_init :: math\transform\wavelib\case\mixed_const_char_ptr_double_int_double_int\wave_param_siglength_dt_J_to_cwt_object
+        cwt_summary :: math\transform\wavelib\case\cwt_object_arguments\wt_to_void
+        dispWT2Coeffs :: math\transform\wavelib\case\mixed_ref_double_int_int\A_row_col_to_void
+        dwpt :: math\transform\wavelib\case\mixed_wpt_object_const_double_ptr\wt_inp_to_void
+        dwt :: math\transform\wavelib\case\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        dwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        fft_init :: math\transform\wavelib\case\int\N_sgn_to_fft_object
+        fft_real_init :: math\transform\wavelib\case\int\N_sgn_to_fft_real_object
+        getCWTScaleLength :: math\transform\wavelib\case\int\N
+        getDWPTCoeffs :: math\transform\wavelib\case\mixed_wpt_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getDWPTNodelength :: math\transform\wavelib\case\mixed_wpt_object_int\wt_X_to_int
+        getDWTmra :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getMODWTmra :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getSWTmra :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getWT2Coeffs :: math\transform\wavelib\case\mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int\wt_wcoeffs_level_type_rows_cols_to_ref_double
+        getWTREECoeffs :: math\transform\wavelib\case\mixed_wtree_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getWTREENodelength :: math\transform\wavelib\case\mixed_wtree_object_int\wt_X_to_int
+        icwt :: math\transform\wavelib\case\mixed_cwt_object_ref_double\wt_cwtop_to_void
+        idwpt :: math\transform\wavelib\case\mixed_wpt_object_ref_double\wt_dwtop_to_void
+        idwt :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_dwtop_to_void
+        idwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        imodwt :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_dwtop_to_void
+        imodwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        iswt :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_swtop_to_void
+        iswt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double_ref_double\wt_wavecoeffs_oup_to_void
+        modwt :: math\transform\wavelib\case\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        modwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        setCWTPadding :: math\transform\wavelib\case\mixed_cwt_object_int\wt_pad_to_void
+        setCWTScaleVector :: math\transform\wavelib\case\mixed_cwt_object_const_double_ptr_int_double_double\wt_scale_J_s0_dj_to_void
+        setCWTScales :: math\transform\wavelib\case\mixed_cwt_object_double_double_const_char_ptr_int\wt_s0_dj_type_power_to_void
+        setDWPTEntropy :: math\transform\wavelib\case\mixed_wpt_object_const_char_ptr_double\wt_entropy_eparam_to_void
+        setDWPTExtension :: math\transform\wavelib\case\mixed_wpt_object_const_char_ptr\wt_extension_to_void
+        setDWT2Extension :: math\transform\wavelib\case\mixed_wt2_object_const_char_ptr\wt_extension_to_void
+        setDWTExtension :: math\transform\wavelib\case\mixed_wt_object_const_char_ptr\wt_extension_to_void
+        setWTConv :: math\transform\wavelib\case\mixed_wt_object_const_char_ptr\wt_cmethod_to_void
+        setWTREEExtension :: math\transform\wavelib\case\mixed_wtree_object_const_char_ptr\wt_extension_to_void
+        swt :: math\transform\wavelib\case\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        swt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        wave_free :: math\transform\wavelib\case\wave_object_arguments\object_to_void
+        wave_init :: math\transform\wavelib\case\const_char_ptr\wname_to_wave_object
+        wave_summary :: math\transform\wavelib\case\wave_object_arguments\obj_to_void
+        wpt_free :: math\transform\wavelib\case\wpt_object_arguments\object_to_void
+        wpt_init :: math\transform\wavelib\case\mixed_wave_object_int_int\wave_siglength_J_to_wpt_object
+        wpt_summary :: math\transform\wavelib\case\wpt_object_arguments\wt_to_void
+        wt2_free :: math\transform\wavelib\case\wt2_object_arguments\wt_to_void
+        wt2_init :: math\transform\wavelib\case\mixed_wave_object_const_char_ptr_int_int_int\wave_method_rows_cols_J_to_wt2_object
+        wt2_summary :: math\transform\wavelib\case\wt2_object_arguments\wt_to_void
+        wt_free :: math\transform\wavelib\case\wt_object_arguments\object_to_void
+        wt_init :: math\transform\wavelib\case\mixed_wave_object_const_char_ptr_int_int\wave_method_siglength_J_to_wt_object
+        wt_summary :: math\transform\wavelib\case\wt_object_arguments\wt_to_void
+        wtree :: math\transform\wavelib\case\mixed_wtree_object_const_double_ptr\wt_inp_to_void
+        wtree_free :: math\transform\wavelib\case\wtree_object_arguments\object_to_void
+        wtree_init :: math\transform\wavelib\case\mixed_wave_object_int_int\wave_siglength_J_to_wtree_object
+        wtree_summary :: math\transform\wavelib\case\wtree_object_arguments\wt_to_void
+    Native:
+        conv_init :: math\transform\wavelib\case\int\NL_to_conv_object
+        cwt :: math\transform\wavelib\case\mixed_cwt_object_const_double_ptr\wt_inp_to_void
+        cwt_free :: math\transform\wavelib\case\cwt_object_arguments\object_to_void
+        cwt_init :: math\transform\wavelib\case\mixed_const_char_ptr_double_int_double_int\wave_param_siglength_dt_J_to_cwt_object
+        cwt_summary :: math\transform\wavelib\case\cwt_object_arguments\wt_to_void
+        denoise :: C99SignatureData_base_wavelib\d_e364d10cb228281d3e37
+        denoise_free :: C99SignatureData_base_wavelib\d_11ed020a19a66b1f10f8
+        denoise_init :: C99SignatureData_base_wavelib\d_220459529c17cfe87b9d
+        dispWT2Coeffs :: math\transform\wavelib\case\mixed_ref_double_int_int\A_row_col_to_void
+        dwpt :: math\transform\wavelib\case\mixed_wpt_object_const_double_ptr\wt_inp_to_void
+        dwt :: math\transform\wavelib\case\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        dwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        fft_init :: math\transform\wavelib\case\int\N_sgn_to_fft_object
+        fft_real_init :: math\transform\wavelib\case\int\N_sgn_to_fft_real_object
+        getCWTScaleLength :: math\transform\wavelib\case\int\N
+        getDWPTCoeffs :: math\transform\wavelib\case\mixed_wpt_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getDWPTNodelength :: math\transform\wavelib\case\mixed_wpt_object_int\wt_X_to_int
+        getDWTRecCoeff :: C99SignatureData_base_wavelib\d_9e36e92d1bef94ae9a87
+        getDWTmra :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getMODWTmra :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getSWTmra :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_wavecoeffs_to_ref_double
+        getWT2Coeffs :: math\transform\wavelib\case\mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int\wt_wcoeffs_level_type_rows_cols_to_ref_double
+        getWTREECoeffs :: math\transform\wavelib\case\mixed_wtree_object_int_int_ref_double_int\wt_X_Y_coeffs_N_to_void
+        getWTREENodelength :: math\transform\wavelib\case\mixed_wtree_object_int\wt_X_to_int
+        icwt :: math\transform\wavelib\case\mixed_cwt_object_ref_double\wt_cwtop_to_void
+        idwpt :: math\transform\wavelib\case\mixed_wpt_object_ref_double\wt_dwtop_to_void
+        idwt :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_dwtop_to_void
+        idwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        imodwt :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_dwtop_to_void
+        imodwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double_ref_double\wt_wavecoeff_oup_to_void
+        iswt :: math\transform\wavelib\case\mixed_wt_object_ref_double\wt_swtop_to_void
+        iswt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double_ref_double\wt_wavecoeffs_oup_to_void
+        mad :: C99SignatureData_base_wavelib\d_0b0235b1d9638d974a33
+        modwt :: math\transform\wavelib\case\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        modwt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        modwtshrink :: C99SignatureData_base_wavelib\d_8fd3ebb0fe16594c3acb
+        setCWTPadding :: math\transform\wavelib\case\mixed_cwt_object_int\wt_pad_to_void
+        setCWTScaleVector :: math\transform\wavelib\case\mixed_cwt_object_const_double_ptr_int_double_double\wt_scale_J_s0_dj_to_void
+        setCWTScales :: math\transform\wavelib\case\mixed_cwt_object_double_double_const_char_ptr_int\wt_s0_dj_type_power_to_void
+        setDWPTEntropy :: math\transform\wavelib\case\mixed_wpt_object_const_char_ptr_double\wt_entropy_eparam_to_void
+        setDWPTExtension :: math\transform\wavelib\case\mixed_wpt_object_const_char_ptr\wt_extension_to_void
+        setDWT2Extension :: math\transform\wavelib\case\mixed_wt2_object_const_char_ptr\wt_extension_to_void
+        setDWTExtension :: math\transform\wavelib\case\mixed_wt_object_const_char_ptr\wt_extension_to_void
+        setDenoiseMethod :: C99SignatureData_base_wavelib\d_921d8a7709be9af3392c
+        setDenoiseParameters :: C99SignatureData_base_wavelib\d_a2886888a3ad82634892
+        setDenoiseWTExtension :: C99SignatureData_base_wavelib\d_09e3a901e94ad97bad9a
+        setDenoiseWTMethod :: C99SignatureData_base_wavelib\d_2ef6e2b6701c394f1c69
+        setWTConv :: math\transform\wavelib\case\mixed_wt_object_const_char_ptr\wt_cmethod_to_void
+        setWTREEExtension :: math\transform\wavelib\case\mixed_wtree_object_const_char_ptr\wt_extension_to_void
+        sureshrink :: C99SignatureData_base_wavelib\d_11041b3cc5369010c761
+        swt :: math\transform\wavelib\case\mixed_wt_object_const_double_ptr\wt_inp_to_void
+        swt2 :: math\transform\wavelib\case\mixed_wt2_object_ref_double\wt_inp_to_ref_double
+        visushrink :: C99SignatureData_base_wavelib\d_11041b3cc5369010c761
+        wave_free :: math\transform\wavelib\case\wave_object_arguments\object_to_void
+        wave_init :: math\transform\wavelib\case\const_char_ptr\wname_to_wave_object
+        wave_summary :: math\transform\wavelib\case\wave_object_arguments\obj_to_void
+        wpt_free :: math\transform\wavelib\case\wpt_object_arguments\object_to_void
+        wpt_init :: math\transform\wavelib\case\mixed_wave_object_int_int\wave_siglength_J_to_wpt_object
+        wpt_summary :: math\transform\wavelib\case\wpt_object_arguments\wt_to_void
+        wt2_free :: math\transform\wavelib\case\wt2_object_arguments\wt_to_void
+        wt2_init :: math\transform\wavelib\case\mixed_wave_object_const_char_ptr_int_int_int\wave_method_rows_cols_J_to_wt2_object
+        wt2_summary :: math\transform\wavelib\case\wt2_object_arguments\wt_to_void
+        wt_free :: math\transform\wavelib\case\wt_object_arguments\object_to_void
+        wt_init :: math\transform\wavelib\case\mixed_wave_object_const_char_ptr_int_int\wave_method_siglength_J_to_wt_object
+        wt_summary :: math\transform\wavelib\case\wt_object_arguments\wt_to_void
+        wtree :: math\transform\wavelib\case\mixed_wtree_object_const_double_ptr\wt_inp_to_void
+        wtree_free :: math\transform\wavelib\case\wtree_object_arguments\object_to_void
+        wtree_init :: math\transform\wavelib\case\mixed_wave_object_int_int\wave_siglength_J_to_wtree_object
+        wtree_summary :: math\transform\wavelib\case\wtree_object_arguments\wt_to_void
+
+C99SignatureIndex_base_wavelib:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "base:wavelib"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_083f8084ae837c48 :@ ("getCWTScaleLength";"function";"C99Signatures_base_wavelib\\Facades\\getCWTScaleLength";"C99Signatures_base_wavelib\\Native\\getCWTScaleLength";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_083f8084ae837c48";"")
+        capi_0c1d0e18a62c03e8 :@ ("getDWTRecCoeff";"function";"";"C99Signatures_base_wavelib\\Native\\getDWTRecCoeff";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_0c1d0e18a62c03e8";"")
+        capi_163639cb77e47a2a :@ ("wpt_free";"function";"C99Signatures_base_wavelib\\Facades\\wpt_free";"C99Signatures_base_wavelib\\Native\\wpt_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_163639cb77e47a2a";"")
+        capi_1728cff4783058d9 :@ ("wtree";"function";"C99Signatures_base_wavelib\\Facades\\wtree";"C99Signatures_base_wavelib\\Native\\wtree";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_1728cff4783058d9";"")
+        capi_211e472aa0d2e50a :@ ("conv_init";"function";"C99Signatures_base_wavelib\\Facades\\conv_init";"C99Signatures_base_wavelib\\Native\\conv_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_211e472aa0d2e50a";"")
+        capi_21eee4040705c64e :@ ("wt2_summary";"function";"C99Signatures_base_wavelib\\Facades\\wt2_summary";"C99Signatures_base_wavelib\\Native\\wt2_summary";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_21eee4040705c64e";"")
+        capi_2b8053aa691877ca :@ ("setCWTScaleVector";"function";"C99Signatures_base_wavelib\\Facades\\setCWTScaleVector";"C99Signatures_base_wavelib\\Native\\setCWTScaleVector";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_2b8053aa691877ca";"")
+        capi_32b928228bb44578 :@ ("wave_init";"function";"C99Signatures_base_wavelib\\Facades\\wave_init";"C99Signatures_base_wavelib\\Native\\wave_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_32b928228bb44578";"")
+        capi_32fcd698d8ec8ca5 :@ ("wt_summary";"function";"C99Signatures_base_wavelib\\Facades\\wt_summary";"C99Signatures_base_wavelib\\Native\\wt_summary";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_32fcd698d8ec8ca5";"")
+        capi_3cdd0875904a0ed8 :@ ("wtree_init";"function";"C99Signatures_base_wavelib\\Facades\\wtree_init";"C99Signatures_base_wavelib\\Native\\wtree_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_3cdd0875904a0ed8";"")
+        capi_43f032a6b968a7fa :@ ("dwpt";"function";"C99Signatures_base_wavelib\\Facades\\dwpt";"C99Signatures_base_wavelib\\Native\\dwpt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_43f032a6b968a7fa";"")
+        capi_4590f3bda001078f :@ ("setDenoiseWTMethod";"function";"";"C99Signatures_base_wavelib\\Native\\setDenoiseWTMethod";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_4590f3bda001078f";"")
+        capi_48c76368f5cc260a :@ ("setDenoiseMethod";"function";"";"C99Signatures_base_wavelib\\Native\\setDenoiseMethod";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_48c76368f5cc260a";"")
+        capi_496716d982e9e6dc :@ ("wt2_free";"function";"C99Signatures_base_wavelib\\Facades\\wt2_free";"C99Signatures_base_wavelib\\Native\\wt2_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_496716d982e9e6dc";"")
+        capi_4a1f3d25be4691a1 :@ ("getDWPTNodelength";"function";"C99Signatures_base_wavelib\\Facades\\getDWPTNodelength";"C99Signatures_base_wavelib\\Native\\getDWPTNodelength";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_4a1f3d25be4691a1";"")
+        capi_4c3dca67b4a11b16 :@ ("setDenoiseWTExtension";"function";"";"C99Signatures_base_wavelib\\Native\\setDenoiseWTExtension";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_4c3dca67b4a11b16";"")
+        capi_4c62ac78d2aa3162 :@ ("setDWPTExtension";"function";"C99Signatures_base_wavelib\\Facades\\setDWPTExtension";"C99Signatures_base_wavelib\\Native\\setDWPTExtension";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_4c62ac78d2aa3162";"")
+        capi_4c69c8588e95ea15 :@ ("wtree_free";"function";"C99Signatures_base_wavelib\\Facades\\wtree_free";"C99Signatures_base_wavelib\\Native\\wtree_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_4c69c8588e95ea15";"")
+        capi_4cbfdb077a9212a6 :@ ("modwt";"function";"C99Signatures_base_wavelib\\Facades\\modwt";"C99Signatures_base_wavelib\\Native\\modwt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_4cbfdb077a9212a6";"")
+        capi_4e368fa64c89e437 :@ ("getMODWTmra";"function";"C99Signatures_base_wavelib\\Facades\\getMODWTmra";"C99Signatures_base_wavelib\\Native\\getMODWTmra";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_4e368fa64c89e437";"")
+        capi_4fc875d5f0ca72b6 :@ ("setCWTScales";"function";"C99Signatures_base_wavelib\\Facades\\setCWTScales";"C99Signatures_base_wavelib\\Native\\setCWTScales";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_4fc875d5f0ca72b6";"")
+        capi_5279029d14eeb6b2 :@ ("idwt";"function";"C99Signatures_base_wavelib\\Facades\\idwt";"C99Signatures_base_wavelib\\Native\\idwt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_5279029d14eeb6b2";"")
+        capi_5376050f6d67c1a1 :@ ("wt_init";"function";"C99Signatures_base_wavelib\\Facades\\wt_init";"C99Signatures_base_wavelib\\Native\\wt_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_5376050f6d67c1a1";"")
+        capi_5f9fa70e79c28176 :@ ("iswt2";"function";"C99Signatures_base_wavelib\\Facades\\iswt2";"C99Signatures_base_wavelib\\Native\\iswt2";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_5f9fa70e79c28176";"")
+        capi_60ebd134b37cc450 :@ ("getWTREECoeffs";"function";"C99Signatures_base_wavelib\\Facades\\getWTREECoeffs";"C99Signatures_base_wavelib\\Native\\getWTREECoeffs";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_60ebd134b37cc450";"")
+        capi_6480121d76a261bc :@ ("setCWTPadding";"function";"C99Signatures_base_wavelib\\Facades\\setCWTPadding";"C99Signatures_base_wavelib\\Native\\setCWTPadding";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_6480121d76a261bc";"")
+        capi_6b5751ec676b5fc7 :@ ("wpt_init";"function";"C99Signatures_base_wavelib\\Facades\\wpt_init";"C99Signatures_base_wavelib\\Native\\wpt_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_6b5751ec676b5fc7";"")
+        capi_70adcb569b4fe9bf :@ ("visushrink";"function";"";"C99Signatures_base_wavelib\\Native\\visushrink";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_70adcb569b4fe9bf";"")
+        capi_7decb97f79f1ddb0 :@ ("getWT2Coeffs";"function";"C99Signatures_base_wavelib\\Facades\\getWT2Coeffs";"C99Signatures_base_wavelib\\Native\\getWT2Coeffs";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_7decb97f79f1ddb0";"")
+        capi_868cb5a788edd286 :@ ("getDWTmra";"function";"C99Signatures_base_wavelib\\Facades\\getDWTmra";"C99Signatures_base_wavelib\\Native\\getDWTmra";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_868cb5a788edd286";"")
+        capi_8769c93ac9a85ba3 :@ ("wave_summary";"function";"C99Signatures_base_wavelib\\Facades\\wave_summary";"C99Signatures_base_wavelib\\Native\\wave_summary";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_8769c93ac9a85ba3";"")
+        capi_895eada2929b4390 :@ ("dwt";"function";"C99Signatures_base_wavelib\\Facades\\dwt";"C99Signatures_base_wavelib\\Native\\dwt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_895eada2929b4390";"")
+        capi_91055192f2ec3460 :@ ("dwt2";"function";"C99Signatures_base_wavelib\\Facades\\dwt2";"C99Signatures_base_wavelib\\Native\\dwt2";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_91055192f2ec3460";"")
+        capi_91b5dfa30ee38f07 :@ ("setDenoiseParameters";"function";"";"C99Signatures_base_wavelib\\Native\\setDenoiseParameters";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_91b5dfa30ee38f07";"")
+        capi_93500a763908665b :@ ("modwt2";"function";"C99Signatures_base_wavelib\\Facades\\modwt2";"C99Signatures_base_wavelib\\Native\\modwt2";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_93500a763908665b";"")
+        capi_953e0b2b1aed8f89 :@ ("mad";"function";"";"C99Signatures_base_wavelib\\Native\\mad";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_953e0b2b1aed8f89";"")
+        capi_9642732f986c3705 :@ ("denoise_free";"function";"";"C99Signatures_base_wavelib\\Native\\denoise_free";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_9642732f986c3705";"")
+        capi_9c91e9acabef4a4c :@ ("swt2";"function";"C99Signatures_base_wavelib\\Facades\\swt2";"C99Signatures_base_wavelib\\Native\\swt2";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_9c91e9acabef4a4c";"")
+        capi_9db07e5a0b125fec :@ ("idwpt";"function";"C99Signatures_base_wavelib\\Facades\\idwpt";"C99Signatures_base_wavelib\\Native\\idwpt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_9db07e5a0b125fec";"")
+        capi_a03d2a1a7379fb65 :@ ("wave_free";"function";"C99Signatures_base_wavelib\\Facades\\wave_free";"C99Signatures_base_wavelib\\Native\\wave_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_a03d2a1a7379fb65";"")
+        capi_a065b04b72bbe16a :@ ("setDWPTEntropy";"function";"C99Signatures_base_wavelib\\Facades\\setDWPTEntropy";"C99Signatures_base_wavelib\\Native\\setDWPTEntropy";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_a065b04b72bbe16a";"")
+        capi_a89e9ec527fed634 :@ ("cwt_summary";"function";"C99Signatures_base_wavelib\\Facades\\cwt_summary";"C99Signatures_base_wavelib\\Native\\cwt_summary";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_a89e9ec527fed634";"")
+        capi_a8e56604ba74221f :@ ("imodwt";"function";"C99Signatures_base_wavelib\\Facades\\imodwt";"C99Signatures_base_wavelib\\Native\\imodwt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_a8e56604ba74221f";"")
+        capi_a96fe56d3993c3d2 :@ ("setDWT2Extension";"function";"C99Signatures_base_wavelib\\Facades\\setDWT2Extension";"C99Signatures_base_wavelib\\Native\\setDWT2Extension";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_a96fe56d3993c3d2";"")
+        capi_acd1d5ad4a3e735e :@ ("wpt_summary";"function";"C99Signatures_base_wavelib\\Facades\\wpt_summary";"C99Signatures_base_wavelib\\Native\\wpt_summary";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_acd1d5ad4a3e735e";"")
+        capi_b0e045fa22c4dbad :@ ("modwtshrink";"function";"";"C99Signatures_base_wavelib\\Native\\modwtshrink";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_b0e045fa22c4dbad";"")
+        capi_b2b384b494bafc16 :@ ("wt_free";"function";"C99Signatures_base_wavelib\\Facades\\wt_free";"C99Signatures_base_wavelib\\Native\\wt_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_b2b384b494bafc16";"")
+        capi_b2f5e120252935c9 :@ ("getSWTmra";"function";"C99Signatures_base_wavelib\\Facades\\getSWTmra";"C99Signatures_base_wavelib\\Native\\getSWTmra";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_b2f5e120252935c9";"")
+        capi_b628ba5f93808aad :@ ("sureshrink";"function";"";"C99Signatures_base_wavelib\\Native\\sureshrink";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_b628ba5f93808aad";"")
+        capi_b772e5a05fcfeb27 :@ ("swt";"function";"C99Signatures_base_wavelib\\Facades\\swt";"C99Signatures_base_wavelib\\Native\\swt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_b772e5a05fcfeb27";"")
+        capi_b82e62778c552dbe :@ ("setDWTExtension";"function";"C99Signatures_base_wavelib\\Facades\\setDWTExtension";"C99Signatures_base_wavelib\\Native\\setDWTExtension";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_b82e62778c552dbe";"")
+        capi_bc0457d07f3f13ac :@ ("cwt_free";"function";"C99Signatures_base_wavelib\\Facades\\cwt_free";"C99Signatures_base_wavelib\\Native\\cwt_free";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_bc0457d07f3f13ac";"")
+        capi_beeaeb65e382cfa3 :@ ("getWTREENodelength";"function";"C99Signatures_base_wavelib\\Facades\\getWTREENodelength";"C99Signatures_base_wavelib\\Native\\getWTREENodelength";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_beeaeb65e382cfa3";"")
+        capi_d1a6083cb1671f35 :@ ("wtree_summary";"function";"C99Signatures_base_wavelib\\Facades\\wtree_summary";"C99Signatures_base_wavelib\\Native\\wtree_summary";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_d1a6083cb1671f35";"")
+        capi_d5e7efd9b40849da :@ ("iswt";"function";"C99Signatures_base_wavelib\\Facades\\iswt";"C99Signatures_base_wavelib\\Native\\iswt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_d5e7efd9b40849da";"")
+        capi_d610d69a996555e0 :@ ("denoise";"function";"";"C99Signatures_base_wavelib\\Native\\denoise";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_d610d69a996555e0";"")
+        capi_d675fb6f8a0a8996 :@ ("cwt";"function";"C99Signatures_base_wavelib\\Facades\\cwt";"C99Signatures_base_wavelib\\Native\\cwt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_d675fb6f8a0a8996";"")
+        capi_d6cd8b2ded2a6820 :@ ("icwt";"function";"C99Signatures_base_wavelib\\Facades\\icwt";"C99Signatures_base_wavelib\\Native\\icwt";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_d6cd8b2ded2a6820";"")
+        capi_d7beeea8e21e2cf4 :@ ("setWTREEExtension";"function";"C99Signatures_base_wavelib\\Facades\\setWTREEExtension";"C99Signatures_base_wavelib\\Native\\setWTREEExtension";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_d7beeea8e21e2cf4";"")
+        capi_db1209f59b05c66c :@ ("denoise_init";"function";"";"C99Signatures_base_wavelib\\Native\\denoise_init";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"declared_unimplemented";"C99AdapterPlans_base_wavelib\\Entries\\capi_db1209f59b05c66c";"")
+        capi_de5b76bbc2a5a5df :@ ("cwt_init";"function";"C99Signatures_base_wavelib\\Facades\\cwt_init";"C99Signatures_base_wavelib\\Native\\cwt_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_de5b76bbc2a5a5df";"")
+        capi_e417438a54aed4ef :@ ("setWTConv";"function";"C99Signatures_base_wavelib\\Facades\\setWTConv";"C99Signatures_base_wavelib\\Native\\setWTConv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_e417438a54aed4ef";"")
+        capi_e417b9633363c89d :@ ("wt2_init";"function";"C99Signatures_base_wavelib\\Facades\\wt2_init";"C99Signatures_base_wavelib\\Native\\wt2_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_e417b9633363c89d";"")
+        capi_e570752fc1ab069e :@ ("getDWPTCoeffs";"function";"C99Signatures_base_wavelib\\Facades\\getDWPTCoeffs";"C99Signatures_base_wavelib\\Native\\getDWPTCoeffs";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_e570752fc1ab069e";"")
+        capi_eb8b5adcab67359f :@ ("imodwt2";"function";"C99Signatures_base_wavelib\\Facades\\imodwt2";"C99Signatures_base_wavelib\\Native\\imodwt2";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_eb8b5adcab67359f";"")
+        capi_f17cead4809255ae :@ ("fft_init";"function";"C99Signatures_base_wavelib\\Facades\\fft_init";"C99Signatures_base_wavelib\\Native\\fft_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_f17cead4809255ae";"")
+        capi_f4b9fc531a026ab8 :@ ("idwt2";"function";"C99Signatures_base_wavelib\\Facades\\idwt2";"C99Signatures_base_wavelib\\Native\\idwt2";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_f4b9fc531a026ab8";"")
+        capi_f6555ebbfb3adab5 :@ ("dispWT2Coeffs";"function";"C99Signatures_base_wavelib\\Facades\\dispWT2Coeffs";"C99Signatures_base_wavelib\\Native\\dispWT2Coeffs";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_f6555ebbfb3adab5";"")
+        capi_f9816f5992956126 :@ ("fft_real_init";"function";"C99Signatures_base_wavelib\\Facades\\fft_real_init";"C99Signatures_base_wavelib\\Native\\fft_real_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_base_wavelib\\Entries\\capi_f9816f5992956126";"")

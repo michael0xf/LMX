@@ -1,0 +1,11 @@
+math:
+    sdl:
+        case:
+            double:
+                x:
+                    x :double
+                    return: double
+                    sqrt:
+                        return: c.SDL_sqrt(x)
+                    atan:
+                        return: c.SDL_atan(x)

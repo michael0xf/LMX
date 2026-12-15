@@ -1,0 +1,13 @@
+# Bitwise operands of two types are refused (only a shift's count may have its own type).
+@: run_case (
+    return: int
+    run:
+        unsigned: a 12U
+        int: b 10
+        if: (a & b) != 8U
+            return: 1
+        return: 7
+    end: run
+)
+send: exit(exit_code: run_case\run(); stdout: ""; stderr: "")
+return

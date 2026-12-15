@@ -1,0 +1,2 @@
+observed :document\css\libcss\css_error document\css\libcss\css_select_ctx_create(givenResult)
+matched :int (observed = expectedStatus)

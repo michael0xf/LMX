@@ -1,0 +1,2 @@
+measured :size_t document\hdf5\hdf5\H5Tget_size(type_id)
+atLeast16 :int (measured >= 16)

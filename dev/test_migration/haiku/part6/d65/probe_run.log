@@ -1,0 +1,10 @@
+done selector_colon.lm3 run answered 3 0
+done self_record_dispatch.lm3 run answered 3 0
+done slot_atom_copy.lm3 run answered 3 0
+done slot_atom_replace.lm3 run answered 3 0
+done struct_index.lm3 run answered 3 0
+done struct_index_admit.lm3 run answered 3 1
+done struct_index_range.lm3 run answered 7 0
+done struct_launch_args.lm3 run answered 5 0
+done struct_launch_given.lm3 run answered 3 0
+ALL

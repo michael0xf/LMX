@@ -1,0 +1,4 @@
+c.puts("""x'''y""")
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return
+

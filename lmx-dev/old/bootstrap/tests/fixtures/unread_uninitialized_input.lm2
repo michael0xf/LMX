@@ -1,0 +1,11 @@
+probe:
+    group:
+        int: x
+        return: int
+        unused:
+            return: 11
+    ---
+    Seen:
+        int: value 0
+    run:
+        Seen\value := group\unused()

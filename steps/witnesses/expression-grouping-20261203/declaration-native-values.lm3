@@ -1,0 +1,21 @@
+(
+    Observed:
+        int: seen 0
+        int: after 0
+        int: calls 0
+)
+
+fn: producer () int
+    @: shared node[0]
+    shared\Observed\calls := shared\Observed\calls + 1
+    return: 4
+end: producer
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := (1 + int: computed producer()) * 10 + (1 + (int: literal 5))
+    shared\Observed\after := computed * 10 + literal
+    shared\Observed\calls := shared\Observed\calls + (0 && (int: skipped producer()))
+end: main
+
+main()

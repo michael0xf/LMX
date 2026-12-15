@@ -1,0 +1,8 @@
+{
+  "schema": "lmx-superseded-audit-v1",
+  "incoming_sha256": "878104b30da2d29ec8f185810896bc27c9731c31054159dcec2d8d565cd8d2c9",
+  "superseded_by": "tests/syntax_cleanup_2026-12-01/changes.json",
+  "reason": "The old report reproduced removed executable/type syntax. Current structural counterparts and explicit removed-rule mapping replace it.",
+  "parser_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN"
+}

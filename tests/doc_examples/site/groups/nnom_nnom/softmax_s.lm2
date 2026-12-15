@@ -1,0 +1,2 @@
+address :@ml\nnom\nnom_layer_t ml\nnom\softmax_s(config)
+hasAddress :int (address != 0)

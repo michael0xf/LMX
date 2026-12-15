@@ -1,0 +1,21 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_graph_eval_fncall
+run
+delete
+break lmx_graph_operand_read
+continue
+info args
+x/s $rcx
+x/s $rdx
+continue
+info args
+x/s $rdx
+continue
+info args
+x/s $rdx
+continue
+info args
+x/s $rdx
+quit

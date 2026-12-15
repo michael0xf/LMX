@@ -1,0 +1,75 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_geospatial_minmea:
+    Facades:
+        minmea_check :: geo\minmea\case\mixed_const_char_ptr_native_bool\sentence_strict_to_native_bool
+        minmea_checksum :: geo\minmea\case\const_char_ptr\sentence_to_uint8_t
+        minmea_getdatetime :: geo\minmea\case\mixed_ref_tm_ref_const_struct_minmea_date_ref_const_struct_minmea_time\tm_date_time__to_int
+        minmea_gettime :: geo\minmea\case\mixed_ref_timespec_ref_const_struct_minmea_date_ref_const_struct_minmea_time\ts_date_time__to_int
+        minmea_isfield :: geo\minmea\case\char\c_to_native_bool
+        minmea_parse_gbs :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gbs_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gga :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gga_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gll :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gll_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gsa :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gsa_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gst :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gst_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gsv :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gsv_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_rmc :: geo\minmea\case\mixed_ref_struct_minmea_sentence_rmc_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_vtg :: geo\minmea\case\mixed_ref_struct_minmea_sentence_vtg_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_zda :: geo\minmea\case\mixed_ref_struct_minmea_sentence_zda_const_char_ptr\frame_sentence_to_native_bool
+        minmea_rescale :: geo\minmea\case\mixed_ref_const_struct_minmea_float_int_least32_t\f_new_scale_to_int_least32_t
+        minmea_sentence :: geo\minmea\case\enum_minmea_sentence_id_arguments\id_to_const_char_ptr
+        minmea_sentence_id :: geo\minmea\case\mixed_const_char_ptr_native_bool\sentence_strict_to_enum_minmea_sentence_id
+        minmea_talker_id :: geo\minmea\case\mixed_char_array_3_parameter_const_char_ptr\talker_sentence_to_native_bool
+        minmea_tocoord :: geo\minmea\case\ref_const_struct_minmea_float\f_to_float
+        minmea_tofloat :: geo\minmea\case\ref_const_struct_minmea_float\f_to_float
+    Native:
+        minmea_check :: geo\minmea\case\mixed_const_char_ptr_native_bool\sentence_strict_to_native_bool
+        minmea_checksum :: geo\minmea\case\const_char_ptr\sentence_to_uint8_t
+        minmea_getdatetime :: geo\minmea\case\mixed_ref_tm_ref_const_struct_minmea_date_ref_const_struct_minmea_time\tm_date_time__to_int
+        minmea_gettime :: geo\minmea\case\mixed_ref_timespec_ref_const_struct_minmea_date_ref_const_struct_minmea_time\ts_date_time__to_int
+        minmea_isfield :: geo\minmea\case\char\c_to_native_bool
+        minmea_parse_gbs :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gbs_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gga :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gga_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gll :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gll_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gsa :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gsa_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gst :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gst_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_gsv :: geo\minmea\case\mixed_ref_struct_minmea_sentence_gsv_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_rmc :: geo\minmea\case\mixed_ref_struct_minmea_sentence_rmc_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_vtg :: geo\minmea\case\mixed_ref_struct_minmea_sentence_vtg_const_char_ptr\frame_sentence_to_native_bool
+        minmea_parse_zda :: geo\minmea\case\mixed_ref_struct_minmea_sentence_zda_const_char_ptr\frame_sentence_to_native_bool
+        minmea_rescale :: geo\minmea\case\mixed_ref_const_struct_minmea_float_int_least32_t\f_new_scale_to_int_least32_t
+        minmea_sentence :: geo\minmea\case\enum_minmea_sentence_id_arguments\id_to_const_char_ptr
+        minmea_sentence_id :: geo\minmea\case\mixed_const_char_ptr_native_bool\sentence_strict_to_enum_minmea_sentence_id
+        minmea_talker_id :: geo\minmea\case\mixed_char_array_3_parameter_const_char_ptr\talker_sentence_to_native_bool
+        minmea_tocoord :: geo\minmea\case\ref_const_struct_minmea_float\f_to_float
+        minmea_tofloat :: geo\minmea\case\ref_const_struct_minmea_float\f_to_float
+
+C99SignatureIndex_geospatial_minmea:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "geospatial:minmea"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_18931d033ad88495 :@ ("minmea_parse_zda";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_zda";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_zda";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_18931d033ad88495";"")
+        capi_22cb006ea8444816 :@ ("minmea_scan";"function";"";"";"";"";"VARIADIC_NATIVE_USE_FINITE_LMX_ADAPTER";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_22cb006ea8444816";"")
+        capi_22ea8328bbc6c294 :@ ("minmea_parse_rmc";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_rmc";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_rmc";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_22ea8328bbc6c294";"")
+        capi_268fe564b358c56c :@ ("minmea_sentence";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_sentence";"C99Signatures_geospatial_minmea\\Native\\minmea_sentence";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_268fe564b358c56c";"")
+        capi_2c74ad8341cd0418 :@ ("minmea_rescale";"static_inline";"C99Signatures_geospatial_minmea\\Facades\\minmea_rescale";"C99Signatures_geospatial_minmea\\Native\\minmea_rescale";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_2c74ad8341cd0418";"")
+        capi_567659d9bef60a12 :@ ("minmea_talker_id";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_talker_id";"C99Signatures_geospatial_minmea\\Native\\minmea_talker_id";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_567659d9bef60a12";"")
+        capi_57b96ee0349422e6 :@ ("minmea_parse_gsv";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_gsv";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_gsv";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_57b96ee0349422e6";"")
+        capi_5c12e8e371fabc52 :@ ("minmea_tofloat";"static_inline";"C99Signatures_geospatial_minmea\\Facades\\minmea_tofloat";"C99Signatures_geospatial_minmea\\Native\\minmea_tofloat";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_5c12e8e371fabc52";"")
+        capi_72612dea011e4473 :@ ("minmea_checksum";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_checksum";"C99Signatures_geospatial_minmea\\Native\\minmea_checksum";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_72612dea011e4473";"")
+        capi_7adef0d696e6d37a :@ ("minmea_parse_gst";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_gst";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_gst";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_7adef0d696e6d37a";"")
+        capi_7bfd3430e1f19f99 :@ ("minmea_parse_gsa";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_gsa";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_gsa";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_7bfd3430e1f19f99";"")
+        capi_802f6638a71ed755 :@ ("minmea_parse_vtg";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_vtg";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_vtg";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_802f6638a71ed755";"")
+        capi_a204273c8c74d68f :@ ("minmea_isfield";"static_inline";"C99Signatures_geospatial_minmea\\Facades\\minmea_isfield";"C99Signatures_geospatial_minmea\\Native\\minmea_isfield";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_a204273c8c74d68f";"")
+        capi_a933f08abb88d77f :@ ("minmea_sentence_id";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_sentence_id";"C99Signatures_geospatial_minmea\\Native\\minmea_sentence_id";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_a933f08abb88d77f";"")
+        capi_b16e16f90adabc8f :@ ("minmea_parse_gbs";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_gbs";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_gbs";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_b16e16f90adabc8f";"")
+        capi_c0a964df13f1aeac :@ ("minmea_parse_gll";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_gll";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_gll";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_c0a964df13f1aeac";"")
+        capi_c1d1e5a55f0feeb5 :@ ("minmea_getdatetime";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_getdatetime";"C99Signatures_geospatial_minmea\\Native\\minmea_getdatetime";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_c1d1e5a55f0feeb5";"")
+        capi_c3d5f3b2f957ecaa :@ ("minmea_parse_gga";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_parse_gga";"C99Signatures_geospatial_minmea\\Native\\minmea_parse_gga";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_c3d5f3b2f957ecaa";"")
+        capi_d2bd8ac8ffe0feae :@ ("minmea_gettime";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_gettime";"C99Signatures_geospatial_minmea\\Native\\minmea_gettime";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_d2bd8ac8ffe0feae";"")
+        capi_d7ad54cddeb8a504 :@ ("minmea_tocoord";"static_inline";"C99Signatures_geospatial_minmea\\Facades\\minmea_tocoord";"C99Signatures_geospatial_minmea\\Native\\minmea_tocoord";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_d7ad54cddeb8a504";"")
+        capi_ffe28c23608dfadc :@ ("minmea_check";"function";"C99Signatures_geospatial_minmea\\Facades\\minmea_check";"C99Signatures_geospatial_minmea\\Native\\minmea_check";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_geospatial_minmea\\Entries\\capi_ffe28c23608dfadc";"")

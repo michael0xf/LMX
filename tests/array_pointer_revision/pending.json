@@ -1,0 +1,294 @@
+{
+  "schema": "lmx-array-pointer-revision-pending-v1",
+  "revision": "2026-12-14",
+  "authority": [
+    "docs/spec/REVISION_2026-12-02_ARRAYS.md",
+    "docs/spec/ARRAY_STORAGE.en.md#array-assignment",
+    "docs/spec/LMX_semantics.en.md#pointer-assignment",
+    "docs/spec/LMX_semantics.en.md#lmx-link"
+  ],
+  "production_parser": "NOT_RUN",
+  "production_build": "NOT_RUN",
+  "production_interpreter": "NOT_RUN",
+  "production_native": "NOT_RUN",
+  "source_count": 11,
+  "observation_count": 12,
+  "negative_rule": "Only the intended ordinary refusal counts. Unrelated syntax errors, missing implementations, crashes and timeouts are not passes.",
+  "internal_zero_path": "Visible zero behavior does not by itself prove the implementation uses the shared satisfies/conversion-table path; that requirement also needs implementation review.",
+  "cases": [
+    {
+      "id": "array-pointer-20261202-001-0ed26a62d883",
+      "source": "tests/array_pointer_revision/src/001_storage_copy.lmx",
+      "source_sha256": "9abe8a317f305ee9e77f11487b5cd0bf1ce62278581d345b8d360f986aeaa198",
+      "bytes": 910,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "ArrayStorageCopy\\run()",
+      "property": "Storage copy preserves destination descriptor, storage, TYPE, length and reserve; no source aliasing.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "return",
+          "expected": 7,
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "0ed26a62d88375d6149941a30ab9f88cdbaded6bee6734c945ef8c6bec33ae39",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261202-002-36a9912fff08",
+      "source": "tests/array_pointer_revision/src/002_pointer_store_and_rebind.lmx",
+      "source_sha256": "ae9bcf6159ab44c154a1f1a250be41356641a628cf8566171d53723cf140e3e6",
+      "bytes": 663,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "PointerArrayStoreAndRebind\\run()",
+      "property": "Array RHS writes through the existing target; an explicit address RHS rebinds the pointer.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "return",
+          "expected": 7,
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "36a9912fff08d1b898a334b25655d97fa79e33aa6fe7a4ec63abd3147caaf535",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261202-003-2a37933e1ea7",
+      "source": "tests/array_pointer_revision/src/003_declared_array_exists.lmx",
+      "source_sha256": "014953e48cff505976657454243ed4dc73550a2c617d2c6cb509742adf12c601",
+      "bytes": 622,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "DeclaredArrayExists\\run()",
+      "property": "Fixed, variable-size and empty arrays are created by ordinary default filling; explicit actuals suppress defaults. Unfillable local declarations are a separate refusal, not automatic allocation.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "return",
+          "expected": 7,
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "2a37933e1ea75b8d41cef0e663f6953c0030bf337e25b19b0e34e2e789ffde4e",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261202-004-d9583bc7ba01",
+      "source": "tests/array_pointer_revision/src/004_pointer_zero_and_value.lmx",
+      "source_sha256": "1631f4da928f3b903886dd700d66a1e42e53ebe8698cf8d034ce190587bfc9b0",
+      "bytes": 562,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "PointerZeroAndValue\\run()",
+      "property": "Zero address admission and subsequent pointer value passing; explicit dereference writes the int.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "return",
+          "expected": 7,
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "d9583bc7ba0106aa799371fcf594363727e85736e2de63bf8042d96d863b0056",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261202-005-32d3426c2e50",
+      "source": "tests/array_pointer_revision/src/005_numeric_address_admission.lmx",
+      "source_sha256": "d9a16f75c01b2ccfdcd98f853058f9d0da30142c040dc45b0070b0fcbc2a6dea",
+      "bytes": 196,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "NumericAddressAdmission\\run()",
+      "property": "Numeric address 16384 goes through address admission, without fallback to writing 16384 into the prior int target.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "id": "registered_int_address",
+          "kind": "return",
+          "expected": 42,
+          "status": "PENDING_ADDRESS_ENVIRONMENT",
+          "precondition": "A real current runtime supplies a live registered int value 42 at address 16384 with valid TYPE/lifetime metadata. No plain foreign cell or fabricated type prefix substitutes for it.",
+          "property": "Address admitted as @int; prior NumericAddressData.initial remains 17."
+        },
+        {
+          "id": "address_not_admitted",
+          "kind": "ordinary_refusal",
+          "expected": "Address 16384 does not satisfy @int. Refuse before dereference and before modifying NumericAddressData.initial.",
+          "status": "PENDING_ADDRESS_ENVIRONMENT",
+          "precondition": "The runtime establishes that address 16384 is not admissible for @int; no crash/timeout is accepted as a refusal."
+        }
+      ],
+      "previous_source_sha256": "32d3426c2e50ebe24e924626a3cc816851f17a1f3a4718bfdc7211dca85f347e",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261202-006-edfe6c95a820",
+      "source": "tests/array_pointer_revision/src/006_link_target_address.lmx",
+      "source_sha256": "0dcd1a7e33aec167cb29384b1e3ba497a78a43af2e01050f0920de142d659181",
+      "bytes": 376,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "LinkTargetAddress\\run()",
+      "property": "@selected addresses the lmx variable record, not its target; @selected@ yields the original pointer value. Direct target transition still updates its field.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "return",
+          "expected": 7,
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "edfe6c95a8201b00d6b3ec5dcb287d1c4c88b7f65f1ffbde8e61bbb9bfd178a5",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261202-007-33769aba6293",
+      "source": "tests/array_pointer_revision/src/007_fixed_capacity_refused.lmx",
+      "source_sha256": "c7d562ddaa57765319317dbdc46534c8292a2c8b4eb0aeca958d6817eb5594f1",
+      "bytes": 116,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "FixedCapacityRefused\\run()",
+      "property": "Fixed Arrays have no capacity query contract.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "ordinary_refusal",
+          "expected": "sys.capacity is inapplicable to the fixed [3]int instance.",
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "33769aba6293ae0c6e9a8c749659ca6217bdeb41b0ba0b7a5ed390d84afb0bdd",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261202-008-d27774bbdc6e",
+      "source": "tests/array_pointer_revision/src/008_shape_change_refused.lmx",
+      "source_sha256": "e158d9e140aeb4c4ce7232a8a67b97918cd2204751143e1f027bd1c4e7f827ba",
+      "bytes": 163,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "ArrayShapeChangeRefused\\run()",
+      "property": "Array assignment cannot resize the destination.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "ordinary_refusal",
+          "expected": "The source shape [3] does not match the existing destination shape [2]; refuse before a destination write.",
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "d27774bbdc6e6d07a9a73d80e4a3b214ba41bac984661667651ca51644851079",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "array-pointer-20261211-009-282f5e8b5360",
+      "source": "tests/array_pointer_revision/src/009_copy_and_merge_targets.lmx",
+      "source_sha256": "4e2c65b0b28576f31de31545576e780a8e87cf40ea1cda1b91274bc0b4d38a8f",
+      "bytes": 430,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "CopyAndMergeTargets\\run()",
+      "property": "copy preserves mutable slot targets, while two merge results have independent cloned fields.",
+      "source_execution_rule": "Load this isolated graph using ordinary R0/setup, then issue the named ordinary call. The method name is not a host entrypoint.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "return",
+          "expected": 7,
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "282f5e8b5360b50f63828f0e74b06e5f750bb4fa263a0b95619c5e07be11398e",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "repair-20261214-010_missing_array_source",
+      "source": "tests/array_pointer_revision/src/010_missing_array_source.lmx",
+      "source_sha256": "0c83a8f8279706f1dcea5cea00c8dedd5dc19c5a08a748ef1ea0ee911e5cfec0",
+      "bytes": 97,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "MissingArraySource\\run()",
+      "property": "Missing array values obey ordinary mandatory source/default filling.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "ordinary_refusal",
+          "phase": "declaration filling before length",
+          "expected": "The local [3]int has neither an actual, available binding nor a default. It cannot become a filled array implicitly.",
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "0c83a8f8279706f1dcea5cea00c8dedd5dc19c5a08a748ef1ea0ee911e5cfec0",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "repair-20261214-011_actual_suppresses_default",
+      "source": "tests/array_pointer_revision/src/011_actual_suppresses_default.lmx",
+      "source_sha256": "74b9a86040d00525793f3b6973a2bacb6eb9240854a49725e88f04d8c69c36ec",
+      "bytes": 410,
+      "source_role": "DATA_FRAGMENT",
+      "ordinary_call": "ArrayActualSuppressesDefault\\run()",
+      "property": "An actual [3 4] fills the array formal without executing DefaultSource.build.",
+      "parser": "NOT_RUN",
+      "build": "NOT_RUN",
+      "interpreter": "NOT_RUN",
+      "native": "NOT_RUN",
+      "observations": [
+        {
+          "kind": "return",
+          "expected": 7,
+          "status": "NOT_RUN"
+        }
+      ],
+      "previous_source_sha256": "74b9a86040d00525793f3b6973a2bacb6eb9240854a49725e88f04d8c69c36ec",
+      "source_revision": "2026-12-14",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "source_profile": "repair-2026-12-14"
+}

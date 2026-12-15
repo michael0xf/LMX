@@ -1,0 +1,44 @@
+Observed:
+    int: seen 0
+Case:
+    assign:
+        int: i 9
+        int: visits 0
+        for: (i := 0; i < 3; i := i + 1)
+            visits := visits + 1
+            if: visits > 4
+                break()
+            ---
+        Observed\seen := i * 10 + visits
+    declared:
+        int: visits 0
+        for: (int: i 0; i < 3; i := i + 1)
+            visits := visits + 1
+            if: visits > 4
+                break()
+            Observed\seen := Observed\seen * 10 + i + 1
+        end: for
+    flow:
+        int: i 0
+        int: visits 0
+        for: (i := 0; i < 4; i := i + 1)
+            visits := visits + 1
+            if: visits > 7
+                break()
+            if: visits = 1
+                redo()
+            if: i = 1
+                continue()
+            if: i = 3
+                break()
+            Observed\seen := Observed\seen * 10 + i + 1
+        Observed\seen := Observed\seen * 10 + visits
+    group:
+        int: i 0
+        int: visits 0
+        for: (i := 0; i < 2; i := i + 1)
+            visits := visits + 1
+            if: visits > 3
+                break()
+            ((Observed\seen := 99))
+        Observed\seen := Observed\seen * 10 + visits

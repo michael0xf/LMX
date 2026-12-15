@@ -1,0 +1,55 @@
+C99Native_extras_tiny_regex_c:
+    component :[]char "extras:tiny_regex_c"
+    Types:
+        lmx_extras_tiny_regex_c_readonly_char_778fcfd601:
+            source :[]char "const char *"
+            role :[]char "parameter"
+    Entries:
+        capi_857e86208a906625:
+            symbol :[]char "re_compile"
+            header :[]char "re.h"
+            signature :[]char "re_t re_compile ( const char * pattern )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "re_t"
+            line :size_t 50
+            Aliases:
+                item0 :[]char "lmx_extras_tiny_regex_c_readonly_char_778fcfd601"
+            Conditions:
+                item0 :[]char "ifndef _TINY_REGEX_C"
+            Targets:
+                item0 :[]char "LMX::tiny_regex_c"
+        capi_25f09bf8f4ed9160:
+            symbol :[]char "re_match"
+            header :[]char "re.h"
+            signature :[]char "int re_match ( const char * pattern , const char * text , int * matchlength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 58
+            Aliases:
+                item0 :[]char "lmx_extras_tiny_regex_c_readonly_char_778fcfd601"
+            Conditions:
+                item0 :[]char "ifndef _TINY_REGEX_C"
+            Targets:
+                item0 :[]char "LMX::tiny_regex_c"
+        capi_c96d28a23380a292:
+            symbol :[]char "re_matchp"
+            header :[]char "re.h"
+            signature :[]char "int re_matchp ( re_t pattern , const char * text , int * matchlength )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 54
+            Aliases:
+                item0 :[]char "lmx_extras_tiny_regex_c_readonly_char_778fcfd601"
+            Conditions:
+                item0 :[]char "ifndef _TINY_REGEX_C"
+            Targets:
+                item0 :[]char "LMX::tiny_regex_c"

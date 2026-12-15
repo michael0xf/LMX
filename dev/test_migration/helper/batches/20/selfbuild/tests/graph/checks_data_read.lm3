@@ -1,0 +1,16 @@
+# Slice C1 (plan #one-graph-plan, P1): проверка живёт в src/l2src/lmx_checks.lm2 (пин: seen 5).
+# Перевод (правило 48): ссылка q и приёмник k в DATA main_case.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    int: x 5
+    @: q int @x
+    int: k 0
+    main:
+        int: kk 0
+        k := \q
+        Observed\seen := k
+    end: main
+)
+main_case\main()

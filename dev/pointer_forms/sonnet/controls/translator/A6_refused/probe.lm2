@@ -1,0 +1,4 @@
+fn: probe (@[]int: m) int
+    @[3]int: p 0
+    p := m
+    return: 42

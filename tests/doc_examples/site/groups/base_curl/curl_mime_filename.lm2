@@ -1,0 +1,6 @@
+ReadCurlMimeFilename:
+    part :@net\curl\curl_mimepart
+    const: filename :@char
+    return: net\curl\CURLcode
+    run:
+        return: net\curl\curl_mime_filename(part filename)

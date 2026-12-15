@@ -1,0 +1,19 @@
+probe:
+    consumer:
+        []int: values
+        return: int
+        first:
+            return: values[0]
+        change:
+            values[0] := 42
+            return: values[0]
+    ---
+    Seen:
+        int: received 0
+        int: changed 0
+        int: original 0
+    run:
+        []int: original [17 23]
+        Seen\received := consumer\first(original)
+        Seen\changed := consumer\change(original)
+        Seen\original := original[0]

@@ -1,0 +1,8 @@
+# b_dot_depth_form: `values .(1).: row` -- the norm's depth form of the slice assignment (TENSOR 9.2 depth paragraph).
+Case:
+    [2][3]int: matrix [0 0 0; 0 0 0]
+    [3]int: row [10 20 30]
+    int: seen 0
+    run:
+        matrix .(1).: row
+        data\seen := matrix[0][0]

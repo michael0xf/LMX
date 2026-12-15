@@ -1,0 +1,9 @@
+StereoGain:
+    const: stereo :@audio\miniaudio\ma_gainer_config
+    return: int
+    run:
+        bytes :size_t 0
+        status :audio\miniaudio\ma_result audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 16

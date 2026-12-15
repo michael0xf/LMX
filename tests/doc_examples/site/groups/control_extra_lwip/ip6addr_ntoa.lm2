@@ -1,0 +1,2 @@
+address :@char net\lwip\ip6addr_ntoa(addr)
+hasAddress :int (address != 0)

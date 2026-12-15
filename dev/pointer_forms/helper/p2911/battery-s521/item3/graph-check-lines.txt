@@ -1,0 +1,30 @@
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_absent.lm3 PASS
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_autofilled.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_autofilled/forced)
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_computed.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_computed/forced)
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_connected.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_connected/forced)
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_inline.lm3 PASS
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_uninit.lm3 PASS
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_code.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_code/forced)
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_data.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_data/forced)
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_supplied.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_supplied/forced)
+GRAPH-CHECK forced /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/select_required_default.lm3 FAIL (/home/mtk/bats521/item3/rows/select_required_default/forced)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_absent.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_absent/interp.log)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_autofilled.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_autofilled/interp.log)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_computed.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_computed/interp.log)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_connected.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_connected/interp.log)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_inline.lm3 PASS
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_uninit.lm3 PASS
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_code.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_code/interp.log)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_data.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_data/interp.log)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_supplied.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_supplied/interp.log)
+GRAPH-CHECK interp /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/select_required_default.lm3 FAIL (/home/mtk/bats521/item3/rows/select_required_default/interp.log)
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_absent.lm3 PASS
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_autofilled.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_autofilled/native)
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_computed.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_computed/native)
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_connected.lm3 FAIL (/home/mtk/bats521/item3/rows/bind_place_required_connected/native)
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_inline.lm3 PASS
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/bind_place_required_uninit.lm3 PASS
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_code.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_code/native)
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_data.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_data/native)
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/marks_required_supplied.lm3 FAIL (/home/mtk/bats521/item3/rows/marks_required_supplied/native)
+GRAPH-CHECK native /opt/apps/LMX/build2/opus-lw/stage-linux-s5-21/tests/graph/select_required_default.lm3 FAIL (/home/mtk/bats521/item3/rows/select_required_default/native)

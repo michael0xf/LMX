@@ -1,0 +1,2 @@
+fn: ctl_universal (@@void: p) @(2)
+    return: p

@@ -1,0 +1,35 @@
+Observed:
+    int: seen 0
+    int: caller 0
+    int: calls 0
+
+fn: probe (int: x; int: v 100) int
+    return: x * 1000 + v
+end: probe
+
+fn: value () int
+    Observed\calls := Observed\calls + 1
+    return: 4
+end: value
+
+Trial:
+    adjacent:
+        int: v 88
+        Observed\seen := probe(1 + v := 2 + 3)
+        Observed\caller := v
+    enclosed:
+        int: v 88
+        Observed\seen := probe(1 + (v := 2) + 3)
+        Observed\caller := v
+    compose:
+        int: v 88
+        Observed\seen := probe(10 * v := 2 + 3)
+        Observed\caller := v
+    demanded:
+        int: v 88
+        Observed\seen := probe(1 + (v := value() + 3))
+        Observed\caller := v
+    skipped_actual:
+        int: v 88
+        Observed\seen := probe(1 || (v := value()))
+        Observed\caller := v

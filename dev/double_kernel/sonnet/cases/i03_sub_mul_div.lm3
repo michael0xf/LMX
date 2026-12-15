@@ -1,0 +1,5 @@
+@: Observed (int: a 0; int: b 0; int: c 0)
+int: x 7
+Observed\a := x - 0
+Observed\b := x * 2
+Observed\c := x / 3

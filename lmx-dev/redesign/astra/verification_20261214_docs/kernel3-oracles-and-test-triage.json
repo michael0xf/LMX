@@ -1,0 +1,630 @@
+{
+  "revision": "06268bfb404ea31d945a29b22df7b5c3dd69d302",
+  "scope": "Read-only code/test review; only kernel-3 README and Astra04 extended in this follow-up; prior documentation edits preserved.",
+  "reportsRead": [
+    {
+      "path": "lmx-dev/review/haiku/2026-12-14-removed-forms-census.md",
+      "sha256": "5a3bee63bea05d51c081ee38c16546d796b212e21ad02817ab93ca6f8b2df1c6"
+    },
+    {
+      "path": "lmx-dev/review/fable/2026-12-14-removed-forms.md",
+      "sha256": "71d1e155365ed9dd0230cdb9c489ebf2221e52656453da5659be13bfee0f8535"
+    }
+  ],
+  "censusMeaning": {
+    "countedRevision": "ec98eadfb",
+    "referenceF5ClassA": 10048,
+    "classification": "By case block; not line-by-line semantic verification",
+    "allReferenceFiles": 12,
+    "allReferenceLines": 41443,
+    "historicalOracles": 14,
+    "censusIsNotRuntimeEvidence": true
+  },
+  "historicalOracles": [
+    {
+      "path": "lmx-dev/kernel-3/tests/binding-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+      "source": "lmx-dev/old/kernel-2/tests/binding-reference.txt",
+      "lines": 1493,
+      "bytes": 29406,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/binding.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/s3a-machine-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "7b365dee70a4eaf64236f3957daed7c47dc5d51a1f34e353c56264e10e06228b",
+      "source": "lmx-dev/old/kernel-2/tests/s3a-machine-reference.txt",
+      "lines": 313,
+      "bytes": 4217,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/s3a_machine.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/static-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "4b6a6eda2585042cd6f624fa0541f511cd1fdd3a6b2fcb35eb0ee03e7cf7208e",
+      "source": "lmx-dev/old/kernel-2/tests/static-reference.txt",
+      "lines": 7347,
+      "bytes": 113383,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/static.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/printer-sources.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "c9506cfc92d1f356be62e677d3ac26dc414d960c04c56a3165210e53c91adcec",
+      "source": "lmx-dev/old/kernel-2/tests/printer-sources.txt",
+      "lines": 111,
+      "bytes": 2193,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/printer.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/parser-set-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "61e103cfeb76105a9758c19e49e74c7cccc5b84a140fc3119de03ea8512eff32",
+      "source": "lmx-dev/old/kernel-2/tests/parser-set-reference.txt",
+      "lines": 8824,
+      "bytes": 282951,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/parser_set.lm2",
+        "lmx-dev/kernel-3/tests/printer.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/parser-stream-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "97662d026ff487c2f874f9de4ecdb8ac9b67af79d15280201a6df73d21ed29d1",
+      "source": "lmx-dev/old/kernel-2/tests/parser-stream-reference.txt",
+      "lines": 1336,
+      "bytes": 23938,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/parser_stream.lm2",
+        "lmx-dev/kernel-3/tests/printer.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/forms-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "06d48e1fb60ac1d33a3dcfd63bc9a6ca1ec9c50adff03c651eaa560fc990ed16",
+      "source": "lmx-dev/old/kernel-2/tests/forms-reference.txt",
+      "lines": 369,
+      "bytes": 6560,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/forms.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
+      "source": "lmx-dev/old/kernel-2/tests/lower-run-reference.txt",
+      "lines": 439,
+      "bytes": 8432,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/lower_run.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/expression-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+      "source": "lmx-dev/old/kernel-2/tests/expression-reference.txt",
+      "lines": 7853,
+      "bytes": 118050,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/expression.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/lexer-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "6fb4d860edd660ce6c0589b1d149999a33b865ae1ebc7ecfa3bd45da8b7a8a90",
+      "source": "lmx-dev/old/kernel-2/tests/lexer-reference.txt",
+      "lines": 1162,
+      "bytes": 82754,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/lexer.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/header-p0-expected.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "6d0ce1757ca299268fd0b255d48cc4883e4e3e693600760f7e073a2a83824ae1",
+      "source": "lmx-dev/old/kernel-2/tests/header-p0-expected.txt",
+      "lines": 222,
+      "bytes": 5550,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/l1_emit_header.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/typing-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "05e22c1ce6f0befa1e5f565832dd4f9582b1129d7363fe6f9f64dee544d5b3a4",
+      "source": "lmx-dev/old/kernel-2/tests/typing-reference.txt",
+      "lines": 9482,
+      "bytes": 145051,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/typing.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/lower-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "409ef2df69a22d7a1b398a3411f65d6cb9195367d5c76a34bfbc0aba82a11b80",
+      "source": "lmx-dev/old/kernel-2/tests/lower-reference.txt",
+      "lines": 2694,
+      "bytes": 52229,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/lower.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/parser-output-reference.txt",
+      "status": "HISTORICAL_ORACLE_NOT_APPLICABLE",
+      "sha256": "2cd263b8397845130ed4c44f0bf8b44930d9562f66d3532e16352cd8c3a4b34a",
+      "source": "lmx-dev/old/kernel-2/tests/parser-output-reference.txt",
+      "lines": 131,
+      "bytes": 3272,
+      "sameAsArchive": true,
+      "shaMatchesManifest": true,
+      "consumers": [
+        "lmx-dev/kernel-3/tests/parser_output.lm2"
+      ],
+      "requiredWork": "Migrate relevant source and output model, execute the named consumer on the repaired implementation, regenerate framing/byte counts and expected output. printer-sources.txt is an inherited input corpus rather than stdout."
+    }
+  ],
+  "normalizedTypeExpectations": [
+    {
+      "path": "lmx-dev/kernel-3/tests/s3a-machine-reference.txt",
+      "matches": 12,
+      "hits": [
+        {
+          "line": 13,
+          "case": "m01",
+          "text": "name [2]@(n0)int"
+        },
+        {
+          "line": 27,
+          "case": "m02",
+          "text": "name [n0]int"
+        },
+        {
+          "line": 41,
+          "case": "m03",
+          "text": "name [n0]@int"
+        },
+        {
+          "line": 55,
+          "case": "m04",
+          "text": "name [n0]@(n1)int"
+        },
+        {
+          "line": 69,
+          "case": "m05",
+          "text": "name [n0]@[n1]int"
+        },
+        {
+          "line": 83,
+          "case": "m06",
+          "text": "name @(n0)[](n1)int"
+        },
+        {
+          "line": 97,
+          "case": "m07",
+          "text": "name [5][n0]int"
+        },
+        {
+          "line": 111,
+          "case": "m08",
+          "text": "name [](n0)int"
+        },
+        {
+          "line": 125,
+          "case": "m09",
+          "text": "name [](n0)int"
+        },
+        {
+          "line": 285,
+          "case": "g1",
+          "text": "marker [n0]int: product 1 unknown 1"
+        },
+        {
+          "line": 298,
+          "case": "t1",
+          "text": "name [](n0)int"
+        },
+        {
+          "line": 312,
+          "case": "t2",
+          "text": "name [n0]@(n1)int"
+        }
+      ],
+      "consumers": [
+        "s3a_machine.lm2"
+      ]
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/typing-reference.txt",
+      "matches": 11,
+      "hits": [
+        {
+          "line": 8607,
+          "case": "extent_of_an_int",
+          "text": "  [a + 1]int:<[n0]int>"
+        },
+        {
+          "line": 8654,
+          "case": "extent_of_a_mixed_word",
+          "text": "  [a * 1.5]int:<[n0]int>"
+        },
+        {
+          "line": 8701,
+          "case": "extent_of_a_double_is_the_run's",
+          "text": "  [r]int:<[n0]int>"
+        },
+        {
+          "line": 8748,
+          "case": "extent_of_a_size",
+          "text": "  [n]int:<[n0]int>"
+        },
+        {
+          "line": 9143,
+          "case": "counted_rank_marker",
+          "text": "  [](n)int:<[](n0)int>"
+        },
+        {
+          "line": 9189,
+          "case": "counted_depth_marker",
+          "text": "  @(n)int:<@(n0)int>"
+        },
+        {
+          "line": 9234,
+          "case": "counted_rank_depth_marker",
+          "text": "  [](n)@(m)int:<[](n0)@(n1)int>"
+        },
+        {
+          "line": 9280,
+          "case": "counted_square_depth_marker",
+          "text": "  [n]@(a)int:<[n0]@(n1)int>"
+        },
+        {
+          "line": 9327,
+          "case": "counted_depth_rank_marker",
+          "text": "  @(a)[](b)int:<@(n0)[](n1)int>"
+        },
+        {
+          "line": 9373,
+          "case": "counted_sizes_marker",
+          "text": "  [](arr)int:<[](n0)int>"
+        },
+        {
+          "line": 9419,
+          "case": "counted_mixed_rank_depth_marker",
+          "text": "  [](2)@(n)int:<[](2)@(n0)int>"
+        }
+      ],
+      "consumers": [
+        "typing.lm2"
+      ]
+    },
+    {
+      "path": "lmx-dev/kernel-3/tests/static-reference.txt",
+      "matches": 2,
+      "hits": [
+        {
+          "line": 5945,
+          "case": "s8_name_keeps_the_tree",
+          "text": "  sk1<[n0]int>"
+        },
+        {
+          "line": 6118,
+          "case": "s8_call_keeps_the_tree",
+          "text": "  sk7<[n0]int>"
+        }
+      ],
+      "consumers": [
+        "static.lm2"
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "category": "positive bootstrap inputs using old declarations",
+      "files": [
+        "lmx-dev/bootstrap/tests/test_batch.py",
+        "lmx-dev/bootstrap/tests/test_flow_leaf.py",
+        "lmx-dev/bootstrap/tests/test_flow_memo.py",
+        "lmx-dev/bootstrap/tests/test_const.py"
+      ],
+      "evidence": [
+        {
+          "path": "lmx-dev/bootstrap/tests/test_batch.py",
+          "locations": [
+            21,
+            45,
+            65,
+            106
+          ],
+          "context": "COUNTER and CHAIN feed test_every_entry_gives_the_c_and_the_manifest_of_the_single_entry_run; SHARED mixes successful and refused entries"
+        },
+        {
+          "path": "lmx-dev/bootstrap/tests/test_flow_leaf.py",
+          "locations": [
+            24,
+            27,
+            59
+          ],
+          "context": "TWO_LOOPS feeds accepted native-leaf eligibility assertions"
+        },
+        {
+          "path": "lmx-dev/bootstrap/tests/test_flow_memo.py",
+          "locations": [
+            29,
+            58,
+            168,
+            179
+          ],
+          "context": "REPEATED has an explicit accepted verdict; UNINITIALIZED has an explicit refused/uninitialized verdict"
+        },
+        {
+          "path": "lmx-dev/bootstrap/tests/test_const.py",
+          "locations": [
+            31,
+            41,
+            94,
+            190,
+            193,
+            220
+          ],
+          "context": "USES feeds native(translated(USES)); REFUSALS and SIGNATURES have separate accepted and refused uses"
+        }
+      ],
+      "action": "Port positive inputs and expected graph/field paths together with implementation. Classify each assertion; do not replace an entire file as all-positive or all-negative. No execution or edit in this subtask."
+    },
+    {
+      "category": "positive stale adjacency expectation",
+      "files": [
+        "lmx-dev/bootstrap/tests/test_m1_qualified_heads.py"
+      ],
+      "evidence": [
+        {
+          "locations": [
+            161,
+            162,
+            173
+          ],
+          "context": "test_whitespace_around_backslash_preserves_the_path passes @A \\ Host to analyze/validate/compile and expects a split @A, backslash, Host graph"
+        }
+      ],
+      "action": "Update the test with the approved no-space path contract and correct graph expectation; simple deletion of spaces leaves old shape assertions. The adjacent test_unproven_spaced_head_remains_refused is a different negative case."
+    },
+    {
+      "category": "negative fixtures and producer limitations",
+      "files": [
+        "lmx-dev/bootstrap/tests/test_bootstrap.py",
+        "lmx-dev/bootstrap/tests/test_requirements.py",
+        "lmx-dev/bootstrap/tests/test_flow_memo.py",
+        "lmx-dev/bootstrap/tests/test_const.py",
+        "lmx-dev/kernel-3/tests/expression-reference.txt"
+      ],
+      "evidence": [
+        {
+          "path": "lmx-dev/bootstrap/tests/test_bootstrap.py",
+          "locations": [
+            106,
+            943,
+            962
+          ],
+          "context": "UNSUPPORTED_SOURCES becomes test_reject_unsupported_* through assert_rejected; copy/merge/test etc are bootstrap limitations, not proof that the language forbids them"
+        },
+        {
+          "path": "lmx-dev/bootstrap/tests/test_requirements.py",
+          "locations": [
+            199,
+            211
+          ],
+          "context": "test_nonplain_record_requirement_is_explicitly_refused expects plain field model rejection"
+        },
+        {
+          "path": "lmx-dev/kernel-3/tests/expression-reference.txt",
+          "locations": [
+            2569,
+            2676,
+            2691,
+            2706
+          ],
+          "context": "refuse_priority_* records retain old operatorPriority-based refusal expectations"
+        }
+      ],
+      "action": "Retain the purpose of negative cases and verify the intended reason after migration. operatorPriority is now ordinary DATA and must not itself act as a registration/refusal rule. No blanket conversion to positive syntax and no claim that old refused output remains correct."
+    },
+    {
+      "category": "private parser fixture notation, not LMX path spelling",
+      "files": [
+        "lmx-dev/kernel-3/tests/parser_output.lm2",
+        "lmx-dev/kernel-3/tests/parser-output-reference.txt"
+      ],
+      "evidence": [
+        {
+          "path": "lmx-dev/kernel-3/tests/parser_output.lm2",
+          "locations": [
+            96,
+            104,
+            316,
+            405,
+            419,
+            467,
+            660
+          ],
+          "context": "text_body.fill tokenizes its own H{ }, < >, ( ), [ ] notation by spaces and calls Parser body/word/frame APIs; text_to_ref_lmx.structure closes it and invokes Builder. The strings are not passed to the ordinary source parser."
+        }
+      ],
+      "action": "Do not remove the delimiter spaces mechanically as F11 repairs. Migrate the inherited graph assertions and replay parser-output consumer with code; old Frame/Head/Body representation is still a port obligation."
+    },
+    {
+      "category": "binding_find_compat shared DATA is a lifetime guard, not a shared-frame norm",
+      "files": [
+        "lmx-dev/kernel-3/tests/binding_find_compat.lm2",
+        "lmx-dev/kernel-3/kernel/binding.lm2"
+      ],
+      "evidence": [
+        {
+          "path": "lmx-dev/kernel-3/tests/binding_find_compat.lm2",
+          "locations": [
+            63,
+            70,
+            78,
+            79,
+            82,
+            84
+          ],
+          "context": "The test passes @status, checks the checked API failed field is reset to 0, then checks a null status destination neither allocates nor changes caller status"
+        },
+        {
+          "path": "lmx-dev/kernel-3/kernel/binding.lm2",
+          "locations": [
+            2601,
+            2621,
+            2624,
+            2625,
+            2628
+          ],
+          "context": "The compatibility wrapper supplies a local status pointer explicitly; checked find copies failed to failure_out, resets failed to 0, and rejects null before scanning"
+        }
+      ],
+      "action": "Classify the textual match as an implementation/lifetime description, not evidence of a language rule sharing formals. Optional neutral comment wording is proposed separately; no source change is required to correct the norm."
+    },
+    {
+      "category": "stale comments adjacent to already migrated occurrence source",
+      "files": [
+        "lmx-dev/kernel-3/cases/struct_occurrence.lm2",
+        "lmx-dev/kernel-3/tests/expression.lm2"
+      ],
+      "evidence": [
+        {
+          "path": "lmx-dev/kernel-3/cases/struct_occurrence.lm2",
+          "locations": [
+            3,
+            6,
+            19,
+            35,
+            45
+          ],
+          "context": "The header still shows square occurrence syntax and kernel-2 driver; actual statements already use D\\(number)field"
+        },
+        {
+          "path": "lmx-dev/kernel-3/tests/expression.lm2",
+          "locations": [
+            418,
+            419
+          ],
+          "context": "Comment prescribes [n0]int while Types.template_name now returns the raw expression structure; printing path and reference cases need joint migration"
+        }
+      ],
+      "action": "Comment-only proposals provided for root decision. The occurrence code and all reference bytes remain untouched."
+    },
+    {
+      "category": "historical normalized type expectations",
+      "files": [
+        "lmx-dev/kernel-3/tests/s3a-machine-reference.txt",
+        "lmx-dev/kernel-3/tests/typing-reference.txt",
+        "lmx-dev/kernel-3/tests/static-reference.txt"
+      ],
+      "evidence": "25 n0 lines across s3a-machine (12), typing (11), static (2); all file bytes match the archive",
+      "action": "Update descriptors, their consumers, printing assertions and test source framing together; recapture expected output by actual execution. Do not replace n0 strings with invented expected output."
+    }
+  ],
+  "additionalBootstrapInventory": {
+    "file": "bootstrap-string-candidates.json",
+    "method": "Read-only Python AST string constants, decoded lines; candidate counts differ from raw-source census and are not defect totals",
+    "candidateLines": 457,
+    "files": 44,
+    "manualClassificationComplete": false,
+    "note": "457 decoded string-line candidates are not 457 proved defects and are not directly comparable with the original raw-source census."
+  },
+  "commentProposals": "removed-forms-comment-proposals.json",
+  "validation": {
+    "protectedArchitectureBlob": "321efb66a36d14b2312e1c263e60d2fcdcf07a66",
+    "protectedArchitectureSections": [
+      {
+        "anchor": "name-identity",
+        "unchanged": true,
+        "bytes": 2713,
+        "sha256": "4856758857cf25476fddd9733e22644f21da4afae3de106a4a2c1ace4c5b992f"
+      },
+      {
+        "anchor": "frame-type-lifetime",
+        "unchanged": true,
+        "bytes": 1555,
+        "sha256": "c2978c760826471b7946cf330750c482e55ec3f8eb280536009c69c218360a98"
+      }
+    ],
+    "sourceOrOracleFilesChanged": [],
+    "fullTestsRun": false,
+    "bootstrapOrKernelProgramsRun": false,
+    "mcpSmoke": {
+      "rule": "astra.declarations",
+      "serviceStatusCalled": true,
+      "textAndHashVerified": true,
+      "exitCode": 0
+    },
+    "diffCheckExitCode": 0
+  },
+  "documentationFiles": [
+    {
+      "path": "lmx-dev/kernel-3/README.md",
+      "sha256": "9f0e95f0eed3d0bcf53d20aa8f4ada3a785006c96dde748bf5bee1f8851de4c2"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/04-MIGRATION-STATUS.ru.md",
+      "sha256": "cc7e88d44605c1df44efe395fc867324682e3f0648921af4405ea3438536c655"
+    }
+  ]
+}

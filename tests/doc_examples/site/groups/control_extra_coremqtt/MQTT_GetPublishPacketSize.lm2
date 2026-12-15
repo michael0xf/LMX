@@ -1,0 +1,2 @@
+observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
+matched :int (observed = expectedStatus)

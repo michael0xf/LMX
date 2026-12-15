@@ -1,0 +1,2 @@
+const: address :@char net\ssh\libssh2\version(req_version_num)
+hasAddress :int (address != 0)

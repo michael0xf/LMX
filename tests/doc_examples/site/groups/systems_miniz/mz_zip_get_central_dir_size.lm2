@@ -1,0 +1,2 @@
+measured :size_t archive\miniz\mz_zip_get_central_dir_size(pZip)
+atLeast16 :int (measured >= 16)

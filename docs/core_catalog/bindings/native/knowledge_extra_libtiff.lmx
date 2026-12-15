@@ -1,0 +1,2881 @@
+C99Native_knowledge_extra_libtiff:
+    component :[]char "knowledge_extra:libtiff"
+    Types:
+        lmx_knowledge_extra_libtiff_char_1024_2c57204fe6:
+            source :[]char "char [ 1024 ]"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libtiff_readonly_TIFFCodec_0454d85800:
+            source :[]char "const TIFFCodec *"
+            role :[]char "result"
+        lmx_knowledge_extra_libtiff_readonly_TIFFDisplay_dba51d2b66:
+            source :[]char "const TIFFDisplay *"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c:
+            source :[]char "const TIFFFieldArray *"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libtiff_readonly_TIFFFieldInfo_1f27288140:
+            source :[]char "const TIFFFieldInfo [ ]"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8:
+            source :[]char "const TIFFField *"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libtiff_readonly_TIFFField_883552b5bf:
+            source :[]char "const TIFFField *"
+            role :[]char "result"
+        lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_knowledge_extra_libtiff_readonly_char_ea96a6383d:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_knowledge_extra_libtiff_readonly_unsigned_char_db78211571:
+            source :[]char "const unsigned char *"
+            role :[]char "result"
+        lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23:
+            source :[]char "const wchar_t *"
+            role :[]char "parameter"
+    Entries:
+        capi_eeec952f04222238:
+            symbol :[]char "LogL10fromY"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int LogL10fromY ( double , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 630
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+                item2 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_a5bc24f63861b7ce:
+            symbol :[]char "LogL10toY"
+            header :[]char "tiffio.h"
+            signature :[]char "extern double LogL10toY ( int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 617
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_6a8196a96eae671d:
+            symbol :[]char "LogL16fromY"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int LogL16fromY ( double , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 629
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+                item2 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_4fca2cdd7ed0edba:
+            symbol :[]char "LogL16toY"
+            header :[]char "tiffio.h"
+            signature :[]char "extern double LogL16toY ( int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 616
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_5db8d9a7cc3299ac:
+            symbol :[]char "LogLuv24fromXYZ"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t LogLuv24fromXYZ ( float * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 632
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+                item2 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_106d81dd4e0dadd6:
+            symbol :[]char "LogLuv24toXYZ"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void LogLuv24toXYZ ( uint32_t , float * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 620
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f4445094569745d7:
+            symbol :[]char "LogLuv32fromXYZ"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t LogLuv32fromXYZ ( float * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 633
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+                item2 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_5694797d6f607801:
+            symbol :[]char "LogLuv32toXYZ"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void LogLuv32toXYZ ( uint32_t , float * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 621
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_dca1c65fad6c17d4:
+            symbol :[]char "TIFFAccessTagMethods"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFTagMethods *"
+            line :size_t 380
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_2a83eef3b8fde6e7:
+            symbol :[]char "TIFFCIELabToRGBInit"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 637
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFDisplay_dba51d2b66"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_600338a7ca3e5721:
+            symbol :[]char "TIFFCIELabToXYZ"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t , float * , float * , float * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 639
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_d7d9a70488e0fc69:
+            symbol :[]char "TIFFCheckTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 559
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_5ee4b887845d9bf6:
+            symbol :[]char "TIFFCheckpointDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFCheckpointDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 458
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_dbb674a8e648e521:
+            symbol :[]char "TIFFCleanup"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFCleanup ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 384
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_af73a2540ee87539:
+            symbol :[]char "TIFFClientOpen"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 547
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_3ef190a6aebffb71:
+            symbol :[]char "TIFFClientOpenExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc , TIFFOpenOptions * opts )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 551
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b4cedcf31d41fe72:
+            symbol :[]char "TIFFClientdata"
+            header :[]char "tiffio.h"
+            signature :[]char "extern thandle_t TIFFClientdata ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "thandle_t"
+            line :size_t 417
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_29dfd2be8f6a5fce:
+            symbol :[]char "TIFFClose"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFClose ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 385
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_843d1824801f5d1f:
+            symbol :[]char "TIFFComputeStrip"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 566
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e7ff8f0f575ff3c8:
+            symbol :[]char "TIFFComputeTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 557
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_6bf1c0aec1268038:
+            symbol :[]char "TIFFCreateCustomDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 446
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_23b071c619d9eab0:
+            symbol :[]char "TIFFCreateDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFCreateDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 445
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_5a11271476b2fbd4:
+            symbol :[]char "TIFFCreateEXIFDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFCreateEXIFDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 447
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_38b3ee78405a08cc:
+            symbol :[]char "TIFFCreateGPSDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFCreateGPSDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 448
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_20a04f8ee4e0230f:
+            symbol :[]char "TIFFCurrentDirOffset"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFCurrentDirOffset ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 437
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_868688993e9bc2fe:
+            symbol :[]char "TIFFCurrentDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tdir_t TIFFCurrentDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tdir_t"
+            line :size_t 435
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_7887e78c9af88c88:
+            symbol :[]char "TIFFCurrentRow"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFCurrentRow ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 434
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_30d158839436359e:
+            symbol :[]char "TIFFCurrentStrip"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFCurrentStrip ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 438
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_271b4d4a42e5ff5b:
+            symbol :[]char "TIFFCurrentTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFCurrentTile ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 439
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b8fc4b2cb6320a09:
+            symbol :[]char "TIFFDataWidth"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFDataWidth ( TIFFDataType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 588
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_7f9680242e78a362:
+            symbol :[]char "TIFFDefaultStripSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 413
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b1cf2f88c39b7d4e:
+            symbol :[]char "TIFFDefaultTileSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 414
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_3f451298305ee3fb:
+            symbol :[]char "TIFFDeferStrileArrayWriting"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFDeferStrileArrayWriting ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 460
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e592f8646a758913:
+            symbol :[]char "TIFFError"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 2 , 3 ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 498
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_44446e60d02774c0:
+            symbol :[]char "TIFFErrorExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 500
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_41497ac628389a63:
+            symbol :[]char "TIFFErrorExtR"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 513
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_b679ebb18f145e9c:
+            symbol :[]char "TIFFFdOpen"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFFdOpen ( int , const char * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 544
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_409086e7d13acead:
+            symbol :[]char "TIFFFdOpenExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOptions * opts )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 545
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_5b670b232d17c9f4:
+            symbol :[]char "TIFFFieldDataType"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFDataType TIFFFieldDataType ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFDataType"
+            line :size_t 357
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_23a61b4e5c0db6ca:
+            symbol :[]char "TIFFFieldIsAnonymous"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFieldIsAnonymous ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 367
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_913e1579e5066dd2:
+            symbol :[]char "TIFFFieldName"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const char * TIFFFieldName ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 356
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+                item1 :[]char "lmx_knowledge_extra_libtiff_readonly_char_ea96a6383d"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8489bb758c25b9d5:
+            symbol :[]char "TIFFFieldPassCount"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFieldPassCount ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 358
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0c2100868675643c:
+            symbol :[]char "TIFFFieldReadCount"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFieldReadCount ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 359
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_5230f1cf4da420d7:
+            symbol :[]char "TIFFFieldSetGetCountSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFieldSetGetCountSize ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 364
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e14f409ed493cebb:
+            symbol :[]char "TIFFFieldSetGetSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFieldSetGetSize ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 362
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_a32cf226c4f86d2c:
+            symbol :[]char "TIFFFieldTag"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFFieldTag ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 355
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_2fc87dccb6479729:
+            symbol :[]char "TIFFFieldWithName"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const TIFFField *"
+            line :size_t 353
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+                item1 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_883552b5bf"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_1945b6f1842bfd18:
+            symbol :[]char "TIFFFieldWithTag"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const TIFFField *"
+            line :size_t 352
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_883552b5bf"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_08a1474bca012659:
+            symbol :[]char "TIFFFieldWriteCount"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFieldWriteCount ( const TIFFField * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 360
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_90a5af98a126e695:
+            symbol :[]char "TIFFFileName"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const char * TIFFFileName ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 496
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_ea96a6383d"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8529c80af56ed092:
+            symbol :[]char "TIFFFileno"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFileno ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 415
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_76e0c4e696c94d70:
+            symbol :[]char "TIFFFindCODEC"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const TIFFCodec * TIFFFindCODEC ( uint16_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const TIFFCodec *"
+            line :size_t 316
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFCodec_0454d85800"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_bf185ab1a2612a30:
+            symbol :[]char "TIFFFindField"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const TIFFField *"
+            line :size_t 351
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFField_883552b5bf"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f6195af5dbe83e48:
+            symbol :[]char "TIFFFlush"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFlush ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 386
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_559f8fa69fd607f2:
+            symbol :[]char "TIFFFlushData"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFFlushData ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 387
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b15fa1d0e83e876a:
+            symbol :[]char "TIFFForceStrileArrayWriting"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFForceStrileArrayWriting ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 461
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8689ece2a64e6379:
+            symbol :[]char "TIFFFreeDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFFreeDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 444
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_4cf7b52b520f4da9:
+            symbol :[]char "TIFFGetBitRevTable"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const unsigned char * TIFFGetBitRevTable ( int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const unsigned char *"
+            line :size_t 603
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_unsigned_char_db78211571"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_2086fcb9db45882b:
+            symbol :[]char "TIFFGetClientInfo"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void * TIFFGetClientInfo ( TIFF * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 381
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_187370964aacabcd:
+            symbol :[]char "TIFFGetCloseProc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFCloseProc"
+            line :size_t 430
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_581ba05e313b9013:
+            symbol :[]char "TIFFGetConfiguredCODECs"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFCodec * TIFFGetConfiguredCODECs ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFCodec *"
+            line :size_t 320
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_2b008a5394fb44b1:
+            symbol :[]char "TIFFGetField"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 388
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_b4fcd502ccb905ce:
+            symbol :[]char "TIFFGetFieldDefaulted"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 390
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_137116ccc523adf8:
+            symbol :[]char "TIFFGetMapFileProc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFMapFileProc"
+            line :size_t 432
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_d3fb917aa6d28da6:
+            symbol :[]char "TIFFGetMaxCompressionRatio"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 587
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_2ddc4c296b2d696d:
+            symbol :[]char "TIFFGetMode"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFGetMode ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 419
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_cdc2701fa9b2720b:
+            symbol :[]char "TIFFGetReadProc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFReadWriteProc"
+            line :size_t 427
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c19e78d8cd579d7f:
+            symbol :[]char "TIFFGetSeekProc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFSeekProc"
+            line :size_t 429
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_792bd1bd025a65c6:
+            symbol :[]char "TIFFGetSizeProc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFSizeProc"
+            line :size_t 431
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_415a7315472816f7:
+            symbol :[]char "TIFFGetStrileByteCount"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 606
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b4f686f54d79ca21:
+            symbol :[]char "TIFFGetStrileByteCountWithErr"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , int * pbErr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 609
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_7875a8ce1a075a56:
+            symbol :[]char "TIFFGetStrileOffset"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 605
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b4d8378c3f655c3c:
+            symbol :[]char "TIFFGetStrileOffsetWithErr"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int * pbErr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 607
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_1b9d32b0a518e2f2:
+            symbol :[]char "TIFFGetTagListCount"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFGetTagListCount ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 338
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_6e8a6abc74f90ea2:
+            symbol :[]char "TIFFGetTagListEntry"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 339
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f9b37096c068f4b2:
+            symbol :[]char "TIFFGetUnmapFileProc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFUnmapFileProc"
+            line :size_t 433
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e431c40c18f4fcd4:
+            symbol :[]char "TIFFGetVersion"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const char * TIFFGetVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 314
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_ea96a6383d"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_d7db1f3e93a3fddb:
+            symbol :[]char "TIFFGetWriteProc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFReadWriteProc"
+            line :size_t 428
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_afdb2f613c7e81d6:
+            symbol :[]char "TIFFIsBigEndian"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFIsBigEndian ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 425
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_155e1eadb483a51f:
+            symbol :[]char "TIFFIsBigTIFF"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFIsBigTIFF ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 426
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c64e1b49f4c3aff0:
+            symbol :[]char "TIFFIsByteSwapped"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFIsByteSwapped ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 422
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f0701bb764382ae6:
+            symbol :[]char "TIFFIsCODECConfigured"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFIsCODECConfigured ( uint16_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 319
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c92fe91053e52bbf:
+            symbol :[]char "TIFFIsMSB2LSB"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFIsMSB2LSB ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 424
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_79772dcd77b41f63:
+            symbol :[]char "TIFFIsTiled"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFIsTiled ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 421
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_acbd6252251b79e4:
+            symbol :[]char "TIFFIsUpSampled"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFIsUpSampled ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 423
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_86ece1600e0f5b9e:
+            symbol :[]char "TIFFLastDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFLastDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 449
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ecc289faeb7dc23e:
+            symbol :[]char "TIFFMergeFieldInfo"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 666
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFFieldInfo_1f27288140"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c3255f8fc70ac1b8:
+            symbol :[]char "TIFFNumberOfDirectories"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tdir_t TIFFNumberOfDirectories ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tdir_t"
+            line :size_t 436
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_d4b9df1ecb67ba36:
+            symbol :[]char "TIFFNumberOfStrips"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFNumberOfStrips ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 567
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_fe0f060a176adfa4:
+            symbol :[]char "TIFFNumberOfTiles"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint32_t TIFFNumberOfTiles ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 561
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_14f3b07949f990f4:
+            symbol :[]char "TIFFOpen"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFOpen ( const char * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 537
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e1a1dc5ee55ded25:
+            symbol :[]char "TIFFOpenExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 538
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_cc2c2737f00f8acd:
+            symbol :[]char "TIFFOpenOptionsAlloc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFOpenOptions * TIFFOpenOptionsAlloc ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFOpenOptions *"
+            line :size_t 517
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0d93ccd814d07697:
+            symbol :[]char "TIFFOpenOptionsFree"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 518
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b6ed0ba09abd0ae8:
+            symbol :[]char "TIFFOpenOptionsSetErrorHandlerExtR"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * errorhandler_user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 529
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_50f31fb7d12463c3:
+            symbol :[]char "TIFFOpenOptionsSetMaxCumulatedMemAlloc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 523
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_70f4c4f33f29ecea:
+            symbol :[]char "TIFFOpenOptionsSetMaxSingleMemAlloc"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 520
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_a6bef27d58dc8fcf:
+            symbol :[]char "TIFFOpenOptionsSetWarnAboutUnknownTags"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , int warn_about_unknown_tags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 526
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_df072e46746d1476:
+            symbol :[]char "TIFFOpenOptionsSetWarningHandlerExtR"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * warnhandler_user_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 533
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0995f39b4a2e6f7d:
+            symbol :[]char "TIFFOpenW"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFOpenW ( const wchar_t * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 540
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23"
+                item1 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "ifdef _WIN32"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_7c022437737fc613:
+            symbol :[]char "TIFFOpenWExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * opts )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFF *"
+            line :size_t 541
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23"
+                item1 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "ifdef _WIN32"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f9e78e8d853eec90:
+            symbol :[]char "TIFFPrintDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFPrintDirectory ( TIFF * , FILE * , long )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 474
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_42836e305fd73d7b:
+            symbol :[]char "TIFFRGBAImageBegin"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 491
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_char_1024_2c57204fe6"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_2372a73a4af01b09:
+            symbol :[]char "TIFFRGBAImageEnd"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 494
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_327d51e00922fa33:
+            symbol :[]char "TIFFRGBAImageGet"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 492
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c3b86d9dcf1f64f7:
+            symbol :[]char "TIFFRGBAImageOK"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 490
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_char_1024_2c57204fe6"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_3d3392e9d73b2725:
+            symbol :[]char "TIFFRasterScanlineSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 400
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_11dfc8b0ba97efd3:
+            symbol :[]char "TIFFRasterScanlineSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 399
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_3eac30a68537a58c:
+            symbol :[]char "TIFFRawStripSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 404
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_953253e1220d3ca5:
+            symbol :[]char "TIFFRawStripSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 403
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b4ffc73dad62de61:
+            symbol :[]char "TIFFReadBufferSetup"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 440
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_4cde705b661748e6:
+            symbol :[]char "TIFFReadCustomDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFieldArray * infoarray )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 393
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e9f0444ab9f7c29e:
+            symbol :[]char "TIFFReadDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadDirectory ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 392
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ec3b982d4dd93cb4:
+            symbol :[]char "TIFFReadEXIFDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 395
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_4ca06bd01fc79f91:
+            symbol :[]char "TIFFReadEncodedStrip"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 568
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_319fbd1a381ed05a:
+            symbol :[]char "TIFFReadEncodedTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 572
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0aa823f358536136:
+            symbol :[]char "TIFFReadFromUserBuffer"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf , tmsize_t insize , void * outbuf , tmsize_t outsize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 576
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f3a1383a41b42dc3:
+            symbol :[]char "TIFFReadGPSDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 396
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ba6873cef6396084:
+            symbol :[]char "TIFFReadRGBAImage"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 479
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_863e3bba3696bc69:
+            symbol :[]char "TIFFReadRGBAImageOriented"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t * , int , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 480
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_4c9231f42126911b:
+            symbol :[]char "TIFFReadRGBAStrip"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 484
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_cd8b457c903fdcb0:
+            symbol :[]char "TIFFReadRGBAStripExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 486
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ff4e3f3b2ecfd4ce:
+            symbol :[]char "TIFFReadRGBATile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 485
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8e58091c671188f5:
+            symbol :[]char "TIFFReadRGBATileExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int stop_on_error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 488
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0a2a4603f90c33ba:
+            symbol :[]char "TIFFReadRawStrip"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 570
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f27dedd1d73e13c9:
+            symbol :[]char "TIFFReadRawTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 574
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_532880442c2a0dc9:
+            symbol :[]char "TIFFReadScanline"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 475
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_84e6ffeda825c37a:
+            symbol :[]char "TIFFReadTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 562
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0835b957c51240b4:
+            symbol :[]char "TIFFRegisterCODEC"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFCodec *"
+            line :size_t 317
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_141fc35b342c54e2:
+            symbol :[]char "TIFFReverseBits"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 602
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_5f569faf90aca047:
+            symbol :[]char "TIFFRewriteDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFRewriteDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 459
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_041f379714864404:
+            symbol :[]char "TIFFScanlineSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFScanlineSize ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 398
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_1a6ec3c9113a2c9e:
+            symbol :[]char "TIFFScanlineSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFScanlineSize64 ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 397
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_be2bc553eb1ac087:
+            symbol :[]char "TIFFSetClientInfo"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSetClientInfo ( TIFF * , void * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 382
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_93c995472fb61b11:
+            symbol :[]char "TIFFSetClientdata"
+            header :[]char "tiffio.h"
+            signature :[]char "extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "thandle_t"
+            line :size_t 418
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ab883e94cc4792b6:
+            symbol :[]char "TIFFSetDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFSetDirectory ( TIFF * , tdir_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 450
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ee236d3c225a9e82:
+            symbol :[]char "TIFFSetErrorHandler"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFErrorHandler"
+            line :size_t 506
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_dc3f46e3ee5abb15:
+            symbol :[]char "TIFFSetErrorHandlerExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFErrorHandlerExt"
+            line :size_t 507
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ab3690704a5f8f8a:
+            symbol :[]char "TIFFSetField"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFSetField ( TIFF * , uint32_t , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 453
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_c99669b805e2d0d7:
+            symbol :[]char "TIFFSetFileName"
+            header :[]char "tiffio.h"
+            signature :[]char "extern const char * TIFFSetFileName ( TIFF * , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 497
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+                item1 :[]char "lmx_knowledge_extra_libtiff_readonly_char_ea96a6383d"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_53024d794b1ce445:
+            symbol :[]char "TIFFSetFileno"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFSetFileno ( TIFF * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 416
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e5328a2d35478bd7:
+            symbol :[]char "TIFFSetMode"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFSetMode ( TIFF * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 420
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f7611985755f4d20:
+            symbol :[]char "TIFFSetSubDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFSetSubDirectory ( TIFF * , uint64_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 451
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0e36a2e402132539:
+            symbol :[]char "TIFFSetTagExtender"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFExtendProc"
+            line :size_t 556
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_687c3e87744108ea:
+            symbol :[]char "TIFFSetWarningHandler"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFErrorHandler"
+            line :size_t 508
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_98db305019e654b9:
+            symbol :[]char "TIFFSetWarningHandlerExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "TIFFErrorHandlerExt"
+            line :size_t 509
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_faa83f12d3a96423:
+            symbol :[]char "TIFFSetWriteOffset"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 590
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0a27f26c3b2c3576:
+            symbol :[]char "TIFFSetupStrips"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFSetupStrips ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 442
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_41e4d8a19c0c0dc0:
+            symbol :[]char "TIFFStripSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFStripSize ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 402
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_aae128034e23d557:
+            symbol :[]char "TIFFStripSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFStripSize64 ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 401
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c75172a049f460f0:
+            symbol :[]char "TIFFSwabArrayOfDouble"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 601
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_484c1f4b618834e4:
+            symbol :[]char "TIFFSwabArrayOfFloat"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 600
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e4ee8b9e92d256d7:
+            symbol :[]char "TIFFSwabArrayOfLong"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 598
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_516882ab55283a80:
+            symbol :[]char "TIFFSwabArrayOfLong8"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 599
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_9d52ebecbf3326b4:
+            symbol :[]char "TIFFSwabArrayOfShort"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 596
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_227d656ebd7432f7:
+            symbol :[]char "TIFFSwabArrayOfTriples"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 597
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_cf72dd17e4edf009:
+            symbol :[]char "TIFFSwabDouble"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabDouble ( double * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 595
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e2b5499b719023a9:
+            symbol :[]char "TIFFSwabFloat"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabFloat ( float * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 594
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_0b8054fd0565a9de:
+            symbol :[]char "TIFFSwabLong"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabLong ( uint32_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 592
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_4173a3c9b4de31e9:
+            symbol :[]char "TIFFSwabLong8"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabLong8 ( uint64_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 593
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_734fa8948d2118f0:
+            symbol :[]char "TIFFSwabShort"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFSwabShort ( uint16_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 591
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8b7337419c298b30:
+            symbol :[]char "TIFFTileRowSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFTileRowSize ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 408
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8196b5263367e9b0:
+            symbol :[]char "TIFFTileRowSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFTileRowSize64 ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 407
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_f3d03e38144f0933:
+            symbol :[]char "TIFFTileSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFTileSize ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 410
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_1f5dab2d7c1602eb:
+            symbol :[]char "TIFFTileSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFTileSize64 ( TIFF * tif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 409
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_465110cddc65ee67:
+            symbol :[]char "TIFFUnRegisterCODEC"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFUnRegisterCODEC ( TIFFCodec * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 318
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8eda840c1ac7f599:
+            symbol :[]char "TIFFUnlinkDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 452
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_80116722000e87e3:
+            symbol :[]char "TIFFUnsetField"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFUnsetField ( TIFF * , uint32_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 455
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_6e9f2e354f94add4:
+            symbol :[]char "TIFFVGetField"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 389
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c10f304ef092d5dd:
+            symbol :[]char "TIFFVGetFieldDefaulted"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 391
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_e0de4c18a277a747:
+            symbol :[]char "TIFFVSetField"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFVSetField ( TIFF * , uint32_t , va_list )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 454
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_58e8ca0381008125:
+            symbol :[]char "TIFFVStripSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 406
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_ca5bede6ba017b51:
+            symbol :[]char "TIFFVStripSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 405
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c80a3d2af5e14b65:
+            symbol :[]char "TIFFVTileSize"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 412
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_c8578504c8149dad:
+            symbol :[]char "TIFFVTileSize64"
+            header :[]char "tiffio.h"
+            signature :[]char "extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint64_t"
+            line :size_t 411
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_fed3a927e75c05ae:
+            symbol :[]char "TIFFWarning"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 2 , 3 ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 502
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_5b4acd641e597672:
+            symbol :[]char "TIFFWarningExt"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 504
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_3800512ee49a1863:
+            symbol :[]char "TIFFWarningExtR"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 511
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_96404151f108f5b0:
+            symbol :[]char "TIFFWriteBufferSetup"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 441
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_8a2ec1a9c73af85f:
+            symbol :[]char "TIFFWriteCheck"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFWriteCheck ( TIFF * , int , const char * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 443
+            Aliases:
+                item0 :[]char "lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0"
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_4d69ea5273519ed3:
+            symbol :[]char "TIFFWriteCustomDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 457
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_a919531025ef3d06:
+            symbol :[]char "TIFFWriteDirectory"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFWriteDirectory ( TIFF * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 456
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_6b16e2d9fe14ac5b:
+            symbol :[]char "TIFFWriteEncodedStrip"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 579
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_617db38a761fd4a2:
+            symbol :[]char "TIFFWriteEncodedTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 583
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_dcf0dd20aa8c5a8c:
+            symbol :[]char "TIFFWriteRawStrip"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 581
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_9c328cc646a8e45b:
+            symbol :[]char "TIFFWriteRawTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 585
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_9ebf776d5177c96c:
+            symbol :[]char "TIFFWriteScanline"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 477
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_19ec7bf35183aa91:
+            symbol :[]char "TIFFWriteTile"
+            header :[]char "tiffio.h"
+            signature :[]char "extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "tmsize_t"
+            line :size_t 564
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_b89f3b03741355b3:
+            symbol :[]char "TIFFXYZToRGB"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 641
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_64f7e6315e64ab2c:
+            symbol :[]char "TIFFYCbCrToRGBInit"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 644
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_03f7623eee27e85d:
+            symbol :[]char "TIFFYCbCrtoRGB"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , uint32_t * , uint32_t * , uint32_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 645
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_34f84cf4f4f0c972:
+            symbol :[]char "XYZtoRGB24"
+            header :[]char "tiffio.h"
+            signature :[]char "extern void XYZtoRGB24 ( float * , uint8_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 618
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_1487229d27c7dc59:
+            symbol :[]char "uv_decode"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int uv_decode ( double * , double * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 619
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+            Targets:
+                item0 :[]char "LMX::tiff"
+        capi_1d060f56690b4b9b:
+            symbol :[]char "uv_encode"
+            header :[]char "tiffio.h"
+            signature :[]char "extern int uv_encode ( double , double , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 631
+            Conditions:
+                item0 :[]char "ifndef _TIFFIO_"
+                item1 :[]char "if LOGLUV_PUBLIC"
+                item2 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::tiff"

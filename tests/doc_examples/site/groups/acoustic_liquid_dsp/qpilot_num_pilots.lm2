@@ -1,0 +1,5 @@
+uint:
+    payload := 64
+    spacing := 8
+    pilots := audio\dsp\liquid_dsp\qpilot_num_pilots(payload spacing)
+    total := payload + pilots

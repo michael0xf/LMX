@@ -1,0 +1,2 @@
+address :@image\scene\fast_obj\fastObjMesh image\scene\fast_obj\fast_obj_read(path)
+hasAddress :int (address != 0)

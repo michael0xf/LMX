@@ -1,0 +1,12 @@
+ExternalContext:
+    context: x :int
+    Worker:
+        write:
+            x := 9
+
+RunExternalPlace:
+    return: int
+    run:
+        context: x :int 5
+        ExternalContext\Worker\write()
+        return: x

@@ -1,0 +1,21 @@
+[coder] Check the state of a reference to an unnamed place; pin it with a row
+
+Plan 29.3 asked for a separate state check after the wide check. Done on
+the set of d5, without a change of the kernel. A reference written by an
+explicit path inside a live frame holds the address the write was given:
+under gdb the payload is the same before and after `n := 6`, and the value
+there is 5, then 6 -- the address of the selected place, not a snapshot.
+An untouched reference stays uninit (1001029 for `@: untouched`, 1001028
+for `@: untouched_int int`). A named addressee is the existing positive
+branch. A bare assignment inside the callable does not write back.
+
+The row reference_state_in_frame (pin 0 1 0) pins these observations; its
+expectation is the canonical print with the values the norm gives, written
+before the run. It passes in interp, native and forced on the set of d5
+and on the kernel of dd76729c9. k3_reference_places stays red: the print
+refuses a named reference with an unnamed addressee (d6, an explicit
+diagnostic refusal).
+
+Records: a witness, plan 29.3, checklist, current.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

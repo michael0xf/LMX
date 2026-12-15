@@ -1,0 +1,25 @@
+UninitializedGraph:
+    novalue :int
+    zero :int 0
+    noReference :@
+    nullReference :@ 0
+    return: int
+    numberReady:
+        return: novalue != nil
+    referenceReady:
+        return: noReference != nil
+    localWrite:
+        novalue := 5
+        noReference := 0
+        return: novalue
+    storeGraph:
+        \novalue := 5
+        \noReference := 0
+        return: \novalue
+    requireNumber:
+        required: novalue
+        return: novalue
+    checkZero:
+        return: zero = 0 && zero != nil
+    checkNull:
+        return: nullReference != nil

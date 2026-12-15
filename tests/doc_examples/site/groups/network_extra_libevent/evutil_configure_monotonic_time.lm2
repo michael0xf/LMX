@@ -1,0 +1,3 @@
+int:
+    observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+    matches := observed = expected

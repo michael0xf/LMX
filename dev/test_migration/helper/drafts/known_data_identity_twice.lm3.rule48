@@ -1,0 +1,37 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Перевод (правило 48): f — область с полем n; Hold с двумя ссылками на одну f — попытка.
+@: Observed (
+    int: bare1 0
+    int: held1 0
+    int: bare2 0
+    int: held2 0
+)
+@: FArea (
+    int: n 0
+    return: int
+    f(
+        data\n := data\n + 1
+        return: data\n
+    )
+)
+@: main_case (
+    @: Hold (
+        @: p FArea\f
+        @: q FArea\f
+    )
+    int: bare1 0
+    int: held1 0
+    int: bare2 0
+    int: held2 0
+    main:
+        bare1 := FArea\f()
+        held1 := Hold\p()
+        bare2 := FArea\f()
+        held2 := Hold\q()
+        Observed\bare1 := bare1
+        Observed\held1 := held1
+        Observed\bare2 := bare2
+        Observed\held2 := held2
+    end: main
+)
+main_case\main()

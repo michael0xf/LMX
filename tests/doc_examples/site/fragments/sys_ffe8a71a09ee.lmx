@@ -1,0 +1,5 @@
+obj :[]int [1 2 3]
+savedType :lmx type(obj)
+@:
+    valueFields := sys.descriptor(obj)
+    typeInfo := sys.descriptor(savedType)

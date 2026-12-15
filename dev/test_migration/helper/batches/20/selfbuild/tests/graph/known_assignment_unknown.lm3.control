@@ -1,0 +1,12 @@
+# CONTROL for known_assignment_unknown: the name is declared; the same assignment passes (exit 0).
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: 5
+    )
+)
+int: missing 0
+missing := TickArea\tick()
+int: seen missing

@@ -1,0 +1,10 @@
+machine	dyn/index_integer_value.lm2	7	nf	ii_value_check
+runs	dyn/index_numeric_receive.lm2	7	nf
+runs	dyn/index_checked_access.lm2	7	f
+machine	dyn/common_numeric_value.lm2	7	nf	cn_values
+runs	dyn/common_numeric_array.lm2	7	nf
+machine	dyn/exact_scalar_storage.lm2	7	nf	es_storage_check
+refuses	bits/bit_mixed_refused.lm2	bit_mixed_refused.lm2:5:9: mixed numeric types (a conversion)	nf
+refuses	dyn/receiver_literal_unrepresentable_refused.lm2	receiver_literal_unrepresentable_refused.lm2:6:5: literal not representable as int	nf
+refuses	dyn/formal_default_type_refused.lm2	formal_default_type_refused.lm2:3:9: a formal's written default is no value of its type	nf
+machine	dyn/graph_context_ownership.lm2	7	nf	wc_graph_context_check

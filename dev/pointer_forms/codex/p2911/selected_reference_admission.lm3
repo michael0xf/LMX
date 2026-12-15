@@ -1,0 +1,9 @@
+Case:
+    Model(char: missing)
+    Value(int: x 11)
+    int: seen 0
+    select:
+        @: held Model Value
+        data\seen := 7
+    keep:
+        data\seen := 42

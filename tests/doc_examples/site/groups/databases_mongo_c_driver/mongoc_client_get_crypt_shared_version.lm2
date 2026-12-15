@@ -1,0 +1,2 @@
+const: address :@char db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
+hasAddress :int (address != 0)

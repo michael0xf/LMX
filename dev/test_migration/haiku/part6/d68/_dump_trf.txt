@@ -1,0 +1,19 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d68/trailer_return_fn_data.v68.lm3 
+Observed:
+    int: seen 8
+end: Observed
+counter_case:
+    int: value 8
+    return: int
+    counter:
+        :=: (counter_case \ value) ((counter_case \ value) + 1)
+        return: (counter_case \ value)
+    end: counter
+end: counter_case
+int: seen counter_case\counter()
+main_case:
+    main: (:= (Observed \ seen) seen)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2931

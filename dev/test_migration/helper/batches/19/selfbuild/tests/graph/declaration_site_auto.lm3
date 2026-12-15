@@ -1,0 +1,16 @@
+# A CODE declaration of a visible formal name assigns the existing place (#call-frame-20261115); it creates no own DATA.
+# наблюдение явной записью: локалы не публикуются. Правило 48: одна Observed, запись из корня.
+@: Observed (
+    int: result 0
+)
+@: AutoArea (
+    int: x
+    return: int
+    auto(
+        int: x 2
+        return: x
+    )
+)
+
+int: caller 7
+Observed\result := AutoArea\auto(caller)

@@ -1,0 +1,98 @@
+# All traversal comes from the common graph observation provider.
+# Opening an observation does not execute CODE, defaults, tests or compilation.
+# This stores an explicit snapshot; runtime-server publication/endturn policy
+# is a separate caller decision, not an effect of this function.
+
+SqlCatalogDrain:
+    facts :@SqlCatalogFactsPort
+    sql :@SqlCatalogSqlPort
+    cursor :@LmxCatalogueCursor
+    session :@BridgeData\Resource
+    maximumFacts :i64
+    return: i64
+    drain:
+        throws: copy(@SqlCatalogThrows)
+        activeFacts :@SqlCatalogFactsPort facts
+        activeSql :@SqlCatalogSqlPort sql
+        activeCursor :@LmxCatalogueCursor cursor
+        activeSession :@BridgeData\Resource session
+        i64: limit := maximumFacts, count := 0
+        while: 1
+            next :@LmxCatalogueNext activeFacts\nextFact(cursor := activeCursor)
+            if: next\hasValue = 0
+                return: count
+            if: next\hasValue != 1
+                throw: SqlCatalogFailure("invalid fact stream marker")
+            if: count >= limit
+                throw: SqlCatalogFailure("fact budget exhausted; snapshot not published")
+            activeSql\append(session := activeSession, fact := next\value)
+            count += 1
+
+SqlCatalogCapture:
+    facts :@SqlCatalogFactsPort
+    sql :@SqlCatalogSqlPort
+    @: scope graph
+    []char: file table snapshot
+    maximumFacts :i64
+    maximumGraphBytes :size_t
+    return: @SqlCatalogReceipt
+    capture:
+        throws: copy(@SqlCatalogThrows)
+        # Provider calls may re-enter DATA. This activation keeps the selected
+        # providers, inputs and cleanup identities in its own CODE frame.
+        activeFacts :@SqlCatalogFactsPort facts
+        activeSql :@SqlCatalogSqlPort sql
+        selectedGraph :@ graph
+        []char:
+            selectedFile := file
+            selectedTable := table
+            selectedSnapshot := snapshot
+        factLimit :i64 maximumFacts
+        graphLimit :size_t maximumGraphBytes
+        if: factLimit < 0
+            throw: SqlCatalogFailure("negative fact budget")
+        cursor :@LmxCatalogueCursor activeFacts\openFacts(scope := scope, observation := selectedGraph)
+        finally:
+            activeFacts\closeFacts(cursor := cursor)
+        basis :@SqlCatalogBasis activeFacts\basis(cursor := cursor)
+        if: basis\root != selectedGraph || basis\graphComplete != 1 || basis\factsComplete != 1
+            throw: SqlCatalogFailure("incomplete or different graph observation")
+        if: activeFacts\verify(cursor := cursor, basis := basis) != 1
+            throw: SqlCatalogFailure("graph observation is not stable")
+        graphLmx :[]char sys.toLmx(selectedGraph)
+        if: length(graphLmx) > graphLimit
+            throw: SqlCatalogFailure("graph byte budget exhausted; no truncation")
+        session :@BridgeData\Resource activeSql\open(file := selectedFile, table := selectedTable)
+        finally:
+            activeSql\close(session := session)
+        committed :int 0
+        finally:
+            if: committed = 0
+                activeSql\rollback(session := session)
+        ---
+        activeSql\begin(session := session, snapshot := selectedSnapshot, basis := basis, graphLmx := graphLmx)
+        count :i64 SqlCatalogDrain\drain(facts := activeFacts, sql := activeSql, cursor := cursor, session := session, maximumFacts := factLimit)
+        if: activeFacts\verify(cursor := cursor, basis := basis) != 1
+            throw: SqlCatalogFailure("graph changed while cataloguing")
+        result :@ (merge(@SqlCatalogReceipt, ()))
+        sys.resize(result\snapshot, length(selectedSnapshot))
+        result\snapshot := selectedSnapshot
+        sys.resize(result\table, length(selectedTable))
+        result\table := selectedTable
+        result\facts := count
+        result\graphBytes := length(graphLmx)
+        activeSql\commit(session := session)
+        committed := 1
+        return: result
+
+SqlCatalogFromText:
+    facts :@SqlCatalogFactsPort
+    sql :@SqlCatalogSqlPort
+    []char: source file table snapshot
+    maximumFacts :i64
+    maximumGraphBytes :size_t
+    return: @SqlCatalogReceipt
+    capture:
+        throws: copy(@SqlCatalogThrows)
+        graph :@ sys.fromLmx(source)
+        return: SqlCatalogCapture\capture(facts := facts, sql := sql, scope := graph, graph := graph, file := file, table := table, snapshot := snapshot, maximumFacts := maximumFacts, maximumGraphBytes := maximumGraphBytes)

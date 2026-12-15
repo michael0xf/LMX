@@ -1,0 +1,313 @@
+== m01 0 144 29
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [2]@(n)int: v
+name [2]@(n0)int
+fields 1: n
+== m02 0 140 25
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]int: v
+name [n0]int
+fields 1: n
+== m03 0 141 26
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]@int: v
+name [n0]@int
+fields 1: n
+== m04 0 144 33
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]@(a)int: v
+name [n0]@(n1)int
+fields 2: n, a
+== m05 0 144 33
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]@[b]int: v
+name [n0]@[n1]int
+fields 2: n, b
+== m06 0 146 35
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        @(a)[](b)int: v
+name @(n0)[](n1)int
+fields 2: a, b
+== m07 0 143 28
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [5][n]int: v
+name [5][n0]int
+fields 1: n
+== m08 0 144 29
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [](arr)int: v
+name [](n0)int
+fields 1: arr
+== m09 0 142 27
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [](n)int: v
+name [](n0)int
+fields 1: n
+== m10 0 144 10
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [2]@(3)int: v
+name none
+== m11 1 143 17
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [](2)@(3): c
+internal [][]@@@
+== p1 2 166 9
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [a]@(b)int: x
+        [n]@(m)int: y
+one type
+== p2 2 157 16
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]int: x
+        []int: y
+different types
+== p3 2 161 9
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [](2)int: x
+        [][]int: y
+one type
+== n1 1 140 16
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        @@@int: x
+internal @@@int
+== n2 1 141 16
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        @(3)int: x
+internal @@@int
+== n3 1 142 18
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        @(10)int: x
+internal @(10)int
+== n4 1 141 17
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        @@@@int: x
+internal @(4)int
+== n5 1 143 18
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [][][]int: x
+internal [](3)int
+== n6 1 143 19
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [3][3]int: x
+internal [3][3]int
+== g1 3 140 36
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]int: v
+marker [n0]int: product 1 unknown 1
+== t1 4 142 29
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [](n)int: v
+name [](n0)int
+fields 1: arr
+== t2 5 144 33
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]@(a)int: v
+name [n0]@(n1)int
+fields 2: b, a

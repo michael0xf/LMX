@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool image\sdl\SetSurfacePalette(surface palette)
+if: flag
+    matches += 1

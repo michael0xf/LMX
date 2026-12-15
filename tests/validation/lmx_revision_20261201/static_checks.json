@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "executed_utc": "2026-12-02T03:14:04.533697+00:00",
+  "scope": "Limited static source/package and metadata checks; no LMX parsing, translation or runtime execution.",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "docs/spec/patterns/LMX_Fn_Receivers/tools/assemble.py"
+      ],
+      "exit_code": 0,
+      "report": {
+        "file": "LMX_Receivers.lmx",
+        "parts": 52,
+        "lines": 11473,
+        "bytes": 388905
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "docs/spec/patterns/LMX_Fn_Receivers/tools/check_static.py"
+      ],
+      "exit_code": 0,
+      "report": {
+        "scope": "Limited source/package checks; not LMX parsing, compilation or execution",
+        "lmx_runtime_executed": false,
+        "combined_file": "LMX_Receivers.lmx",
+        "source_parts": 52,
+        "source_lines": 11473,
+        "requested_receivers": 215,
+        "canonical_variants": 227,
+        "uploaded_export_migrations": 212,
+        "catalog_status_counts": {
+          "BODY_WITH_BRIDGE": 215
+        },
+        "active_root_definitions": 641,
+        "disabled_catalog_skeletons": [],
+        "intentional_external_providers": [
+          "FxKernel"
+        ],
+        "provider_methods": [
+          "acceptsRequirement",
+          "arrayAdmit",
+          "arrayInfo",
+          "arrayRead",
+          "arrayWrite",
+          "attempt",
+          "attemptAccepted",
+          "callable",
+          "currentCall",
+          "enter",
+          "fieldNames",
+          "frameSlot",
+          "normalizeType",
+          "operandDepthContext",
+          "prepare",
+          "raise",
+          "releaseCall",
+          "renameFields",
+          "signature",
+          "signatureData"
+        ],
+        "prepared_assertions": 222,
+        "checks": [
+          "literal and bracket balance",
+          "four-space indentation",
+          "explicit multi-level cutters",
+          "qualified root coverage",
+          "single-file assembly equality",
+          "complete unique callable/operand catalog coverage and canonical word/symbol names",
+          "no active obsolete receiver",
+          "two current assignment examples",
+          "ordinary copied operand data with explicit ready priorities; no undocumented system template",
+          "exact documented provider dependencies"
+        ],
+        "limitations": [
+          "does not implement full LMX grammar or name lookup",
+          "does not prove type admission, parent links or execution",
+          "does not execute generated body text",
+          "does not verify allocator/lifetime or native ABI"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "docs/spec/patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py",
+        "--report",
+        "<revision-workspace>/editing/final_operand_depth_contract.json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "status": "PASS",
+        "kind": "limited_source_and_metadata_checks",
+        "checks": 269,
+        "failed": [],
+        "production_parser": "NOT_RUN",
+        "translator": "NOT_RUN",
+        "lmx_runtime": "NOT_RUN",
+        "dependent_result_provider": "PD01_REQUIRED_NOT_IMPLEMENTED",
+        "metadata_sha256": "0a5c08e9b21ba130e53fa86194f90dfdec3e6c570a16bdd73ec1636ad6b796af"
+      }
+    }
+  ],
+  "json_validation": [
+    {
+      "path": "docs/spec/patterns/LMX_Fn_Receivers/catalog.json",
+      "valid_json": true,
+      "sha256": "3410a126a3874e4d84fa9212d1c28d72c1307e7b66d8c232b17597539bf12d1c"
+    },
+    {
+      "path": "docs/spec/patterns/LMX_Fn_Receivers/operation_definitions.json",
+      "valid_json": true,
+      "sha256": "0a5c08e9b21ba130e53fa86194f90dfdec3e6c570a16bdd73ec1636ad6b796af"
+    },
+    {
+      "path": "docs/spec/patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json",
+      "valid_json": true,
+      "sha256": "625e7f47f14c9e716459727593dedd70cd48acc89b3c39a7562b0159c09c44e1"
+    },
+    {
+      "path": "docs/spec/patterns/LMX_Fn_Receivers/REGEX_EXPORTS.json",
+      "valid_json": true,
+      "sha256": "1a36a7ad07f0e16c608f5563128fc2d328ae68764f1c0c05d9cc8b16a634ff20"
+    }
+  ],
+  "metadata_consistency": {
+    "optional_current_migration_matches_catalog": true,
+    "optional_definition_matches_catalog": true,
+    "previous_migration_revisions_preserved": true,
+    "catalog_regeneration_needed": false,
+    "catalog_regeneration_reason": "Only engine cutters changed; public source declarations/roles/targets and generated catalog contracts are unchanged."
+  },
+  "modified_repo_files": [
+    "docs/spec/patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json",
+    "docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx",
+    "docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json",
+    "docs/spec/patterns/LMX_Fn_Receivers/tools/check_static.py",
+    "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx"
+  ],
+  "grammar_fix": "Added two explicit multi-level block cutters in FxOperandValueEngine. No computation or call contract changed.",
+  "semantic_behavior_changed": false,
+  "lmx_runtime_executed": false,
+  "initial_attempt": {
+    "status": "FAIL",
+    "static_error_count": 219,
+    "depth_exit_code": 0
+  }
+}

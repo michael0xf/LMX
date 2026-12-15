@@ -1,0 +1,3 @@
+int:
+    observed := archive\zlib\inflateSetDictionary(strm dictionary dictLength)
+    matches := observed = expected

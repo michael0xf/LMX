@@ -1,0 +1,2 @@
+fn: ctl_count (@(2)int: p) int
+    return: 0

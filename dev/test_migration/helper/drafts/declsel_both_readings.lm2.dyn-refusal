@@ -1,0 +1,29 @@
+# Witness: the book #declaration-selection, table «one, f(a b); f(S), both readings suit -> ambiguity»; R89, R94.
+# Правило 48 (-49): одна Observed; формы Env/Written/Pass с const: сохранены как написаны (правило 46).
+@: Observed (
+    int: via_whole 0
+)
+@: Any ()
+@: FrameValueArea (
+    @: value Any
+    int: other 12
+    return: int
+    frame_value(
+        return: other
+    )
+)
+@: Env (
+    @: Written (
+        const: (@: field Any)
+    )
+    @: Pass (
+        @: value Written[0]
+        int: other 13
+    )
+)
+@: MainArea (
+    main(
+        Observed\via_whole := FrameValueArea\frame_value(Env\Pass)
+    )
+)
+MainArea\main()

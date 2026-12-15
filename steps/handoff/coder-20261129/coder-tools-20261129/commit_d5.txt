@@ -1,0 +1,54 @@
+[coder] Let a read reach a prepared declaration of a written name in own data (d5)
+
+Plan 29.3 recorded the row computed_data_named as a refusal of the
+binder marked -2 and swallowed, the name not closed. The trace shows
+another cause. The binder answers -1 by its contract: the form
+(name parts) is chosen and the actual `prepared` needs evaluation. The
+traversal never reaches the declaration: it stands in the data part,
+and the reach by read needs a free row of the frame, which a name with
+a written name never gets -- its record is in the registry of the data,
+and the read ends in lmx_graph_binding_source_read, which only prepares
+written declarations. The interpreter answered 3.
+
+Two changes in lmx_graph_run.lm2 (candidate C of Sol and Astra; candidate
+A, a free row for such a name, is rejected because an outer same-named
+ready value would then shadow the own declaration):
+- lmx_graph_select_binding: when the registry of the own data of the live
+  launch holds one record of the name, the binding read gives nothing, and
+  the record is a declaration of fn or sub of this written name, a read
+  (prepare, current activation) applies it by the one apply at that
+  record; a refusal of the apply is the answer of the read.
+- lmx_graph_call_candidates: a declaration of the written name not applied
+  yet in the data of a callable makes it the nearest level that declares
+  the name, so an outer callable of that name is shadowed before any
+  actual is evaluated. The query (lmx_graph_fn_pending) applies nothing,
+  and neither does the emitter, which asks the same query.
+
+The bare call local(a := 3) now reaches 9. The second field of the row,
+fncall(int; outer\data\local), keeps its historical expectation: fncall
+over a built callable executes the callable itself (the author's decision
+of 2026-11-16), so the row stays an outdated witness and answers 4.
+
+Seven permanent rows with expectations derived from the norm before the
+run: the bare call (9); shadowing of an outer callable with an effectful
+actual (tick exactly once), of a ready place of the caller and of an
+outer place; two calls in one scope served by one apply (by trace); the
+exact refusals 3 (an unknown argument) and 5 (an int place for a
+Structure part). No root reads in these rows: their expectation does not
+depend on M11 5v.
+
+Checks on the accepted set (tool 0bea130e, frontend dcb1a46a, runtime
+d6354afc, graph 540146f6): the kernel self-tests keep their four
+graph_call_frames rows; the full list of 234 rows keeps its 52 failures
+line for line; the graph set of 665 rows answers as the wide check for
+660 rows (557 green, 108 red, no new regression) -- descriptor_merge and
+merge_code_descriptions pass their refusal 3 by the same mechanism and
+stay red on root reads, uninit_reference_visibility is green since d4;
+the regression list of 272 rows: 270 equal to the set of d7, 222 green.
+inputs.sha256: one line, 1788 inputs. Docs check: index 300.
+
+Decisions of Sol: CODER-D5-CAUSE-20261125-01-SHADOW-CONTROL,
+CODER-D5-CAUSE-20261125-01-ASTRA-ANSWER, CODER-D5-CANDC-20261125-01-ANSWER.
+Records: a witness, plan 29.3, checklist, current.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

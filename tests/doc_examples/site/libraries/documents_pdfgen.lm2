@@ -1,0 +1,6 @@
+TextWidth:
+    const: page :@document\pdf\pdfgen\struct_pdf_doc
+    return: float
+    run:
+        width :float document\pdf\pdfgen\pdf_width(page)
+        return: width - 40.0

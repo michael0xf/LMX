@@ -1,0 +1,15 @@
+# Pointer formal in the DATA of a structural callable.
+Peek:
+    int@: p
+    return: int
+    run:
+        return: p[0]
+    end: run
+end: Peek
+fn: main () int
+    int: x 7
+    if: Peek\run(@ x) != 7
+        return: 1
+    ---
+    return: 0
+end: main

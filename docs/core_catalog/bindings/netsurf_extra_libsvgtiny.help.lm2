@@ -1,0 +1,173 @@
+C99Help_netsurf_extra_libsvgtiny:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "netsurf_extra:libsvgtiny"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/netsurf_extra_libsvgtiny.lmx"
+    methodGuide :[]char "help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a"
+    Brief:
+        title :[]char "SVG shape parsing"
+        summary :[]char "Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership."
+        operation :[]char "Parse one rectangle in a 16 by 8 SVG and obtain one shape."
+        nativeSymbol :[]char "svgtiny_parse"
+        cDeclaration :[]char "svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buffer , size_t size , const char * url , int width , int height )"
+        nativeResult :[]char "svgtiny_code"
+        resultModel :[]char "svgtiny_code"
+        adapterResult :[]char "svgtiny_code"
+        version :[]char "0.1.8"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Разбор фигур SVG"
+            summary :[]char "Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой."
+            operation :[]char "Разбор одного прямоугольника SVG 16 × 8 с получением одной фигуры."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Admit the svgtiny_code enum projection and release the diagram with svgtiny_free after observing its shapes."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_58bd4a7e8160fa7a"
+        adapter :[]char "image\\svg\\svgtiny_parse"
+        call :[]char "image\\svg\\svgtiny_parse"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "diagram"
+            meaning :[]char "Fresh diagram from svgtiny_create; require non-null before parsing."
+        argument01:
+            name :[]char "buffer"
+            meaning :[]char "Exactly the 108 ASCII bytes: <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"8\"><rect x=\"0\" y=\"0\" width=\"4\" height=\"2\"/></svg>"
+        argument02:
+            name :[]char "size"
+            meaning :[]char "Actual SVG byte count, excluding any NUL."
+            valueNotation :[]char "108"
+        argument03:
+            name :[]char "url"
+            meaning :[]char "NUL-terminated fixture identifier \"lmx-test.svg\"; the retained implementation does not fetch this URL."
+        argument04:
+            name :[]char "width"
+            meaning :[]char "Viewport fallback width."
+            valueNotation :[]char "16"
+        argument05:
+            name :[]char "height"
+            meaning :[]char "Viewport fallback height."
+            valueNotation :[]char "8"
+    ---
+    Contracts:
+        ObserveShapeCount :: (input0 :@image\svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image\svg\libsvgtiny\svgtiny_code; return: uint)
+        ObserveDiagramWidth :: (input0 :@image\svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image\svg\libsvgtiny\svgtiny_code; return: int)
+        ObserveDiagramHeight :: (input0 :@image\svg\libsvgtiny\struct_svgtiny_diagram; const: input1 :@char; input2 :size_t; const: input3 :@char; int: input4 input5; nativeResult :image\svg\libsvgtiny\svgtiny_code; return: int)
+    ---
+    Examples:
+        usage:
+            diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram
+            const: buffer :@char
+            size :size_t
+            const: url :@char
+            int: width height
+            return: image\svg\libsvgtiny\svgtiny_code
+            run:
+                return: image\svg\svgtiny_parse(diagram buffer size url width height)
+    ---
+    Tests:
+        file :[]char "netsurf_extra_libsvgtiny.help.lm2"
+        entry :[]char "C99Help_netsurf_extra_libsvgtiny\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_netsurf_extra_libsvgtiny\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Parse one rectangle in a 16 by 8 SVG and obtain one shape."
+        observationShapeCount:
+            argument :[]char "observeShapeCount"
+            meaning :[]char "Observe diagram.shape_count after successful parsing."
+            resultType :[]char "uint"
+            expected :[]char "1"
+        observationDiagramWidth:
+            argument :[]char "observeDiagramWidth"
+            meaning :[]char "Observe diagram.width."
+            resultType :[]char "int"
+            expected :[]char "16"
+        observationDiagramHeight:
+            argument :[]char "observeDiagramHeight"
+            meaning :[]char "Observe diagram.height."
+            resultType :[]char "int"
+            expected :[]char "8"
+        behavior:
+            diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram
+            const: buffer :@char
+            size :size_t
+            const: url :@char
+            int: width height
+            observeShapeCount :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount
+            observeDiagramWidth :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramWidth
+            observeDiagramHeight :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramHeight
+            return: int
+            check:
+                throws: copy(@(observeShapeCount\throws)) copy(@(observeDiagramWidth\throws)) copy(@(observeDiagramHeight\throws))
+                savedShapeCount :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount observeShapeCount
+                savedDiagramWidth :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramWidth observeDiagramWidth
+                savedDiagramHeight :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramHeight observeDiagramHeight
+                input00_00 :@image\svg\libsvgtiny\struct_svgtiny_diagram diagram
+                const: input00_01 :@char buffer
+                input00_02 :size_t size
+                const: input00_03 :@char url
+                int:
+                    input00_04 := width
+                    input00_05 := height
+                actual00 :image\svg\libsvgtiny\svgtiny_code C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
+                if: actual00 != (0)
+                    return: 0
+                observed0ShapeCount :uint savedShapeCount(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
+                if: observed0ShapeCount != (1)
+                    return: 0
+                observed0DiagramWidth :int savedDiagramWidth(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
+                if: observed0DiagramWidth != (16)
+                    return: 0
+                observed0DiagramHeight :int savedDiagramHeight(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
+                if: observed0DiagramHeight != (8)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libsvgtiny/include/svgtiny.h"
+            line :int 35
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Diagram exposes dimensions and shape_count; svgtiny_OK is enum ordinal 0."
+            sha256 :[]char "afce468717af3aa432c0a18cf4d66d4c3f1b7300e261f95d5b152eefc82c2ef8"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c"
+            line :int 338
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Adding a path increments shape_count."
+            sha256 :[]char "33ec13885f7ac934e64742a753026e8ca60fdc0834cb695ca9167e8674e09174"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c"
+            line :int 1107
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Root SVG dimensions populate diagram width and height."
+            sha256 :[]char "33ec13885f7ac934e64742a753026e8ca60fdc0834cb695ca9167e8674e09174"
+        local003:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c"
+            line :int 1313
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Parsing reads the in-memory document and explicitly ignores url."
+            sha256 :[]char "33ec13885f7ac934e64742a753026e8ca60fdc0834cb695ca9167e8674e09174"
+        upstream000:
+            url :[]char "https://github.com/netsurf-browser/libsvgtiny/tree/848424e7328eb5bf1c96783250d322bc3edf1d57"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c"
+            line :int 1313
+            kind :[]char "c_source"
+            symbol :[]char "svgtiny_parse"
+            sha256 :[]char "33ec13885f7ac934e64742a753026e8ca60fdc0834cb695ca9167e8674e09174"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1313"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1313"

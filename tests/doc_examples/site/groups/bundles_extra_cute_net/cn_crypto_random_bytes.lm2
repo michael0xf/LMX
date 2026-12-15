@@ -1,0 +1,3 @@
+if: hasItem
+    net\cute_net\cn_crypto_random_bytes(data byte_count)
+    calls += 1

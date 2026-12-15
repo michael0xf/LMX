@@ -1,0 +1,2 @@
+print: count # current count
+# a comment-only line is not a blank line

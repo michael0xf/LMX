@@ -1,0 +1,2 @@
+address :@db\redis\hiredis\redisReader db\redis\hiredis\redisReaderCreateWithFunctions(fn)
+hasAddress :int (address != 0)

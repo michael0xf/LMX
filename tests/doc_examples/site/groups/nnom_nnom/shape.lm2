@@ -1,0 +1,5 @@
+ReadShape:
+    size_t: h w c
+    return: ml\nnom\nnom_3d_shape_t
+    run:
+        return: ml\nnom\shape(h w c)

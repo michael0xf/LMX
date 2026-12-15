@@ -1,0 +1,6 @@
+Resize:
+    target :[]
+    size :int
+    change:
+        throws: copy(sys.resize\throws)
+        sys.resize(target size)

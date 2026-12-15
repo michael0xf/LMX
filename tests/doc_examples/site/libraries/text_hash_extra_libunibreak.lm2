@@ -1,0 +1,7 @@
+BetweenLetters:
+    const: language :@char
+    return: int
+    run:
+        left :text\unicode\libunibreak\utf32_t 97
+        right :text\unicode\libunibreak\utf32_t 98
+        return: text\unicode\libunibreak\is_line_breakable(left right language)

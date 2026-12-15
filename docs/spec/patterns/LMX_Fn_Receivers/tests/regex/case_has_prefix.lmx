@@ -1,0 +1,16 @@
+# Source acceptance fixture, NOT an executed test report.
+# Expected: (1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1).
+@: view := utf8Text("abc"), ready := literal("ab")
+int:
+    literalPrefix := hasPrefix(view "ab")
+    patternPrefix := hasPrefix(view ready)
+    partialAsWhole := matches(view "ab")
+    laterIsNotPrefix := hasPrefix(view "bc")
+    laterIsPresent := contains(view "bc")
+    emptyLiteral := hasPrefix(view "")
+    emptyPatternPrefix := hasPrefix(view emptyPattern)
+    emptyInput := hasPrefix(utf8Text(""), "")
+    absent := hasPrefix(view neverPattern)
+    fullInput := matches(view "abc")
+    literalPunctuation := hasPrefix(utf8Text("a.b"), "a.")
+(literalPrefix; patternPrefix; partialAsWhole; laterIsNotPrefix; laterIsPresent; emptyLiteral; emptyPatternPrefix; emptyInput; absent; fullInput; literalPunctuation)

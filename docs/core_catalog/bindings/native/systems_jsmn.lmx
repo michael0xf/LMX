@@ -1,0 +1,45 @@
+C99Native_systems_jsmn:
+    component :[]char "systems:jsmn"
+    Types:
+        lmx_systems_jsmn_readonly_char_ce5e7b48c5:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_systems_jsmn_readonly_size_t_eff0fa6a4c:
+            source :[]char "const size_t"
+            role :[]char "parameter"
+        lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd:
+            source :[]char "const unsigned int"
+            role :[]char "parameter"
+    Entries:
+        capi_9ce7ca0b18ad1db1:
+            symbol :[]char "jsmn_init"
+            header :[]char "jsmn.h"
+            signature :[]char "JSMN_API void jsmn_init ( jsmn_parser * parser )"
+            source :[]char "third_party/lmx_c99_compact/vendor/jsmn/jsmn.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 92
+            Conditions:
+                item0 :[]char "ifndef JSMN_H"
+            Targets:
+                item0 :[]char "LMX::jsmn"
+        capi_b68087f984a35ebb:
+            symbol :[]char "jsmn_parse"
+            header :[]char "jsmn.h"
+            signature :[]char "JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t len , jsmntok_t * tokens , const unsigned int num_tokens )"
+            source :[]char "third_party/lmx_c99_compact/vendor/jsmn/jsmn.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 99
+            Aliases:
+                item0 :[]char "lmx_systems_jsmn_readonly_char_ce5e7b48c5"
+                item1 :[]char "lmx_systems_jsmn_readonly_size_t_eff0fa6a4c"
+                item2 :[]char "lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd"
+            Conditions:
+                item0 :[]char "ifndef JSMN_H"
+            Targets:
+                item0 :[]char "LMX::jsmn"

@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glTexImage2DMultisample(target samples internalformat width height fixedsamplelocations)
+    calls += 1

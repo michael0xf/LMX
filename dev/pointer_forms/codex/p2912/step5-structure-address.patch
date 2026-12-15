@@ -1,0 +1,66 @@
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2
+@@ -458,5 +458,4 @@
+ # The operator `@x` (plan 29.12 step 4; LMX_grammar.en.md:846): a new pointer leaf holding the address of the value at cell, with the TYPE `@T` over the TypeRef of the value -- the row of an int cell or
+-# leaf, the TypeRef a record carries before its value (an Array), the description of a leaf (a pointer's own: `@@T`; a double's; an element of a described Array is such a leaf), the bytes there are
+-# never read. One function for every value with a TypeRef: lmx_graph_ref_int is its int guard for the places that need exactly an `@int`. 0 for a value without a TypeRef -- a Structure or a callable:
+-# lmx_graph_lmx_ref_of makes the reference of those until step 5 -- or without memory.
++# leaf, a record TypeRef (an Array), or the model of a Structure. The ordinary pointer stores the target's
++# address once. A pointer leaf is itself a place when addressed, preserving its pointer depth.
+ fn: lmx_graph_ref_of (c.LmxGraph@: g; @: cell) @
+@@ -473,6 +472,10 @@
+         else:
+-            if: lmx_graph_kind(g, cell) = 10 && lmx_graph_leaf_read(g, cell, @ held, @ size) = 0
+-                under := held
+-                if: c.lmx_types_absent_of(held) != 0
+-                    under := c.lmx_types_absent_of(held)
++            if: lmx_graph_kind(g, cell) = 4
++                under := c.lmx_types_model_description((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) cell))
++            else:
++                if: lmx_graph_kind(g, cell) = 10 && lmx_graph_leaf_read(g, cell, @ held, @ size) = 0
++                    under := held
++                    if: c.lmx_types_absent_of(held) != 0
++                        under := c.lmx_types_absent_of(held)
++                    ---
+                 ---
+@@ -3138,3 +3141,5 @@
+     if: at = 0U || p\holders[at - 1U] = 0 || lmx_graph_print_visible(p, (cast: (@) p\targets[slot]), from) != 0
+-        return: (cast: (int) (c.fputs(name, f) < 0))
++        return: (cast: (int) (c.fprintf(f, "@%s", name) < 0))
++    if: c.fputs("@(", f) < 0
++        return: 1
+     status := lmx_graph_print_path(g, holder, from, f, "", "", "")
+@@ -3142,3 +3147,3 @@
+         return: 1
+-    return: (cast: (int) (c.fputs(name, f) < 0))
++    return: (cast: (int) (c.fprintf(f, "%s)", name) < 0))
+ end: lmx_graph_print_declared
+@@ -3329,3 +3334,3 @@
+ # `@int: p`; the head is the type's spelling (lmx_graph_dump_type_head), head_mark after it. A target in a slot of the
+-# printed graph is written by its path (lmx_graph_print_path) -- a Structure bare, a primitive with `@` --; a Structure
++# printed graph is written by its address (lmx_graph_print_path), including a named Structure. A Structure
+ # outside every slot is written whole at the first pointer to it and by the dereference of that pointer's path after
+@@ -3366,3 +3371,3 @@
+             if: held != 0
+-                return: (cast: (int) (c.fputs(held, f) < 0))
++                return: (cast: (int) (c.fprintf(f, "@%s", held) < 0))
+             @: former void (cast: (@) printing\whole)
+@@ -3373,4 +3378,2 @@
+         ---
+-        if: lmx_graph_kind(g, target) = 4
+-            return: lmx_graph_print_path(g, target, value, f, "", "", "")
+         return: lmx_graph_print_path(g, target, value, f, "@", "@(", ")")
+@@ -3400,4 +3403,2 @@
+         return: 1
+-    if: lmx_graph_kind(g, target) = 4
+-        return: (cast: (int) (c.fputs(held, f) < 0))
+     return: (cast: (int) (c.fprintf(f, "@%s", held) < 0))
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -8270,2 +8270,6 @@
+     row\cell := storage
++    if: c.lmx_graph_kind(g, storage) = 10
++        # A composed pointer declaration produced a leaf. Its working value must carry the target from that leaf.
++        row\expected_kind := c.lmx_graph_own_kind(g, storage)
++        return: lmx_graph_frame_leaf_value(g, row)
+     row\loaded := row\loaded | 1

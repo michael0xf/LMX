@@ -1,0 +1,2 @@
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

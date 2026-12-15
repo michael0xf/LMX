@@ -1,0 +1,5 @@
+ReadDomXmlParserCompleted:
+    parser :@document\dom\libdom\dom_xml_parser
+    return: document\dom\libdom\dom_xml_error
+    run:
+        return: document\dom\libdom\dom_xml_parser_completed(parser)

@@ -1,0 +1,5 @@
+ReadIirfiltsosCccfCopy:
+    _q :audio\dsp\liquid_dsp\iirfiltsos_cccf
+    return: audio\dsp\liquid_dsp\iirfiltsos_cccf
+    run:
+        return: audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(_q)

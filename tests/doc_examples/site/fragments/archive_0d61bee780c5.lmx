@@ -1,0 +1,5 @@
+CompressionCapacity:
+    inputSize :int 10
+    return: int
+    run:
+        return: archive\compressBound(inputSize := inputSize)

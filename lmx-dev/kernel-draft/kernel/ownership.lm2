@@ -1,0 +1,148 @@
+Ownership:
+    status:
+        ok :int 0
+        invalid :int 1
+        refused :int 2
+    destination_source_to_int:
+        @KernelArena: destination source
+        return: int
+        destination_source:
+            @@: destination source
+            append_chains:
+                head :@KernelLmx (cast: (@KernelLmx) destination@)
+                if: head = 0
+                    destination@ := source@
+                else:
+                    row :@KernelAssociationFields (cast: (@KernelAssociationFields) head\storage)
+                    while: (row\next)@ != 0
+                        head := (cast: (@KernelLmx) (row\next)@)
+                        row := (cast: (@KernelAssociationFields) head\storage)
+                    (row\next)@ := source@
+                source@ := 0
+            append_reserves:
+                head :@KernelLmx (cast: (@KernelLmx) destination@)
+                if: head = 0
+                    destination@ := source@
+                else:
+                    row :@KernelReserveFields (cast: (@KernelReserveFields) head\storage)
+                    while: (row\next)@ != 0
+                        head := (cast: (@KernelLmx) (row\next)@)
+                        row := (cast: (@KernelReserveFields) head\storage)
+                    (row\next)@ := source@
+                source@ := 0
+            ---
+        preflight:
+            if: destination = 0 || source = 0 || destination = source
+                return: status\invalid
+            if: destination\root = 0 || source\root = 0
+                return: status\invalid
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(destination)
+            if: canonical = 0 || canonical != Types\arena_to_ref_KernelArena\canonical(source) || source = canonical || destination = canonical
+                return: status\refused
+            roots :@KernelRootFields (cast: (@KernelRootFields) source\root\storage)
+            if: (roots\execution_roots)@ != 0
+                return: status\refused
+            # the splice below is fallible on a malformed or intersecting chunk list: the former attach checked both lists before it
+            # changed anything (lmx_arena_blocks_can_move), so the list check stays; the thread-state refusals do not
+            if: arena\valid_chain(destination) = 0 || arena\valid_chain(source) = 0
+                return: status\invalid
+            return: status\ok
+        splice:
+            @KernelRootFields:
+                into := (cast: (@KernelRootFields) destination\root\storage)
+                from := (cast: (@KernelRootFields) source\root\storage)
+            destination_source\append_chains(into\names from\names)
+            destination_source\append_chains(into\native from\native)
+            destination_source\append_reserves(into\reserves from\reserves)
+            Arena\arena\release_attached(source)
+            owner :@KernelLmx (cast: (@KernelLmx) (from\owner)@)
+            if: owner != 0 && (from\thread)@ = owner
+                thread :@ThreadFields (cast: (@ThreadFields) owner\storage)
+                schedule :@KernelLmx (cast: (@KernelLmx) (thread\slot)@)
+                if: schedule != 0
+                    slot :@ScheduleFields (cast: (@ScheduleFields) schedule\storage)
+                    (slot\arena)@ := 0
+                ---
+            if: source\first != 0
+                if: destination\last = 0
+                    Memory\cell_value\release(@(destination\first) source\first)
+                else:
+                    Memory\cell_value\release(@(destination\last\next) source\first)
+                destination\last := source\last
+            if: source\eternal_first != 0
+                if: destination\eternal_last = 0
+                    Memory\cell_value\release(@(destination\eternal_first) source\eternal_first)
+                else:
+                    Memory\cell_value\release(@(destination\eternal_last\next) source\eternal_first)
+                destination\eternal_last := source\eternal_last
+            Arena\arena\reindex(destination)
+            (from\owner)@ := 0,
+            (from\thread)@ := 0,
+            (from\opened)@ := 0
+            # the root of the source holds nothing from here: its tables are the destination's now, and a record that
+            # names it as its parent must not lead a collection into them, whose name rows are keyed by value addresses
+            Memory\destination_value_count\fill(source\root\storage 0 sizeof(KernelRootFields))
+            source\first := 0
+            source\last := 0
+            source\eternal_first := 0
+            source\eternal_last := 0
+            source\root := 0
+            source\ready := 0
+            return: status\ok
+        attach:
+            admission :int preflight()
+            if: admission != status\ok
+                return: admission
+            return: splice()
+        ---
+    arena:
+        arena :@KernelArena
+        return: int
+        valid_chain:
+            if: arena = 0
+                return: 0
+            @KernelChunk: slow := arena\first, fast := slow
+            while: fast != 0 && fast\next != 0
+                slow := slow\next
+                fast := fast\next\next
+                if: slow = fast
+                    return: 0
+                ---
+            @KernelChunk: last := 0, chunk := arena\first
+            while: chunk != 0
+                if: chunk\bytes = 0 || chunk\used > chunk\capacity
+                    return: 0
+                last := chunk
+                chunk := chunk\next
+            if: last != arena\last
+                return: 0
+            @KernelChunk: sealed_slow := arena\eternal_first, sealed_fast := sealed_slow
+            while: sealed_fast != 0 && sealed_fast\next != 0
+                sealed_slow := sealed_slow\next
+                sealed_fast := sealed_fast\next\next
+                if: sealed_slow = sealed_fast
+                    return: 0
+                ---
+            @KernelChunk: sealed_last := 0, sealed := arena\eternal_first
+            while: sealed != 0
+                if: sealed\bytes = 0 || sealed\used > sealed\capacity
+                    return: 0
+                sealed_last := sealed
+                sealed := sealed\next
+            return: sealed_last = arena\eternal_last
+        releasable:
+            if: arena = 0
+                return: status\ok
+            if: arena\root != 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: (roots\execution_roots)@ != 0
+                    return: status\refused
+                ---
+            return: status\ok
+        release:
+            if: arena = 0
+                return: status\ok
+            if: releasable() != status\ok
+                return: status\refused
+            Arena\arena\release(arena)
+            return: status\ok

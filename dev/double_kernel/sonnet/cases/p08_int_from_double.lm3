@@ -1,0 +1,3 @@
+@: Observed (int: n 0)
+double: x 2.5
+Observed\n := x

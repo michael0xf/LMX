@@ -1,0 +1,2 @@
+address :@net\discovery\mdns\struct_sockaddr_in net\discovery\mdns\mdns_record_parse_a(buffer size offset length addr)
+hasAddress :int (address != 0)

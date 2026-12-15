@@ -1,0 +1,26 @@
+# Bootstrap probe, rung 6: an Array in the prefix form with a square initializer, an index read and write, `while:`.
+# Rule: `[]T: name [elements]` declares an Array; `a[i]` selects a physical index; `a[i] := v` writes the selected
+# place; a group may hold its own data beside its methods.
+# Entry: probe\run. Expected by the rule: Seen\sum 100, Seen\last 41; the run answers 0.
+probe:
+    numbers:
+        []int: items [10 20 30 40]
+        int: count 4
+        return: int
+        sum:
+            int: i 0
+            int: total 0
+            while: i < count
+                total := total + items[i]
+                i := i + 1
+            return: total
+        bump_last:
+            items[count - 1] := items[count - 1] + 1
+            return: items[count - 1]
+    ---
+    Seen:
+        int: sum 0
+        int: last 0
+    run:
+        Seen\sum := numbers\sum()
+        Seen\last := numbers\bump_last()

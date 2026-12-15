@@ -1,0 +1,14 @@
+# The pointer controls without the write: what the index read of the pointer field gives today.
+(
+    @: S (
+        @: p int 0
+    )
+)
+fn: main () int
+    @: shared node[0]
+    @: q int shared[0][0]
+    return: 40 + \q
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,53 @@
+---
+    Observed:
+        int: seen 1
+        int: calls 0
+    end: Observed
+---
+Sizes:
+    ([]int: sizes [2 2 3])
+end: Sizes
+Fixed:
+    ([3]int: a [1 2 3])
+end: Fixed
+K:
+    ([]char: k [97 43 98])
+end: K
+Two:
+    ([]int: two [5 6])
+end: Two
+Pair:
+    ([2]int: p [5 6])
+end: Pair
+Four:
+    ([]int: four [1 2 3 4])
+end: Four
+Six:
+    ([]int: six [1 2 3 4 5 6])
+end: Six
+E:
+    ([]int: e [])
+end: E
+M:
+    ([2][3]int: m [1 2 3 4 5 6])
+end: M
+Q:
+    ([][]int: q [1 2 3 4 5 6])
+end: Q
+W6:
+    ([][3]int: w [1 2 3 4 5 6])
+end: W6
+W9:
+    ([][3]int: w [1 2 3 4 5 6 7 8 9])
+end: W9
+T3:
+    ([2][3][4]int: t [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24])
+end: T3
+fn: same_type (([]int: a); ([]int: b)) int
+    return: ((typeof a) = (typeof b))
+end: same_type
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) (same_type (M \ m) (M \ m))
+end: main
+main:

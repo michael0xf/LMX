@@ -1,0 +1,2798 @@
+{
+  "format": "lmx-pending-parser-samples-1",
+  "samples": [
+    {
+      "name": "standalone_fence",
+      "source": "---\n",
+      "sourceSha256": "f52d711103d50a437830c6fbcd04fb4bab49a0f82f6d26d1c791c6e8488dd090",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "nest",
+      "source": "a:\n    b: c\n        d\n    e\nf g\n",
+      "sourceSha256": "fe4b172ead0accb9588c94bfc548a942f0e37301bc6442deade7df3f8778c986",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "chain",
+      "source": "a: b: x\n  c\n",
+      "sourceSha256": "4d71a4cd7739c3f359bb111b1292c90619a4604b426b715a793c27cccd8b164a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "chain_empty",
+      "source": "a: b:\n  c\n",
+      "sourceSha256": "4746a017caa5eb3fb0bc26368204d42b2a280e9be3d141af2b712b6fc00248e5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "anonymous",
+      "source": "x\n    y\n    z\nw\n",
+      "sourceSha256": "30804412fb292f25b897643fdfca8a781aab80c6fd4659e25ba4260f3ad6755e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dedent_mid",
+      "source": "a:\n    b:\n        c\n    d\n",
+      "sourceSha256": "c956849ebd026d02624a215802765e221f359ec24d599e6c989c56bf4041f947",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "blank",
+      "source": "a:\n    b\n\n    c\nd\n",
+      "sourceSha256": "1fa4f00ed17661d4ff1782b50c0de884556cd73207be07a64aa5a7f8eb4715b1",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "blank_spaces",
+      "source": "a:\n    b\n  \t\n    c\n",
+      "sourceSha256": "82e1f265e9dc5488279897d20df79c89c25bed3a88eb1edb36f9c7eecc19aa51",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "fence_open",
+      "source": "a\n---\n    b\nc\n",
+      "sourceSha256": "d5402528eb95040d5f6bae35e90e24fb279021c66849970c9a89a6ffb3394248",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "fence_close",
+      "source": "a:\n    b\n    ---\n        c\n    d\n---\ne\n",
+      "sourceSha256": "2dac8ac7618fdcb477599424d66e3f2f4b9bdea414a7ce003bd1fa9898afb005",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "fence_root_deeper",
+      "source": "---\n    x\n",
+      "sourceSha256": "bcc4a25cff59ed4a5887bdbc9fbe52fe9e66a4187365b3cdf91425ac8e9f60d5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "fence_end",
+      "source": "a\n---\n",
+      "sourceSha256": "3a4a9dd035b8bcf43f166a18f764fded32aafb290469fc276be26836faf30d51",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "fence_twice",
+      "source": "a:\n    b\n    ---\n    ---\n        c\n",
+      "sourceSha256": "be96a8e0587c7384cf68037306764dea6a4073ad42d3b6121b2b5b9549bf0bb6",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "fence_indented",
+      "source": "x\n    ---\n    y\n",
+      "sourceSha256": "de84dcf3679d24f592e22bce3992c88361a5220841b5226884593514bef4856f",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "fence_long",
+      "source": "a\n--------------------------------------------------------------------------------\n    b\n",
+      "sourceSha256": "95a64efe4a55362b96453e1810383e316ade6d27da3681593d007c535a807710",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dots",
+      "source": "a:\n. b:\n. . c\n. d\ne\n",
+      "sourceSha256": "edef0f3b71b58d592eb0f7af6a1b2a501f6f10c11c40de7faf9e07f2dc9d26ba",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_first",
+      "source": ".\n. . x\n",
+      "sourceSha256": "24fb818f4d8adb1fc8aec384f358af99bb3b19f31808f4fbe553a4bfff179c09",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_gap",
+      "source": ".\n. . x\n. y\n",
+      "sourceSha256": "affc729bb605fe96834452a7fbfe6aa5480c4b004f3897faf21427ddf3692c58",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_root",
+      "source": ".\nx\n",
+      "sourceSha256": "5f0a0e50b0a00a499db2ffded86111d2102f80eb409d52a15b90f7c4e51b9550",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_item",
+      "source": ". x\ny\n",
+      "sourceSha256": "9e4a2bb96572440924b8d9646dbb74e260ddda86af19a21da4fbc8d1cde2a6de",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_items",
+      "source": "a\n. x\n. y\nz\n",
+      "sourceSha256": "c1897a829e25b433a7969c80325f9044c66c1bd822aa4bf21bd1c289bcbff799",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_comment",
+      "source": "a:\n    b\n. # sep\n. . c\n",
+      "sourceSha256": "7ee26e41cc9b22fcfdba0421e67b25ba35a32a8e5b1b612d1edbb26357ce05e3",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "wrap_fence",
+      "source": "a: x\n    b\n    ---\n    c\n",
+      "sourceSha256": "c9c9ca2f226e50685266dd9e39e0d6579aed0af99d465d8782f85e9550490e6e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "wrap_fence_child",
+      "source": "a: x\n    ---\n        c\n",
+      "sourceSha256": "2c98828d2f5d9402566a7176638718f490d0526e54538c2d23afb9b89a8bf0f5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "wrap_block",
+      "source": "a: x\n===\nq\n===\n    y\n",
+      "sourceSha256": "3da74c3e86a9ac986e99f6e331d711f455efdc755ff06826da4f52e3e19c8956",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "wrap_deeper",
+      "source": "a: x\n    b\n        c\n    d\ne\n",
+      "sourceSha256": "3621a8b580ce34259265e65c8c0336da4da66e86a0496472be533dc9a07a7984",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "wrap_inner",
+      "source": "a: b: x\n    d\n",
+      "sourceSha256": "04bc606653d8c8860f1a7fcc53ad6f0856f77a892c10017cf7fab55711d2e44a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "wrap_declaration",
+      "source": "x :int 5\n    y\n",
+      "sourceSha256": "3eb072ff365b7fdac2814296b4ac87acb308013796cc7eec05fbb06e428e190c",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "soft_then_zero",
+      "source": "a: b: x\ny\n",
+      "sourceSha256": "035ba366ac6982e15473473e8842f8bc7e075962e154c1b8b064a122faa92482",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "end_inside",
+      "source": "f:\n    x\n    end: f\ny\n",
+      "sourceSha256": "83d1b56204713a676b27b08b02ff2da18ea77cda782d54e9faf98919cab94e41",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "block",
+      "source": "x:\n===\ntext\n===\ny\n",
+      "sourceSha256": "aa08dd476c28fc9ebfdfcd90a128699dc37b929a7ca7abad2ddca8caca1690b5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "block_root",
+      "source": "===\ntext\n===\ny\n",
+      "sourceSha256": "f0ab86f363758f744e8521a1f75108bd30650ce3dfcb8dd4b7ba8104ee256917",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "block_empty",
+      "source": "a\n===\n===\n",
+      "sourceSha256": "1d4e669c284d2e96704833ffce6f32cc5f3515c0731f560b6e989b020806c789",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "block_fence",
+      "source": "a\n---\n===\ntext\n===\n",
+      "sourceSha256": "e6ecba7b6000ca6667407fe7d339f5563854bfdcb1e406e78635256b1d20d4e9",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "block_chain",
+      "source": "a: b: c\n===\nq\n===\n",
+      "sourceSha256": "fe50cc8f2d0146c173fcb4d9b67b37b6679f85b2e2161c5d94f450b2a323dcd9",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "block_blank",
+      "source": "x:\n===\n\ntext\n\n===\ny\n",
+      "sourceSha256": "da9f5ff454deb162e8a7190083621a2fc55da24fa3f7239cf8076050fe6c3a39",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "block_signs",
+      "source": "x:\n====\na === b\n====\n",
+      "sourceSha256": "e0cd5e8db4b95cb055cfca0632cd678c2a43d4fa0f5419b96cc9cae14c476e21",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "raw",
+      "source": "a\n***\nnote\n***\nb\n",
+      "sourceSha256": "2e7c52703103db3ff86c5dce40de8c9e955a73aa0ae1c93fb30995c5a3c60683",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "raw_stars",
+      "source": "a\n***\n****\n** x\n***\nb\n",
+      "sourceSha256": "eea326252e52a9b9e676fb1605237451e04a344477b3b7be428f531eb29abeb1",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "raw_at_end",
+      "source": "a\n***\n***",
+      "sourceSha256": "4ba6a202476f85436ecff7d9bc6eb6c3ac2960c71429b345cfe31ab0cdafb980",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "column_jump",
+      "source": "a:\n    b\n        c\n",
+      "sourceSha256": "426a968eb3f3efff7b16d35ca86df40f2db51280387dd4aee2e179e790134f70",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "column_first",
+      "source": "a:\n        b\n",
+      "sourceSha256": "a77aae8528ee9deacaf0b4a96ae5cbb505a12ed9f903a35d202429e2c81266cc",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "tabs",
+      "source": "a:\n\tb\n\t\tc\n        d\n",
+      "sourceSha256": "c63ea77fa1e0521827124bfc688cad3a761870c5d1968cc87ef9688c675fe9f5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dash_comment",
+      "source": "a:\n    b\n--- # done\nc\n",
+      "sourceSha256": "140734e0228b3928e4657ac797aacb7506ecd13e94141d0c0a39bf8d348120b5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "bom",
+      "source": "﻿a b\n",
+      "sourceSha256": "03f162aa0d895a0919e67c0334b5280e5b931d33527dc371edbb3d8e86fa3e8c",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "crlf",
+      "source": "a:\r\n    b\r\n\r\nc\r\n",
+      "sourceSha256": "0ddc5d07fc0ee20661c181fd723488891192f6272cb78bf965134ea2a92bd819",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "no_final_break",
+      "source": "a:\n    b",
+      "sourceSha256": "327b978a17ba219b065f178e8df1a9c56f19589267ca6825ae3f9f26d248e312",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "numbers",
+      "source": "f: 1 2U 0x10\n    g\n",
+      "sourceSha256": "717b2035d6216bd986a695d905b9a08043ae3120e220ba584d6874da48f7bb9c",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "declarations",
+      "source": "x :int 5\nlong:\n    c\n    7\n",
+      "sourceSha256": "7ce002279de0fa33e00a7221de8c4901b30f4653652e0bd1eab02bb6190eb0b3",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_dedent",
+      "source": "a:\n    b\n  c\n",
+      "sourceSha256": "d9b0a75ef2d15c382b5c66cd668ea46288a9f2788c2bf376fc5c65c5915d4982",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_dedent_wrap",
+      "source": "a: b: x\n        d\n    e\n",
+      "sourceSha256": "6f6d4f45695f5fd09b33726f8091e86cb03655fe8e0a941c0886a7ad6b96c4d7",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_unmatched",
+      "source": "a:\n    b\n        c\n     d\n",
+      "sourceSha256": "c49f40e7d481e2174151dd59605ae3f610f1d9c3be5e9256f9885a2b338de302",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_increase",
+      "source": "a:\n. . . b\n",
+      "sourceSha256": "03a9a568e8923b17bca3239898826341f2a71ac2ba90406cd53e7df216c6c47d",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_first_level",
+      "source": ". . . x\n",
+      "sourceSha256": "c47595e27aadbd33c92c8214e5f27670157f35ca65c1abf16abcd0864143e4e3",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_dashes_text",
+      "source": "--- x\n",
+      "sourceSha256": "7b59a8b6f87e381d9c588c06aba0a0c03d317c67aaf6f312b2b0286a5dea42e8",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_dashes_long",
+      "source": "---------------------------------------------------------------------------------\n",
+      "sourceSha256": "397f7a00869aca7d65ea6f62ca94fbc7d30be980568934b1a9b5f45b77701f58",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_raw_open",
+      "source": "a\n***\nnote\n",
+      "sourceSha256": "e327a0024840fd6a7dc01d8e58ace83126f0505421171238b0e25a99be752101",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_raw_text",
+      "source": "*** x\n***\n",
+      "sourceSha256": "2c732a17931f7e441dbbe274aa3a63b946483776e02b7acc08a11eade1a8b7e7",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_raw_long",
+      "source": "*********************************************************************************\n",
+      "sourceSha256": "8cf29b4e130449699b634c1ff29d7bbf5dd8a28b6d4a91f53df155fab153e189",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_block_open",
+      "source": "===\ntext\n",
+      "sourceSha256": "be86b4f8897d7f26642111c72d349dcd2c9b370436cc00a1b8aec257d014c817",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_block_text",
+      "source": "=== x\n===\n",
+      "sourceSha256": "b222f1c911ffaf71107445d27d0c6a41505601e8e6587b17a69234eeabf80ffd",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_block_long",
+      "source": "=================================================================================\n",
+      "sourceSha256": "ea7a0409effdeb35ce74ca2d43c110de5777649e6af3191dec3be822cbd8721d",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "call",
+      "source": "a(b)\n",
+      "sourceSha256": "afd6dea7677910cc73e59d8adb544ec12c3a1173634f519e4a67bc4d9c17b48e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "stars",
+      "source": "a\n** x\n",
+      "sourceSha256": "1fc69b9f17f2dd314969ae3fc3b26fe9dca24d537f4258dd0af86a8cb2140ba9",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dedent_many",
+      "source": "a:\n    b:\n        c:\n            d\ne\n",
+      "sourceSha256": "1c50c657f0a5b7881f9d8744b2d6afbcba987e2957c81474f34b3dc4363ed3b5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_dedent",
+      "source": "a\n.\n. . b\nc\n",
+      "sourceSha256": "6064adf0f847494cdb2d0162bcaba658f158ea20243c331de274e0c817ff878a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_delimiter",
+      "source": ". . .\nx\n",
+      "sourceSha256": "efa1afee4fa78fdf46cdca01296de3e03953f131c24b679f3e92cc619ac9cb30",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "marker_below",
+      "source": "x\n y\n  ---\n     c\na:\n d\n  ---\n     e\n",
+      "sourceSha256": "386c576cc74ba3422ba04c222278f60f3a7ac28b92ea9a73267b3cf4480fd1db",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_numbers",
+      "source": "x .5 .5e3\n(b, .713e12) f(.5,-.5)\nc:\n    .5 .5\n",
+      "sourceSha256": "6acaf1298f1a6e3c8bd910ebc6482d70ed445ae433710711b1ca1d7066327ecf",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_levels",
+      "source": "a:\n.5\nb:\n..5\nc:\n. 5\n",
+      "sourceSha256": "d1ae5fc7eecc94323255842b1755deccddafaaeaca21a9cb1f20fdc9ad9e7505",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "dot_words",
+      "source": "[TK..e, []] a..(2) b.. c\n",
+      "sourceSha256": "a92feacf2a71012a6b2f50cd5bbe51a49f747a1a94e12353cb91791413cee93d",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "number_spellings",
+      "source": "x 08 0x 1e 1e+x 1.2.foo 1..5\n",
+      "sourceSha256": "34481e35aa75788e8f48c78ff723fd1b4dd585742c250c09c50edcb99b501d45",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "depth_parts",
+      "source": "(a, .(2)) f(.(2), b) (a, .(2) + c)\n",
+      "sourceSha256": "693af41e9e269f7989ed1a8d37862931a49222dc3a6e1b8abe85dc04cbaf0c94",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_zero_word",
+      "source": "a\u0000b\n",
+      "sourceSha256": "3a100994c4e38751871e6e8eef9adad2b20177fdeaf650daacdcd74f4c9421e3",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_zero_exact",
+      "source": "x `a\u0000b`\n",
+      "sourceSha256": "b0dacd37ec149eea0694ce9f4fb761013e334e174bbb4d066ef1bdb84a74776d",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "refused_zero_string",
+      "source": "x \"a\u0000b\"\n",
+      "sourceSha256": "068c0a5ede1fc2b5255befb868058d64d649f640c69bdfa0c1cd38b33d214c8f",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "zero_raw",
+      "source": "\"\"\"a\u0000b\"\"\"\n===\nc\u0000\n===\nd # \u0000\n***\n\u0000\n***\n",
+      "sourceSha256": "a1e27cfa206b5004b5ef17459ab1d606ca27f3459e47168142f1b2d623d97812",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "end_words",
+      "source": "f:\n    x\nend: f\nreturn: 0\nuntil: y\n",
+      "sourceSha256": "b1a1414679dad28882a3d7572a9b09cbc9bdcc02412e4fc80c1b38b80bd8a4de",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "double_equals",
+      "source": "== x\n",
+      "sourceSha256": "de74f611a615a126fc7bbe9d8b2e9583354cc88c84b60748da911ef43dcfbcda",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "group_lines",
+      "source": "D: (\n    a\n    b\n        c\n    d\n)\n",
+      "sourceSha256": "1d9e91fab2ddf5bd3f6d120bdbba96591c9bb74e5822bdac6c2fd8e4a4e5c69e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "group_dots",
+      "source": "D: (\n. a\n. b\n)\n",
+      "sourceSha256": "466657869408ae23110cd0c4683e869872127a32ec89a4ac138ac35267402aed",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "group_comma",
+      "source": "f(a + 1,\n    b)\n",
+      "sourceSha256": "97fbe8aef5f8b794de019a5f903564b71f55f6d5e7558974f7a2d0008997308e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comma_expressions",
+      "source": "f(a, -b)\nf(a + 1, b)\nf(a b - c, d)\nf(a b, c)\nf(a -b)\n",
+      "sourceSha256": "15c732066b378b717bcbcbc997f9e3043024947d9f143d178f8e827983100a5a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comma_between",
+      "source": "f(a, b + c, d)\n",
+      "sourceSha256": "b333f7a625e97e884315afca9bb39396214c9cf616ac4ea21502cd353e0c712e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comma_body",
+      "source": "f:\n    n :int 1\n    x := y,\n    p@ := m\n    return: 0\n",
+      "sourceSha256": "cc16b0a14919143b52781e228738c8db9c4dd1c63cbbcf356d5897fca4727553",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comma_colon_frame",
+      "source": "f:\n    n :int 1\n    p@ := m,\n    return: 0\n",
+      "sourceSha256": "faf622087fcf73e403f6c9e11c72118afd8df1a064f42ad46523e871a19407fd",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comma_segments",
+      "source": "f(a - b, c d; e - f)\n",
+      "sourceSha256": "83dce992dbd08055718cc66dbf4c5e9c48626fe982a0d6ac81938ee14474a594",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comma_skipped",
+      "source": "f(a,, -b)\n",
+      "sourceSha256": "fd377b4839bce9ce06d56b17887df0b1ff563fba535c694cc2b68cea16b3fe2e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comma_trailing",
+      "source": "f(a - b,)\n",
+      "sourceSha256": "7ce120057efc522a8b8ff999c2e6e283e1dd5e8abb040fa82a17587c9445fe10",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "group_nested",
+      "source": "f(g(a\n        b)\n    c)\n",
+      "sourceSha256": "c9005b6f9ed9525631c24d27ec27a46ff9fea476ca88d02d3000dec3dbf66262",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "group_blank",
+      "source": "f: (1\n      \n    2)\n",
+      "sourceSha256": "fedc0e56dca8868495b06d0e37525e51c264612f65c406176c0e262585c87908",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "group_shallow",
+      "source": "D: (\n        a\n    b\n)\n",
+      "sourceSha256": "8009260db1e803ec756809bafb3a5587421a03e2ee1bec90f4357e232df0b7b2",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_mark",
+      "source": "{a}\n",
+      "sourceSha256": "2711b48410b73525fd07435b5b21e680638425df2ed3ac3e71a11ac85cd842cb",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_inline",
+      "source": "x: {color: red} a\n",
+      "sourceSha256": "1bd0589f34fd7c076084d64107a25bbcaba8aea6e17707d1325aa81b34682495",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_waits",
+      "source": "a:\n    b\n{m}\n    c\n",
+      "sourceSha256": "0e762b02d167e3818dab0e5780a6a143ed320d43c5b8d28932698db083d1139f",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_end",
+      "source": "a:\n    b\n{m}\n",
+      "sourceSha256": "78297ae34850dde7d549be10c7bb6551287e482371bff2fa5f0cbb7e90be4f1d",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_end_inline",
+      "source": "a: x\n{m}\n",
+      "sourceSha256": "a90bf16a089e9ab1bc05c9e145354f674778ce64f371bb8916568744d38db493",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_blank",
+      "source": "a:\n{m}\n\n    b: 1\n",
+      "sourceSha256": "c1797827a0de965e2454a072fb49441c07c9c9b6f1ff83447032548153f37d26",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_leading",
+      "source": "a:\n{c} b\n",
+      "sourceSha256": "6d3db51ce1c60b51f0e316a6a81bba99e36a887195d119359c230db1bf731d7a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_dashes",
+      "source": "a\n--- {m}\nb\n",
+      "sourceSha256": "63a70a9cf5e8c98a950f72fdae7eda31be686dbbd46ccef4e0426ec1161c252d",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_comment",
+      "source": "f(a {# )} b)\n",
+      "sourceSha256": "ab2c25de3b0e886b00f821df6a84dd0f9bda16833983e1030e8d3442720e4495",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_empty",
+      "source": "x: {}\n",
+      "sourceSha256": "33c519b3b5da1d5b57ef7257abf09197b3177e5c33f3cbd22a31010ccc2fc06c",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_spaced",
+      "source": "{ x }\ny: ( z\n)\n",
+      "sourceSha256": "8b21b3b66ab0b4702c5ddee96c0058008b0609abbaeff62d4d2e3da7049dbef6",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "mix_multiline",
+      "source": "x: {p: (q\n   r)}\ny: 1\n",
+      "sourceSha256": "800ff1716b09f98d6dc6c4644a75402fc5e3063191e18bd21c6234ba5e0b813a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "string_mark",
+      "source": "x: \"a{m}\" b, c\ny: 1\n",
+      "sourceSha256": "b3c6ad6b40c4171a91afd336353e6d058425632ce0e78e2e24dc1eb86ec52a44",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "string_mark_faults",
+      "source": "x: \"{(}{a ?}{z}\" y\n",
+      "sourceSha256": "cc1743a27cefb5cf110c43b46e320fc7cb292fabc6fedbba15ecac09d1457ffb",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "string_mark_unmatched",
+      "source": "x: \"\"\"{ \"{y}\" {z\"\"\"\n",
+      "sourceSha256": "6c1107509e614ef40e33e5a660c5cf65297d515824719c6d8d90aba43058bb21",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "string_mark_nested",
+      "source": "x: \"\"\"a{p: \"q{r}\"}\"\"\"\n",
+      "sourceSha256": "36ca8bef2a54508d3d0a9c36c8e95bbd15b993a927dcd451d86abfda0be6a8d6",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "string_mark_group",
+      "source": "D: (\n    \"{a}\" b\n)\n",
+      "sourceSha256": "e8c27e18ce2759c69c105b202b0dafcc6760a39b60e2420e20cfe72ed92d2d1f",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_atom",
+      "source": "#x\n",
+      "sourceSha256": "9f430b72724c5aa697049b77d6b466ea0f86a165c7ef75e1df131a7e80a85ea5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_paren",
+      "source": "x #)\n",
+      "sourceSha256": "163e3db7439ef0352dac50527c235096690de4f5fe629d0b915d00bc7c3af6ee",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_mark_paren",
+      "source": "x: a {#)} b\n",
+      "sourceSha256": "3d228279df0dbfb3a12a172ed96644eeb413920786de9f22cfcf52ebee79f15c",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_remainder",
+      "source": "x %(y + 1)\n",
+      "sourceSha256": "1f795e490cbc85fc5e5fee106196ec3beabdb8039bfa383c98bc31e2dcb8ce8a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_frame",
+      "source": "#x: 1\ny\n",
+      "sourceSha256": "ee5b4018d691bc0384217e05faee26bf8c4892367c05896a5f6042a673a3ed8e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_block",
+      "source": "#Draft:\n    title: \"Draft\"\n    pages: 12\nPublished:\n    title: \"First edition\"\n",
+      "sourceSha256": "7652c1f019f613fa66ac0a5e90a95ce9997081273c348b8926c1c0d95d9518c3",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_after_atom",
+      "source": "#Draft: 1\nx #(y + 1)\n",
+      "sourceSha256": "b64bf8d386ffb56eaec93ee4a2c6aefd9edc8d0dd1d0f31f3550b79a66c5f351",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_composite",
+      "source": "#a[i]: 1\n",
+      "sourceSha256": "f4bc4fe0b398d4ec000d0752d6d33b9ea9755c9a5fb66821409d67ce9458ad95",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_path",
+      "source": "#a\\b: 1\n",
+      "sourceSha256": "974f3287fb59fb2440aaac0425de4e6e8bbfea0a02f1221671912839048832e9",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_square",
+      "source": "#a[i] y\n",
+      "sourceSha256": "b369149c3f08cfd1d0fd8fa78fcd35c13e157c8365f14091ba22cbec3f6a276b",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_anonymous",
+      "source": "#(a b) c\n",
+      "sourceSha256": "5d51f0264c74b1d407aaccc51c0e253c14bf53ce880f134e7d58a2f06b2e22d8",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_after_comma",
+      "source": "#f(a), #g: 1\n",
+      "sourceSha256": "aeb5eda7f0c12d1505869c7dae0b267714f7936e99e8ffe1b733c2e6c5547f26",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_in_call",
+      "source": "f(a, #(b))\n",
+      "sourceSha256": "31d2f92f9cac46531bc3a5ef088ae1cfa99404d3167c05bf178a032d01204c23",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_declaration",
+      "source": "#int: x 5\n",
+      "sourceSha256": "c098f8691a47cc9cbc88e944792ad54fa55b4c45c43a86087fba49f20f2981c4",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_nested",
+      "source": "#x: f\n    #y: 1\nz\n",
+      "sourceSha256": "a1108ca45b4aea65d1ec3d8115b1f815d04553f95d8610c38eed591e3e2b4cbc",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_group",
+      "source": "D: (\n    a\n    #b:\n        c\n    d\n)\n",
+      "sourceSha256": "32ac17f16e650fbcb39a02f3f5fd92f7a7cca06127ad8512eafed53bd2e97960",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "off_lost",
+      "source": "#x: a ) b\n",
+      "sourceSha256": "628bf8f489546f1bf45a5d79f2d9ede87f4c965db804eac4be43f77dd5f5ddf9",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_places",
+      "source": "# top\nD:\n    # inner\n    f: a # tail\n",
+      "sourceSha256": "654a2d6b32ed3df6654ec832667835cadd33a90d064e99faddebdfd51f7cf1be",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_column0",
+      "source": "f:\n    a\n# note\n    b\n",
+      "sourceSha256": "435e7c40f6d7e383037c1fe2a7d33c62dfe6df6809e41056970f2888a2798fdf",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_deeper",
+      "source": "f:\n    a\n        # deep\nb\n",
+      "sourceSha256": "69cbade672928ce6d88e25eaf8c4144c618c74102f8415480610ab59d5aeaa13",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_order",
+      "source": "f:\n    a:\n        x\n# first\n        # second\n    b\n",
+      "sourceSha256": "407a40bf4db5e86bf61db5e544f5ce343b73ba8ae5212a4dab9c67be4576046b",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_blank",
+      "source": "f:\n    a\n    # in f\n\nb\n",
+      "sourceSha256": "4a5530931f04bb1fa5beaad72dd08791abe00c6e678f691e0e1e8c5f13cf2063",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_blank_root",
+      "source": "f:\n    a\n# root\n\nb\n",
+      "sourceSha256": "597c14a8dd78ac066d79ebcb803527fcc34f3ff95dc61b801dc561a37f08b182",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_last",
+      "source": "f:\n    a\n    # last",
+      "sourceSha256": "68007f06eb1966af9ea645057731a62c3362eef43397a209a15c164e6fe712af",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_raw",
+      "source": "a\n***\nnote one\n\nnote two\n***\nb\n",
+      "sourceSha256": "2a671075db3066a3c28d75cb2baee2490fd9bf5ea3c1836f5bb41b770e8e8f68",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_raw_empty",
+      "source": "***\n***\n",
+      "sourceSha256": "e015f4d5776553d1f740a6a66d3ba56db5e05d14f19be429db141f1ff370768e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_dashes",
+      "source": "a:\n    b\n--- # done\nc\n",
+      "sourceSha256": "140734e0228b3928e4657ac797aacb7506ecd13e94141d0c0a39bf8d348120b5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_dots",
+      "source": "a:\n    b\n. # sep\n. . c\n",
+      "sourceSha256": "7ee26e41cc9b22fcfdba0421e67b25ba35a32a8e5b1b612d1edbb26357ce05e3",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_before_dashes",
+      "source": "a:\n    b\n    # inside a\n---\nc\n",
+      "sourceSha256": "b8b7d6261046dfa242eb23bf7e9e2de2f8c88c0c2d9b2fc4cb77d35eaf434ef9",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_tail_only",
+      "source": "a: x\n    # c\nb\n",
+      "sourceSha256": "6ae8cd907b7217f97a9df5a931b850589e3165f7db6878feb2e979f29ee6cdec",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_tail_wrap",
+      "source": "a: x\n    # c\n    y\n",
+      "sourceSha256": "db53fc46b8f1abdada4096ded5182fb32462b16c2fb1e9aa1c6c6a8290cca43c",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_anonymous",
+      "source": "x\n    # c\n    y\n",
+      "sourceSha256": "101b28c89b77649100dd840548ef8733385d43c613da09bd58a92969b0f93eb2",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_head",
+      "source": "a: # head\n    b\n",
+      "sourceSha256": "724af0f91a7bf271d53467a3e0e2f0aa6f8524be7c2bde513c93a4aa1cb1dcb3",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_spaced_forms",
+      "source": "# x: 1\n#\n",
+      "sourceSha256": "3bf3aa92fd9eb4da925b7226ec3eaa7a34ebfebd15c4fdfb919e4bcef9cd2c3e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_in_mark",
+      "source": "x: a {# )} b\n",
+      "sourceSha256": "bede4a0051e821309daff50a3bb4adb99892f2386a9facfe71205495555dcc86",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_spaces",
+      "source": "#  two  spaces \t\r\n#\n",
+      "sourceSha256": "45ac53019ede6238f3d19a4dc1c5f19a642b6b98f73b7475b34c29dddfc83f99",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_group",
+      "source": "f(a, # one\n    b) # two\n",
+      "sourceSha256": "74fee426b1a8e82e0a0c9f4164f733fa1f65b21aaf42a3ef17b7a344ded453e0",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_disabled",
+      "source": "#x: 1 # off\ny\n",
+      "sourceSha256": "855e0b32b034d6b1c642940651bfa0a824cb0a63759a37eff3e1442f02614cc4",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_mix",
+      "source": "x: {a # in\n    b}\n",
+      "sourceSha256": "32bbac464b0d7bc154c2ca2b44b03b6c64d09a69286ec6a2d0bcf25c24f2ad30",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment_before_mark",
+      "source": "{a}\n# c\nx\n",
+      "sourceSha256": "d8d73423de913df843cb4bbc06cd45d32e11697bb48e498f71bad25f1a949712",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "syntax": {
+    "parser": "lmx-dev/js-parser",
+    "profile": "repair-2026-12-14",
+    "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+    "results": [
+      {
+        "source": "standalone_fence",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 2,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "nest",
+        "status": "parsed",
+        "statements": 5,
+        "tokens": 9,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "chain",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "chain_empty",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 5,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "anonymous",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 2,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "dedent_mid",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "blank",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "dedent does not match an established indentation level",
+            "line": 5,
+            "column": 1
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "blank_spaces",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "fence_open",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a deeper line has no open parent (source form outside documentation-parser subset)",
+            "line": 3,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "fence_close",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a deeper line has no open parent (source form outside documentation-parser subset)",
+            "line": 4,
+            "column": 9
+          }
+        ]
+      },
+      {
+        "source": "fence_root_deeper",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a deeper line has no open parent (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "fence_end",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "fence_twice",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a deeper line has no open parent (source form outside documentation-parser subset)",
+            "line": 5,
+            "column": 9
+          }
+        ]
+      },
+      {
+        "source": "fence_indented",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "an anonymous fence section is outside the bootstrap subset (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "fence_long",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "a deeper line has no open parent",
+            "line": 3,
+            "column": 5
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "dots",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "dot_first",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 3
+          }
+        ]
+      },
+      {
+        "source": "dot_gap",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 3
+          }
+        ]
+      },
+      {
+        "source": "dot_root",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "dot_item",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "dot_items",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "dot_comment",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 4,
+            "column": 3
+          }
+        ]
+      },
+      {
+        "source": "wrap_fence",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 7,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "wrap_fence_child",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "an anonymous fence section is outside the bootstrap subset (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "wrap_block",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 5,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "wrap_deeper",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 3,
+            "column": 9
+          }
+        ]
+      },
+      {
+        "source": "wrap_inner",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "wrap_declaration",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 5,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "soft_then_zero",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "end_inside",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 7,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "block",
+        "status": "partial",
+        "statements": 5,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 2,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 4,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "block_root",
+        "status": "partial",
+        "statements": 4,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 1,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 3,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "block_empty",
+        "status": "partial",
+        "statements": 3,
+        "tokens": 5,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 2,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 3,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "block_fence",
+        "status": "partial",
+        "statements": 4,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 3,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 5,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "block_chain",
+        "status": "partial",
+        "statements": 4,
+        "tokens": 10,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 2,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 4,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "block_blank",
+        "status": "partial",
+        "statements": 5,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 2,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 6,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "block_signs",
+        "status": "invalid",
+        "statements": 4,
+        "tokens": 10,
+        "errors": [
+          {
+            "phase": "expression",
+            "message": "a binary operator requires spaces on both sides",
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 2,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 4,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "raw",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw file comments are outside the bootstrap subset",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "raw_stars",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw file comments are outside the bootstrap subset",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "raw_at_end",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw file comments are outside the bootstrap subset",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "column_jump",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 3,
+            "column": 9
+          }
+        ]
+      },
+      {
+        "source": "column_first",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "tabs",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 3,
+            "column": 3
+          }
+        ]
+      },
+      {
+        "source": "dash_comment",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "bom",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unsupported source character '\\ufeff'",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "crlf",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "no_final_break",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "numbers",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "declarations",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "refused_dedent",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "dedent does not match an established indentation level",
+            "line": 3,
+            "column": 3
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "refused_dedent_wrap",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "dedent does not match an established indentation level",
+            "line": 3,
+            "column": 5
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "refused_unmatched",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 3,
+            "column": 9
+          }
+        ]
+      },
+      {
+        "source": "refused_increase",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "refused_first_level",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 1,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "refused_dashes_text",
+        "status": "invalid",
+        "statements": 1,
+        "tokens": 3,
+        "errors": [
+          {
+            "phase": "expression",
+            "message": "a prefix operator must adjoin its operand",
+            "line": 1,
+            "column": 3
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "refused_dashes_long",
+        "status": "invalid",
+        "statements": 1,
+        "tokens": 41,
+        "errors": [
+          {
+            "phase": "expression",
+            "message": "a prefix operator must adjoin its operand",
+            "line": 1,
+            "column": 81
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "refused_raw_open",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw file comments are outside the bootstrap subset",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "refused_raw_text",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw file comments are outside the bootstrap subset",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "refused_raw_long",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 41,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '**'",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "refused_block_open",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "refused_block_text",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 5,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 1,
+            "column": 1
+          },
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "refused_block_long",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 41,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "call",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "stars",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '**'",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "dedent_many",
+        "status": "parsed",
+        "statements": 5,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "dot_dedent",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 3,
+            "column": 3
+          }
+        ]
+      },
+      {
+        "source": "refused_delimiter",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 1,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "marker_below",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 2
+          }
+        ]
+      },
+      {
+        "source": "dot_numbers",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 19,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "dot_levels",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "dotted level notation is outside the bootstrap subset (source form outside documentation-parser subset)",
+            "line": 4,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "dot_words",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash",
+            "line": 1,
+            "column": 5
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "number_spellings",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "invalid C99 octal literal '08'",
+            "line": 1,
+            "column": 3
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "depth_parts",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 27,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '.'",
+            "line": 1,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "refused_zero_word",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "NUL outside a text literal",
+            "line": 1,
+            "column": 2
+          }
+        ]
+      },
+      {
+        "source": "refused_zero_exact",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "NUL in an exact identifier",
+            "line": 1,
+            "column": 3
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "refused_zero_string",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 2,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "zero_raw",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw quoted text is outside the bootstrap subset",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "end_words",
+        "status": "parsed",
+        "statements": 5,
+        "tokens": 12,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "double_equals",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 2,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '=='",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "group_lines",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "nested vertical fields inside a bounded region are outside the bootstrap subset",
+            "line": 4,
+            "column": 9
+          }
+        ]
+      },
+      {
+        "source": "group_dots",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "group_comma",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comma_expressions",
+        "status": "parsed",
+        "statements": 5,
+        "tokens": 37,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comma_between",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 10,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comma_body",
+        "status": "parsed",
+        "statements": 5,
+        "tokens": 17,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comma_colon_frame",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 14,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comma_segments",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 13,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comma_skipped",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comma_trailing",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 7,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "group_nested",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "nested vertical fields inside a bounded region are outside the bootstrap subset",
+            "line": 3,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "group_blank",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "blank physical line closes a block with a missing bracket",
+            "line": 1,
+            "column": 4
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "group_shallow",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "nested vertical fields inside a bounded region are outside the bootstrap subset",
+            "line": 3,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "mix_mark",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "mix_inline",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 1,
+            "column": 4
+          }
+        ]
+      },
+      {
+        "source": "mix_waits",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 4,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "mix_end",
+        "status": "partial",
+        "statements": 3,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 3,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "mix_end_inline",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "mix_blank",
+        "status": "partial",
+        "statements": 3,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "mix_leading",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "mix_dashes",
+        "status": "invalid",
+        "statements": 3,
+        "tokens": 7,
+        "errors": [
+          {
+            "phase": "expression",
+            "message": "a prefix operator must adjoin its operand",
+            "line": 2,
+            "column": 3
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "mix_comment",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "missing '}'",
+            "line": 1,
+            "column": 5
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "mix_empty",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 1,
+            "column": 4
+          }
+        ]
+      },
+      {
+        "source": "mix_spaced",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 8,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "mix_multiline",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 13,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 1,
+            "column": 4
+          }
+        ]
+      },
+      {
+        "source": "string_mark",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 9,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "string_mark_faults",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "string_mark_unmatched",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw quoted text is outside the bootstrap subset",
+            "line": 1,
+            "column": 4
+          }
+        ]
+      },
+      {
+        "source": "string_mark_nested",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw quoted text is outside the bootstrap subset",
+            "line": 1,
+            "column": 4
+          }
+        ]
+      },
+      {
+        "source": "string_mark_group",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_atom",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_paren",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 1,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_mark_paren",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "missing '}'",
+            "line": 1,
+            "column": 6
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "off_remainder",
+        "status": "invalid",
+        "statements": 1,
+        "tokens": 7,
+        "errors": [
+          {
+            "phase": "expression",
+            "message": "a binary operator requires spaces on both sides",
+            "line": 1,
+            "column": 3
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "off_frame",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 1,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_block",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "dedent does not match an established indentation level (source form outside documentation-parser subset)",
+            "line": 4,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "off_after_atom",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 1,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_composite",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_path",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_square",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_anonymous",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_after_comma",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_in_call",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "missing ')'",
+            "line": 1,
+            "column": 2
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "off_declaration",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_nested",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 1,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "off_group",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "nested vertical fields inside a bounded region are outside the bootstrap subset (source form outside documentation-parser subset)",
+            "line": 4,
+            "column": 9
+          }
+        ]
+      },
+      {
+        "source": "off_lost",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_places",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 5,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_column0",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_deeper",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_order",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_blank",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_blank_root",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_last",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_raw",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw file comments are outside the bootstrap subset",
+            "line": 2,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "comment_raw_empty",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "raw file comments are outside the bootstrap subset",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      },
+      {
+        "source": "comment_dashes",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_dots",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "unexpected dot before a designator; native fields use a backslash (source form outside documentation-parser subset)",
+            "line": 4,
+            "column": 3
+          }
+        ]
+      },
+      {
+        "source": "comment_before_dashes",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_tail_only",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_tail_wrap",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_anonymous",
+        "status": "unsupported",
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "source",
+            "message": "a vertical anonymous field after a scalar is outside the bootstrap subset",
+            "line": 3,
+            "column": 5
+          }
+        ]
+      },
+      {
+        "source": "comment_head",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 3,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_spaced_forms",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_in_mark",
+        "status": "invalid",
+        "errors": [
+          {
+            "phase": "source",
+            "message": "missing '}'",
+            "line": 1,
+            "column": 6
+          }
+        ],
+        "unsupported": []
+      },
+      {
+        "source": "comment_spaces",
+        "status": "parsed",
+        "statements": 0,
+        "tokens": 0,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_group",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_disabled",
+        "status": "parsed",
+        "statements": 1,
+        "tokens": 1,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment_mix",
+        "status": "partial",
+        "statements": 1,
+        "tokens": 6,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 1,
+            "column": 4
+          }
+        ]
+      },
+      {
+        "source": "comment_before_mark",
+        "status": "partial",
+        "statements": 2,
+        "tokens": 4,
+        "errors": [],
+        "unsupported": [
+          {
+            "phase": "expression",
+            "message": "unsupported expression start '{'",
+            "line": 1,
+            "column": 1
+          }
+        ]
+      }
+    ],
+    "execution": "completed"
+  },
+  "historicalSource": "lmx-dev/old/redesign/sonnet/parser-port/parser_stream_samples.py",
+  "kernel3GoldenGenerated": false
+}

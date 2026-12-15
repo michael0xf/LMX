@@ -1,0 +1,22 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_extras_whereami:
+    Facades:
+        wai_getExecutablePath :: os\path\whereami\case\mixed_ref_char_int_ref_int\out_capacity_dirname_length_to_int
+        wai_getModulePath :: os\path\whereami\case\mixed_ref_char_int_ref_int\out_capacity_dirname_length_to_int
+    Native:
+        wai_getExecutablePath :: os\path\whereami\case\mixed_ref_char_int_ref_int\out_capacity_dirname_length_to_int
+        wai_getModulePath :: os\path\whereami\case\mixed_ref_char_int_ref_int\out_capacity_dirname_length_to_int
+
+C99SignatureIndex_extras_whereami:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "extras:whereami"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_0fededaad974013c :@ ("WAI_PREFIX";"template";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"unexpanded_declarator_template";"C99AdapterPlans_extras_whereami\\Entries\\capi_0fededaad974013c";"")
+        capi_41dbd56714810e95 :@ ("wai_getModulePath";"function";"C99Signatures_extras_whereami\\Facades\\wai_getModulePath";"C99Signatures_extras_whereami\\Native\\wai_getModulePath";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_whereami\\Entries\\capi_41dbd56714810e95";"")
+        capi_5f8b741ff264264e :@ ("wai_getExecutablePath";"function";"C99Signatures_extras_whereami\\Facades\\wai_getExecutablePath";"C99Signatures_extras_whereami\\Native\\wai_getExecutablePath";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_whereami\\Entries\\capi_5f8b741ff264264e";"")
+        capi_8395c0af42323f77 :@ ("WAI_PREFIX";"function_macro";"";"";"";"";"NOT_A_FUNCTION_DECLARATION";"declared_source_profile_not_link_checked";"C99AdapterPlans_extras_whereami\\Entries\\capi_8395c0af42323f77";"")

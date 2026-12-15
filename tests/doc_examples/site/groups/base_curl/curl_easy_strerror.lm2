@@ -1,0 +1,2 @@
+const: address :@char net\curl\curl_easy_strerror(givenError)
+hasAddress :int (address != 0)

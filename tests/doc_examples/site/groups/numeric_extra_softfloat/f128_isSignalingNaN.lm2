@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
+if: flag
+    matches += 1

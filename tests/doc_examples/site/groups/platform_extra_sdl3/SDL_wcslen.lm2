@@ -1,0 +1,2 @@
+measured :size_t text\unicode\sdl\wcslen(wstr)
+atLeast16 :int (measured >= 16)

@@ -1,0 +1,2 @@
+observed :size_t crypto\mbedtls\mbedtls_mpi_size(X)
+matches :int (observed = expected)

@@ -1,0 +1,3 @@
+if: hasItem
+    archive\lzma_sdk\AesGenTables()
+    calls += 1

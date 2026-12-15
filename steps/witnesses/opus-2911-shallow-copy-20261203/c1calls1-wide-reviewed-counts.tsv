@@ -1,0 +1,6 @@
+part	programs	a4e	raw	with_35	with_40	previous_reviewed	a4e_pass_kept	previous_reviewed_pass_kept	timeout
+1	167	95	95	100	100	100	95	100	0
+2	166	99	98	104	106	106	99	106	0
+3	166	101	98	104	105	105	101	105	0
+4	166	99	96	101	103	103	99	103	0
+all	665	394	387	409	414	414	394	414	0

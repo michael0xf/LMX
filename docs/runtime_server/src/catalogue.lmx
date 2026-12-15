@@ -1,0 +1,232 @@
+# Capture the owner-selected clean L3Thread graph before compilation.
+# The caller may inspect this input even when it never requests a compilation.
+# fromLmx builds that clean graph; kernel toLmx emits any Structure/L3Thread.
+# No source reparse, extra serializer, resolver, graph watcher or object-ID map.
+# Provider slots below are required integration contracts, not implementations.
+# Bind real finite failure descriptions before use; named signatures alone do
+# not prove throws. Recoverable provider failures are LmxServerPortFailure.
+
+# Database keys identify one publication in one caller-supplied scope.
+# They are neither runtime addresses nor authority to mutate a live object.
+LmxCatalogueItemRef:
+    publication :[]char, item :[]char
+
+# A typed envelope for a prepared row. fields is ordinary LMX DATA matching
+# schema/catalogue.sql, with explicit absence and evidence where applicable.
+# recordKey belongs to this projection; kind is a schema record_kind value.
+LmxCatalogueFact:
+    recordKey :[]char, kind :[]char
+    fields :@
+
+# basis identifies the actual compiler input/observation, not a disk rebuild.
+# state is an owned provider cursor. Closing it releases only its own holds.
+LmxCatalogueCursor:
+    basis :@, state :@
+
+# hasValue=0 means exhaustion; value is then not read.
+# hasValue=1 means one initialized Fact. Other values are provider failures.
+# A returned Next/Fact retained by a result or failure obeys ordinary lifetime
+# after closeFacts/discard; it must not point into an expired cursor stack slot.
+LmxCatalogueNext:
+    hasValue :int
+    value :@LmxCatalogueFact
+
+LmxCatalogueProblem:
+    reason :[]char ""
+    limit :int 0
+    detail :@ 0
+
+LmxCatalogueProblemMake:
+    reason :[]char
+    limit :int
+    detail :@
+    return: @LmxCatalogueProblem
+    make:
+        problem :@ (merge(@LmxCatalogueProblem, ()))
+        sys.resize(problem\reason, length(reason))
+        problem\reason := reason
+        problem\limit := limit
+        problem\detail := detail
+        return: problem
+
+# openFacts consumes the owner-selected input graph and its observation basis before translation.
+# It does not compile, run initializers/tests, or analyse a second source graph.
+# Resolution facts may later be attached by the compiler for this exact input.
+# The declaration under context supplies a type or an expression of type lmx.
+# The receiver may read an ordinary caller field. Writing that field directly
+# also requires context on the source and the usual permission to write.
+# A graph declaration can serve many activations. Each call owns its formals,
+# including omitted inputs filled from active lexical DATA, and its locals.
+# An external lexical place keeps its owner's identity. An explicit reference
+# keeps its ordinary contract. A static parent edge cannot identify a live frame.
+# A catalogue of graph data cannot observe native L2 memory reads or writes.
+# Raw graph traversal observes modifiers/operators/bracket contents as ordinary
+# data and follows primitive/uninit links to arena records; it executes none.
+LmxCatalogueOpenFactsAPI :: (@: scope observation; return: @LmxCatalogueCursor; throws: copy(@LmxServerPortThrows))
+LmxCatalogueNextFactAPI :: (cursor :@LmxCatalogueCursor; return: @LmxCatalogueNext; throws: copy(@LmxServerPortThrows))
+LmxCatalogueCloseFactsAPI :: (cursor :@LmxCatalogueCursor)
+
+# A batch is staged and invisible as the active projection. append accepts one
+# prepared row; the provider owns staging in memory or its separate store.
+# The boundary's active-table replacement uses real SQLite bindings; preparation
+# does not hold an active-database write transaction across tests or endturn.
+# finishPrepared validates coverage and yields Stage; it neither publishes the
+# projection nor installs native code.
+# A ready Stage takes ownership of its prepared batch. Its retained metadata
+# and diagnostics must survive closeFacts/discard of the other work resources.
+# closeFacts/discard have no declared recoverable exits in this port contract.
+LmxCatalogueBeginAPI :: (@: scope basis; return: @; throws: copy(@LmxServerPortThrows))
+LmxCatalogueAppendAPI :: (batch :@; fact :@LmxCatalogueFact; throws: copy(@LmxServerPortThrows))
+LmxCatalogueFinishPreparedAPI :: (batch :@; return: @LmxServerStage; throws: copy(@LmxServerPortThrows))
+LmxCatalogueDiscardAPI :: (batch :@)
+
+# Registers a pending publication at the owner's real successful boundary.
+# The immediate Receipt is pending, not published (ok=0 plus explicit pending
+# payload). status reports the actual boundary outcome. No code after endturn
+# is used. SQLite commit does not roll back graph/native/external effects.
+LmxCatalogueStagePublicationAPI :: (scope :@; stage :@LmxServerStage; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueStatusAPI :: (scope :@; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+
+# query is text to search, not SQL. A typed null cursor starts the first page.
+# Every page carries publication/coverage/evidence and explicit continuation.
+# Old item/cursor publication keys must be rejected after projection replacement
+# when that publication is no longer available. History is optional.
+# A provider checks item.publication or the cursor's expected publication and
+# reads the requested keys in ONE SQLite read transaction. A mismatch reports
+# LmxServerPortFailure with reason catalogue-stale; an absent key in the matched
+# projection reports catalogue-key-not-found. Replies identify the actual
+# publication, compilation/observation basis and all relevant coverage facets.
+# Query limits must be positive and within the configured admitted bounds.
+# callers returns incoming call relations. dependencies returns outgoing
+# relations; reverse impact/reachability is a separate query, not a synonym.
+LmxCatalogueSearchAPI :: (scope :@; query :[]char; limit :int; cursor :@; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueDescribeAPI :: (scope :@; item :@LmxCatalogueItemRef; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueCallersAPI :: (scope :@; item :@LmxCatalogueItemRef; limit :int; cursor :@; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxCatalogueDependenciesAPI :: (scope :@; item :@LmxCatalogueItemRef; limit :int; cursor :@; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+
+LmxCataloguePort:
+    openFacts :@LmxCatalogueOpenFactsAPI
+    nextFact :@LmxCatalogueNextFactAPI
+    closeFacts :@LmxCatalogueCloseFactsAPI
+    begin :@LmxCatalogueBeginAPI
+    append :@LmxCatalogueAppendAPI
+    finishPrepared :@LmxCatalogueFinishPreparedAPI
+    discard :@LmxCatalogueDiscardAPI
+    stagePublication :@LmxCatalogueStagePublicationAPI
+    status :@LmxCatalogueStatusAPI
+    search :@LmxCatalogueSearchAPI
+    describe :@LmxCatalogueDescribeAPI
+    callers :@LmxCatalogueCallersAPI
+    dependencies :@LmxCatalogueDependenciesAPI
+
+# The actual collector policy is LMX: read one fact, validate the stream marker,
+# enforce an explicit finite budget, append, finish or release the staged batch.
+# It neither declares unresolved facts proven nor suppresses partial coverage.
+LmxCatalogueDrain:
+    port :@LmxCataloguePort
+    scope :@
+    cursor :@LmxCatalogueCursor
+    maxFacts :int
+    return: @LmxServerStage
+    collect:
+        throws: copy(@LmxServerPortThrows)
+        batch :@ port\begin(scope := scope, basis := cursor\basis)
+        transferred :int 0
+        finally:
+            if: transferred = 0
+                port\discard(batch := batch)
+        ---
+        count :int 0
+        while: 1
+            next :@LmxCatalogueNext port\nextFact(cursor := cursor)
+            if: next\hasValue = 0
+                prepared :@LmxServerStage port\finishPrepared(batch := batch)
+                if: prepared\ready = 1
+                    transferred := 1
+                    return: prepared
+                if: prepared\ready = 0
+                    return: prepared
+                throw: LmxServerPortFailure(prepared)
+            if: next\hasValue != 1
+                throw: LmxServerPortFailure(next)
+            if: count >= maxFacts
+                throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "fact-budget", limit := maxFacts, detail := next))
+            port\append(batch := batch, fact := next\value)
+            count += 1
+
+LmxCataloguePrepare:
+    port :@LmxCataloguePort
+    @: scope observation
+    maxFacts :int
+    return: @LmxServerStage
+    prepare:
+        throws: copy(@LmxServerPortThrows)
+        if: maxFacts < 0
+            throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "invalid-fact-budget", limit := maxFacts, detail := observation))
+        cursor :@LmxCatalogueCursor port\openFacts(scope := scope, observation := observation)
+        finally:
+            port\closeFacts(cursor := cursor)
+        return: LmxCatalogueDrain\collect(port := port, scope := scope, cursor := cursor, maxFacts := maxFacts)
+
+LmxCatalogueQueuePublication:
+    port :@LmxCataloguePort
+    scope :@
+    stage :@LmxServerStage
+    return: @LmxServerReceipt
+    queue:
+        throws: copy(@LmxServerPortThrows)
+        if: stage\ready = 0
+            return: stage\payload
+        if: stage\ready = 1
+            return: port\stagePublication(scope := scope, stage := stage)
+        throw: LmxServerPortFailure(stage)
+
+LmxCatalogueSearch:
+    port :@LmxCataloguePort
+    scope :@
+    query :[]char
+    limit :int
+    cursor :@ 0
+    return: @LmxServerReceipt
+    search:
+        throws: copy(@LmxServerPortThrows)
+        return: port\search(scope := scope, query := query, limit := limit, cursor := cursor)
+
+LmxCatalogueDescribe:
+    port :@LmxCataloguePort
+    scope :@
+    item :@LmxCatalogueItemRef
+    return: @LmxServerReceipt
+    describe:
+        throws: copy(@LmxServerPortThrows)
+        return: port\describe(scope := scope, item := item)
+
+LmxCatalogueCallers:
+    port :@LmxCataloguePort
+    scope :@
+    item :@LmxCatalogueItemRef
+    limit :int
+    cursor :@ 0
+    return: @LmxServerReceipt
+    callers:
+        throws: copy(@LmxServerPortThrows)
+        return: port\callers(scope := scope, item := item, limit := limit, cursor := cursor)
+
+LmxCatalogueDependencies:
+    port :@LmxCataloguePort
+    scope :@
+    item :@LmxCatalogueItemRef
+    limit :int
+    cursor :@ 0
+    return: @LmxServerReceipt
+    dependencies:
+        throws: copy(@LmxServerPortThrows)
+        return: port\dependencies(scope := scope, item := item, limit := limit, cursor := cursor)
+
+LmxCatalogueStatus:
+    port :@LmxCataloguePort
+    scope :@
+    return: @LmxServerReceipt
+    status:
+        throws: copy(@LmxServerPortThrows)
+        return: port\status(scope := scope)

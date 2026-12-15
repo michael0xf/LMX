@@ -1,0 +1,10 @@
+# S3_element_refused_no_write: the second element is out of the row's range: every admission is made before the first write, so the first element is not written either
+# Form: [3]i8: d := [3]int: s with 300
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing); SPEC-L1-4 (the converter refuses 300)
+Case:
+    [3]i8: d [1 2 3]
+    int: seen 0
+    run:
+        [3]int: s [5 300 7]
+        data\d := s
+        data\seen := 1

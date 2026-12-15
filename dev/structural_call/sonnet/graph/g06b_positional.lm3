@@ -1,0 +1,16 @@
+# Constrained reference, positional actuals.
+SumSignature :: (int: a; int: b; return: int)
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    end: sum
+end: SumContext
+Main:
+    @SumSignature: sumPtr SumContext\sum
+    Observed\seen := sumPtr(2 3)

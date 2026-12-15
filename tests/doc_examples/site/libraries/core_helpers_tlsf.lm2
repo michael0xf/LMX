@@ -1,0 +1,4 @@
+PoolAlignment:
+    return: size_t
+    run:
+        return: os\memory\tlsf\tlsf_align_size()

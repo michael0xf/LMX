@@ -1,0 +1,3 @@
+value :int 7
+p :@int (cast: (@int) @value)
+return: @value

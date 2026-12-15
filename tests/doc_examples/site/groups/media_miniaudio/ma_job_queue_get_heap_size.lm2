@@ -1,0 +1,9 @@
+PendingJobs:
+    const: queue :@audio\miniaudio\ma_job_queue_config
+    return: int
+    run:
+        bytes :size_t 0
+        status :audio\miniaudio\ma_result audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 8192

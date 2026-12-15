@@ -1,0 +1,18 @@
+# Witness: a block of четырёх безымянных присваиваний; формы с четырьмя формалами нет — блок исполняется
+# Перевод (правило 48): блок C в DATA main_case; форма call(C) сохранена (пин: seen 1111).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: C (
+        Observed\seen := Observed\seen + 1
+        Observed\seen := Observed\seen + 10
+        Observed\seen := Observed\seen + 100
+        Observed\seen := Observed\seen + 1000
+    )
+    main:
+        int: k 0
+        call(C)
+    end: main
+)
+main_case\main()

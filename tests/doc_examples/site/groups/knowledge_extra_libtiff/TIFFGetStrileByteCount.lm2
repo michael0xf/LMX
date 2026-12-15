@@ -1,0 +1,2 @@
+measured :uint64_t image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+atLeast16 :int (measured >= 16)

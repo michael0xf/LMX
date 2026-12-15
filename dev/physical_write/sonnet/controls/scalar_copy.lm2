@@ -1,0 +1,30 @@
+# scalar_copy: a scalar of another type written by a path is copied into a new cell: a later bare assignment to the local place does not change the field (design table 3.1, Fable 7.2).
+# Expected after the change: the exit is 43, the element of T at the index the field holds (3); 49 would mean that the field follows d.
+# Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
+(
+    @: S (
+        int: x 1
+    )
+)
+@: T (
+    int: t0 40
+    int: t1 41
+    int: t2 42
+    int: t3 43
+    int: t4 44
+    int: t5 45
+    int: t6 46
+    int: t7 47
+    int: t8 48
+    int: t9 49
+)
+fn: main () int (size_t: d 3; size_t: later 9)
+    @: shared node[0]
+    shared\S\x := d
+    d := later
+    @: p int T[shared\S\x]
+    return: \p
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,44 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_numeric_extra_fp16:
+    Facades:
+        fp16_alt_from_fp32_value :: number\float\fp16\case\float\f_to_uint16_t
+        fp16_alt_to_fp32_bits :: number\float\fp16\case\uint16_t\h_to_uint32_t
+        fp16_alt_to_fp32_value :: number\float\fp16\case\uint16_t\h_to_float
+        fp16_ieee_from_fp32_value :: number\float\fp16\case\float\f_to_uint16_t
+        fp16_ieee_to_fp32_bits :: number\float\fp16\case\uint16_t\h_to_uint32_t
+        fp16_ieee_to_fp32_value :: number\float\fp16\case\uint16_t\h_to_float
+        lmx_fp16_alt_from_float :: number\float\fp16\case\float\value_to_uint16_t
+        lmx_fp16_alt_to_float :: number\float\fp16\case\uint16_t\encoded_to_float
+        lmx_fp16_ieee_from_float :: number\float\fp16\case\float\value_to_uint16_t
+        lmx_fp16_ieee_to_float :: number\float\fp16\case\uint16_t\encoded_to_float
+    Native:
+        fp16_alt_from_fp32_value :: number\float\fp16\case\float\f_to_uint16_t
+        fp16_alt_to_fp32_bits :: number\float\fp16\case\uint16_t\h_to_uint32_t
+        fp16_alt_to_fp32_value :: number\float\fp16\case\uint16_t\h_to_float
+        fp16_ieee_from_fp32_value :: number\float\fp16\case\float\f_to_uint16_t
+        fp16_ieee_to_fp32_bits :: number\float\fp16\case\uint16_t\h_to_uint32_t
+        fp16_ieee_to_fp32_value :: number\float\fp16\case\uint16_t\h_to_float
+        lmx_fp16_alt_from_float :: number\float\fp16\case\float\value_to_uint16_t
+        lmx_fp16_alt_to_float :: number\float\fp16\case\uint16_t\encoded_to_float
+        lmx_fp16_ieee_from_float :: number\float\fp16\case\float\value_to_uint16_t
+        lmx_fp16_ieee_to_float :: number\float\fp16\case\uint16_t\encoded_to_float
+
+C99SignatureIndex_numeric_extra_fp16:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "numeric_extra:fp16"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_116ba00baa7b24a7 :@ ("lmx_fp16_alt_from_float";"function";"C99Signatures_numeric_extra_fp16\\Facades\\lmx_fp16_alt_from_float";"C99Signatures_numeric_extra_fp16\\Native\\lmx_fp16_alt_from_float";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_116ba00baa7b24a7";"")
+        capi_13a34a69631f0371 :@ ("lmx_fp16_ieee_from_float";"function";"C99Signatures_numeric_extra_fp16\\Facades\\lmx_fp16_ieee_from_float";"C99Signatures_numeric_extra_fp16\\Native\\lmx_fp16_ieee_from_float";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_13a34a69631f0371";"")
+        capi_21e753e6992e30af :@ ("lmx_fp16_alt_to_float";"function";"C99Signatures_numeric_extra_fp16\\Facades\\lmx_fp16_alt_to_float";"C99Signatures_numeric_extra_fp16\\Native\\lmx_fp16_alt_to_float";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_21e753e6992e30af";"")
+        capi_28c5f578890d1dbf :@ ("fp16_ieee_to_fp32_bits";"static_inline";"C99Signatures_numeric_extra_fp16\\Facades\\fp16_ieee_to_fp32_bits";"C99Signatures_numeric_extra_fp16\\Native\\fp16_ieee_to_fp32_bits";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_28c5f578890d1dbf";"")
+        capi_489e42148ed8b5b6 :@ ("fp16_ieee_to_fp32_value";"static_inline";"C99Signatures_numeric_extra_fp16\\Facades\\fp16_ieee_to_fp32_value";"C99Signatures_numeric_extra_fp16\\Native\\fp16_ieee_to_fp32_value";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_489e42148ed8b5b6";"")
+        capi_787b339a01eaeb12 :@ ("fp16_alt_from_fp32_value";"static_inline";"C99Signatures_numeric_extra_fp16\\Facades\\fp16_alt_from_fp32_value";"C99Signatures_numeric_extra_fp16\\Native\\fp16_alt_from_fp32_value";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_787b339a01eaeb12";"")
+        capi_d4fe9dfd00889900 :@ ("fp16_alt_to_fp32_value";"static_inline";"C99Signatures_numeric_extra_fp16\\Facades\\fp16_alt_to_fp32_value";"C99Signatures_numeric_extra_fp16\\Native\\fp16_alt_to_fp32_value";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_d4fe9dfd00889900";"")
+        capi_e39a35e284e54833 :@ ("lmx_fp16_ieee_to_float";"function";"C99Signatures_numeric_extra_fp16\\Facades\\lmx_fp16_ieee_to_float";"C99Signatures_numeric_extra_fp16\\Native\\lmx_fp16_ieee_to_float";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_e39a35e284e54833";"")
+        capi_e913ebfed223b8ee :@ ("fp16_ieee_from_fp32_value";"static_inline";"C99Signatures_numeric_extra_fp16\\Facades\\fp16_ieee_from_fp32_value";"C99Signatures_numeric_extra_fp16\\Native\\fp16_ieee_from_fp32_value";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_e913ebfed223b8ee";"")
+        capi_e9c66d559c0d3541 :@ ("fp16_alt_to_fp32_bits";"static_inline";"C99Signatures_numeric_extra_fp16\\Facades\\fp16_alt_to_fp32_bits";"C99Signatures_numeric_extra_fp16\\Native\\fp16_alt_to_fp32_bits";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_numeric_extra_fp16\\Entries\\capi_e9c66d559c0d3541";"")

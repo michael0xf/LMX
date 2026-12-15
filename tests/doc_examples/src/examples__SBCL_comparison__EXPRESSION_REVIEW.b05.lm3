@@ -1,0 +1,16 @@
+Numbers:
+    int: a b c d e
+    return: int
+    add:
+        return: a + b + c + d + e
+
+# Invoke Example\prepare before translating Example\run.
+Example:
+    myOp :@ nil
+    return: @
+    prepare:
+        throws: copy(@(asOperand\throws))
+        \myOp := asOperand(@(Numbers\add), @(FxOperatorTemplates\binary))
+        return: myOp
+    run:
+        return: ((Numbers\add(1 2 3 4 5)); (1 myOp (2 3 4 5)))

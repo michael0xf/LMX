@@ -1,0 +1,51 @@
+# Contract assertions for the new constructors, not a recorded execution.
+RepairGraphCheck:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(256U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        int: one := 1, two := 2
+        integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+        left :@byte Records\arena_description_source\write(arena integer @one)
+        right :@byte Records\arena_description_source\write(arena integer @two)
+        head :@KernelLmx Names\arena_bytes_count\intern(arena "+" 1U)
+        operation :@KernelLmx SyntaxGraph\arena_parent_name_left_right_count\operation(arena 0 head left right 2U)
+        if: operation = 0 || length(operation) != 2U || Names\arena_address\lookup(arena operation) != head
+            return: 2
+        operands :@@ (cast: (@@) operation\storage)
+        if: operands[0] != left || operands[1] != right
+            return: 3
+        # An LMX stream keeps both items, without silently reducing them.
+        stream :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+        values :@@ (cast: (@@) stream\storage)
+        values[0] := operation
+        values[1] := right
+        path :@KernelLmx SyntaxGraph\arena_parent_items_count\path(arena 0 values 2U)
+        if: path = 0 || length(path) != 2U || ((cast: (@@) path\storage))[0] != operation
+            return: 4
+        members :@ 0
+        if: Modifiers\head_address\contains(@members left) != 0
+            return: 5
+        if: Modifiers\arena_head_address\add(arena @members left) != 0 || Modifiers\arena_head_address\add(arena @members left) != 0
+            return: 6
+        if: Modifiers\head_address\contains(@members left) = 0 || Modifiers\head_address\contains(@members right) != 0
+            return: 7
+        if: Modifiers\arena_head_address\remove(arena @members left) != 0 || Modifiers\head_address\contains(@members left) != 0
+            return: 8
+        # Re-evaluating one written shape creates two local descriptors.
+        axes :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        axes_slots :@@ (cast: (@@) axes\storage)
+        count :size_t 2U
+        axes_slots[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @count)
+        @KernelLmx:
+            first := FrameTypes\frame_arena_element_axes\create(arena integer axes)
+            second := FrameTypes\frame_arena_element_axes\create(arena integer axes)
+        if: first = 0 || second = 0 || first = second
+            return: 9
+        # Missing selected source must not turn into implicit zero/default.
+        label :@KernelLmx Names\arena_bytes_count\intern(arena "x" 1U)
+        if: SyntaxGraph\arena_type_name_source\single(arena integer label 0) != 0
+            return: 10
+        Arena\arena\release(arena)
+        return: 0

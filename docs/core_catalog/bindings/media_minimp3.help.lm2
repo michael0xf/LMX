@@ -1,0 +1,106 @@
+C99Help_media_minimp3:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "media:minimp3"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "audio.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/media_minimp3.lmx"
+    methodGuide :[]char "help/media_minimp3.md#method-capi_7e39e65659d399ff"
+    Brief:
+        title :[]char "MPEG audio detection"
+        summary :[]char "Detect and decode MPEG audio from explicit memory buffers or streams."
+        operation :[]char "Sixteen zero bytes contain neither an ID3 tag nor a valid MPEG audio frame."
+        nativeSymbol :[]char "mp3dec_detect_buf"
+        cDeclaration :[]char "int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "48e3a085f0e1a99446b34614e1e7f17f09dc2e82"
+        license :[]char "CC0-1.0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Обнаружение MPEG-аудио"
+            summary :[]char "Обнаружение и декодирование MPEG-аудио из явных буферов памяти или потоков."
+            operation :[]char "Шестнадцать нулевых байтов не содержат ни ID3-тега, ни корректного MPEG-аудиокадра."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_7e39e65659d399ff"
+        adapter :[]char "audio\\mp3dec_detect_buf"
+        call :[]char "audio\\mp3dec_detect_buf"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "buf"
+            meaning :[]char "Exactly 16 readable zero bytes."
+        argument01:
+            name :[]char "buf_size"
+            meaning :[]char "Actual byte count."
+            valueNotation :[]char "16"
+    ---
+    Examples:
+        usage:
+            const: buf :@uint8_t
+            buf_size :size_t
+            return: int
+            run:
+                return: audio\mp3dec_detect_buf(buf buf_size)
+    ---
+    Tests:
+        file :[]char "media_minimp3.help.lm2"
+        entry :[]char "C99Help_media_minimp3\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_media_minimp3\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Sixteen zero bytes contain neither an ID3 tag nor a valid MPEG audio frame."
+        behavior:
+            const: buf :@uint8_t
+            buf_size :size_t
+            return: int
+            check:
+                const: input00_00 :@uint8_t buf
+                input00_01 :size_t buf_size
+                actual00 :int C99Help_media_minimp3\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (-4)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            line :int 45
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "MP3D_E_USER is -4."
+            sha256 :[]char "ec1240ad4f29961ed83a9da160fcb190ce2253b618aaae36dfbd7bab4d5eedcf"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            line :int 285
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Memory detection routes to the common detector."
+            sha256 :[]char "ec1240ad4f29961ed83a9da160fcb190ce2253b618aaae36dfbd7bab4d5eedcf"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            line :int 323
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "A buffer without a valid frame returns MP3D_E_USER."
+            sha256 :[]char "ec1240ad4f29961ed83a9da160fcb190ce2253b618aaae36dfbd7bab4d5eedcf"
+        upstream000:
+            url :[]char "https://codeload.github.com/lieff/minimp3/tar.gz/48e3a085f0e1a99446b34614e1e7f17f09dc2e82"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/lieff/minimp3"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h"
+            line :int 285
+            kind :[]char "header_implementation"
+            symbol :[]char "mp3dec_detect_buf"
+            sha256 :[]char "ec1240ad4f29961ed83a9da160fcb190ce2253b618aaae36dfbd7bab4d5eedcf"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-285"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=ru#line-285"

@@ -1,0 +1,1 @@
+int: observed := image\stb\stbir_resize_extended(resize), matches := observed = expected

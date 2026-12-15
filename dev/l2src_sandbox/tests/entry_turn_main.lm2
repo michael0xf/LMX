@@ -1,0 +1,5 @@
+fn: entry_turn_seven (int: x) int
+    return: x + 6
+end: entry_turn_seven
+
+return: entry_turn_seven(1)

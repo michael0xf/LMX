@@ -1,0 +1,3 @@
+if: hasItem
+    image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
+    calls += 1

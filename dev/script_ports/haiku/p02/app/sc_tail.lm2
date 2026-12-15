@@ -1,0 +1,603 @@
+
+# ---- file system walks (os_directory_entries; symbolic links are not followed, none occur in the inputs) ----
+fn: name_ends (char@: name; char@: suffix) int
+    size_t: l c.strlen(name)
+    size_t: s c.strlen(suffix)
+    if: l < s
+        return: 0
+    ---
+    if: c.strcmp(name + (l - s), suffix) = 0
+        return: 1
+    ---
+    return: 0
+end: name_ends
+
+# Files below dir, named rel + name (rel posix, "" at the top); suffix 0 takes every file; skip_dir names a subtree to omit.
+fn: walk_files (char@: dir; char@: rel; char@: suffix; char@: skip_dir; char@@@: out; size_t@: nout; size_t@: cout) int
+    char@@: names 0
+    unsigned@: kinds 0
+    size_t: cnt 0U
+    if: os_directory_entries(dir, @ names, @ kinds, @ cnt) != 0
+        return: 0
+    ---
+    size_t: i 0U
+    while: i < cnt
+        char@: nm names[i]
+        if: kinds[i] = 2U
+            if: c.strcmp(nm, skip_dir) != 0
+                char@: full txt_cat(txt_cat(dir, "\\"), nm)
+                char@: subrel txt_cat(rel, txt_cat(nm, "/"))
+                walk_files(full, subrel, suffix, skip_dir, out, nout, cout)
+            ---
+        else:
+            if: kinds[i] = 0U
+                int: take 0
+                if: suffix = 0
+                    take := 1
+                else:
+                    if: name_ends(nm, suffix) != 0
+                        take := 1
+                    ---
+                ---
+                if: take != 0
+                    vpush_char(out, nout, cout, txt_cat(rel, nm))
+                ---
+            ---
+        ---
+        i := i + 1U
+    ---
+    fs_entries_free(names, kinds, cnt)
+    return: 0
+end: walk_files
+
+# ---- Markdown links: re.findall(r"\[[^\]]*\]\(([^)]+)\)") and the local-link checks ----
+fn: scheme_char (unsigned: b) int
+    if: re_word(b) != 0 && b != 95U
+        return: 1
+    ---
+    if: b = 43U || b = 45U || b = 46U
+        return: 1
+    ---
+    return: 0
+end: scheme_char
+
+fn: hex_value (unsigned: b) int
+    if: b > 47U && b < 58U
+        return: (cast: (int) b) - 48
+    ---
+    if: b > 64U && b < 71U
+        return: (cast: (int) b) - 55
+    ---
+    if: b > 96U && b < 103U
+        return: (cast: (int) b) - 87
+    ---
+    return: -1
+end: hex_value
+
+# urllib.parse.unquote for the bytes of one link (percent escapes become bytes)
+fn: unquote_text (char@: raw; size_t: n) char@
+    char@: out c.malloc(n + 1U)
+    if: out = 0
+        return: 0
+    ---
+    size_t: i 0U
+    size_t: m 0U
+    while: i < n
+        int: hi -1
+        int: lo -1
+        if: raw[i] = 37 && i + 2U < n
+            hi := hex_value(byte_at(raw, i + 1U))
+            lo := hex_value(byte_at(raw, i + 2U))
+        ---
+        if: hi >= 0 && lo >= 0
+            out[m] := (cast: (char) (hi * 16 + lo))
+            i := i + 3U
+        else:
+            out[m] := raw[i]
+            i := i + 1U
+        ---
+        m := m + 1U
+    ---
+    out[m] := 0
+    return: out
+end: unquote_text
+
+# path.parent / relative on Windows: an absolute or drive-relative value replaces the directory
+fn: join_link (char@: md_dir; char@: rel) char@
+    if: rel[0] = 47 || rel[0] = 92 || rel[1] = 58
+        return: rel
+    ---
+    return: txt_cat(txt_cat(md_dir, "\\"), rel)
+end: join_link
+
+fn: check_links (char@: md_rel_bs; char@: md_dir; char@: text; size_t: n; size_t@: links; char@@@: errs; size_t@: nerr; size_t@: cerr) int
+    size_t: i 0U
+    while: i < n
+        if: text[i] != 91
+            i := i + 1U
+        else:
+            size_t: j i + 1U
+            while: j < n && text[j] != 93
+                j := j + 1U
+            ---
+            int: matched 0
+            size_t: a 0U
+            size_t: b 0U
+            if: j + 1U < n && text[j] = 93 && text[j + 1U] = 40
+                a := j + 2U
+                size_t: k a
+                while: k < n && text[k] != 41
+                    k := k + 1U
+                ---
+                if: k < n && k > a
+                    matched := 1
+                    b := k
+                ---
+            ---
+            if: matched != 0
+                # re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", link)
+                int: scheme 0
+                if: re_letter(byte_at(text, a)) != 0
+                    size_t: q a + 1U
+                    while: q < b && scheme_char(byte_at(text, q)) != 0
+                        q := q + 1U
+                    ---
+                    if: q < b && text[q] = 58
+                        scheme := 1
+                    ---
+                ---
+                if: scheme = 0 && text[a] != 35
+                    size_t: h a
+                    while: h < b && text[h] != 35
+                        h := h + 1U
+                    ---
+                    size_t: qq a
+                    while: qq < h && text[qq] != 63
+                        qq := qq + 1U
+                    ---
+                    if: qq > a
+                        char@: rel_raw txt_ndup(text + a, qq - a)
+                        size_t: rl 0U
+                        char@: rel unquote_text(rel_raw, qq - a)
+                        rl := c.strlen(rel)
+                        if: rl > 0U
+                            links[0] := links[0] + 1U
+                            char@: target join_link(md_dir, rel)
+                            if: os_path_kind(target) = 0
+                                vpush_char(errs, nerr, cerr, txt_cat(txt_cat(txt_cat(md_rel_bs, ": missing local link "), rel), ""))
+                            ---
+                        ---
+                    ---
+                ---
+                i := b + 1U
+            else:
+                i := i + 1U
+            ---
+        ---
+    ---
+    return: 0
+end: check_links
+
+
+fn: uniq_sorted (char@@: items; size_t: n) size_t
+    if: n = 0U
+        return: 0U
+    ---
+    size_t: w 1U
+    size_t: r 1U
+    while: r < n
+        if: c.strcmp(items[r], items[w - 1U]) != 0
+            items[w] := items[r]
+            w := w + 1U
+        ---
+        r := r + 1U
+    ---
+    return: w
+end: uniq_sorted
+
+# ---- the retained Java manifest ----
+fn: json_text (char@: data; size_t: count; size_t: row; char@: key) char@
+    size_t: value_at 0U
+    size_t: value_after 0U
+    size_t: decoded 0U
+    char@: value 0
+    if: dj_property(data, count, row, key, @ value_at, @ value_after) != 1 || dj_string(data, count, value_at, @ value, @ decoded, @ value_after) != 0
+        return: 0
+    ---
+    if: value = 0 || c.strlen(value) != decoded
+        return: 0
+    ---
+    return: value
+end: json_text
+
+fn: file_matches_sha (char@: path; char@: want) int
+    size_t: ln 0U
+    char@: buf file_read(path, @ ln)
+    if: buf = 0
+        return: 0
+    ---
+    char@: hex c.malloc(65U)
+    int: same 0
+    if: hex != 0 && sha256_bytes(buf, ln, hex) = 0 && c.strcmp(hex, want) = 0
+        same := 1
+    ---
+    c.free(buf)
+    return: same
+end: file_matches_sha
+
+# ---- report ----
+fn: emit_hashes (c.FILE@: out; char@@: names; char@@: hexes; size_t: ns) int
+    if: ns = 0U
+        c.fprintf(out, "  \"input_sha256\": {},\n")
+        return: 0
+    ---
+    c.fprintf(out, "  \"input_sha256\": {\n")
+    size_t: i 0U
+    while: i < ns
+        c.fprintf(out, "    ")
+        dj_write_string(out, names[i], c.strlen(names[i]))
+        c.fprintf(out, ": ")
+        dj_write_string(out, hexes[i], c.strlen(hexes[i]))
+        if: i + 1U < ns
+            c.fprintf(out, ",\n")
+        else:
+            c.fprintf(out, "\n")
+        ---
+        i := i + 1U
+    ---
+    c.fprintf(out, "  },\n")
+    return: 0
+end: emit_hashes
+
+fn: emit_errors (c.FILE@: out; char@@: errs; size_t: nerr; int: indent_list) int
+    if: nerr = 0U
+        c.fprintf(out, "  \"errors\": []")
+        return: 0
+    ---
+    c.fprintf(out, "  \"errors\": [\n")
+    size_t: i 0U
+    while: i < nerr
+        c.fprintf(out, "    ")
+        dj_write_string(out, errs[i], c.strlen(errs[i]))
+        if: i + 1U < nerr
+            c.fprintf(out, ",\n")
+        else:
+            c.fprintf(out, "\n")
+        ---
+        i := i + 1U
+    ---
+    c.fprintf(out, "  ]")
+    return: 0
+end: emit_errors
+
+fn: emit_report (c.FILE@: out; char@: stamp; char@: status; size_t: ns; size_t: nd; size_t: links; size_t: retained; char@@: names; char@@: hexes; char@@: errs; size_t: nerr) int
+    c.fprintf(out, "{\n")
+    c.fprintf(out, "  \"generated_utc\": \"%s\",\n", stamp)
+    c.fprintf(out, "  \"status\": \"%s\",\n", status)
+    c.fprintf(out, "  \"scope\": \"text, references, first path steps, limited delimiters/indentation, links and original-byte preservation\",\n")
+    c.fprintf(out, "  \"lmx_files\": %zu,\n", ns)
+    c.fprintf(out, "  \"project_definitions\": %zu,\n", nd)
+    c.fprintf(out, "  \"local_links_checked\": %zu,\n", links)
+    c.fprintf(out, "  \"original_files_verified\": %zu,\n", retained)
+    emit_hashes(out, names, hexes, ns)
+    emit_errors(out, errs, nerr, 1)
+    c.fprintf(out, ",\n")
+    c.fprintf(out, "  \"not_run\": [\n")
+    c.fprintf(out, "    \"production LMX parsing\",\n")
+    c.fprintf(out, "    \"LMX TYPE/effect admission\",\n")
+    c.fprintf(out, "    \"LMX interpretation/native execution\",\n")
+    c.fprintf(out, "    \"native incremental P0 integration\"\n")
+    c.fprintf(out, "  ]\n")
+    c.fprintf(out, "}\n")
+    return: 0
+end: emit_report
+
+fn: emit_summary (c.FILE@: out; char@: status; size_t: ns; size_t: nd; size_t: links; size_t: retained; char@@: errs; size_t: nerr) int
+    c.fprintf(out, "{\n")
+    c.fprintf(out, "  \"status\": \"%s\",\n", status)
+    c.fprintf(out, "  \"lmx_files\": %zu,\n", ns)
+    c.fprintf(out, "  \"project_definitions\": %zu,\n", nd)
+    c.fprintf(out, "  \"local_links_checked\": %zu,\n", links)
+    c.fprintf(out, "  \"original_files_verified\": %zu,\n", retained)
+    emit_errors(out, errs, nerr, 1)
+    c.fprintf(out, "\n}\n")
+    return: 0
+end: emit_summary
+
+# UTC timestamp in the format of datetime.isoformat(); the fraction is zero in this port.
+fn: gen_stamp () char@
+    size_t: secs (cast: (size_t) c.time(0))
+    size_t: days secs / 86400U
+    size_t: rem secs % 86400U
+    size_t: z days + 719468U
+    size_t: era z / 146097U
+    size_t: doe z - era * 146097U
+    size_t: yoe (doe - doe / 1460U + doe / 36524U - doe / 146096U) / 365U
+    size_t: y yoe + era * 400U
+    size_t: doy doe - (365U * yoe + yoe / 4U - yoe / 100U)
+    size_t: mp (5U * doy + 2U) / 153U
+    size_t: d doy - (153U * mp + 2U) / 5U + 1U
+    size_t: m 0U
+    if: mp < 10U
+        m := mp + 3U
+    else:
+        m := mp - 9U
+    ---
+    if: m <= 2U
+        y := y + 1U
+    ---
+    char@: buf c.malloc(64U)
+    if: buf = 0
+        return: 0
+    ---
+    c.snprintf(buf, 64U, "%04zu-%02zu-%02zuT%02zu:%02zu:%02zu.000000+00:00", y, m, d, rem / 3600U, (rem % 3600U) / 60U, rem % 60U)
+    return: buf
+end: gen_stamp
+
+# ---- the whole check ----
+fn: list_sources (char@: base; char@@@: names; size_t@: ns; size_t@: cs) int
+    char@: folders "examples"
+    size_t: f 0U
+    while: f < 3U
+        if: f = 0U
+            folders := "examples"
+        ---
+        if: f = 1U
+            folders := "p0"
+        ---
+        if: f = 2U
+            folders := "src"
+        ---
+        char@@: ents 0
+        unsigned@: kinds 0
+        size_t: cnt 0U
+        if: os_directory_entries(txt_cat(txt_cat(base, "\\"), folders), @ ents, @ kinds, @ cnt) = 0
+            char@@: local c.calloc(cnt + 1U, sizeof(char@))
+            size_t: nl 0U
+            size_t: k 0U
+            while: k < cnt
+                if: kinds[k] = 0U && name_ends(ents[k], ".lmx") != 0
+                    local[nl] := txt_cat(txt_cat(folders, "/"), ents[k])
+                    nl := nl + 1U
+                ---
+                k := k + 1U
+            ---
+            sort_names(local, nl, 1)
+            k := 0U
+            while: k < nl
+                vpush_char(names, ns, cs, local[k])
+                k := k + 1U
+            ---
+            fs_entries_free(ents, kinds, cnt)
+        ---
+        f := f + 1U
+    ---
+    return: 0
+end: list_sources
+
+fn: static_run (char@: base) int
+    char@@: names 0
+    size_t: ns 0U
+    size_t: cs 0U
+    list_sources(base, @ names, @ ns, @ cs)
+    char@@: texts c.calloc(ns + 1U, sizeof(char@))
+    char@@: codes c.calloc(ns + 1U, sizeof(char@))
+    char@@: hashes c.calloc(ns + 1U, sizeof(char@))
+    size_t@: lens c.calloc(ns + 1U, c.sizeof(c.size_t))
+    if: texts = 0 || codes = 0 || hashes = 0 || lens = 0
+        return: 2
+    ---
+    char@@: errs 0
+    size_t: nerr 0U
+    size_t: cerr 0U
+    char@@: dnames 0
+    size_t: nd 0U
+    size_t: capd 0U
+    char@@: fields 0
+    size_t: nfl 0U
+    size_t: capfl 0U
+    # first loop: each source as the Python loop does
+    size_t: i 0U
+    while: i < ns
+        char@: full txt_cat(txt_cat(base, "/"), names[i])
+        if: read_source(full, @ texts[i], @ lens[i], @ hashes[i]) != 0
+            c.fprintf(c.stderr, "Cannot read %s as UTF-8 text\n", names[i])
+            return: 1
+        ---
+        if: mask_code(texts[i], lens[i], @ codes[i]) != 0
+            vpush_char(@ errs, @ nerr, @ cerr, txt_cat(names[i], ": unfinished literal in limited lexical check"))
+        ---
+        size_t: t 0U
+        if: c.memchr(texts[i], 9, lens[i]) != 0
+            vpush_char(@ errs, @ nerr, @ cerr, txt_cat(names[i], ": tab indentation"))
+        ---
+        lint_lines(names[i], texts[i], lens[i], @ errs, @ nerr, @ cerr)
+        stack_check(names[i], codes[i], lens[i], @ errs, @ nerr, @ cerr)
+        if: has_sync(codes[i], lens[i]) != 0
+            vpush_char(@ errs, @ nerr, @ cerr, txt_cat(names[i], ": L3 draft uses synchronized"))
+        ---
+        defs_scan(names[i], codes[i], lens[i], @ dnames, @ nd, @ capd, @ fields, @ nfl, @ capfl, @ errs, @ nerr, @ cerr)
+        i := i + 1U
+    ---
+    # second loop: undefined project names and first path steps
+    i := 0U
+    while: i < ns
+        names_check(names[i], codes[i], lens[i], @ dnames, @ nd, @ fields, @ nfl, @ errs, @ nerr, @ cerr)
+        i := i + 1U
+    ---
+    # links of every Markdown file below base (java_original excluded), in sorted order
+    char@@: mds 0
+    size_t: nmd 0U
+    size_t: cmd 0U
+    walk_files(base, "", ".md", "java_original", @ mds, @ nmd, @ cmd)
+    sort_names(mds, nmd, 1)
+    size_t: links 0U
+    size_t: k 0U
+    while: k < nmd
+        char@: md_full txt_cat(txt_cat(base, "/"), mds[k])
+        size_t: mlen 0U
+        char@: mtext 0
+        char@: mhash 0
+        size_t: mtl 0U
+        if: read_source(md_full, @ mtext, @ mtl, @ mhash) != 0
+            c.fprintf(c.stderr, "Cannot read %s as UTF-8 text\n", mds[k])
+            return: 1
+        ---
+        char@: md_bs txt_ndup(mds[k], c.strlen(mds[k]))
+        size_t: p 0U
+        while: md_bs[p] != 0
+            if: md_bs[p] = 47
+                md_bs[p] := 92
+            ---
+            p := p + 1U
+        ---
+        size_t: last 0U
+        size_t: sc 0U
+        while: sc < c.strlen(md_bs)
+            if: md_bs[sc] = 92
+                last := sc
+            ---
+            sc := sc + 1U
+        ---
+        char@: md_dir txt_cat(base, "\\")
+        if: last > 0U
+            md_dir := txt_cat(txt_cat(base, "\\"), txt_ndup(md_bs, last))
+        ---
+        char@: md_name txt_cat(txt_cat(base, "\\"), md_bs)
+        check_links(md_bs, md_dir, mtext, mtl, @ links, @ errs, @ nerr, @ cerr)
+        k := k + 1U
+    ---
+    # retained Java tree and its manifest
+    size_t: retained 0U
+    char@: man_path txt_cat(base, "\\validation\\java_original_manifest.json")
+    if: os_path_kind(man_path) != 0
+        size_t: mn 0U
+        char@: mraw file_read(man_path, @ mn)
+        if: mraw = 0
+            return: 1
+        ---
+        size_t: mobj 0U
+        size_t: mend 0U
+        if: dj_document(mraw, mn, @ mobj, @ mend) != 2
+            return: 1
+        ---
+        size_t: fv 0U
+        size_t: fa 0U
+        if: dj_property(mraw, mn, mobj, "files", @ fv, @ fa) != 1 || mraw[fv] != 91
+            return: 1
+        ---
+        char@@: mpaths 0
+        char@@: mshas 0
+        size_t: npaths 0U
+        size_t: cpaths 0U
+        size_t: nsh 0U
+        size_t: csh 0U
+        size_t: row dj_ws(mraw, fa, fv + 1U)
+        while: row < fa && mraw[row] != 93
+            if: dj_span(mraw, fa, row, @ mend) != 2
+                return: 1
+            ---
+            char@: rpath json_text(mraw, fa, row, "path")
+            char@: rsha json_text(mraw, fa, row, "sha256")
+            if: rpath = 0 || rsha = 0
+                return: 1
+            ---
+            vpush_char(@ mpaths, @ npaths, @ cpaths, rpath)
+            vpush_char(@ mshas, @ nsh, @ csh, rsha)
+            if: dj_array_next(mraw, fa, mend, @ row) != 0
+                return: 1
+            ---
+        ---
+        char@@: actual 0
+        size_t: nact 0U
+        size_t: cact 0U
+        walk_files(txt_cat(base, "\\java_original"), "", 0, "", @ actual, @ nact, @ cact)
+        char@@: sm c.calloc(npaths + 1U, sizeof(char@))
+        size_t: q 0U
+        while: q < npaths
+            sm[q] := mpaths[q]
+            q := q + 1U
+        ---
+        sort_names(sm, npaths, 0)
+        sort_names(actual, nact, 0)
+        size_t: nm2 uniq_sorted(sm, npaths)
+        size_t: na2 uniq_sorted(actual, nact)
+        int: same_tree 1
+        if: nm2 != na2
+            same_tree := 0
+        else:
+            q := 0U
+            while: q < nm2
+                if: c.strcmp(sm[q], actual[q]) != 0
+                    same_tree := 0
+                ---
+                q := q + 1U
+            ---
+        ---
+        if: same_tree = 0
+            vpush_char(@ errs, @ nerr, @ cerr, "retained Java tree differs from original inventory")
+        ---
+        size_t: r 0U
+        while: r < npaths
+            char@: full_java txt_cat(txt_cat(base, "\\java_original\\"), mpaths[r])
+            int: ok 0
+            if: os_path_kind(full_java) != 0 && file_matches_sha(full_java, mshas[r]) != 0
+                ok := 1
+            ---
+            if: ok = 0
+                vpush_char(@ errs, @ nerr, @ cerr, txt_cat("retained Java changed: ", mpaths[r]))
+            ---
+            retained := retained + 1U
+            r := r + 1U
+        ---
+    else:
+        vpush_char(@ errs, @ nerr, @ cerr, "missing original Java preservation manifest")
+    ---
+    # report
+    char@: status "STATIC_CHECKS_PASS"
+    if: nerr > 0U
+        status := "STATIC_CHECKS_FAIL"
+    ---
+    char@: stamp gen_stamp()
+    char@: out_path txt_cat(base, "\\validation\\static_report.json")
+    c.FILE@: fout os_file_open(out_path, "w")
+    if: fout = 0
+        c.fprintf(c.stderr, "Cannot write static_report.json\n")
+        return: 1
+    ---
+    emit_report(fout, stamp, status, ns, nd, links, retained, names, hashes, errs, nerr)
+    int: bad c.ferror(fout) != 0
+    if: c.fclose(fout) != 0
+        bad := 1
+    ---
+    if: bad != 0
+        c.fprintf(c.stderr, "Cannot write static_report.json\n")
+        return: 1
+    ---
+    emit_summary(c.stdout, status, ns, nd, links, retained, errs, nerr)
+    if: nerr > 0U
+        return: 1
+    ---
+    return: 0
+end: static_run
+
+
+
+fn: static_cli (int: argc; char@@: argv) int
+    char@: full os_self()
+    size_t: full_bytes 0U
+    if: full = 0 && argc > 0
+        if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
+            full := 0
+        ---
+    ---
+    if: full = 0
+        c.fprintf(c.stderr, "Cannot resolve the executable path.\n")
+        return: 1
+    ---
+    char@: validation os_path_dirname(full)
+    char@: base os_path_dirname(validation)
+    c.free(full)
+    int: rc static_run(base)
+    return: rc
+end: static_cli

@@ -1,0 +1,24 @@
+# Witness: L2: в теле метода — вложенное тело того же вызова; base видно и пишется внутри записи; inner — свой (пин: result 84).
+# Перевод (правило 48): данные fn — DATA области; запись L2: в теле сохранена.
+@: Observed (
+    int: result 0
+)
+@: OuterArea (
+    int: base 1
+    int: total 0
+    return: int
+    outer(
+        L2:
+            int: inner 40
+            base := inner + 2
+        total := base * 2
+        return: total
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\result := OuterArea\outer()
+    end: main
+)
+main_case\main()

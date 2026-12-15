@@ -1,0 +1,3 @@
+if: settingsChanged
+    audio\modem\quiet\quiet_set_last_error(err)
+    settingsChanged := 0

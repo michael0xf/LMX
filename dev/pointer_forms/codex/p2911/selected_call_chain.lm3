@@ -1,0 +1,35 @@
+D:
+    return: int
+    int: v 1
+    int: v 2
+    Run:
+        return: v
+    end: Run
+Good:
+    return: int
+    int: v 7
+    int: w 9
+    Run:
+        return: v
+    end: Run
+Relay:
+    return: int
+    bad:
+        return: D\Run()
+    good:
+        return: Good\Run()
+    end: good
+Use:
+    int: seen 0
+    bad:
+        data\seen := Relay\bad()
+    good:
+        data\seen := Relay\good()
+    keep:
+        data\seen := 42
+    replace_field:
+        D[2] := Good[2]
+        data\seen := Relay\bad()
+    replace_method:
+        D[3] := Good[3]
+        data\seen := Relay\bad()

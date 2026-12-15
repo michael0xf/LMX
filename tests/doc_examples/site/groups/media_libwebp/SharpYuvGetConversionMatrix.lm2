@@ -1,0 +1,2 @@
+const: address :@image\libwebp\SharpYuvConversionMatrix image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+hasAddress :int (address != 0)

@@ -1,0 +1,10 @@
+# S3_mismatch_no_write: a source of another length is refused before the first write: the destination prints as it was
+# Form: data\d := s, d of 4, s of 3
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    [4]int: d [1 2 3 4]
+    int: seen 0
+    run:
+        [3]int: s [7 8 9]
+        data\d := s
+        data\seen := 1

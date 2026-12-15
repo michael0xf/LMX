@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
+matched :int (observed = expectedStatus)

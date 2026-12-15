@@ -1,0 +1,13 @@
+Transfer:
+    db :@
+    int: fromId toId amount
+    body:
+        throws: Funds
+        int: a := db\readLocked(fromId), b := db\readLocked(toId)
+        if: amount < 0 || fromId = toId || a < amount
+            throw: Funds()
+        db\write(fromId, a - amount)
+        db\write(toId, b + amount)
+    execute:
+        throws: Funds
+        db\atomic(@body)

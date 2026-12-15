@@ -1,0 +1,1 @@
+int: observed := archive\miniz\mz_inflateEnd(pStream), matches := observed = expected

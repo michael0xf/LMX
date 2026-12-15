@@ -1,0 +1,62 @@
+# Slice 307 (CALL-WHOLE-ARGUMENTS-STRUCTURE): a call with one Structure argument whose direct fields name the formals is
+# the call with those fields as its arguments -- the basic rule.  k (Q: q; int: z 0) given QZ (int: z 5; Q: q) with QZ\q\z = 1:
+# q <- QZ\q and z <- QZ\z, no default -- 15; the explicit supply k(q := QZ) is the other spelling: q <- QZ, z its default 0, 50.
+# Entry 7; 80.. the failing check.
+@: Q (
+    int: z 1
+)
+@: QZ (
+    int: z 5
+    Q: q
+)
+@: Seen (
+    int: qz 0
+    int: z 0
+    int: n 0
+)
+@: KArea (
+    Q: q
+    int: z 0
+    return: int
+    k(
+        Seen\n := Seen\n + 1
+        Seen\qz := q\z
+        Seen\z := z
+        return: q\z * 10 + z
+    )
+)
+@: DirectArea (
+    return: int
+    direct(
+        return: KArea\k(QZ)
+    )
+)
+@: NamedArea (
+    return: int
+    named(
+        return: KArea\k(q := QZ)
+    )
+)
+@: RunArea (
+    return: int
+    run(
+        QZ\q\z := 1
+        if: DirectArea\direct() != 15
+            return: 80
+        if: Seen\qz != 1
+            return: 81
+        if: Seen\z != 5
+            return: 82
+        if: NamedArea\named() != 50
+            return: 83
+        if: Seen\qz != 5 || Seen\z != 0
+            return: 84
+        if: Seen\n != 2
+            return: 85
+        return: 7
+    )
+)
+
+int: code RunArea\run()
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

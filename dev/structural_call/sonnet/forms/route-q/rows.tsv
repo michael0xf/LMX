@@ -1,0 +1,4 @@
+runs	q1_const_structure.lm2	5	n
+runs	q2_no_const.lm2	5	n
+runs	q3_independent_lone.lm2	5	n
+runs	q4_const_place.lm2	7	n

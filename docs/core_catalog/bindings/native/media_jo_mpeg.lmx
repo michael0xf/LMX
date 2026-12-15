@@ -1,0 +1,23 @@
+C99Native_media_jo_mpeg:
+    component :[]char "media:jo_mpeg"
+    Types:
+        lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2:
+            source :[]char "const unsigned char *"
+            role :[]char "parameter"
+    Entries:
+        capi_4b1df25f0240a045:
+            symbol :[]char "jo_write_mpeg"
+            header :[]char "jo_mpeg.h"
+            signature :[]char "extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width , int height , int fps )"
+            source :[]char "third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 44
+            Aliases:
+                item0 :[]char "lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2"
+            Conditions:
+                item0 :[]char "ifndef JO_INCLUDE_MPEG_H"
+            Targets:
+                item0 :[]char "LMX::jo_mpeg"

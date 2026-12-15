@@ -1,0 +1,1 @@
+int: measured := db\sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16

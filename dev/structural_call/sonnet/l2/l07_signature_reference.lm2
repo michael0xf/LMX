@@ -1,0 +1,17 @@
+# The norm example with the constrained reference.
+SumSignature :: (int: a; int: b; return: int)
+SumContext:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    end: sum
+end: SumContext
+fn: main () int
+    @SumSignature: sumPtr SumContext\sum
+    if: sumPtr(a := 2; b := 3) != 5
+        return: 1
+    ---
+    return: 0
+end: main

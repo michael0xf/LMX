@@ -1,0 +1,2 @@
+observed :uint8_t random\pcg_c\pcg_output_rxs_m_16_8(state)
+matches :int (observed = expected)

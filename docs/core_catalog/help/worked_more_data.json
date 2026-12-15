@@ -1,0 +1,2357 @@
+[
+  {
+    "id": "more_data_ryu_decimal",
+    "component": "core_helpers:ryu",
+    "method": "capi_186a896bcd88ac05",
+    "methods": [
+      "capi_03546f11cfae0158"
+    ],
+    "title": {
+      "ru": "Записать десятичную цену и малое число",
+      "en": "Format a decimal price and a small number"
+    },
+    "ru": [
+      "Запишем цену с двумя цифрами после точки и отдельно представим малое число в краткой форме. Варианты buffered_n возвращают число записанных байтов без завершающего нуля.",
+      "Добавим нуль в свободную ячейку каждого буфера и проверим строки 12.50 и 1.25E-7. Фиксированная точность подходит для вывода цены, краткая запись сохраняет значение числа."
+    ],
+    "en": [
+      "Format a price with two decimal places and a small number in a short representation. The buffered_n variants return the byte count without a terminating zero.",
+      "Add a zero in each buffer’s remaining space and verify 12.50 and 1.25E-7. Fixed precision suits a price display, while the short representation preserves the numeric value."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_ryu_decimal.c",
+    "lmx": "docs/core_catalog/examples/more_data_ryu_decimal.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c",
+        "third_party/lmx_c99_compact/vendor/ryu/ryu/d2fixed.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/ryu"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "price 12.50; small 1.25E-7\n"
+  },
+  {
+    "id": "more_data_nanopb_varint",
+    "component": "archives:nanopb",
+    "method": "capi_a54e4a7cd9436da1",
+    "methods": [
+      "capi_c147d1fb808842eb",
+      "capi_8176051447849d37",
+      "capi_749724f6a09cbfc0",
+      "capi_bc02e1b443fd3ecf",
+      "capi_d4b0434a59cbbe38"
+    ],
+    "title": {
+      "ru": "Записать поле Protocol Buffers вручную",
+      "en": "Encode a Protocol Buffers field explicitly"
+    },
+    "ru": [
+      "Соберём одно поле: номер 1, целое значение 150. Тег задаёт номер поля и способ записи, а varint хранит небольшие целые в переменном числе байтов.",
+      "Получаем точные байты 08 96 01; чтение восстанавливает тег и значение 150 и исчерпывает вход. Оба потока используют буфер вызывающей стороны."
+    ],
+    "en": [
+      "Build one field with field number 1 and integer value 150. Its tag describes the field number and encoding, while varint uses a variable byte count for small integers.",
+      "The exact bytes are 08 96 01; decoding recovers the tag and value 150 and consumes the input. Both streams borrow the caller’s buffer."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_nanopb_varint.c",
+    "lmx": "docs/core_catalog/examples/more_data_nanopb_varint.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/nanopb/pb_common.c",
+        "third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c",
+        "third_party/lmx_c99_compact/vendor/nanopb/pb_decode.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/nanopb"
+      ],
+      "defines": [
+        "PB_C99_STATIC_ASSERT=1"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "field 1: 150; encoded bytes: 3\n"
+  },
+  {
+    "id": "more_data_klib_string",
+    "component": "base:klib",
+    "method": "capi_1c72c7eb93234261",
+    "methods": [
+      "capi_75c86f02252f7967",
+      "capi_dc2863b7a3402dba",
+      "capi_285eea2cfa0cb52b",
+      "capi_36e1c3ab5cc97d26"
+    ],
+    "title": {
+      "ru": "Собрать строку с числом и передать буфер",
+      "en": "Build a string with a number and transfer its buffer"
+    },
+    "ru": [
+      "Динамическая строка kstring увеличивает буфер по мере добавления текста. Соберём имя датчика и его номер, затем отделим готовый буфер от структуры.",
+      "Проверим строку sensor-42 и длину 9. После ks_release структура пуста, а полученный буфер освобождает вызывающая сторона."
+    ],
+    "en": [
+      "A kstring grows its buffer as text is appended. Build a sensor name and number, then detach the finished buffer from the string structure.",
+      "Verify sensor-42 and length 9. After ks_release the structure is empty and the caller releases the detached buffer."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_klib_string.c",
+    "lmx": "docs/core_catalog/examples/more_data_klib_string.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/klib"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "sensor-42\n"
+  },
+  {
+    "id": "more_data_stc_string_view",
+    "component": "base:stc",
+    "method": "capi_aec28bc82f1ddabd",
+    "methods": [
+      "capi_5d176f98dd5ad980",
+      "capi_20db4cab7d6d259c",
+      "capi_752c9c7fd337df97",
+      "capi_04ddced93b6bd8e3"
+    ],
+    "title": {
+      "ru": "Выделить значение из представления строки",
+      "en": "Extract a value through a string view"
+    },
+    "ru": [
+      "Представление csview хранит адрес и длину текста без копирования. Уберём пробелы по краям и выделим значение после знака равенства.",
+      "Исходная строка остаётся прежней, а представление значения равно blue и занимает четыре байта. Все представления действительны, пока жив исходный текст."
+    ],
+    "en": [
+      "A csview stores a text address and length without copying. Trim surrounding spaces and select the value after the equals sign.",
+      "The original text is unchanged; the value view equals blue and spans four bytes. Each view remains valid while its source text is alive."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_stc_string_view.c",
+    "lmx": "docs/core_catalog/examples/more_data_stc_string_view.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/stc/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "color: blue\n"
+  },
+  {
+    "id": "more_data_wapcaplet_intern",
+    "component": "netsurf_extra:libwapcaplet",
+    "method": "capi_6ed903f5d6d05d4f",
+    "methods": [
+      "capi_f546403665630b2b"
+    ],
+    "title": {
+      "ru": "Сопоставить интернированные имена",
+      "en": "Compare interned names"
+    },
+    "ru": [
+      "Интернирование хранит одинаковые строки в общей записи. Получим два имени color и одно COLOR, затем сравним имена без учёта регистра.",
+      "Одинаковые имена имеют один адрес, а сравнение с COLOR возвращает истину. Каждую полученную ссылку освобождаем; общая запись удаляется при последней ссылке."
+    ],
+    "en": [
+      "Interning stores equal strings in a shared entry. Obtain two color names and one COLOR name, then compare the names without case sensitivity.",
+      "Equal names share an address and the comparison with COLOR succeeds. Release every acquired reference; the shared entry is removed with its last reference."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_wapcaplet_intern.c",
+    "lmx": "docs/core_catalog/examples/more_data_wapcaplet_intern.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libwapcaplet/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/netsurf_extra",
+        "targets": [
+          "lmx_ns_wapcaplet"
+        ],
+        "archives": [
+          "liblmx_ns_wapcaplet.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_NETSURF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "shared name: color; case-insensitive match\n"
+  },
+  {
+    "id": "more_data_cgltf_transform",
+    "component": "documents:cgltf",
+    "method": "capi_638011558c3e39a9",
+    "methods": [
+      "capi_fba943c21f20a301",
+      "capi_fc4a7701e044c46e",
+      "capi_3584c5cfd7558263"
+    ],
+    "title": {
+      "ru": "Прочитать преобразование узла glTF",
+      "en": "Read a glTF node transform"
+    },
+    "ru": [
+      "Разберём сцену glTF с одним узлом, смещённым на 2, 3 и 4 по трём осям. Мировая матрица объединяет собственное преобразование узла с преобразованиями родителей.",
+      "Проверим сцену и элементы матрицы: диагональ равна единице, смещение равно (2, 3, 4). Весь разобранный документ освобождается одним cgltf_free."
+    ],
+    "en": [
+      "Parse a glTF scene containing one node translated by 2, 3 and 4 along the three axes. A world matrix combines a node’s local transform with its ancestors’ transforms.",
+      "Validate the scene and inspect its matrix: diagonal entries are one and translation is (2, 3, 4). One cgltf_free releases the parsed document."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_cgltf_transform.c",
+    "lmx": "docs/core_catalog/examples/more_data_cgltf_transform.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/documents/src/cgltf.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cgltf"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "world translation: 2, 3, 4\n"
+  },
+  {
+    "id": "more_data_fast_obj_triangle",
+    "component": "documents:fast_obj",
+    "method": "capi_41fe1c6e5be4d9fe",
+    "methods": [
+      "capi_9b483bfca972ec7c"
+    ],
+    "title": {
+      "ru": "Прочитать треугольник Wavefront OBJ",
+      "en": "Read a Wavefront OBJ triangle"
+    },
+    "ru": [
+      "Запишем маленький OBJ с тремя вершинами и одной гранью и прочитаем его fast_obj. Индексы вершин в этой модели начинаются с единицы; нулевой элемент зарезервирован.",
+      "Проверим число углов грани, индексы 1, 2, 3 и координаты вершин. После проверки удалим модель и временный файл."
+    ],
+    "en": [
+      "Write a small OBJ containing three vertices and one face, then read it with fast_obj. Vertex indices start at one; element zero is reserved.",
+      "Check the face corner count, indices 1, 2, 3 and vertex coordinates. Release the mesh and remove the temporary file after checking it."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_fast_obj_triangle.c",
+    "lmx": "docs/core_catalog/examples/more_data_fast_obj_triangle.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/documents/src/fast_obj.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/fast_obj"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "triangle: 3 vertices, 1 face\n"
+  },
+  {
+    "id": "more_data_gumbo_html",
+    "component": "documents:gumbo",
+    "method": "capi_c9ebbb232ddc24bc",
+    "methods": [
+      "capi_ae6679635bb5e163",
+      "capi_be734616003b04fd"
+    ],
+    "title": {
+      "ru": "Получить атрибут из восстановленного HTML",
+      "en": "Read an attribute from a repaired HTML tree"
+    },
+    "ru": [
+      "Разберём HTML без явно написанных html и body. Gumbo добавляет эти элементы по правилам HTML, а затем позволяет читать атрибуты полученного дерева.",
+      "Найдём абзац, проверим id=notice и текст A&B после раскрытия &amp;. Выходное дерево и все принадлежащие ему строки освобождаются вместе."
+    ],
+    "en": [
+      "Parse HTML without explicit html or body elements. Gumbo inserts those elements according to HTML rules and exposes the resulting tree’s attributes.",
+      "Find the paragraph and check id=notice and the text A&B after expanding &amp;. Release the output tree and all strings it owns together."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_gumbo_html.c",
+    "lmx": "docs/core_catalog/examples/more_data_gumbo_html.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/gumbo/src/attribute.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/char_ref.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/error.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/parser.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/string_buffer.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/string_piece.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/tag.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/tokenizer.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/utf8.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/util.c",
+        "third_party/lmx_c99_compact/vendor/gumbo/src/vector.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/gumbo/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "paragraph notice: A&B\n"
+  },
+  {
+    "id": "more_data_yaml_sequence",
+    "component": "documents:libyaml",
+    "method": "capi_123d0afba056685c",
+    "methods": [
+      "capi_0b9aafe4da5a38ce",
+      "capi_a8565292d2ff7967",
+      "capi_407a4af8de805eae",
+      "capi_374859ede9aab319",
+      "capi_2d3a77310999549b",
+      "capi_ff77ab45a161a1e3"
+    ],
+    "title": {
+      "ru": "Прочитать последовательность YAML",
+      "en": "Read a YAML sequence"
+    },
+    "ru": [
+      "Загрузим YAML-последовательность из двух скалярных значений. Элементы последовательности хранят номера узлов; сам узел получим через yaml_document_get_node.",
+      "Проверим два элемента и строки red и blue. Сначала удалим документ, владеющий узлами, затем состояние парсера."
+    ],
+    "en": [
+      "Load a YAML sequence containing two scalar values. Sequence items hold node numbers; retrieve each node with yaml_document_get_node.",
+      "Verify two items and the strings red and blue. Delete the document that owns the nodes, then release the parser state."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_yaml_sequence.c",
+    "lmx": "docs/core_catalog/examples/more_data_yaml_sequence.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libyaml/src/api.c",
+        "third_party/lmx_c99_compact/vendor/libyaml/src/dumper.c",
+        "third_party/lmx_c99_compact/vendor/libyaml/src/emitter.c",
+        "third_party/lmx_c99_compact/vendor/libyaml/src/loader.c",
+        "third_party/lmx_c99_compact/vendor/libyaml/src/parser.c",
+        "third_party/lmx_c99_compact/vendor/libyaml/src/reader.c",
+        "third_party/lmx_c99_compact/vendor/libyaml/src/scanner.c",
+        "third_party/lmx_c99_compact/vendor/libyaml/src/writer.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libyaml/include",
+        "third_party/lmx_c99_compact/vendor/libyaml/src"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "YAML_DECLARE_STATIC",
+        "YAML_VERSION_MAJOR=0",
+        "YAML_VERSION_MINOR=2",
+        "YAML_VERSION_PATCH=7",
+        "YAML_VERSION_STRING=\"0.2.7\""
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "YAML colors: red, blue\n"
+  },
+  {
+    "id": "more_data_md4c_html",
+    "component": "documents:md4c",
+    "method": "capi_cc00007eea7cd145",
+    "methods": [],
+    "title": {
+      "ru": "Преобразовать Markdown в HTML",
+      "en": "Convert Markdown to HTML"
+    },
+    "ru": [
+      "Преобразуем абзац с выделением и амперсандом. Обработчик вывода собирает поступающие части HTML в ограниченный буфер и проверяет запас перед каждым копированием.",
+      "Результат содержит strong для выделения и &amp; для амперсанда. Сравнение полной строки проверяет также перенос строки в конце абзаца."
+    ],
+    "en": [
+      "Convert a paragraph containing emphasis and an ampersand. The output callback collects HTML chunks in a bounded buffer and checks space before each copy.",
+      "The result contains strong for emphasis and &amp; for the ampersand. Comparing the complete string also checks its trailing newline."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_md4c_html.c",
+    "lmx": "docs/core_catalog/examples/more_data_md4c_html.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/md4c/src/md4c.c",
+        "third_party/lmx_c99_compact/vendor/md4c/src/md4c-html.c",
+        "third_party/lmx_c99_compact/vendor/md4c/src/entity.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/md4c/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "<p>Hello <strong>world</strong> &amp; friends.</p>\n"
+  },
+  {
+    "id": "more_data_pdfgen_page",
+    "component": "documents:pdfgen",
+    "method": "capi_500e16312f328667",
+    "methods": [
+      "capi_5281e01e5fb4f699",
+      "capi_268c763fd31be329",
+      "capi_030ad8ee2780a076",
+      "capi_c6041e80ea268b49",
+      "capi_0d0fae05dbd2b55f",
+      "capi_3c5cd83b84fc9838"
+    ],
+    "title": {
+      "ru": "Собрать страницу PDF с текстом",
+      "en": "Build a PDF page containing text"
+    },
+    "ru": [
+      "Создадим страницу 200 на 100 пунктов и поместим слово Hello шрифтом Courier. Пункт — единица длины PDF, равная 1/72 дюйма; ширину текста вычислим тем же шрифтом.",
+      "При размере шрифта 10 вычисленная ширина Hello составляет около 29.96 пункта. Записанный поток начинается с %PDF-, после проверки закроем файл и освободим документ."
+    ],
+    "en": [
+      "Create a page measuring 200 by 100 points and place Hello in Courier. A PDF point is 1/72 inch; measure the text with the same font.",
+      "At font size 10, the computed width of Hello is about 29.96 points. The saved stream starts with %PDF-; close the file and release the document after checking it."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_pdfgen_page.c",
+    "lmx": "docs/core_catalog/examples/more_data_pdfgen_page.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/pdfgen/pdfgen.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/pdfgen"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "PDF page: 200 x 100; text width: 29.96\n"
+  },
+  {
+    "id": "more_data_lzma_delta",
+    "component": "archives:lzma_sdk",
+    "method": "capi_bc446e375607c66a",
+    "methods": [
+      "capi_a5ff9fe9acfe68f4",
+      "capi_144eadfc0744a1b0"
+    ],
+    "title": {
+      "ru": "Подготовить отсчёты дельта-фильтром",
+      "en": "Prepare samples with a delta filter"
+    },
+    "ru": [
+      "Дельта-фильтр заменяет байты разностями с предыдущими отсчётами; повторяющиеся разности затем легче сжать. Для ряда 10, 13, 16, 19 выберем расстояние один байт.",
+      "Закодированный ряд равен 10, 3, 3, 3. После сброса состояния декодирование точно восстанавливает исходные четыре отсчёта."
+    ],
+    "en": [
+      "A delta filter replaces bytes with differences from earlier samples; repeated differences can then compress well. Use a distance of one byte for samples 10, 13, 16, 19.",
+      "The encoded sequence is 10, 3, 3, 3. Reset the state before decoding and verify exact recovery of the original four samples."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_lzma_delta.c",
+    "lmx": "docs/core_catalog/examples/more_data_lzma_delta.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/lzma_sdk/C"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "delta: 10, 3, 3, 3; restored 4 samples\n"
+  },
+  {
+    "id": "more_data_cmp_messagepack",
+    "component": "archives:cmp",
+    "method": "capi_798f82f9d92ebb39",
+    "methods": [
+      "capi_3fede6602bf80f33",
+      "capi_c92bc0c0b3b53402",
+      "capi_d98cbbd83f8b4c6f",
+      "capi_22f8817c61e3d3ba",
+      "capi_3514fd0c28e1008c",
+      "capi_504de11b9f9bc047"
+    ],
+    "title": {
+      "ru": "Записать и прочитать массив MessagePack",
+      "en": "Write and read a MessagePack array"
+    },
+    "ru": [
+      "Сохраним массив из целого -7 и строки ok в компактном формате MessagePack. Три небольших обработчика связывают cmp с обычным файловым потоком C.",
+      "Повторное чтение проверяет длину массива, целое и строку. При чтении строки размер буфера передаётся на вход и заменяется фактической длиной без завершающего нуля."
+    ],
+    "en": [
+      "Store an array containing integer -7 and string ok in MessagePack’s compact format. Three small callbacks connect cmp to an ordinary C file stream.",
+      "Reading back checks the array length, integer and string. The string read accepts buffer capacity and replaces it with the actual length excluding the terminating zero."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_cmp_messagepack.c",
+    "lmx": "docs/core_catalog/examples/more_data_cmp_messagepack.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cmp/cmp.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cmp"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "MessagePack: [-7, ok]\n"
+  },
+  {
+    "id": "more_data_kuba_zip_entry",
+    "component": "archives:kuba_zip",
+    "method": "capi_7a31ad0555924465",
+    "methods": [
+      "capi_04eb4cc70b84b6f0",
+      "capi_6b944e7fb95e80e3",
+      "capi_a9d9a36d16d6e7df",
+      "capi_8ac385023df4bdf0",
+      "capi_f65ca532064869ff",
+      "capi_2f6646e260c16e97"
+    ],
+    "title": {
+      "ru": "Сохранить именованный файл в ZIP",
+      "en": "Store a named file in ZIP"
+    },
+    "ru": [
+      "Создадим ZIP с одной записью notes.txt, затем откроем архив для чтения. Имя записи позволяет найти содержимое без распаковки остальных файлов.",
+      "Размер записи равен пяти байтам, прочитанный текст — hello. Закроем запись перед архивом и удалим временный ZIP после проверки."
+    ],
+    "en": [
+      "Create a ZIP containing one notes.txt entry, then reopen it for reading. An entry name locates its content without extracting other files.",
+      "The entry contains five bytes and reads back as hello. Close the entry before the archive and remove the temporary ZIP after checking it."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_kuba_zip_entry.c",
+    "lmx": "docs/core_catalog/examples/more_data_kuba_zip_entry.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/kuba_zip/src"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE=1",
+        "MINIZ_NO_ZLIB_COMPATIBLE_NAMES=1"
+      ],
+      "libraries": [],
+      "cflags": [
+        "-include",
+        "unistd.h"
+      ],
+      "ldflags": []
+    },
+    "stdout": "ZIP notes.txt: hello\n"
+  },
+  {
+    "id": "more_data_hiredis_resp",
+    "component": "databases:hiredis",
+    "method": "capi_c5165d3c00919540",
+    "methods": [
+      "capi_24f2ad1183e3ec27",
+      "capi_79e1f0601dcfe170",
+      "capi_622ed1acc07f52ac",
+      "capi_4d82c0eef00b0154"
+    ],
+    "title": {
+      "ru": "Разобрать ответ Redis по частям",
+      "en": "Parse a Redis reply in chunks"
+    },
+    "ru": [
+      "Передадим парсеру RESP, протокола Redis, массив со строкой name и числом 42. Разделим вход посреди последнего числа: до получения остатка законченного ответа ещё нет.",
+      "После второй части получаем массив из двух элементов и проверяем их типы и значения. Освобождение ответа рекурсивно удаляет его элементы; затем освобождаем парсер."
+    ],
+    "en": [
+      "Feed the Redis RESP parser an array containing the string name and integer 42. Split the input inside the final number; no complete reply exists until the remaining bytes arrive.",
+      "The second chunk completes a two-element array with the expected types and values. Freeing the reply recursively releases its elements, then release the parser."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_hiredis_resp.c",
+    "lmx": "docs/core_catalog/examples/more_data_hiredis_resp.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/hiredis/alloc.c",
+        "third_party/lmx_c99_compact/vendor/hiredis/async.c",
+        "third_party/lmx_c99_compact/vendor/hiredis/hiredis.c",
+        "third_party/lmx_c99_compact/vendor/hiredis/net.c",
+        "third_party/lmx_c99_compact/vendor/hiredis/read.c",
+        "third_party/lmx_c99_compact/vendor/hiredis/sds.c",
+        "third_party/lmx_c99_compact/vendor/hiredis/sockcompat.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/hiredis"
+      ],
+      "defines": [
+        "_DEFAULT_SOURCE=1"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "RESP reply: name, 42\n"
+  },
+  {
+    "id": "more_data_dmtx_roundtrip",
+    "component": "knowledge_extra:libdmtx",
+    "method": "capi_15a8f4fbedf8fb5c",
+    "methods": [
+      "capi_45263ec6cfa2e18e",
+      "capi_a7225e271e8875c8",
+      "capi_df5e28a86cfddacc",
+      "capi_47222952ff8675e3",
+      "capi_ef01c140b85f1eb8",
+      "capi_eda68b000bd64755",
+      "capi_927a26ee470651e3",
+      "capi_447baded7695bb22",
+      "capi_d1c1dbd849b3b6ff",
+      "capi_4aa440bacc989740"
+    ],
+    "title": {
+      "ru": "Восстановить данные из штрихкода Data Matrix",
+      "en": "Recover data from a Data Matrix barcode"
+    },
+    "ru": [
+      "Закодируем строку box-42 в двумерный штрихкод Data Matrix, затем найдём его область в созданном изображении. Поиск получает ограничение времени две секунды.",
+      "Декодирование возвращает ровно шесть исходных байтов. Сообщение, область и декодер освобождаем до кодировщика, которому принадлежит изображение."
+    ],
+    "en": [
+      "Encode box-42 as a two-dimensional Data Matrix barcode, then locate its region in the generated image. Give the search a two-second time limit.",
+      "Decoding returns exactly the six original bytes. Release the message, region and decoder before the encoder that owns the image."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_dmtx_roundtrip.c",
+    "lmx": "docs/core_catalog/examples/more_data_dmtx_roundtrip.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libdmtx"
+      ],
+      "defines": [
+        "VERSION=\"0.7.9\"",
+        "HAVE_READER_PROGRAMMING=1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Data Matrix: box-42\n"
+  },
+  {
+    "id": "more_data_pcre2_capture",
+    "component": "knowledge_extra:pcre2",
+    "method": "capi_3b42b079f6eddae4",
+    "methods": [
+      "capi_ac29cc71216764c1",
+      "capi_8a39a9d24fd51cd9",
+      "capi_b0c456b8b2afbc34",
+      "capi_2abd6f533f29fb9f",
+      "capi_3964b79b85194e22"
+    ],
+    "title": {
+      "ru": "Выделить группы регулярного выражения",
+      "en": "Extract regular-expression capture groups"
+    },
+    "ru": [
+      "Скомпилируем выражение для записи имя=число и сопоставим его со строкой item=42. Скобки создают группы, а вектор смещений указывает их границы в исходной строке.",
+      "Получаем полное совпадение и две группы: item и 42. Проверим смещения и отказ для item=x, затем освободим данные поиска и скомпилированное выражение."
+    ],
+    "en": [
+      "Compile a pattern for a name=number record and match item=42. Parentheses create capture groups; the offset vector locates their boundaries in the original string.",
+      "The match contains the whole record and two groups, item and 42. Check their offsets and rejection of item=x, then free match data and the compiled pattern."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_pcre2_capture.c",
+    "lmx": "docs/core_catalog/examples/more_data_pcre2_capture.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/pcre2/src"
+      ],
+      "defines": [
+        "PCRE2_CODE_UNIT_WIDTH=8"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/knowledge_extra",
+        "targets": [
+          "pcre2-8-static"
+        ],
+        "archives": [
+          "pcre2/libpcre2-8.a"
+        ],
+        "include_dirs": [
+          "pcre2"
+        ],
+        "options": [
+          "-DLMX_KNOWLEDGE_EXTRA_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "capture groups: item, 42; invalid record rejected\n"
+  },
+  {
+    "id": "more_data_parserutils_utf8",
+    "component": "netsurf_extra:libparserutils",
+    "method": "capi_cd9cb5717e85bcd9",
+    "methods": [
+      "capi_adc30cec288227d4"
+    ],
+    "title": {
+      "ru": "Преобразовать кодовую точку UTF-8",
+      "en": "Convert a UTF-8 code point"
+    },
+    "ru": [
+      "Декодируем двухбайтовую букву λ в номер кодовой точки Unicode U+03BB и запишем её обратно в UTF-8. Длина в байтах здесь отличается от числа букв.",
+      "Оба направления используют два байта. Усечённая однобайтовая последовательность возвращает NEEDDATA: парсеру нужен оставшийся байт."
+    ],
+    "en": [
+      "Decode the two-byte letter λ to Unicode code point U+03BB and encode it back as UTF-8. Its byte length differs from its character count.",
+      "Both conversions consume two bytes. A truncated one-byte sequence returns NEEDDATA because the parser needs its remaining byte."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_parserutils_utf8.c",
+    "lmx": "docs/core_catalog/examples/more_data_parserutils_utf8.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libparserutils/src/charset/encodings/utf8.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libparserutils/include",
+        "third_party/lmx_c99_compact/vendor/libparserutils/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "UTF-8 lambda: U+03BB, 2 bytes; truncation detected\n"
+  },
+  {
+    "id": "more_data_dom_unicode_string",
+    "component": "netsurf_extra:libdom",
+    "method": "capi_af30744b5e0f119f",
+    "methods": [
+      "capi_cc2e0c17fd035f7c",
+      "capi_5d0f532024de640c",
+      "capi_faf6f2a2f9a6c60e",
+      "capi_e3d8eec69efbb889",
+      "capi_fa4f38dd0dab1857"
+    ],
+    "title": {
+      "ru": "Соединить строки DOM с Unicode",
+      "en": "Join DOM strings containing Unicode"
+    },
+    "ru": [
+      "Создадим строки α и beta, затем соединим их в одну строку DOM. Эти строки владеют своей копией данных и считают символы отдельно от байтов UTF-8.",
+      "Результат αbeta содержит пять символов и шесть байтов. Проверим содержимое по длине, не предполагая завершающего нуля, затем освободим все три ссылки."
+    ],
+    "en": [
+      "Create α and beta and concatenate them as DOM strings. Each string owns a data copy and counts Unicode characters separately from UTF-8 bytes.",
+      "The result αbeta contains five characters and six bytes. Compare its bounded content without assuming a terminating zero, then release all three references."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_dom_unicode_string.c",
+    "lmx": "docs/core_catalog/examples/more_data_dom_unicode_string.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libdom/include",
+        "third_party/lmx_c99_compact/vendor/libwapcaplet/include",
+        "third_party/lmx_c99_compact/vendor/libparserutils/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "expat"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/netsurf_extra",
+        "targets": [
+          "lmx_ns_dom"
+        ],
+        "archives": [
+          "liblmx_ns_dom.a",
+          "liblmx_ns_hubbub.a",
+          "liblmx_ns_parserutils.a",
+          "liblmx_ns_wapcaplet.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_NETSURF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "DOM string: 5 characters, 6 UTF-8 bytes\n"
+  },
+  {
+    "id": "more_data_hubbub_chunks",
+    "component": "netsurf_extra:libhubbub",
+    "method": "capi_23415260c32947c8",
+    "methods": [
+      "capi_86a323297ca71ae4",
+      "capi_53e6c2b008cdd53d",
+      "capi_4cd886a8d69706ad",
+      "capi_8d1840bcbefef2a3"
+    ],
+    "title": {
+      "ru": "Разобрать HTML-сущность на границе частей",
+      "en": "Parse an HTML entity across a chunk boundary"
+    },
+    "ru": [
+      "Передадим HTML двумя частями, разделив запись &amp; посередине. Обработчик токенов собирает текст и считает начальные и конечные теги.",
+      "После явного завершения потока получаем текст A&B, один открывающий и один закрывающий тег. Буфер результата принадлежит вызывающей стороне, состояние парсера освобождается отдельно."
+    ],
+    "en": [
+      "Feed HTML in two chunks, splitting the &amp; entity between them. A token callback collects text and counts start and end tags.",
+      "After explicitly completing the stream, the result is A&B with one start tag and one end tag. The caller owns the result buffer and separately releases parser state."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_hubbub_chunks.c",
+    "lmx": "docs/core_catalog/examples/more_data_hubbub_chunks.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libhubbub/include",
+        "third_party/lmx_c99_compact/vendor/libwapcaplet/include",
+        "third_party/lmx_c99_compact/vendor/libparserutils/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/netsurf_extra",
+        "targets": [
+          "lmx_ns_hubbub"
+        ],
+        "archives": [
+          "liblmx_ns_hubbub.a",
+          "liblmx_ns_parserutils.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_NETSURF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "HTML tokens: 1 start, 1 end, text A&B\n"
+  },
+  {
+    "id": "more_data_css_stylesheet",
+    "component": "netsurf_extra:libcss",
+    "method": "capi_c524fac499dafeeb",
+    "methods": [
+      "capi_8d68065ab8641ff8",
+      "capi_2b5b28013e80c753",
+      "capi_722bc72dad943bde",
+      "capi_515eca50da17d0ac",
+      "capi_dc9481c01608de7d",
+      "capi_e44b4587256a2cb8",
+      "capi_273e3251e86975fa",
+      "capi_162b0915aa5af4bf",
+      "capi_ea5c46202801267a"
+    ],
+    "title": {
+      "ru": "Загрузить таблицу стилей и включить её в каскад",
+      "en": "Load a stylesheet and add it to the cascade"
+    },
+    "ru": [
+      "Разберём правило CSS для цвета и размера заголовка. Контекст выбора хранит таблицы, участвующие в каскаде — порядке применения правил к элементам.",
+      "После разбора таблица занимает больше памяти; добавление и удаление меняют число таблиц в контексте с нуля на один и обратно. Контекст освобождаем до самой таблицы."
+    ],
+    "en": [
+      "Parse a CSS rule for a heading’s color and font size. A selection context stores stylesheets participating in the cascade, the order used to apply rules to elements.",
+      "Parsing increases the stylesheet’s stored size; adding and removing it changes the context’s sheet count from zero to one and back. Release the context before the stylesheet."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_css_stylesheet.c",
+    "lmx": "docs/core_catalog/examples/more_data_css_stylesheet.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libcss/include",
+        "third_party/lmx_c99_compact/vendor/libwapcaplet/include",
+        "third_party/lmx_c99_compact/vendor/libparserutils/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/netsurf_extra",
+        "targets": [
+          "lmx_ns_css"
+        ],
+        "archives": [
+          "liblmx_ns_css.a",
+          "liblmx_ns_parserutils.a",
+          "liblmx_ns_wapcaplet.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_NETSURF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "CSS rule parsed; cascade sheet count: 1 -> 0\n"
+  },
+  {
+    "id": "more_data_nsbmp_pixel",
+    "component": "netsurf_extra:libnsbmp",
+    "method": "capi_61e3e1c3a25bfd45",
+    "methods": [
+      "capi_34ba4595c35d5d30",
+      "capi_8759baff11e227d5",
+      "capi_ddb85dd0680666f7"
+    ],
+    "title": {
+      "ru": "Декодировать пиксель BMP в RGBA",
+      "en": "Decode a BMP pixel to RGBA"
+    },
+    "ru": [
+      "Прочитаем встроенный BMP размером один на один пиксель. Обработчики выделяют буфер изображения; библиотека преобразует файловый порядок цветовых каналов в RGBA.",
+      "После анализа размеры равны 1×1, а декодированный пиксель — непрозрачный красный: 255, 0, 0, 255. Завершение декодера освобождает созданный буфер через обработчик destroy."
+    ],
+    "en": [
+      "Read an embedded one-pixel BMP. Callbacks allocate the bitmap buffer; the decoder converts file color ordering to RGBA.",
+      "Analysis reports 1×1 and the decoded pixel is opaque red: 255, 0, 0, 255. Finalizing the decoder releases its bitmap through the destroy callback."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_nsbmp_pixel.c",
+    "lmx": "docs/core_catalog/examples/more_data_nsbmp_pixel.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libnsbmp/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/netsurf_extra",
+        "targets": [
+          "lmx_ns_nsbmp"
+        ],
+        "archives": [
+          "liblmx_ns_nsbmp.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_NETSURF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "BMP 1 x 1: RGBA 255, 0, 0, 255\n"
+  },
+  {
+    "id": "more_data_nsgif_frame",
+    "component": "netsurf_extra:libnsgif",
+    "method": "capi_bf297ee77f7bb39e",
+    "methods": [
+      "capi_98e336c155c20086",
+      "capi_2c56dfa10ef8b568",
+      "capi_246cd58d9ad18755",
+      "capi_ee651b4a8b37800a",
+      "capi_f91738f806f53732"
+    ],
+    "title": {
+      "ru": "Декодировать кадр GIF",
+      "en": "Decode a GIF frame"
+    },
+    "ru": [
+      "Передадим декодеру встроенный GIF и явно отметим окончание данных. После сканирования можно проверить размеры и число кадров, прежде чем выделять изображение кадра.",
+      "GIF содержит один кадр размером 1×1 с непрозрачным красным пикселем. Декодер владеет буфером кадра и освобождает его через переданные обработчики."
+    ],
+    "en": [
+      "Give the decoder an embedded GIF and explicitly mark the end of input. Scanning exposes dimensions and frame count before a frame bitmap is decoded.",
+      "The GIF has one 1×1 frame containing an opaque red pixel. The decoder owns its frame buffer and releases it through the supplied callbacks."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_nsgif_frame.c",
+    "lmx": "docs/core_catalog/examples/more_data_nsgif_frame.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libnsgif/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/netsurf_extra",
+        "targets": [
+          "lmx_ns_nsgif"
+        ],
+        "archives": [
+          "liblmx_ns_nsgif.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_NETSURF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "GIF frame 0: RGBA 255, 0, 0, 255\n"
+  },
+  {
+    "id": "more_data_svgtiny_rectangle",
+    "component": "netsurf_extra:libsvgtiny",
+    "method": "capi_58bd4a7e8160fa7a",
+    "methods": [
+      "capi_6cf4d2e35be6982c",
+      "capi_352a1c0fb5fe6ac7"
+    ],
+    "title": {
+      "ru": "Превратить прямоугольник SVG в контур",
+      "en": "Convert an SVG rectangle into a path"
+    },
+    "ru": [
+      "Разберём SVG с красным прямоугольником. libsvgtiny выдаёт геометрические контуры и цвет заполнения, которые можно передать собственному рисующему коду.",
+      "Проверим размер рисунка 100×50, единственный контур и красное заполнение. Начальная команда контура — перемещение пера; освобождение диаграммы удаляет все её формы."
+    ],
+    "en": [
+      "Parse an SVG containing a red rectangle. libsvgtiny exposes geometric paths and fill colors suitable for a caller’s drawing code.",
+      "Check a 100×50 canvas, one path and a red fill. The first path command moves the pen; releasing the diagram releases all of its shapes."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_svgtiny_rectangle.c",
+    "lmx": "docs/core_catalog/examples/more_data_svgtiny_rectangle.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libsvgtiny/include",
+        "third_party/lmx_c99_compact/vendor/libdom/include",
+        "third_party/lmx_c99_compact/vendor/libhubbub/include",
+        "third_party/lmx_c99_compact/vendor/libwapcaplet/include",
+        "third_party/lmx_c99_compact/vendor/libparserutils/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "expat",
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/netsurf_extra",
+        "targets": [
+          "lmx_ns_svgtiny"
+        ],
+        "archives": [
+          "liblmx_ns_svgtiny.a",
+          "liblmx_ns_dom.a",
+          "liblmx_ns_hubbub.a",
+          "liblmx_ns_parserutils.a",
+          "liblmx_ns_wapcaplet.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_NETSURF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "SVG 100 x 50: one red rectangle path\n"
+  },
+  {
+    "id": "more_data_ini_settings",
+    "component": "text_hash_extra:inih",
+    "method": "capi_1117ef09b39579e4",
+    "methods": [],
+    "title": {
+      "ru": "Прочитать настройки INI и найти ошибочную строку",
+      "en": "Read INI settings and locate an invalid line"
+    },
+    "ru": [
+      "Разберём секцию sensor с именем и частотой измерений. Обработчик получает секцию, ключ и значение и записывает только известные настройки в структуру.",
+      "Проверим имя north, частоту 42 и два принятых поля. Во втором документе строка без знака равенства возвращает номер ошибочной строки 2."
+    ],
+    "en": [
+      "Parse a sensor section containing a name and sample rate. The handler receives section, key and value and copies recognized settings into a structure.",
+      "Check name north, rate 42 and two accepted fields. A second document containing a line without an equals sign reports error line 2."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_ini_settings.c",
+    "lmx": "docs/core_catalog/examples/more_data_ini_settings.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/inih/ini.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/inih"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "INI sensor north: rate 42; invalid line 2\n"
+  },
+  {
+    "id": "more_data_divsufsort_search",
+    "component": "text_hash_extra:libdivsufsort",
+    "method": "capi_f6d85bd795f8a2c5",
+    "methods": [
+      "capi_7ac751ca212a143e",
+      "capi_c8c7c525f1a33517"
+    ],
+    "title": {
+      "ru": "Найти повторения через суффиксный массив",
+      "en": "Find repeated text through a suffix array"
+    },
+    "ru": [
+      "Суффиксный массив сортирует все окончания строки по алфавиту и хранит их начальные позиции. Построим его для banana и найдём диапазон окончаний, начинающихся с ana.",
+      "Проверим полный порядок 5, 3, 1, 0, 4, 2 и два совпадения ana на позициях 1 и 3 исходной строки. Поиск возвращает диапазон внутри суффиксного массива."
+    ],
+    "en": [
+      "A suffix array sorts every ending of a string and stores each starting position. Build one for banana and find the interval whose suffixes begin with ana.",
+      "Check the complete order 5, 3, 1, 0, 4, 2 and two ana matches at source positions 1 and 3. Search returns an interval within the suffix array."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_divsufsort_search.c",
+    "lmx": "docs/core_catalog/examples/more_data_divsufsort_search.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libdivsufsort/lib/divsufsort.c",
+        "third_party/lmx_c99_compact/vendor/libdivsufsort/lib/sssort.c",
+        "third_party/lmx_c99_compact/vendor/libdivsufsort/lib/trsort.c",
+        "third_party/lmx_c99_compact/vendor/libdivsufsort/lib/utils.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/extensions/text_hash_extra/include",
+        "third_party/lmx_c99_compact/vendor/libdivsufsort/include"
+      ],
+      "defines": [
+        "HAVE_STRING_H=1",
+        "HAVE_STDLIB_H=1",
+        "HAVE_STDDEF_H=1",
+        "HAVE_INTTYPES_H=1",
+        "INLINE=inline",
+        "PROJECT_VERSION_FULL=\"2.0.2\""
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "banana: ana occurs at positions 1 and 3\n"
+  },
+  {
+    "id": "more_data_unibreak_graphemes",
+    "component": "text_hash_extra:libunibreak",
+    "method": "capi_b891eef88b9d3255",
+    "methods": [
+      "capi_b48deb2d01ed6ab5"
+    ],
+    "title": {
+      "ru": "Найти границы видимых символов",
+      "en": "Find user-perceived character boundaries"
+    },
+    "ru": [
+      "Буква a с отдельным комбинируемым ударением занимает три байта UTF-8, но образует один видимый символ — графемный кластер. Добавим букву b и найдём границы таких кластеров.",
+      "Граница появляется после ударения и после b; внутри двухбайтового ударения отмечается продолжение символа. Получаем два кластера, не разрывая букву и её ударение."
+    ],
+    "en": [
+      "The letter a followed by a combining accent occupies three UTF-8 bytes but forms one user-perceived character, a grapheme cluster. Append b and locate the cluster boundaries.",
+      "Boundaries occur after the accent and after b; the accent’s first byte is marked as inside a character. The result has two clusters without separating a letter from its accent."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_unibreak_graphemes.c",
+    "lmx": "docs/core_catalog/examples/more_data_unibreak_graphemes.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libunibreak/src/unibreakbase.c",
+        "third_party/lmx_c99_compact/vendor/libunibreak/src/unibreakdef.c",
+        "third_party/lmx_c99_compact/vendor/libunibreak/src/graphemebreak.c",
+        "third_party/lmx_c99_compact/vendor/libunibreak/src/emojidef.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libunibreak/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "4 UTF-8 bytes: 2 grapheme clusters\n"
+  },
+  {
+    "id": "more_data_qcbor_array",
+    "component": "storage_extra:qcbor",
+    "method": "capi_b0e45de2f7f5a22f",
+    "methods": [
+      "capi_408f897c03725f99",
+      "capi_7d4a38de93f55aba",
+      "capi_d33c3a9638e20e49",
+      "capi_e6647c020fd84248",
+      "capi_65483e9b2ce7864a",
+      "capi_a6c23271a94b39e4",
+      "capi_9d8eceb67b66215c",
+      "capi_0aca1ce275336039",
+      "capi_c46dc32f0a97fc64"
+    ],
+    "title": {
+      "ru": "Записать и прочитать массив CBOR через QCBOR",
+      "en": "Write and read a CBOR array with QCBOR"
+    },
+    "ru": [
+      "CBOR — двоичный формат структурированных данных. Закодируем массив [7, -2] в буфер вызывающей стороны и передадим полученный диапазон декодеру.",
+      "Каноническая запись занимает три байта: 82 07 21. Проверим оба числа и успешное завершение декодирования после закрытия массива."
+    ],
+    "en": [
+      "CBOR is a binary format for structured data. Encode [7, -2] into a caller-owned buffer and pass the resulting byte range to the decoder.",
+      "The canonical representation is three bytes: 82 07 21. Check both values and successful completion after leaving the array."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_qcbor_array.c",
+    "lmx": "docs/core_catalog/examples/more_data_qcbor_array.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_encode.c",
+        "third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c",
+        "third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_err_to_str.c",
+        "third_party/lmx_c99_compact/vendor/qcbor/src/ieee754.c",
+        "third_party/lmx_c99_compact/vendor/qcbor/src/UsefulBuf.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/qcbor/inc"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "QCBOR array: 7, -2; 3 bytes\n"
+  },
+  {
+    "id": "more_data_tinycbor_array",
+    "component": "storage_extra:tinycbor",
+    "method": "capi_b6416bcee224a875",
+    "methods": [
+      "capi_1cbc8a834cc08c9e",
+      "capi_870a3e6cf75adef5",
+      "capi_3be371876f420812",
+      "capi_b4614a8ac8da2f6c",
+      "capi_7bc3525d35c88fd2",
+      "capi_2c632f573490ee80",
+      "capi_0b05eaa3e1907afb",
+      "capi_2937b388cc5104b3",
+      "capi_1af0653482f65322",
+      "capi_76f4677539275bad"
+    ],
+    "title": {
+      "ru": "Пройти элементы массива TinyCBOR",
+      "en": "Visit TinyCBOR array items"
+    },
+    "ru": [
+      "Запишем два целых числа в массив заданной длины. Проверяемое закрытие контейнера обнаруживает несоответствие между обещанным и фактическим числом элементов.",
+      "Прочитаем 7 и -2 последовательным продвижением итератора и убедимся, что массив и весь вход закончились. Выход занимает те же три канонических байта 82 07 21."
+    ],
+    "en": [
+      "Encode two integers into an array with a declared length. Checked container closure detects a mismatch between the declared and actual element count.",
+      "Read 7 and -2 by advancing the iterator, then verify the array and complete input are exhausted. Output uses the same canonical bytes 82 07 21."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_tinycbor_array.c",
+    "lmx": "docs/core_catalog/examples/more_data_tinycbor_array.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/extensions/storage_extra/config"
+      ],
+      "defines": [
+        "CBOR_STATIC_DEFINE"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/storage_extra",
+        "targets": [
+          "lmx_storage_tinycbor"
+        ],
+        "archives": [
+          "liblmx_storage_tinycbor.a"
+        ],
+        "include_dirs": [
+          "tinycbor_profile/src"
+        ],
+        "options": [
+          "-DLMX_STORAGE_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "TinyCBOR array: 7, -2; 3 bytes\n"
+  },
+  {
+    "id": "more_data_expat_events",
+    "component": "xlsxio:expat",
+    "method": "capi_05824a9ffe42e3ee",
+    "methods": [
+      "capi_4ee9f74c4d42665e",
+      "capi_80fe0daacd35fea2",
+      "capi_2e2aa41854eb3787",
+      "capi_c6799fae3f8c5fa1",
+      "capi_f0c0f3421de2450d"
+    ],
+    "title": {
+      "ru": "Читать XML событиями Expat",
+      "en": "Read XML through Expat events"
+    },
+    "ru": [
+      "Передадим документ XML двумя частями. Обработчики считают открытые элементы и собирают текст; они сохраняют состояние между вызовами XML_Parse.",
+      "После последней части прочитаны два элемента, глубина вернулась к нулю, а текст равен 42. Флаг последней части заставляет парсер проверить завершённость XML."
+    ],
+    "en": [
+      "Feed an XML document in two chunks. Callbacks count open elements and collect text while preserving their state between XML_Parse calls.",
+      "After the final chunk, two elements have been read, depth returns to zero and text equals 42. The final-chunk flag makes the parser verify that the XML is complete."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_expat_events.c",
+    "lmx": "docs/core_catalog/examples/more_data_expat_events.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c",
+        "third_party/lmx_c99_compact/vendor/expat/lib/xmlrole.c",
+        "third_party/lmx_c99_compact/vendor/expat/lib/xmltok.c",
+        "third_party/lmx_c99_compact/vendor/expat/lib/xcs.c",
+        "third_party/lmx_c99_compact/vendor/expat/lib/random_arc4random_buf.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/expat",
+        "third_party/lmx_c99_compact/vendor/expat/lib"
+      ],
+      "defines": [
+        "XML_STATIC",
+        "HAVE_EXPAT_CONFIG_H",
+        "_DEFAULT_SOURCE=1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Expat: 2 elements, text 42\n"
+  },
+  {
+    "id": "more_data_matio_matrix",
+    "component": "knowledge_extra:matio",
+    "method": "capi_a687c0f2eaeb2bc7",
+    "methods": [
+      "capi_892d5a89fbe4c2b6",
+      "capi_0bc89ff60791ba18",
+      "capi_d28005bff9ff7151",
+      "capi_970060d7a2afaa63",
+      "capi_a87a9710926dc74f",
+      "capi_bf36a80a4343004e"
+    ],
+    "title": {
+      "ru": "Сохранить матрицу в MAT-файл",
+      "en": "Save a matrix in a MAT file"
+    },
+    "ru": [
+      "Создадим MAT-файл с матрицей 2×2 из чисел double. Значения передаются в порядке столбцов, принятом в MAT: [1, 2] — первый столбец, [3, 4] — второй.",
+      "После повторного открытия проверим имя переменной, тип, размеры и все четыре значения. Переменная владеет копией данных и освобождается отдельно от файла."
+    ],
+    "en": [
+      "Create a MAT file containing a 2×2 double matrix. Values use MAT’s column order: [1, 2] forms the first column and [3, 4] the second.",
+      "Reopen it and verify the variable, type, dimensions and all four values. The variable owns a data copy and is released separately from the file."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_matio_matrix.c",
+    "lmx": "docs/core_catalog/examples/more_data_matio_matrix.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/matio/src"
+      ],
+      "defines": [],
+      "libraries": [
+        "z",
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/knowledge_extra",
+        "targets": [
+          "lmx_matio"
+        ],
+        "archives": [
+          "liblmx_matio.a"
+        ],
+        "include_dirs": [
+          "matio_config"
+        ],
+        "options": [
+          "-DLMX_KNOWLEDGE_EXTRA_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "MAT samples: 2 x 2 matrix restored\n"
+  },
+  {
+    "id": "more_data_xls_cells",
+    "component": "knowledge_extra:libxls",
+    "method": "capi_fd9de24b3fa4b246",
+    "methods": [
+      "capi_ebc55cf8cb3dc39b",
+      "capi_3dc46c6009dda7cf",
+      "capi_1f58092a9bb2c740",
+      "capi_1821ddb66162cc4a",
+      "capi_d67d553341954d94"
+    ],
+    "title": {
+      "ru": "Прочитать ячейки старого XLS",
+      "en": "Read cells from a legacy XLS workbook"
+    },
+    "ru": [
+      "Откроем небольшой встроенный XLS из сохранённого тестового набора библиотеки и разберём первый лист. Номера строки и столбца в xls_cell начинаются с нуля.",
+      "Проверим значения a в A1 и h в H1. Указатели ячеек принадлежат листу: сначала завершим их чтение, затем закроем лист и книгу."
+    ],
+    "en": [
+      "Open a small embedded XLS from the library’s retained test fixtures and parse its first worksheet. Row and column numbers passed to xls_cell start at zero.",
+      "Check a in A1 and h in H1. Cell pointers belong to the worksheet: finish reading them before closing the worksheet and workbook."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_xls_cells.c",
+    "lmx": "docs/core_catalog/examples/more_data_xls_cells.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libxls/include",
+        "third_party/lmx_c99_compact/extensions/knowledge_extra/tests"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/knowledge_extra",
+        "targets": [
+          "lmx_xls"
+        ],
+        "archives": [
+          "liblmx_xls.a"
+        ],
+        "include_dirs": [
+          "xls_config"
+        ],
+        "options": [
+          "-DLMX_KNOWLEDGE_EXTRA_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "XLS cells: A1=a, H1=h\n"
+  },
+  {
+    "id": "more_data_tiff_scanline",
+    "component": "knowledge_extra:libtiff",
+    "method": "capi_532880442c2a0dc9",
+    "methods": [
+      "capi_14f3b07949f990f4",
+      "capi_041f379714864404",
+      "capi_29dfd2be8f6a5fce"
+    ],
+    "title": {
+      "ru": "Прочитать строку пикселей TIFF",
+      "en": "Read a TIFF scanline"
+    },
+    "ru": [
+      "Запишем минимальный встроенный TIFF с двумя оттенками серого и прочитаем его строку пикселей. Размер строки запросим у декодера до чтения в фиксированный буфер.",
+      "Проверим, что строка занимает два байта и содержит чёрный 0 и белый 255. Закроем изображение и удалим временный файл."
+    ],
+    "en": [
+      "Write a minimal embedded TIFF containing two grayscale samples and read its scanline. Ask the decoder for scanline size before reading into a fixed buffer.",
+      "Verify a two-byte row containing black 0 and white 255. Close the image and remove the temporary file."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_tiff_scanline.c",
+    "lmx": "docs/core_catalog/examples/more_data_tiff_scanline.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libtiff/libtiff"
+      ],
+      "defines": [],
+      "libraries": [
+        "z",
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/knowledge_extra",
+        "targets": [
+          "tiff"
+        ],
+        "archives": [
+          "tiff/libtiff/libtiff.a"
+        ],
+        "include_dirs": [
+          "tiff/libtiff"
+        ],
+        "options": [
+          "-DLMX_KNOWLEDGE_EXTRA_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "TIFF grayscale row: 0, 255\n"
+  },
+  {
+    "id": "more_data_bson_document",
+    "component": "databases:mongo_c_driver",
+    "method": "capi_b7d22fef2ff1eebb",
+    "methods": [
+      "capi_16f0a1130b980983",
+      "capi_3c3e48fd6b2411ba",
+      "capi_dfabb47221468d98",
+      "capi_9e261f56da985841",
+      "capi_73c32af600cde95b",
+      "capi_a6e2a3766da26d22"
+    ],
+    "title": {
+      "ru": "Собрать BSON-документ без соединения с сервером",
+      "en": "Build a BSON document locally"
+    },
+    "ru": [
+      "BSON хранит поля документа вместе с их двоичными типами. Создадим локальный документ с именем датчика north и целой частотой 42; для этих операций сервер MongoDB не требуется.",
+      "Итератор находит поля по имени и возвращает ожидаемые значения. Строка принадлежит документу и читается до bson_destroy."
+    ],
+    "en": [
+      "BSON stores document fields together with their binary types. Create a local document containing sensor name north and integer rate 42; these operations do not require a MongoDB server.",
+      "The iterator finds fields by name and returns the expected values. Its string belongs to the document and is read before bson_destroy."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_bson_document.c",
+    "lmx": "docs/core_catalog/examples/more_data_bson_document.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src",
+        "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/common"
+      ],
+      "defines": [
+        "BSON_STATIC",
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_data",
+        "options": [
+          "-DLMX_DATA_GROUP=databases"
+        ],
+        "targets": [
+          "bson_static"
+        ],
+        "include_dirs": [
+          "group/mongo-c-driver-build/src/libbson/src"
+        ],
+        "archives": [
+          "group/mongo-c-driver-build/src/libbson/libbson2.a"
+        ]
+      }
+    },
+    "stdout": "BSON sensor north: rate 42\n"
+  },
+  {
+    "id": "more_data_pdfio_metadata",
+    "component": "pdf_extra:pdfio",
+    "method": "capi_74341e051cc26654",
+    "methods": [
+      "capi_9bd08d6935a5b5fe",
+      "capi_e0d9dd90df18127f",
+      "capi_e5966116ce8840a5",
+      "capi_b25329a67df41f71",
+      "capi_8c7d83320cc8b4b1",
+      "capi_1c0b0a11ed43c41b",
+      "capi_5a1d4e5bcf60b5e4",
+      "capi_0f84f2a6e707f7fe"
+    ],
+    "title": {
+      "ru": "Сохранить PDF и прочитать его метаданные",
+      "en": "Save a PDF and read its metadata"
+    },
+    "ru": [
+      "Создадим одностраничный PDF с заголовком Field notes и явно заданным размером страницы. Пустой поток страницы тоже нужно закрыть перед закрытием документа.",
+      "После повторного открытия проверим заголовок и число страниц. Строку заголовка использует сам файл, поэтому сравним её до закрытия и удаления PDF."
+    ],
+    "en": [
+      "Create a one-page PDF titled Field notes with explicit page dimensions. Even an empty page stream must be closed before closing the document.",
+      "Reopen the PDF and check its title and page count. The title string belongs to the open file, so compare it before closing and deleting the PDF."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_pdfio_metadata.c",
+    "lmx": "docs/core_catalog/examples/more_data_pdfio_metadata.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/pdfio"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/pdf_extra",
+        "targets": [
+          "lmx_pdfio"
+        ],
+        "archives": [
+          "liblmx_pdfio.a",
+          "lmx-zlib/libz.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_PDF_EXTRA_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "PDF title: Field notes; pages: 1\n"
+  },
+  {
+    "id": "more_data_minizip_entry",
+    "component": "xlsxio:minizip",
+    "method": "capi_7a03b01b20c55bee",
+    "methods": [
+      "capi_1cd9d54730ac100a",
+      "capi_47af86519d9a5e47",
+      "capi_ba5531c475088d1b",
+      "capi_b6ce2a1878178583",
+      "capi_7ffb05db4a74ddd6",
+      "capi_66e0e9bcdded63f0",
+      "capi_92019bb2d44087d9",
+      "capi_09af489c1808d665",
+      "capi_060bf366faa7d41b",
+      "capi_e62997b436c6391e"
+    ],
+    "title": {
+      "ru": "Записать ZIP через классический MiniZip",
+      "en": "Write ZIP with classic MiniZip"
+    },
+    "ru": [
+      "Создадим сжатую запись value.txt с числом 42 и прочитаем её через интерфейс unz. Запись архива и чтение текущей записи используют разные типы дескрипторов.",
+      "Проверим два байта 42 и конец данных записи. Закрытие текущей записи также проверяет её контрольную сумму; затем закроем архив и удалим файл."
+    ],
+    "en": [
+      "Create a compressed value.txt entry containing 42 and read it through the unz interface. Archive writing and current-entry reading use distinct handle types.",
+      "Verify the two bytes 42 and the entry’s end of data. Closing the current entry also checks its checksum; then close the archive and delete the file."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_minizip_entry.c",
+    "lmx": "docs/core_catalog/examples/more_data_minizip_entry.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c",
+        "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c",
+        "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip",
+        "third_party/lmx_c99_compact/vendor/zlib"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_LARGEFILE64_SOURCE=1",
+        "_FILE_OFFSET_BITS=64"
+      ],
+      "libraries": [
+        "z"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "MiniZip value.txt: 42; checksum valid\n"
+  },
+  {
+    "id": "more_data_xlsxio_cells",
+    "component": "xlsxio:xlsxio",
+    "method": "capi_941cc99e6c74759c",
+    "methods": [
+      "capi_1dadf87a7cf6a4cc",
+      "capi_08dda6b982f5c8e4",
+      "capi_c7dab37e1f0e013c",
+      "capi_210bdec5f25235a8",
+      "capi_dba8273eb57c1e31",
+      "capi_93109e54cdf2bc27",
+      "capi_c91a313c73523c8a",
+      "capi_d8589d412f9b74a6",
+      "capi_11a525c6caed3e82"
+    ],
+    "title": {
+      "ru": "Сохранить и прочитать числовую строку XLSX",
+      "en": "Write and read a numeric XLSX row"
+    },
+    "ru": [
+      "Создадим лист Measures с двумя целыми числами в первой строке. Завершение строки и закрытие писателя дописывают структуру книги перед её чтением.",
+      "Последовательный читатель возвращает числа 12 и 30, сумма равна 42. Закроем лист и книгу и удалим временный XLSX."
+    ],
+    "en": [
+      "Create a Measures worksheet with two integers in its first row. Ending the row and closing the writer finishes the workbook before it is read.",
+      "The sequential reader returns 12 and 30, summing to 42. Close the worksheet and workbook and remove the temporary XLSX."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_xlsxio_cells.c",
+    "lmx": "docs/core_catalog/examples/more_data_xlsxio_cells.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/xlsxio/include"
+      ],
+      "defines": [
+        "BUILD_XLSXIO_STATIC"
+      ],
+      "libraries": [
+        "pthread",
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_data",
+        "options": [
+          "-DLMX_DATA_GROUP=xlsxio"
+        ],
+        "targets": [
+          "lmx_xlsxio_read",
+          "lmx_xlsxio_write"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "group/liblmx_xlsxio_read.a",
+          "group/liblmx_xlsxio_write.a",
+          "group/liblmx_minizip.a",
+          "group/expat/libexpat.a",
+          "zlib/libz.a"
+        ]
+      }
+    },
+    "stdout": "XLSX Measures: 12 + 30 = 42\n"
+  },
+  {
+    "id": "more_data_libxml_attribute",
+    "component": "scientific_formats:libxml2",
+    "method": "capi_4fd3577d9439e6cd",
+    "methods": [
+      "capi_efcca4a5c796efa5",
+      "capi_eda37b504d2f9dd3",
+      "capi_aa13314a3fb6dc9b",
+      "capi_58eee0b058b54235"
+    ],
+    "title": {
+      "ru": "Прочитать атрибут XML из памяти",
+      "en": "Read an XML attribute from memory"
+    },
+    "ru": [
+      "Разберём небольшой XML из ограниченного диапазона памяти и получим атрибут rate корневого sensor. XML_PARSE_NONET запрещает сетевую загрузку внешних ресурсов при разборе.",
+      "Проверим имя корня и значение 42. xmlGetProp возвращает отдельную выделенную строку: освободим её, затем дерево документа."
+    ],
+    "en": [
+      "Parse a bounded XML buffer and read the rate attribute of its sensor root. XML_PARSE_NONET disables network loading of external resources during parsing.",
+      "Verify the root name and value 42. xmlGetProp returns a separately allocated string; release it before the document tree."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_libxml_attribute.c",
+    "lmx": "docs/core_catalog/examples/more_data_libxml_attribute.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libxml2/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/vendor/libxml2",
+        "options": [
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DLIBXML2_WITH_TESTS=OFF",
+          "-DLIBXML2_WITH_PROGRAMS=OFF",
+          "-DLIBXML2_WITH_PYTHON=OFF",
+          "-DLIBXML2_WITH_ICONV=OFF",
+          "-DLIBXML2_WITH_ZLIB=OFF",
+          "-DLIBXML2_WITH_LZMA=OFF"
+        ],
+        "targets": [
+          "LibXml2"
+        ],
+        "include_dirs": [
+          "."
+        ],
+        "archives": [
+          "libxml2.a"
+        ]
+      }
+    },
+    "stdout": "XML sensor rate: 42\n"
+  },
+  {
+    "id": "more_data_netcdf_values",
+    "component": "scientific_formats:netcdf",
+    "method": "capi_2efa108038890ad2",
+    "methods": [
+      "capi_1e904b975530482c",
+      "capi_8e5e7d16ab9e1475",
+      "capi_d37cf70c99e74823",
+      "capi_b14bd5db968bd059",
+      "capi_f1bbc81e42c605ea",
+      "capi_64d4f869fd1f1cf2",
+      "capi_f5aee3a7923cf9c6",
+      "capi_fc94b88ea2f4b979"
+    ],
+    "title": {
+      "ru": "Сохранить измерения в классическом netCDF",
+      "en": "Store measurements in classic netCDF"
+    },
+    "ru": [
+      "Опишем размерность sample длиной три и целочисленную переменную readings. После nc_enddef файл переходит от описания структуры к записи значений.",
+      "Повторное открытие находит переменную по имени и восстанавливает 5, 10, 15. После сравнения массивов закроем и удалим файл."
+    ],
+    "en": [
+      "Define a sample dimension of length three and an integer readings variable. nc_enddef switches from defining the file structure to writing values.",
+      "Reopening finds the variable by name and restores 5, 10, 15. Compare the arrays, then close and delete the file."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_netcdf_values.c",
+    "lmx": "docs/core_catalog/examples/more_data_netcdf_values.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/netcdf/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m",
+        "dl"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/vendor/netcdf",
+        "options": [
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DNETCDF_ENABLE_HDF5=OFF",
+          "-DNETCDF_ENABLE_DAP=OFF",
+          "-DNETCDF_ENABLE_NCZARR=OFF",
+          "-DNETCDF_ENABLE_REMOTE_FUNCTIONALITY=OFF",
+          "-DNETCDF_ENABLE_BYTERANGE=OFF",
+          "-DNETCDF_ENABLE_PLUGINS=OFF",
+          "-DNETCDF_BUILD_UTILITIES=OFF",
+          "-DNETCDF_ENABLE_EXAMPLES=OFF",
+          "-DNETCDF_ENABLE_TESTS=OFF",
+          "-DNETCDF_ENABLE_FILTER_BZ2=OFF",
+          "-DNETCDF_ENABLE_FILTER_BLOSC=OFF",
+          "-DNETCDF_ENABLE_FILTER_SZIP=OFF",
+          "-DNETCDF_ENABLE_FILTER_ZSTD=OFF"
+        ],
+        "targets": [
+          "netcdf"
+        ],
+        "include_dirs": [
+          "include"
+        ],
+        "archives": [
+          "libnetcdf.a"
+        ]
+      }
+    },
+    "stdout": "netCDF readings: 5, 10, 15\n"
+  },
+  {
+    "id": "more_data_hdf5_dataset",
+    "component": "scientific_formats:hdf5",
+    "method": "capi_90def09158f4d107",
+    "methods": [
+      "capi_f5e10402092aaacd",
+      "capi_c2d5abe6aea0eeb0",
+      "capi_aa81feb52d639e90",
+      "capi_6febc02ca9f8a542",
+      "capi_78d990f6eeb33c54",
+      "capi_0179c80ef62e70c2",
+      "capi_8e666fdf2acb650f",
+      "capi_ab8b0176e0528d47",
+      "capi_c8fc3c00ee71a347"
+    ],
+    "title": {
+      "ru": "Сохранить набор данных HDF5",
+      "en": "Store an HDF5 dataset"
+    },
+    "ru": [
+      "Создадим файл HDF5 и одномерный набор samples из трёх целых. Пространство данных описывает форму массива, а тип файла задаёт переносимую запись 32-битных целых.",
+      "После повторного открытия библиотека преобразует сохранённые значения к native int и возвращает 2, 4, 8. Закроем каждый дескриптор в порядке владения и удалим файл."
+    ],
+    "en": [
+      "Create an HDF5 file with a one-dimensional samples dataset containing three integers. Its dataspace describes array shape, while the file type specifies portable 32-bit integers.",
+      "On reopening, the library converts the stored values to native int and returns 2, 4, 8. Close each handle in ownership order and delete the file."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_hdf5_dataset.c",
+    "lmx": "docs/core_catalog/examples/more_data_hdf5_dataset.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "z",
+        "m",
+        "dl",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/scientific_hdf5",
+        "targets": [
+          "lmx_hdf5_build"
+        ],
+        "archives": [
+          "install/lib/libhdf5.a"
+        ],
+        "include_dirs": [
+          "install/include"
+        ],
+        "options": [
+          "-DLMX_HDF5_PARALLEL=OFF",
+          "-DLMX_HDF5_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "HDF5 samples: 2, 4, 8\n"
+  },
+  {
+    "id": "more_data_pnetcdf_collective",
+    "component": "scientific_formats:pnetcdf",
+    "method": "capi_6f9c0237ba1dc5c6",
+    "methods": [
+      "capi_8b64ec608983a1a9",
+      "capi_9c4267a96b0062c6",
+      "capi_ddb1e0d510fe79c9",
+      "capi_1961a1c7ee7c9d84",
+      "capi_4b5de9baee1e4d83",
+      "capi_fd336819c4715567",
+      "capi_8896a1fa5c62cfff",
+      "capi_2f8d9e8f0bdc1410"
+    ],
+    "title": {
+      "ru": "Выполнить коллективный ввод-вывод PnetCDF",
+      "en": "Perform collective PnetCDF I/O"
+    },
+    "ru": [
+      "Откроем PnetCDF на коммуникаторе MPI_COMM_SELF, содержащем один процесс. Коллективные операции участвуют в общем вызове всех процессов коммуникатора; здесь это позволяет проверить файловый цикл автономно.",
+      "Запись и чтение возвращают целые 3, 6, 9. После закрытия файла удалим его и завершим MPI; тот же порядок операций нужен при расширении на несколько процессов."
+    ],
+    "en": [
+      "Open PnetCDF on MPI_COMM_SELF, a communicator containing one process. Collective operations involve every process in that communicator; this gives a self-contained file round trip.",
+      "Writing and reading recover integers 3, 6, 9. Close and remove the file, then finalize MPI; extending to several processes requires the same operation order."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_pnetcdf_collective.c",
+    "lmx": "docs/core_catalog/examples/more_data_pnetcdf_collective.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "compiler": "mpicc",
+      "run_environment": {
+        "UCX_TLS": "self",
+        "UCX_LOG_FILE": "/dev/stderr"
+      },
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/scientific_pnetcdf",
+        "targets": [
+          "lmx_pnetcdf_build"
+        ],
+        "archives": [
+          "pnetcdf-install/lib/libpnetcdf.a"
+        ],
+        "include_dirs": [
+          "pnetcdf-install/include"
+        ],
+        "options": [
+          "-DLMX_PNETCDF_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "PnetCDF collective values: 3, 6, 9\n"
+  },
+  {
+    "id": "more_data_sqlite_vec_distance",
+    "component": "sqlite_vec:sqlite_vec",
+    "method": "capi_ed587c8c4b279f1f",
+    "methods": [],
+    "title": {
+      "ru": "Вычислить расстояние между векторами в SQLite",
+      "en": "Compute vector distance in SQLite"
+    },
+    "ru": [
+      "Зарегистрируем sqlite-vec в базе SQLite в памяти. Расстояние L2 между [1, 2] и [4, 6] вычисляется как квадратный корень из суммы квадратов разностей координат.",
+      "Запрос возвращает 5, поскольку разности равны 3 и 4. Завершим чтение, освободим подготовленный запрос и закроем базу."
+    ],
+    "en": [
+      "Register sqlite-vec in an in-memory SQLite database. L2 distance between [1, 2] and [4, 6] is the square root of the summed squared coordinate differences.",
+      "The query returns 5 because the coordinate differences are 3 and 4. Finish reading, finalize the prepared statement and close the database."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_sqlite_vec_distance.c",
+    "lmx": "docs/core_catalog/examples/more_data_sqlite_vec_distance.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/sqlite3"
+      ],
+      "defines": [
+        "SQLITE_CORE",
+        "SQLITE_VEC_STATIC"
+      ],
+      "libraries": [
+        "m",
+        "dl",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_data",
+        "options": [
+          "-DLMX_DATA_GROUP=sqlite_vec"
+        ],
+        "targets": [
+          "lmx_sqlite_vec"
+        ],
+        "include_dirs": [
+          "group/c99-source"
+        ],
+        "archives": [
+          "group/liblmx_sqlite_vec.a",
+          "liblmx_worked_sqlite.a"
+        ]
+      }
+    },
+    "stdout": "SQLite vector L2 distance: 5\n"
+  },
+  {
+    "id": "more_data_littlefs_remount",
+    "component": "storage_extra:littlefs",
+    "method": "capi_9de086690de004a7",
+    "methods": [
+      "capi_d121f19bace7d4eb",
+      "capi_aced235de146b953",
+      "capi_690940a9fd865800",
+      "capi_fac298f7bfa02e40",
+      "capi_d2935483c91c5e03",
+      "capi_10fd33f8982a93bb"
+    ],
+    "title": {
+      "ru": "Сохранить файл littlefs после повторного монтирования",
+      "en": "Keep a littlefs file across remounting"
+    },
+    "ru": [
+      "Создадим littlefs на модели флеш-памяти в обычном массиве байтов. Обработчики чтения, записи и стирания проверяют границы; программирование меняет биты только из единицы в нуль.",
+      "После записи abc123 размонтируем и заново смонтируем файловую систему. Чтение возвращает те же шесть байтов, что подтверждает сохранение данных в модели устройства."
+    ],
+    "en": [
+      "Create littlefs on a flash-memory model backed by a byte array. Read, program and erase callbacks check bounds; programming changes bits only from one to zero.",
+      "After writing abc123, unmount and remount the filesystem. Reading recovers the same six bytes, confirming persistence in the device model."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_littlefs_remount.c",
+    "lmx": "docs/core_catalog/examples/more_data_littlefs_remount.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/littlefs/lfs.c",
+        "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/littlefs"
+      ],
+      "defines": [
+        "LFS_NO_DEBUG",
+        "LFS_NO_WARN",
+        "LFS_NO_ERROR"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "littlefs after remount: abc123\n"
+  },
+  {
+    "id": "more_data_fatfs_memory_disk",
+    "component": "storage_extra:fatfs",
+    "method": "capi_39ebf2fc77beda30",
+    "methods": [
+      "capi_3ba4962843481532",
+      "capi_3d0c9226b48a115f",
+      "capi_9e5d0e73fde725df",
+      "capi_40d9de916f340e83",
+      "capi_59fbb6e1ff4223b9"
+    ],
+    "title": {
+      "ru": "Сохранить файл FAT на диске в памяти",
+      "en": "Store a FAT file on a memory-backed disk"
+    },
+    "ru": [
+      "Отформатируем массив как FAT-том и подключим его через обработчики секторов. Каждый сектор занимает 512 байтов; проверки границ ограничивают доступ выделенным диском.",
+      "Запишем hello в VALUE.TXT, повторно смонтируем том и прочитаем пять байтов. Число переданных байтов проверяется отдельно от кода успешной операции."
+    ],
+    "en": [
+      "Format an array as a FAT volume and attach it through sector callbacks. Each sector contains 512 bytes and bounds checks keep access within the allocated disk.",
+      "Write hello to VALUE.TXT, remount the volume and read back five bytes. Verify transferred byte counts separately from each operation’s success code."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_fatfs_memory_disk.c",
+    "lmx": "docs/core_catalog/examples/more_data_fatfs_memory_disk.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/storage_extra",
+        "targets": [
+          "lmx_storage_fatfs"
+        ],
+        "archives": [
+          "liblmx_storage_fatfs.a"
+        ],
+        "include_dirs": [
+          "fatfs_profile"
+        ],
+        "options": [
+          "-DLMX_STORAGE_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "FAT memory disk VALUE.TXT: hello\n"
+  },
+  {
+    "id": "more_data_spiffs_remount",
+    "component": "storage_extra:spiffs",
+    "method": "capi_9d3ee9e9dc17d877",
+    "methods": [
+      "capi_ba9e4ef8efb9bb83",
+      "capi_dca7746b18558b3d",
+      "capi_7828c9983e54fee1",
+      "capi_173f1b6ea97c8787",
+      "capi_bc3e2686f725ce0d",
+      "capi_5066c634cb8c45e1"
+    ],
+    "title": {
+      "ru": "Сохранить файл SPIFFS в модели флеш-памяти",
+      "en": "Persist a SPIFFS file in a flash model"
+    },
+    "ru": [
+      "Подключим SPIFFS к массиву памяти через обработчики чтения, программирования и стирания. Первое монтирование сообщает, что пустое устройство ещё не содержит файловой системы; после этого его можно форматировать.",
+      "Запишем flash, размонтируем устройство и прочитаем то же значение после нового монтирования. Буферы дескрипторов и кэша выделяются с подходящим выравниванием через malloc и освобождаются после размонтирования."
+    ],
+    "en": [
+      "Connect SPIFFS to a memory array through read, program and erase callbacks. The first mount reports an unformatted device, which can then be formatted.",
+      "Write flash, unmount and recover the value after mounting again. Allocate descriptor and cache buffers with malloc for suitable alignment and release them after unmounting."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_spiffs_remount.c",
+    "lmx": "docs/core_catalog/examples/more_data_spiffs_remount.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/spiffs/src",
+        "third_party/lmx_c99_compact/extensions/storage_extra/config"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "third_party/lmx_c99_compact/extensions/storage_extra",
+        "targets": [
+          "lmx_storage_spiffs"
+        ],
+        "archives": [
+          "liblmx_storage_spiffs.a"
+        ],
+        "include_dirs": [],
+        "options": [
+          "-DLMX_STORAGE_BUILD_TESTS=OFF"
+        ]
+      }
+    },
+    "stdout": "SPIFFS after remount: flash\n"
+  },
+  {
+    "id": "more_data_heatshrink_roundtrip",
+    "component": "storage_extra:heatshrink",
+    "method": "capi_658a875594e807c2",
+    "methods": [
+      "capi_fd628a7f774b29bc",
+      "capi_b8588be1a24e967b",
+      "capi_856c4373ec4ffde1",
+      "capi_480f41f89effe56e",
+      "capi_91ccb88d82ec9ee1",
+      "capi_e0f2a470998dfc9c",
+      "capi_0789c79a656d9661",
+      "capi_2da6e039ce6421d0",
+      "capi_8d6e64b00066c6c1"
+    ],
+    "title": {
+      "ru": "Сжать повторяющиеся данные потоком heatshrink",
+      "en": "Compress repeated data with heatshrink streams"
+    },
+    "ru": [
+      "Передадим 32 байта повторяющегося текста кодировщику с окном 256 байтов. Завершение ввода и выборка выхода — отдельные операции: опрашиваем кодировщик, пока не забраны все данные.",
+      "Сжатое представление короче исходного; декодер с теми же параметрами восстанавливает все 32 байта. Каждый вызов проверяет фактическое число принятых или выданных байтов и свободное место буфера."
+    ],
+    "en": [
+      "Feed 32 bytes of repeated text to an encoder with a 256-byte window. Finishing input and polling output are separate operations; keep polling until all output is collected.",
+      "The compressed representation is shorter than the input and a decoder with matching parameters restores all 32 bytes. Each call checks accepted or produced byte counts and remaining buffer space."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_heatshrink_roundtrip.c",
+    "lmx": "docs/core_catalog/examples/more_data_heatshrink_roundtrip.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.c",
+        "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/heatshrink"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "heatshrink: compressed and restored 32 bytes\n"
+  },
+  {
+    "id": "more_data_flashdb_key",
+    "component": "storage_extra:flashdb",
+    "method": "capi_06c2c98d9b511577",
+    "methods": [
+      "capi_a5f7f34f4267829a",
+      "capi_8a77e48d180e5fbd",
+      "capi_6806010c766cf349",
+      "capi_3fc2f12d82f1df10",
+      "capi_779431ee1686438b"
+    ],
+    "title": {
+      "ru": "Сохранить настройку FlashDB между открытиями",
+      "en": "Keep a FlashDB setting across reopenings"
+    },
+    "ru": [
+      "Включим файловый режим FlashDB с четырьмя секторами по 4096 байтов. Запишем строковую настройку mode=auto и закроем базу, чтобы повторное чтение проверило сохранённые данные.",
+      "После нового открытия mode по-прежнему равен auto, а проверка базы проходит. Полученная строка принадлежит базе; читаем её до закрытия и удаляем файлы учебного примера."
+    ],
+    "en": [
+      "Enable FlashDB’s file mode with four 4096-byte sectors. Store mode=auto and close the database so that reopening checks persisted data.",
+      "After reopening, mode is still auto and the database integrity check succeeds. The returned string belongs to the database; read it before closing and remove the example’s files."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_flashdb_key.c",
+    "lmx": "docs/core_catalog/examples/more_data_flashdb_key.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/flashdb/inc",
+        "third_party/lmx_c99_compact/extensions/storage_extra/config"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_data",
+        "options": [
+          "-DLMX_DATA_GROUP=flashdb"
+        ],
+        "targets": [
+          "lmx_storage_flashdb"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "group/liblmx_storage_flashdb.a"
+        ]
+      }
+    },
+    "stdout": "FlashDB after reopen: mode=auto\n"
+  },
+  {
+    "id": "more_data_libpq_conninfo",
+    "component": "postgresql:postgresql-libpq",
+    "method": "capi_40dd27759e00f603",
+    "methods": [
+      "capi_52121c86e83cf04b",
+      "capi_0deeb3a8e58729c6"
+    ],
+    "title": {
+      "ru": "Проверить параметры PostgreSQL без соединения",
+      "en": "Validate PostgreSQL connection settings locally"
+    },
+    "ru": [
+      "Разберём строку параметров PostgreSQL без подключения к серверу. PQconninfoParse выдаёт массив именованных параметров, завершающийся элементом с пустым keyword.",
+      "Проверим имя базы example и пользователя reader. Неизвестный параметр отвергается; строка ошибки и массив параметров освобождаются разными функциями libpq."
+    ],
+    "en": [
+      "Parse PostgreSQL connection settings without contacting a server. PQconninfoParse returns an array of named options terminated by a null keyword.",
+      "Verify database example and user reader. An unknown option is rejected; libpq uses separate functions to free the error string and option array."
+    ],
+    "c99": "docs/core_catalog/examples/more_data_libpq_conninfo.c",
+    "lmx": "docs/core_catalog/examples/more_data_libpq_conninfo.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_data",
+        "options": [
+          "-DLMX_DATA_GROUP=postgresql"
+        ],
+        "targets": [
+          "lmx_pq_build"
+        ],
+        "include_dirs": [
+          "group/stage/include",
+          "group/stage/include/postgresql"
+        ],
+        "archives": [
+          "group/stage/lib/liblmx_pq.a"
+        ]
+      }
+    },
+    "stdout": "PostgreSQL settings: database example, user reader; invalid option rejected\n"
+  }
+]

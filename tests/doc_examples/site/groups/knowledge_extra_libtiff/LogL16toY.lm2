@@ -1,0 +1,3 @@
+double:
+    observed := image\tiff\libtiff\LogL16toY(inputInt1)
+    difference := observed - reference

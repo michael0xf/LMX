@@ -1,0 +1,128 @@
+# The := slice (the author's decisions of 2026-11-07; the book, named-actuals and assign-known; NAMED-BINDING-BY-HEAD):
+# a named actual is written `a := value` and names the formal a of the callable the call selected, its value computed as
+# any value is -- `tst(a := a(5))` supplies a the result of the ordinary call of the callable a.  `a: 5` and `a(5)` are no
+# named supply: with a callable a visible they are its ordinary call, whose result is the positional actual (the norm is
+# 62 and one call).  Positional actuals and the earlier call forms stay.  tst (int: c 3; int: a 2) int is c * 10 + a;
+# a (int: n) int is n + 1 and counts its calls.  Entry 7; 81-99 the failing step.
+@: Calls (
+    int: hits 0
+)
+@: AArea (
+    int: n
+    return: int
+    a(
+        Calls\hits := Calls\hits + 1
+        return: n + 1
+    )
+)
+@: TstArea (
+    int: c 3
+    int: a 2
+    return: int
+    tst(
+        return: c * 10 + a
+    )
+)
+@: NamedLiteralArea (
+    return: int
+    named_literal(
+        int: before Calls\hits
+        int: got TstArea\tst(a := 5)
+        if: got != 35 || Calls\hits != before
+            return: 81
+        return: 7
+    )
+)
+@: NamedCallArea (
+    return: int
+    named_call(
+        int: before Calls\hits
+        int: got TstArea\tst(a := AArea\a(5))
+        if: got != 36 || Calls\hits != before + 1
+            return: 82
+        return: 7
+    )
+)
+@: ColonCallsArea (
+    return: int
+    colon_calls(
+        int: before Calls\hits
+        int: got TstArea\tst(AArea\a: 5)
+        if: got != 62 || Calls\hits != before + 1
+            return: 83
+        return: 7
+    )
+)
+@: ParenCallsArea (
+    return: int
+    paren_calls(
+        int: before Calls\hits
+        int: got TstArea\tst(AArea\a(5))
+        if: got != 62 || Calls\hits != before + 1
+            return: 84
+        return: 7
+    )
+)
+@: PositionalArea (
+    return: int
+    positional(
+        if: TstArea\tst(4, 5) != 45
+            return: 85
+        if: TstArea\tst() != 32
+            return: 86
+        return: 7
+    )
+)
+@: NamedBothArea (
+    return: int
+    named_both(
+        if: TstArea\tst(c := 1; a := 2) != 12
+            return: 87
+        if: TstArea\tst(a := 1; c := 2) != 21
+            return: 88
+        return: 7
+    )
+)
+@: CompactArea (
+    return: int
+    compact(
+        int: before Calls\hits
+        int: got TstArea\tst(a:=5)
+        if: got != 35 || Calls\hits != before
+            return: 89
+        return: 7
+    )
+)
+@: MixedOrderArea (
+    return: int
+    mixed_order(
+        if: TstArea\tst(6, a := 1) != 61
+            return: 90
+        return: 7
+    )
+)
+
+int: code NamedLiteralArea\named_literal()
+if: code = 7
+    code := NamedCallArea\named_call()
+---
+if: code = 7
+    code := ColonCallsArea\colon_calls()
+---
+if: code = 7
+    code := ParenCallsArea\paren_calls()
+---
+if: code = 7
+    code := PositionalArea\positional()
+---
+if: code = 7
+    code := NamedBothArea\named_both()
+---
+if: code = 7
+    code := CompactArea\compact()
+---
+if: code = 7
+    code := MixedOrderArea\mixed_order()
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\gpu\sdl\glShadeModel(mode)
+    settingsChanged := 0

@@ -1,0 +1,10 @@
+Numbers:
+    int: a b c d e
+    return: int
+    add:
+        return: a + b + c + d + e
+
+Example:
+    return: int
+    run:
+        return: Numbers\add(1 2 3 4 5)

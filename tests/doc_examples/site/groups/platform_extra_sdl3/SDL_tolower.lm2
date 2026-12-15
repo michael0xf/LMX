@@ -1,0 +1,5 @@
+LowercaseInitial:
+    return: int
+    run:
+        ascii :int 65
+        return: text\sdl\tolower(ascii)

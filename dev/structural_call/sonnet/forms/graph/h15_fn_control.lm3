@@ -1,0 +1,9 @@
+# h15_fn_control: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+fn: add (int: a; int: b) int
+    return: a + b
+end: add
+Main:
+    Observed\seen := add(2 3)

@@ -1,0 +1,10 @@
+int: before 0
+int: after 0
+@: f_case (
+    return: int
+    f(
+        return: 7
+    )
+)
+before := 1
+after := 2

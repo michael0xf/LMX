@@ -1,0 +1,17 @@
+---
+    Observed:
+        int: seen 0
+    end: Observed
+---
+fn: h (int: x) int
+    return: x
+end: h
+sub: main () (
+    Arg:
+        int: x 9
+    end: Arg
+)
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) (h Arg)
+end: main
+main:

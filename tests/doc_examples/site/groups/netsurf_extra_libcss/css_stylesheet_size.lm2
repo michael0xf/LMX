@@ -1,0 +1,2 @@
+observed :document\css\libcss\css_error document\css\libcss\css_stylesheet_size(sheet size)
+matched :int (observed = expectedStatus)

@@ -1,0 +1,1 @@
+double: seconds := image\gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0

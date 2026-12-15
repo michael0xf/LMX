@@ -1,0 +1,5 @@
+MissingArraySource:
+    return: int
+    run:
+        fixed :[3]int
+        return: length(fixed)

@@ -1,0 +1,1336 @@
+== standalone_fence 4 19 0
+---
+structure fields=0
+== nest 32 195 0
+a:
+    b: c
+        d
+    e
+f g
+structure fields=3
+  frame head="a" body=structure fields=2
+    frame head="b" body=structure fields=2
+      atom "c"
+      structure fields=1
+        atom "d"
+    atom "e"
+  atom "f"
+  atom "g"
+== chain 12 156 0
+a: b: x
+  c
+structure fields=1
+  frame head="a" body=structure fields=2
+    frame head="b" body=structure fields=1
+      atom "x"
+    structure fields=1
+      atom "c"
+== chain_empty 10 141 0
+a: b:
+  c
+structure fields=1
+  frame head="a" body=structure fields=2
+    frame head="b" body=structure fields=0
+    structure fields=1
+      atom "c"
+== anonymous 16 88 0
+x
+    y
+    z
+w
+structure fields=3
+  atom "x"
+  structure fields=2
+    atom "y"
+    atom "z"
+  atom "w"
+== dedent_mid 26 131 0
+a:
+    b:
+        c
+    d
+structure fields=1
+  frame head="a" body=structure fields=2
+    frame head="b" body=structure fields=1
+      atom "c"
+    atom "d"
+== blank 18 118 0
+a:
+    b
+
+    c
+d
+structure fields=3
+  frame head="a" body=structure fields=1
+    atom "b"
+  structure fields=1
+    atom "c"
+  atom "d"
+== blank_spaces 22 107 0
+a:
+    b
+\s\s\t
+    c
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "b"
+  structure fields=1
+    atom "c"
+== fence_open 14 75 0
+a
+---
+    b
+c
+structure fields=3
+  atom "a"
+  structure fields=1
+    atom "b"
+  atom "c"
+== fence_close 39 135 0
+a:
+    b
+    ---
+        c
+    d
+---
+e
+structure fields=2
+  frame head="a" body=structure fields=3
+    atom "b"
+    structure fields=1
+      atom "c"
+    atom "d"
+  atom "e"
+== fence_root_deeper 10 53 0
+---
+    x
+structure fields=1
+  structure fields=1
+    atom "x"
+== fence_end 6 30 0
+a
+---
+structure fields=1
+  atom "a"
+== fence_twice 35 111 0
+a:
+    b
+    ---
+    ---
+        c
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "c"
+== fence_indented 16 64 0
+x
+    ---
+    y
+structure fields=2
+  atom "x"
+  structure fields=1
+    atom "y"
+== fence_long 89 64 0
+a
+--------------------------------------------------------------------------------
+    b
+structure fields=2
+  atom "a"
+  structure fields=1
+    atom "b"
+== dots 20 142 0
+a:
+. b:
+. . c
+. d
+e
+structure fields=2
+  frame head="a" body=structure fields=2
+    frame head="b" body=structure fields=1
+      atom "c"
+    atom "d"
+  atom "e"
+== dot_first 8 53 0
+.
+. . x
+structure fields=1
+  structure fields=1
+    atom "x"
+== dot_gap 12 87 0
+.
+. . x
+. y
+structure fields=2
+  structure fields=1
+    atom "x"
+  structure fields=1
+    atom "y"
+== dot_root 4 30 0
+.
+x
+structure fields=1
+  atom "x"
+== dot_item 6 64 0
+. x
+y
+structure fields=2
+  structure fields=1
+    atom "x"
+  atom "y"
+== dot_items 12 88 0
+a
+. x
+. y
+z
+structure fields=3
+  atom "a"
+  structure fields=2
+    atom "x"
+    atom "y"
+  atom "z"
+== dot_comment 23 111 0
+a:
+    b
+. # sep
+. . c
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "c"
+== wrap_fence 25 126 0
+a: x
+    b
+    ---
+    c
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "x"
+    structure fields=2
+      atom "b"
+      atom "c"
+== wrap_fence_child 23 138 0
+a: x
+    ---
+        c
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "x"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== wrap_block 21 128 0
+a: x
+===
+q
+===
+    y
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "x"
+    structure fields=2
+      atom ""q""
+      atom "y"
+== wrap_deeper 29 179 0
+a: x
+    b
+        c
+    d
+e
+structure fields=2
+  frame head="a" body=structure fields=2
+    atom "x"
+    structure fields=3
+      atom "b"
+      structure fields=1
+        atom "c"
+      atom "d"
+  atom "e"
+== wrap_inner 14 156 0
+a: b: x
+    d
+structure fields=1
+  frame head="a" body=structure fields=2
+    frame head="b" body=structure fields=1
+      atom "x"
+    structure fields=1
+      atom "d"
+== wrap_declaration 15 126 0
+int: x 5
+    y
+structure fields=1
+  frame head="int" body=structure fields=3
+    atom "x"
+    atom "5"
+    structure fields=1
+      atom "y"
+== soft_then_zero 10 129 0
+a: b: x
+y
+structure fields=2
+  frame head="a" body=structure fields=1
+    frame head="b" body=structure fields=1
+      atom "x"
+  atom "y"
+== end_inside 22 144 0
+f:
+    x
+    end: f
+y
+structure fields=2
+  frame head="f" body=structure fields=2
+    atom "x"
+    frame head="end" body=structure fields=1
+      atom "f"
+  atom "y"
+== block 18 89 0
+x:
+===
+text
+===
+y
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom ""text""
+  atom "y"
+== block_root 15 46 0
+===
+text
+===
+y
+structure fields=2
+  atom ""text""
+  atom "y"
+== block_empty 10 42 0
+a
+===
+===
+structure fields=2
+  atom "a"
+  atom """"
+== block_fence 19 69 0
+a
+---
+===
+text
+===
+structure fields=2
+  atom "a"
+  structure fields=1
+    atom ""text""
+== block_chain 18 162 0
+a: b: c
+===
+q
+===
+structure fields=1
+  frame head="a" body=structure fields=1
+    frame head="b" body=structure fields=2
+      atom "c"
+      structure fields=1
+        atom ""q""
+== block_blank 20 93 0
+x:
+===
+
+text
+
+===
+y
+structure fields=2
+  frame head="x" body=structure fields=1
+    atom ""\ntext\n""
+  atom "y"
+== block_signs 21 81 0
+x:
+====
+a === b
+====
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a === b""
+== raw 17 41 0
+a
+***
+note
+***
+b
+structure fields=2
+  atom "a"
+  atom "b"
+== raw_stars 22 41 0
+a
+***
+****
+** x
+***
+b
+structure fields=2
+  atom "a"
+  atom "b"
+== raw_at_end 9 30 0
+a
+***
+***structure fields=1
+  atom "a"
+== column_jump 19 111 0
+a:
+    b
+        c
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "b"
+    structure fields=1
+      atom "c"
+== column_first 13 73 0
+a:
+        b
+structure fields=1
+  frame head="a" body=structure fields=1
+    atom "b"
+== tabs 20 124 0
+a:
+	b
+		c
+        d
+structure fields=1
+  frame head="a" body=structure fields=3
+    atom "b"
+    structure fields=1
+      atom "c"
+    atom "d"
+== dash_comment 22 84 0
+a:
+    b
+--- # done
+c
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "b"
+  atom "c"
+== bom 7 41 0
+﻿a b
+structure fields=2
+  atom "a"
+  atom "b"
+== crlf 20 84 0
+a:\r
+    b\r
+\r
+c\r
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "b"
+  atom "c"
+== no_final_break 8 73 0
+a:
+    bstructure fields=1
+  frame head="a" body=structure fields=1
+    atom "b"
+== numbers 19 141 0
+f: 1 2U 0x10
+    g
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "1"
+    atom "2U"
+    atom "0x10"
+    structure fields=1
+      atom "g"
+== declarations 27 158 0
+int: x 5
+long:
+    c
+    7
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "5"
+  frame head="long" body=structure fields=2
+    atom "c"
+    atom "7"
+== refused_dedent 13 67 0
+a:
+    b
+  c
+REFUSED 17 3:3 unindent does not match any outer indentation level
+== refused_dedent_wrap 24 67 0
+a: b: x
+        d
+    e
+REFUSED 17 3:5 unindent does not match any outer indentation level
+== refused_unmatched 26 67 0
+a:
+    b
+        c
+     d
+REFUSED 17 4:6 unindent does not match any outer indentation level
+== refused_increase 11 54 0
+a:
+. . . b
+REFUSED 13 2:7 source level increase must be one step
+== refused_first_level 8 43 0
+. . . x
+REFUSED 13 1:7 source level jumps too deep
+== refused_dashes_text 6 99 0
+--- x
+REFUSED 26 1:1 dash delimiter line must contain only the dash fence, whitespace, or a line comment
+== refused_dashes_long 82 65 0
+---------------------------------------------------------------------------------
+REFUSED 25 1:1 dash delimiter fence length exceeds 80 characters
+== refused_raw_open 11 46 0
+a
+***
+note
+REFUSED 24 2:1 unterminated raw comment block
+== refused_raw_text 10 86 0
+*** x
+***
+REFUSED 27 1:1 raw comment fence line must contain only the star fence and whitespace
+== refused_raw_long 82 62 0
+*********************************************************************************
+REFUSED 23 1:1 raw comment fence length exceeds 80 characters
+== refused_block_open 9 49 0
+===
+text
+REFUSED 20 1:1 unterminated block string literal
+== refused_block_text 10 89 0
+=== x
+===
+REFUSED 29 1:1 block string fence line must contain only the equals fence and whitespace
+== refused_block_long 82 63 0
+=================================================================================
+REFUSED 23 1:1 block string fence length exceeds 80 characters
+== call 5 73 0
+a(b)
+structure fields=1
+  frame head="a" body=structure fields=1
+    atom "b"
+== stars 7 53 0
+a
+** x
+structure fields=3
+  atom "a"
+  atom "**"
+  atom "x"
+== dedent_many 37 176 0
+a:
+    b:
+        c:
+            d
+e
+structure fields=2
+  frame head="a" body=structure fields=1
+    frame head="b" body=structure fields=1
+      frame head="c" body=structure fields=1
+        atom "d"
+  atom "e"
+== dot_dedent 12 75 0
+a
+.
+. . b
+c
+structure fields=3
+  atom "a"
+  structure fields=1
+    atom "b"
+  atom "c"
+== refused_delimiter 8 56 0
+. . .
+x
+REFUSED 8 1:6 source level has no open parent structure
+== marker_below 37 194 0
+x
+ y
+  ---
+     c
+a:
+ d
+  ---
+     e
+structure fields=3
+  atom "x"
+  structure fields=2
+    atom "y"
+    structure fields=1
+      atom "c"
+  frame head="a" body=structure fields=2
+    atom "d"
+    structure fields=1
+      atom "e"
+== dot_numbers 46 294 0
+x .5 .5e3
+(b, .713e12) f(.5,-.5)
+c:
+    .5 .5
+structure fields=6
+  atom "x"
+  atom "0.5"
+  atom "5e+02"
+  structure fields=2
+    atom "b"
+    atom "7.13e+11"
+  frame head="f" body=structure fields=2
+    atom "0.5"
+    structure fields=2
+      atom "-"
+      atom "0.5"
+  frame head="c" body=structure fields=2
+    atom "0.5"
+    atom "0.5"
+== dot_levels 20 183 0
+a:
+.5
+b:
+..5
+c:
+. 5
+structure fields=4
+  frame head="a" body=structure fields=0
+  atom "0.5"
+  frame head="b" body=structure fields=1
+    atom "0.5"
+  frame head="c" body=structure fields=1
+    atom "5"
+== dot_words 25 184 0
+[TK..e, []] a..(2) b.. c
+structure fields=5
+  Square structure fields=2
+    atom "TK..e"
+    Square structure fields=0
+  atom "a."
+  frame head="." body=structure fields=1
+    atom "2"
+  atom "b.."
+  atom "c"
+== number_spellings 29 111 0
+x 08 0x 1e 1e+x 1.2.foo 1..5
+structure fields=7
+  atom "x"
+  atom "08"
+  atom "0x"
+  atom "1e"
+  atom "1e+x"
+  atom "1.2.foo"
+  atom "1..5"
+== depth_parts 35 372 0
+(a, .(2)) f(.(2), b) (a, .(2) + c)
+structure fields=3
+  structure fields=2
+    atom "a"
+    frame head="." body=structure fields=1
+      atom "2"
+  frame head="f" body=structure fields=2
+    frame head="." body=structure fields=1
+      atom "2"
+    atom "b"
+  structure fields=2
+    atom "a"
+    structure fields=3
+      frame head="." body=structure fields=1
+        atom "2"
+      atom "+"
+      atom "c"
+== refused_zero_word 5 54 0
+a\0b
+REFUSED 30 1:2 NUL byte outside raw text and comments
+== refused_zero_exact 9 54 0
+x `a\0b`
+REFUSED 30 1:5 NUL byte outside raw text and comments
+== refused_zero_string 9 54 0
+x "a\0b"
+REFUSED 30 1:5 NUL byte outside raw text and comments
+== zero_raw 41 61 0
+"""a\0b"""
+===
+c\0
+===
+d # \0
+***
+\0
+***
+structure fields=3
+  atom ""a\0b""
+  atom ""c\0""
+  atom "d"
+== end_words 35 246 0
+f:
+    x
+end: f
+return: 0
+until: y
+structure fields=4
+  frame head="f" body=structure fields=1
+    atom "x"
+  frame head="end" body=structure fields=1
+    atom "f"
+  frame head="return" body=structure fields=1
+    atom "0"
+  frame head="until" body=structure fields=1
+    atom "y"
+== double_equals 5 52 0
+== x
+structure fields=3
+  atom "="
+  atom "="
+  atom "x"
+== group_lines 35 170 0
+D: (
+    a
+    b
+        c
+    d
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=4
+      atom "a"
+      atom "b"
+      structure fields=1
+        atom "c"
+      atom "d"
+== group_dots 15 113 0
+D: (
+. a
+. b
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== group_comma 16 141 0
+f(a + 1,
+    b)
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "+"
+      atom "1"
+    atom "b"
+== comma_expressions 53 543 0
+f(a, -b)
+f(a + 1, b)
+f(a b - c, d)
+f(a b, c)
+f(a -b)
+structure fields=5
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      atom "-"
+      atom "b"
+  frame head="f" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "+"
+      atom "1"
+    atom "b"
+  frame head="f" body=structure fields=3
+    atom "a"
+    structure fields=3
+      atom "b"
+      atom "-"
+      atom "c"
+    atom "d"
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "-"
+    atom "b"
+== comma_between 15 154 0
+f(a, b + c, d)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    structure fields=3
+      atom "b"
+      atom "+"
+      atom "c"
+    atom "d"
+== comma_body 55 351 0
+f:
+    int: n 1
+    x := y,
+    \\p := m
+    return: 0
+structure fields=1
+  frame head="f" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "1"
+    structure fields=3
+      atom "x"
+      atom ":="
+      atom "y"
+    structure fields=4
+      atom "\"
+      atom "p"
+      atom ":="
+      atom "m"
+    frame head="return" body=structure fields=1
+      atom "0"
+== comma_colon_frame 44 282 0
+f:
+    int: n 1
+    \\p := m,
+    return: 0
+structure fields=1
+  frame head="f" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "1"
+    structure fields=4
+      atom "\"
+      atom "p"
+      atom ":="
+      atom "m"
+    frame head="return" body=structure fields=1
+      atom "0"
+== comma_segments 21 257 0
+f(a - b, c d; e - f)
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=3
+      structure fields=3
+        atom "a"
+        atom "-"
+        atom "b"
+      atom "c"
+      atom "d"
+    structure fields=3
+      atom "e"
+      atom "-"
+      atom "f"
+== comma_skipped 10 153 0
+f(a,, -b)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    PositionalSkip atom ""
+    structure fields=2
+      atom "-"
+      atom "b"
+== comma_trailing 10 128 0
+f(a - b,)
+structure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=3
+      atom "a"
+      atom "-"
+      atom "b"
+== group_nested 24 146 0
+f(g(a
+        b)
+    c)
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head="g" body=structure fields=2
+      atom "a"
+      atom "b"
+    atom "c"
+== group_blank 26 83 0
+f: (1
+\s\s\s\s\s\s
+    2)
+REFUSED 5 2:1 blank line inside an unclosed form (the opening delimiter is at 1:4)
+== group_shallow 23 67 0
+D: (
+        a
+    b
+)
+REFUSED 13 3:5 bounded form continuation must stay inside the form
+== mix_mark 4 57 0
+{a}
+structure fields=1
+  MIX structure fields=1
+    atom "a"
+== mix_inline 18 168 0
+x: {color: red} a
+structure fields=1
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "a"
+== mix_waits 19 128 0
+a:
+    b
+{m}
+    c
+structure fields=1
+  frame head="a" body=structure fields=3
+    atom "b"
+    MIX structure fields=1
+      atom "m"
+    atom "c"
+== mix_end 13 115 0
+a:
+    b
+{m}
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "b"
+    MIX structure fields=1
+      atom "m"
+== mix_end_inline 9 111 0
+a: x
+{m}
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "x"
+  MIX structure fields=1
+    atom "m"
+== mix_blank 17 177 0
+a:
+{m}
+
+    b: 1
+structure fields=3
+  frame head="a" body=structure fields=0
+  MIX structure fields=1
+    atom "m"
+  structure fields=1
+    frame head="b" body=structure fields=1
+      atom "1"
+== mix_leading 9 115 0
+a:
+{c} b
+structure fields=1
+  frame head="a" body=structure fields=2
+    MIX structure fields=1
+      atom "c"
+    atom "b"
+== mix_dashes 12 79 0
+a
+--- {m}
+b
+structure fields=3
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  atom "b"
+== mix_comment 13 113 0
+f(a {# )} b)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    MIX structure fields=0
+    atom "b"
+== mix_empty 6 87 0
+x: {}
+structure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=0
+== mix_spaced 15 136 0
+{ x }
+y: ( z
+)
+structure fields=2
+  MIX structure fields=1
+    atom "x"
+  frame head="y" body=structure fields=1
+    structure fields=1
+      atom "z"
+== mix_multiline 22 251 0
+x: {p: (q
+   r)}
+y: 1
+structure fields=2
+  frame head="x" body=structure fields=1
+    MIX structure fields=1
+      frame head="p" body=structure fields=1
+        structure fields=2
+          atom "q"
+          atom "r"
+  frame head="y" body=structure fields=1
+    atom "1"
+== string_mark 20 209 0
+x: "a{m}" b, c
+y: 1
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom ""a{m}""
+      MIX at 2 structure fields=1
+        atom "m"
+    atom "b"
+    atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+== string_mark_faults 19 217 0
+x: "{(}{a ?}{z}" y
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""{(}{a ?}{z}""
+      MIX at 4 structure fields=2
+        atom "a"
+        atom "?"
+      MIX at 9 structure fields=1
+        atom "z"
+    atom "y"
+== string_mark_unmatched 20 86 0
+x: """{ "{y}" {z"""
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""{ \"{y}\" {z""
+== string_mark_nested 22 256 0
+x: """a{p: "q{r}"}"""
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a{p: \"q{r}\"}""
+      MIX at 4 structure fields=1
+        frame head="p" body=structure fields=1
+          atom ""q{r}""
+            MIX at 2 structure fields=1
+              atom "r"
+== string_mark_group 19 172 0
+D: (
+    "{a}" b
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=2
+      atom ""{a}""
+        MIX at 1 structure fields=1
+          atom "a"
+      atom "b"
+== off_atom 3 49 0
+#x
+REFUSED 6 1:1 unexpected character in field list
+== off_paren 5 49 0
+x #)
+REFUSED 6 1:3 unexpected character in field list
+== off_mark_paren 12 49 0
+x: a {#)} b
+REFUSED 6 1:7 unexpected character in field list
+== off_remainder 11 101 0
+x %(y + 1)
+structure fields=3
+  atom "x"
+  atom "%"
+  structure fields=3
+    atom "y"
+    atom "+"
+    atom "1"
+== off_frame 8 85 0
+#x: 1
+y
+structure fields=2
+  frame head="#x" body=structure fields=1
+    atom "1"
+  atom "y"
+== off_block 79 321 0
+#Draft:
+    title: "Draft"
+    pages: 12
+Published:
+    title: "First edition"
+structure fields=2
+  frame head="#Draft" body=structure fields=2
+    frame head="title" body=structure fields=1
+      atom ""Draft""
+    frame head="pages" body=structure fields=1
+      atom "12"
+  frame head="Published" body=structure fields=1
+    frame head="title" body=structure fields=1
+      atom ""First edition""
+== off_after_atom 21 169 0
+#Draft: 1
+x #(y + 1)
+structure fields=3
+  frame head="#Draft" body=structure fields=1
+    atom "1"
+  atom "x"
+  frame head="#" body=structure fields=3
+    atom "y"
+    atom "+"
+    atom "1"
+== off_composite 9 77 0
+#a[i]: 1
+structure fields=1
+  frame head="#a[i]" body=structure fields=1
+    atom "1"
+== off_path 9 49 0
+#a\\b: 1
+REFUSED 6 1:1 unexpected character in field list
+== off_square 8 86 0
+#a[i] y
+structure fields=2
+  frame head="#a[" body=structure fields=1
+    atom "i"
+  atom "y"
+== off_anonymous 9 97 0
+#(a b) c
+structure fields=2
+  frame head="#" body=structure fields=2
+    atom "a"
+    atom "b"
+  atom "c"
+== off_after_comma 13 129 0
+#f(a), #g: 1
+structure fields=2
+  frame head="#f" body=structure fields=1
+    atom "a"
+  frame head="#g" body=structure fields=1
+    atom "1"
+== off_in_call 11 131 0
+f(a, #(b))
+structure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="#" body=structure fields=1
+      atom "b"
+== off_declaration 10 89 0
+#int: x 5
+structure fields=1
+  frame head="#int" body=structure fields=2
+    atom "x"
+    atom "5"
+== off_nested 18 171 0
+#x: f
+    #y: 1
+z
+structure fields=2
+  frame head="#x" body=structure fields=2
+    atom "f"
+    structure fields=1
+      frame head="#y" body=structure fields=1
+        atom "1"
+  atom "z"
+== off_group 37 176 0
+D: (
+    a
+    #b:
+        c
+    d
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=3
+      atom "a"
+      frame head="#b" body=structure fields=1
+        atom "c"
+      atom "d"
+== off_lost 10 45 0
+#x: a ) b
+REFUSED 33 1:7 unmatched closing parenthesis
+== comment_places 37 176 1
+# top
+D:
+    # inner
+    f: a # tail
+structure fields=2
+  comment " top"
+  frame head="D" body=structure fields=3
+    comment " inner"
+    frame head="f" body=structure fields=1
+      atom "a"
+    comment " tail"
+== comment_column0 22 106 1
+f:
+    a
+# note
+    b
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    comment " note"
+    atom "b"
+== comment_deeper 26 104 1
+f:
+    a
+        # deep
+b
+structure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    comment " deep"
+  atom "b"
+== comment_order 51 174 1
+f:
+    a:
+        x
+# first
+        # second
+    b
+structure fields=1
+  frame head="f" body=structure fields=4
+    frame head="a" body=structure fields=1
+      atom "x"
+    comment " first"
+    comment " second"
+    atom "b"
+== comment_blank 23 104 1
+f:
+    a
+    # in f
+
+b
+structure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    comment " in f"
+  atom "b"
+== comment_blank_root 19 102 1
+f:
+    a
+# root
+
+b
+structure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  comment " root"
+  atom "b"
+== comment_last 19 93 1
+f:
+    a
+    # laststructure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    comment " last"
+== comment_raw 31 74 1
+a
+***
+note one
+
+note two
+***
+b
+structure fields=3
+  atom "a"
+  comment "note one\n\nnote two"
+  atom "b"
+== comment_raw_empty 8 32 1
+***
+***
+structure fields=1
+  comment ""
+== comment_dashes 22 102 1
+a:
+    b
+--- # done
+c
+structure fields=3
+  frame head="a" body=structure fields=1
+    atom "b"
+  comment " done"
+  atom "c"
+== comment_dots 23 130 1
+a:
+    b
+. # sep
+. . c
+structure fields=1
+  frame head="a" body=structure fields=3
+    atom "b"
+    comment " sep"
+    structure fields=1
+      atom "c"
+== comment_before_dashes 30 108 1
+a:
+    b
+    # inside a
+---
+c
+structure fields=2
+  frame head="a" body=structure fields=2
+    atom "b"
+    comment " inside a"
+  atom "c"
+== comment_tail_only 15 101 1
+a: x
+    # c
+b
+structure fields=2
+  frame head="a" body=structure fields=2
+    atom "x"
+    comment " c"
+  atom "b"
+== comment_tail_wrap 19 130 1
+a: x
+    # c
+    y
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "x"
+    structure fields=2
+      comment " c"
+      atom "y"
+== comment_anonymous 16 81 1
+x
+    # c
+    y
+structure fields=2
+  atom "x"
+  structure fields=2
+    comment " c"
+    atom "y"
+== comment_head 16 91 1
+a: # head
+    b
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "b"
+  comment " head"
+== comment_spaced_forms 9 50 1
+# x: 1
+#
+structure fields=2
+  comment " x: 1"
+  comment ""
+== comment_in_mark 13 132 1
+x: a {# )} b
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom "a"
+    MIX structure fields=1
+      comment " )"
+    atom "b"
+== comment_spaces 21 58 1
+#  two  spaces 	\r
+#
+structure fields=2
+  comment "  two  spaces"
+  comment ""
+== comment_group 24 122 1
+f(a, # one
+    b) # two
+structure fields=2
+  frame head="f" body=structure fields=3
+    atom "a"
+    comment " one"
+    atom "b"
+  comment " two"
+== comment_disabled 14 102 1
+#x: 1 # off
+y
+structure fields=3
+  frame head="#x" body=structure fields=1
+    atom "1"
+  comment " off"
+  atom "y"
+== comment_mix 18 164 1
+x: {a # in
+    b}
+structure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=3
+      atom "a"
+      comment " in"
+      structure fields=1
+        atom "b"
+== comment_before_mark 10 83 1
+{a}
+# c
+x
+structure fields=3
+  MIX structure fields=1
+    atom "a"
+  comment " c"
+  atom "x"

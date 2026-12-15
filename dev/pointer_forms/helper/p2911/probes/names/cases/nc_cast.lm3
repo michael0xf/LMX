@@ -1,0 +1,8 @@
+# nc_cast: the exact head `cast` as a written record; cast is a receiver word of the language list
+# (lmx_language_receiver_words), so a bare head would be a call; the norm: `cast` is another key (check 6).
+Case:
+    int: seen 0
+    `cast`:
+        int: probe 7
+    run:
+        data\seen := `cast`\probe

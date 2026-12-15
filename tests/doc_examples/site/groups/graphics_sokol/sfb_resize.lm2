@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool image\gpu\sokol\sfb_resize(fb desc)
+if: flag
+    matches += 1

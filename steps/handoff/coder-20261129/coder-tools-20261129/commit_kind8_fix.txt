@@ -1,0 +1,9 @@
+[coder] Correct the record of the uninit reference: the wrapper is kind 8
+
+In 95663c7a0 the answer of Sol (kind 8) was called inaccurate. It was right:
+lmx_graph_uninit_reference (lmx_graph.lm2:2250-2269) takes the kind of the inner
+ready cell (5) and returns the wrapper of LMX_TYPE_UNINIT_GRAPH_INT_REF, kind 8
+(lmx_checks.lm2:44-53). Plan 29.3, current and the witness of the small fixes
+say so now (the correction of Sol, CODER-SMALLFIX-12-DONE-20261125-01-WRAPPER-CORRECTION).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

@@ -1,0 +1,111 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -7565,11 +7565,11 @@
+ # calls by callable address within each graph state. A later unchanged path can
+ # prove a nested target that a path through an earlier side effect could not.
+ # When requested, the emitter receives the reachable written method objects.
+-fn: lmx_graph_compile_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count) int
++fn: lmx_graph_compile_from (c.LmxGraph@: g; c.Lmx@: entry_callee; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count) int
+     size_t: method_capacity 0U
+     c.Lmx@@: calls 0
+     c.Lmx@@: unchanged 0
+-    c.Lmx@: callee body
++    c.Lmx@: callee entry_callee
+     size_t: count 0U
+     size_t: cap 0U
+     size_t: at 0U
+@@ -7606,7 +7606,60 @@
+     c.free((cast: (@) calls))
+     c.free((cast: (@) unchanged))
+     return: status
++end: lmx_graph_compile_from
++
++fn: lmx_graph_compile_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body; c.Lmx@@@: methods; size_t@: method_count) int
++    return: lmx_graph_compile_from(g, body, data, body, methods, method_count)
+ end: lmx_graph_compile_levels
++
++# The one Structure a system operation over a graph address receives: exactly one written operand, read as a call head
++# or a pointer formal reads an address (lmx_graph_read_received_value, contract 2) and followed to its target
++# (lmx_graph_target). `@S` and a variable holding that address give the same Structure. Nothing of S runs. 0 and the
++# Structure in out; 5 another count of actuals; 3 no address; 8 an address that is not a Structure.
++fn: lmx_graph_system_target (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: args; c.Lmx@@: out) int
++    @: raw void 0
++    @: target void 0
++    int: status 0
++    if: out = 0
++        return: 4
++    out[0] := 0
++    if: c.lmx_graph_count(args) != 1U
++        return: 5
++    status := lmx_graph_read_received_value(g, scope, c.lmx_graph_get_in(g, args, 0U), 2, @ raw)
++    if: status != 0
++        return: status
++    if: raw = 0
++        return: 3
++    target := c.lmx_graph_target(g, raw)
++    if: target = 0
++        return: 3
++    if: c.lmx_graph_kind(g, target) != 4
++        return: 8
++    out[0] := (cast: (c.Lmx@) target)
++    return: 0
++end: lmx_graph_system_target
++
++# The static check of calls the explicit preflight does, started at target: a Structure, or a method with its own data
++# and code, as the walk takes every callee it finds. Nothing of target runs. found takes the check's answer (0, no
++# refusal); its diagnostics are written where the preflight writes them. 0, or 1/4/5 when the check cannot be made.
++fn: lmx_graph_system_check (c.LmxGraph@: g; c.Lmx@: target; int@: found) int
++    c.Lmx@: body target
++    c.Lmx@: data (cast: (c.Lmx@) target\parent)
++    int: opened 0
++    int: status 0
++    if: c.lmx_graph_method(g, target) != 0
++        body := c.lmx_graph_method_code(g, target)
++        data := c.lmx_graph_method_data(g, target)
++    status := lmx_graph_space_open(g, body, @ opened)
++    if: status != 0
++        return: status
++    status := lmx_graph_compile_from(g, target, data, body, 0, 0)
++    lmx_graph_space_close(g, opened)
++    if: status = 4
++        return: 4
++    found[0] := status
++    return: 0
++end: lmx_graph_system_check
+ 
+ # Construction keeps only temporary role queues. Expression operands are not
+ # lexical DATA scopes; fn signatures and method DATA never enter these queues.
+@@ -13262,6 +13315,16 @@
+             return: status
+         return: c.lmx_expr_make_int(priority, out)
+     ---
++    if: lmx_graph_sys_member(g, head) = c.lmx_graph_intern("check", 5U)
++        c.Lmx@: checked 0
++        int: found 0
++        status := lmx_graph_system_target(g, scope, args, @ checked)
++        if: status = 0
++            status := lmx_graph_system_check(g, checked, @ found)
++        if: status != 0 || want_result = 0
++            return: status
++        return: c.lmx_expr_make_int(found, out)
++    ---
+     if: name != 0
+         status := lmx_graph_eval_selected(g, scope, name, args, want_result, out)
+         if: status != -1
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -5615,6 +5615,14 @@
+     if: c.lmx_graph_application_parts(g, (cast: (@) application), @ name, @ head, @ actuals) = 0
+         return: 2
+     count := c.lmx_graph_count(actuals)
++    if: c.lmx_graph_sys_member(g, head) = c.lmx_graph_intern("check", 5U)
++        if: want_result != 0
++            return: lm_graph_emit_evaluated(g, f, scope, application, temps, want_result, temp)
++        c.fputs("        if: lmx_graph_eval_application_value(l2_g, lmx_call_code, ", f)
++        status := lm_graph_emit_address(g, f, scope, application)
++        c.fprintf(f, ", 0, 0) != 0\n            %s\n", leave_failure)
++        return: status
++    ---
+     # A call chosen among declarations (the book #declaration-selection) is handed to the selection of the interpreter:
+     # the image does not prepare it yet (fable's answer Q6 (b); the call tables are OPEN).
+     if: name != 0 && c.lmx_graph_call_selects(g, scope, name, actuals) != 0

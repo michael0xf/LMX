@@ -1,0 +1,7 @@
+structure fields=1 ##
+  frame head="y" body=structure fields=1 ## {COLON INLINE}
+    frame head="f" body=structure fields=2 ## {COMPACT}
+      structure fields=1 ## [SEMICOLON]
+        atom "a" ## [SEP]
+      structure fields=1 ##
+        atom "b" ##

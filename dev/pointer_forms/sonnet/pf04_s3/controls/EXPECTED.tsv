@@ -1,0 +1,10 @@
+program	function	outcome	must	must not
+c_cast_ptr	ctl_cast	ok	\(cast: \(@: char\) .*x	
+c_cast_deep	ctl_deep	ok	\(cast: \(@@: int\) .*x	
+c_cast_count	ctl_count	ok	\(cast: \(@@: int\) .*x	
+c_cast_const	ctl_const	ok	\(cast: \(const: @\(char ;; \(cast: \(@: char\)	
+c_cast_bare	ctl_bare	ok	\(cast: \(@: void\) .*x	
+c_sizeof_ptr	ctl_size	ok	sizeof\(\\ \(cast: \(@@: char\) 0\)\)	
+c_sizeof_count	ctl_size_count	ok	sizeof\(\\ \(cast: \(@@@: int\) 0\)\)	
+c_sizeof_bare	ctl_size_bare	ok	sizeof\(\\ \(cast: \(@@: void\) 0\)\)	
+c_sizeof_value	ctl_size_value	ok	sizeof	

@@ -1,0 +1,19 @@
+{
+  "scope": "documentation, source names, shared definitions and preserved or explicitly reviewed comparison-language sources",
+  "baseline": null,
+  "explicit_source_review": null,
+  "checks": {
+    "json_files": 380,
+    "historical_or_inventory_reference_records": 13,
+    "md_files": 662,
+    "lmx_listings": 2734,
+    "lm3_files": 522,
+    "lmx_files": 137,
+    "foreign_sources_compared": 0,
+    "foreign_sources_reviewed_changes": 0
+  },
+  "errors": [],
+  "status": "PASS",
+  "lmx_parser_execution": "NOT_RUN",
+  "lmx_runtime_execution": "NOT_RUN"
+}

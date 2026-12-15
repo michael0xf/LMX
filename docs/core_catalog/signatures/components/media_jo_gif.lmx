@@ -1,0 +1,48 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_media_jo_gif:
+    d_974cc55f6b9f7f7db171:
+        arg_s :@BridgeAbi\Pointer
+        arg_code :int
+    d_a5fd741a0471d9b94737:
+        arg_rgba :@BridgeAbi\Pointer
+        int: arg_rgbaSize arg_sample
+        arg_map :@BridgeAbi\Pointer
+        arg_numColors :int
+    d_bc7b2680b2403b7e40db:
+        arg_in :@BridgeAbi\Pointer
+        arg_len :int
+        arg_fp :@BridgeAbi\Pointer
+    d_cd6c9b862cd56c7d72b2:
+        int: arg_a arg_b arg_c
+        return: int
+
+C99Signatures_media_jo_gif:
+    Facades:
+        jo_gif_end :: image\jo_gif\case\ref_jo_gif_t\gif_to_void
+        jo_gif_frame :: image\jo_gif\case\mixed_ref_jo_gif_t_ref_uchar_short_native_bool\gif_rgba_delayCsec_localPalette_to_void
+        jo_gif_start :: image\jo_gif\case\mixed_const_char_ptr_short_short_short_int\filename_width_height_repeat_palSize_to_jo_gif_t
+    Native:
+        jo_gif_clamp :: C99SignatureData_media_jo_gif\d_cd6c9b862cd56c7d72b2
+        jo_gif_end :: image\jo_gif\case\ref_jo_gif_t\gif_to_void
+        jo_gif_frame :: image\jo_gif\case\mixed_ref_jo_gif_t_ref_uchar_short_native_bool\gif_rgba_delayCsec_localPalette_to_void
+        jo_gif_lzw_encode :: C99SignatureData_media_jo_gif\d_bc7b2680b2403b7e40db
+        jo_gif_lzw_write :: C99SignatureData_media_jo_gif\d_974cc55f6b9f7f7db171
+        jo_gif_quantize :: C99SignatureData_media_jo_gif\d_a5fd741a0471d9b94737
+        jo_gif_start :: image\jo_gif\case\mixed_const_char_ptr_short_short_short_int\filename_width_height_repeat_palSize_to_jo_gif_t
+
+C99SignatureIndex_media_jo_gif:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "media:jo_gif"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_004a3b6330597532 :@ ("jo_gif_start";"function";"C99Signatures_media_jo_gif\\Facades\\jo_gif_start";"C99Signatures_media_jo_gif\\Native\\jo_gif_start";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_media_jo_gif\\Entries\\capi_004a3b6330597532";"")
+        capi_7e94f92b38d27838 :@ ("jo_gif_clamp";"static_header_function";"";"C99Signatures_media_jo_gif\\Native\\jo_gif_clamp";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_media_jo_gif\\Entries\\capi_7e94f92b38d27838";"")
+        capi_983102cdde6c500e :@ ("jo_gif_lzw_encode";"static_header_function";"";"C99Signatures_media_jo_gif\\Native\\jo_gif_lzw_encode";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_media_jo_gif\\Entries\\capi_983102cdde6c500e";"")
+        capi_a6271aedfb6bdeb7 :@ ("jo_gif_quantize";"static_header_function";"";"C99Signatures_media_jo_gif\\Native\\jo_gif_quantize";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_media_jo_gif\\Entries\\capi_a6271aedfb6bdeb7";"")
+        capi_b51b879aeb0dccae :@ ("jo_gif_end";"function";"C99Signatures_media_jo_gif\\Facades\\jo_gif_end";"C99Signatures_media_jo_gif\\Native\\jo_gif_end";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_media_jo_gif\\Entries\\capi_b51b879aeb0dccae";"")
+        capi_d0152a072505d0ae :@ ("jo_gif_frame";"function";"C99Signatures_media_jo_gif\\Facades\\jo_gif_frame";"C99Signatures_media_jo_gif\\Native\\jo_gif_frame";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_media_jo_gif\\Entries\\capi_d0152a072505d0ae";"")
+        capi_f1e2aad69299e772 :@ ("jo_gif_lzw_write";"static_header_function";"";"C99Signatures_media_jo_gif\\Native\\jo_gif_lzw_write";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_media_jo_gif\\Entries\\capi_f1e2aad69299e772";"")

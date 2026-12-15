@@ -1,0 +1,10 @@
+# c_long_ready_read: a path reads the value of a ready declaration (c.long).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    c.long: x -3L
+)
+int: a 41
+if: S\x = -3L
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

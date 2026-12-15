@@ -1,0 +1,103 @@
+C99Help_archives_lzma_sdk:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "archives:lzma_sdk"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "archive.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/archives_lzma_sdk.lmx"
+    methodGuide :[]char "help/archives_lzma_sdk.md#method-capi_bbee104113a18a45"
+    Brief:
+        title :[]char "LZMA SDK compression"
+        summary :[]char "LZMA/LZMA2 coding, archive primitives and checksums. Codec objects use caller-selected allocators and explicit initialization."
+        operation :[]char "Compute the standard CRC-32 checksum of the nine ASCII bytes 123456789."
+        nativeSymbol :[]char "CrcCalc"
+        cDeclaration :[]char "UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )"
+        nativeResult :[]char "UInt32 Z7_FASTCALL"
+        resultModel :[]char "UInt32_Z7_FASTCALL"
+        adapterResult :[]char "UInt32_Z7_FASTCALL"
+        version :[]char "26.06"
+        license :[]char "Public domain with explicit unrestricted SDK permission grant"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "LZMA SDK — сжатие"
+            summary :[]char "Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. Объекты кодека используют выбранные вызывающим аллокаторы и явную инициализацию."
+            operation :[]char "Вычисление стандартной CRC-32 для девяти ASCII-байтов 123456789."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Run CrcGenerateTable once before calculating a checksum; keep the input buffer alive for the call."
+        condition01 :[]char "Select the header profile that defines UInt32 and Z7_FASTCALL before compiling the native declaration."
+    ---
+    Fixture:
+        entry :[]char "capi_bbee104113a18a45"
+        adapter :[]char "archive\\CrcCalc"
+        call :[]char "archive\\CrcCalc"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "data"
+            meaning :[]char "A readable nine-byte native buffer containing ASCII 123456789."
+            valueNotation :[]char "\"123456789\""
+        argument01:
+            name :[]char "size"
+            meaning :[]char "The byte count, excluding a terminating zero."
+            valueNotation :[]char "9"
+    ---
+    Examples:
+        usage:
+            const: data :@
+            size :size_t
+            return: archive\lzma_sdk\UInt32_Z7_FASTCALL
+            run:
+                return: archive\CrcCalc(data size)
+    ---
+    Tests:
+        file :[]char "archives_lzma_sdk.help.lm2"
+        entry :[]char "C99Help_archives_lzma_sdk\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_archives_lzma_sdk\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the standard CRC-32 checksum of the nine ASCII bytes 123456789."
+        behavior:
+            const: data :@
+            size :size_t
+            return: int
+            check:
+                const: input00_00 :@ data
+                input00_01 :size_t size
+                actual00 :archive\lzma_sdk\UInt32_Z7_FASTCALL C99Help_archives_lzma_sdk\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (3421780262)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.c"
+            line :int 298
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "CrcCalc uses the initialized CRC update with the standard initial/final xor."
+            sha256 :[]char "6c826585a824f991488d16fc4fa236ab6abe317b8f853fea77282e31d5160c54"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h"
+            line :int 8
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Declares the CRC table and CRC update contract."
+            sha256 :[]char "75ff8362de5ef390c286adfec246f16eceaff6dff1090a80240495c47d88e923"
+        upstream000:
+            url :[]char "https://github.com/ip7z/7zip/releases/download/26.06/lzma2606.7z"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://www.7-zip.org/sdk.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.c"
+            line :int 298
+            kind :[]char "c_source"
+            symbol :[]char "CrcCalc"
+            sha256 :[]char "6c826585a824f991488d16fc4fa236ab6abe317b8f853fea77282e31d5160c54"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-298"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=ru#line-298"

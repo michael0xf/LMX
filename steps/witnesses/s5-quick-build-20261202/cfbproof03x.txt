@@ -1,0 +1,17 @@
+[quick-timing.txt]
+quick cfbproof03x build 6s, kernel self-tests exit 0, total 7s
+
+[quick-plan.log]
+reference C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e, 0 changed producer inputs, 0 changed test inputs
+reuse 1e704cd837af2c13b66029554ad59e1a5139947f5ce1ffc572d56a21fa0e30e0  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-tool01\lmxtool-tool.exe
+reuse 4a62d101b60d6e37a3bdcae4dd03130f0588e561becb06d6d039c6c2a7cf25db  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-feh01\l2trans.exe
+reuse e750bf052e1156e0106ee334c2e7fda806dc1d1e5429d46fcdf1c06626276357  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-feh01\l1trans.exe
+reuse af9fdae33655f8e6235310720787102921450f0f88f9b7bb2f365d372f553d37  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-feh01\l2_libc.o
+reuse 52ce29dadaeed2b1f2fcc601ad149b89f3e6fb5547dc32738e0e05b331807767  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-feh01\launch.txt
+reuse bce38b4200529865a1573a91a833855080ac23f5a30d21fcd2653eecc3994762  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-rt02\driver.o
+reuse 81df1289ef874bb6c378504a87e0ca2963d8daa71d6f0742920d13858be6314a  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-rt02\driver-observe.o
+reuse ede4101d24da20913d8395feae94d222c8a90924b5b668846b0eac0157a5a3b0  C:\Nyasha_Planet\LMX\build2\opus-lw\stage-a4e\opus-a4e-graph02\graph_trans-prod.exe
+plan quick reuse reuse reuse
+
+[reused-from.txt]
+reused 19 passing kernel rows from C:/Nyasha_Planet/LMX/build2/opus-lw/a4e/selftests-run/selftests.log (identical inputs, list and producers)

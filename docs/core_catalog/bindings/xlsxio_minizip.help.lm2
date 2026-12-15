@@ -1,0 +1,110 @@
+C99Help_xlsxio_minizip:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "xlsxio:minizip"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "archive.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/xlsxio_minizip.lmx"
+    methodGuide :[]char "help/xlsxio_minizip.md#method-capi_7663e78276659375"
+    Brief:
+        title :[]char "MiniZip: portable archive-name comparison"
+        summary :[]char "ZIP archive reading includes filename comparison with an explicit case policy."
+        operation :[]char "Compare Report.xml and report.XML using explicit case-insensitive matching."
+        nativeSymbol :[]char "unzStringFileNameCompare"
+        cDeclaration :[]char "extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const char * fileName2 , int iCaseSensitivity )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "classic MiniZip 1.1 Zip64 as shipped in zlib 1.4"
+        license :[]char "Zlib AND Info-ZIP"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "MiniZip — сравнение имён файлов архива"
+            summary :[]char "Чтение ZIP с явным выбором правил учёта регистра при сравнении имён файлов."
+            operation :[]char "Сравнение Report.xml и report.XML с явно заданным игнорированием регистра."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Both names are borrowed read-only. The helper does not open a ZIP archive."
+    ---
+    Fixture:
+        entry :[]char "capi_7663e78276659375"
+        adapter :[]char "archive\\unzStringFileNameCompare"
+        call :[]char "archive\\unzStringFileNameCompare"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "fileName1"
+            meaning :[]char "A readable NUL-terminated string Report.xml."
+        argument01:
+            name :[]char "fileName2"
+            meaning :[]char "A readable NUL-terminated string report.XML."
+        argument02:
+            name :[]char "iCaseSensitivity"
+            meaning :[]char "Explicit case-insensitive comparison mode; do not use platform-dependent mode zero."
+            valueNotation :[]char "2"
+    ---
+    Examples:
+        usage:
+            const: @char: fileName1 fileName2
+            iCaseSensitivity :int
+            return: int
+            run:
+                return: archive\unzStringFileNameCompare(fileName1 fileName2 iCaseSensitivity)
+    ---
+    Tests:
+        file :[]char "xlsxio_minizip.help.lm2"
+        entry :[]char "C99Help_xlsxio_minizip\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_xlsxio_minizip\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compare Report.xml and report.XML using explicit case-insensitive matching."
+        behavior:
+            const: @char: fileName1 fileName2
+            iCaseSensitivity :int
+            return: int
+            check:
+                const: @char:
+                    input00_00 := fileName1
+                    input00_01 := fileName2
+                int:
+                    input00_02 := iCaseSensitivity
+                    actual00 := C99Help_xlsxio_minizip\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            line :int 154
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for unzStringFileNameCompare."
+            sha256 :[]char "eb7b9dcc117c9866e1142a4b4a12dc84e07d0ec1105bfbedcfbade44b6d7d9ba"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c"
+            line :int 301
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Mode 2 selects case-insensitive comparison, whereas mode 0 inherits the operating-system default."
+            sha256 :[]char "4c08bcdba1d40c58c9be3c03e238daaff68d95502fc57d4e5f7a6b503bec9418"
+        upstream000:
+            url :[]char "https://zlib.net/zlib-1.4.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://www.winimage.com/zLibDll/minizip.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://zlib.net/fossils/zlib-1.4.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c"
+            line :int 301
+            kind :[]char "c_source"
+            symbol :[]char "unzStringFileNameCompare"
+            sha256 :[]char "4c08bcdba1d40c58c9be3c03e238daaff68d95502fc57d4e5f7a6b503bec9418"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-301"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-301"

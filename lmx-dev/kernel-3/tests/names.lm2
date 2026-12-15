@@ -1,0 +1,41 @@
+# New semantic assertions. Their source is current; runtime execution is
+# PENDING_KERNEL3 until the new graph frontend and native ABI are integrated.
+NamesCheck:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(128U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        data :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+        if: data = 0
+            return: 2
+        slots :@@ (cast: (@@) data\storage)
+        # Distinct zero-payload atoms must be independently nameable.
+        if: slots[0] = slots[1]
+            return: 3
+        if: Names\arena_slot_bytes_count\bind(arena @slots[0] "alpha" 5U) != 0 || Names\arena_slot_bytes_count\bind(arena @slots[1] "beta" 4U) != 0
+            return: 4
+        first :@KernelLmx Names\arena_slot\lookup(arena @slots[0])
+        second :@KernelLmx Names\arena_slot\lookup(arena @slots[1])
+        if: first = 0 || second = 0 || first = second
+            return: 5
+        # An alias to the same address has exactly the same name. Its owner
+        # and slot position do not create an alternative name entry.
+        alias :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        if: alias = 0
+            return: 6
+        target :@@ (cast: (@@) alias\storage)
+        target[0] := slots[0]
+        if: Names\arena_slot\lookup(arena target) != first
+            return: 7
+        if: Names\arena_slot_bytes_count\bind(arena target "other" 5U) = 0
+            return: 8
+        # Repeated same-name fields are distinguished by occurrence.
+        if: Names\arena_slot_record\rename(arena @slots[1] first) != 0
+            return: 9
+        if: Names\arena_structure_name_index\field(arena data first 0U) != @slots[0] || Names\arena_structure_name_index\field(arena data first 1U) != @slots[1]
+            return: 10
+        if: Names\arena_address\lookup(arena slots[0]) != first
+            return: 11
+        Arena\arena\release(arena)
+        return: 0

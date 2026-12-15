@@ -1,0 +1,94 @@
+C99Help_documents_yxml:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "documents:yxml"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/documents_yxml.lmx"
+    methodGuide :[]char "help/documents_yxml.md#method-capi_0a12629201f8dfec"
+    Brief:
+        title :[]char "Streaming XML names"
+        summary :[]char "Parse XML one byte at a time with caller-owned parser and stack storage. Symbol names refer into that stack."
+        operation :[]char "Measure the root element name immediately after parsing <root>."
+        nativeSymbol :[]char "yxml_symlen"
+        cDeclaration :[]char "static inline size_t yxml_symlen ( yxml_t * x , const char * s )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "66507906673b"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Имена в потоковом XML"
+            summary :[]char "Побайтовый разбор XML с парсером и стеком в памяти вызывающего. Имена ссылаются на данные этого стека."
+            operation :[]char "Измерение длины имени корневого элемента сразу после разбора <root>."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Do not advance or destroy the parser before measuring this borrowed symbol."
+    ---
+    Fixture:
+        entry :[]char "capi_0a12629201f8dfec"
+        adapter :[]char "document\\markup\\yxml_symlen"
+        call :[]char "document\\markup\\yxml_symlen"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "x"
+            meaning :[]char "Live yxml_t initialized with a stack large enough for the document and stopped immediately after YXML_ELEMSTART for <root>."
+        argument01:
+            name :[]char "s"
+            meaning :[]char "Exactly x->elem from that parser event, not a separately allocated copy of the name."
+    ---
+    Examples:
+        usage:
+            x :@document\markup\yxml\yxml_t
+            const: s :@char
+            return: size_t
+            run:
+                return: document\markup\yxml_symlen(x s)
+    ---
+    Tests:
+        file :[]char "documents_yxml.help.lm2"
+        entry :[]char "C99Help_documents_yxml\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_documents_yxml\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Measure the root element name immediately after parsing <root>."
+        behavior:
+            x :@document\markup\yxml\yxml_t
+            const: s :@char
+            return: int
+            check:
+                input00_00 :@document\markup\yxml\yxml_t x
+                const: input00_01 :@char s
+                actual00 :size_t C99Help_documents_yxml\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (4)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/yxml/yxml.h"
+            line :int 150
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "symlen is valid only for elem/attr/pi at their corresponding START event; length is the current stack endpoint minus s."
+            sha256 :[]char "6f79158a3811bf1fab575ef512b91ffc87a795f070b562f7fb6bcbf71fdd9078"
+        upstream000:
+            url :[]char "https://g.blicky.net/yxml.git/tree/?id=66507906673bc6159d5d620414479954c9c21c24"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://g.blicky.net/yxml.git"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/yxml/yxml.h"
+            line :int 156
+            kind :[]char "header_inline"
+            symbol :[]char "yxml_symlen"
+            sha256 :[]char "6f79158a3811bf1fab575ef512b91ffc87a795f070b562f7fb6bcbf71fdd9078"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156"

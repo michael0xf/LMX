@@ -1,0 +1,9 @@
+ReadMp3Frame:
+    decoder :@audio\dr_mp3\drmp3dec
+    const: data :@audio\dr_mp3\drmp3_uint8
+    samples :@
+    information :@audio\dr_mp3\drmp3dec_frame_info
+    return: int
+    run:
+        size :int 16
+        return: audio\dr_mp3\drmp3dec_decode_frame(decoder data size samples information)

@@ -1,0 +1,1 @@
+float: diagonal := math\linear\cglm\aabb_size(box), radius := diagonal / 2.0

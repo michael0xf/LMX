@@ -1,0 +1,22 @@
+probe:
+    first:
+        x :int
+        return: int
+        work:
+            return: x + 1
+    second:
+        y :int
+        return: int
+    A :: first
+    B :: second
+    consumer:
+        target :@B
+        value :int
+        return: int
+        apply:
+            return: target(y := value)
+    Seen:
+        value :int 0
+    run:
+        original :@A @(first\work)
+        Seen\value := consumer\apply(original 41)

@@ -1,0 +1,6 @@
+ReadC2Project:
+    h :geo\collision\cute_c2\c2h
+    p :geo\collision\cute_c2\c2v
+    return: geo\collision\cute_c2\c2v
+    run:
+        return: geo\collision\cute_c2\c2Project(h p)

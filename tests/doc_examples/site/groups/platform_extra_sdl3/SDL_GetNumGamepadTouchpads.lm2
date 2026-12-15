@@ -1,0 +1,1 @@
+int: measured := io\input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16

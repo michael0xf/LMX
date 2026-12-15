@@ -1,0 +1,33 @@
+# Entry reached by the ordinary call Entry\main(): the two explicit calls run in the body of a function
+# and the observer writes follow them (Log made 2, seen 7, after 1).
+# Norm: the book #structural-call («The interpreter sends a by-name call, a call through a pointer and both explicit
+# forms of call through one mechanism for binding, admission, frame, execution and result transfer»).
+@: Log (int: made 0; int: seen 0; int: after 0)
+@: Host (int: a 1; return: int; add(Log\seen := a; return: a))
+@: Pick (
+    return: @
+    Args(int: a 7)
+    PickCode(
+        Log\made := Log\made + 1
+        return: Host\add
+    )
+    PickArgs(
+        Log\made := Log\made + 1
+        return: node\Args
+    )
+)
+@: MainRun (
+    return: int
+    main(
+        call(args := Pick\Args; code := Pick\PickCode())
+        call(code := Host\add; args := Pick\PickArgs())
+        return: 1
+    )
+)
+@: Entry (
+    main(
+        MainRun\main()
+        Log\after := 1
+    )
+)
+Entry\main()

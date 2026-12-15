@@ -1,0 +1,2 @@
+condition ? yes : no
+`?:`(condition yes no)

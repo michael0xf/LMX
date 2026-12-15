@@ -1,0 +1,43 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g3/private_data_write.lm3 
+Library:
+    private: ((int x 10))
+    fn: read () int
+        return: x
+    end: read
+end: Library
+Observed:
+    int: private_result 2110
+    int: public_result 2110
+    int: library_source 10
+    int: header_result 2110
+end: Observed
+CodePrivate_case:
+    return: int
+    CodePrivate:
+        private: ((int x 20))
+        :=: x 21
+        return: ((x * 100) + Library\read())
+    end: CodePrivate
+end: CodePrivate_case
+CodePublic_case:
+    return: int
+    CodePublic:
+        int: x 20
+        :=: x 21
+        return: ((x * 100) + Library\read())
+    end: CodePublic
+end: CodePublic_case
+DataPrivate_case:
+    private: ((int x 20))
+    return: int
+    DataPrivate:
+        :=: x 21
+        return: ((x * 100) + Library\read())
+    end: DataPrivate
+end: DataPrivate_case
+main_case:
+    main: (:= (Observed \ private_result) CodePrivate_case\CodePrivate()) (:= (Observed \ public_result) CodePublic_case\CodePublic()) (:= (Observed \ library_source) (Library \ x)) (:= (Observed \ header_result) DataPrivate_case\DataPrivate())
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-649

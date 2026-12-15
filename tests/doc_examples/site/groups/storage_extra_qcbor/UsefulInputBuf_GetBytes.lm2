@@ -1,0 +1,2 @@
+const: address :@ document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+hasAddress :int (address != 0)

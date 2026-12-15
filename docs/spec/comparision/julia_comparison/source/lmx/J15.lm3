@@ -1,0 +1,13 @@
+Above:
+    int: limit value
+    return: int
+    accepts:
+        return: value > limit
+
+Example:
+    xs :[]int
+    limit :int
+    return: @
+    run:
+        throws: copy(@(partial\throws)) copy(@(index\throws))
+        return: index(xs, partial(@(Above\accepts), (limit)))

@@ -1,0 +1,13 @@
+# const_head_path_write: path write through the head word of the const record.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: norm path of #receiver-replacement.
+# The expected outcome: ../EXPECTED.tsv.
+@: D (
+    const:
+        int: x 1
+    end: const
+)
+D\const\x := 7
+int: a 0
+a := 40 + D\const\x
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

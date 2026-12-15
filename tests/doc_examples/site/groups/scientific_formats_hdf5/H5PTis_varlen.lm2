@@ -1,0 +1,2 @@
+status :document\hdf5\hdf5\H5HL_DLL_herr_t document\hdf5\hdf5\H5PTis_varlen(table_id)
+failed :int (status < 0)

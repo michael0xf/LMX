@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checks": 794,
+  "errors": [],
+  "lmx_runtime": "NOT_RUN",
+  "sbcl_clients": "NOT_RUN",
+  "artifacts": "PASS",
+  "meaning": "Source consistency, acceptance fixtures, local links and receipt checks. No LMX or SBCL execution by the validator."
+}

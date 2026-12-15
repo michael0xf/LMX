@@ -1,0 +1,2 @@
+address :@seq\apr_util\apr_bucket seq\apr_util\bucket_eos_make(b)
+hasAddress :int (address != 0)

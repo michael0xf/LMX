@@ -1,0 +1,17 @@
+# Load after sqlite_catalog/src/models, native and catalogue and their stated
+# runtime_server dependencies. Provider contracts remain in src/models.lmx.
+# Reusing the actual parent preserves public labels, order and result exactly.
+C99SqlCatalogSignatures:
+    Drain :: SqlCatalogDrain
+    Capture :: SqlCatalogCapture
+    FromText :: SqlCatalogFromText
+    BindFacts :: SqlCatalogFactsBind
+    ProjectFact :: SqlCatalogProjectFacts\Next
+    IdentityFact :: SqlCatalogIdentityProject
+    BindNative :: SqlCatalogNativeBind
+    NativeOpen :: SqlCatalogNative\Open
+    NativeBegin :: SqlCatalogNative\Begin
+    NativeAppend :: SqlCatalogNative\Append
+    NativeCommit :: SqlCatalogNative\Commit
+    NativeRollback :: SqlCatalogNative\Rollback
+    NativeClose :: SqlCatalogNative\Close

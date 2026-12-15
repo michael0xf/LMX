@@ -1,0 +1,5 @@
+ReadExtF80ToF16:
+    inputExtFloat80T1 :number\float\softfloat\extFloat80_t
+    return: number\float\softfloat\float16_t
+    run:
+        return: number\float\softfloat\extF80_to_f16(inputExtFloat80T1)

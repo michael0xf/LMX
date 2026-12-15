@@ -1,0 +1,24 @@
+# A reached `required: value` with no place for the name anywhere refuses 3, as a read of it does (book #required-receiver;
+# the book #dynamic: a used name with no source refuses).
+@: Observed (int: seen 0)
+@: ConnectedArea (
+    return: int
+    connected(
+        required: value
+        return: 1
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: other 5
+        return: ConnectedArea\connected()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

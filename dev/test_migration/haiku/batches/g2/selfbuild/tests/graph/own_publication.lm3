@@ -1,0 +1,34 @@
+@: Observed (
+    int: first 0
+    int: published 0
+    int: second 0
+)
+@: pair_case (
+    int: a
+    int: b
+    return: int
+    pair(
+        return: a * 10 + b
+    )
+)
+@: work_case (
+    int: x 1
+    int: seen 0
+    return: int
+    work(
+        x := 2
+        seen := pair_case\pair(x; work_case\x)
+        return: seen
+    )
+)
+int: first work_case\work()
+int: published work_case\x
+int: second work_case\work()
+@: main_case (
+    main(
+        Observed\first := first
+        Observed\published := published
+        Observed\second := second
+    )
+)
+main_case\main()

@@ -1,0 +1,5 @@
+NewStreamBytes:
+    stream :@net\dyad\dyad_Stream
+    return: int
+    run:
+        return: net\dyad\dyad_getBytesSent(stream)

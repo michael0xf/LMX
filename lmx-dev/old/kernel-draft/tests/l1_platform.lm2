@@ -1,0 +1,96 @@
+include: "<stddef.h>"
+
+# Check of the platform part of the L1 translator (L1Platform, kernel/l1_platform.lm2, P2-C-BODIES group PLAT): the absolute path
+# rules the two branches share, the rule of each branch (the chosen one is checked; the other is not bound), the replacement of a
+# file that is missing (refused, with no effect on the disk), the current directory as an absolute text, and the os: conditional
+# text. Each failed check returns its own code.
+L1PlatformCheck:
+    return: int
+    run:
+        int: result L1PlatformCheck\checks\run()
+        if: result = 0
+            Platform\text\line("kernel l1_platform: PASS")
+        return: result
+    checks:
+        return: int
+        same:
+            @char: text
+            @char: expected
+            return: int
+            run:
+                if: text = 0 || expected = 0
+                    return: 1
+                size_t: count Memory\text\measure(expected)
+                if: Memory\text\measure(text) != count
+                    return: 1
+                if: Memory\left_right_count\compare(text expected count) != 0
+                    return: 1
+                return: 0
+        ---
+        # the rules that the two branches share: an empty path and a relative path are not absolute, and a missing file is refused
+        shared:
+            return: int
+            run:
+                if: L1Platform\path_is_absolute\run("") != 0
+                    return: 1
+                if: L1Platform\path_is_absolute\run("x\\y") != 0
+                    return: 2
+                if: L1Platform\path_is_absolute\run("x/y") != 0
+                    return: 3
+                if: L1Platform\replace_file\run("l1_platform_check_missing_source.tmp" "l1_platform_check_missing_target.txt") != 1
+                    return: 4
+                return: 0
+            ---
+        ---
+        # the rule of the target: Win32 takes a drive path and a server path, and a single slash is not absolute; POSIX takes the
+        # slash root (the chosen branch only)
+        os:
+            win:
+                branch:
+                    return: int
+                    run:
+                        if: L1Platform\path_is_absolute\run("C:\\x") != 1
+                            return: 1
+                        if: L1Platform\path_is_absolute\run("\\\\server\\share") != 1
+                            return: 2
+                        if: L1Platform\path_is_absolute\run("/x") != 0
+                            return: 3
+                        if: L1Platform\path_is_absolute\run("C:x") != 0
+                            return: 4
+                        if: L1Platform\path_is_absolute\run("C") != 0
+                            return: 5
+                        return: 0
+                    ---
+                ---
+            default:
+                branch:
+                    return: int
+                    run:
+                        if: L1Platform\path_is_absolute\run("/x") != 1
+                            return: 1
+                        if: L1Platform\path_is_absolute\run("C:\\x") != 0
+                            return: 2
+                        if: L1Platform\path_is_absolute\run("//x") != 1
+                            return: 3
+                        return: 0
+                    ---
+                ---
+        run:
+            if: shared\run() != 0
+                return: 20
+            if: branch\run() != 0
+                return: 21
+            @char: directory L1Platform\getcwd_owned\run()
+            if: directory = 0
+                return: 22
+            if: L1Platform\path_is_absolute\run(directory) != 1
+                Memory\address\free(directory)
+                return: 23
+            Memory\address\free(directory)
+            @char: joined L1Platform\conditional\join("int a;\n" "int b;\n")
+            if: same\run(joined "#ifdef _WIN32\nint a;\n#else\nint b;\n#endif\n") != 0
+                Memory\address\free(joined)
+                return: 24
+            Memory\address\free(joined)
+            return: 0
+        ---

@@ -1,0 +1,143 @@
+C99Help_base_cmpfit:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:cmpfit"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_cmpfit.lmx"
+    methodGuide :[]char "help/base_cmpfit.md#method-capi_093ab4309a828439"
+    Brief:
+        title :[]char "CMPFIT least-squares fitting"
+        summary :[]char "Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. The residual callback returns synchronously and must remain registered for the complete fit."
+        operation :[]char "Check the explicit missing-callback error before a fit can start."
+        nativeSymbol :[]char "mpfit"
+        cDeclaration :[]char "extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.5"
+        license :[]char "LicenseRef-Markwardt-and-MINPACK"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "CMPFIT — метод наименьших квадратов"
+            summary :[]char "Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. Функция вычисления невязок возвращает результат синхронно и остаётся зарегистрированной до завершения подгонки."
+            operation :[]char "Проверка ошибки отсутствующей функции вычисления невязок до начала подгонки."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Admit an optional native null function pointer; do not substitute an asynchronous Message handler for a C return-value callback."
+    ---
+    Fixture:
+        entry :[]char "capi_093ab4309a828439"
+        adapter :[]char "math\\fit\\mpfit"
+        call :[]char "math\\fit\\mpfit"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "funct"
+            meaning :[]char "A native null callback; this deliberately exercises MP_ERR_FUNC."
+            valueNotation :[]char "0"
+        argument01:
+            name :[]char "m"
+            meaning :[]char "One residual slot, unused because callback validation fails first."
+            valueNotation :[]char "1"
+        argument02:
+            name :[]char "npar"
+            meaning :[]char "One parameter slot, unused because callback validation fails first."
+            valueNotation :[]char "1"
+        argument03:
+            name :[]char "xall"
+            meaning :[]char "Native null, unused on this early error path."
+            valueNotation :[]char "0"
+        argument04:
+            name :[]char "pars"
+            meaning :[]char "Native null parameter constraints."
+            valueNotation :[]char "0"
+        argument05:
+            name :[]char "config"
+            meaning :[]char "Native null configuration selects defaults."
+            valueNotation :[]char "0"
+        argument06:
+            name :[]char "private_data"
+            meaning :[]char "Native null user data."
+            valueNotation :[]char "0"
+        argument07:
+            name :[]char "result"
+            meaning :[]char "Native null result output."
+            valueNotation :[]char "0"
+    ---
+    Examples:
+        usage:
+            funct :math\fit\cmpfit\mp_func
+            int: m npar
+            xall :@double
+            pars :@math\fit\cmpfit\mp_par
+            config :@math\fit\cmpfit\mp_config
+            private_data :@
+            result :@math\fit\cmpfit\mp_result
+            return: int
+            run:
+                return: math\fit\mpfit(funct m npar xall pars config private_data result)
+    ---
+    Tests:
+        file :[]char "base_cmpfit.help.lm2"
+        entry :[]char "C99Help_base_cmpfit\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_cmpfit\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Check the explicit missing-callback error before a fit can start."
+        behavior:
+            funct :math\fit\cmpfit\mp_func
+            int: m npar
+            xall :@double
+            pars :@math\fit\cmpfit\mp_par
+            config :@math\fit\cmpfit\mp_config
+            private_data :@
+            result :@math\fit\cmpfit\mp_result
+            return: int
+            check:
+                input00_00 :math\fit\cmpfit\mp_func funct
+                int:
+                    input00_01 := m
+                    input00_02 := npar
+                input00_03 :@double xall
+                input00_04 :@math\fit\cmpfit\mp_par pars
+                input00_05 :@math\fit\cmpfit\mp_config config
+                input00_06 :@ private_data
+                input00_07 :@math\fit\cmpfit\mp_result result
+                actual00 :int C99Help_base_cmpfit\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07)
+                if: actual00 != (-17)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c"
+            line :int 340
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The first input check returns MP_ERR_FUNC when funct is null."
+            sha256 :[]char "77e9b3e8381991d7bb7d1c5d56d59fd6e34baf6795ef2523b8db97495944d43a"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h"
+            line :int 136
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "MP_ERR_FUNC equals -17."
+            sha256 :[]char "b5784bdccf178769ca56ba1bf2ebd8f5853dfd91a219ac88bfb7f62f04e4a4b5"
+        upstream000:
+            url :[]char "https://src.fedoraproject.org/repo/pkgs/rpms/cmpfit/cmpfit-1.5.tar.gz/sha512/4aa4089f389477fb34d852e21a50aabe241708db3f142337fa43b896f2498a2dc30c6961350c90b5b6a74990d87e3e2260009c96f8b3795befd3430255c5a661/cmpfit-1.5.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c"
+            line :int 272
+            kind :[]char "c_source"
+            symbol :[]char "mpfit"
+            sha256 :[]char "77e9b3e8381991d7bb7d1c5d56d59fd6e34baf6795ef2523b8db97495944d43a"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-272"

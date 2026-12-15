@@ -1,0 +1,11 @@
+Model:
+    x :int 0
+    y :int 0
+
+Bump:
+    Model: m
+    return: int
+    run:
+        cell :@int (@m\y)
+        cell@ := cell@ + 1
+        return: m\y

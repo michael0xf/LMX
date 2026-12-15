@@ -1,0 +1,2 @@
+address :@math\optimize\liblbfgs\lbfgsfloatval_t math\optimize\liblbfgs\lbfgs_malloc(n)
+hasAddress :int (address != 0)

@@ -1,0 +1,482 @@
+group	status	declarations	caller	external_calls	internal_absolute	files_touched
+Arena	stay: several sibling callers	1	-	162	2	
+Arena\arena	stay: caller outside sibling groups	1	-	27	0	
+Arena\arena_address	stay: caller outside sibling groups	1	-	101	0	
+Arena\arena_address_count	stay: caller outside sibling groups	1	-	10	0	
+Arena\arena_count_alignment	stay: caller outside sibling groups	1	-	13	2	
+Arena\arena_count_alignment\chunk	stay: caller outside sibling groups	1	-	2	0	
+Arena\chunk_size	stay: caller outside sibling groups	1	-	13	0	
+Arena\head_address_count	candidate	1	Arena\arena_address_count	2	0	lmx-dev/kernel-draft/kernel/arena.lm2
+ArrayCheck	module (decision)	1	DraftAcceptance	1	0	
+ArrayCheck\arena_first_known_first_second_known_second	stay: caller outside sibling groups	1	-	6	0	
+Arrays	stay: several sibling callers	1	-	54	2	
+Arrays\arena_description	stay: caller outside sibling groups	1	-	5	0	
+Arrays\arena_description_count	stay: several sibling callers	1	-	3	0	
+Arrays\arena_description_parent_count_source	stay: caller outside sibling groups	1	-	11	0	
+Arrays\arena_description_product_unknown	stay: several sibling callers	1	-	6	0	
+Arrays\arena_destination_source	stay: caller outside sibling groups	1	-	3	0	
+Arrays\arena_item	stay: caller outside sibling groups	1	-	6	0	
+Arrays\arena_item_axis_result	stay: caller outside sibling groups	1	-	6	0	
+Arrays\arena_item_capacity_count	stay: several sibling callers	1	-	3	0	
+Arrays\arena_item_count	stay: caller outside sibling groups	1	-	20	0	
+Arrays\arena_item_result	stay: caller outside sibling groups	1	-	10	0	
+Calls	stay: formed	1	-	15	0	
+Calls\arena_graph_body	stay: caller outside sibling groups	1	-	9	0	
+Calls\arena_graph_result	stay: caller outside sibling groups	1	-	5	0	
+Calls\body_data	nowhere	1	-	0	0	
+Calls\entry_lexical	stay: caller outside sibling groups	1	-	1	0	
+Calls\host_data	nowhere	1	-	0	0	
+Calls\payload	nowhere	1	-	0	0	
+Checkpoint	stay: several sibling callers	1	-	12	0	
+Checkpoint\arena_point	stay: caller outside sibling groups	1	-	6	0	
+Checkpoint\scratch_arena	stay: caller outside sibling groups	1	-	6	0	
+Child	stay: several sibling callers	1	-	44	0	
+Child\parent	stay: caller outside sibling groups	1	-	7	0	
+Child\parent_arena	stay: caller outside sibling groups	1	-	12	0	
+Child\parent_arena_child_arena_message	stay: caller outside sibling groups	1	-	11	0	
+Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit	stay: caller outside sibling groups	1	-	13	0	
+Child\source_arena_child_arena_graph_eternal_roots_limit	stay: caller outside sibling groups	1	-	2	0	
+Child\status	nowhere	1	-	0	0	
+Clock	stay: several sibling callers	1	-	45	1	
+Clock\deadline_now_to_int	stay: caller outside sibling groups	1	-	6	0	
+Clock\deadline_now_to_size_t	stay: caller outside sibling groups	1	-	4	0	
+Clock\size_t	stay: caller outside sibling groups	1	-	16	0	
+Clock\stamp_now	stay: caller outside sibling groups	1	-	8	0	
+Clock\start	nowhere	1	-	0	0	
+Clock\start_now	stay: caller outside sibling groups	1	-	3	0	
+Clock\uint64_t	candidate	1	Clock\start	1	0	lmx-dev/kernel-draft/kernel/clock.lm2
+Clock\ulong	stay: caller outside sibling groups	1	-	11	0	
+Collection	stay: several sibling callers	1	-	12	2	
+Collection\arena_address_count	stay: caller outside sibling groups	1	-	18	0	
+Collection\arena_item	stay: several sibling callers	1	-	3	0	
+Collection\arena_thread	stay: caller outside sibling groups	1	-	9	0	
+Collection\arena_values_value	stay: several sibling callers	1	-	5	0	
+Collection\scratch_arena	candidate	1	Collection\arena_thread	1	0	lmx-dev/kernel-draft/kernel/collection.lm2
+Collection\state	candidate	1	Collection\arena_thread	1	1	lmx-dev/kernel-draft/kernel/collection.lm2
+Collection\state_address	stay: several sibling callers	1	-	8	0	
+Collection\state_address_count	stay: several sibling callers	1	-	8	0	
+Collection\state_box	candidate	1	Collection\state_thread	1	0	lmx-dev/kernel-draft/kernel/collection.lm2
+Collection\state_head	candidate	1	Collection\state	5	0	lmx-dev/kernel-draft/kernel/collection.lm2
+Collection\state_head_to_int	candidate	1	Collection\state	5	0	lmx-dev/kernel-draft/kernel/collection.lm2
+Collection\state_item_family	candidate	1	Collection\state_value_ref_byte_to_int	1	0	lmx-dev/kernel-draft/kernel/collection.lm2
+Collection\state_item_width	stay: several sibling callers	1	-	4	0	
+Collection\state_thread	candidate	1	Collection\arena_thread	1	0	lmx-dev/kernel-draft/kernel/collection.lm2
+Collection\state_value_ref_byte_to_int	stay: several sibling callers	1	-	16	0	
+Collection\state_value_ref_to_int	stay: several sibling callers	1	-	17	0	
+Collection\values_value	stay: several sibling callers	1	-	4	0	
+Deliver	stay: formed	1	-	19	2	
+Deliver\API	nowhere	1	-	0	0	
+Deliver\arena_destination_payload	stay: caller outside sibling groups	1	-	2	0	
+Deliver\arena_lexical_result	nowhere	1	-	0	0	
+Deliver\arena_limit	stay: caller outside sibling groups	1	-	1	0	
+Deliver\arena_postman_letter_destination_donor	nowhere	1	-	0	0	
+Deliver\arena_postman_registry	stay: caller outside sibling groups	1	-	3	0	
+Deliver\envelope_fields	nowhere	1	-	0	0	
+Deliver\letter	stay: several sibling callers	1	-	2	0	
+Deliver\postman	stay: several sibling callers	1	-	2	0	
+Deliver\postman_destination_to_int	stay: caller outside sibling groups	1	-	4	0	
+Deliver\postman_destination_to_ref_lmx	stay: caller outside sibling groups	1	-	5	0	
+Deliver\service_address	stay: formed	1	-	1	0	
+Deliver\service_letter_donor	stay: formed	1	-	3	0	
+Deliver\service_to_int	stay: formed	1	-	3	0	
+Deliver\service_to_ref_DeliverServiceFields	stay: caller outside sibling groups	1	-	4	0	
+Deliver\status	nowhere	1	-	0	0	
+DraftAcceptance	nowhere	1	-	0	0	
+DraftChecks	module (decision)	1	DraftAcceptance	1	0	
+ExecutionRoots	stay: several sibling callers	1	-	27	0	
+ExecutionRoots\arena_token	stay: caller outside sibling groups	1	-	14	0	
+ExecutionRoots\arena_value	stay: caller outside sibling groups	1	-	13	0	
+Executor	stay: several sibling callers	1	-	25	0	
+ExecutorCheck	module (decision)	1	DraftAcceptance	1	0	
+ExecutorMail	module (decision)	1	ExecutorMailCheck	12	3	
+ExecutorMailCheck	stay: formed	1	-	1	0	
+ExecutorMailCheck\arena_lexical_result	nowhere	1	-	0	0	
+ExecutorMail\arena	stay: several sibling callers	1	-	2	0	
+ExecutorMail\arena_code_output_output_count_error_error_count	stay: caller outside sibling groups	1	-	3	0	
+ExecutorMail\arena_item	candidate	1	ExecutorMail\arena_model_graph_sender	4	0	lmx-dev/kernel-draft/kernel/executor_mail.lm2
+ExecutorMail\arena_item_count	candidate	1	ExecutorMail\arena_model_graph_sender	3	0	lmx-dev/kernel-draft/kernel/executor_mail.lm2
+ExecutorMail\arena_model_graph_sender	candidate	1	ExecutorMail\item_out_err_code	1	0	lmx-dev/kernel-draft/kernel/executor_mail.lm2
+ExecutorMail\arena_parent_bytes_count	stay: several sibling callers	1	-	4	0	
+ExecutorMail\arena_sender_argc_argv_environment	candidate	1	ExecutorMail\item_argc_argv	1	0	lmx-dev/kernel-draft/kernel/executor_mail.lm2
+ExecutorMail\arena_sender_payload	stay: caller outside sibling groups	1	-	4	0	
+ExecutorMail\item_argc_argv	stay: caller outside sibling groups	1	-	2	0	
+ExecutorMail\item_code_output_output_count_error_error_count	stay: caller outside sibling groups	1	-	3	0	
+ExecutorMail\item_out_err_code	stay: caller outside sibling groups	1	-	4	0	
+ExecutorMail\payload_out_err	candidate	1	ExecutorMail\item_out_err_code	1	0	lmx-dev/kernel-draft/kernel/executor_mail.lm2
+Executor\canonical_parent_arena_arena	candidate	1	Executor\chunk_size_turn_limit_close_limit	9	0	lmx-dev/kernel-draft/kernel/executor.lm2
+Executor\chunk_size_turn_limit_close_limit	stay: caller outside sibling groups	1	-	5	0	
+Executor\item_deadline	candidate	1	Executor\item_to_int	1	0	lmx-dev/kernel-draft/kernel/executor.lm2
+Executor\item_entry	nowhere	1	-	0	0	
+Executor\item_entry_ticks_now	stay: caller outside sibling groups	1	-	6	0	
+Executor\item_now	nowhere	1	-	0	0	
+Executor\item_to_int	stay: caller outside sibling groups	1	-	7	0	
+Executor\item_to_ref_ExecutorFields	stay: caller outside sibling groups	1	-	13	0	
+Executor\state	nowhere	1	-	0	0	
+Executor\status	nowhere	1	-	0	0	
+Graph	stay: several sibling callers	1	-	97	0	
+GraphTablesCheck	module (decision)	1	DraftAcceptance	1	0	
+GraphTransfer	stay: several sibling callers	1	-	13	3	
+GraphTransfer\arena_address	stay: caller outside sibling groups	1	-	8	0	
+GraphTransfer\context	stay: caller outside sibling groups	1	-	2	0	
+GraphTransfer\context_copied_body	candidate	1	GraphTransfer\context_value	1	0	lmx-dev/kernel-draft/kernel/graph_transfer.lm2
+GraphTransfer\context_source	stay: caller outside sibling groups	1	-	6	0	
+GraphTransfer\context_source_destination	candidate	1	GraphTransfer\context	2	0	lmx-dev/kernel-draft/kernel/graph_transfer.lm2
+GraphTransfer\context_source_value_description_bytes	candidate	1	GraphTransfer\context_value	6	0	lmx-dev/kernel-draft/kernel/graph_transfer.lm2
+GraphTransfer\context_target	candidate	1	GraphTransfer\context_value	2	0	lmx-dev/kernel-draft/kernel/graph_transfer.lm2
+GraphTransfer\context_value	stay: caller outside sibling groups	1	-	3	0	
+GraphTransfer\owner_value	stay: several sibling callers	1	-	2	0	
+GraphTransfer\scratch_source_destination_eternal_roots	stay: caller outside sibling groups	1	-	2	0	
+GraphTransfer\scratch_view_eternal_roots	candidate	1	GraphTransfer\scratch_source_destination_eternal_roots	1	0	lmx-dev/kernel-draft/kernel/graph_transfer.lm2
+GraphTransfer\sets_value	stay: several sibling callers	1	-	2	0	
+GraphTransfer\source_destination_graph_eternal_roots	stay: caller outside sibling groups	1	-	4	0	
+Graph\arena_owner_index_value	stay: caller outside sibling groups	1	-	24	0	
+Graph\arena_parent_count	stay: caller outside sibling groups	1	-	71	0	
+Graph\arena_source_source_index_destination_destination_index_count	stay: caller outside sibling groups	1	-	2	0	
+MailCheck	stay: formed	1	-	1	14	
+MailCheck\arena_payload_model_answer	nowhere	1	-	0	0	
+MailCheck\canonical_arena_thread_box	stay: caller outside sibling groups	1	-	1	0	
+MailCheck\canonical_marker_result_arena	candidate	1	MailCheck\canonical_arena_thread_box	10	0	lmx-dev/kernel-draft/tests/mail.lm2
+MailCheck\canonical_result_arena	stay: caller outside sibling groups	1	-	5	0	
+Manager	stay: formed	1	-	14	0	
+Manager\API	nowhere	1	-	0	0	
+Manager\arena_owner	stay: caller outside sibling groups	1	-	1	0	
+Manager\item_now	stay: formed	1	-	1	0	
+Manager\item_owner	candidate	1	Manager\item_schedule	1	0	lmx-dev/kernel-draft/kernel/manager.lm2
+Manager\item_schedule	stay: formed	1	-	3	0	
+Manager\item_ticks_now	stay: formed	1	-	2	0	
+Manager\item_to_int	stay: formed	1	-	2	0	
+Manager\item_to_ref_ManagerFields	stay: caller outside sibling groups	1	-	12	0	
+Manager\item_to_ref_lmx	stay: formed	1	-	2	0	
+Manager\item_to_size_t	stay: formed	1	-	1	0	
+Manager\status	nowhere	1	-	0	0	
+Memory	stay: several sibling callers	1	-	228	0	
+MemoryCheck	module (decision)	1	DraftAcceptance	1	10	
+MemoryCheck\arena	candidate	1	MemoryCheck\canonical_arena_scratch_graph	10	0	lmx-dev/kernel-draft/tests/memory.lm2
+MemoryCheck\arena_holder_parent_name_count	candidate	1	MemoryCheck\canonical_arena_scratch_graph	10	0	lmx-dev/kernel-draft/tests/memory.lm2
+MemoryCheck\canonical_arena_scratch_graph	stay: caller outside sibling groups	1	-	1	0	
+Memory\address	stay: caller outside sibling groups	1	-	26	0	
+Memory\bytes	stay: caller outside sibling groups	1	-	1	0	
+Memory\cell	stay: caller outside sibling groups	1	-	7	0	
+Memory\cell_value	stay: caller outside sibling groups	1	-	15	0	
+Memory\count_size	stay: caller outside sibling groups	1	-	10	0	
+Memory\counter	stay: caller outside sibling groups	1	-	8	0	
+Memory\counter_value	stay: caller outside sibling groups	1	-	5	0	
+Memory\destination_source_count	stay: caller outside sibling groups	1	-	20	0	
+Memory\destination_value_count	stay: caller outside sibling groups	1	-	7	0	
+Memory\flag	stay: caller outside sibling groups	1	-	65	0	
+Memory\flag_value	stay: caller outside sibling groups	1	-	30	0	
+Memory\flag_value_to_int	stay: caller outside sibling groups	1	-	1	0	
+Memory\left_right	stay: caller outside sibling groups	1	-	14	0	
+Memory\left_right_count	stay: caller outside sibling groups	1	-	15	0	
+Memory\text	stay: caller outside sibling groups	1	-	4	0	
+Message	stay: several sibling callers	1	-	127	0	
+Message\arena_graph	stay: caller outside sibling groups	1	-	18	0	
+Message\arena_graph_view	stay: caller outside sibling groups	1	-	1	0	
+Message\arena_graph_view_description_count	stay: several sibling callers	1	-	4	0	
+Message\arena_item_view	stay: caller outside sibling groups	1	-	2	0	
+Message\canonical_chunk_size	stay: caller outside sibling groups	1	-	47	0	
+Message\chunk_size	stay: caller outside sibling groups	1	-	7	0	
+Message\item_to_int	stay: caller outside sibling groups	1	-	24	0	
+Message\item_to_ref_MessageFields	stay: caller outside sibling groups	1	-	31	0	
+Names	stay: several sibling callers	1	-	57	4	
+NamesCheck	module (decision)	1	DraftAcceptance	1	0	
+Names\arena_bytes_count	stay: caller outside sibling groups	1	-	11	0	
+Names\arena_bytes_count\arena_to_ref_lmx	stay: caller outside sibling groups	1	-	1	0	
+Names\arena_bytes_count\arena_to_ref_lmx\spelling_next	stay: caller outside sibling groups	1	-	1	0	
+Names\arena_slot	stay: caller outside sibling groups	1	-	17	0	
+Names\arena_slot_bytes_count	stay: caller outside sibling groups	1	-	16	0	
+Names\arena_slot_bytes_count\spelling_next	stay: caller outside sibling groups	1	-	1	0	
+Names\arena_structure	stay: caller outside sibling groups	1	-	7	0	
+Names\arena_structure_slot	stay: caller outside sibling groups	1	-	10	0	
+Names\arena_structure_slot\next	stay: caller outside sibling groups	1	-	1	0	
+Orphan	stay: several sibling callers	1	-	24	0	
+Orphan\arena_owner	stay: caller outside sibling groups	1	-	2	0	
+Orphan\ledger_child_now_limit	stay: caller outside sibling groups	1	-	4	0	
+Orphan\ledger_now	stay: caller outside sibling groups	1	-	3	0	
+Orphan\ledger_to_ref_OrphanFields	stay: several sibling callers	1	-	4	0	
+Orphan\ledger_to_size_t	stay: caller outside sibling groups	1	-	14	0	
+Orphan\owner	stay: caller outside sibling groups	1	-	2	0	
+Orphan\owner_child	candidate	1	Orphan\owner_now	1	0	lmx-dev/kernel-draft/kernel/orphan.lm2
+Orphan\owner_now	stay: caller outside sibling groups	1	-	2	0	
+Orphan\status	nowhere	1	-	0	0	
+Ownership	stay: several sibling callers	1	-	76	0	
+OwnershipCheck	stay: formed	1	-	1	0	
+OwnershipCheck\arena_lexical_result	nowhere	1	-	0	0	
+OwnershipCheck\arena_number	candidate	1	OwnershipCheck\canonical_to_int	6	0	lmx-dev/kernel-draft/tests/ownership.lm2
+OwnershipCheck\arena_to_int	candidate	1	OwnershipCheck\canonical_to_int	26	0	lmx-dev/kernel-draft/tests/ownership.lm2
+OwnershipCheck\arena_to_ref_lmx	stay: several sibling callers	1	-	34	0	
+OwnershipCheck\canonical_count	candidate	1	OwnershipCheck\canonical_to_int	26	0	lmx-dev/kernel-draft/tests/ownership.lm2
+OwnershipCheck\canonical_to_int	stay: caller outside sibling groups	1	-	13	0	
+OwnershipCheck\canonical_to_ref_KernelArena	candidate	1	OwnershipCheck\canonical_to_int	4	0	lmx-dev/kernel-draft/tests/ownership.lm2
+Ownership\arena	stay: caller outside sibling groups	1	-	69	0	
+Ownership\destination_source	candidate	1	Ownership\destination_source_to_int	6	0	lmx-dev/kernel-draft/kernel/ownership.lm2
+Ownership\destination_source_to_int	stay: caller outside sibling groups	1	-	9	0	
+Ownership\status	nowhere	1	-	0	0	
+PhysicalCheck	module (decision)	1	DraftAcceptance	1	1	
+PhysicalCheck\arena	stay: caller outside sibling groups	1	-	1	0	
+PlacesCheck	module (decision)	1	DraftAcceptance	1	0	
+PlacesCheck\a	stay: caller outside sibling groups	1	-	1	0	
+PlacesCheck\n	stay: caller outside sibling groups	1	-	2	0	
+PlacesCheck\x	stay: caller outside sibling groups	1	-	2	0	
+PlacesCheck\x\ref_int	stay: caller outside sibling groups	1	-	1	0	
+Platform	stay: several sibling callers	1	-	141	0	
+Platform\buffer_size	stay: caller outside sibling groups	2	-	2	0	
+Platform\carrier	stay: caller outside sibling groups	2	-	4	0	
+Platform\carrier_callback	stay: caller outside sibling groups	2	-	4	0	
+Platform\code	stay: caller outside sibling groups	1	-	61	0	
+Platform\int	candidate	2	Platform\ms	2	0	lmx-dev/kernel-draft/kernel/platform.lm2
+Platform\ms	stay: caller outside sibling groups	2	-	16	0	
+Platform\name	stay: caller outside sibling groups	1	-	1	0	
+Platform\path_mode	stay: caller outside sibling groups	1	-	3	0	
+Platform\ref	stay: caller outside sibling groups	2	-	4	0	
+Platform\size_t	stay: caller outside sibling groups	2	-	4	0	
+Platform\stream	stay: caller outside sibling groups	1	-	6	0	
+Platform\stream_bytes_count	stay: caller outside sibling groups	1	-	5	0	
+Platform\stream_text	stay: caller outside sibling groups	1	-	2	0	
+Platform\text	stay: caller outside sibling groups	1	-	20	0	
+Platform\text_code	stay: caller outside sibling groups	1	-	2	0	
+Platform\uint	stay: caller outside sibling groups	1	-	1	0	
+Platform\uint64_t	stay: caller outside sibling groups	2	-	6	0	
+Post	stay: formed	1	-	82	0	
+Post\API	nowhere	1	-	0	0	
+Post\arena	stay: caller outside sibling groups	1	-	1	0	
+Post\arena_box_parent	stay: caller outside sibling groups	1	-	3	0	
+Post\arena_box_target	stay: caller outside sibling groups	1	-	5	0	
+Post\arena_box_target_donor	stay: caller outside sibling groups	1	-	9	0	
+Post\arena_box_target_queue	nowhere	1	-	0	0	
+Post\arena_box_to_int	stay: formed	1	-	9	0	
+Post\arena_box_to_ref_lmx	stay: caller outside sibling groups	1	-	12	0	
+Post\arena_cursor	stay: caller outside sibling groups	1	-	2	0	
+Post\arena_parent_count	stay: several sibling callers	1	-	2	0	
+Post\arena_target	stay: several sibling callers	1	-	2	0	
+Post\arena_target_to_int	stay: several sibling callers	1	-	2	0	
+Post\box_queue_to_ref_lmx	nowhere	1	-	0	0	
+Post\box_queue_to_size_t	stay: formed	1	-	1	0	
+Post\box_to_int	stay: caller outside sibling groups	1	-	39	0	
+Post\box_to_ref_PostFields	stay: caller outside sibling groups	1	-	24	0	
+Post\box_to_ref_lmx	stay: caller outside sibling groups	1	-	4	0	
+Post\box_to_size_t	stay: caller outside sibling groups	1	-	23	0	
+Post\cursor_to_int	stay: caller outside sibling groups	1	-	10	0	
+Post\cursor_to_ref_lmx	stay: caller outside sibling groups	1	-	6	0	
+Post\lane	nowhere	1	-	0	0	
+Post\source_arena_cursor_destination_arena_destination	stay: caller outside sibling groups	1	-	1	0	
+Post\source_arena_source_destination_arena_destination_index	candidate	1	Post\source_arena_cursor_destination_arena_destination	1	0	lmx-dev/kernel-draft/kernel/post.lm2
+Post\source_destination	candidate	1	Post\source_arena_source_destination_arena_destination_index	5	0	lmx-dev/kernel-draft/kernel/post.lm2
+Post\status	nowhere	1	-	0	0	
+ProcessDeadline	stay: formed	1	-	6	0	
+ProcessDeadline\arena_deadline	stay: caller outside sibling groups	1	-	3	0	
+ProcessDeadline\int	candidate	1	ProcessDeadline\payload	1	0	lmx-dev/kernel-draft/kernel/process_deadline.lm2
+ProcessDeadline\item	stay: caller outside sibling groups	1	-	3	0	
+ProcessDeadline\payload	nowhere	1	-	0	0	
+Records	stay: several sibling callers	1	-	212	2	
+Records\arena_description	stay: caller outside sibling groups	1	-	3	0	
+Records\arena_description_bytes_alignment_source	stay: caller outside sibling groups	1	-	48	0	
+Records\arena_description_parent_count	stay: caller outside sibling groups	1	-	26	0	
+Records\arena_description_source	stay: caller outside sibling groups	1	-	55	0	
+Records\arena_item	stay: caller outside sibling groups	1	-	4	0	
+Records\owner_index_to_ref	stay: caller outside sibling groups	1	-	19	0	
+Records\owner_index_to_ref_ref	nowhere	1	-	0	0	
+Records\value	stay: caller outside sibling groups	1	-	58	0	
+Records\value_destination_capacity	stay: caller outside sibling groups	1	-	6	0	
+Reparent	stay: several sibling callers	1	-	17	6	
+Reparent\arena_item_view	stay: caller outside sibling groups	1	-	4	0	
+Reparent\arena_items_value	stay: several sibling callers	1	-	3	0	
+Reparent\child	stay: caller outside sibling groups	1	-	5	0	
+Reparent\child_proposed	stay: caller outside sibling groups	1	-	9	0	
+Reparent\context	candidate	1	Reparent\home_moved_view_proposed_external_prepare	2	1	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\context_arena_transfer	candidate	1	Reparent\context	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\context_item	stay: several sibling callers	1	-	3	0	
+Reparent\context_item_value	candidate	1	Reparent\context_subject_todo_value_place	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\context_owner_branch	candidate	1	Reparent\context_subject_todo_value_place	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\context_owner_place_before	candidate	1	Reparent\context_subject_todo_value_place	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\context_subject	candidate	1	Reparent\context	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\context_subject_todo_value_place	candidate	1	Reparent\context_subject	4	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\home_moved_view_proposed_external_prepare	stay: several sibling callers	1	-	6	0	
+Reparent\items_value	candidate	1	Reparent\arena_items_value	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\owner_subject_moved_proposed	candidate	1	Reparent\context_subject_todo_value_place	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\scratch_moved_proposed_home_view_external	candidate	1	Reparent\home_moved_view_proposed_external_prepare	1	0	lmx-dev/kernel-draft/kernel/reparent.lm2
+Reparent\status	nowhere	1	-	0	0	
+Retention	stay: several sibling callers	1	-	50	1	
+Retention\arena_address_count	stay: caller outside sibling groups	1	-	6	0	
+Retention\arena_branch	stay: caller outside sibling groups	1	-	10	0	
+Retention\arena_record_passed	stay: caller outside sibling groups	1	-	8	0	
+Retention\arena_records	candidate	1	Retention\arena_branch	1	0	lmx-dev/kernel-draft/kernel/retention.lm2
+Retention\arena_subject	candidate	1	Retention\arena_record_passed	1	0	lmx-dev/kernel-draft/kernel/retention.lm2
+Retention\arena_to_int	stay: caller outside sibling groups	1	-	14	0	
+Retention\arena_to_ref_KernelArena	candidate	1	Retention\arena_branch	1	0	lmx-dev/kernel-draft/kernel/retention.lm2
+Retention\arena_value	stay: caller outside sibling groups	1	-	6	0	
+Retention\owner_value	stay: caller outside sibling groups	1	-	13	0	
+Retention\records_value	stay: caller outside sibling groups	1	-	2	0	
+Retention\scratch_owner_branch	stay: caller outside sibling groups	1	-	2	0	
+Retention\scratch_owner_records_pointers_target	candidate	1	Retention\scratch_owner_branch	2	0	lmx-dev/kernel-draft/kernel/retention.lm2
+Retention\scratch_owner_records_value	stay: several sibling callers	1	-	4	0	
+Retention\scratch_records_value_description_count	stay: several sibling callers	1	-	2	0	
+RunningCheck	stay: formed	1	-	2	0	
+RunningCheck\arena_graph_result	nowhere	1	-	0	0	
+RunningCheck\arena_lexical_result	nowhere	1	-	0	0	
+RunningCheck\argument	nowhere	1	-	0	0	
+RunningCheck\lexical	nowhere	1	-	0	0	
+RunningLane	stay: formed	1	-	12	0	
+RunningLane\arena_schedule	stay: caller outside sibling groups	1	-	3	0	
+RunningLane\payload	nowhere	1	-	0	0	
+RunningLane\schedule	stay: caller outside sibling groups	1	-	9	0	
+RunningManager	nowhere	1	-	0	0	
+RunningManager\API	nowhere	1	-	0	0	
+RunningManager\item_now	stay: formed	1	-	1	0	
+RunningManager\item_schedule	nowhere	1	-	0	0	
+RunningManager\item_ticks_now	nowhere	1	-	0	0	
+RunningManager\item_to_int	nowhere	1	-	0	0	
+RunningManager\item_to_ref_lmx	nowhere	1	-	0	0	
+RunningManager\item_to_size_t	nowhere	1	-	0	0	
+RunningWork	stay: formed	1	-	8	1	
+RunningWork\arena_entry	stay: caller outside sibling groups	1	-	1	0	
+RunningWork\arena_entry_argument	stay: caller outside sibling groups	1	-	2	0	
+RunningWork\arguments	nowhere	1	-	0	0	
+RunningWork\item	stay: caller outside sibling groups	1	-	7	0	
+RunningWork\payload	nowhere	1	-	0	0	
+RuntimeRecords	stay: several sibling callers	1	-	241	0	
+RuntimeRecords\arena_parent_count	stay: caller outside sibling groups	1	-	51	0	
+RuntimeRecords\arena_value_to_ref_int	stay: caller outside sibling groups	1	-	30	0	
+RuntimeRecords\arena_value_to_ref_ref	stay: caller outside sibling groups	1	-	110	0	
+RuntimeRecords\arena_value_to_ref_size_t	stay: caller outside sibling groups	1	-	19	0	
+RuntimeRecords\arena_value_to_ref_uint	stay: caller outside sibling groups	1	-	2	0	
+RuntimeRecords\arena_value_to_ref_ulong	stay: caller outside sibling groups	1	-	5	0	
+RuntimeRecords\item	stay: caller outside sibling groups	1	-	24	0	
+Schedule	stay: several sibling callers	1	-	28	0	
+Schedule\arena_owner_limit	stay: caller outside sibling groups	1	-	1	0	
+Schedule\item_now	stay: caller outside sibling groups	1	-	6	0	
+Schedule\item_to_int	stay: caller outside sibling groups	1	-	2	0	
+Schedule\item_to_ref_ScheduleFields	stay: caller outside sibling groups	1	-	22	0	
+Schedule\state	nowhere	1	-	0	0	
+Service	stay: several sibling callers	1	-	111	3	
+Service\arena	stay: caller outside sibling groups	1	-	7	0	
+Service\arena_service_need	stay: caller outside sibling groups	1	-	2	0	
+Service\arena_service_target_target_arena	stay: caller outside sibling groups	1	-	21	0	
+Service\left_right	candidate	1	Service\service_address_to_size_t	1	0	lmx-dev/kernel-draft/kernel/service.lm2
+Service\letter_arena	candidate	1	Service\service_address_letter_letter_arena	3	0	lmx-dev/kernel-draft/kernel/service.lm2
+Service\service_address_letter_letter_arena	stay: caller outside sibling groups	1	-	3	0	
+Service\service_address_to_ref_lmx	stay: caller outside sibling groups	1	-	27	0	
+Service\service_address_to_size_t	stay: several sibling callers	1	-	3	0	
+Service\service_index	nowhere	1	-	0	0	
+Service\service_target	stay: caller outside sibling groups	1	-	14	0	
+Service\service_to_int	stay: caller outside sibling groups	1	-	9	0	
+Service\service_to_ref_ServiceFields	stay: caller outside sibling groups	1	-	15	0	
+Service\service_to_size_t	stay: caller outside sibling groups	1	-	27	0	
+Service\status	nowhere	1	-	0	0	
+Settle	stay: several sibling callers	1	-	21	1	
+Settle\item	stay: caller outside sibling groups	1	-	8	0	
+Settle\item_arena_deadline	stay: caller outside sibling groups	1	-	5	0	
+Settle\item_arena_now	stay: caller outside sibling groups	1	-	7	0	
+Settle\parent_parent_arena_child_now	stay: caller outside sibling groups	1	-	5	0	
+Settle\status	nowhere	1	-	0	0	
+Tables	stay: several sibling callers	1	-	25	3	
+Tables\arena_key	stay: caller outside sibling groups	1	-	12	0	
+Tables\arena_key\head	stay: caller outside sibling groups	1	-	2	0	
+Tables\arena_key_body	stay: caller outside sibling groups	1	-	4	0	
+Tables\arena_key_value	stay: caller outside sibling groups	1	-	9	0	
+Tables\arena_key_value\head	stay: caller outside sibling groups	1	-	2	0	
+Tables\head_key	stay: several sibling callers	1	-	3	0	
+Thread	stay: formed	1	-	468	8	
+ThreadCheck	stay: formed	1	-	1	1	
+ThreadCheck\arena_item	candidate	1	ThreadCheck\canonical	16	0	lmx-dev/kernel-draft/tests/thread.lm2
+ThreadCheck\arena_lexical_result	nowhere	1	-	0	0	
+ThreadCheck\bindings	nowhere	1	-	0	0	
+ThreadCheck\canonical	stay: caller outside sibling groups	1	-	1	0	
+ThreadCheck\canonical_limit_output	candidate	1	ThreadCheck\canonical	18	0	lmx-dev/kernel-draft/tests/thread.lm2
+ThreadCheck\lexical	nowhere	1	-	0	0	
+ThreadMail	stay: formed	1	-	49	0	
+ThreadMail\API	nowhere	1	-	0	0	
+ThreadMail\admission	nowhere	1	-	0	0	
+ThreadMail\arena_item	stay: formed	1	-	23	0	
+ThreadMail\arena_item_model_admit_result	stay: caller outside sibling groups	1	-	1	0	
+ThreadMail\arena_item_target_donor_queue	stay: formed	1	-	6	0	
+ThreadMail\decision	nowhere	1	-	0	0	
+ThreadMail\item	stay: caller outside sibling groups	1	-	1	0	
+ThreadMail\item_queue_to_ref_lmx	stay: formed	1	-	9	0	
+ThreadMail\item_queue_to_size_t	stay: formed	1	-	10	0	
+ThreadMail\payload	nowhere	1	-	0	0	
+Thread\API	nowhere	1	-	0	0	
+Thread\arena_graph_limit	stay: caller outside sibling groups	1	-	13	0	
+Thread\arena_graph_limit_view	stay: caller outside sibling groups	1	-	3	0	
+Thread\arena_item	candidate	1	Thread\arena_graph_limit_view	2	0	lmx-dev/kernel-draft/kernel/thread.lm2
+Thread\arena_item_graph_mail_schedule	nowhere	1	-	0	0	
+Thread\arena_item_graph_mail_schedule_view	stay: several sibling callers	1	-	2	0	
+Thread\arena_parent_child	stay: caller outside sibling groups	1	-	40	0	
+Thread\arena_parent_count	stay: caller outside sibling groups	1	-	4	0	
+Thread\child_parent	stay: caller outside sibling groups	1	-	3	0	
+Thread\int	nowhere	1	-	0	0	
+Thread\item	stay: several sibling callers	1	-	7	0	
+Thread\item_deadline	candidate	1	Thread\item_now_deadline	1	0	lmx-dev/kernel-draft/kernel/thread.lm2
+Thread\item_entry	stay: caller outside sibling groups	1	-	5	0	
+Thread\item_entry_now	stay: caller outside sibling groups	1	-	8	0	
+Thread\item_index	stay: caller outside sibling groups	1	-	23	0	
+Thread\item_now	stay: caller outside sibling groups	1	-	13	0	
+Thread\item_now_deadline	stay: caller outside sibling groups	1	-	10	0	
+Thread\item_ticks_now	stay: caller outside sibling groups	1	-	8	0	
+Thread\item_to_int	stay: formed	1	-	49	0	
+Thread\item_to_ref_KernelArena	stay: caller outside sibling groups	1	-	38	0	
+Thread\item_to_ref_ThreadFields	stay: caller outside sibling groups	1	-	119	0	
+Thread\item_to_ref_lmx	stay: caller outside sibling groups	1	-	81	0	
+Thread\item_to_size_t	stay: caller outside sibling groups	1	-	65	0	
+Thread\parent_child	stay: caller outside sibling groups	1	-	48	0	
+Thread\ref_lmx	stay: formed	1	-	17	0	
+Thread\state	nowhere	1	-	0	0	
+Thread\status	nowhere	1	-	0	0	
+Turn	stay: several sibling callers	1	-	17	1	
+Turn\item	candidate	1	Turn\item_now_body_status	1	0	lmx-dev/kernel-draft/kernel/turn.lm2
+Turn\item_now_body_status	stay: caller outside sibling groups	1	-	17	0	
+Types	stay: several sibling callers	1	-	275	6	
+Types\arena_canonical	stay: caller outside sibling groups	1	-	5	0	
+Types\arena_element_axes	stay: caller outside sibling groups	1	-	8	0	
+Types\arena_family_bytes_alignment_target_shape_requirements	stay: several sibling callers	1	-	3	1	
+Types\arena_family_bytes_alignment_target_shape_requirements\canonical	stay: caller outside sibling groups	1	-	1	0	
+Types\arena_item	stay: caller outside sibling groups	1	-	22	0	
+Types\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type	candidate	1	Types\arena_to_int	1	0	lmx-dev/kernel-draft/kernel/types.lm2
+Types\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\item_family_bytes_alignment_target	stay: caller outside sibling groups	1	-	13	0	
+Types\arena_source_parent	candidate	1	Types\arena_family_bytes_alignment_target_shape_requirements	1	0	lmx-dev/kernel-draft/kernel/types.lm2
+Types\arena_to_int	stay: caller outside sibling groups	1	-	8	0	
+Types\arena_to_ref_KernelArena	stay: caller outside sibling groups	1	-	31	0	
+Types\arena_to_ref_lmx	stay: caller outside sibling groups	1	-	200	0	
+Types\item	stay: caller outside sibling groups	1	-	35	0	
+Types\left_right	candidate	1	Types\arena_family_bytes_alignment_target_shape_requirements	1	0	lmx-dev/kernel-draft/kernel/types.lm2
+layout	nowhere	1	-	0	0	
+layout\CallInvocation	nowhere	1	-	0	0	
+layout\CheckpointFields	nowhere	1	-	0	0	
+layout\CollectionFields	nowhere	1	-	0	0	
+layout\DeliverServiceFields	nowhere	1	-	0	0	
+layout\ExecutorEnvelopeFields	nowhere	1	-	0	0	
+layout\ExecutorEnvironmentFields	nowhere	1	-	0	0	
+layout\ExecutorExitFields	nowhere	1	-	0	0	
+layout\ExecutorFields	nowhere	1	-	0	0	
+layout\ExecutorSettingsFields	nowhere	1	-	0	0	
+layout\KernelAbsentFields	nowhere	1	-	0	0	
+layout\KernelArena	nowhere	1	-	0	0	
+layout\KernelAssociationFields	nowhere	1	-	0	0	
+layout\KernelChunk	nowhere	1	-	0	0	
+layout\KernelLinkFields	nowhere	1	-	0	0	
+layout\KernelReserveFields	nowhere	1	-	0	0	
+layout\KernelRootFields	nowhere	1	-	0	0	
+layout\KernelTypeFields	nowhere	1	-	0	0	
+layout\ManagerFields	nowhere	1	-	0	0	
+layout\MessageFields	nowhere	1	-	0	0	
+layout\NativeEntryFields	nowhere	1	-	0	0	
+layout\OrphanFields	nowhere	1	-	0	0	
+layout\PostCursorFields	nowhere	1	-	0	0	
+layout\PostFields	nowhere	1	-	0	0	
+layout\PostInboxSlotFields	nowhere	1	-	0	0	
+layout\PostLinkFields	nowhere	1	-	0	0	
+layout\ProcessDeadlineFields	nowhere	1	-	0	0	
+layout\ReparentBranchFields	nowhere	1	-	0	0	
+layout\ReparentEdgeFields	nowhere	1	-	0	0	
+layout\ReparentFields	nowhere	1	-	0	0	
+layout\ReservationFields	nowhere	1	-	0	0	
+layout\RetentionVisitFields	nowhere	1	-	0	0	
+layout\RunningWorkFields	nowhere	1	-	0	0	
+layout\ScheduleFields	nowhere	1	-	0	0	
+layout\ServiceEntryFields	nowhere	1	-	0	0	
+layout\ServiceFields	nowhere	1	-	0	0	
+layout\ThreadFields	nowhere	1	-	0	0	
+layout\TransferFields	nowhere	1	-	0	0	
+layout\TransferPairFields	nowhere	1	-	0	0	
+layout\lmx	nowhere	1	-	0	0	
+tls	nowhere	1	-	0	0	

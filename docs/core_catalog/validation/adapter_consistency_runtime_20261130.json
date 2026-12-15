@@ -1,0 +1,49 @@
+{
+  "status": "ADAPTER_CONSISTENCY_PASS",
+  "checks": {
+    "canonical_route_and_profile": 54970,
+    "identity_fields": 219880,
+    "parameter_declarations": 141770,
+    "metadata_only_without_gate": 21714,
+    "callable_gates": 33256,
+    "typed_facades": 32155,
+    "static_files": 363
+  },
+  "entries": 54970,
+  "plans": 54970,
+  "errors": [],
+  "argument_vector_fixtures": [
+    {
+      "case": "empty",
+      "arity": 0,
+      "pass": true
+    },
+    {
+      "case": "scalar_singleton",
+      "arity": 1,
+      "pass": true
+    },
+    {
+      "case": "resource_singleton",
+      "arity": 1,
+      "pass": true
+    },
+    {
+      "case": "mixed",
+      "arity": 3,
+      "pass": true
+    },
+    {
+      "case": "formal_name_collision",
+      "arity": 2,
+      "pass": true
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "C_ABI_validation": "NOT_ESTABLISHED_BY_THIS_CHECK",
+  "tools_sha256": {
+    "check_adapter_drafts.py": "64b522209ea1a435b442b47423ac759820e2d1f6bc76d253acf1ce81fdeb0c18",
+    "build_adapter_drafts.py": "212b8a9f793ace125c63180f16cc0ca10839f7ee7639212ff93225a68f90a710",
+    "c_abi_types.py": "d62ae4a94150b4d68dac9851e7e8d6190493b00b8a95ebe654145bb9ad7b55c1"
+  }
+}

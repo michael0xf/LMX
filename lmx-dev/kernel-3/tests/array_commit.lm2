@@ -1,0 +1,97 @@
+ArrayCommitCheck:
+    return: int
+    run:
+        arena :@KernelArena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        outcome :int ArrayCommitCheck\arena_to_int\check(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 2
+        return: outcome
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        check:
+            @KernelLmx:
+                parent := Graph\arena_parent_count\create(arena 0 0U)
+                first := Graph\arena_parent_count\create(arena parent 0U)
+                second := Graph\arena_parent_count\create(arena parent 0U)
+                source := RuntimeRecords\arena_parent_count\create_array(arena parent 2U)
+                destination := RuntimeRecords\arena_parent_count\create_array(arena parent 2U)
+                short := RuntimeRecords\arena_parent_count\create_array(arena parent 1U)
+            if: parent = 0 || first = 0 || second = 0 || source = 0 || destination = 0 || short = 0
+                return: 10
+            @@: original := (cast: (@@) source\storage), received := (cast: (@@) destination\storage)
+            original[0] := first,
+            original[1] := second,
+            received[0] := second,
+            received[1] := second
+            @KernelLmx: snapshot := 0, token := 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token) != 0 || snapshot = 0 || token = 0
+                return: 11
+            @KernelLmx:
+                source_root := ExecutionRoots\arena_value\retain(arena (cast: (@byte) source))
+                destination_root := ExecutionRoots\arena_value\retain(arena (cast: (@byte) destination))
+            if: source_root = 0 || destination_root = 0
+                if: source_root != 0
+                    ExecutionRoots\arena_token\release(arena source_root)
+                if: destination_root != 0
+                    ExecutionRoots\arena_token\release(arena destination_root)
+                ArraySnapshot\arena_token_to_int\release(arena token)
+                return: 13
+            int:
+                outcome := ArrayCommitCheck\arena_parent_first_second_source_destination_snapshot_short_to_int\exercise(arena parent first second source destination snapshot short)
+                cleanup := ExecutionRoots\arena_token\release(arena destination_root)
+            cleanup := cleanup + ExecutionRoots\arena_token\release(arena source_root)
+            cleanup := cleanup + ArraySnapshot\arena_token_to_int\release(arena token)
+            if: cleanup != 0
+                return: 12
+            return: outcome
+    ---
+    arena_parent_first_second_source_destination_snapshot_short_to_int:
+        arena :@KernelArena
+        @KernelLmx: parent first second source destination snapshot short
+        return: int
+        exercise:
+            # Keep these inputs in locals: subsequent calls reuse their own DATA.
+            owner :@KernelArena arena
+            @KernelLmx:
+                source_value := source
+                target := destination
+                ready := snapshot
+                other := short
+                a := first
+                b := second
+                expected_parent := parent
+            @@: original := (cast: (@@) source_value\storage), received := (cast: (@@) target\storage)
+            storage :@ target\storage
+            description :@KernelLmx Records\value\type_of((cast: (@byte) target))
+            original[0] := b
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target other) = 0 || received[0] != b || received[1] != b
+                return: 20
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target target) = 0 || received[0] != b || received[1] != b
+                return: 21
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target expected_parent) = 0 || received[0] != b || received[1] != b
+                return: 22
+            # The source and the existing destination are held independently; the snapshot is the only root retaining A.
+            if: Collection\arena_thread\collect(owner 0) != 0
+                return: 28
+            if: Arena\arena_address\held_value(owner (cast: (@byte) source_value)) = 0 || Arena\arena_address\held_value(owner (cast: (@byte) target)) = 0 || Arena\arena_address\held_value(owner (cast: (@byte) ready)) = 0
+                return: 29
+            original := (cast: (@@) source_value\storage),
+            received := (cast: (@@) target\storage)
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target ready) != 0
+                return: 23
+            if: target\parent != expected_parent || target\storage != storage || length(target) != 2U || Records\value\type_of((cast: (@byte) target)) != description
+                return: 24
+            if: received[0] != a || received[1] != b || original[0] != b || original[1] != b || a\parent != expected_parent || b\parent != expected_parent
+                return: 25
+            @KernelLmx:
+                empty_from := RuntimeRecords\arena_parent_count\create_array(owner 0 0U)
+                empty_into := RuntimeRecords\arena_parent_count\create_array(owner 0 0U)
+            if: empty_from = 0 || empty_into = 0 || ArrayCommit\arena_destination_snapshot_to_int\put(owner empty_into empty_from) != 0
+                return: 26
+            if: length(empty_into) != 0U || empty_into\storage != 0
+                return: 27
+            return: 0

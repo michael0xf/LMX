@@ -1,0 +1,11 @@
+# Boolean_write: a write into the clean graph stores a second literal (Boolean).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    Boolean: x -1
+)
+S\x := 1
+int: a 41
+if: S\x = 1
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

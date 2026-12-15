@@ -1,0 +1,4 @@
+SharedAccess:
+    return: @os\thread\sdl\SDL_Mutex
+    run:
+        return: os\thread\sdl\CreateMutex()

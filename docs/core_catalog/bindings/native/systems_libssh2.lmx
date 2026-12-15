@@ -1,0 +1,2318 @@
+C99Native_systems_libssh2:
+    component :[]char "systems:libssh2"
+    Types:
+        lmx_systems_libssh2_int_LIBSSH2_SESSION_session_LIBSSH2_SK_SIG_INFO__2b95cfb49b:
+            source :[]char "int ( * ) ( LIBSSH2_SESSION * session , LIBSSH2_SK_SIG_INFO * sig_info , const unsigned char * data , size_t data_len , int algorithm , uint8_t flags , const char * application , const unsigned char * key_handle , size_t handle_len , void * * abstract )"
+            role :[]char "parameter"
+        lmx_systems_libssh2_int_LIBSSH2_SESSION_session_unsigned_char_sig_si_1d574d29e8:
+            source :[]char "int ( * ) ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t * sig_len , const unsigned char * data , size_t data_len , void * * abstract )"
+            role :[]char "parameter"
+        lmx_systems_libssh2_readonly_char_8a51a405a6:
+            source :[]char "const char * * *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_readonly_char_af95d105db:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_systems_libssh2_readonly_char_b29abb2139:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_readonly_libssh2_publickey_attribute_5bf6e79ca9:
+            source :[]char "const libssh2_publickey_attribute [ ]"
+            role :[]char "parameter"
+        lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b:
+            source :[]char "const unsigned char *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff:
+            source :[]char "struct libssh2_agent_publickey *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_struct_libssh2_agent_publickey_d28531ad79:
+            source :[]char "struct libssh2_agent_publickey * *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2:
+            source :[]char "struct libssh2_knownhost *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e:
+            source :[]char "struct libssh2_knownhost * *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_struct_stat_60d4daa683:
+            source :[]char "struct stat *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_unsigned_char_a073358b9a:
+            source :[]char "unsigned char * *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_unsigned_char_d07f20ab3c:
+            source :[]char "unsigned char"
+            role :[]char "parameter"
+        lmx_systems_libssh2_unsigned_int_ee11c4c3a8:
+            source :[]char "unsigned int *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_unsigned_long_287e39e7eb:
+            source :[]char "unsigned long"
+            role :[]char "result"
+        lmx_systems_libssh2_unsigned_long_c33dccb51c:
+            source :[]char "unsigned long *"
+            role :[]char "parameter"
+        lmx_systems_libssh2_unsigned_long_c80b636ed2:
+            source :[]char "unsigned long"
+            role :[]char "parameter"
+        lmx_systems_libssh2_void_LIBSSH2_SESSION_session_char_newpw_int_newp_ea959c18c1:
+            source :[]char "void ( * ) ( LIBSSH2_SESSION * session , char * * newpw , int * newpw_len , void * * abstract )"
+            role :[]char "parameter"
+        lmx_systems_libssh2_void_readonly_char_name_int_name_len_readonly_ch_1c41b396ba:
+            source :[]char "void ( * ) ( const char * name , int name_len , const char * instruction , int instruction_len , int num_prompts , const LIBSSH2_USERAUTH_KBDINT_PROMPT * prompts , LIBSSH2_USERAUTH_KBDINT_RESPONSE * responses , void * * abstract )"
+            role :[]char "parameter"
+        lmx_systems_libssh2_void_size_t_count_void_abstract_e6592d1d3a:
+            source :[]char "void * ( * ) ( size_t count , void * * abstract )"
+            role :[]char "parameter"
+        lmx_systems_libssh2_void_void_ptr_size_t_count_void_abstract_05f0dbf36c:
+            source :[]char "void * ( * ) ( void * ptr , size_t count , void * * abstract )"
+            role :[]char "parameter"
+        lmx_systems_libssh2_void_void_ptr_void_abstract_e41d46a665:
+            source :[]char "void ( * ) ( void * ptr , void * * abstract )"
+            role :[]char "parameter"
+    Entries:
+        capi_f4a34fad7704030c:
+            symbol :[]char "libssh2_agent_connect"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_agent_connect ( LIBSSH2_AGENT * agent )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1363
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_1ecb223bb7401e6e:
+            symbol :[]char "libssh2_agent_disconnect"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_agent_disconnect ( LIBSSH2_AGENT * agent )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1429
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_a612651f2d8bd1a7:
+            symbol :[]char "libssh2_agent_free"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_agent_free ( LIBSSH2_AGENT * agent )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1438
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_c8fb2fa8cd8e04e5:
+            symbol :[]char "libssh2_agent_get_identity"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_agent_get_identity ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * * store , struct libssh2_agent_publickey * prev )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1388
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_struct_libssh2_agent_publickey_d28531ad79"
+                item1 :[]char "lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_6278d81e00628fa5:
+            symbol :[]char "libssh2_agent_get_identity_path"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API const char * libssh2_agent_get_identity_path ( LIBSSH2_AGENT * agent )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 1457
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_af95d105db"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_227f387c01fc0796:
+            symbol :[]char "libssh2_agent_init"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_AGENT * libssh2_agent_init ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_AGENT *"
+            line :size_t 1353
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_3b175b5881bd333f:
+            symbol :[]char "libssh2_agent_list_identities"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_agent_list_identities ( LIBSSH2_AGENT * agent )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1373
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_ac1ee00684dbfb77:
+            symbol :[]char "libssh2_agent_set_identity_path"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_agent_set_identity_path ( LIBSSH2_AGENT * agent , const char * path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1447
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_c14b67e02db40f2d:
+            symbol :[]char "libssh2_agent_sign"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_agent_sign ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * identity , unsigned char * * sig , size_t * s_len , const unsigned char * data , size_t d_len , const char * method , unsigned int method_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1412
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff"
+                item1 :[]char "lmx_systems_libssh2_unsigned_char_a073358b9a"
+                item2 :[]char "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+                item3 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_cef5e4bd797a009c:
+            symbol :[]char "libssh2_agent_userauth"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_agent_userauth ( LIBSSH2_AGENT * agent , const char * username , struct libssh2_agent_publickey * identity )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1400
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_cdf0133956abeb3e:
+            symbol :[]char "libssh2_banner_set"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_DEPRECATED ( 1.4 . 0 , \"Use libssh2_session_banner_set()\" ) LIBSSH2_API int libssh2_banner_set ( LIBSSH2_SESSION * session , const char * banner )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "( 1.4 . 0 , \"Use libssh2_session_banner_set()\" ) int"
+            line :size_t 666
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+                item2 :[]char "ifndef LIBSSH2_NO_DEPRECATED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_cf3ddf31bace3461:
+            symbol :[]char "libssh2_base64_decode"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_base64_decode ( LIBSSH2_SESSION * session , char * * dest , unsigned int * dest_len , const char * src , unsigned int src_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1071
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_int_ee11c4c3a8"
+                item1 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_29cb60341dd84180:
+            symbol :[]char "libssh2_channel_close"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_close ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1045
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_5b4de338abe80f04:
+            symbol :[]char "libssh2_channel_direct_streamlocal_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_streamlocal_ex ( LIBSSH2_SESSION * session , const char * socket_path , const char * shost , int sport )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 856
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_0d07ae9c9df07499:
+            symbol :[]char "libssh2_channel_direct_tcpip_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_tcpip_ex ( LIBSSH2_SESSION * session , const char * host , int port , const char * shost , int sport )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 850
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_4bbed693c5d12453:
+            symbol :[]char "libssh2_channel_eof"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_eof ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1043
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_c7a3771913413b26:
+            symbol :[]char "libssh2_channel_flush_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_flush_ex ( LIBSSH2_CHANNEL * channel , int streamid )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1028
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_a7569e0363015ed4:
+            symbol :[]char "libssh2_channel_forward_accept"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_forward_accept ( LIBSSH2_LISTENER * listener )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 870
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_84ab3728bf1adf4e:
+            symbol :[]char "libssh2_channel_forward_cancel"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_forward_cancel ( LIBSSH2_LISTENER * listener )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 867
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_646dc8de5f49b8cb:
+            symbol :[]char "libssh2_channel_forward_listen_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_LISTENER * libssh2_channel_forward_listen_ex ( LIBSSH2_SESSION * session , const char * host , int port , int * bound_port , int queue_maxsize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_LISTENER *"
+            line :size_t 861
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_f1699f30b1988a24:
+            symbol :[]char "libssh2_channel_free"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_free ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1047
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_c869d83719fe01ea:
+            symbol :[]char "libssh2_channel_get_exit_signal"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_get_exit_signal ( LIBSSH2_CHANNEL * channel , char * * exitsignal , size_t * exitsignal_len , char * * errmsg , size_t * errmsg_len , char * * langtag , size_t * langtag_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1035
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_8c6a767239004f0c:
+            symbol :[]char "libssh2_channel_get_exit_status"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_get_exit_status ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1034
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_a327227147429239:
+            symbol :[]char "libssh2_channel_handle_extended_data"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_DEPRECATED ( 1.1 . 0 , \"libssh2_channel_handle_extended_data2()\" ) LIBSSH2_API void libssh2_channel_handle_extended_data ( LIBSSH2_CHANNEL * channel , int ignore_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "( 1.1 . 0 , \"libssh2_channel_handle_extended_data2()\" ) void"
+            line :size_t 1005
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+                item2 :[]char "ifndef LIBSSH2_NO_DEPRECATED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_efdfa59577d4b8a1:
+            symbol :[]char "libssh2_channel_handle_extended_data2"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_handle_extended_data2 ( LIBSSH2_CHANNEL * channel , int ignore_mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1008
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_8795cf0e3701a886:
+            symbol :[]char "libssh2_channel_open_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_open_ex ( LIBSSH2_SESSION * session , const char * channel_type , unsigned int channel_type_len , unsigned int window_size , unsigned int packet_size , const char * message , unsigned int message_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 839
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_ae41489e08b6da18:
+            symbol :[]char "libssh2_channel_process_startup"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_process_startup ( LIBSSH2_CHANNEL * channel , const char * request , unsigned int request_len , const char * message , unsigned int message_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 922
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_201906a64d697ce9:
+            symbol :[]char "libssh2_channel_read_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API ssize_t libssh2_channel_read_ex ( LIBSSH2_CHANNEL * channel , int stream_id , char * buf , size_t buflen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 938
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_6aca0076577e2710:
+            symbol :[]char "libssh2_channel_receive_window_adjust"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_DEPRECATED ( 1.1 . 0 , \"Use libssh2_channel_receive_window_adjust2()\" ) LIBSSH2_API unsigned long libssh2_channel_receive_window_adjust ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "( 1.1 . 0 , \"Use libssh2_channel_receive_window_adjust2()\" ) unsigned long"
+            line :size_t 961
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_long_c80b636ed2"
+                item1 :[]char "lmx_systems_libssh2_unsigned_char_d07f20ab3c"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+                item2 :[]char "ifndef LIBSSH2_NO_DEPRECATED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_557b5bc57d5cd720:
+            symbol :[]char "libssh2_channel_receive_window_adjust2"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_receive_window_adjust2 ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force , unsigned int * storewindow )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 966
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_long_c80b636ed2"
+                item1 :[]char "lmx_systems_libssh2_unsigned_char_d07f20ab3c"
+                item2 :[]char "lmx_systems_libssh2_unsigned_int_ee11c4c3a8"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_1a92a97867dee381:
+            symbol :[]char "libssh2_channel_request_auth_agent"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_request_auth_agent ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 883
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_d46838c0bd6285d1:
+            symbol :[]char "libssh2_channel_request_pty_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_request_pty_ex ( LIBSSH2_CHANNEL * channel , const char * term , unsigned int term_len , const char * modes , unsigned int modes_len , int width , int height , int width_px , int height_px )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 885
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b28aafd557264b20:
+            symbol :[]char "libssh2_channel_request_pty_size_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel , int width , int height , int width_px , int height_px )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 901
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_c7dea1e9c895aacf:
+            symbol :[]char "libssh2_channel_send_eof"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_send_eof ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1042
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_076f159eff9774af:
+            symbol :[]char "libssh2_channel_set_blocking"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_channel_set_blocking ( LIBSSH2_CHANNEL * channel , int blocking )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 992
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_a893b43d8abf410e:
+            symbol :[]char "libssh2_channel_setenv_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_setenv_ex ( LIBSSH2_CHANNEL * channel , const char * varname , unsigned int varname_len , const char * value , unsigned int value_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 872
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_617e229cdc8a9574:
+            symbol :[]char "libssh2_channel_signal_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const char * signame , size_t signame_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 916
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_bc98da778b57d7d3:
+            symbol :[]char "libssh2_channel_wait_closed"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_wait_closed ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1046
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_f4f7fb14a0a26456:
+            symbol :[]char "libssh2_channel_wait_eof"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_wait_eof ( LIBSSH2_CHANNEL * channel )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1044
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_00a091b3db677d48:
+            symbol :[]char "libssh2_channel_window_read_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * channel , unsigned long * read_avail , unsigned long * window_size_initial )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long"
+            line :size_t 952
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_long_c33dccb51c"
+                item1 :[]char "lmx_systems_libssh2_unsigned_long_287e39e7eb"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_98c75183f8d2440e:
+            symbol :[]char "libssh2_channel_window_write_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API unsigned long libssh2_channel_window_write_ex ( LIBSSH2_CHANNEL * channel , unsigned long * window_size_initial )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long"
+            line :size_t 983
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_long_c33dccb51c"
+                item1 :[]char "lmx_systems_libssh2_unsigned_long_287e39e7eb"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_33ed26c8697e55d6:
+            symbol :[]char "libssh2_channel_write_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API ssize_t libssh2_channel_write_ex ( LIBSSH2_CHANNEL * channel , int stream_id , const char * buf , size_t buflen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 971
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_313bc317232d20b7:
+            symbol :[]char "libssh2_channel_x11_req_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_channel_x11_req_ex ( LIBSSH2_CHANNEL * channel , int single_connection , const char * auth_proto , const char * auth_cookie , int screen_number )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 908
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_d2ae6c00b02086bd:
+            symbol :[]char "libssh2_crypto_engine"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API libssh2_crypto_engine_t libssh2_crypto_engine ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "libssh2_crypto_engine_t"
+            line :size_t 1088
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_1b35217636878d6a:
+            symbol :[]char "libssh2_exit"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_exit ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 621
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_09cc2e799c91c792:
+            symbol :[]char "libssh2_free"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_free ( LIBSSH2_SESSION * session , void * ptr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 628
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b29d195275c1b6a0:
+            symbol :[]char "libssh2_hostkey_hash"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API const char * libssh2_hostkey_hash ( LIBSSH2_SESSION * session , int hash_type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 684
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_af95d105db"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_d2e2a72555aba9ee:
+            symbol :[]char "libssh2_init"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_init ( int flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 614
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_922b44198dec93cf:
+            symbol :[]char "libssh2_keepalive_config"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_keepalive_config ( LIBSSH2_SESSION * session , int want_reply , unsigned int interval )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1472
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b3e06160e6e38e7b:
+            symbol :[]char "libssh2_keepalive_send"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_keepalive_send ( LIBSSH2_SESSION * session , int * seconds_to_next )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1484
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_25c6910a61a3edcb:
+            symbol :[]char "libssh2_knownhost_add"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_add ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * store )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1158
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b36be01363a6c0ad:
+            symbol :[]char "libssh2_knownhost_addc"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_addc ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , const char * comment , size_t commentlen , int typemask , struct libssh2_knownhost * * store )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1192
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_7dabfdfc1ca7606c:
+            symbol :[]char "libssh2_knownhost_check"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_check ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1224
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_4bf9e2b984771692:
+            symbol :[]char "libssh2_knownhost_checkp"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_checkp ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , int port , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1232
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_2bfbf83ba1fdf475:
+            symbol :[]char "libssh2_knownhost_del"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_del ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * entry )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1246
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_16a9392296e547b5:
+            symbol :[]char "libssh2_knownhost_free"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_knownhost_free ( LIBSSH2_KNOWNHOSTS * hosts )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 1256
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_df235e6d19d02f1c:
+            symbol :[]char "libssh2_knownhost_get"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_get ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * * store , struct libssh2_knownhost * prev )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1332
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e"
+                item1 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_6c838e22d303555a:
+            symbol :[]char "libssh2_knownhost_init"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_KNOWNHOSTS * libssh2_knownhost_init ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_KNOWNHOSTS *"
+            line :size_t 1110
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_fb03d0be8dc139a2:
+            symbol :[]char "libssh2_knownhost_readfile"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_readfile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1284
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_3d2af56b34609659:
+            symbol :[]char "libssh2_knownhost_readline"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_readline ( LIBSSH2_KNOWNHOSTS * hosts , const char * line , size_t len , int type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1267
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_2c138bfd0cd9a675:
+            symbol :[]char "libssh2_knownhost_writefile"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_writefile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1316
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_959f615e4685c70b:
+            symbol :[]char "libssh2_knownhost_writeline"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_knownhost_writeline ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * known , char * buffer , size_t buflen , size_t * outlen , int type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1300
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_11a50de4e7a9fece:
+            symbol :[]char "libssh2_poll"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_poll ( LIBSSH2_POLLFD * fds , unsigned int nfds , long timeout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 820
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_ced40319b1b973c0:
+            symbol :[]char "libssh2_poll_channel_read"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_poll_channel_read ( LIBSSH2_CHANNEL * channel , int extended )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 948
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_c8fc0a4d736106dd:
+            symbol :[]char "libssh2_publickey_add_ex"
+            header :[]char "libssh2_publickey.h"
+            signature :[]char "LIBSSH2_API int libssh2_publickey_add_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len , char overwrite , unsigned long num_attrs , const libssh2_publickey_attribute attrs [ ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_publickey.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 90
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+                item1 :[]char "lmx_systems_libssh2_unsigned_long_c80b636ed2"
+                item2 :[]char "lmx_systems_libssh2_readonly_libssh2_publickey_attribute_5bf6e79ca9"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_PUBLICKEY_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_46bcbc15085bfab4:
+            symbol :[]char "libssh2_publickey_init"
+            header :[]char "libssh2_publickey.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_PUBLICKEY * libssh2_publickey_init ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_publickey.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_PUBLICKEY *"
+            line :size_t 87
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_PUBLICKEY_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b5dba35622047202:
+            symbol :[]char "libssh2_publickey_list_fetch"
+            header :[]char "libssh2_publickey.h"
+            signature :[]char "LIBSSH2_API int libssh2_publickey_list_fetch ( LIBSSH2_PUBLICKEY * pkey , unsigned long * num_keys , libssh2_publickey_list * * pkey_list )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_publickey.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_long_c33dccb51c"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_PUBLICKEY_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_12c83ff6bd789d63:
+            symbol :[]char "libssh2_publickey_list_free"
+            header :[]char "libssh2_publickey.h"
+            signature :[]char "LIBSSH2_API void libssh2_publickey_list_free ( LIBSSH2_PUBLICKEY * pkey , libssh2_publickey_list * pkey_list )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_publickey.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 119
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_PUBLICKEY_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_787cf16e0a8d3973:
+            symbol :[]char "libssh2_publickey_remove_ex"
+            header :[]char "libssh2_publickey.h"
+            signature :[]char "LIBSSH2_API int libssh2_publickey_remove_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_publickey.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 104
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+                item1 :[]char "lmx_systems_libssh2_unsigned_long_c80b636ed2"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_PUBLICKEY_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_4a312f4dbe0b3300:
+            symbol :[]char "libssh2_publickey_shutdown"
+            header :[]char "libssh2_publickey.h"
+            signature :[]char "LIBSSH2_API int libssh2_publickey_shutdown ( LIBSSH2_PUBLICKEY * pkey )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_publickey.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 122
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_PUBLICKEY_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_f28f18025ebd8d5b:
+            symbol :[]char "libssh2_scp_recv"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_DEPRECATED ( 1.7 . 0 , \"Use libssh2_scp_recv2()\" ) LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv ( LIBSSH2_SESSION * session , const char * path , struct stat * sb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "( 1.7 . 0 , \"Use libssh2_scp_recv2()\" ) LIBSSH2_CHANNEL *"
+            line :size_t 1051
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_struct_stat_60d4daa683"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+                item2 :[]char "ifndef LIBSSH2_NO_DEPRECATED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_10b582d6f0c5d488:
+            symbol :[]char "libssh2_scp_recv2"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv2 ( LIBSSH2_SESSION * session , const char * path , libssh2_struct_stat * sb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 1056
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_f7c5ff43bfaa6a6e:
+            symbol :[]char "libssh2_scp_send64"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send64 ( LIBSSH2_SESSION * session , const char * path , int mode , libssh2_int64_t size , time_t mtime , time_t atime )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 1064
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_bdd56adb547cf008:
+            symbol :[]char "libssh2_scp_send_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send_ex ( LIBSSH2_SESSION * session , const char * path , int mode , size_t size , long mtime , long atime )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 1059
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_47aa38ff0fa10c0f:
+            symbol :[]char "libssh2_session_abstract"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void * * libssh2_session_abstract ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void * *"
+            line :size_t 651
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_6e6338cbe1ee54d4:
+            symbol :[]char "libssh2_session_banner_get"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API const char * libssh2_session_banner_get ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 706
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_af95d105db"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_d49326b6895bfa61:
+            symbol :[]char "libssh2_session_banner_set"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_banner_set ( LIBSSH2_SESSION * session , const char * banner )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 662
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_155648a6f97585a5:
+            symbol :[]char "libssh2_session_block_directions"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_block_directions ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 702
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_d434939f4decbffd:
+            symbol :[]char "libssh2_session_callback_set"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_DEPRECATED ( 1.11 . 1 , \"Use libssh2_session_callback_set2()\" ) LIBSSH2_API void * libssh2_session_callback_set ( LIBSSH2_SESSION * session , int cbtype , void * callback )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "( 1.11 . 1 , \"Use libssh2_session_callback_set2()\" ) void *"
+            line :size_t 660
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_41d2708655d39350:
+            symbol :[]char "libssh2_session_callback_set2"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API libssh2_cb_generic * libssh2_session_callback_set2 ( LIBSSH2_SESSION * session , int cbtype , libssh2_cb_generic * callback )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "libssh2_cb_generic *"
+            line :size_t 656
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b2a6c5a7294a0702:
+            symbol :[]char "libssh2_session_disconnect_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_disconnect_ex ( LIBSSH2_SESSION * session , int reason , const char * description , const char * lang )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 674
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b1ea56fab3b87cda:
+            symbol :[]char "libssh2_session_flag"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_flag ( LIBSSH2_SESSION * session , int flag , int value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 704
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b648ae195fcbd073:
+            symbol :[]char "libssh2_session_free"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_free ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 682
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_a6a231b558cfc21e:
+            symbol :[]char "libssh2_session_get_blocking"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 990
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_4b844768fb82112d:
+            symbol :[]char "libssh2_session_get_read_timeout"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API long libssh2_session_get_read_timeout ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "long"
+            line :size_t 1001
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_9804452fd85ac2ba:
+            symbol :[]char "libssh2_session_get_timeout"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API long libssh2_session_get_timeout ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "long"
+            line :size_t 997
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_0f77e79cdd32c328:
+            symbol :[]char "libssh2_session_handshake"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_handshake ( LIBSSH2_SESSION * session , libssh2_socket_t sock )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 672
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_1ca62bf4663872fe:
+            symbol :[]char "libssh2_session_hostkey"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API const char * libssh2_session_hostkey ( LIBSSH2_SESSION * session , size_t * len , int * type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 687
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_af95d105db"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_1db83bfcf9a7d16e:
+            symbol :[]char "libssh2_session_init_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_SESSION * libssh2_session_init_ex ( LIBSSH2_ALLOC_FUNC ( ( * my_alloc ) ) , LIBSSH2_FREE_FUNC ( ( * my_free ) ) , LIBSSH2_REALLOC_FUNC ( ( * my_realloc ) ) , void * abstract )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_SESSION *"
+            line :size_t 646
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_void_size_t_count_void_abstract_e6592d1d3a"
+                item1 :[]char "lmx_systems_libssh2_void_void_ptr_void_abstract_e41d46a665"
+                item2 :[]char "lmx_systems_libssh2_void_void_ptr_size_t_count_void_abstract_05f0dbf36c"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
+        capi_3ec512da8f82916d:
+            symbol :[]char "libssh2_session_last_errno"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_last_errno ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 698
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_0ce0e800cd9a0091:
+            symbol :[]char "libssh2_session_last_error"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_last_error ( LIBSSH2_SESSION * session , char * * errmsg , int * errmsg_len , int want_buf )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 695
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_719b0229e833d928:
+            symbol :[]char "libssh2_session_method_pref"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_method_pref ( LIBSSH2_SESSION * session , int method_type , const char * prefs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 690
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_acda8a99e838a70d:
+            symbol :[]char "libssh2_session_methods"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API const char * libssh2_session_methods ( LIBSSH2_SESSION * session , int method_type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 693
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_af95d105db"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_dec40dc1cf20fe86:
+            symbol :[]char "libssh2_session_set_blocking"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_session_set_blocking ( LIBSSH2_SESSION * session , int blocking )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 988
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_08db38349e9ff476:
+            symbol :[]char "libssh2_session_set_last_error"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_set_last_error ( LIBSSH2_SESSION * session , int errcode , const char * errmsg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 699
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_206ddc39c1b4d003:
+            symbol :[]char "libssh2_session_set_read_timeout"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_session_set_read_timeout ( LIBSSH2_SESSION * session , long timeout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 999
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_3c73ef10426fa31a:
+            symbol :[]char "libssh2_session_set_timeout"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API void libssh2_session_set_timeout ( LIBSSH2_SESSION * session , long timeout )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 995
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_2e7e2cc2bee2615a:
+            symbol :[]char "libssh2_session_startup"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_DEPRECATED ( 1.2 . 8 , \"Use libssh2_session_handshake()\" ) LIBSSH2_API int libssh2_session_startup ( LIBSSH2_SESSION * session , int sock )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "( 1.2 . 8 , \"Use libssh2_session_handshake()\" ) int"
+            line :size_t 670
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+                item2 :[]char "ifndef LIBSSH2_NO_DEPRECATED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "the extracted source declaration is unresolved"
+                item1 :[]char "result: C type needs a resolved declaration"
+        capi_cfa87105ea531c6e:
+            symbol :[]char "libssh2_session_supported_algs"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_session_supported_algs ( LIBSSH2_SESSION * session , int method_type , const char * * * algs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 640
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_8a51a405a6"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_e16496f5ee64722b:
+            symbol :[]char "libssh2_sftp_close_handle"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_close_handle ( LIBSSH2_SFTP_HANDLE * handle )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 271
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_bcd4fd3e5b3d0d83:
+            symbol :[]char "libssh2_sftp_fstat_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_fstat_ex ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_ATTRIBUTES * attrs , int setstat )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 283
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_4271df1d8bf7937a:
+            symbol :[]char "libssh2_sftp_fstatvfs"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_fstatvfs ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_STATVFS * st )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 321
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_e5b955b2b6204c5a:
+            symbol :[]char "libssh2_sftp_fsync"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_fsync ( LIBSSH2_SFTP_HANDLE * handle )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 269
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_1f9eb3e647267e4f:
+            symbol :[]char "libssh2_sftp_get_channel"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_CHANNEL * libssh2_sftp_get_channel ( LIBSSH2_SFTP * sftp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_CHANNEL *"
+            line :size_t 226
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_dcb0478dd26d6763:
+            symbol :[]char "libssh2_sftp_init"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_SFTP * libssh2_sftp_init ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_SFTP *"
+            line :size_t 223
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_2179e8f3ca5e952b:
+            symbol :[]char "libssh2_sftp_last_error"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API unsigned long libssh2_sftp_last_error ( LIBSSH2_SFTP * sftp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned long"
+            line :size_t 225
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_long_287e39e7eb"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_4b193c5b48d3f857:
+            symbol :[]char "libssh2_sftp_mkdir_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_mkdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , long mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 329
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_447cc4fe1e29752f:
+            symbol :[]char "libssh2_sftp_open_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len , unsigned long flags , long mode , int open_type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_SFTP_HANDLE *"
+            line :size_t 230
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_unsigned_long_c80b636ed2"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_85130bc48d4a9b2e:
+            symbol :[]char "libssh2_sftp_open_ex_r"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex_r ( LIBSSH2_SFTP * sftp , const char * filename , size_t filename_len , unsigned long flags , long mode , int open_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "LIBSSH2_SFTP_HANDLE *"
+            line :size_t 244
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_unsigned_long_c80b636ed2"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_825dc0350b0b3808:
+            symbol :[]char "libssh2_sftp_posix_rename_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_posix_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , size_t srouce_filename_len , const char * dest_filename , size_t dest_filename_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 306
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_93a9ba4deae5aca9:
+            symbol :[]char "libssh2_sftp_read"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API ssize_t libssh2_sftp_read ( LIBSSH2_SFTP_HANDLE * handle , char * buffer , size_t buffer_maxlen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 255
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_57278a8942ada1d9:
+            symbol :[]char "libssh2_sftp_readdir_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \\ char * buffer , size_t buffer_maxlen , char * longentry , size_t longentry_maxlen , LIBSSH2_SFTP_ATTRIBUTES * attrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 258
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
+        capi_0a968e5e684d38e2:
+            symbol :[]char "libssh2_sftp_rename_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , unsigned int srouce_filename_len , const char * dest_filename , unsigned int dest_filename_len , long flags )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 292
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_4ad12504d74337fe:
+            symbol :[]char "libssh2_sftp_rmdir_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_rmdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 335
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b6a32bd3b0c4746a:
+            symbol :[]char "libssh2_sftp_seek"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API void libssh2_sftp_seek ( LIBSSH2_SFTP_HANDLE * handle , size_t offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 275
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_5d90aa1cc207e87c:
+            symbol :[]char "libssh2_sftp_seek64"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API void libssh2_sftp_seek64 ( LIBSSH2_SFTP_HANDLE * handle , libssh2_uint64_t offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 276
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_366f8f706ec4ad61:
+            symbol :[]char "libssh2_sftp_shutdown"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_shutdown ( LIBSSH2_SFTP * sftp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 224
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_5ba3b6e6b339c446:
+            symbol :[]char "libssh2_sftp_stat_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_stat_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , int stat_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 341
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_84afa6da9808c7ce:
+            symbol :[]char "libssh2_sftp_statvfs"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_statvfs ( LIBSSH2_SFTP * sftp , const char * path , size_t path_len , LIBSSH2_SFTP_STATVFS * st )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 324
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_a3007cba8463940d:
+            symbol :[]char "libssh2_sftp_symlink_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_symlink_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , char * target , unsigned int target_len , int link_type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 356
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_94d3e65703ee3026:
+            symbol :[]char "libssh2_sftp_tell"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API size_t libssh2_sftp_tell ( LIBSSH2_SFTP_HANDLE * handle )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 280
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b507f35658462b24:
+            symbol :[]char "libssh2_sftp_tell64"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API libssh2_uint64_t libssh2_sftp_tell64 ( LIBSSH2_SFTP_HANDLE * handle )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "libssh2_uint64_t"
+            line :size_t 281
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_c5b364146b72541b:
+            symbol :[]char "libssh2_sftp_unlink_ex"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API int libssh2_sftp_unlink_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 315
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_f73e2d46aa018fb8:
+            symbol :[]char "libssh2_sftp_write"
+            header :[]char "libssh2_sftp.h"
+            signature :[]char "LIBSSH2_API ssize_t libssh2_sftp_write ( LIBSSH2_SFTP_HANDLE * handle , const char * buffer , size_t count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ssize_t"
+            line :size_t 267
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_SFTP_H"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_bab9f4e3f5f3c953:
+            symbol :[]char "libssh2_sign_sk"
+            header :[]char "libssh2.h"
+            signature :[]char "int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t * sig_len , const unsigned char * data , size_t data_len , void * * abstract )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 442
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_unsigned_char_a073358b9a"
+                item1 :[]char "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_b2920da4f2ecf27d:
+            symbol :[]char "libssh2_trace"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1491
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_d3d7d932e64b5a15:
+            symbol :[]char "libssh2_trace_sethandler"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * context , libssh2_trace_handler_func callback )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 1506
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_dcbe8b7dab6343f5:
+            symbol :[]char "libssh2_userauth_authenticated"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_authenticated ( LIBSSH2_SESSION * session )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 714
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_2f63f6fe3c1e96a0:
+            symbol :[]char "libssh2_userauth_banner"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_banner ( LIBSSH2_SESSION * session , char * * banner )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 712
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_7f2103dcb411aac4:
+            symbol :[]char "libssh2_userauth_hostbased_fromfile_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_hostbased_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase , const char * hostname , unsigned int hostname_len , const char * local_username , unsigned int local_username_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 756
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_5c25bd71c5fa0b69:
+            symbol :[]char "libssh2_userauth_keyboard_interactive_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_keyboard_interactive_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC ( ( * response_callback ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 795
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_void_readonly_char_name_int_name_len_readonly_ch_1c41b396ba"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
+        capi_39c7acb5656ff490:
+            symbol :[]char "libssh2_userauth_list"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API char * libssh2_userauth_list ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 709
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_6d47999b1b28d253:
+            symbol :[]char "libssh2_userauth_password_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_password_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * password , unsigned int password_len , LIBSSH2_PASSWD_CHANGEREQ_FUNC ( ( * passwd_change_cb ) ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 717
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_void_LIBSSH2_SESSION_session_char_newpw_int_newp_ea959c18c1"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
+        capi_80c74a563918c3b1:
+            symbol :[]char "libssh2_userauth_publickey"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_publickey ( LIBSSH2_SESSION * session , const char * username , const unsigned char * pubkeydata , size_t pubkeydata_len , LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 747
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+                item2 :[]char "lmx_systems_libssh2_int_LIBSSH2_SESSION_session_unsigned_char_sig_si_1d574d29e8"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
+        capi_4c6e8a25c016e258:
+            symbol :[]char "libssh2_userauth_publickey_fromfile_ex"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_publickey_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 732
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_53d7382f4479ca49:
+            symbol :[]char "libssh2_userauth_publickey_frommemory"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_publickey_frommemory ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const char * publickeyfiledata , size_t publickeyfiledata_len , const char * privatekeyfiledata , size_t privatekeyfiledata_len , const char * passphrase )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 779
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+        capi_440751f915e4f005:
+            symbol :[]char "libssh2_userauth_publickey_sk"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API int libssh2_userauth_publickey_sk ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const unsigned char * pubkeydata , size_t pubkeydata_len , const char * privatekeydata , size_t privatekeydata_len , const char * passphrase , LIBSSH2_USERAUTH_SK_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 808
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_b29abb2139"
+                item1 :[]char "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+                item2 :[]char "lmx_systems_libssh2_int_LIBSSH2_SESSION_session_LIBSSH2_SK_SIG_INFO__2b95cfb49b"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"
+            Requirements:
+                item0 :[]char "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
+        capi_9de08b4af9d25c94:
+            symbol :[]char "libssh2_version"
+            header :[]char "libssh2.h"
+            signature :[]char "LIBSSH2_API const char * libssh2_version ( int req_version_num )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 1076
+            Aliases:
+                item0 :[]char "lmx_systems_libssh2_readonly_char_af95d105db"
+            Conditions:
+                item0 :[]char "ifndef LIBSSH2_H"
+                item1 :[]char "ifndef RC_INVOKED"
+            Targets:
+                item0 :[]char "LMX::libssh2"

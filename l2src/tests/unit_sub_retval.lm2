@@ -1,0 +1,4 @@
+sub: bad ()
+    return: 1
+end: bad
+return: 0

@@ -1,0 +1,28 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d55/phys_struct.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: before 1
+    int: after 0
+    int: touches 1
+    int: p_checked 1
+end: Observed
+touch_case:
+    return: int
+    touch:
+        :=: (Observed \ touches) ((Observed \ touches) + 1)
+        return: 0
+    end: touch
+end: touch_case
+A:
+    int: v 7
+end: A
+Bad:
+    @int: p touch_case\touch()
+    int: s 99
+    Types: (@int: p) (:= (Observed \ p_checked) 1) (@A s)
+end: Bad
+main_case:
+    main: (int control touch_case\touch()) (:= (Observed \ before) 1) Bad\Types() (:= (Observed \ after) 1)
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2016

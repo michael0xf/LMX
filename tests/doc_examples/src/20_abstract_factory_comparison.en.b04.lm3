@@ -1,0 +1,31 @@
+Button:
+    value :int
+    return: int
+    render:
+        return: value
+
+Frame:
+    value :int
+    button :@
+    return: int
+    render:
+        return: value + button\render()
+
+Light:
+    theme :int 1
+    return: @
+    button:
+        return: derive(@Button, (value :int theme))
+    frame:
+        return: derive(@Frame, (value :int (theme * 10)))
+
+Dark: merge(@Light, (theme :int 2))
+
+Client:
+    factory :@
+    return: int
+    render:
+        @: button := factory\button(), frame := factory\frame()
+        return: frame\render(button := button)
+    demo:
+        return: render(factory := @Light) + render(factory := @Dark)

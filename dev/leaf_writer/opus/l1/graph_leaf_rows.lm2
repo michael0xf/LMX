@@ -1,0 +1,126 @@
+# The row operations of the general leaf writer, step L1.1 (dev/leaf_writer/opus/DESIGN-LEAF-WRITER.md 4.2; Fable's
+# review 7.4, 7.5, 9): the generated receive and text of the shared physical access of a C spelling, and the generated
+# admission of a row from its range column. Each case names a row of the profile, a literal and the answers expected:
+# admission (0, or 1 outside the row's range), receive (0, 1 outside the C type, 2 a floating literal into an integer
+# row) and, when both admit, the canonical text. Values just outside each bound are included (Fable 9).
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_primitive_profile.h.lm1"
+predef: "l2src/lmx_primitive_profile.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+# The row of the profile named name, or the row count.
+fn: glr_row (@: name char) size_t
+    const: (char@: names c.lmx_primitive_profile_names)
+    size_t: at 0U
+    size_t: i 0U
+    while: i < c.lmx_primitive_profile_count
+        if: c.strcmp(names + at, name) = 0
+            return: i
+        at := at + c.strlen(names + at) + 1U
+        i := i + 1U
+    return: c.lmx_primitive_profile_count
+
+# One case: kind 1 integral (magnitude, negative), 2 floating (text), 3 character (magnitude is the byte). 0 when the
+# answers are the expected ones; the case number otherwise.
+fn: glr_case (int: number; @: name char; int: kind; ullong: magnitude; int: negative; @: text char; int: admit_expected; int: receive_expected; @: printed char) int
+    size_t: row glr_row(name)
+    const: (@: abi c.LmxScalarABI 0)
+    c.LmxScalarLiteral: literal
+    flong: cell_storage (cast: (flong) 0)
+    @: cell void (cast: (@: void) (@ cell_storage))
+    @: out char (cast: (@: char) c.calloc(128U, 1U))
+    int: answer 0
+    if: out = 0 || row >= c.lmx_primitive_profile_count
+        return: number
+    abi := c.lmx_primitive_profile_scalar(row)
+    if: abi = 0 || c.lmx_primitive_profile_admit(row) = 0 || abi\receive = 0 || abi\text = 0 || abi\align = 0U || abi\align > 16U
+        return: number
+    literal\kind := kind
+    literal\magnitude := (cast: (c.LmxScalarMagnitude) magnitude)
+    literal\negative := negative
+    literal\text := text
+    answer := c.lmx_primitive_profile_admit_row(row, @ literal)
+    if: answer != admit_expected
+        c.fprintf(c.stderr, "glr case %d %s: admit %d, expected %d\n", number, name, answer, admit_expected)
+        return: number
+    if: answer != 0
+        c.free((cast: (@: void) out))
+        return: 0
+    answer := (cast: (int) abi\receive(cell, @ literal))
+    if: answer != receive_expected
+        c.fprintf(c.stderr, "glr case %d %s: receive %d, expected %d\n", number, name, answer, receive_expected)
+        return: number
+    if: answer != 0
+        c.free((cast: (@: void) out))
+        return: 0
+    if: abi\text(cell, out, 128U) != 0 || c.strcmp(out, printed) != 0
+        c.fprintf(c.stderr, "glr case %d %s: text %s, expected %s\n", number, name, out, printed)
+        return: number
+    c.free((cast: (@: void) out))
+    return: 0
+
+fn: glr_check () int
+    int: failed 0
+    ullong: u0 (cast: (ullong) 0)
+    failed := glr_case(1, "int", 1, (cast: (ullong) 5), 0, 0, 0, 0, "5")
+    if: failed = 0
+        failed := glr_case(2, "int", 1, (cast: (ullong) 2147483648), 0, 0, 0, 1, "")
+    if: failed = 0
+        failed := glr_case(3, "int", 1, (cast: (ullong) 2147483648), 1, 0, 0, 0, "-2147483648")
+    if: failed = 0
+        failed := glr_case(4, "int", 1, (cast: (ullong) 2147483649), 1, 0, 0, 1, "")
+    if: failed = 0
+        failed := glr_case(5, "int", 2, u0, 0, "1.5", 0, 2, "")
+    if: failed = 0
+        failed := glr_case(6, "Boolean", 1, (cast: (ullong) 1), 1, 0, 0, 0, "-1")
+    if: failed = 0
+        failed := glr_case(7, "Boolean", 1, (cast: (ullong) 2), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(8, "Boolean", 1, (cast: (ullong) 2), 1, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(9, "bool", 1, (cast: (ullong) 1), 0, 0, 0, 0, "1")
+    if: failed = 0
+        failed := glr_case(10, "bool", 1, (cast: (ullong) 2), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(11, "_Bool", 1, (cast: (ullong) 2), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(12, "u8", 1, (cast: (ullong) 255), 0, 0, 0, 0, "255")
+    if: failed = 0
+        failed := glr_case(13, "u8", 1, (cast: (ullong) 256), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(14, "u8", 1, (cast: (ullong) 1), 1, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(15, "i8", 1, (cast: (ullong) 128), 1, 0, 0, 0, "-128")
+    if: failed = 0
+        failed := glr_case(16, "i8", 1, (cast: (ullong) 129), 1, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(17, "i8", 1, (cast: (ullong) 128), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(18, "u64", 1, (cast: (ullong) c.strtoull("18446744073709551615", 0, 10)), 0, 0, 0, 0, "18446744073709551615")
+    if: failed = 0
+        failed := glr_case(19, "i64", 1, (cast: (ullong) c.strtoull("9223372036854775808", 0, 10)), 1, 0, 0, 0, "-9223372036854775808")
+    if: failed = 0
+        failed := glr_case(20, "llong", 1, (cast: (ullong) c.strtoull("5000000000", 0, 10)), 0, 0, 0, 0, "5000000000")
+    if: failed = 0
+        failed := glr_case(21, "u32", 1, (cast: (ullong) c.strtoull("5000000000", 0, 10)), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(22, "double", 2, u0, 0, "1.5", 0, 0, "1.5")
+    if: failed = 0
+        failed := glr_case(23, "double", 2, u0, 0, "0.1", 0, 0, "0.1")
+    if: failed = 0
+        failed := glr_case(24, "double", 2, u0, 0, "1e999", 0, 1, "")
+    if: failed = 0
+        failed := glr_case(25, "double", 1, (cast: (ullong) 2), 0, 0, 0, 0, "2.0")
+    if: failed = 0
+        failed := glr_case(26, "float", 2, u0, 0, "0.1", 0, 0, "0.1")
+    if: failed = 0
+        failed := glr_case(27, "float", 2, u0, 0, "1e39", 0, 1, "")
+    if: failed = 0
+        failed := glr_case(28, "flong", 2, u0, 1, "1.5", 0, 0, "-1.5")
+    if: failed = 0
+        failed := glr_case(29, "char", 3, (cast: (ullong) 97), 0, 0, 0, 0, "97")
+    if: failed = 0
+        failed := glr_case(30, "schar", 1, (cast: (ullong) 129), 1, 0, 1, 0, "")
+    if: failed != 0
+        return: 100 + failed
+    return: 7

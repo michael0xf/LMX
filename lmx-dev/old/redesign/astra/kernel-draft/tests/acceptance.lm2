@@ -1,0 +1,119 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+DraftAcceptance:
+    return: int
+    run:
+        @char: selected := Platform\name\environment("LMX_KERNEL_TEST_CASE")
+        if: selected = 0
+            return: 250
+        if: Memory\left_right\compare(selected "base") = 0
+            return: DraftChecks\run()
+        if: Memory\left_right\compare(selected "physical") = 0
+            return: PhysicalCheck\run()
+        if: Memory\left_right\compare(selected "names") = 0
+            return: NamesCheck\run()
+        if: Memory\left_right\compare(selected "conversions") = 0
+            return: ConversionCheck\run()
+        if: Memory\left_right\compare(selected "lexer") = 0
+            return: LexerCheck\run()
+        if: Memory\left_right\compare(selected "parser_output") = 0
+            return: ParserOutputCheck\run()
+        if: Memory\left_right\compare(selected "p0_right_tail") = 0
+            return: P0RightTailCheck\run()
+        if: Memory\left_right\compare(selected "p0_square_terminal") = 0
+            return: P0SquareTerminalCheck\run()
+        if: Memory\left_right\compare(selected "parser_stream") = 0
+            return: ParserStreamCheck\run()
+        if: Memory\left_right\compare(selected "parser_set") = 0
+            return: ParserSetCheck\run()
+        if: Memory\left_right\compare(selected "parser_service") = 0
+            return: ParserServiceCheck\run()
+        if: Memory\left_right\compare(selected "printer") = 0
+            return: PrinterCheck\run()
+        if: Memory\left_right\compare(selected "parser_random") = 0
+            return: ParserRandomCheck\run()
+        if: Memory\left_right\compare(selected "binding") = 0
+            return: BindingCheck\run()
+        if: Memory\left_right\compare(selected "binding_draft") = 0
+            return: BindingDraftCheck\run()
+        if: Memory\left_right\compare(selected "expression") = 0
+            return: ExpressionCheck\run()
+        if: Memory\left_right\compare(selected "expression_draft") = 0
+            return: ExpressionDraftCheck\run()
+        if: Memory\left_right\compare(selected "lower") = 0
+            return: LowerCheck\run()
+        if: Memory\left_right\compare(selected "lower_draft") = 0
+            return: LowerDraftCheck\run()
+        if: Memory\left_right\compare(selected "lower_run") = 0
+            return: LowerRunCheck\run()
+        if: Memory\left_right\compare(selected "lower_case") = 0
+            return: LowerCaseCheck\run()
+        if: Memory\left_right\compare(selected "typing") = 0
+            return: TypingCheck\run()
+        if: Memory\left_right\compare(selected "graph_tables") = 0
+            return: GraphTablesCheck\run()
+        if: Memory\left_right\compare(selected "arrays") = 0
+            return: ArrayCheck\run()
+        if: Memory\left_right\compare(selected "places") = 0
+            return: PlacesCheck\run()
+        if: Memory\left_right\compare(selected "mail") = 0
+            return: MailCheck\run()
+        if: Memory\left_right\compare(selected "memory") = 0
+            return: MemoryCheck\run()
+        if: Memory\left_right\compare(selected "ownership") = 0
+            return: OwnershipCheck\run()
+        if: Memory\left_right\compare(selected "child") = 0
+            return: ChildCheck\run()
+        if: Memory\left_right\compare(selected "callback") = 0
+            return: CallbackCheck\check\run()
+        if: Memory\left_right\compare(selected "running_message") = 0
+            return: RunningMessageCheck\run()
+        if: Memory\left_right\compare(selected "thread_leave") = 0
+            return: ThreadLeaveCheck\run()
+        if: Memory\left_right\compare(selected "collect_current") = 0
+            return: CollectCurrentCheck\run()
+        if: Memory\left_right\compare(selected "running_loop") = 0
+            return: RunningLoopCheck\run()
+        if: Memory\left_right\compare(selected "running_reply") = 0
+            return: RunningReplyCheck\run()
+        if: Memory\left_right\compare(selected "forms") = 0
+            return: FormsCheck\run()
+        if: Memory\left_right\compare(selected "thread") = 0
+            return: ThreadCheck\run()
+        if: Memory\left_right\compare(selected "running") = 0
+            return: RunningCheck\run()
+        if: Memory\left_right\compare(selected "executor") = 0
+            ExecutorCheck\R0()
+            return: 0
+        if: Memory\left_right\compare(selected "executor_mail") = 0
+            return: ExecutorMailCheck\run()
+        if: Memory\left_right\compare(selected "deadline_expiry") = 0
+            return: RunningCheck\expired()
+        if: Memory\left_right\compare(selected "c_call_one_actual") = 0
+            return: CDoorProbe\run()
+        if: Memory\left_right\compare(selected "l1_graph") = 0
+            return: L1GraphCheck\run()
+        if: Memory\left_right\compare(selected "l1_text") = 0
+            return: L1TextCheck\run()
+        if: Memory\left_right\compare(selected "l1_state") = 0
+            return: L1StateCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_expr") = 0
+            return: L1EmitExprCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_stmt") = 0
+            return: L1EmitStmtCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_decl") = 0
+            return: L1EmitDeclCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_header") = 0
+            return: L1EmitHeaderCheck\run()
+        if: Memory\left_right\compare(selected "l1_receivers") = 0
+            return: L1ReceiversCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_fn") = 0
+            return: L1EmitFnCheck\run()
+        if: Memory\left_right\compare(selected "l1_platform") = 0
+            return: L1PlatformCheck\run()
+        if: Memory\left_right\compare(selected "l1_unit") = 0
+            return: L1UnitCheck\run()
+        if: Memory\left_right\compare(selected "l1_callee") = 0
+            return: L1CalleeCheck\run()
+        return: 251

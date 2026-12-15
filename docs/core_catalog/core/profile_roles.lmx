@@ -1,0 +1,300 @@
+# Catalogue DATA, not automatically executed.
+# Current documentation takes precedence over historical selfbuild.
+PlannedProfileRoles:
+    entry0001:
+        role :[]char "`Random.bytes`"
+        package :[]char "crypto"
+        signature :[]char "length → bytes"
+        contract :[]char "Cryptographically suitable randomness or explicit failure; no weak fallback"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3579
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0002:
+        role :[]char "`Crypto.equalConstantTime`"
+        package :[]char "crypto"
+        signature :[]char "a, b → boolean"
+        contract :[]char "Claimed timing contract for equal lengths; length may be public"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3580
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0003:
+        role :[]char "`Hash.digest`"
+        package :[]char "crypto"
+        signature :[]char "algorithm, data → digest"
+        contract :[]char "Explicit algorithm; digest is ordinary data unless separately protected by policy"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3581
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0004:
+        role :[]char "`Mac.compute` / `Mac.verify`"
+        package :[]char "crypto"
+        signature :[]char "algorithm, KeyRef, data, plus tag for verification"
+        contract :[]char "Produce tag or Boolean/failure without exposing intermediate secrets"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3582
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0005:
+        role :[]char "`Kdf.deriveKey`"
+        package :[]char "crypto"
+        signature :[]char "profile, inputKeyRef, salt, info, outputKeyProfile → KeyRef"
+        contract :[]char "Provider retains the secret result without needless export/import"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3583
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0006:
+        role :[]char "`Kdf.deriveBytes`"
+        package :[]char "crypto"
+        signature :[]char "profile, inputKeyRef, salt, info, length → bytes"
+        contract :[]char "Explicitly publishes derived material into ordinary storage"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3584
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0007:
+        role :[]char "`PasswordVerifier.create` / `verify`"
+        package :[]char "crypto"
+        signature :[]char "password with policy/profile or verifier"
+        contract :[]char "Produce Verifier or Boolean/failure under declared parameters; password is not persistent verifier state"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3585
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0008:
+        role :[]char "`KeyPair.generate`"
+        package :[]char "crypto"
+        signature :[]char "algorithm/profile, policy → KeyPair"
+        contract :[]char "Public key and private KeyRef with usage restrictions"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3586
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0009:
+        role :[]char "`PublicKey.import/export`"
+        package :[]char "crypto"
+        signature :[]char "algorithm, format, bytes / publicKey, format"
+        contract :[]char "Explicit public-encoding conversion"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3587
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0010:
+        role :[]char "`PrivateKey.import`, `SecretKey.import`"
+        package :[]char "crypto"
+        signature :[]char "algorithm, format, secretBytes, policy → KeyRef"
+        contract :[]char "Explicitly imports already visible secret material into provider storage"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3588
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0011:
+        role :[]char "`PrivateKey.export`, `SecretKey.export`"
+        package :[]char "crypto"
+        signature :[]char "KeyRef, format → secretBytes"
+        contract :[]char "Explicit permitted export only; non-extractability causes failure"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3589
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0012:
+        role :[]char "`Signature.sign/verify`"
+        package :[]char "crypto"
+        signature :[]char "profile, respective key, message, plus signature for verification"
+        contract :[]char "Signing never exposes private bytes; profile fixes format"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3590
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0013:
+        role :[]char "`KeyAgreement.derive`"
+        package :[]char "crypto"
+        signature :[]char "profile, privateKeyRef, peerPublicKey, outputKeyProfile → KeyRef"
+        contract :[]char "Prefer a session key directly; raw shared secret requires a separate operation"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3591
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0014:
+        role :[]char "`Aead.seal/open`"
+        package :[]char "crypto"
+        signature :[]char "profile, KeyRef, nonce, data, associatedData"
+        contract :[]char "Ciphertext with tag or authenticated plaintext/failure"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3592
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0015:
+        role :[]char "`Key.release`"
+        package :[]char "crypto"
+        signature :[]char "KeyRef"
+        contract :[]char "Invalidates handle and releases/clears controlled storage under its contract"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3593
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0016:
+        role :[]char "matmul"
+        package :[]char "tensor"
+        signature :[]char "see selected profile"
+        contract :[]char "Whole matrix/vector product profile [*]; .(1)[*] gives row-dot for rank-2 Arrays. Ordinary * is pointwise; depth 0 means maximum and positive depth traverses that many leading axes."
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2986
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0017:
+        role :[]char "dot"
+        package :[]char "tensor"
+        signature :[]char "see selected profile"
+        contract :[]char "Dot product; explicit selected numeric profile"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2986
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0018:
+        role :[]char "contract"
+        package :[]char "tensor"
+        signature :[]char "see selected profile"
+        contract :[]char "Tensor contraction; distinct from call/contract"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2986
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0019:
+        role :[]char "outer"
+        package :[]char "tensor"
+        signature :[]char "see selected profile"
+        contract :[]char "Outer product; explicit selected numeric profile"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2986
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0020:
+        role :[]char "reduce"
+        package :[]char "math"
+        signature :[]char "see selected profile"
+        contract :[]char "Explicit numeric reduction contract; no invented left/right association"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2986
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0021:
+        role :[]char "scan"
+        package :[]char "math"
+        signature :[]char "see selected profile"
+        contract :[]char "Inclusive/exclusive numeric profile; distinct from seeded scanl"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2986
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0022:
+        role :[]char "sqrt"
+        package :[]char "math"
+        signature :[]char "see selected profile"
+        contract :[]char "Selected numeric provider, domain/precision/rounding contract"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0023:
+        role :[]char "sin"
+        package :[]char "math"
+        signature :[]char "see selected profile"
+        contract :[]char "Selected numeric provider, precision/rounding contract"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0024:
+        role :[]char "cos"
+        package :[]char "math"
+        signature :[]char "see selected profile"
+        contract :[]char "Selected numeric provider, precision/rounding contract"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0025:
+        role :[]char "pow"
+        package :[]char "math"
+        signature :[]char "see selected profile"
+        contract :[]char "Selected numeric provider, domain/precision/rounding contract"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0026:
+        role :[]char "abs"
+        package :[]char "math"
+        signature :[]char "see selected profile"
+        contract :[]char "Selected scalar type; minimum signed integer case explicit"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0027:
+        role :[]char "rounding"
+        package :[]char "number"
+        signature :[]char "see selected profile"
+        contract :[]char "Profile family, not a mandated exact callable spelling"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0028:
+        role :[]char "bigint"
+        package :[]char "number"
+        signature :[]char "see selected profile"
+        contract :[]char "One semantic extended integer family; provider implementation separate"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0029:
+        role :[]char "real"
+        package :[]char "number"
+        signature :[]char "see selected profile"
+        contract :[]char "One semantic extended real family; explicit precision/rounding context"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0030:
+        role :[]char "decimal"
+        package :[]char "number"
+        signature :[]char "see selected profile"
+        contract :[]char "One semantic decimal family; exponent/quantization context"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3001
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0031:
+        role :[]char "insert"
+        package :[]char "sys.debug"
+        signature :[]char "see selected profile"
+        contract :[]char "Owner-side insertion of exact source with explicit target/context; not seq/insert"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3670
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0032:
+        role :[]char "interpreter.next"
+        package :[]char "sys.debug"
+        signature :[]char "see selected profile"
+        contract :[]char "One specific real continuation; no hidden switch from native to interpreter"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3719
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0
+    entry0033:
+        role :[]char "table/query/provider"
+        package :[]char "graph"
+        signature :[]char "see selected profile"
+        contract :[]char "Ordinary data/selected profiles; no additional implicit lookup namespace"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3133
+        status :[]char "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
+        executed :int 0

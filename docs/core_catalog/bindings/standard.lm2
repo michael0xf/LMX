@@ -1,0 +1,176 @@
+# Shared C99 library adapter. L3 callers use Standard methods.
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+Standard:
+    File:
+        lmxType :[]char "File"
+        cType :[]char "FILE"
+        cRole :[]char "any"
+        header :[]char "stdio.h"
+        binding :[]char "native_alias"
+    AssertCall:
+        condition :int
+        run:
+            c.assert(condition)
+    ---
+    AssertCallSignature :: AssertCall
+    assert :@AssertCallSignature AssertCall\run
+    PutsCall:
+        const: text :@char
+        return: int
+        run:
+            return: c.puts(text)
+    ---
+    PutsCallSignature :: PutsCall
+    puts :@PutsCallSignature PutsCall\run
+    MallocCall:
+        bytes :size_t
+        return: @
+        run:
+            return: c.malloc(bytes)
+    ---
+    MallocCallSignature :: MallocCall
+    malloc :@MallocCallSignature MallocCall\run
+    FreeCall:
+        address :@
+        run:
+            c.free(address)
+    ---
+    FreeCallSignature :: FreeCall
+    free :@FreeCallSignature FreeCall\run
+    MemsetCall:
+        destination :@
+        value :int
+        bytes :size_t
+        return: @
+        run:
+            return: c.memset(destination value bytes)
+    ---
+    MemsetCallSignature :: MemsetCall
+    memset :@MemsetCallSignature MemsetCall\run
+    MemcpyCall:
+        destination :@
+        const: source :@
+        bytes :size_t
+        return: @
+        run:
+            return: c.memcpy(destination source bytes)
+    ---
+    MemcpyCallSignature :: MemcpyCall
+    memcpy :@MemcpyCallSignature MemcpyCall\run
+    MemcmpCall:
+        const: @: left right
+        bytes :size_t
+        return: int
+        run:
+            return: c.memcmp(left right bytes)
+    ---
+    MemcmpCallSignature :: MemcmpCall
+    memcmp :@MemcmpCallSignature MemcmpCall\run
+    StrlenCall:
+        const: text :@char
+        return: size_t
+        run:
+            return: c.strlen(text)
+    ---
+    StrlenCallSignature :: StrlenCall
+    strlen :@StrlenCallSignature StrlenCall\run
+    StrcmpCall:
+        const: @char: left right
+        return: int
+        run:
+            return: c.strcmp(left right)
+    ---
+    StrcmpCallSignature :: StrcmpCall
+    strcmp :@StrcmpCallSignature StrcmpCall\run
+    StrcpyCall:
+        destination :@char
+        const: source :@char
+        return: @char
+        run:
+            return: c.strcpy(destination source)
+    ---
+    StrcpyCallSignature :: StrcpyCall
+    strcpy :@StrcpyCallSignature StrcpyCall\run
+    FopenCall:
+        const: @char: path mode
+        return: @File
+        run:
+            return: c.fopen(path mode)
+    ---
+    FopenCallSignature :: FopenCall
+    fopen :@FopenCallSignature FopenCall\run
+    FcloseCall:
+        stream :@File
+        return: int
+        run:
+            return: c.fclose(stream)
+    ---
+    FcloseCallSignature :: FcloseCall
+    fclose :@FcloseCallSignature FcloseCall\run
+    FreadCall:
+        destination :@
+        size_t: elementBytes count
+        stream :@File
+        return: size_t
+        run:
+            return: c.fread(destination elementBytes count stream)
+    ---
+    FreadCallSignature :: FreadCall
+    fread :@FreadCallSignature FreadCall\run
+    FwriteCall:
+        const: source :@
+        size_t: elementBytes count
+        stream :@File
+        return: size_t
+        run:
+            return: c.fwrite(source elementBytes count stream)
+    ---
+    FwriteCallSignature :: FwriteCall
+    fwrite :@FwriteCallSignature FwriteCall\run
+    FflushCall:
+        stream :@File
+        return: int
+        run:
+            return: c.fflush(stream)
+    ---
+    FflushCallSignature :: FflushCall
+    fflush :@FflushCallSignature FflushCall\run
+    RewindCall:
+        stream :@File
+        run:
+            c.rewind(stream)
+    ---
+    RewindCallSignature :: RewindCall
+    rewind :@RewindCallSignature RewindCall\run
+    TmpfileCall:
+        return: @File
+        run:
+            return: c.tmpfile()
+    ---
+    TmpfileCallSignature :: TmpfileCall
+    tmpfile :@TmpfileCallSignature TmpfileCall\run
+    FputsCall:
+        const: text :@char
+        stream :@File
+        return: int
+        run:
+            return: c.fputs(text stream)
+    ---
+    FputsCallSignature :: FputsCall
+    fputs :@FputsCallSignature FputsCall\run
+    RemoveCall:
+        const: path :@char
+        return: int
+        run:
+            return: c.remove(path)
+    ---
+    RemoveCallSignature :: RemoveCall
+    remove :@RemoveCallSignature RemoveCall\run
+    StdoutCall:
+        return: @File
+        run:
+            return: c.stdout
+    ---
+    StdoutCallSignature :: StdoutCall
+    stdout :@StdoutCallSignature StdoutCall\run

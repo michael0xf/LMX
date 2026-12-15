@@ -1,0 +1,193 @@
+# Square brackets in LMX
+
+Brackets select an element in `a[i]`, a range in `a[1:4]` and an operation in `a [*] b`. How do we tell them apart? First [read the fields](../../html/LMX_grammar.en.md#array-slices), then resolve the names.
+
+See also [slices](TERNARY_AND_SLICES.en.md), the [matrix operator template](TENSOR_EXPRESSIONS.md#matrix-operator-template), [operation depth](OPERATOR_DEPTH.en.md) and [type declarations](TYPE_DECLARATION_FORMS.md).
+
+## 1. Where a group ends and what it means
+
+- Indexing and TYPE forms in square brackets keep their own adjacency rules, as does `@`. An index opening `[` stands next to the expression it indexes; TYPE forms — `[n]@(N)T`, `[]@int`, `[n]@[m]T` — and `@` stand next to their operands. Thus `a [i]`, `[n] @(N)T`, `[] @int` and `@ x` are not spellings of those forms. The closing `)` of occurrence selection must immediately precede its name: `struct\(i)field`; the path separator also adjoins both neighbouring steps. A square in another role keeps its notation: operation `A [*] B`, standalone Array actual `f(a, [i])`, literal `[@A, @B]`, and the three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])`. Address-taking `@` also keeps its adjacency: `f(@ struct)` is not an address-taking spelling; use the attached form `f(@struct)`.
+First locate the closing bracket. Once the whole group is known, its fields can be interpreted.
+
+- The general parser reads the content of `[ ]` as an ordinary Structure `[` with its fields. A colon with no head on its left is an atom, and a number, signed or not, is never a head. The brackets have no grammar of their own (grammar §5.5.1, §5.7).
+- Semantic analysis at compilation or interpretation decides what a square Structure is, from the graph and from its position and content: operation first, then index or slice (§2, §5, §6). A TYPE prefix is analysed by the builder pass `sys.fromLmx` (primitive-type analysis). A square call `callable[a b]` passes one LMX argument; nested squares retain their nesting. All roles consume the same structural representation, without a second parser.
+- The general parser owns every boundary: the closing `]`, nested groups and square forms, strings, exact names, comments and Mix marks. The analysing passes receive complete Structures and never scan source text.
+- When a square is selected as ordinary indexing, its opening `[` is immediately adjacent to the complete expression on its left. Thus `a[i]`, `makeArray()[i]` and `a[i][j]` are allowed; `a [i]`, `makeArray() [i]` and `a[i] [j]` in the indexing role diagnose missing glue and are not reinterpreted as Arrays. This is role-specific, not a general rule that joins expressions across spaces. A standalone `[i]` actual, the three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])` and the operation `A [*] B` keep their roles.
+- Same-name occurrence selection is written `struct\(i)field`. The complete path is attached; `struct\ (i)field` and `struct\(i) field` are errors. Square call `callable[a b]` receives one LMX argument; `callable(one)` passes one ordinary value.
+
+## 2. Recognition by position: operation first
+
+Semantic analysis reads a square Structure in this order; a TYPE prefix goes to the builder pass `sys.fromLmx` instead.
+
+1. **Operation first.** A single atom `op` is the operation without arguments. `A [*] B` has the Structure `[` with the atom `*`, and semantic analysis forms the operation `[*]`. A Frame headed by `op`, as in `[op: args]`, is the operation with arguments when `op` names a matrix operator in the one namespace of names (grammar §5.7; TENSOR §5.0).
+2. **Index or slice.** A square that names no operation receives its role from position and context. In an index or slice role it belongs to the complete item on its left (§5); for ordinary indexing, `[` directly adjoins that expression. Once the context selects indexing, a space is a missing-glue error, not a fallback to an Array literal. In a TYPE position the square gives an extent, analysed by the builder pass `sys.fromLmx`.
+3. **Position selects the remaining roles.** The position is a fact of the parse. Each role is selected without evaluating any argument:
+
+| Position | Square Structure | Pass and role | Examples |
+|---|---|---|---|
+| TYPE, leading | unspecified extent or extent expression | builder pass `sys.fromLmx`: extent of the Array type | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` — for a counter that is an expression, see the system-name Structure note below |
+| VALUE, DATA, initializer | element stream | semantic analysis: Array constructor with ordinary group and field boundaries | `[]`, `[arr2]`, `[1 2; 3 4]` |
+| Declaration head | empty pair before the external name | builder pass `sys.fromLmx`: Array declaration with its initializer when present | `pending :[]`, `[](pending)`, `[]: [1 2]` |
+| Suffix of an item (INDEX, PLACE) | index or slice | semantic analysis: index or slice selection | `a[i()]`, `makeArray()[i]`, `a[i][j]`, `v[lo():hi():step()]` |
+| Operation (rule 1 above) | atom or Frame headed by a matrix operator | semantic analysis: matrix operation | `A [*] B`, `A [*: 1:0] B`, `A [**] n`, `A .(d())[op: …] B` |
+
+A computed count preserves its original structural spelling and lexical bindings: `[n]@(m)T` keeps that complete head and both expressions. No numbered template names replace them. The concrete type is produced anew in the frame-local type descriptor when demanded; constant built-in subexpressions can already be folded by the graph builder.
+
+4. **Admissibility.** A Structure that its position does not admit is rejected at its source location by the pass that analyses it. A matrix operation in a TYPE position is rejected: `a :[*: 1:0]int` is an error. An operation inside an extent argument is admitted: in `a :[(length(A [*: 1:0] B))]int` the outer TYPE receives an extent expression. `a :[rows() * cols()]int` is an extent expression and is admissible.
+
+The position selects the role without executing any argument, and the consumer validates the values it demands. `[arr2]` in VALUE yields an Array with one whole element. `[]` in VALUE gives a present empty Array; in TYPE it gives an unspecified extent. A declaration such as `pending :[]` is filled by the ordinary argument/default rules. A supplied argument skips the default; an unfilled required place is an error. An explicit `[]` is a present empty Array. TYPE-only use describes the requirement without allocating an instance; permanent descriptions are shared, while computed descriptions are local to the frame.
+
+## 3. Interface and cursor ownership
+
+There is one cursor, the general parser's.
+
+- For a square Structure the general parser returns the position immediately after its matching `]`. The analysing passes never return a position and never consume a following operator, TYPE base, adjacent suffix or caller delimiter.
+- The analysing pass receives the Structure with its source span and its role, and returns one graph node. Source positions are facts of the parse, not stored beside the graph ([kernel, §1a](kernel-implementation.en.md#contract)).
+- A missing closer is a syntax error of the general parser, with the location of its opener. A blank line cannot synthesize a closer.
+- The general parser never pre-scans for an end. `{ … }`, `( … )`, strings, exact names and nested `[ ]` are consumed completely by the general parser; the analysing passes do not inspect their contents for delimiters.
+
+<a id="bracket-boundaries"></a>
+## 4. Separators and tokens
+
+- The lexer recognizes complete tokens before a separator is tested. `:=`, `.:`, `->`, `<=` and other compound tokens are never split to obtain a separator. `::` is one token in the parser output; semantic analysis reads it as two separators (grammar §5.5.1).
+- A pending `?` pairs first with the colon of the same region that follows it; `a ? b : c` is one operation `?:` (grammar §28). So `a[flag ? 1 : 2:6]` has start `flag ? 1 : 2` and stop `6`.
+- `a[(f :: int -> int):end]` keeps the nested signature syntax inside its group; the group is one ordinary expression.
+- A named option such as `reduce := min` is an ordinary named argument, and its `:=` is not an axis colon (TENSOR §5.2).
+- A relation token inside an axis expression is written inside an ordinary group: `A [*: (axis * 2):(other + 1)] B`. The group is parsed by the general parser; no special arithmetic evaluator exists.
+- A bound beginning with `{` delegates its complete Mix region to the general parser; its type is checked by the receiving contract after parsing.
+
+## 5. Slice reading: semantic analysis
+
+When position selects a square Structure with no matrix operation as an index or slice of the item on its left, semantic analysis reads its fields in order (grammar §5.5.1; [§28](LMX_grammar.en.md#conditional-slice-grammar)). Ordinary indexing follows the adjacency rule in §1.
+
+1. An atom `:` is one separator. An atom `::` is two separators.
+2. A colon that closes a pending `?` is part of the conditional (§4) and is not a separator.
+3. Inside a square region semantic analysis reads every Frame `x: body` as the sequence `x`, `:`, body, recursively. A colon right after a name heads a Frame (grammar §5.5.1), so `values[lo:hi:step]` is the Frame `lo` with the Frame `hi` with `step`, `values[1:hi:2]` is the atoms `1` and `:` followed by the Frame `hi` with `2`, and `values[1:2:3]` is atoms only. All three give the same parts: start, stop and step from the flat sequence.
+4. Calls and groups are fields as written. `values[lo():hi():step()]` has start `lo()`, stop `hi()` and step `step()`. The colon after `)` has no head on its left, so it is an atom (grammar §5.5.1).
+5. Omitted fields are absent, not zero. `values[::2]` has an omitted start and stop, and step `2`. `values[0::2]` has start `0`, an omitted stop and step `2`. An empty group, as in `a[()]`, is a written field, not an omission.
+6. One or two separators divide start, stop and step. A fourth slice part (three separators) is neither a parser nor a syntax error: the square stays as written, and semantic analysis refuses it at compile.
+7. The result is an Index or Slice graph description: each present field is its full expression, and each omitted field is absent. Semantic analysis does not read the Array, normalize a bound or reject a zero step; these belong to the consumer ([slice contract](TERNARY_AND_SLICES.en.md#slice-contract)).
+
+Accepted source forms, with the results of the slice contract:
+
+```lmx
+a :[8]int [0 1 2 3 4 5 6 7]
+flag :int 1
+selected :@ a[flag ? 1 : 2:6]
+# [1 2 3 4 5]
+alternating :@ a[::2]
+# [0 2 4 6]
+reversed :@ a[::-1]
+# [7 6 5 4 3 2 1 0]
+```
+
+`a[::]` keeps three omitted fields; `a[()]` keeps one present expression.
+
+## 6. Matrix operator arguments: the template method
+
+The operation is the atom `op` or the Frame head `op` (§2). Its arguments are `args`: everything after the colon up to the closing `]`, as the general parser built them (TENSOR §5.0). Semantic analysis builds `MatrixActuals` with the fields `left`, `depth`, `right` and `args` (TENSOR §5.0).
+
+One templated LMX method reads `args` into the configuration of TENSOR §5.2. The operator declares only its profile (TENSOR §4). There is no parser of the operator's own and no loop of its own.
+
+| Source | `args` | Configuration (TENSOR §5.2) |
+|---|---|---|
+| `A [*] B` | absent | `axisRules` absent: whole matrix multiplication |
+| `A [*: -> 1 0] B` | the output part only | `axisRules` absent; the output permutation applies after the product |
+| `A [*: ()] B` | present empty group | `axisRules` present and empty: indexed outer product |
+| `A [*: 1:0] B` | `1:0` | contract pair: `contract: 1 0`; multiply and sum |
+| `A [*: 0 = 0, 2:1] B` | `0 = 0, 2:1` | match pair `0 = 0` and contract pair `2:1` |
+| `A [*: 1:0 -> 1,0] B` | `1:0 -> 1,0` | contract pair and output permutation |
+| `A [+: 1:0; reduce := min] B` | `1:0` and the setting `reduce := min` | indexed addition with the explicit minimum reduction |
+| `[+: 1:]A` | `1:` | unary sum along axis 1 |
+
+- Absent `args` and an empty group are different. An output part or a setting does not supply an empty group (grammar §5.7).
+- `A [*(1:0)] B` is the same operation as `A [*: 1:0] B`: the atom `*` followed by the group `(1:0)`; with a name, `[op(1:0)]` is a Frame (grammar §5.7).
+- The exact identifier `` `[*: 1:0]` `` is one name, including its backticks; its square characters create no region (grammar §5.7).
+
+## 7. The closer and the input of semantic analysis
+
+The general parser consumes the closing `]` once and returns the position after it. A different token, or the end of input, in its place is an error of the general parser.
+
+The analysing pass receives one complete square Structure and its role. Same-name selection `struct\(myIndex())field` is a round occurrence form, with the separator and name attached. Source spans serve parsing and diagnostics; they are not an extra runtime name table.
+
+<a id="square-occurrence-graph"></a>
+**Graph form.** `(i)field` keeps its complete written head and two fields: the expression `i` and the selected name, or the call `field(args)`. The containing path is one Structure headed `\`. Its ordinary slots contain pointers; a Structure in a computed slot is evaluated in the current frame and must produce a pointer for the next step.
+
+Computed types retain the same principle: `[n]T` and `[n]@(m)T` preserve their expressions as written. They are evaluated anew in a frame-local descriptor. There are no substitutions such as numbered placeholder names. Occurrence numbering remains zero-based among all same-named fields of the owner; type and callability do not filter that set. The occurrence expression supplies a number to its selector; the resulting path step is a pointer.
+
+`field[k]` remains indexing. `s\(k)field` selects a same-named occurrence; `s\(k) field` is an attachment error. The attached chain `struct[ii]\[i]\[j]\[k]` follows successive values. It is one path Structure, distinct from adjacent tensor coordinates. Every computed step retains its expression graph and supplies the pointer required by navigation.
+
+## 8. Required acceptance observations
+
+- In the indexing role, `a[i]`, `makeArray()[i]` and `a[i][j]` are accepted. `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue rather than succeeding as Arrays.
+- Distinguish `struct\(i)field` from `struct\(i) field`: the second lacks `)field` attachment. A space next to `\` also violates path adjacency.
+- The standalone Array actual `f(a, [i])`, three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])` and matrix operation `A [*] B` keep their existing roles.
+- Occurrence `s\(k)field` keeps head `(k)field` and its expression/name fields. Computed type heads retain `[n]T` and `[n]@(m)T` exactly as written.
+
+- An unheaded free square has head `[`; prefixed TYPE forms retain their whole written heads. Each square region remains one Structure of the general parser, and successful parsing returns after its own `]`. A spaced `[ op]` preserves the same fields as `[op`.
+- `A [*] B`, `A [*: ()] B` and `A [*: -> 1 0] B` keep three different configuration states.
+- `a[lo():hi():step()]` stores three complete expression occurrences without evaluating them.
+- Change the retained expression in `[n]T`, `[n]@(m)T` and `struct\(i)field`; verify its lexical binding, graph ownership, printing and reparsing. Evaluate concrete types in separate frames and confirm their descriptors stay local.
+- `a[flag ? lo() : mid():hi()]` does not split the conditional's colon.
+- `a[::2]`, `a[::-1]`, `a[(f :: int -> int):end]` and `a[index := 2]` keep their token boundaries.
+- Strings and exact names containing `]`, `:`, `;` or `}`, and nested Mix forms, do not close the bracket.
+- A nested `{...}` is consumed once by the general parser; the analysing pass does not rescan it.
+- `[n + size()][m]int`, `a[n + size()]`, `[n + size()]` and an operation configuration keep their distinct roles.
+- On success the square region ends at its own `]`. Attached TYPE names retain their complete written heads. Occurrence `(n)field` is a round form. Following independent fields and operators remain outside the region; failure never invents a closer.
+
+<a id="square-rejections"></a>
+### Rejections by position
+
+For each position, test the admissible forms and the rejection of every inadmissible one. Compare the phase, the source span and the owner of the boundary on files and on the same bytes in memory.
+
+| Rejection class | Distinguishing test |
+|---|---|
+| Position inadmissible for the Structure | A matrix operation where an extent is required (`a :[*: 1:0]int`); a compact operation in an axis-extent position. Pair it with an admissible operation in an Expression and with an admissible operation inside an extent expression. |
+| Body does not match its role | A required index field is absent; omitted slice fields are allowed. Test malformed axis rules or options. |
+| Error in a delegated expression or bounded region | The general parser's own failure: a missing or foreign delimiter, the end of input before a closer, malformed nesting. A shielded `]` or `:` stays inside its token. |
+| Several admissible readings | If the analysing pass cannot choose one reading, it rejects the ambiguity before any effect. |
+| Value fails the selected contract | A zero slice stride, an invalid occurrence number or an invalid extent is rejected by the consumer. Record the successful parse and the separate consumer rejection. |
+| Meaning refusal at compile | A fourth slice part (three separators) and an undeclared name. The square stays as written; semantic analysis refuses it at compile, and its code is assigned in stage 3. Record the successful parse. |
+
+<a id="square-receiver"></a>
+## 9. Shared receiver and arguments
+
+The explicit call uses the exact key `60 5B 5D 60` (`` `[]` ``). With equivalent arguments, bracket notation and the explicit call share preparation and select the same method and body.
+
+| Source | Explicit call |
+|---|---|
+| `a[i()]` | `` `[]`(source := a, index := i()) `` |
+| Historical probe only: `struct\[myIndex()]field` | Earlier snapshot evidence; the current selector is `struct\(myIndex())field`, with no new `[]`-equivalence claim. |
+| `v[lo():hi():step()]` | `` `[]`(source := v, slice := (start: lo(); stop: hi(); step: step())) `` |
+| `[]` | `` `[]`(items := ()) `` |
+| `[extent()]int` | `` `[]`(base := int, extent := extent()) `` |
+| `A [*: 1:0] B` | `` `[]`(op := "*", left := A, right := B, args := (1 : 0)) `` |
+
+The graph preserves the internal argument order, the absence of an argument separately from a present empty one, the external operands, the depth, TYPE, NAME and the receiving role. `name := field` supplies the written key even when a variable has the same name. Occurrences are counted from zero among the owner's same-named fields. Physical slot access `S[i]` and dense Array coordinates have their own contracts. Reads, writes and address-taking use the selected place.
+
+Pointers to Arrays support the same admitted Array access, using their existing target's type, length and storage; no descriptor is allocated merely to index a pointer. Graph navigation `struct[i]\[j]\[k]` follows successive values and is separate from adjacent coordinate suffixes of one flat tensor. A pointer being indexable does not make it `lmx` or enable automatic expansion. A square call packages its written storage into one LMX argument, including nested arrays. A round call keeps the ordinary argument-stream contract; these two call forms must not be collapsed. A standalone `[items]` keeps its ordinary Array VALUE constructor role.
+
+Arguments can be computed. Parsing, printing and clean graph construction retain their expressions without running them. The consumer obtains each demanded argument once, in contract order. A slice obtains the source and each present start, stop and step. A named occurrence obtains the owner and index before selecting by name. User matrix methods use ordinary declarations and explicit operator registration when used as operators.
+
+Acceptance compares targets, arguments, effects, results and rejection phase for each pair. [End-to-end checks](#square-acceptance).
+
+<a id="square-acceptance"></a>
+## 10. End-to-end acceptance of bracket notation and explicit calls
+
+Run each pair from the same initial state. Compare its selected method and argument map or actual body, then its place, TypeRef, result and effects. Record the rejection phase separately, using the [rejection classes](#square-rejections).
+
+| Check | Distinguishing observation |
+|---|---|
+| General parser entry and return | `v[cond ? a[j] : hi():stop()]` has two square Structures. Each owner consumes its `]`, and the conditional keeps its colon. Repeat with nested Mix and a shielded `]`, using file and buffer input. |
+| Same-named occurrence number | D has the fields `field=10, a=100, field=20, field=30, b=200, field=40, field=50, field=60` in order. `D\(5)field`, `D\(myIndex())field` and the explicit call with index 5 select 60 at physical slot 7. A write through the selected place changes the sixth same-named occurrence. Count all fields with that NAME, including other kinds and same-named TYPE heads; TYPE and callability do not filter before counting. `D\field` requires a number when the considered set is ambiguous; `D\(6)field` is absent even though physical slot 6 exists. An outside variable of the same name does not affect NAME. |
+| Path-step dereference | Compare `(s\p)@` with a typed pointer read and check `@p@ = p`. Prefix address-taking binds before postfix dereference; both bind before the path. `s\p@` therefore applies postfix `@` to the right-hand operand. Use parentheses to dereference the whole selected path. Computed slots must return pointers, and each demanded expression is evaluated once. |
+| Call boundary | `s\method(args)` preserves the complete call in the final step. `(s\method(args))@` explicitly dereferences its result. `callable[a b]` passes one LMX argument; `callable(one)` passes the ordinary single argument. |
+| Occurrence expression effects | Two calls to `myIndex()` return 0 and 5. Observe reads of 10 and 60 with two evaluations. Repeat writes and address-taking. A skipped branch makes zero calls. An evaluation error propagates before writing. |
+| Slice | For `v[startFn():stopFn():stepFn()]`, obtain the source, start, stop and step once each, in order. A failing `stopFn()` prevents `stepFn()`. Read the backing after the effects of the bounds. Cover omissions, `[::2]`, `[::-1]` against `[:-1:-1]`, a zero stride and the overlapping `v[::-1] := v`. |
+| Value, TYPE and declaration | `[]` is a present empty Array; `[arr2]` has one element. `[]T` has an unknown extent, `[0]T` a zero extent and `[](2)T` two axes. Declarations obey ordinary argument/default filling. A supplied argument skips the default; an unfilled required place fails. Permanent TYPE descriptions are shared; computed `[rows() + 1][cols()]int` resolves anew in a frame-local descriptor. No target Array is allocated merely to describe a pointer type. |
+| Place and access chain | In `[2][2][2]int`, linear index 5 and `[1][0][1]` select the same place. Compare with successive `\` steps in a Structure, `plane[i][:]`, and `v[-1]` against `v[-1:]`. Do not execute an invalid physical access in native L2. |
+| Recognition and configuration | Test full designators in `A [\] B`, `A [/] B`, `A [*] B` and `A [**] n`. Distinguish axis-rule, slice and conditional colons. Compare `A [*: 1:0] B` with `A [*: f():f2(args)] B` when the calls return 1 and 0. Check one `*` designator, two full axis expressions including `f2`'s arguments, and one relation token. Both counters stay at zero during parsing. On demand, each call executes once under the selected method's contract, and the result matches the constant form. Apply the same checks to explicitly grouped axis expressions and to a computed named actual. |
+| Method and result | For `A=[1 2; 3 4]` and `B=[5 6; 7 8]`, the bracket product and the explicit call give `[19 22; 43 50]`. Elementwise `A * B` gives `[5 12; 21 32]`. Explicit `()` gives an outer product with 16 elements. Test `A [*: -> 1,0] B` without a contract, `1:0`, `0 = 0`, `0 * 0`, unary reduction and explicit depth. A user designator with a path or exact name takes both forms through its declared profile. |
+| Codec and routes | Compare the boundaries and roles in the original and restored `fromLmx(toLmx(S))` graphs, including NAME and the source occurrence expression. Compare target, result, effect order and cause of failure in the interpreter and native routes. The explicit receiver has a four-byte key; `` `[*: 1:0]` `` remains one exact name. |
+
+The general parser and the preparation of the graph by the analysing passes belong to grammar acceptance. Execution of access and codec state restoration are checked in the kernel stage. Numerical profiles follow tensor acceptance.

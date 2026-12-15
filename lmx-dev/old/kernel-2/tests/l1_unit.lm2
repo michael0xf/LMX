@@ -1,0 +1,424 @@
+include: "<stddef.h>"
+
+# Check of the unit of phase P2 (L1Unit, kernel/l1_unit.lm2, P2-C-BODIES section 7p) on exact texts: the declarations, then the
+# prototypes of the CODE methods (static unless exported), a blank line, and the functions in order; a declaration the header
+# refuses, and a methods root with a group that is no Structure, each make the unit 0 and write their rule. The hash of the path
+# Clock\ticks is computed apart (FNV-1a 64, the rule of section 7n). Each failed check returns its own code.
+L1UnitCheck:
+    return: int
+    run:
+        @KernelArena: canonical := Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena := Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread := Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result := L1UnitCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_unit: PASS")
+        return: result
+    TLS:
+        @KernelArena: arena
+        return: int
+        run:
+            @lmx: declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: TlsUnary (int: input) int\ntls:\n    TlsUnary: tls_target 0\n    size_t: tls_counter 0U\n"))
+            if: declarations = 0
+                return: 186
+            @lmx: methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    return: int\n    p2_tls_invoke:\n        return: c.tls_target(5)\n    p2_tls_discard:\n        c.tls_target(5)\n        return: 0\n    p2_tls_address_stable:\n        @TlsUnary: address @c.tls_target\n        return: address = @c.tls_target\n"))
+            if: methods = 0
+                return: 187
+            @char: detail := 0
+            @lmx: invalid_field := 0
+            @char: printed := L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "tls.lm2", refused_rule := @detail, refused_node := @invalid_field)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                return: 188
+            @char: output := Platform\name\environment("LMX_P2_TLS_PROBE_OUT")
+            if: output != 0
+                @: stream := Platform\path_mode\open(output "wb")
+                if: stream = 0
+                    Memory\address\free(printed)
+                    return: 192
+                size_t:
+                    bytes := Memory\text\measure(printed)
+                    written := Platform\stream_bytes_count\write(stream (cast: (@) printed) bytes)
+                Platform\stream\close(stream)
+                if: written != bytes
+                    Memory\address\free(printed)
+                    return: 193
+            if: c.strstr(printed "typedef int (*TlsUnary)(int input);") = 0 || c.strstr(printed "TlsUnary tls_target;") = 0 || c.strstr(printed "return LMX_TLS_PLACE(tls_target)(5);") = 0 || c.strstr(printed "\n    LMX_TLS_PLACE(tls_target)(5);") = 0 || c.strstr(printed "TlsUnary * address = &LMX_TLS_PLACE(tls_target);") = 0
+                Platform\text\line(printed)
+                Memory\address\free(printed)
+                return: 189
+            Memory\address\free(printed)
+            @lmx: wrong := L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    return: int\n    invalid:\n        return: c.tls_counter(5)\n"))
+            if: wrong = 0
+                return: 190
+            @char: rule := 0
+            @lmx: culprit := 0
+            @char: refused := L1Unit\write(arena := arena, declarations := declarations, methods := wrong, source := "tls.lm2", refused_rule := @rule, refused_node := @culprit)
+            if: refused != 0 || rule = 0 || c.strcmp(rule "a call through a C place needs a function pointer type") != 0 || L1Headers\heads\same(arena culprit "c.tls_counter" 13U) = 0
+                return: 191
+            return: 0
+    ---
+    arena_root:
+        @KernelArena: arena
+        return: int
+        # the text is the expected one when the two are equal byte for byte
+        same:
+            @char: text expected
+            return: int
+            run:
+                if: text = 0 || expected = 0
+                    return: 1
+                size_t: count := Memory\text\measure(expected)
+                if: Memory\text\measure(text) != count
+                    return: 1
+                if: Memory\left_right_count\compare(text expected count) != 0
+                    return: 1
+                return: 0
+        ---
+        checks:
+            # the three parts in order: the header of the declarations, the statics, a blank line, and the functions (static
+            # for Clock\ticks, which is not exported; the external group's method keeps its written name)
+            @lmx: declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
+            if: declarations = 0
+                return: 10
+            @lmx: methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nexternal:\n    lm_exported:\n        return\n"))
+            if: methods = 0
+                return: 11
+            # the functions of the unit are its entries and the methods they call (section 7q): here Clock\ticks is an entry
+            @BindingWork: ticks_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: ticks_work = 0
+                return: 14
+            @@: clock_cell := L1Graph\slot_at\address(methods 0U)
+            @lmx: clock_value := \clock_cell
+            @@: ticks_cell := L1Graph\slot_at\address(clock_value 1U)
+            @lmx: ticks_value := \ticks_cell
+            if: Binding\work_method\add(ticks_work ticks_value) < 0
+                return: 15
+            @char: unit_text := L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "unit.lm2", work := ticks_work)
+            if: unit_text = 0
+                return: 12
+            if: same\run(unit_text "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void);\nvoid lm_exported(void);\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void)\n{\n    return 1;\n}\nvoid lm_exported(void)\n{\n    return;\n}\n") != 0
+                return: 13
+            # A registry with no used places emits the same C.
+            @lmx: tls_declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\ntls:\n    size_t: tls_counter 0U\n"))
+            if: tls_declarations = 0
+                return: 180
+            @char: unused_tls := L1Unit\write(arena := arena, declarations := tls_declarations, methods := methods, source := "unit.lm2", work := ticks_work)
+            if: same\run(unused_tls unit_text) != 0
+                return: 181
+            Memory\address\free(unused_tls)
+            @lmx: tls_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    return: size_t\n    tls_probe:\n        c.tls_counter := 11U,\n        @size_t: address @c.tls_counter\n        return: c.tls_counter + \\address\n"))
+            if: tls_methods = 0
+                return: 182
+            @char: used_tls := L1Unit\write(arena := arena, declarations := tls_declarations, methods := tls_methods, source := "unit.lm2")
+            if: used_tls = 0 || c.strstr(used_tls "LMX_TLS_PLACE(tls_counter) = 11") = 0 || c.strstr(used_tls "&LMX_TLS_PLACE(tls_counter)") = 0 || c.strstr(used_tls "return LMX_TLS_PLACE(tls_counter)") = 0
+                return: 183
+            Memory\address\free(used_tls)
+            @lmx: atomic_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    atomic_probe:\n        int: state 0\n        int: next 7\n        c.LMX_ATOMIC_STORE(sizeof(int) @state @next c.LMX_ATOMIC_RELEASE)\n        return\n"))
+            if: atomic_methods = 0
+                return: 184
+            @char: used_atomics := L1Unit\write(arena := arena, declarations := declarations, methods := atomic_methods, source := "unit.lm2")
+            if: used_atomics = 0 || c.strstr(unit_text "LMX_USE_LIBATOMIC") != 0 || c.strstr(used_atomics "extern void __atomic_store(size_t") = 0 || c.strstr(used_atomics "LMX_ATOMIC_STORE(sizeof(int), &state, &next, LMX_ATOMIC_RELEASE)") = 0
+                return: 185
+            Memory\address\free(used_atomics)
+            int: tls_callable := TLS\run(arena)
+            if: tls_callable != 0
+                return: tls_callable
+            # a declaration the header refuses (an external item belongs to the methods root): the unit is 0 and the rule is the header's
+            @lmx: refused_declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    lm_x:\n        return\n"))
+            if: refused_declarations = 0
+                return: 20
+            @char: header_rule := 0
+            @lmx: header_node := 0
+            @char: refused_header := L1Unit\write(arena := arena, declarations := refused_declarations, methods := methods, source := "unit.lm2", refused_rule := @header_rule, refused_node := @header_node)
+            if: refused_header != 0
+                return: 21
+            if: header_rule = 0 || same\run(header_rule "a predef or external item is not written by the header unit yet") != 0
+                return: 22
+            # a methods root with a group that is no Structure: the unit is 0 and the rule is the one of the functions
+            @lmx: bad_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
+            if: bad_methods = 0
+                return: 30
+            @char: methods_rule := 0
+            @lmx: methods_node := 0
+            @char: refused_methods := L1Unit\write(arena := arena, declarations := declarations, methods := bad_methods, source := "unit.lm2", refused_rule := @methods_rule, refused_node := @methods_node)
+            if: refused_methods != 0
+                return: 31
+            if: methods_rule = 0 || same\run(methods_rule "a member of a unit group has no name (a unit group holds declarations and CODE methods, each named)") != 0
+                return: 32
+            # a prototype group in the declarations (L1_spec 21): each element declares a function, its declaration fields are its
+            # parameters in order, its return: is the result, void where it has none, and (void) where it has no parameter; the
+            # elements print in their order, after the includes and before the statics
+            @lmx: prototype_declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\nprototype:\n    lm_declared:\n        return: size_t\n        size_t: x\n    lm_void_params:\n        int: n\n    lm_none:\n        return: int\n"))
+            if: prototype_declarations = 0
+                return: 40
+            @char: declared_unit := L1Unit\write(arena := arena, declarations := prototype_declarations, methods := methods, source := "unit.lm2", work := ticks_work)
+            if: declared_unit = 0
+                return: 41
+            if: same\run(declared_unit "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nsize_t lm_declared(size_t x);\nvoid lm_void_params(int n);\nint lm_none(void);\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void);\nvoid lm_exported(void);\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void)\n{\n    return 1;\n}\nvoid lm_exported(void)\n{\n    return;\n}\n") != 0
+                return: 42
+            # a top-level group that no entry and no call reaches is data: Unused and its member never are not written (section 7q)
+            @lmx: unused_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nUnused:\n    never:\n        return: 2\nexternal:\n    lm_exported:\n        return\n"))
+            if: unused_methods = 0
+                return: 50
+            @@: unused_clock_cell := L1Graph\slot_at\address(unused_methods 0U)
+            @lmx: unused_clock := \unused_clock_cell
+            @@: unused_ticks_cell := L1Graph\slot_at\address(unused_clock 1U)
+            @lmx: unused_ticks := \unused_ticks_cell
+            @BindingWork: unused_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: unused_work = 0
+                return: 51
+            if: Binding\work_method\add(unused_work unused_ticks) < 0
+                return: 52
+            @char: unused_text := L1Unit\write(arena := arena, declarations := declarations, methods := unused_methods, source := "unit.lm2", work := unused_work)
+            if: unused_text = 0
+                return: 53
+            if: same\run(unused_text "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void);\nvoid lm_exported(void);\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void)\n{\n    return 1;\n}\nvoid lm_exported(void)\n{\n    return;\n}\n") != 0
+                return: 54
+            # the calls of the bodies (section 7q): Probe\run calls Clock\ticks() as a statement, and Clock\value returns Clock\ticks() as an
+            # expression. The test binds the entries, then every method they reach, from one walk of the unit, as the driver does; the unit
+            # is then written, and each call is written by the C name of its path
+            @lmx: call_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\n    value:\n        return: Clock\\ticks()\nProbe:\n    run:\n        Clock\\ticks()\n"))
+            if: call_methods = 0
+                return: 60
+            @@: call_clock_cell := L1Graph\slot_at\address(call_methods 0U)
+            @lmx: call_clock := \call_clock_cell
+            @@: call_value_cell := L1Graph\slot_at\address(call_clock 2U)
+            @lmx: call_value := \call_value_cell
+            @@: call_probe_cell := L1Graph\slot_at\address(call_methods 1U)
+            @lmx: call_probe := \call_probe_cell
+            @@: call_run_cell := L1Graph\slot_at\address(call_probe 0U)
+            @lmx: call_run := \call_run_cell, call_roots := Graph\arena_parent_count\create(arena 0 1U)
+            if: call_roots = 0
+                return: 61
+            @@: call_held := (cast: (@@) call_roots\storage)
+            call_held[0] := (cast: (@) call_methods)
+            @BindingWalk: call_walk := Binding\arena_roots_target_to_ref_walk\make(arena call_roots 0)
+            if: call_walk = 0
+                return: 62
+            @BindingWork: call_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: call_work = 0
+                return: 63
+            if: Binding\work_method\add(call_work call_value) < 0
+                return: 64
+            if: Binding\work_method\add(call_work call_run) < 0
+                return: 65
+            size_t: w := 0U
+            while: w < call_work\count
+                @lmx: call_item := (cast: (@lmx) call_work\items[w]), call_item_group := call_item\parent
+                @BindingRefusal: call_refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: call_refusal = 0
+                    return: 66
+                if: Binding\walk_group_code_refusal_work_to_int\bind(call_walk call_item_group call_item call_refusal call_work) != 0
+                    return: 67
+                w := w + 1U
+            @char: call_text := L1Unit\write(arena := arena, declarations := declarations, methods := call_methods, source := "unit.lm2", calls := call_walk, work := call_work)
+            if: call_text = 0
+                return: 68
+            if: same\run(call_text "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void);\nstatic int l_Clock_value_37b96be5e72eebd0(void);\nstatic void l_Probe_run_2134e1ec993f0cd0(void);\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void)\n{\n    return 1;\n}\nstatic int l_Clock_value_37b96be5e72eebd0(void)\n{\n    return l_Clock_ticks_8d65bb7db5b03e5b();\n}\nstatic void l_Probe_run_2134e1ec993f0cd0(void)\n{\n    l_Clock_ticks_8d65bb7db5b03e5b();\n}\n") != 0
+                return: 69
+            # the TYPE argument of sizeof has its class from binding (section 7r): sizeof(@byte) is sizeof(unsigned char *), sizeof(@) is
+            # sizeof(void *) and sizeof(int) is sizeof(int); the walk binds the method, which is the one function of the unit
+            @lmx: size_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    run:\n        size_t: n sizeof(@byte)\n        size_t: m sizeof(@)\n        size_t: k sizeof(int)\n"))
+            if: size_methods = 0
+                return: 70
+            @@: size_probe_cell := L1Graph\slot_at\address(size_methods 0U)
+            @lmx: size_probe := \size_probe_cell
+            @@: size_run_cell := L1Graph\slot_at\address(size_probe 0U)
+            @lmx: size_run := \size_run_cell, size_roots := Graph\arena_parent_count\create(arena 0 1U)
+            if: size_roots = 0
+                return: 71
+            @@: size_held := (cast: (@@) size_roots\storage)
+            size_held[0] := (cast: (@) size_methods)
+            @BindingWalk: size_walk := Binding\arena_roots_target_to_ref_walk\make(arena size_roots 0)
+            if: size_walk = 0
+                return: 72
+            @BindingWork: size_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: size_work = 0
+                return: 73
+            if: Binding\work_method\add(size_work size_run) < 0
+                return: 74
+            size_t: sw := 0U
+            while: sw < size_work\count
+                @lmx: size_item := (cast: (@lmx) size_work\items[sw]), size_item_group := size_item\parent
+                @BindingRefusal: size_refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: size_refusal = 0
+                    return: 75
+                if: Binding\walk_group_code_refusal_work_to_int\bind(size_walk size_item_group size_item size_refusal size_work) != 0
+                    return: 76
+                sw := sw + 1U
+            @char: size_text := L1Unit\write(arena := arena, declarations := declarations, methods := size_methods, source := "unit.lm2", calls := size_walk, work := size_work)
+            if: size_text = 0
+                return: 77
+            if: same\run(size_text "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nstatic void l_Probe_run_2134e1ec993f0cd0(void);\n\nstatic void l_Probe_run_2134e1ec993f0cd0(void)\n{\n    size_t n = sizeof(unsigned char *);\n    size_t m = sizeof(void *);\n    size_t k = sizeof(int);\n}\n") != 0
+                return: 78
+            # the TYPE argument of sys\alignof has its class from binding's log (section 7s): a system TYPE word and the bare @ are
+            # TYPEs there; a door word that names a TYPE of a layout record among the roots is case 9 (section 7s.1)
+            @lmx: type_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    run:\n        size_t: n1 sys\\alignof(int)\n        size_t: n2 sys\\alignof(@byte)\n        size_t: n3 sys\\alignof(@)\n"))
+            if: type_methods = 0
+                return: 80
+            @@: type_probe_cell := L1Graph\slot_at\address(type_methods 0U)
+            @lmx: type_probe := \type_probe_cell
+            @@: type_run_cell := L1Graph\slot_at\address(type_probe 0U)
+            @lmx: type_run := \type_run_cell, type_roots := Graph\arena_parent_count\create(arena 0 1U)
+            if: type_roots = 0
+                return: 81
+            @@: type_held := (cast: (@@) type_roots\storage)
+            type_held[0] := (cast: (@) type_methods)
+            @BindingWalk: type_walk := Binding\arena_roots_target_to_ref_walk\make(arena type_roots 0)
+            if: type_walk = 0
+                return: 82
+            @BindingWork: type_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: type_work = 0
+                return: 83
+            if: Binding\work_method\add(type_work type_run) < 0
+                return: 84
+            size_t: tw := 0U
+            while: tw < type_work\count
+                @lmx: type_item := (cast: (@lmx) type_work\items[tw]), type_item_group := type_item\parent
+                @BindingRefusal: type_refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: type_refusal = 0
+                    return: 85
+                if: Binding\walk_group_code_refusal_work_to_int\bind(type_walk type_item_group type_item type_refusal type_work) != 0
+                    return: 86
+                tw := tw + 1U
+            @char: type_text := L1Unit\write(arena := arena, declarations := declarations, methods := type_methods, source := "unit.lm2", calls := type_walk, work := type_work)
+            if: type_text = 0
+                return: 87
+            if: same\run(type_text "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nstatic void l_Probe_run_2134e1ec993f0cd0(void);\n\nstatic void l_Probe_run_2134e1ec993f0cd0(void)\n{\n    size_t n1 = offsetof(struct { char c; int v; }, v);\n    size_t n2 = offsetof(struct { char c; unsigned char * v; }, v);\n    size_t n3 = offsetof(struct { char c; void * v; }, v);\n}\n") != 0
+                return: 88
+            # case 9 (section 7s.1): a door word that names a TYPE of a layout record among the roots of the walk is a TYPE. The
+            # declaration c.timespec: reading takes the head of the TYPE struct timespec, and a declaration with a value is one line
+            @lmx: door_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    run:\n        c.timespec: reading sys\\c\\zero(c.timespec)\n"))
+            if: door_methods = 0
+                return: 89
+            @lmx: door_layout := L1Graph\read\source(PrinterCheck\arena_text\made(arena "layout:\n    timespec:\n        foreign: \"<time.h>\"\n        long: tv_sec\n"))
+            if: door_layout = 0
+                return: 90
+            @@: door_probe_cell := L1Graph\slot_at\address(door_methods 0U)
+            @lmx: door_probe := \door_probe_cell
+            @@: door_run_cell := L1Graph\slot_at\address(door_probe 0U)
+            @lmx: door_run := \door_run_cell, door_roots := Graph\arena_parent_count\create(arena 0 2U)
+            if: door_roots = 0
+                return: 91
+            @@: door_held := (cast: (@@) door_roots\storage)
+            door_held[0] := (cast: (@) door_methods)
+            door_held[1] := (cast: (@) door_layout)
+            @BindingWalk: door_walk := Binding\arena_roots_target_to_ref_walk\make(arena door_roots 0)
+            if: door_walk = 0
+                return: 92
+            @BindingWork: door_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: door_work = 0
+                return: 93
+            if: Binding\work_method\add(door_work door_run) < 0
+                return: 94
+            size_t: dw := 0U
+            while: dw < door_work\count
+                @lmx: door_item := (cast: (@lmx) door_work\items[dw]), door_item_group := door_item\parent
+                @BindingRefusal: door_refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: door_refusal = 0
+                    return: 95
+                if: Binding\walk_group_code_refusal_work_to_int\bind(door_walk door_item_group door_item door_refusal door_work) != 0
+                    return: 96
+                dw := dw + 1U
+            @char: door_text := L1Unit\write(arena := arena, declarations := declarations, methods := door_methods, source := "unit.lm2", calls := door_walk, work := door_work)
+            if: door_text = 0
+                return: 97
+            if: same\run(door_text "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nstatic void l_Probe_run_2134e1ec993f0cd0(void);\n\nstatic void l_Probe_run_2134e1ec993f0cd0(void)\n{\n    struct timespec reading = (struct timespec){0};\n}\n") != 0
+                return: 98
+            # the address of a method of the unit (H10; P5-LOWERING section 7.1): @Clock\ticks, a path that ends in a method that is not called, is the C
+            # function of that method by the name of its path, as a value and under a cast. The method is a function of the unit by the work (a call
+            # is what reaches one, and an address is not a call); the walk binds the last word of the path as a Structure by name
+            @lmx: addr_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nProbe:\n    run:\n        @: p cast: (@) @Clock\\ticks\n        @: q @Clock\\ticks\n"))
+            if: addr_methods = 0
+                return: 100
+            @@: addr_clock_cell := L1Graph\slot_at\address(addr_methods 0U)
+            @lmx: addr_clock := \addr_clock_cell
+            @@: addr_ticks_cell := L1Graph\slot_at\address(addr_clock 1U)
+            @lmx: addr_ticks := \addr_ticks_cell
+            @@: addr_probe_cell := L1Graph\slot_at\address(addr_methods 1U)
+            @lmx: addr_probe := \addr_probe_cell
+            @@: addr_run_cell := L1Graph\slot_at\address(addr_probe 0U)
+            @lmx: addr_run := \addr_run_cell, addr_roots := Graph\arena_parent_count\create(arena 0 1U)
+            if: addr_roots = 0
+                return: 101
+            @@: addr_held := (cast: (@@) addr_roots\storage)
+            addr_held[0] := (cast: (@) addr_methods)
+            @BindingWalk: addr_walk := Binding\arena_roots_target_to_ref_walk\make(arena addr_roots 0)
+            if: addr_walk = 0
+                return: 102
+            @BindingWork: addr_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: addr_work = 0
+                return: 103
+            if: Binding\work_method\add(addr_work addr_ticks) < 0
+                return: 104
+            if: Binding\work_method\add(addr_work addr_run) < 0
+                return: 105
+            size_t: aw := 0U
+            while: aw < addr_work\count
+                @lmx: addr_item := (cast: (@lmx) addr_work\items[aw]), addr_item_group := addr_item\parent
+                @BindingRefusal: addr_refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: addr_refusal = 0
+                    return: 106
+                if: Binding\walk_group_code_refusal_work_to_int\bind(addr_walk addr_item_group addr_item addr_refusal addr_work) != 0
+                    return: 107
+                aw := aw + 1U
+            @char: addr_text := L1Unit\write(arena := arena, declarations := declarations, methods := addr_methods, source := "unit.lm2", calls := addr_walk, work := addr_work)
+            if: addr_text = 0
+                return: 108
+            if: same\run(addr_text "/* generated by l1trans from unit.lm2 */\n\n#include <stdio.h>\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void);\nstatic void l_Probe_run_2134e1ec993f0cd0(void);\n\nstatic int l_Clock_ticks_8d65bb7db5b03e5b(void)\n{\n    return 1;\n}\nstatic void l_Probe_run_2134e1ec993f0cd0(void)\n{\n    void * p = ((void *)l_Clock_ticks_8d65bb7db5b03e5b);\n    void * q = l_Clock_ticks_8d65bb7db5b03e5b;\n}\n") != 0
+                return: 109
+            # a function pointer type the unit declares (H10; P5-LOWERING section 7.1): `fnptr: Bridge_1 (@Ctx: e; @: args) int` is a TYPE the walk of binding
+            # knows by its name, as it knows the records of the frames; a local of it is a declaration with a value, a cast to it is by value, and a variable of it
+            # is called as the pointer it is, with the context and the record of the places
+            @lmx: fn_declarations := L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Ctx\n    @@: cells 0\nfnptr: Bridge_1 (@Ctx: e; @: args) int\n"))
+            if: fn_declarations = 0
+                return: 110
+            @lmx: fn_methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    @Ctx: e\n    return: int\n    run:\n        @: x 0\n        Bridge_1: c cast: (Bridge_1) x\n        int: r c(e, x)\n        return: r\n"))
+            if: fn_methods = 0
+                return: 111
+            @@: fn_probe_cell := L1Graph\slot_at\address(fn_methods 0U)
+            @lmx: fn_probe := \fn_probe_cell
+            @@: fn_run_cell := L1Graph\slot_at\address(fn_probe 2U)
+            @lmx: fn_run := \fn_run_cell, fn_roots := Graph\arena_parent_count\create(arena 0 1U)
+            if: fn_roots = 0
+                return: 112
+            @@: fn_held := (cast: (@@) fn_roots\storage)
+            fn_held[0] := (cast: (@) fn_methods)
+            @BindingWalk: fn_walk := Binding\arena_roots_target_to_ref_walk\make(arena fn_roots 0)
+            if: fn_walk = 0
+                return: 113
+            fn_walk\declarations := fn_declarations
+            @BindingWork: fn_work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: fn_work = 0
+                return: 114
+            if: Binding\work_method\add(fn_work fn_run) < 0
+                return: 115
+            size_t: fw := 0U
+            while: fw < fn_work\count
+                @lmx: fn_item := (cast: (@lmx) fn_work\items[fw]), fn_item_group := fn_item\parent
+                @BindingRefusal: fn_refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: fn_refusal = 0
+                    return: 116
+                if: Binding\walk_group_code_refusal_work_to_int\bind(fn_walk fn_item_group fn_item fn_refusal fn_work) != 0
+                    return: 117
+                fw := fw + 1U
+            @char: fn_text := L1Unit\write(arena := arena, declarations := fn_declarations, methods := fn_methods, source := "unit.lm2", calls := fn_walk, work := fn_work)
+            if: fn_text = 0
+                return: 118
+            if: same\run(fn_text "/* generated by l1trans from unit.lm2 */\n\ntypedef struct Ctx Ctx;\n\nstruct Ctx {\n    void ** cells;\n};\n\ntypedef int (*Bridge_1)(Ctx * e, void * args);\n\nstatic int l_Probe_run_2134e1ec993f0cd0(Ctx * e);\n\nstatic int l_Probe_run_2134e1ec993f0cd0(Ctx * e)\n{\n    void * x = 0;\n    Bridge_1 c = ((Bridge_1)x);\n    int r = c(e, x);\n    return r;\n}\n") != 0
+                return: 119
+            return: 0

@@ -1,0 +1,19 @@
+# k1: the own lexically visible name before the same-named place of the caller (Astra; Fable, section 16, addition 1).
+# K under const: is written in the DATA of D before Read, which returns K\v; R0 holds its own K with another value.
+# Expected 7 from the DATA of D, one address of that K.
+@: D (
+    return: int
+    const:
+        K:
+            int: v 7
+        end: K
+    end: const
+    Read(
+        return: K\v
+    )
+)
+@: K (int: v 3)
+int: a 0
+a := D\Read()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

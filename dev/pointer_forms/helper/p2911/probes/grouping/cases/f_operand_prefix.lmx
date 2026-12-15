@@ -1,0 +1,9 @@
+# f_operand_prefix: a prefix (right-only) operand `myPre 5` -- mask 2 of run:13408-13421.
+Case:
+    int: seen 0
+    myPre:
+        depth: int
+        right: @int
+        PRIORITY: 120
+    run:
+        data\seen := 42

@@ -1,0 +1,10 @@
+# sig_tree, 4 Dec 2026 (coder): the P0 tree of the signature constructor spellings of the book.
+Case:
+    int: seen 0
+    run:
+        SumSignature :: (int: a; int: b; return: int)
+        f :: int -> (int int)
+        g :: (int -> (int int))
+        h :: int -> int
+        n :: int -> (int -> int)
+        data\seen := 42

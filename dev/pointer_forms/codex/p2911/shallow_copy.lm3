@@ -1,0 +1,63 @@
+Source:
+    int: item 7
+Other:
+    int: different 4
+Empty:
+Sources:
+    @: first @Source
+TwoSources:
+    @: first @Source
+    @: second @Other
+Observed:
+    int: seen 0
+    int: calls 0
+Factory:
+    return: @
+    source:
+        Observed\calls := Observed\calls + 1
+        return: @Source
+    end: source
+Case:
+    address:
+        @: whole @Source
+        Observed\seen := whole\item
+    fields:
+        @: whole (copy(@Source))
+        Observed\seen := whole\item
+    shared:
+        @: whole (copy(@Source))
+        whole\item := 9
+        Observed\seen := Source\item
+    replace_slot:
+        @: whole (copy(@Source))
+        whole[0] := @(Other\different)
+        Observed\seen := Source\item * 10 + whole\item
+    empty:
+        @: whole (copy(@Empty))
+        Observed\seen := length(whole) + 37
+    computed:
+        @: whole (copy(Factory\source()))
+        Observed\seen := whole\item
+    no_source:
+        @: whole (copy())
+        Observed\seen := length(whole) + 1
+    extra:
+        @: whole (copy(@Source; @Other))
+        Observed\seen := length(whole) + 1
+    scalar:
+        @: whole (copy(7))
+        Observed\seen := length(whole) + 1
+    skipped:
+        if: 0
+            @: whole (copy(Factory\source()))
+        ---
+        Observed\seen := Source\item
+    expanded:
+        @: whole (copy(Sources))
+        Observed\seen := whole\item
+    empty_link:
+        @: whole (copy(Empty))
+        Observed\seen := length(whole) + 1
+    two_links:
+        @: whole (copy(TwoSources))
+        Observed\seen := length(whole) + 1

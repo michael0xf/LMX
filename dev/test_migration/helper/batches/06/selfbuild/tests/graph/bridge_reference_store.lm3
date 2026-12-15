@@ -1,0 +1,29 @@
+# A reference returned by @ is stored into the typed field of W and written through (rule 43 shapes).
+@: W (
+    @: selected 0
+)
+@: D (
+    @: Box (
+        int: v 0
+    )
+    return: @
+    C(
+        return: node\Box
+    )
+)
+@: Observed (int: r 0)
+@: BridgeArea (
+    return: int
+    Bridge(
+        W\selected := D\C()
+        return: 7
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\r := BridgeArea\Bridge()
+        W\selected\v := 9
+    )
+)
+MainArea\main()

@@ -1,0 +1,57 @@
+# Diagnostic for 0f2fb14f71a7ef37329576fc54d3b8dcf0451657; not a normative expectation.
+# Exit 0 confirms: interior pointer accepted, physical one-past rejected by both consumers.
+OnePastProbe:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(1024U)
+        if: canonical = 0
+            return: 1
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        @KernelArena: other Message\canonical_chunk_size\open(canonical 4096U)
+        @KernelArena: scratch Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0 || other = 0 || scratch = 0
+            return: 2
+        @lmx: graph Graph\arena_parent_count\create(arena 0 1U)
+        if: graph = 0 || Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0 || Message\arena_graph\plain(scratch scratch\root) = 0
+            return: 3
+        @lmx: array Arrays\arena_description_parent_count_source\create(arena Types\arena_to_ref_lmx\characters(arena) 0 4U 0)
+        @lmx: pointer Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+        if: array = 0 || pointer = 0
+            return: 4
+        @char: inside (cast: (@char) array\storage) + 1U
+        @char: past (cast: (@char) array\storage) + 4U
+        @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(arena, (cast: (@byte) past))
+        if: region = 0 || region\owner != array || region\bytes != 4U || region\start != (cast: (@byte) array\storage)
+            return: 5
+        @byte: inner_record Records\arena_description_source\write(arena pointer @inside)
+        @byte: past_record Records\arena_description_source\write(arena pointer @past)
+        if: inner_record = 0 || past_record = 0
+            return: 6
+        if: GraphTransfer\arena_address\find(arena, (cast: (@byte) past)) != arena
+            return: 8
+        # The same graph first holds the interior pointer; it does not also hold the Array.
+        if: Graph\arena_owner_index_value\put(arena graph 0U inner_record) != 0
+            return: 7
+        if: Retention\scratch_owner_branch\collect(scratch arena graph) = 0
+            return: 10
+        @lmx: copied GraphTransfer\source_destination_graph_eternal_roots\copy(arena other graph 0)
+        if: copied = 0
+            return: 11
+        @@: slots (cast: (@@) copied\storage)
+        @@: moved (cast: (@@) slots[0])
+        @byte: address (cast: (@byte) \moved)
+        @KernelOwned: copied_region Arena\arena_address_to_ref_KernelOwned\read(other address)
+        if: copied_region = 0 || address != copied_region\start + 1U || address = (cast: (@byte) inside)
+            return: 12
+        Platform\text\line("one-past probe: interior retention and copy accepted")
+        # Only the reachable pointer changes. The physical end is never dereferenced.
+        if: Graph\arena_owner_index_value\put(arena graph 0U past_record) != 0
+            return: 13
+        if: Retention\scratch_owner_branch\collect(scratch arena graph) != 0
+            return: 20
+        if: GraphTransfer\source_destination_graph_eternal_roots\copy(arena other graph 0) != 0
+            return: 21
+        Platform\text\line("one-past probe: owner found, retention and copy refused")
+        if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(other) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 30
+        return: 0

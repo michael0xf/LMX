@@ -1,0 +1,8 @@
+ReadTIFFWriteRawTile:
+    tif :@image\tiff\libtiff\TIFF
+    tile :uint32_t
+    data :@
+    cc :image\tiff\libtiff\tmsize_t
+    return: image\tiff\libtiff\tmsize_t
+    run:
+        return: image\tiff\libtiff\TIFFWriteRawTile(tif tile data cc)

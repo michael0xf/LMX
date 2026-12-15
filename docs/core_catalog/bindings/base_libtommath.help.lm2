@@ -1,0 +1,102 @@
+C99Help_base_libtommath:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:libtommath"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "number.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_libtommath.lmx"
+    methodGuide :[]char "help/base_libtommath.md#method-capi_b86a2b9115a978ef"
+    Brief:
+        title :[]char "LibTomMath integers"
+        summary :[]char "Arbitrary-precision signed integers with explicit initialization and cleanup. Conversion buffers and arithmetic result objects remain caller owned."
+        operation :[]char "Look up the recommended Miller-Rabin trial count for a 2048-bit input."
+        nativeSymbol :[]char "mp_prime_rabin_miller_trials"
+        cDeclaration :[]char "int mp_prime_rabin_miller_trials ( int size ) MP_WUR"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.3.0"
+        license :[]char "Unlicense"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "Initialize each mp_int before use and clear every successfully initialized object."
+        upstreamNote01 :[]char "A text conversion needs a sized output buffer including its NUL terminator; a scalar char is not sufficient."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "LibTomMath — целые произвольной точности"
+            summary :[]char "Знаковые целые произвольной точности с явной инициализацией и освобождением. Буферы преобразования и объекты результатов принадлежат вызывающему."
+            operation :[]char "Чтение рекомендуемого числа проверок Миллера — Рабина для 2048-битного числа."
+            upstreamNote00 :[]char "Инициализируйте каждый mp_int перед использованием и освобождайте каждый успешно инициализированный объект."
+            upstreamNote01 :[]char "При преобразовании в текст выходной буфер должен вмещать результат и завершающий NUL; одной переменной char недостаточно."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_b86a2b9115a978ef"
+        adapter :[]char "number\\bigint\\prime_rabin_miller_trials"
+        call :[]char "number\\bigint\\prime_rabin_miller_trials"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            size :int 2048
+            return: int
+            run:
+                return: number\bigint\prime_rabin_miller_trials(size)
+    ---
+    Tests:
+        file :[]char "base_libtommath.help.lm2"
+        entry :[]char "C99Help_base_libtommath\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_libtommath\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Look up the recommended Miller-Rabin trial count for a 2048-bit input."
+        behavior:
+            return: int
+            check:
+                int:
+                    input00_00 := 2048
+                    actual00 := C99Help_base_libtommath\Examples\usage\run(input00_00)
+                if: actual00 != (6)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_rabin_miller_trials.c"
+            line :int 21
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The pinned table maps 2048 bits to 6 trials."
+            sha256 :[]char "aadbc876c2c8ce1881a98b5bd1755b6f33033b834913a1643b96934154973144"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_rabin_miller_trials.c"
+            line :int 32
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Exact sizes return their table entry."
+            sha256 :[]char "aadbc876c2c8ce1881a98b5bd1755b6f33033b834913a1643b96934154973144"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/collection/precision.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "09909b1ab7f24bfb69ea3f1e6907f04a0130a3abf38d38bdc9b2f2588e3a7194"
+        upstream000:
+            url :[]char "https://www.libtom.net/LibTomMath/"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://github.com/libtom/libtommath/archive/refs/tags/v1.3.0.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/libtom/libtommath"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_rabin_miller_trials.c"
+            line :int 32
+            kind :[]char "c_source"
+            symbol :[]char "mp_prime_rabin_miller_trials"
+            sha256 :[]char "aadbc876c2c8ce1881a98b5bd1755b6f33033b834913a1643b96934154973144"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=en#line-32"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=ru#line-32"

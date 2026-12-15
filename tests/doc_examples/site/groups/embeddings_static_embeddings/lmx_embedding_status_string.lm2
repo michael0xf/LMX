@@ -1,0 +1,2 @@
+const: address :@char ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+hasAddress :int (address != 0)

@@ -1,0 +1,4 @@
+ReadGetModState:
+    return: io\input\sdl\SDL_Keymod
+    run:
+        return: io\input\sdl\GetModState()

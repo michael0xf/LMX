@@ -1,0 +1,6 @@
+ProportionalResponse:
+    controller :@control\pid\PIDController
+    return: float
+    run:
+        float: desired := 3.0, actual := 1.0
+        return: control\pid\PIDController_Update(controller desired actual)

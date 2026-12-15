@@ -1,0 +1,1853 @@
+{
+  "date": "2026-12-13",
+  "scope": "Production source definitions, static source/dependency accounting only. Kernel bridge declarations and native implementation cost are not represented as working LMX bodies.",
+  "components": [
+    {
+      "id": 91,
+      "primary_definitions": [
+        "FxMaybe",
+        "FxSome",
+        "FxNone",
+        "FxBind"
+      ],
+      "primary": {
+        "characters": 405,
+        "lines": 26,
+        "utf8_bytes": 606
+      },
+      "shared_definitions": [
+        "FxAppend",
+        "FxApply",
+        "FxBindChain",
+        "FxBindOperandTail",
+        "FxBuild",
+        "FxCaptureFailures",
+        "FxCaptureOne",
+        "FxCaptureValue",
+        "FxConcat",
+        "FxDecimal",
+        "FxFailures",
+        "FxFormat",
+        "FxIndices",
+        "FxInputPolicy",
+        "FxLabels",
+        "FxMaybeActive",
+        "FxMaybeBindOperand",
+        "FxOne",
+        "FxOwnPolicy",
+        "FxRecordAdapter",
+        "FxRecordAdapterState",
+        "FxRecordConstructor",
+        "FxRecordOperands",
+        "FxSeqAllocate",
+        "FxSeqConcat",
+        "FxSeqInfo",
+        "FxSeqRead",
+        "FxSeqReverse",
+        "FxSeqSize",
+        "FxThrows",
+        "FxTry",
+        "FxTypeTokens"
+      ],
+      "shared": {
+        "characters": 8671,
+        "lines": 491,
+        "utf8_bytes": 13475
+      },
+      "external_or_failure_identifiers": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernel",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken"
+      ],
+      "definitions": [
+        {
+          "name": "FxAppend",
+          "source": "src/generic_runtime.lmx",
+          "characters": 141,
+          "lines": 7,
+          "utf8_bytes": 196,
+          "sha256": "d8bf367a156877fa4c181be0cb36e5d4b87a21f67fb98d1d062d39c9ea7f45eb"
+        },
+        {
+          "name": "FxApply",
+          "source": "src/generic_runtime.lmx",
+          "characters": 190,
+          "lines": 9,
+          "utf8_bytes": 272,
+          "sha256": "ab880fc3e614263a8cf5876e59388e68ade3fdd042c69ba7b4f8da51f4280f8f"
+        },
+        {
+          "name": "FxBind",
+          "source": "src/containers.lmx",
+          "characters": 200,
+          "lines": 11,
+          "utf8_bytes": 295,
+          "sha256": "dbe21fb5ba3b993598cca7871142a821192c50dcb1036604b20aecc2b307ecbb"
+        },
+        {
+          "name": "FxBindChain",
+          "source": "src/monadic_forms.lmx",
+          "characters": 254,
+          "lines": 16,
+          "utf8_bytes": 427,
+          "sha256": "eb2e37f0e0dc2c63068640b1cc8b0656861d0dd4e358c48c042f18aa97cbe097"
+        },
+        {
+          "name": "FxBindOperandTail",
+          "source": "src/monadic_forms.lmx",
+          "characters": 63,
+          "lines": 4,
+          "utf8_bytes": 83,
+          "sha256": "a3bbc4f9f05f316b7edf9473f7ccba2336daadb93f675f3ef4a4853a7a994db1"
+        },
+        {
+          "name": "FxBuild",
+          "source": "src/generic_functions.lmx",
+          "characters": 352,
+          "lines": 14,
+          "utf8_bytes": 496,
+          "sha256": "3ce0bc848fbcee1b4a41f22042bb8a7a9cbb37ea48298d91f424ff7ff984f3f7"
+        },
+        {
+          "name": "FxCaptureFailures",
+          "source": "src/generic_functions.lmx",
+          "characters": 123,
+          "lines": 7,
+          "utf8_bytes": 179,
+          "sha256": "077ecfb8a5d49696b93dfd39500a74d324905f793ddde0cda218a3a6c60ff20a"
+        },
+        {
+          "name": "FxCaptureOne",
+          "source": "src/generic_functions.lmx",
+          "characters": 193,
+          "lines": 7,
+          "utf8_bytes": 248,
+          "sha256": "0148ac017c90975ece0d012abb3c9cd40fedd554aafae277ffe1005478171fa2"
+        },
+        {
+          "name": "FxCaptureValue",
+          "source": "src/generic_functions.lmx",
+          "characters": 96,
+          "lines": 7,
+          "utf8_bytes": 141,
+          "sha256": "e81b4e4eddbe67379a32e31e4f0bcab832faa8f69faee1de8448011e4019e212"
+        },
+        {
+          "name": "FxConcat",
+          "source": "src/generic_functions.lmx",
+          "characters": 137,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "2506284dd8568a31afe6e1f15663bf78020867c1b0e736f5c6047291c01da62d"
+        },
+        {
+          "name": "FxDecimal",
+          "source": "src/generic_functions.lmx",
+          "characters": 129,
+          "lines": 8,
+          "utf8_bytes": 193,
+          "sha256": "bc649f855d3da935622ebcb66f64c9886a37c6a9871517f7d3f716e0252ff9bc"
+        },
+        {
+          "name": "FxFailures",
+          "source": "src/generic_runtime.lmx",
+          "characters": 167,
+          "lines": 7,
+          "utf8_bytes": 278,
+          "sha256": "ea35c6a2135d039480fdd6fa9c1e41e88ab11edbda446372b7df818314aed7af"
+        },
+        {
+          "name": "FxFormat",
+          "source": "src/coreStandardText.lmx",
+          "characters": 589,
+          "lines": 28,
+          "utf8_bytes": 934,
+          "sha256": "870432b3b58e552e83c6394a718c3a751c1dc2ddfa9ae55e4b996e086e0660dc"
+        },
+        {
+          "name": "FxIndices",
+          "source": "src/adapter_frames.lmx",
+          "characters": 199,
+          "lines": 14,
+          "utf8_bytes": 347,
+          "sha256": "617a613b62cf01fbd76760ec0806fb37190453eeb3079e2a530967eff3b8453b"
+        },
+        {
+          "name": "FxInputPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 106,
+          "lines": 8,
+          "utf8_bytes": 175,
+          "sha256": "fd064f60c6be25ee2baecdbb2dbfcc2d39c02cbbd0ee25b7c516d0798d44c073"
+        },
+        {
+          "name": "FxLabels",
+          "source": "src/generic_functions.lmx",
+          "characters": 236,
+          "lines": 14,
+          "utf8_bytes": 378,
+          "sha256": "f346c590b4e638d78cb4eacbf01cb36405cafee0d64b17e3edfebcd163e0d80b"
+        },
+        {
+          "name": "FxMaybe",
+          "source": "src/containers.lmx",
+          "characters": 32,
+          "lines": 3,
+          "utf8_bytes": 49,
+          "sha256": "f2f757a3754daa8ad865e68b0b9c847449f3077df0339375374deecfd50e0aec"
+        },
+        {
+          "name": "FxMaybeActive",
+          "source": "src/monadic_forms.lmx",
+          "characters": 69,
+          "lines": 5,
+          "utf8_bytes": 97,
+          "sha256": "71ad1763443fecfa98ab5374dcef0dfd3ebccea90b49b5f45d31872c3e779093"
+        },
+        {
+          "name": "FxMaybeBindOperand",
+          "source": "src/monadic_forms.lmx",
+          "characters": 159,
+          "lines": 8,
+          "utf8_bytes": 215,
+          "sha256": "e0e961404ad05f87aa8c66ab6f8a08a84b0cbbf91b2d5bd41140c956fbd5a274"
+        },
+        {
+          "name": "FxNone",
+          "source": "src/containers.lmx",
+          "characters": 54,
+          "lines": 4,
+          "utf8_bytes": 77,
+          "sha256": "7f07c1090e9e452af223ee8bc13f13c07201137b68c649a412ef5f9f42831407"
+        },
+        {
+          "name": "FxOne",
+          "source": "src/generic_runtime.lmx",
+          "characters": 82,
+          "lines": 8,
+          "utf8_bytes": 143,
+          "sha256": "f92ab23cf6385e229787e6a8b521adfdf43a467a2497389d3a601a8f4066a631"
+        },
+        {
+          "name": "FxOwnPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 424,
+          "lines": 16,
+          "utf8_bytes": 590,
+          "sha256": "5f1aeb1d3a6837303ee977d93f765acbe2b2afe57e50e4eb8f89ce4812e2b576"
+        },
+        {
+          "name": "FxRecordAdapter",
+          "source": "src/generic_functions.lmx",
+          "characters": 977,
+          "lines": 35,
+          "utf8_bytes": 1411,
+          "sha256": "18cd9961d7301bcdb55cd8f7c8606ac74e28f2be7a9dd3fb2b5965764a366681"
+        },
+        {
+          "name": "FxRecordAdapterState",
+          "source": "src/generic_functions.lmx",
+          "characters": 67,
+          "lines": 3,
+          "utf8_bytes": 84,
+          "sha256": "82bbd21f64d98e3bb2328be68f22ebc474cfd1997fe40b2b9e1669d416c18405"
+        },
+        {
+          "name": "FxRecordConstructor",
+          "source": "src/generic_functions.lmx",
+          "characters": 39,
+          "lines": 1,
+          "utf8_bytes": 45,
+          "sha256": "69c329f74b75e2aa9db7d3d49cf9395e37a25fa1b8b9ae5747c4cfc13d775362"
+        },
+        {
+          "name": "FxRecordOperands",
+          "source": "src/generic_functions.lmx",
+          "characters": 87,
+          "lines": 8,
+          "utf8_bytes": 133,
+          "sha256": "c65e34d1e7ed29fab05cd41cff288e97a9f15033a14b3aa957b5fe5c03b05a67"
+        },
+        {
+          "name": "FxSeqAllocate",
+          "source": "src/sequences_core.lmx",
+          "characters": 247,
+          "lines": 13,
+          "utf8_bytes": 371,
+          "sha256": "043b04fc3ec0520b54007f46825c2689d775abb19bd844ecedc1825095c03294"
+        },
+        {
+          "name": "FxSeqConcat",
+          "source": "src/sequences.lmx",
+          "characters": 939,
+          "lines": 43,
+          "utf8_bytes": 1554,
+          "sha256": "94868fccfb3579d4571a1eef80e2a47c69917c908a020b143850264599d5245b"
+        },
+        {
+          "name": "FxSeqInfo",
+          "source": "src/sequences_core.lmx",
+          "characters": 100,
+          "lines": 6,
+          "utf8_bytes": 140,
+          "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
+        },
+        {
+          "name": "FxSeqRead",
+          "source": "src/sequences_core.lmx",
+          "characters": 140,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
+        },
+        {
+          "name": "FxSeqReverse",
+          "source": "src/sequences.lmx",
+          "characters": 302,
+          "lines": 14,
+          "utf8_bytes": 458,
+          "sha256": "af8bb3ae5e0539201ecb20c0a17a3c3fbe5b9e0e66d6bcda06d5b3c6429aaafd"
+        },
+        {
+          "name": "FxSeqSize",
+          "source": "src/sequences_core.lmx",
+          "characters": 167,
+          "lines": 10,
+          "utf8_bytes": 271,
+          "sha256": "07b2113704141a17e5149bc4dfecf6178b2475214d22548985307ff088ab13ed"
+        },
+        {
+          "name": "FxSome",
+          "source": "src/containers.lmx",
+          "characters": 119,
+          "lines": 8,
+          "utf8_bytes": 182,
+          "sha256": "0d965aad112c1a00cd5f9b5e2c766948acb6a0bc4cdb79389d06b5dee8f99cb3"
+        },
+        {
+          "name": "FxThrows",
+          "source": "src/failures.lmx",
+          "characters": 1706,
+          "lines": 147,
+          "utf8_bytes": 2941,
+          "sha256": "8bcce66b740f85e341721f0e2875981dcc4ee29ff131d8d54b78fef2e55bee3a"
+        },
+        {
+          "name": "FxTry",
+          "source": "src/generic_runtime.lmx",
+          "characters": 161,
+          "lines": 7,
+          "utf8_bytes": 216,
+          "sha256": "d41a77fada87838c33eded3d2bf06fe0a134877360ca59696c5a39ecd1534f85"
+        },
+        {
+          "name": "FxTypeTokens",
+          "source": "src/generic_functions.lmx",
+          "characters": 30,
+          "lines": 3,
+          "utf8_bytes": 46,
+          "sha256": "da5d8c254555a2500fd464fd8c0ed2872a5fb7dee0006ca478deeec137983b7d"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "primary_definitions": [
+        "FxBounce",
+        "FxDone",
+        "FxMore",
+        "FxTrampoline"
+      ],
+      "primary": {
+        "characters": 575,
+        "lines": 34,
+        "utf8_bytes": 875
+      },
+      "shared_definitions": [
+        "FxAppend",
+        "FxApply",
+        "FxBuild",
+        "FxCaptureFailures",
+        "FxCaptureOne",
+        "FxCaptureValue",
+        "FxConcat",
+        "FxDecimal",
+        "FxFailures",
+        "FxFormat",
+        "FxIndices",
+        "FxInputPolicy",
+        "FxLabels",
+        "FxOne",
+        "FxOwnPolicy",
+        "FxRecordAdapter",
+        "FxRecordAdapterState",
+        "FxRecordConstructor",
+        "FxRecordOperands",
+        "FxSeqAllocate",
+        "FxSeqConcat",
+        "FxSeqInfo",
+        "FxSeqRead",
+        "FxSeqReverse",
+        "FxSeqSize",
+        "FxThrows",
+        "FxTry",
+        "FxTypeTokens"
+      ],
+      "shared": {
+        "characters": 8126,
+        "lines": 458,
+        "utf8_bytes": 12649
+      },
+      "external_or_failure_identifiers": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernel",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken"
+      ],
+      "definitions": [
+        {
+          "name": "FxAppend",
+          "source": "src/generic_runtime.lmx",
+          "characters": 141,
+          "lines": 7,
+          "utf8_bytes": 196,
+          "sha256": "d8bf367a156877fa4c181be0cb36e5d4b87a21f67fb98d1d062d39c9ea7f45eb"
+        },
+        {
+          "name": "FxApply",
+          "source": "src/generic_runtime.lmx",
+          "characters": 190,
+          "lines": 9,
+          "utf8_bytes": 272,
+          "sha256": "ab880fc3e614263a8cf5876e59388e68ade3fdd042c69ba7b4f8da51f4280f8f"
+        },
+        {
+          "name": "FxBounce",
+          "source": "src/containers.lmx",
+          "characters": 37,
+          "lines": 5,
+          "utf8_bytes": 73,
+          "sha256": "a6dd9a31c033c9afe3fb555df32e36b81ef914971c6e853fda90662c4f42f80f"
+        },
+        {
+          "name": "FxBuild",
+          "source": "src/generic_functions.lmx",
+          "characters": 352,
+          "lines": 14,
+          "utf8_bytes": 496,
+          "sha256": "3ce0bc848fbcee1b4a41f22042bb8a7a9cbb37ea48298d91f424ff7ff984f3f7"
+        },
+        {
+          "name": "FxCaptureFailures",
+          "source": "src/generic_functions.lmx",
+          "characters": 123,
+          "lines": 7,
+          "utf8_bytes": 179,
+          "sha256": "077ecfb8a5d49696b93dfd39500a74d324905f793ddde0cda218a3a6c60ff20a"
+        },
+        {
+          "name": "FxCaptureOne",
+          "source": "src/generic_functions.lmx",
+          "characters": 193,
+          "lines": 7,
+          "utf8_bytes": 248,
+          "sha256": "0148ac017c90975ece0d012abb3c9cd40fedd554aafae277ffe1005478171fa2"
+        },
+        {
+          "name": "FxCaptureValue",
+          "source": "src/generic_functions.lmx",
+          "characters": 96,
+          "lines": 7,
+          "utf8_bytes": 141,
+          "sha256": "e81b4e4eddbe67379a32e31e4f0bcab832faa8f69faee1de8448011e4019e212"
+        },
+        {
+          "name": "FxConcat",
+          "source": "src/generic_functions.lmx",
+          "characters": 137,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "2506284dd8568a31afe6e1f15663bf78020867c1b0e736f5c6047291c01da62d"
+        },
+        {
+          "name": "FxDecimal",
+          "source": "src/generic_functions.lmx",
+          "characters": 129,
+          "lines": 8,
+          "utf8_bytes": 193,
+          "sha256": "bc649f855d3da935622ebcb66f64c9886a37c6a9871517f7d3f716e0252ff9bc"
+        },
+        {
+          "name": "FxDone",
+          "source": "src/containers.lmx",
+          "characters": 118,
+          "lines": 8,
+          "utf8_bytes": 181,
+          "sha256": "7c22a3ae552228fc76df22dab051b6a54229b3d131da0a45edd87f030e0165fd"
+        },
+        {
+          "name": "FxFailures",
+          "source": "src/generic_runtime.lmx",
+          "characters": 167,
+          "lines": 7,
+          "utf8_bytes": 278,
+          "sha256": "ea35c6a2135d039480fdd6fa9c1e41e88ab11edbda446372b7df818314aed7af"
+        },
+        {
+          "name": "FxFormat",
+          "source": "src/coreStandardText.lmx",
+          "characters": 589,
+          "lines": 28,
+          "utf8_bytes": 934,
+          "sha256": "870432b3b58e552e83c6394a718c3a751c1dc2ddfa9ae55e4b996e086e0660dc"
+        },
+        {
+          "name": "FxIndices",
+          "source": "src/adapter_frames.lmx",
+          "characters": 199,
+          "lines": 14,
+          "utf8_bytes": 347,
+          "sha256": "617a613b62cf01fbd76760ec0806fb37190453eeb3079e2a530967eff3b8453b"
+        },
+        {
+          "name": "FxInputPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 106,
+          "lines": 8,
+          "utf8_bytes": 175,
+          "sha256": "fd064f60c6be25ee2baecdbb2dbfcc2d39c02cbbd0ee25b7c516d0798d44c073"
+        },
+        {
+          "name": "FxLabels",
+          "source": "src/generic_functions.lmx",
+          "characters": 236,
+          "lines": 14,
+          "utf8_bytes": 378,
+          "sha256": "f346c590b4e638d78cb4eacbf01cb36405cafee0d64b17e3edfebcd163e0d80b"
+        },
+        {
+          "name": "FxMore",
+          "source": "src/containers.lmx",
+          "characters": 219,
+          "lines": 11,
+          "utf8_bytes": 323,
+          "sha256": "17019f62c50aa643d60574f491c16fcf7b066958ab6b5ce7702d501b147d5440"
+        },
+        {
+          "name": "FxOne",
+          "source": "src/generic_runtime.lmx",
+          "characters": 82,
+          "lines": 8,
+          "utf8_bytes": 143,
+          "sha256": "f92ab23cf6385e229787e6a8b521adfdf43a467a2497389d3a601a8f4066a631"
+        },
+        {
+          "name": "FxOwnPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 424,
+          "lines": 16,
+          "utf8_bytes": 590,
+          "sha256": "5f1aeb1d3a6837303ee977d93f765acbe2b2afe57e50e4eb8f89ce4812e2b576"
+        },
+        {
+          "name": "FxRecordAdapter",
+          "source": "src/generic_functions.lmx",
+          "characters": 977,
+          "lines": 35,
+          "utf8_bytes": 1411,
+          "sha256": "18cd9961d7301bcdb55cd8f7c8606ac74e28f2be7a9dd3fb2b5965764a366681"
+        },
+        {
+          "name": "FxRecordAdapterState",
+          "source": "src/generic_functions.lmx",
+          "characters": 67,
+          "lines": 3,
+          "utf8_bytes": 84,
+          "sha256": "82bbd21f64d98e3bb2328be68f22ebc474cfd1997fe40b2b9e1669d416c18405"
+        },
+        {
+          "name": "FxRecordConstructor",
+          "source": "src/generic_functions.lmx",
+          "characters": 39,
+          "lines": 1,
+          "utf8_bytes": 45,
+          "sha256": "69c329f74b75e2aa9db7d3d49cf9395e37a25fa1b8b9ae5747c4cfc13d775362"
+        },
+        {
+          "name": "FxRecordOperands",
+          "source": "src/generic_functions.lmx",
+          "characters": 87,
+          "lines": 8,
+          "utf8_bytes": 133,
+          "sha256": "c65e34d1e7ed29fab05cd41cff288e97a9f15033a14b3aa957b5fe5c03b05a67"
+        },
+        {
+          "name": "FxSeqAllocate",
+          "source": "src/sequences_core.lmx",
+          "characters": 247,
+          "lines": 13,
+          "utf8_bytes": 371,
+          "sha256": "043b04fc3ec0520b54007f46825c2689d775abb19bd844ecedc1825095c03294"
+        },
+        {
+          "name": "FxSeqConcat",
+          "source": "src/sequences.lmx",
+          "characters": 939,
+          "lines": 43,
+          "utf8_bytes": 1554,
+          "sha256": "94868fccfb3579d4571a1eef80e2a47c69917c908a020b143850264599d5245b"
+        },
+        {
+          "name": "FxSeqInfo",
+          "source": "src/sequences_core.lmx",
+          "characters": 100,
+          "lines": 6,
+          "utf8_bytes": 140,
+          "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
+        },
+        {
+          "name": "FxSeqRead",
+          "source": "src/sequences_core.lmx",
+          "characters": 140,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
+        },
+        {
+          "name": "FxSeqReverse",
+          "source": "src/sequences.lmx",
+          "characters": 302,
+          "lines": 14,
+          "utf8_bytes": 458,
+          "sha256": "af8bb3ae5e0539201ecb20c0a17a3c3fbe5b9e0e66d6bcda06d5b3c6429aaafd"
+        },
+        {
+          "name": "FxSeqSize",
+          "source": "src/sequences_core.lmx",
+          "characters": 167,
+          "lines": 10,
+          "utf8_bytes": 271,
+          "sha256": "07b2113704141a17e5149bc4dfecf6178b2475214d22548985307ff088ab13ed"
+        },
+        {
+          "name": "FxThrows",
+          "source": "src/failures.lmx",
+          "characters": 1706,
+          "lines": 147,
+          "utf8_bytes": 2941,
+          "sha256": "8bcce66b740f85e341721f0e2875981dcc4ee29ff131d8d54b78fef2e55bee3a"
+        },
+        {
+          "name": "FxTrampoline",
+          "source": "src/containers.lmx",
+          "characters": 201,
+          "lines": 10,
+          "utf8_bytes": 295,
+          "sha256": "4361c30c92c6e7597e617133c65a79adb6fe0f77a9aa775ff11f69edde3b6b55"
+        },
+        {
+          "name": "FxTry",
+          "source": "src/generic_runtime.lmx",
+          "characters": 161,
+          "lines": 7,
+          "utf8_bytes": 216,
+          "sha256": "d41a77fada87838c33eded3d2bf06fe0a134877360ca59696c5a39ecd1534f85"
+        },
+        {
+          "name": "FxTypeTokens",
+          "source": "src/generic_functions.lmx",
+          "characters": 30,
+          "lines": 3,
+          "utf8_bytes": 46,
+          "sha256": "da5d8c254555a2500fd464fd8c0ed2872a5fb7dee0006ca478deeec137983b7d"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "primary_definitions": [
+        "FxAround"
+      ],
+      "primary": {
+        "characters": 399,
+        "lines": 16,
+        "utf8_bytes": 573
+      },
+      "shared_definitions": [
+        "FxAppend",
+        "FxApply",
+        "FxSeqAllocate",
+        "FxSeqConcat",
+        "FxSeqInfo",
+        "FxSeqRead",
+        "FxSeqSize",
+        "FxThrows",
+        "FxTry"
+      ],
+      "shared": {
+        "characters": 3791,
+        "lines": 249,
+        "utf8_bytes": 6160
+      },
+      "external_or_failure_identifiers": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernel",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken"
+      ],
+      "definitions": [
+        {
+          "name": "FxAppend",
+          "source": "src/generic_runtime.lmx",
+          "characters": 141,
+          "lines": 7,
+          "utf8_bytes": 196,
+          "sha256": "d8bf367a156877fa4c181be0cb36e5d4b87a21f67fb98d1d062d39c9ea7f45eb"
+        },
+        {
+          "name": "FxApply",
+          "source": "src/generic_runtime.lmx",
+          "characters": 190,
+          "lines": 9,
+          "utf8_bytes": 272,
+          "sha256": "ab880fc3e614263a8cf5876e59388e68ade3fdd042c69ba7b4f8da51f4280f8f"
+        },
+        {
+          "name": "FxAround",
+          "source": "src/generic_wrappers.lmx",
+          "characters": 399,
+          "lines": 16,
+          "utf8_bytes": 573,
+          "sha256": "0da1381725cc69d18928d57e148f619e2e05a33aec36256df85e7a504c842a05"
+        },
+        {
+          "name": "FxSeqAllocate",
+          "source": "src/sequences_core.lmx",
+          "characters": 247,
+          "lines": 13,
+          "utf8_bytes": 371,
+          "sha256": "043b04fc3ec0520b54007f46825c2689d775abb19bd844ecedc1825095c03294"
+        },
+        {
+          "name": "FxSeqConcat",
+          "source": "src/sequences.lmx",
+          "characters": 939,
+          "lines": 43,
+          "utf8_bytes": 1554,
+          "sha256": "94868fccfb3579d4571a1eef80e2a47c69917c908a020b143850264599d5245b"
+        },
+        {
+          "name": "FxSeqInfo",
+          "source": "src/sequences_core.lmx",
+          "characters": 100,
+          "lines": 6,
+          "utf8_bytes": 140,
+          "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
+        },
+        {
+          "name": "FxSeqRead",
+          "source": "src/sequences_core.lmx",
+          "characters": 140,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
+        },
+        {
+          "name": "FxSeqSize",
+          "source": "src/sequences_core.lmx",
+          "characters": 167,
+          "lines": 10,
+          "utf8_bytes": 271,
+          "sha256": "07b2113704141a17e5149bc4dfecf6178b2475214d22548985307ff088ab13ed"
+        },
+        {
+          "name": "FxThrows",
+          "source": "src/failures.lmx",
+          "characters": 1706,
+          "lines": 147,
+          "utf8_bytes": 2941,
+          "sha256": "8bcce66b740f85e341721f0e2875981dcc4ee29ff131d8d54b78fef2e55bee3a"
+        },
+        {
+          "name": "FxTry",
+          "source": "src/generic_runtime.lmx",
+          "characters": 161,
+          "lines": 7,
+          "utf8_bytes": 216,
+          "sha256": "d41a77fada87838c33eded3d2bf06fe0a134877360ca59696c5a39ecd1534f85"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "primary_definitions": [
+        "FxPartial"
+      ],
+      "primary": {
+        "characters": 501,
+        "lines": 16,
+        "utf8_bytes": 693
+      },
+      "shared_definitions": [
+        "FxAppend",
+        "FxApply",
+        "FxBooleanToken",
+        "FxBuild",
+        "FxCaptureOne",
+        "FxCapturePrefix",
+        "FxCaptureValue",
+        "FxConcat",
+        "FxDecimal",
+        "FxEngineState",
+        "FxEqualFields",
+        "FxEqualityTypes",
+        "FxFailureFilter",
+        "FxFailures",
+        "FxFormat",
+        "FxForwardEngine",
+        "FxFrameApply",
+        "FxFrameAttempt",
+        "FxFullPolicy",
+        "FxIndices",
+        "FxInputPolicy",
+        "FxLabels",
+        "FxOwnPolicy",
+        "FxPredicate",
+        "FxPredicateEngine",
+        "FxPredicateState",
+        "FxPrefixPolicy",
+        "FxRecordOperands",
+        "FxSeqAllocate",
+        "FxSeqBounds",
+        "FxSeqConcat",
+        "FxSeqInfo",
+        "FxSeqPredicate",
+        "FxSeqRead",
+        "FxSeqReverse",
+        "FxSeqSize",
+        "FxSeqSlice",
+        "FxSequenceDifference",
+        "FxSignatures",
+        "FxSlice",
+        "FxSourcePolicy",
+        "FxStageFailures",
+        "FxThrows",
+        "FxTry",
+        "FxTwo",
+        "FxValueSame",
+        "FxWrap"
+      ],
+      "shared": {
+        "characters": 14057,
+        "lines": 714,
+        "utf8_bytes": 21388
+      },
+      "external_or_failure_identifiers": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernel",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken"
+      ],
+      "definitions": [
+        {
+          "name": "FxAppend",
+          "source": "src/generic_runtime.lmx",
+          "characters": 141,
+          "lines": 7,
+          "utf8_bytes": 196,
+          "sha256": "d8bf367a156877fa4c181be0cb36e5d4b87a21f67fb98d1d062d39c9ea7f45eb"
+        },
+        {
+          "name": "FxApply",
+          "source": "src/generic_runtime.lmx",
+          "characters": 190,
+          "lines": 9,
+          "utf8_bytes": 272,
+          "sha256": "ab880fc3e614263a8cf5876e59388e68ade3fdd042c69ba7b4f8da51f4280f8f"
+        },
+        {
+          "name": "FxBooleanToken",
+          "source": "src/generic_combinators.lmx",
+          "characters": 24,
+          "lines": 2,
+          "utf8_bytes": 31,
+          "sha256": "2b76978c9a3c6a4b4b31ab664afebbb28a13f414dc58697ad7c30eb80394e533"
+        },
+        {
+          "name": "FxBuild",
+          "source": "src/generic_functions.lmx",
+          "characters": 352,
+          "lines": 14,
+          "utf8_bytes": 496,
+          "sha256": "3ce0bc848fbcee1b4a41f22042bb8a7a9cbb37ea48298d91f424ff7ff984f3f7"
+        },
+        {
+          "name": "FxCaptureOne",
+          "source": "src/generic_functions.lmx",
+          "characters": 193,
+          "lines": 7,
+          "utf8_bytes": 248,
+          "sha256": "0148ac017c90975ece0d012abb3c9cd40fedd554aafae277ffe1005478171fa2"
+        },
+        {
+          "name": "FxCapturePrefix",
+          "source": "src/generic_functions.lmx",
+          "characters": 381,
+          "lines": 15,
+          "utf8_bytes": 539,
+          "sha256": "d7b441807041ffd4a3f0b4554feda74a6e9f10318e5333dbc76fabef1d35cb32"
+        },
+        {
+          "name": "FxCaptureValue",
+          "source": "src/generic_functions.lmx",
+          "characters": 96,
+          "lines": 7,
+          "utf8_bytes": 141,
+          "sha256": "e81b4e4eddbe67379a32e31e4f0bcab832faa8f69faee1de8448011e4019e212"
+        },
+        {
+          "name": "FxConcat",
+          "source": "src/generic_functions.lmx",
+          "characters": 137,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "2506284dd8568a31afe6e1f15663bf78020867c1b0e736f5c6047291c01da62d"
+        },
+        {
+          "name": "FxDecimal",
+          "source": "src/generic_functions.lmx",
+          "characters": 129,
+          "lines": 8,
+          "utf8_bytes": 193,
+          "sha256": "bc649f855d3da935622ebcb66f64c9886a37c6a9871517f7d3f716e0252ff9bc"
+        },
+        {
+          "name": "FxEngineState",
+          "source": "src/generic_runtime.lmx",
+          "characters": 35,
+          "lines": 4,
+          "utf8_bytes": 63,
+          "sha256": "15e59e4b9bcacaed766f384c51457d3d320621d48113d0eb42e0c97576336d0a"
+        },
+        {
+          "name": "FxEqualFields",
+          "source": "src/coreComparisonGroups.lmx",
+          "characters": 264,
+          "lines": 15,
+          "utf8_bytes": 421,
+          "sha256": "2ffb86ca45b14b53c7cc96056f56f9394fb4185c00a6b44bd3a33aa25a6c30dc"
+        },
+        {
+          "name": "FxEqualityTypes",
+          "source": "src/generic_runtime.lmx",
+          "characters": 30,
+          "lines": 3,
+          "utf8_bytes": 46,
+          "sha256": "4d6b7e87f79682351c59ea769be92f8772c83867d98fa57492f59304945f252f"
+        },
+        {
+          "name": "FxFailureFilter",
+          "source": "src/generic_runtime.lmx",
+          "characters": 262,
+          "lines": 16,
+          "utf8_bytes": 441,
+          "sha256": "9b91e8e06fb12a148ea9e1dba65ea9851e0c39003065144bd3a4e4638d902f67"
+        },
+        {
+          "name": "FxFailures",
+          "source": "src/generic_runtime.lmx",
+          "characters": 167,
+          "lines": 7,
+          "utf8_bytes": 278,
+          "sha256": "ea35c6a2135d039480fdd6fa9c1e41e88ab11edbda446372b7df818314aed7af"
+        },
+        {
+          "name": "FxFormat",
+          "source": "src/coreStandardText.lmx",
+          "characters": 589,
+          "lines": 28,
+          "utf8_bytes": 934,
+          "sha256": "870432b3b58e552e83c6394a718c3a751c1dc2ddfa9ae55e4b996e086e0660dc"
+        },
+        {
+          "name": "FxForwardEngine",
+          "source": "src/adapter_frames.lmx",
+          "characters": 99,
+          "lines": 6,
+          "utf8_bytes": 138,
+          "sha256": "cd86f9636b3a61830cd89abb99130fd0d82e721e29349931055aec2c4d0b4378"
+        },
+        {
+          "name": "FxFrameApply",
+          "source": "src/adapter_frames.lmx",
+          "characters": 170,
+          "lines": 9,
+          "utf8_bytes": 246,
+          "sha256": "cdfca73338e2a6161990c3d6457e5a54c13b7e1dbed9fb6a110e4e9de1c89077"
+        },
+        {
+          "name": "FxFrameAttempt",
+          "source": "src/adapter_frames.lmx",
+          "characters": 109,
+          "lines": 6,
+          "utf8_bytes": 148,
+          "sha256": "f2fc37d0a9b3743457b5cd8029c46d363981a360db19c0390666deba40ad3ac5"
+        },
+        {
+          "name": "FxFullPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 219,
+          "lines": 7,
+          "utf8_bytes": 277,
+          "sha256": "a9a3de684679b0871e85c63815011b6bbbe3c52e1b2347f7ea8d297e9cb907ce"
+        },
+        {
+          "name": "FxIndices",
+          "source": "src/adapter_frames.lmx",
+          "characters": 199,
+          "lines": 14,
+          "utf8_bytes": 347,
+          "sha256": "617a613b62cf01fbd76760ec0806fb37190453eeb3079e2a530967eff3b8453b"
+        },
+        {
+          "name": "FxInputPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 106,
+          "lines": 8,
+          "utf8_bytes": 175,
+          "sha256": "fd064f60c6be25ee2baecdbb2dbfcc2d39c02cbbd0ee25b7c516d0798d44c073"
+        },
+        {
+          "name": "FxLabels",
+          "source": "src/generic_functions.lmx",
+          "characters": 236,
+          "lines": 14,
+          "utf8_bytes": 378,
+          "sha256": "f346c590b4e638d78cb4eacbf01cb36405cafee0d64b17e3edfebcd163e0d80b"
+        },
+        {
+          "name": "FxOwnPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 424,
+          "lines": 16,
+          "utf8_bytes": 590,
+          "sha256": "5f1aeb1d3a6837303ee977d93f765acbe2b2afe57e50e4eb8f89ce4812e2b576"
+        },
+        {
+          "name": "FxPartial",
+          "source": "src/generic_functions.lmx",
+          "characters": 501,
+          "lines": 16,
+          "utf8_bytes": 693,
+          "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21"
+        },
+        {
+          "name": "FxPredicate",
+          "source": "src/generic_combinators.lmx",
+          "characters": 395,
+          "lines": 12,
+          "utf8_bytes": 523,
+          "sha256": "4e81fcc075ac083b44c527309adf78dd060e5defeb85b9d38003065e7184eecb"
+        },
+        {
+          "name": "FxPredicateEngine",
+          "source": "src/generic_combinators.lmx",
+          "characters": 170,
+          "lines": 8,
+          "utf8_bytes": 236,
+          "sha256": "0e9ff7c066b9f6d51a152beb02a6bb6df618d32ed7a646026d149d9462678754"
+        },
+        {
+          "name": "FxPredicateState",
+          "source": "src/generic_combinators.lmx",
+          "characters": 31,
+          "lines": 2,
+          "utf8_bytes": 40,
+          "sha256": "6b437b93b656f21653952aa22b887757d31e6730845e763938d3dd29d6f74cc4"
+        },
+        {
+          "name": "FxPrefixPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 283,
+          "lines": 10,
+          "utf8_bytes": 383,
+          "sha256": "7bf10112a4f8ab08c620d44b29abe35b4008bd242f0aa375fbf04c641ddfe676"
+        },
+        {
+          "name": "FxRecordOperands",
+          "source": "src/generic_functions.lmx",
+          "characters": 87,
+          "lines": 8,
+          "utf8_bytes": 133,
+          "sha256": "c65e34d1e7ed29fab05cd41cff288e97a9f15033a14b3aa957b5fe5c03b05a67"
+        },
+        {
+          "name": "FxSeqAllocate",
+          "source": "src/sequences_core.lmx",
+          "characters": 247,
+          "lines": 13,
+          "utf8_bytes": 371,
+          "sha256": "043b04fc3ec0520b54007f46825c2689d775abb19bd844ecedc1825095c03294"
+        },
+        {
+          "name": "FxSeqBounds",
+          "source": "src/sequences_core.lmx",
+          "characters": 193,
+          "lines": 10,
+          "utf8_bytes": 285,
+          "sha256": "62b05505e6b0856a044d6b958d7e46c6956c4fe78146e06b3482806c958e5b37"
+        },
+        {
+          "name": "FxSeqConcat",
+          "source": "src/sequences.lmx",
+          "characters": 939,
+          "lines": 43,
+          "utf8_bytes": 1554,
+          "sha256": "94868fccfb3579d4571a1eef80e2a47c69917c908a020b143850264599d5245b"
+        },
+        {
+          "name": "FxSeqInfo",
+          "source": "src/sequences_core.lmx",
+          "characters": 100,
+          "lines": 6,
+          "utf8_bytes": 140,
+          "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
+        },
+        {
+          "name": "FxSeqPredicate",
+          "source": "src/sequences_core.lmx",
+          "characters": 147,
+          "lines": 10,
+          "utf8_bytes": 237,
+          "sha256": "4d4d0a8ba102ae712f6fc5b5b8cc7fdf887be2653558e14e3c777ec5b3d0ed47"
+        },
+        {
+          "name": "FxSeqRead",
+          "source": "src/sequences_core.lmx",
+          "characters": 140,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
+        },
+        {
+          "name": "FxSeqReverse",
+          "source": "src/sequences.lmx",
+          "characters": 302,
+          "lines": 14,
+          "utf8_bytes": 458,
+          "sha256": "af8bb3ae5e0539201ecb20c0a17a3c3fbe5b9e0e66d6bcda06d5b3c6429aaafd"
+        },
+        {
+          "name": "FxSeqSize",
+          "source": "src/sequences_core.lmx",
+          "characters": 167,
+          "lines": 10,
+          "utf8_bytes": 271,
+          "sha256": "07b2113704141a17e5149bc4dfecf6178b2475214d22548985307ff088ab13ed"
+        },
+        {
+          "name": "FxSeqSlice",
+          "source": "src/sequences.lmx",
+          "characters": 325,
+          "lines": 16,
+          "utf8_bytes": 503,
+          "sha256": "984cde99f38b1735158c4509680abbc77936859f842db492ac061acc62c88342"
+        },
+        {
+          "name": "FxSequenceDifference",
+          "source": "src/coreStandardLisp.lmx",
+          "characters": 764,
+          "lines": 35,
+          "utf8_bytes": 1208,
+          "sha256": "c194fb411c492f7468b327caf04990d073b92ae359be7f5513af672f61b3577f"
+        },
+        {
+          "name": "FxSignatures",
+          "source": "src/generic_functions.lmx",
+          "characters": 211,
+          "lines": 10,
+          "utf8_bytes": 308,
+          "sha256": "7c22a48eb64cc38ba2c5d90814bf9f421b6ebdb3a3ce1c705b3333f67832caf5"
+        },
+        {
+          "name": "FxSlice",
+          "source": "src/generic_functions.lmx",
+          "characters": 247,
+          "lines": 11,
+          "utf8_bytes": 364,
+          "sha256": "bd827fdc2b24c90e5bed5da0a4aac58ba587c0bd4dc57b90df1c889396bbd612"
+        },
+        {
+          "name": "FxSourcePolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 1045,
+          "lines": 42,
+          "utf8_bytes": 1621,
+          "sha256": "9c4b3758f9dd2c8325429845ec24f47078a958d1bb9f60eb1ac570068ca421e7"
+        },
+        {
+          "name": "FxStageFailures",
+          "source": "src/generic_functions.lmx",
+          "characters": 301,
+          "lines": 11,
+          "utf8_bytes": 405,
+          "sha256": "0b69d698605a388f0adb5cf71a8d988a9e10337fc65bc4dbd551101c496e546e"
+        },
+        {
+          "name": "FxThrows",
+          "source": "src/failures.lmx",
+          "characters": 1706,
+          "lines": 147,
+          "utf8_bytes": 2941,
+          "sha256": "8bcce66b740f85e341721f0e2875981dcc4ee29ff131d8d54b78fef2e55bee3a"
+        },
+        {
+          "name": "FxTry",
+          "source": "src/generic_runtime.lmx",
+          "characters": 161,
+          "lines": 7,
+          "utf8_bytes": 216,
+          "sha256": "d41a77fada87838c33eded3d2bf06fe0a134877360ca59696c5a39ecd1534f85"
+        },
+        {
+          "name": "FxTwo",
+          "source": "src/generic_runtime.lmx",
+          "characters": 102,
+          "lines": 9,
+          "utf8_bytes": 175,
+          "sha256": "236bd9abfe2e0e7d42bfde26ace4cf4647ddb478e5264a40f28eeae564cd74a8"
+        },
+        {
+          "name": "FxValueSame",
+          "source": "src/generic_runtime.lmx",
+          "characters": 477,
+          "lines": 20,
+          "utf8_bytes": 704,
+          "sha256": "1dc80baeeb4a3ce3fa5ff6ce2b4105a7b1edf44c31c09eff1d8415ddd5d3ca7b"
+        },
+        {
+          "name": "FxWrap",
+          "source": "src/generic_runtime.lmx",
+          "characters": 965,
+          "lines": 24,
+          "utf8_bytes": 1286,
+          "sha256": "1f08ddb90f53697a4ad2ca47874e4882817305544fe017bb08b5d53e6c75722b"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "role": "usage_companion",
+      "publication": "CURRY_ADAPTER_VARIANT.md",
+      "primary_definitions": [
+        "FxCurryState",
+        "FxLambdaMiddleEngine",
+        "FxLambdaStages",
+        "FxLambda"
+      ],
+      "primary": {
+        "characters": 1498,
+        "lines": 55,
+        "utf8_bytes": 2118
+      },
+      "shared_definitions": [
+        "FxAppend",
+        "FxApply",
+        "FxBooleanToken",
+        "FxBuild",
+        "FxCaptureOne",
+        "FxCaptureValue",
+        "FxConcat",
+        "FxDecimal",
+        "FxEngineState",
+        "FxEqualFields",
+        "FxEqualityTypes",
+        "FxFailureFilter",
+        "FxFailures",
+        "FxFormat",
+        "FxForwardEngine",
+        "FxFrameApply",
+        "FxFrameAttempt",
+        "FxFrameRead",
+        "FxFullPolicy",
+        "FxIndices",
+        "FxInputPolicy",
+        "FxLabels",
+        "FxOne",
+        "FxOwnPolicy",
+        "FxPredicate",
+        "FxPredicateEngine",
+        "FxPredicateState",
+        "FxRecordOperands",
+        "FxSeqAllocate",
+        "FxSeqBounds",
+        "FxSeqConcat",
+        "FxSeqInfo",
+        "FxSeqPredicate",
+        "FxSeqRead",
+        "FxSeqReverse",
+        "FxSeqSize",
+        "FxSeqSlice",
+        "FxSequenceDifference",
+        "FxSignatures",
+        "FxSlice",
+        "FxSourcePolicy",
+        "FxStageFailures",
+        "FxThrows",
+        "FxTry",
+        "FxTwo",
+        "FxTypeTokens",
+        "FxValueSame",
+        "FxWrap"
+      ],
+      "shared": {
+        "characters": 13665,
+        "lines": 708,
+        "utf8_bytes": 20879
+      },
+      "external_or_failure_identifiers": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernel",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken"
+      ],
+      "definitions": [
+        {
+          "name": "FxAppend",
+          "source": "src/generic_runtime.lmx",
+          "characters": 141,
+          "lines": 7,
+          "utf8_bytes": 196,
+          "sha256": "d8bf367a156877fa4c181be0cb36e5d4b87a21f67fb98d1d062d39c9ea7f45eb"
+        },
+        {
+          "name": "FxApply",
+          "source": "src/generic_runtime.lmx",
+          "characters": 190,
+          "lines": 9,
+          "utf8_bytes": 272,
+          "sha256": "ab880fc3e614263a8cf5876e59388e68ade3fdd042c69ba7b4f8da51f4280f8f"
+        },
+        {
+          "name": "FxBooleanToken",
+          "source": "src/generic_combinators.lmx",
+          "characters": 24,
+          "lines": 2,
+          "utf8_bytes": 31,
+          "sha256": "2b76978c9a3c6a4b4b31ab664afebbb28a13f414dc58697ad7c30eb80394e533"
+        },
+        {
+          "name": "FxBuild",
+          "source": "src/generic_functions.lmx",
+          "characters": 352,
+          "lines": 14,
+          "utf8_bytes": 496,
+          "sha256": "3ce0bc848fbcee1b4a41f22042bb8a7a9cbb37ea48298d91f424ff7ff984f3f7"
+        },
+        {
+          "name": "FxCaptureOne",
+          "source": "src/generic_functions.lmx",
+          "characters": 193,
+          "lines": 7,
+          "utf8_bytes": 248,
+          "sha256": "0148ac017c90975ece0d012abb3c9cd40fedd554aafae277ffe1005478171fa2"
+        },
+        {
+          "name": "FxCaptureValue",
+          "source": "src/generic_functions.lmx",
+          "characters": 96,
+          "lines": 7,
+          "utf8_bytes": 141,
+          "sha256": "e81b4e4eddbe67379a32e31e4f0bcab832faa8f69faee1de8448011e4019e212"
+        },
+        {
+          "name": "FxConcat",
+          "source": "src/generic_functions.lmx",
+          "characters": 137,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "2506284dd8568a31afe6e1f15663bf78020867c1b0e736f5c6047291c01da62d"
+        },
+        {
+          "name": "FxCurryState",
+          "source": "src/generic_functions.lmx",
+          "characters": 55,
+          "lines": 6,
+          "utf8_bytes": 105,
+          "sha256": "349494947aa07fb04d317ac5127749ed1a1a13939114d244750e960eef234926"
+        },
+        {
+          "name": "FxDecimal",
+          "source": "src/generic_functions.lmx",
+          "characters": 129,
+          "lines": 8,
+          "utf8_bytes": 193,
+          "sha256": "bc649f855d3da935622ebcb66f64c9886a37c6a9871517f7d3f716e0252ff9bc"
+        },
+        {
+          "name": "FxEngineState",
+          "source": "src/generic_runtime.lmx",
+          "characters": 35,
+          "lines": 4,
+          "utf8_bytes": 63,
+          "sha256": "15e59e4b9bcacaed766f384c51457d3d320621d48113d0eb42e0c97576336d0a"
+        },
+        {
+          "name": "FxEqualFields",
+          "source": "src/coreComparisonGroups.lmx",
+          "characters": 264,
+          "lines": 15,
+          "utf8_bytes": 421,
+          "sha256": "2ffb86ca45b14b53c7cc96056f56f9394fb4185c00a6b44bd3a33aa25a6c30dc"
+        },
+        {
+          "name": "FxEqualityTypes",
+          "source": "src/generic_runtime.lmx",
+          "characters": 30,
+          "lines": 3,
+          "utf8_bytes": 46,
+          "sha256": "4d6b7e87f79682351c59ea769be92f8772c83867d98fa57492f59304945f252f"
+        },
+        {
+          "name": "FxFailureFilter",
+          "source": "src/generic_runtime.lmx",
+          "characters": 262,
+          "lines": 16,
+          "utf8_bytes": 441,
+          "sha256": "9b91e8e06fb12a148ea9e1dba65ea9851e0c39003065144bd3a4e4638d902f67"
+        },
+        {
+          "name": "FxFailures",
+          "source": "src/generic_runtime.lmx",
+          "characters": 167,
+          "lines": 7,
+          "utf8_bytes": 278,
+          "sha256": "ea35c6a2135d039480fdd6fa9c1e41e88ab11edbda446372b7df818314aed7af"
+        },
+        {
+          "name": "FxFormat",
+          "source": "src/coreStandardText.lmx",
+          "characters": 589,
+          "lines": 28,
+          "utf8_bytes": 934,
+          "sha256": "870432b3b58e552e83c6394a718c3a751c1dc2ddfa9ae55e4b996e086e0660dc"
+        },
+        {
+          "name": "FxForwardEngine",
+          "source": "src/adapter_frames.lmx",
+          "characters": 99,
+          "lines": 6,
+          "utf8_bytes": 138,
+          "sha256": "cd86f9636b3a61830cd89abb99130fd0d82e721e29349931055aec2c4d0b4378"
+        },
+        {
+          "name": "FxFrameApply",
+          "source": "src/adapter_frames.lmx",
+          "characters": 170,
+          "lines": 9,
+          "utf8_bytes": 246,
+          "sha256": "cdfca73338e2a6161990c3d6457e5a54c13b7e1dbed9fb6a110e4e9de1c89077"
+        },
+        {
+          "name": "FxFrameAttempt",
+          "source": "src/adapter_frames.lmx",
+          "characters": 109,
+          "lines": 6,
+          "utf8_bytes": 148,
+          "sha256": "f2fc37d0a9b3743457b5cd8029c46d363981a360db19c0390666deba40ad3ac5"
+        },
+        {
+          "name": "FxFrameRead",
+          "source": "src/adapter_frames.lmx",
+          "characters": 160,
+          "lines": 8,
+          "utf8_bytes": 223,
+          "sha256": "9a100ecb22062560b867e7ff6c35ce17e7bb705d25a22e8d74fab99920b8b7b0"
+        },
+        {
+          "name": "FxFullPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 219,
+          "lines": 7,
+          "utf8_bytes": 277,
+          "sha256": "a9a3de684679b0871e85c63815011b6bbbe3c52e1b2347f7ea8d297e9cb907ce"
+        },
+        {
+          "name": "FxIndices",
+          "source": "src/adapter_frames.lmx",
+          "characters": 199,
+          "lines": 14,
+          "utf8_bytes": 347,
+          "sha256": "617a613b62cf01fbd76760ec0806fb37190453eeb3079e2a530967eff3b8453b"
+        },
+        {
+          "name": "FxInputPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 106,
+          "lines": 8,
+          "utf8_bytes": 175,
+          "sha256": "fd064f60c6be25ee2baecdbb2dbfcc2d39c02cbbd0ee25b7c516d0798d44c073"
+        },
+        {
+          "name": "FxLabels",
+          "source": "src/generic_functions.lmx",
+          "characters": 236,
+          "lines": 14,
+          "utf8_bytes": 378,
+          "sha256": "f346c590b4e638d78cb4eacbf01cb36405cafee0d64b17e3edfebcd163e0d80b"
+        },
+        {
+          "name": "FxLambda",
+          "source": "src/generic_functions.lmx",
+          "characters": 180,
+          "lines": 7,
+          "utf8_bytes": 237,
+          "sha256": "23dd65e5f6a52faa8ad81a8dc4b3a4fb70aa6ea8de2dba0e66acba6c91f3923b"
+        },
+        {
+          "name": "FxLambdaMiddleEngine",
+          "source": "src/generic_functions.lmx",
+          "characters": 424,
+          "lines": 12,
+          "utf8_bytes": 555,
+          "sha256": "f4c8da5b2fe186c2f443da578f53ced058d4c23b6a93484b6b289f996c586c15"
+        },
+        {
+          "name": "FxLambdaStages",
+          "source": "src/generic_functions.lmx",
+          "characters": 839,
+          "lines": 30,
+          "utf8_bytes": 1218,
+          "sha256": "ba8360b1eedbf686c8982eca919bd2fd11ba5b3e1e7564dadc419f105cbf05ed"
+        },
+        {
+          "name": "FxOne",
+          "source": "src/generic_runtime.lmx",
+          "characters": 82,
+          "lines": 8,
+          "utf8_bytes": 143,
+          "sha256": "f92ab23cf6385e229787e6a8b521adfdf43a467a2497389d3a601a8f4066a631"
+        },
+        {
+          "name": "FxOwnPolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 424,
+          "lines": 16,
+          "utf8_bytes": 590,
+          "sha256": "5f1aeb1d3a6837303ee977d93f765acbe2b2afe57e50e4eb8f89ce4812e2b576"
+        },
+        {
+          "name": "FxPredicate",
+          "source": "src/generic_combinators.lmx",
+          "characters": 395,
+          "lines": 12,
+          "utf8_bytes": 523,
+          "sha256": "4e81fcc075ac083b44c527309adf78dd060e5defeb85b9d38003065e7184eecb"
+        },
+        {
+          "name": "FxPredicateEngine",
+          "source": "src/generic_combinators.lmx",
+          "characters": 170,
+          "lines": 8,
+          "utf8_bytes": 236,
+          "sha256": "0e9ff7c066b9f6d51a152beb02a6bb6df618d32ed7a646026d149d9462678754"
+        },
+        {
+          "name": "FxPredicateState",
+          "source": "src/generic_combinators.lmx",
+          "characters": 31,
+          "lines": 2,
+          "utf8_bytes": 40,
+          "sha256": "6b437b93b656f21653952aa22b887757d31e6730845e763938d3dd29d6f74cc4"
+        },
+        {
+          "name": "FxRecordOperands",
+          "source": "src/generic_functions.lmx",
+          "characters": 87,
+          "lines": 8,
+          "utf8_bytes": 133,
+          "sha256": "c65e34d1e7ed29fab05cd41cff288e97a9f15033a14b3aa957b5fe5c03b05a67"
+        },
+        {
+          "name": "FxSeqAllocate",
+          "source": "src/sequences_core.lmx",
+          "characters": 247,
+          "lines": 13,
+          "utf8_bytes": 371,
+          "sha256": "043b04fc3ec0520b54007f46825c2689d775abb19bd844ecedc1825095c03294"
+        },
+        {
+          "name": "FxSeqBounds",
+          "source": "src/sequences_core.lmx",
+          "characters": 193,
+          "lines": 10,
+          "utf8_bytes": 285,
+          "sha256": "62b05505e6b0856a044d6b958d7e46c6956c4fe78146e06b3482806c958e5b37"
+        },
+        {
+          "name": "FxSeqConcat",
+          "source": "src/sequences.lmx",
+          "characters": 939,
+          "lines": 43,
+          "utf8_bytes": 1554,
+          "sha256": "94868fccfb3579d4571a1eef80e2a47c69917c908a020b143850264599d5245b"
+        },
+        {
+          "name": "FxSeqInfo",
+          "source": "src/sequences_core.lmx",
+          "characters": 100,
+          "lines": 6,
+          "utf8_bytes": 140,
+          "sha256": "e57ff1719f6d294e792be799bc2eefc42e856c665a5913c87da1c8fe96bd4a77"
+        },
+        {
+          "name": "FxSeqPredicate",
+          "source": "src/sequences_core.lmx",
+          "characters": 147,
+          "lines": 10,
+          "utf8_bytes": 237,
+          "sha256": "4d4d0a8ba102ae712f6fc5b5b8cc7fdf887be2653558e14e3c777ec5b3d0ed47"
+        },
+        {
+          "name": "FxSeqRead",
+          "source": "src/sequences_core.lmx",
+          "characters": 140,
+          "lines": 7,
+          "utf8_bytes": 191,
+          "sha256": "135d51fc4e83affce4d006278afec941a77260f449fdda2abc2a4984e9b69948"
+        },
+        {
+          "name": "FxSeqReverse",
+          "source": "src/sequences.lmx",
+          "characters": 302,
+          "lines": 14,
+          "utf8_bytes": 458,
+          "sha256": "af8bb3ae5e0539201ecb20c0a17a3c3fbe5b9e0e66d6bcda06d5b3c6429aaafd"
+        },
+        {
+          "name": "FxSeqSize",
+          "source": "src/sequences_core.lmx",
+          "characters": 167,
+          "lines": 10,
+          "utf8_bytes": 271,
+          "sha256": "07b2113704141a17e5149bc4dfecf6178b2475214d22548985307ff088ab13ed"
+        },
+        {
+          "name": "FxSeqSlice",
+          "source": "src/sequences.lmx",
+          "characters": 325,
+          "lines": 16,
+          "utf8_bytes": 503,
+          "sha256": "984cde99f38b1735158c4509680abbc77936859f842db492ac061acc62c88342"
+        },
+        {
+          "name": "FxSequenceDifference",
+          "source": "src/coreStandardLisp.lmx",
+          "characters": 764,
+          "lines": 35,
+          "utf8_bytes": 1208,
+          "sha256": "c194fb411c492f7468b327caf04990d073b92ae359be7f5513af672f61b3577f"
+        },
+        {
+          "name": "FxSignatures",
+          "source": "src/generic_functions.lmx",
+          "characters": 211,
+          "lines": 10,
+          "utf8_bytes": 308,
+          "sha256": "7c22a48eb64cc38ba2c5d90814bf9f421b6ebdb3a3ce1c705b3333f67832caf5"
+        },
+        {
+          "name": "FxSlice",
+          "source": "src/generic_functions.lmx",
+          "characters": 247,
+          "lines": 11,
+          "utf8_bytes": 364,
+          "sha256": "bd827fdc2b24c90e5bed5da0a4aac58ba587c0bd4dc57b90df1c889396bbd612"
+        },
+        {
+          "name": "FxSourcePolicy",
+          "source": "src/adapter_frames.lmx",
+          "characters": 1045,
+          "lines": 42,
+          "utf8_bytes": 1621,
+          "sha256": "9c4b3758f9dd2c8325429845ec24f47078a958d1bb9f60eb1ac570068ca421e7"
+        },
+        {
+          "name": "FxStageFailures",
+          "source": "src/generic_functions.lmx",
+          "characters": 301,
+          "lines": 11,
+          "utf8_bytes": 405,
+          "sha256": "0b69d698605a388f0adb5cf71a8d988a9e10337fc65bc4dbd551101c496e546e"
+        },
+        {
+          "name": "FxThrows",
+          "source": "src/failures.lmx",
+          "characters": 1706,
+          "lines": 147,
+          "utf8_bytes": 2941,
+          "sha256": "8bcce66b740f85e341721f0e2875981dcc4ee29ff131d8d54b78fef2e55bee3a"
+        },
+        {
+          "name": "FxTry",
+          "source": "src/generic_runtime.lmx",
+          "characters": 161,
+          "lines": 7,
+          "utf8_bytes": 216,
+          "sha256": "d41a77fada87838c33eded3d2bf06fe0a134877360ca59696c5a39ecd1534f85"
+        },
+        {
+          "name": "FxTwo",
+          "source": "src/generic_runtime.lmx",
+          "characters": 102,
+          "lines": 9,
+          "utf8_bytes": 175,
+          "sha256": "236bd9abfe2e0e7d42bfde26ace4cf4647ddb478e5264a40f28eeae564cd74a8"
+        },
+        {
+          "name": "FxTypeTokens",
+          "source": "src/generic_functions.lmx",
+          "characters": 30,
+          "lines": 3,
+          "utf8_bytes": 46,
+          "sha256": "da5d8c254555a2500fd464fd8c0ed2872a5fb7dee0006ca478deeec137983b7d"
+        },
+        {
+          "name": "FxValueSame",
+          "source": "src/generic_runtime.lmx",
+          "characters": 477,
+          "lines": 20,
+          "utf8_bytes": 704,
+          "sha256": "1dc80baeeb4a3ce3fa5ff6ce2b4105a7b1edf44c31c09eff1d8415ddd5d3ca7b"
+        },
+        {
+          "name": "FxWrap",
+          "source": "src/generic_runtime.lmx",
+          "characters": 965,
+          "lines": 24,
+          "utf8_bytes": 1286,
+          "sha256": "1f08ddb90f53697a4ad2ca47874e4882817305544fe017bb08b5d53e6c75722b"
+        }
+      ]
+    }
+  ],
+  "unique_required_definitions": [
+    "FxAppend",
+    "FxApply",
+    "FxAround",
+    "FxBind",
+    "FxBindChain",
+    "FxBindOperandTail",
+    "FxBooleanToken",
+    "FxBounce",
+    "FxBuild",
+    "FxCaptureFailures",
+    "FxCaptureOne",
+    "FxCapturePrefix",
+    "FxCaptureValue",
+    "FxConcat",
+    "FxCurryState",
+    "FxDecimal",
+    "FxDone",
+    "FxEngineState",
+    "FxEqualFields",
+    "FxEqualityTypes",
+    "FxFailureFilter",
+    "FxFailures",
+    "FxFormat",
+    "FxForwardEngine",
+    "FxFrameApply",
+    "FxFrameAttempt",
+    "FxFrameRead",
+    "FxFullPolicy",
+    "FxIndices",
+    "FxInputPolicy",
+    "FxLabels",
+    "FxLambda",
+    "FxLambdaMiddleEngine",
+    "FxLambdaStages",
+    "FxMaybe",
+    "FxMaybeActive",
+    "FxMaybeBindOperand",
+    "FxMore",
+    "FxNone",
+    "FxOne",
+    "FxOwnPolicy",
+    "FxPartial",
+    "FxPredicate",
+    "FxPredicateEngine",
+    "FxPredicateState",
+    "FxPrefixPolicy",
+    "FxRecordAdapter",
+    "FxRecordAdapterState",
+    "FxRecordConstructor",
+    "FxRecordOperands",
+    "FxSeqAllocate",
+    "FxSeqBounds",
+    "FxSeqConcat",
+    "FxSeqInfo",
+    "FxSeqPredicate",
+    "FxSeqRead",
+    "FxSeqReverse",
+    "FxSeqSize",
+    "FxSeqSlice",
+    "FxSequenceDifference",
+    "FxSignatures",
+    "FxSlice",
+    "FxSome",
+    "FxSourcePolicy",
+    "FxStageFailures",
+    "FxThrows",
+    "FxTrampoline",
+    "FxTry",
+    "FxTwo",
+    "FxTypeTokens",
+    "FxValueSame",
+    "FxWrap"
+  ],
+  "unique_required_total": {
+    "characters": 19458,
+    "lines": 959,
+    "utf8_bytes": 29222
+  },
+  "unique_shared_excluding_all_primary": {
+    "characters": 16080,
+    "lines": 812,
+    "utf8_bytes": 24352
+  },
+  "public_bundle": [
+    {
+      "source": "src/public.lmx",
+      "characters": 6273,
+      "lines": 222,
+      "utf8_bytes": 9554,
+      "sha256": "ab42a7c320da1104ae3867615080198bcdd848579a94fc9685258edf57def2c8"
+    }
+  ]
+}

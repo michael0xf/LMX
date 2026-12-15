@@ -1,0 +1,6 @@
+fn: pf_m02 (@int: values; size_t: n) int
+    @@char: names 0
+    if: n = 0U
+        return: 0
+    return: 1
+end: pf_m02

@@ -1,0 +1,13 @@
+Example:
+    items :[]int
+    return: int
+    run:
+        int:
+            total := 0
+            i := 0
+        while: i < length(items)
+            value :int items[i]
+            if: value % 2 != 0
+                total += value * value
+            i += 1
+        return: total

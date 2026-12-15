@@ -1,0 +1,7 @@
+FirstTag:
+    context :@document\binary\qcbor\QCBORDecodeContext
+    const: item :@document\binary\qcbor\QCBORItem
+    return: uint64_t
+    run:
+        index :uint32_t 0
+        return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)

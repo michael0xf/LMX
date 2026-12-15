@@ -1,0 +1,11 @@
+Model:
+    size_t: value 41U
+end: Model
+
+fn: keep () int
+    return: 0
+end: keep
+
+fresh_branch_xyz: merge: Model
+sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
+return

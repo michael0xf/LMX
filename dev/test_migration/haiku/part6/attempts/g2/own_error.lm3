@@ -1,0 +1,9 @@
+@: fail_case (
+    int: x 0
+    return: int
+    fail(
+        x := 9
+        return: 1 / 0
+    )
+)
+int: result fail_case\fail()

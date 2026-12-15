@@ -1,0 +1,1 @@
+FxRegisterOperator\register(@(FxStdCut\take) FxOperatorTemplates\binary)

@@ -1,0 +1,24 @@
+# Lowering-only input. The entry's uninitialized Array is not executed: it
+# isolates the generated binding of an Array value and a pointer to an Array.
+ArrayValue:
+    values :[]int
+    return: int
+    read:
+        return: values[0]
+ArrayPointer:
+    values :@[]int
+    return: int
+    read:
+        return: values[0]
+PlainPointer:
+    values :@int
+    return: int
+    read:
+        return: values[0]
+ArrayBinding:
+    original :[]int
+    scalar :int 3
+    return: int
+    run:
+        value :int ArrayValue\read(original)
+        return: value + ArrayPointer\read(@original) + PlainPointer\read(@scalar)

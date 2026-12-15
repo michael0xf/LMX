@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool math\linear\cglm\glmc_uniscaled(m)
+if: flag
+    matches += 1

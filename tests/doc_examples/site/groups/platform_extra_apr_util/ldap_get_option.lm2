@@ -1,0 +1,5 @@
+version :int 0
+detail :@os\apr_util\apr_ldap_err_t
+int:
+    status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+    usesV3 := status = 0 && version = 3

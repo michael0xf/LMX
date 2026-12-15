@@ -1,0 +1,19 @@
+# Witness: a declaration among the arguments takes its position like any actual; the call is refused, answer 4 (Р158).
+@: Observed (
+    int: seen 0
+)
+@: GArea (
+    int: a
+    int: b
+    return: int
+    g(
+        return: a * 10 + b
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := GArea\g(int: b 2; 5)
+    )
+)
+MainArea\main()

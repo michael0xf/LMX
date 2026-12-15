@@ -1,0 +1,6 @@
+int: idx 1
+struct D
+    int: field 10
+    int: field 20
+D: d
+@: g d\[idx]field

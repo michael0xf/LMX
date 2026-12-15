@@ -1,0 +1,86 @@
+# A declaration `T: name literal` of a catalog row other than int is a leaf of that row, named at its value: the
+# normal builder makes it (the general leaf writer, lm_graph_build_leaf), before any execution. The two leaves are read
+# back through the restorer (lmx_graph_leaf_read): the description of the row size_t, its ABI and the wide C value.
+# gt_check answers 7 when every check passes.
+predef: "l2src/l2_graph_build.lm1"
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_graph_run.h.lm1"
+predef: "l2src/lmx_walk_values.h.lm1"
+predef: "l2src/lmx_value_owned.h.lm1"
+predef: "l2src/lmx_gc.h.lm1"
+predef: "l2src/lmx_call.h.lm1"
+predef: "l2src/lmx_pool.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+predef: "l2src/lmx_primitive_profile.h.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+fn: gt_binding (@: name char; @@: description void) const: @: c.LmxScalarABI
+    return: c.lmx_graph_scalar_binding(c.lmx_graph_intern(name, c.strlen(name)), description)
+
+# The field of root named name at its value; 0 when there is none.
+fn: gt_named (c.LmxGraph@: g; c.Lmx@: root; @: name char) @
+    @: cell 0
+    size_t: i 0U
+    while: i < c.lmx_graph_count(root)
+        cell := c.lmx_graph_get_in(g, root, i)
+        if: cell != 0 && c.lmx_graph_name_of(g, cell) != 0 && c.strcmp(c.lmx_graph_name_of(g, cell), name) = 0
+            return: cell
+        i := i + 1U
+    ---
+    return: 0
+
+# Is cell a leaf of the row size_t holding magnitude: kind 10, the row description of size_t as the restorer answers
+# it, the ABI of the row, a value as wide as size_t, and its value? 0, or the number of the failed check.
+fn: gt_leaf (c.LmxGraph@: g; @: cell; const: (@: abi c.LmxScalarABI); ullong: magnitude) int
+    c.Lmx@: found 0
+    size_t: size 0U
+    if: c.lmx_graph_kind(g, cell) != 10
+        return: 1
+    if: c.lmx_graph_leaf_read(g, cell, @ found, @ size) != 0 || found != c.lmx_graph_row_description(g, c.lmx_graph_intern("size_t", 6U))
+        return: 2
+    if: c.lmx_primitive_profile_scalar(c.lmx_types_row_of(found)) != abi || size != sizeof(size_t)
+        return: 3
+    @: held size_t (cast: (@: size_t) cell)
+    if: (cast: (ullong) held[0]) != magnitude
+        return: 4
+    return: 0
+
+fn: gt_check () int
+    c.LmxArena: arena
+    @: source void 0
+    const: (@: abi c.LmxScalarABI gt_binding("size_t", @ source))
+    c.LmxGraph@: g 0
+    c.Lmx@: root 0
+    @: cell 0
+    c.FILE@: file 0
+    int: status 0
+    c.memset((cast: (@) (@ arena)), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 80
+    g := c.lmx_graph_open(@ arena)
+    file := c.fopen("graph_typed_terminal.lm3", "wb")
+    if: g = 0 || file = 0 || abi = 0 || source = 0
+        return: 81
+    if: c.fputs("size_t: r 0U\nsize_t: n 3000000000U\n", file) < 0
+        return: 82
+    c.fclose(file)
+    status := c.lm_graph_build_file(g, "graph_typed_terminal.lm3", @ root)
+    c.remove("graph_typed_terminal.lm3")
+    if: status != 0 || root = 0 || c.lmx_graph_count(root) != 2U
+        return: 83
+    cell := gt_named(g, root, "r")
+    if: cell = 0 || c.lmx_graph_kind(g, cell) != 10
+        return: 84
+    status := gt_leaf(g, cell, abi, (cast: (ullong) 0))
+    if: status != 0
+        return: 85
+    cell := gt_named(g, root, "n")
+    if: cell = 0 || c.lmx_graph_kind(g, cell) != 10
+        return: 86
+    status := gt_leaf(g, cell, abi, (cast: (ullong) 3000000000U))
+    if: status != 0
+        return: 87
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(@ arena)
+    return: 7
+end: gt_check

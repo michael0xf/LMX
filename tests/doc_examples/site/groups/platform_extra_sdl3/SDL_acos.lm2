@@ -1,0 +1,5 @@
+RightAngle:
+    return: double
+    run:
+        cosine :double 0.0
+        return: math\sdl\acos(cosine)

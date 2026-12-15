@@ -1,0 +1,12 @@
+# Z01_open: a zero axis is not an open axis
+# Form: [0]int: z
+# Norm: plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an exact zero differs from an unspecified size)
+Case:
+    int: seen 0
+    run:
+        []int: u
+        [0]int: z
+        if: typeof(z) = typeof(u)
+            data\seen := 1
+        else:
+            data\seen := 42

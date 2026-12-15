@@ -1,0 +1,942 @@
+C99Native_xlsxio_minizip:
+    component :[]char "xlsxio:minizip"
+    Types:
+        lmx_xlsxio_minizip_char_const_6cbbdd3c19:
+            source :[]char "char const *"
+            role :[]char "parameter"
+        lmx_xlsxio_minizip_readonly_char_89fe709c25:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_xlsxio_minizip_readonly_unz64_file_pos_9503562f16:
+            source :[]char "const unz64_file_pos *"
+            role :[]char "parameter"
+        lmx_xlsxio_minizip_readonly_void_bdca332ebc:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29:
+            source :[]char "const zip_fileinfo *"
+            role :[]char "parameter"
+        lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c:
+            source :[]char "const zlib_filefunc64_32_def *"
+            role :[]char "parameter"
+        lmx_xlsxio_minizip_readonly_zlib_filefunc_def_308eb6309e:
+            source :[]char "const zlib_filefunc_def *"
+            role :[]char "parameter"
+    Entries:
+        capi_543c76eec78cad8d:
+            symbol :[]char "call_zopen64"
+            header :[]char "minizip/ioapi.h"
+            signature :[]char "voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * filename , int mode )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "voidpf"
+            line :size_t 169
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef ZLIBIOAPI64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_ec8ac7575e83e714:
+            symbol :[]char "call_zseek64"
+            header :[]char "minizip/ioapi.h"
+            signature :[]char "long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream , ZPOS64_T offset , int origin )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "long"
+            line :size_t 170
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c"
+            Conditions:
+                item0 :[]char "ifndef ZLIBIOAPI64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_1b1f2f90001348d1:
+            symbol :[]char "call_ztell64"
+            header :[]char "minizip/ioapi.h"
+            signature :[]char "ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ZPOS64_T"
+            line :size_t 171
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c"
+            Conditions:
+                item0 :[]char "ifndef ZLIBIOAPI64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_f85d4a1843b7361c:
+            symbol :[]char "fill_fopen64_filefunc"
+            header :[]char "minizip/ioapi.h"
+            signature :[]char "void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 149
+            Conditions:
+                item0 :[]char "ifndef ZLIBIOAPI64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_36a8aa57a3417ebf:
+            symbol :[]char "fill_fopen_filefunc"
+            header :[]char "minizip/ioapi.h"
+            signature :[]char "void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 150
+            Conditions:
+                item0 :[]char "ifndef ZLIBIOAPI64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_9bd14a0bfea4b759:
+            symbol :[]char "fill_zlib_filefunc64_32_def_from_filefunc32"
+            header :[]char "minizip/ioapi.h"
+            signature :[]char "void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_filefunc64_32 , const zlib_filefunc_def * p_filefunc32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 173
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_zlib_filefunc_def_308eb6309e"
+            Conditions:
+                item0 :[]char "ifndef ZLIBIOAPI64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_e62997b436c6391e:
+            symbol :[]char "unzClose"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzClose ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 199
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_060bf366faa7d41b:
+            symbol :[]char "unzCloseCurrentFile"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzCloseCurrentFile ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 379
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_658d1495b170d3e4:
+            symbol :[]char "unzGetCurrentFileInfo"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 298
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_e4570cbb5862b97d:
+            symbol :[]char "unzGetCurrentFileInfo64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 289
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_fa8be89d24bf47e5:
+            symbol :[]char "unzGetCurrentFileZStreamPos64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ZPOS64_T"
+            line :size_t 327
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_33db17ed768f4f15:
+            symbol :[]char "unzGetFilePos"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 265
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_96ab2e37489b222f:
+            symbol :[]char "unzGetFilePos64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 279
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_e1c12f37dd13b9a3:
+            symbol :[]char "unzGetGlobalComment"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong uSizeBuf )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 217
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_b6d41243e73d8c91:
+            symbol :[]char "unzGetGlobalInfo"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 206
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_466001e5c810b993:
+            symbol :[]char "unzGetGlobalInfo64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglobal_info )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 209
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_0b2b96eeee1a3952:
+            symbol :[]char "unzGetLocalExtrafield"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 411
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_f620c092b8f55548:
+            symbol :[]char "unzGetOffset"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern uLong ZEXPORT unzGetOffset ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uLong"
+            line :size_t 431
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_696813c9ed34092e:
+            symbol :[]char "unzGetOffset64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ZPOS64_T"
+            line :size_t 430
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_0032e1989976e501:
+            symbol :[]char "unzGoToFilePos"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 269
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_84bd2d59413cb3ba:
+            symbol :[]char "unzGoToFilePos64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file_pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 283
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_unz64_file_pos_9503562f16"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_d0f4c7de13fd12e0:
+            symbol :[]char "unzGoToFirstFile"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGoToFirstFile ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 230
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_a7d25b7166257f0e:
+            symbol :[]char "unzGoToNextFile"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzGoToNextFile ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 236
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_66e0e9bcdded63f0:
+            symbol :[]char "unzLocateFile"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int iCaseSensitivity )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 243
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_7ffb05db4a74ddd6:
+            symbol :[]char "unzOpen"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern unzFile ZEXPORT unzOpen ( const char * path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unzFile"
+            line :size_t 167
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_26f05af6945b412b:
+            symbol :[]char "unzOpen2"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_filefunc_def )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unzFile"
+            line :size_t 185
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_0cef6383b6d85974:
+            symbol :[]char "unzOpen2_64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * pzlib_filefunc_def )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unzFile"
+            line :size_t 192
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_df6cfdd7f86c6f30:
+            symbol :[]char "unzOpen64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern unzFile ZEXPORT unzOpen64 ( const void * path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unzFile"
+            line :size_t 168
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_92019bb2d44087d9:
+            symbol :[]char "unzOpenCurrentFile"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzOpenCurrentFile ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 337
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_4bb39c54ace803a6:
+            symbol :[]char "unzOpenCurrentFile2"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * level , int raw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 351
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_783ed20d27140428:
+            symbol :[]char "unzOpenCurrentFile3"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * level , int raw , const char * password )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 364
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_ef97593434351b20:
+            symbol :[]char "unzOpenCurrentFilePassword"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * password )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 343
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_09af489c1808d665:
+            symbol :[]char "unzReadCurrentFile"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 385
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_8eee807b56a7a573:
+            symbol :[]char "unzRepair"
+            header :[]char "minizip/mztools.h"
+            signature :[]char "extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const char * fileOutTmp , uLong * nRecovered , uLong * bytesRecovered )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 25
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _zip_tools_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_7168f26e441cb5a5:
+            symbol :[]char "unzSetOffset"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 435
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_97d995308904cca8:
+            symbol :[]char "unzSetOffset64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 434
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_7663e78276659375:
+            symbol :[]char "unzStringFileNameCompare"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const char * fileName2 , int iCaseSensitivity )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 154
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_1ee9a514ffe55428:
+            symbol :[]char "unzeof"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern int ZEXPORT unzeof ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 406
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_77e0ca4e49272a13:
+            symbol :[]char "unztell"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern z_off_t ZEXPORT unztell ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "z_off_t"
+            line :size_t 399
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_3cab8238d2b9846a:
+            symbol :[]char "unztell64"
+            header :[]char "minizip/unzip.h"
+            signature :[]char "extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ZPOS64_T"
+            line :size_t 401
+            Conditions:
+                item0 :[]char "ifndef _unz64_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_117b749d313fa3eb:
+            symbol :[]char "zipAlreadyThere"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 335
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_char_const_6cbbdd3c19"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_b6ce2a1878178583:
+            symbol :[]char "zipClose"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 347
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_ba5531c475088d1b:
+            symbol :[]char "zipCloseFileInZip"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipCloseFileInZip ( zipFile file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 322
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_33523d0cb3332d3e:
+            symbol :[]char "zipCloseFileInZipRaw"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size , uLong crc32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 327
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_cbfb00ff16015f23:
+            symbol :[]char "zipCloseFileInZipRaw64"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed_size , uLong crc32 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 331
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_1cd9d54730ac100a:
+            symbol :[]char "zipOpen"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "zipFile"
+            line :size_t 117
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_e6d33797337cf63e:
+            symbol :[]char "zipOpen2"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc * globalcomment , zlib_filefunc_def * pzlib_filefunc_def )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "zipFile"
+            line :size_t 138
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_178e1f0e96ece663:
+            symbol :[]char "zipOpen2_64"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcharpc * globalcomment , zlib_filefunc64_def * pzlib_filefunc_def )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "zipFile"
+            line :size_t 143
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_f83ead02103c95db:
+            symbol :[]char "zipOpen3"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc * globalcomment , zlib_filefunc64_32_def * pzlib_filefunc64_32_def )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "zipFile"
+            line :size_t 148
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_88278fe620d004fc:
+            symbol :[]char "zipOpen64"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "zipFile"
+            line :size_t 118
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_7a03b01b20c55bee:
+            symbol :[]char "zipOpenNewFileInZip"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 153
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_84de1cc0699c54b6:
+            symbol :[]char "zipOpenNewFileInZip2"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 198
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_5075e2554c4099b3:
+            symbol :[]char "zipOpenNewFileInZip2_64"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int zip64 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 211
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_0a60ca66d565f827:
+            symbol :[]char "zipOpenNewFileInZip3"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 227
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_7534e31f1393b419:
+            symbol :[]char "zipOpenNewFileInZip3_64"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , int zip64 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 244
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_1a19b90f198dc304:
+            symbol :[]char "zipOpenNewFileInZip4"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 269
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_3ef6beb11dd92c2a:
+            symbol :[]char "zipOpenNewFileInZip4_64"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase , int zip64 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 289
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_780c5fa16b887faa:
+            symbol :[]char "zipOpenNewFileInZip64"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int zip64 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 164
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_char_89fe709c25"
+                item1 :[]char "lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29"
+                item2 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_23b4d34b529f338e:
+            symbol :[]char "zipRemoveExtraInfoBlock"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , short sHeader )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 354
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"
+        capi_47af86519d9a5e47:
+            symbol :[]char "zipWriteInFileInZip"
+            header :[]char "minizip/zip.h"
+            signature :[]char "extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsigned len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 315
+            Aliases:
+                item0 :[]char "lmx_xlsxio_minizip_readonly_void_bdca332ebc"
+            Conditions:
+                item0 :[]char "ifndef _zip12_H"
+            Targets:
+                item0 :[]char "LMX::minizip"

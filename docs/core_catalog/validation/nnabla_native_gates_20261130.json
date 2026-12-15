@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "component": "nnabla_c_runtime:nnabla_c_runtime",
+  "commit": "8ca090d0ca3e1bf36beec897bde83872ff8f438d",
+  "typed_public_functions": 213,
+  "excluded_metadata_records": 501,
+  "native_archive_sha256": "735411b20c4b3bbdc94d30bbddbf5497de852f64eafaef2dcfddee11541beeb9",
+  "catalog_sha256": "f2e7937c1c21164217158783f5d70ba8777f37416bae4b31a91df70faf2f4af8",
+  "probe_source_sha256": "7c8b18bd5943dc82c9d4070b8dc4f16a59cf54e866f787e7227fed22414e9e56",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "checks": [
+    "C99 exact function pointer type assignment",
+    "all admitted symbols linked together",
+    "all typed function addresses non-null",
+    "runtime version accessors agree with selected public header macros"
+  ],
+  "selected_versions": {
+    "api_level": 44,
+    "nnb_minimum": 2,
+    "nnb_version": 3,
+    "nnabla_version": "1.34.0.dev1",
+    "runtime_version": "1.2.0.dev1_c1",
+    "revision": "API_LEVEL_44"
+  },
+  "operation_behavior": "VERSION_ACCESSORS_RUN; NEURAL_OPERATORS_NOT_EXERCISED_BY_THIS_PROBE",
+  "lmx_runtime": "NOT_RUN",
+  "limits": [
+    "This is native declaration/link validation, not a production LMX bridge test",
+    "Kernel behavior and lifetime are covered only by separately listed component tests"
+  ]
+}

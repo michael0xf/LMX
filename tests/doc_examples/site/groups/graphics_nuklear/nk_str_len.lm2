@@ -1,0 +1,1 @@
+int: measured := ui\nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16

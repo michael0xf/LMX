@@ -1,0 +1,29 @@
+# наблюдение явной записью: локалы не публикуются. Правила 47/48 (-52): кейс scope_case, пути от видимых имён.
+@: Observed (
+    int: first 0
+    int: second 0
+    int: count 0
+)
+@: scope_case (
+    @: Scope (
+        return: int
+        main(
+            return: LeafArea\leaf()
+        )
+    )
+    @: LeafArea (
+        return: int
+        leaf(
+            int: count 0
+            data\count := data\count + 1
+            return: data\count
+        )
+    )
+    main(
+        Observed\first := Scope\main()
+        Observed\second := Scope\main()
+        Observed\count := Scope\leaf\data\count
+    )
+)
+
+scope_case\main()

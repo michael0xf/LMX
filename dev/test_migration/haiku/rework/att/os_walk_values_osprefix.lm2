@@ -1,0 +1,59 @@
+# Explicit-state revision 2026-11-29; production parser/compiler/runtime NOT_RUN.
+# The own local last stays in the callee frame. os_mix receives State explicitly and
+# writes state\last by an ordinary qualified path; the caller reads State\last.
+# No dynamic lookup, source modifier, publication or copy-back is required.
+# The win branch gives r1=47 and r2=21, then returns 7; the default branch gives 48 and 22, then 8.
+# Previous source and TSV expectations: tests/l2/history/binding_revision_2026-11-29/.
+@: State (
+    int: last 0
+)
+os:
+    win:
+        @: twice_case (
+            int: x
+            return: int
+            os_twice:
+                int: d x + x
+                return: d
+            end: os_twice
+        )
+        @: mix_case (
+            int: a
+            int: b
+            State: state
+            return: int
+            os_mix:
+                int: last 0
+                int: t twice_case\os_twice(a)
+                last := t + b * 10
+                last := last + 1
+                state\last := last
+                return: last
+            end: os_mix
+        )
+    default:
+        @: twice_case (
+            int: x
+            return: int
+            os_twice:
+                int: d 2 * x
+                return: d
+            end: os_twice
+        )
+        @: mix_case (
+            int: a
+            int: b
+            State: state
+            return: int
+            os_mix:
+                int: last 0
+                int: t twice_case\os_twice(a)
+                last := t + 10 * b
+                last := last + 2
+                state\last := last
+                return: last
+            end: os_mix
+        )
+end: os
+send: exit(exit_code: 7; stdout: ""; stderr: "")
+return

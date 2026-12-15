@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "scope": "native NNabla integration; LMX catalog addition counted by shared catalog",
+  "source_archive_bytes": 186007,
+  "source_archive_sha256": "d84b871fc54225f7dd63badd4c320b1412896cb41d0cee8a8965bced6de52ac2",
+  "immutable_vendor_files": 112,
+  "immutable_vendor_bytes": 988193,
+  "extension_files_excluding_this_report": 28,
+  "extension_bytes_excluding_this_report": 338666,
+  "collection_example_bytes": 2061,
+  "release_static_archive_bytes": 531138,
+  "release_static_archive_sha256": "735411b20c4b3bbdc94d30bbddbf5497de852f64eafaef2dcfddee11541beeb9",
+  "binary_measurement": "GCC14.2 Linux x86_64 Release .a, all implemented functions and explicit upstream stubs; not a cross-platform size guarantee",
+  "external_runtime_dependencies": [
+    "C standard library",
+    "libm"
+  ],
+  "build_time_python_cpp_network_required": false,
+  "adapted_vendor_documents": 1,
+  "adapted_vendor_document_bytes": 2149,
+  "vendor_files_after_cleanup": 113,
+  "vendor_bytes_after_cleanup": 990342,
+  "vendor_removed_files": 29,
+  "vendor_removed_original_bytes": 248627,
+  "source_measurement": "Current retained inputs after whole third_party pruning; modified README is separate from immutable upstream files. Binary size retains the original standalone Release measurement."
+}

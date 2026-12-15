@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glFramebufferParameteri(target pname param)
+    calls += 1

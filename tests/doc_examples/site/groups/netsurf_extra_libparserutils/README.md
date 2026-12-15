@@ -1,0 +1,9 @@
+# netsurf_extra_libparserutils
+
+[Примеры по группам функций](../README.md)
+
+| Тестовый исходник | Где встречается в документации |
+| --- | --- |
+| [`parserutils_charset_mibenum_to_name.lm2`](parserutils_charset_mibenum_to_name.lm2) | [netsurf_extra_libparserutils.md](../../../../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#worked-capi_6840abf2d887854c) · [netsurf_extra_libparserutils.ru.md](../../../../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#worked-capi_6840abf2d887854c) · [text-unicode.en.md](../../../../../html/operators/text-unicode.en.md#worked-capi_6840abf2d887854c) · [text-unicode.ru.md](../../../../../html/operators/text-unicode.ru.md#worked-capi_6840abf2d887854c) |
+| [`parserutils_vector_get_length.lm2`](parserutils_vector_get_length.lm2) | [netsurf_extra_libparserutils.md](../../../../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#worked-capi_8c0aae38811a975b) · [netsurf_extra_libparserutils.ru.md](../../../../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#worked-capi_8c0aae38811a975b) · [text-unicode.en.md](../../../../../html/operators/text-unicode.en.md#worked-capi_8c0aae38811a975b) · [text-unicode.ru.md](../../../../../html/operators/text-unicode.ru.md#worked-capi_8c0aae38811a975b) |
+| [`parserutils_vector_iterate.lm2`](parserutils_vector_iterate.lm2) | [netsurf_extra_libparserutils.md](../../../../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#worked-capi_0682add936719ca5) · [netsurf_extra_libparserutils.ru.md](../../../../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#worked-capi_0682add936719ca5) · [text-unicode.en.md](../../../../../html/operators/text-unicode.en.md#worked-capi_0682add936719ca5) · [text-unicode.ru.md](../../../../../html/operators/text-unicode.ru.md#worked-capi_0682add936719ca5) |

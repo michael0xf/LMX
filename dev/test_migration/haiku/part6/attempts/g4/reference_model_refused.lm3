@@ -1,0 +1,18 @@
+# A supplied data place must satisfy the code model's declared primitive kind.
+@: F_case (
+    int: x 0
+    F:
+        x := B
+    end: F
+)
+@: main_case (
+    A(int: v 1)
+    B(int: v 2)
+    @A: x
+    main:
+        call(data; F)
+    end: main
+)
+main_case\main()
+int: seen main\data\x\v
+

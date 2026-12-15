@@ -1,0 +1,22 @@
+# Witness: a formal with no written model admits any Structure argument
+# Перевод (правило 48, форма batch-20): формал @: v без модели; A — область (пин: seen 1).
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    @: v
+    return: int
+    f(
+        return: 1
+    )
+)
+@: main_case (
+    @: A (
+        int: x 7
+    )
+    main:
+        int: k 0
+        Observed\seen := FArea\f(A)
+    end: main
+)
+main_case\main()

@@ -1,0 +1,15 @@
+# Z3c news control (helper, 5 Dec 2026): CRLF at the fence lines (opener and closer), LF body -- the ends are no value data.
+# The atom is checked by p0; the run length is recorded as-is (a place read refuses 3 on str09).
+(
+    Observed:
+        int: n 0
+)
+
+v:
+===
+hello
+===
+sub: main ()
+    @: shared node[0]
+    shared\Observed\n := length(v)
+main()

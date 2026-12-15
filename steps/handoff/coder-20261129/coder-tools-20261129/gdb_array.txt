@@ -1,0 +1,64 @@
+set pagination off
+set confirm off
+break *lmx_graph_length
+commands
+silent
+set $g = $rcx
+set $a = ((void*(*)(void*,void*))lmx_graph_target)($g, $rdx)
+set $n = *(long*)((char*)$a + 8)
+set $d = *(char**)((char*)$a + 16)
+printf "LENGTH array=%p typeref=%p size=%d bytes:", $a, *(void**)((char*)$a - 8), $n
+set $i = 0
+while $i < $n && $i < 64
+    printf " %02X", (unsigned char)$d[$i]
+    set $i = $i + 1
+end
+printf "\n"
+set $t = *(void**)((char*)$a - 8)
+if $t != 0
+    set $fields = *(long*)((char*)$t + 8)
+    set $slots = *(void***)((char*)$t + 16)
+    set $name = $slots[0]
+    set $nm = *(char**)((char*)$name + 16)
+    set $len = (int)*(long*)((char*)$name + 8)
+    if $len > 24
+        set $len = 24
+    end
+    printf "  TYPE name=[%d]", $len
+    set $i = 0
+    while $i < $len
+        printf "%c", $nm[$i]
+        set $i = $i + 1
+    end
+    printf " fields=%d", $fields
+    if $fields >= 2
+        set $el = $slots[1]
+        set $eslots = *(void***)((char*)$el + 16)
+        set $ew = $eslots[0]
+        set $ewt = *(char**)((char*)$ew + 16)
+        set $elen = (int)*(long*)((char*)$ew + 8)
+        if $elen > 24
+            set $elen = 24
+        end
+        printf " element=[%d]", $elen
+        set $i = 0
+        while $i < $elen
+            printf "%c", $ewt[$i]
+            set $i = $i + 1
+        end
+    end
+    if $fields >= 3
+        printf " rank=%d", ((int(*)(void*))lmx_int_value_known)($slots[2])
+    end
+    if $fields >= 4
+        printf " axis0=%d", ((int(*)(void*))lmx_int_value_known)($slots[3])
+    end
+    if $fields >= 5
+        printf " axis1=%d", ((int(*)(void*))lmx_int_value_known)($slots[4])
+    end
+    printf "\n"
+end
+continue
+end
+run
+quit

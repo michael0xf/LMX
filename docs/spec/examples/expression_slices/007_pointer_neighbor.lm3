@@ -1,0 +1,7 @@
+PointerNeighbor:
+    return: int
+    run:
+        values :[]int [10 20 30]
+        L2:
+            p :@int @values[1]
+            return: (p - 1)@

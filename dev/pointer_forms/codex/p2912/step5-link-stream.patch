@@ -1,0 +1,624 @@
+--- a/dev/pointer_forms/sonnet/s5/tools/build.lm2
++++ b/dev/pointer_forms/sonnet/s5/tools/build.lm2
+@@ -1211,7 +1211,7 @@
+         return: 1
+     if: c.fputs("struct: LmxNativeBinding\n    @: Lmx code\n    @: Lmx descriptor\nend: LmxNativeBinding\n\nstruct: LmxNativeTable\n    @: LmxNativeBinding rows\n    size_t: len\n    size_t: cap\nend: LmxNativeTable\n\ntype: LmxGraph struct LmxGraph\ntype: LmxGraphSpace struct LmxGraphSpace\n\nstruct: LmxArena\n    @: LmxArenaBlock blocks\n    @: LmxPool arrays\n    # The ordered subsequence of the hot kinds of the list of arrays (lmx_arena_hot_kind, K5a).\n    @: LmxPool hot_arrays\n    # Sorted address index as one DynamicArray of LmxRange (Q18). len = live entries;\n    # capacity = allocated room. Storage is malloc/realloc, not an arena typed array.\n    LmxRangeDynamicArray: index\n    # The mark generation of the last collection pass (lmx_gc).  The pass bumps it and stamps\n    # every chunk it walks, so \"is this reachable\" is one comparison per chunk and nothing has\n    # to be cleared between passes.  It is the arena's own bookkeeping, like the index: no\n    # caller reads it, and only the collection pass writes it.\n    unsigned: generation\n    # 1 = letter-scale arena (Mikhail 19.09 simplified): same index + array\n    # descriptors + address stability; no GC pass; no multi-chunk growth per array.\n    # Cleared by release / left 0 after attach empties the donor.\n    unsigned: simple\n    # Disposable classification-only union for a graph-copy source. It may\n    # inspect foreign mutable ranges but owns none of their cells; it cannot\n    # allocate, attach, or be attached to a live Message arena.\n    unsigned: source_view\n    # D-105: the `satisfies` table's address correspondences (LmxImplEntry) -- malloc'd like\n    # the index, `impl_len` live entries of room for `impl_cap`.  Written only by\n    # lmx_implements_register and lmx_arena_impl_prune; attach moves the donor's.\n    @: LmxImplEntry impl\n    size_t: impl_len\n    # The innermost activation record of this arena's serial lane (LmxActivation, slice 254): pushed and popped by\n    # the executors' entries, read by the resolver of free inputs.  Zero between turns.\n    @: void activation\n    @: LmxCallPlaces call_places\n    # Transient typed borrows of this execution lane, also before first activation.\n    @: LmxExecutionRoots execution_roots\n    # Existing weak-name metadata is owned by this arena, never by a process registry.\n    @: LmxGraph graph_metadata\n    # Installed native descriptors, separate from temporary graph/name context.\n    LmxNativeTable: native_calls\n", f) < 0
+         return: 1
+-    if: c.fputs("    size_t: impl_cap\n    # The type rows whose root model this arena holds (lmx_types.lm2, Р155): the first row's slot + 1, the rows\n    # linked through their next_in_arena, and their count. Release, drop and attach reach exactly these rows; 0 and 0\n    # in an arena without models.\n    size_t: type_rows\n    size_t: type_rows_count\nend: LmxArena\n\n# ---- The clean graph (slice 309; docs/kernel-implementation.*.md) ----------------------------------------------\n# A row of the address -> name table of an arena (section 5.1): the address of a named primitive or Lmx and the\n# canonical address of its spelling. Rows are the heap storage of the arena's LmxGraph record: an index of arena\n# state, not a graph value.\nstruct: LmxName\n    @: void address\n    @: char name\nend: LmxName\n\n# The index of a print of the clean graph (lmx_graph_dump): every value a slot of the printed graph holds, with\n# the first such slot, or the pointer that wrote a Structure outside every slot; it lives while the print runs.\nstruct: LmxGraphPrint\n    @@: void targets\n    @@: Lmx holders\n    @: size_t indexes\n    @@: void through\n    # The pointer that wrote the unnamed printed root whole, 0 before one.\n    @: void whole\n    # Native L2 prints without the slot check (the checks by level): a target in no slot is written as its\n    # address.\n    int: unchecked\n    size_t: count\n    size_t: cap\nend: LmxGraphPrint\n\n# The arena owns this existing weak address -> name table and the live traversal stack.\n# Native entries receive arena and selected code explicitly; no program root or process chain is stored here.\nstruct: LmxGraph\n    @: LmxArena arena\n    @: LmxName names\n    size_t: names_len\n    size_t: names_cap\n    # The open-addressed index of the rows by address (1 + the row number, 0 empty), index_cap entries: the lookup of\n    # the name of an address (section 5.1). Arena state like the rows, not a table of a traversal.\n    @: size_t names_index\n    size_t: index_cap\n    # Live traversal only; ordinary push/pop leaves zero after its last exit.\n    @: LmxGraphSpace space\n    # The index of the running print, 0 outside one.\n    @: LmxGraphPrint printing\nend: LmxGraph\n\n# A row of the namespace of one traversal (section 5.2; the author 2026-11-09: the namespace is the traversal's own\n# initially clean tables): in the lexical block scope the name answers value -- a place of the graph or the Structure\n# the receiver fn/sub created in this traversal. The rows live in the C heap of the traversal and are freed with it;\n# nothing of them is stored in the graph, beside it or for the next traversal.\nstruct: LmxGraphSpaceRow\n    @: Lmx scope\n    @: char name\n    @: void value\nend: LmxGraphSpaceRow\n\nstruct: LmxGraphSpace\n    @: LmxGraphSpaceRow rows\n    size_t: count\n    size_t: cap\n    @: Lmx root\n    @: LmxGraphSpace prior\nend: LmxGraphSpace\n\n# The process's interned spellings (one canonical address per spelling, section 4) and the words of\n# the language the executors compare against by address (section 6.2). The spellings' bytes lie in the `text` region of\n# the state's own arena; texts/sizes are the index of the search by bytes.\n# A clean traversal's disposable working cache. Never embedded in the program graph or reused by another call.\nstruct: LmxGraphWork\n    @: char name\n    @: void cell\n    size_t: slot\n    int: number\n    # The complete scalar snapshot belongs to this activation; cell remains its physical DATA place.\n    LmxWalkValue: value\n    int: loaded\n    @: Lmx scope\n    # The code model fixes the primitive kind once when its row is bound.\n    int: expected_kind\n    # The record this binding was declared by; the receiver private is read from it. 0 for a binding with none.\n    @: void declared\nend: LmxGraphWork\n\nstruct: LmxGraphFrame\n    @: Lmx code\n    @: Lmx data\n    @: LmxGraphWork rows\n    size_t: count\n    size_t: capacity\n    @: LmxActivation activation\n    @: void prior\n    # The parts of this launch (the book, call-receivers): the Structure of its formals, its body, whether it returns\n    # a result, and whether data is the callable's own part data, completed when the graph was built.\n    @: Lmx body\n    # Current lexical CodeBody; selected code/body/data and the work rows keep their identity.\n    @: Lmx lexical_scope\n    @: char result\n    # The block a structural launch describes its Structure result with (the book #structure-result): selected when\n    # the frame is opened, kept by its identity and marked with the frame (lmx_gc_graph_frames). 0 for a scalar, a\n    # reference and no result.\n    @: Lmx result_description\n    # Code or own data may still publish computed local declarations.\n    int: binding_open\nend: LmxGraphFrame\n\nstruct: LmxGraphInputCursor\n    # The place of the one pass over the inputs of a data (lmx_graph_input_next): the field, the declaration given\n    # to the modifiers of a field, the number of the input among the inputs, and the number the formals of the data\n    # give it. Zeroed starts the pass.\n    size_t: field\n    size_t: declared\n    size_t: ordinal\n    size_t: formal\nend: LmxGraphInputCursor\n\nstruct: LmxGraphInput\n    # One input of a data by the one pass (lmx_graph_input_next), three numbers apart: the ordinal among the inputs,\n    # the physical slot of the data it stands in, and the position of its declaration -- holder and at: the data\n    # itself for a plain field, the arguments of a field's modifiers for a declaration given to them. formal is the\n    # number the formals of the data give the same input, apart from the ordinal.\n    size_t: ordinal\n    size_t: slot\n    @: Lmx holder\n    size_t: at\n    @: void declared\n    @: char name\n    size_t: formal\nend: LmxGraphInput\n\n# Temporary compiler stack storage, never part of an Lmx program graph.\nstruct: LmxGraphEmitScratch\n    []: char failure 64\n    []: char returned 64\n    []: int control 3\nend: LmxGraphEmitScratch\n\nstruct: LmxGraphState\n    @: LmxArena spellings\n    @@: char texts\n    @: size_t sizes\n    size_t: count\n    size_t: cap\n    @: char w_int\n    @: char w_plus\n    @: char w_minus\n    @: char w_star\n    @: char w_slash\n    @: char w_percent\n    @: char w_at\n    @: char w_deref\n    @: char w_fn\n    @: char w_sub\n    @: char w_assign\n    @: char w_return\n    @: char w_call\n    @: char w_data\n    @: char w_eq\n    @: char w_ne\n    @: char w_lt\n    @: char w_le\n    @: char w_gt\n    @: char w_ge\n    @: char w_and\n    @: char w_or\n    @: char w_not\n    @: char w_if\n    @: char w_else\n    @: char w_while\n    @: char w_for\n    @: char w_break\n    @: char w_continue\n    @: char w_redo\n    @: char w_until\n    @: char w_finally\n    @: char w_merge\n    @: char w_include\n    @: char w_predef\n    @: char w_args\n    @: char w_code\n    @: char w_name\n    @: char w_fm\n    @: char w_typeof\n    @: char w_index\n    @: char w_apply\n    @: char w_length\n    @: char w_fncall\n    @: char w_send\n    @: char w_l2\n    # The reserved word node: the space above the code a launch runs (the book, node; plan M11 5b part 2).\n    @: char w_node\n    # The word nil: the typed absence of a value (the book, nil-comparison).\n    @: char w_nil\n    # The canonical addresses of the words of the language (lmx_graph_language_receiver), interned once with the state.\n    @@: char receivers\n    size_t: receivers_count\nend: LmxGraphState\n\nprototype:\n    # Zero the arena.  A by-value arena must be cleared before it is opened; opening a\n    # non-empty one is refused, exactly as a pool refuses to be opened twice.\n    fn: lmx_arena_open (@: LmxArena arena) int\n    # Letter-scale open (POLL 19.29.7.1 / Mikhail 19.09): same LmxArena, primed\n    # small index capacity; GC and multi-chunk growth are refused. Index,\n    # array descriptors and address stability are unchanged.\n    fn: lmx_arena_open_simple (@: LmxArena arena) int\n    fn: lmx_arena_open_source_view (@: LmxArena arena) int\n    # The arena's array of this kind and type, or null when it has none yet.\n    fn: lmx_arena_find (@: LmxArena arena; int: kind; int: type) @: LmxPool\n    # The same lookup with an exact physical receiver-profile identity.  profile=0 is the\n    # ordinary unqualified array and is what lmx_arena_find selects.\n    fn: lmx_arena_find_profiled (@: LmxArena arena; int: kind; int: type; @: Lmx profile) @: LmxPool\n    # A cell (or `count` consecutive cells) of the arena's array of this kind and type:\n    # the array is found among the arena's N arrays, or MADE when the arena has none of\n    # that kind and type yet.  A mutable value is therefore an element of THAT array --\n    # never an array of its own.\n    fn: lmx_arena_take (@: LmxArena arena; size_t: stride; int: kind; int: type) @: void\n    fn: lmx_arena_take_n (@: LmxArena arena; size_t: stride; int: kind; int: type; size_t: count) @: void\n    fn: lmx_arena_take_profiled (@: LmxArena arena; size_t: stride; int: kind; int: type; @: Lmx profile) @: void\n    fn: lmx_arena_take_leaf (@: LmxArena arena; @: Lmx description) @: void\n    fn: lmx_arena_take_record (@: LmxArena arena; @: Lmx description) @: Lmx\n    fn: lmx_arena_take_record_profiled (@: LmxArena arena; @: Lmx description; @: Lmx pool_profile) @: Lmx\n    fn: lmx_arena_take_dense (@: LmxArena arena; @: Lmx element; size_t: stride; @: Lmx pool_profile; size_t: count) @: void\n    fn: lmx_arena_take_flat (@: LmxArena arena; @: Lmx element; @: Lmx pool_profile; size_t: count) @: void\n    fn: lmx_arena_take_pointers (@: LmxArena arena; @: Lmx element; @: Lmx pool_profile; size_t: count) @: void\n", f) < 0
++    if: c.fputs("    size_t: impl_cap\n    # The type rows whose root model this arena holds (lmx_types.lm2, Р155): the first row's slot + 1, the rows\n    # linked through their next_in_arena, and their count. Release, drop and attach reach exactly these rows; 0 and 0\n    # in an arena without models.\n    size_t: type_rows\n    size_t: type_rows_count\nend: LmxArena\n\n# ---- The clean graph (slice 309; docs/kernel-implementation.*.md) ----------------------------------------------\n# A row of the address -> name table of an arena (section 5.1): the address of a named primitive or Lmx and the\n# canonical address of its spelling. Rows are the heap storage of the arena's LmxGraph record: an index of arena\n# state, not a graph value.\nstruct: LmxName\n    @: void address\n    @: char name\nend: LmxName\n\n# The index of a print of the clean graph (lmx_graph_dump): every value a slot of the printed graph holds, with\n# the first such slot, or the pointer that wrote a Structure outside every slot; it lives while the print runs.\nstruct: LmxGraphPrint\n    @@: void targets\n    @@: Lmx holders\n    @: size_t indexes\n    @@: void through\n    # The pointer that wrote the unnamed printed root whole, 0 before one.\n    @: void whole\n    # Native L2 prints without the slot check (the checks by level): a target in no slot is written as its\n    # address.\n    int: unchecked\n    size_t: count\n    size_t: cap\nend: LmxGraphPrint\n\n# The arena owns this existing weak address -> name table and the live traversal stack.\n# Native entries receive arena and selected code explicitly; no program root or process chain is stored here.\nstruct: LmxGraph\n    @: LmxArena arena\n    @: LmxName names\n    size_t: names_len\n    size_t: names_cap\n    # The open-addressed index of the rows by address (1 + the row number, 0 empty), index_cap entries: the lookup of\n    # the name of an address (section 5.1). Arena state like the rows, not a table of a traversal.\n    @: size_t names_index\n    size_t: index_cap\n    # Live traversal only; ordinary push/pop leaves zero after its last exit.\n    @: LmxGraphSpace space\n    # The index of the running print, 0 outside one.\n    @: LmxGraphPrint printing\nend: LmxGraph\n\n# A row of the namespace of one traversal (section 5.2; the author 2026-11-09: the namespace is the traversal's own\n# initially clean tables): in the lexical block scope the name answers value -- a place of the graph or the Structure\n# the receiver fn/sub created in this traversal. The rows live in the C heap of the traversal and are freed with it;\n# nothing of them is stored in the graph, beside it or for the next traversal.\nstruct: LmxGraphSpaceRow\n    @: Lmx scope\n    @: char name\n    @: void value\nend: LmxGraphSpaceRow\n\nstruct: LmxGraphSpace\n    @: LmxGraphSpaceRow rows\n    size_t: count\n    size_t: cap\n    @: Lmx root\n    @: LmxGraphSpace prior\nend: LmxGraphSpace\n\n# The process's interned spellings (one canonical address per spelling, section 4) and the words of\n# the language the executors compare against by address (section 6.2). The spellings' bytes lie in the `text` region of\n# the state's own arena; texts/sizes are the index of the search by bytes.\n# A clean traversal's disposable working cache. Never embedded in the program graph or reused by another call.\nstruct: LmxGraphWork\n    @: char name\n    @: void cell\n    size_t: slot\n    int: number\n    # The complete scalar snapshot belongs to this activation; cell remains its physical DATA place.\n    LmxWalkValue: value\n    int: loaded\n    @: Lmx scope\n    # The code model fixes the primitive kind once when its row is bound.\n    int: expected_kind\n    # The record this binding was declared by; the receiver private is read from it. 0 for a binding with none.\n    @: void declared\nend: LmxGraphWork\n\nstruct: LmxGraphFrame\n    @: Lmx code\n    @: Lmx data\n    @: LmxGraphWork rows\n    size_t: count\n    size_t: capacity\n    @: LmxActivation activation\n    @: void prior\n    # The parts of this launch (the book, call-receivers): the Structure of its formals, its body, whether it returns\n    # a result, and whether data is the callable's own part data, completed when the graph was built.\n    @: Lmx body\n    # Current lexical CodeBody; selected code/body/data and the work rows keep their identity.\n    @: Lmx lexical_scope\n    @: char result\n    # The block a structural launch describes its Structure result with (the book #structure-result): selected when\n    # the frame is opened, kept by its identity and marked with the frame (lmx_gc_graph_frames). 0 for a scalar, a\n    # reference and no result.\n    @: Lmx result_description\n    # Code or own data may still publish computed local declarations.\n    int: binding_open\nend: LmxGraphFrame\n\nstruct: LmxGraphInputCursor\n    # The place of the one pass over the inputs of a data (lmx_graph_input_next): the field, the declaration given\n    # to the modifiers of a field, the number of the input among the inputs, and the number the formals of the data\n    # give it. Zeroed starts the pass.\n    size_t: field\n    size_t: declared\n    size_t: ordinal\n    size_t: formal\nend: LmxGraphInputCursor\n\nstruct: LmxGraphInput\n    # One input of a data by the one pass (lmx_graph_input_next), three numbers apart: the ordinal among the inputs,\n    # the physical slot of the data it stands in, and the position of its declaration -- holder and at: the data\n    # itself for a plain field, the arguments of a field's modifiers for a declaration given to them. formal is the\n    # number the formals of the data give the same input, apart from the ordinal.\n    size_t: ordinal\n    size_t: slot\n    @: Lmx holder\n    size_t: at\n    @: void declared\n    @: char name\n    size_t: formal\nend: LmxGraphInput\n\nstruct: LmxGraphActuals\n    @: LmxGraphInput inputs\n    @: int seen\n    @: LmxWalkValue values\n    @: size_t bindings\n    size_t: input_count\n    size_t: used\n    int: named\nend: LmxGraphActuals\n\nstruct: LmxGraphActualSource\n    @: LmxGraphActualSource prior\n    @: Lmx target\nend: LmxGraphActualSource\n\n# Temporary compiler stack storage, never part of an Lmx program graph.\nstruct: LmxGraphEmitScratch\n    []: char failure 64\n    []: char returned 64\n    []: int control 3\nend: LmxGraphEmitScratch\n\nstruct: LmxGraphState\n    @: LmxArena spellings\n    @@: char texts\n    @: size_t sizes\n    size_t: count\n    size_t: cap\n    @: char w_int\n    @: char w_plus\n    @: char w_minus\n    @: char w_star\n    @: char w_slash\n    @: char w_percent\n    @: char w_at\n    @: char w_deref\n    @: char w_fn\n    @: char w_sub\n    @: char w_assign\n    @: char w_return\n    @: char w_call\n    @: char w_data\n    @: char w_eq\n    @: char w_ne\n    @: char w_lt\n    @: char w_le\n    @: char w_gt\n    @: char w_ge\n    @: char w_and\n    @: char w_or\n    @: char w_not\n    @: char w_if\n    @: char w_else\n    @: char w_while\n    @: char w_for\n    @: char w_break\n    @: char w_continue\n    @: char w_redo\n    @: char w_until\n    @: char w_finally\n    @: char w_merge\n    @: char w_include\n    @: char w_predef\n    @: char w_args\n    @: char w_code\n    @: char w_name\n    @: char w_fm\n    @: char w_typeof\n    @: char w_index\n    @: char w_apply\n    @: char w_length\n    @: char w_fncall\n    @: char w_send\n    @: char w_l2\n    # The reserved word node: the space above the code a launch runs (the book, node; plan M11 5b part 2).\n    @: char w_node\n    # The word nil: the typed absence of a value (the book, nil-comparison).\n    @: char w_nil\n    # The canonical addresses of the words of the language (lmx_graph_language_receiver), interned once with the state.\n    @@: char receivers\n    size_t: receivers_count\nend: LmxGraphState\n\nprototype:\n    # Zero the arena.  A by-value arena must be cleared before it is opened; opening a\n    # non-empty one is refused, exactly as a pool refuses to be opened twice.\n    fn: lmx_arena_open (@: LmxArena arena) int\n    # Letter-scale open (POLL 19.29.7.1 / Mikhail 19.09): same LmxArena, primed\n    # small index capacity; GC and multi-chunk growth are refused. Index,\n    # array descriptors and address stability are unchanged.\n    fn: lmx_arena_open_simple (@: LmxArena arena) int\n    fn: lmx_arena_open_source_view (@: LmxArena arena) int\n    # The arena's array of this kind and type, or null when it has none yet.\n    fn: lmx_arena_find (@: LmxArena arena; int: kind; int: type) @: LmxPool\n    # The same lookup with an exact physical receiver-profile identity.  profile=0 is the\n    # ordinary unqualified array and is what lmx_arena_find selects.\n    fn: lmx_arena_find_profiled (@: LmxArena arena; int: kind; int: type; @: Lmx profile) @: LmxPool\n    # A cell (or `count` consecutive cells) of the arena's array of this kind and type:\n    # the array is found among the arena's N arrays, or MADE when the arena has none of\n    # that kind and type yet.  A mutable value is therefore an element of THAT array --\n    # never an array of its own.\n    fn: lmx_arena_take (@: LmxArena arena; size_t: stride; int: kind; int: type) @: void\n    fn: lmx_arena_take_n (@: LmxArena arena; size_t: stride; int: kind; int: type; size_t: count) @: void\n    fn: lmx_arena_take_profiled (@: LmxArena arena; size_t: stride; int: kind; int: type; @: Lmx profile) @: void\n    fn: lmx_arena_take_leaf (@: LmxArena arena; @: Lmx description) @: void\n    fn: lmx_arena_take_record (@: LmxArena arena; @: Lmx description) @: Lmx\n    fn: lmx_arena_take_record_profiled (@: LmxArena arena; @: Lmx description; @: Lmx pool_profile) @: Lmx\n    fn: lmx_arena_take_dense (@: LmxArena arena; @: Lmx element; size_t: stride; @: Lmx pool_profile; size_t: count) @: void\n    fn: lmx_arena_take_flat (@: LmxArena arena; @: Lmx element; @: Lmx pool_profile; size_t: count) @: void\n    fn: lmx_arena_take_pointers (@: LmxArena arena; @: Lmx element; @: Lmx pool_profile; size_t: count) @: void\n", f) < 0
+         return: 1
+     if: c.fputs("    fn: lmx_arena_take_n_profiled (@: LmxArena arena; size_t: stride; int: kind; int: type; @: Lmx profile; size_t: count) @: void\n    # Same Lmx representation, but a distinct typed Structure pool for the\n    # result of a receiver. Ordinary allocation always selects role 0.\n    fn: lmx_arena_take_struct_role (@: LmxArena arena; @: Lmx profile; unsigned: role) @: Lmx\n    fn: lmx_arena_take_struct_physical_role (@: LmxArena arena; int: physical_type; @: Lmx profile; unsigned: role) @: Lmx\n    # A run of pointer-object cells in the primitive pool of this exact\n    # physical type/profile. Access callbacks belong to the pool, not to\n    # names or individual cells. A mismatched existing pool is refused.\n    fn: lmx_arena_pointer_cells_profiled (@: LmxArena arena; int: type; @: Lmx profile; size_t: stride; LmxPointerCellRead: read; LmxPointerCellWrite: write; size_t: count) @: void\n    fn: lmx_arena_scalar_cells_profiled (@: LmxArena arena; int: type; @: Lmx profile; const: @(LmxScalarABI abi); size_t: count) @: void\n    fn: lmx_arena_pointer_void_read (@: void cell) @: void\n    fn: lmx_arena_pointer_void_write (@: void cell; @: void value) int\n    fn: lmx_arena_pointer_char_read (@: void cell) @: void\n    fn: lmx_arena_pointer_char_write (@: void cell; @: void value) int\n    # An array joins: the descriptor is linked into the arena's arrays and the block\n    # carrying the descriptor (when there is one) joins the arena's block list.  The\n    # interval is registered by lmx_arena_span, which the same caller does next.\n    fn: lmx_arena_array (@: LmxArena arena; @: LmxPool array; @: LmxArenaBlock record) int\n    # An array leaves the arena's list (it is no longer one of its N arrays).  Its\n    # intervals are retired by lmx_range_drop, one per chunk.\n    fn: lmx_arena_array_drop (@: LmxArena arena; @: LmxPool array) int\n    # One interval [base, base + bytes) of one array joins the arena's index.  This IS\n    # the insertion into the table, and only the arena's manager performs it.\n    fn: lmx_arena_span (@: LmxArena arena; @: LmxPool array; @: void base; size_t: bytes) int\n    # Detach one block: its interval leaves the index first, then the block leaves the\n    # list.  Ownership and typing never disagree -- and the block that CARRIES a\n    # descriptor goes with the array it describes: the array leaves the arena's list of\n    # its N arrays as that block leaves the block list, so the arena never keeps a\n", f) < 0
+         return: 1
+@@ -2754,14 +2754,13 @@
+     graph_run_names[91] := "lmx_graph_eval_structural"
+     graph_run_names[92] := "lmx_graph_method_run_value"
+     graph_run_names[93] := "lmx_graph_call_diagnosis"
+-    graph_run_names[94] := "lmx_graph_structural_diagnosis"
++    graph_run_names[94] := "lmx_graph_scalar_store_cell"
+     graph_run_names[95] := "lmx_graph_normalize_array_type"
+     graph_run_names[96] := "lmx_graph_reach_array_place"
+     graph_run_names[97] := "lmx_graph_array_literal"
+     graph_run_names[98] := "lmx_graph_block_declaration"
+     graph_run_names[99] := "lmx_graph_eval_assignment"
+     graph_run_names[100] := "lmx_graph_place_store_scalar"
+-    graph_run_names[101] := "lmx_graph_scalar_store_cell"
+     clock_names[0] := "lmx_clock_now"
+     clock_names[1] := "lmx_clock_ticks"
+     clock_names[2] := "lmx_clock_since"
+@@ -3662,7 +3661,7 @@
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 157, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 102, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 101, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
+         return: 1
+--- a/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
++++ b/dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2
+@@ -1211,32 +1211,6 @@
+     ---
+     return: diagnosis
+
+-fn: lm_graph_emit_structural_diagnosis (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: application) int
+-    c.Lmx@: resolved 0
+-    @: target void 0
+-    c.Lmx@: actuals 0
+-    char@: name 0
+-    @: head void 0
+-    int: diagnosis 0
+-    # A head written as an expression is resolved when the code runs: the question stays with the preparation.
+-    if: c.lmx_graph_application_parts(g, (cast: (@) application), @ name, @ head, @ actuals) = 0 || name = 0
+-        return: 0
+-    ---
+-    resolved := c.lmx_graph_resolve(g, scope, name)
+-    target := c.lmx_graph_target(g, (cast: (@) resolved))
+-    if: resolved = 0 || target = 0 || c.lmx_graph_kind(g, target) != 4 || c.lmx_graph_fn_result(g, target) != 0
+-        return: 0
+-    ---
+-    diagnosis := c.lmx_graph_structural_diagnosis(g, scope, (cast: (c.Lmx@) target), actuals, name, (cast: (@) resolved))
+-    if: diagnosis = 3
+-        c.fprintf(c.stderr, "graph: %s(A): refused at translation, answer 3: the call is admitted as written and by the fields of its one actual at once, or that actual is obtained by execution and may be so\n", name)
+-    ---
+-    # 1: the value of the actual is not known at translation; the preparation of the call asks again before any effect.
+-    if: diagnosis = 1
+-        diagnosis := 0
+-    ---
+-    return: diagnosis
+-
+ fn: lm_graph_emit_record_diagnosis (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     if: c.lmx_graph_kind(g, (cast: (@) expression)) != 4
+@@ -1245,7 +1219,7 @@
+     if: c.lmx_graph_name_of(g, expression) = state\w_call
+         return: lm_graph_emit_call_diagnosis(g, scope, expression)
+     ---
+-    return: lm_graph_emit_structural_diagnosis(g, scope, expression)
++    return: 0
+
+ # A written anonymous CODE operand has the source occurrence as its target. Start with the no-result R0
+ # statement whose body only performs native assignments of literal integers to named graph fields.
+@@ -5479,11 +5453,6 @@
+     if: c.lmx_graph_application_parts(g, (cast: (@) application), @ name, @ head, @ actuals) = 0
+         return: 2
+     count := c.lmx_graph_count(actuals)
+-    # The readings are diagnosed before any code of the call (the author's clarification of 2026-11-26).
+-    status := lm_graph_emit_structural_diagnosis(g, scope, application)
+-    if: status != 0
+-        return: status
+-    ---
+     # A call chosen among declarations (the book #declaration-selection) is handed to the selection of the interpreter:
+     # the image does not prepare it yet (fable's answer Q6 (b); the call tables are OPEN).
+     if: name != 0 && c.lmx_graph_call_selects(g, scope, name, actuals) != 0
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -4731,7 +4731,7 @@
+ end: lmx_graph_bind_formals
+
+ # Bind the fields of a Structure to the inputs of data before any value is read (step 21.7 K2): the written actuals
+-# of a structural call (lmx_graph_pair_structural) and the fields of the one Structure an opened reading weighs
++# of a previously supplied argument group and the fields of the one Structure an explicit call receives
+ # (lmx_graph_pair_structural_opened), as lmx_graph_bind_formals binds actuals to the formals of a signature. The inputs
+ # are taken by the one pass (lmx_graph_input_next): the position of an input is its ordinal among the inputs, its number
+ # the number the formals of the data give it. A positional field takes the input of its position, a named actual
+@@ -9505,90 +9505,6 @@
+         stage[0] := 0
+     return: 0
+
+-# The pair of the Structure C and the actuals of expression as written -- the reading W of a structural call (the book
+-# #structural-call, #declaration-selection, steps 2-4; step 21.7 K2): the actuals are bound to the inputs of its data
+-# (lmx_graph_bind_inputs), then each actual at the one admission of its input (lmx_graph_admit_value), the body of
+-# lmx_graph_pair_written over that data. run 0 is the choice, and nothing runs: an actual without an effect is read by
+-# the contract of its input (lmx_graph_read_formal_value); one with an effect is judged by its description
+-# (lmx_graph_described_admit); the one actual that may be a Structure of the lexical space is whole, read without an
+-# effect. run 1 is the call: each actual evaluated once, in written order, and received before the next. values[i], bindings[i]: the admitted Value
+-# of actual i and the number the formals of the data give its input. stage[0]: 0 admitted; 1 the assignment failed; 2
+-# refused at admission. 0, or 4 without memory; at run 0 also the answer of a description that gives no value; at run 1
+-# also the answer of an evaluation or of a reception. values and bindings are the caller's buffers of max(w, n) + 1
+-# entries each, w the formal width of data and n the count of actuals: bindings is cleared for n + 1 entries before the
+-# binding, and data with no input -- data 0 among them -- take an actual too (lmx_graph_eval_structural,
+-# lmx_graph_structural_diagnosis).
+-fn: lmx_graph_pair_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; c.Lmx@: expression; c.LmxWalkValue@: whole; c.LmxWalkValue@: values; size_t@: bindings; int@: stage; int: run; @@: carry) int
+-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+-    int@: seen 0
+-    @: raw void 0
+-    size_t: width lmx_graph_formal_width(g, data)
+-    size_t: count c.lmx_graph_count(expression)
+-    @@: entry void 0
+-    size_t: i 0U
+-    int: status 0
+-    int: answer 0
+-    int: effect 0
+-    int: taken 0
+-    stage[0] := 1
+-    seen := (cast: (int@) c.calloc(width + 1U, sizeof(int)))
+-    if: seen = 0
+-        return: 4
+-    c.memset((cast: (@) bindings), 0, (count + 1U) * sizeof(size_t))
+-    status := lmx_graph_bind_inputs(g, data, expression, bindings, seen, 1, 0)
+-    c.free((cast: (@) seen))
+-    if: status != 0
+-        return: 0
+-    stage[0] := 2
+-    while: i < count && status = 0
+-        c.lmx_walk_value_clear(values + i)
+-        raw := c.lmx_graph_get_in(g, expression, i)
+-        if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign
+-            raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
+-        entry := 0
+-        if: carry != 0
+-            entry := carry + 2U * i
+-        # The judgement of the actual, once, where it is used. The sole actual with a whole has the whole for its value:
+-        # computed once (an actual with an effect, fable Р130), or read once (a name or a literal: nothing runs between
+-        # the two readings, the second gives the same value); any other actual has its description judged at run 0.
+-        effect := 0
+-        taken := 0
+-        if: count = 1U && whole != 0 && whole\present != 0
+-            if: c.lmx_graph_kind(g, raw) != 4
+-                taken := 1
+-            else:
+-                effect := lmx_graph_data_effect(g, data, expression, 0U, bindings[0])
+-                taken := effect
+-            ---
+-        else:
+-            if: run = 0
+-                effect := lmx_graph_data_effect(g, data, expression, i, bindings[i])
+-            ---
+-        if: taken != 0
+-            status := lmx_graph_admit_value(g, code, data, bindings[0], whole, values)
+-        else:
+-            if: run = 0 && effect != 0
+-                status := lmx_graph_described_admit(g, scope, code, data, bindings[i], raw, values + i, @ answer, entry)
+-                if: status = 0 && answer != 0
+-                    return: answer
+-                ---
+-            else:
+-                if: run != 0 && entry != 0 && entry[0] != 0
+-                    status := lmx_graph_carried_value(g, scope, entry, raw, values + i)
+-                    if: status = 0
+-                        status := lmx_graph_admit_value(g, code, data, bindings[i], values + i, values + i)
+-                    ---
+-                else:
+-                    status := lmx_graph_read_formal_value(g, scope, code, data, bindings[i], raw, values + i, 1)
+-        ---
+-        i := i + 1U
+-    if: status = 0
+-        stage[0] := 0
+-    if: run != 0
+-        return: status
+-    return: 0
+-
+-
+ # The pair of the Structure C and the fields of the one Structure whole -- the opened reading E of a structural call (the
+ # book #structural-call, #declaration-selection; step 21.7 K2), the body of lmx_graph_pair_opened over the inputs of its
+ # data: the fields are bound to the inputs (lmx_graph_bind_inputs), then each field at the one admission of its input,
+@@ -9859,233 +9775,225 @@
+     ---
+     return: 0
+
+-# The structural call of an ordinary Structure C with actuals (the book #structural-call; step 21.7 K2): C is executed
+-# as code over its data parent(C) (lmx_graph_callee_data); the written actuals fill the inputs of that data by the
+-# common algorithm, and no data is substituted. The readings W (lmx_graph_pair_structural: the actuals as written) and
+-# E (lmx_graph_pair_structural_opened: the fields of the one actual that is a Structure of the lexical space, read
+-# without an effect, lmx_graph_select_whole) are weighed as the selection weighs them (lmx_graph_select_call), with C
+-# the one candidate: exactly one admitted pair is the call; more than one -- 3; none, after a pair reached admission --
+-# 4; none by form -- 5. A named actual that names no input admits no form: 5, before its value is read. Nothing runs
+-# before the choice (the author's clarification of 2026-11-26): an actual obtained by execution is judged by its
+-# description, and when the input that takes it receives no primitive value alone -- it receives a Structure, and one
+-# of one field would be admitted by both readings -- the call is 3 before that actual runs. The call evaluates each
+-# actual once, in written order, in
+-# the scope of the caller, and launches C by the one launch of a structural call (lmx_graph_launch_structure_values):
+-# the frame reads the admitted Values by the number the formals of the data give each input. want_result: the value is
+-# consumed (1) or discarded (0); a consumed value with no described result is refused before any effect (5). A record
+-# without actuals is the launch it was (lmx_graph_launch_structure_value). A Structure that keeps the reading over
+-# itself (lmx_graph_callee_data) keeps it for a record with actuals too: lmx_graph_eval_launch_given. 0, or the
+-# interpreter's answer.
++# A program link is a typed computed value or a bare reference to a named Structure.
++# The internal LMX carrier is shared with anonymous groups, which keep their own boundary.
++fn: lmx_graph_actual_link (c.LmxGraph@: g; @: raw; c.LmxWalkValue@: value) c.Lmx@
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    int: ctor 0
++    if: value\present = 0 || value\kind != c.LMX_WALK_VALUE_REFERENCE || c.lmx_graph_kind(g, value\ref) != 4
++        return: 0
++    ---
++    if: value\source_type != 0
++        if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) value\source_type), @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_LINK
++            return: (cast: (c.Lmx@) value\ref)
++        ---
++        return: 0
++    ---
++    if: c.lmx_type_base(value\type) != c.LMX_TYPE_LMX || c.lmx_graph_name_of(g, value\ref) = 0
++        return: 0
++    ---
++    if: c.lmx_graph_kind(g, raw) = 2
++        return: (cast: (c.Lmx@) value\ref)
++    ---
++    if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 3U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U)) = state\w_deref
++        return: (cast: (c.Lmx@) value\ref)
++    ---
++    return: 0
++end: lmx_graph_actual_link
++
++# An occurrence always advances from its own source. The path detects a cycle only while
++# a target is being expanded, so two successive occurrences of the same link are distinct.
++fn: lmx_graph_actual_sequence (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; c.Lmx@: fields; c.LmxGraphActuals@: actuals; c.LmxGraphActualSource@: path; char@@: pending) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.LmxGraphActualSource: current
++    c.LmxGraphActualSource@: ancestor path
++    c.LmxExecutionRoots: source_root
++    c.LmxExecutionRoots@: mark 0
++    size_t: i 0U
++    int: status 0
++    while: ancestor != 0
++        if: ancestor\target = fields
++            return: 4
++        ---
++        ancestor := ancestor\prior
++    ---
++    current\target := fields
++    current\prior := path
++    mark := c.lmx_execution_roots_mark(g\arena)
++    c.lmx_execution_roots_push(g\arena, @ source_root, 0, 0U, 0, 0U, (cast: (@) fields), 0)
++    while: status = 0 && i < c.lmx_graph_count(fields)
++        @: raw void c.lmx_graph_get_in(g, fields, i)
++        char@: name 0
++        if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign
++            name := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 1U))
++            if: name = 0 || c.lmx_graph_count((cast: (c.Lmx@) raw)) != 3U || pending[0] != 0
++                status := 5
++            ---
++            raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
++        ---
++        if: path != 0 && name = 0 && c.lmx_graph_declaration_place_name(g, raw) != 0
++            name := c.lmx_graph_slot_name(g, fields, i)
++        ---
++        if: name != 0
++            pending[0] := name
++        ---
++        if: status = 0
++            status := lmx_graph_actual_receive(g, scope, code, data, raw, actuals, @ current, pending)
++        ---
++        if: status = 0 && name != 0 && pending[0] != 0
++            status := 5
++        ---
++        i := i + 1U
++    ---
++    c.lmx_execution_roots_restore(g\arena, mark)
++    return: status
++end: lmx_graph_actual_sequence
++
++fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; @: raw; c.LmxGraphActuals@: actuals; c.LmxGraphActualSource@: path; char@@: pending) int
++    size_t: p actuals\used
++    size_t: slot 0U
++    c.LmxGraphInput@: input 0
++    c.LmxWalkValue: value
++    c.Lmx@: target 0
++    int: kind c.lmx_graph_kind(g, raw)
++    int: status 0
++    int: form 0
++    if: pending[0] != 0
++        p := 0U
++        input := actuals\inputs
++        while: p < actuals\input_count && input\name != pending[0]
++            p := p + 1U
++            input := input + 1U
++        ---
++        if: p = actuals\input_count || actuals\seen[input\formal] != 0
++            return: 5
++        ---
++    ---
++    if: p < actuals\input_count
++        input := actuals\inputs + p
++        slot := input\formal
++    ---
++    # A declaration written in the call is one form. The declared field of an expanded
++    # data source supplies its stored value. An anonymous expression has its own group.
++    if: (kind = 1 && c.lmx_graph_name_of(g, raw) != 0) || ((kind = 4 || kind = 10) && c.lmx_graph_declaration_place_name(g, raw) != 0)
++        form := 1
++    ---
++    if: form = 0 && kind = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_application_parts(g, raw, 0, 0, 0) = 0 && lmx_graph_written_group(g, raw) != 0 && lmx_graph_group_expression(g, scope, raw) = 0
++        form := 1
++    ---
++    if: form = 0
++        c.lmx_walk_value_clear(@ value)
++        status := lmx_graph_eval_record(g, scope, raw, @ value)
++        if: status != 0
++            return: status
++        ---
++        target := lmx_graph_actual_link(g, raw, @ value)
++        if: target != 0
++            # An executable operator requires a ready PRIORITY in its declaring DATA and
++            # depth plus at least one side. Never open such a body as the fields of data.
++            c.Lmx@: owner (cast: (c.Lmx@) target\parent)
++            if: owner != 0 && c.lmx_graph_part(g, (cast: (@) owner), c.lmx_graph_intern("PRIORITY", 8U)) != 0 && c.lmx_graph_part(g, (cast: (@) owner), c.lmx_graph_intern("depth", 5U)) != 0
++                return: 4
++            ---
++            return: lmx_graph_actual_sequence(g, target, code, data, target, actuals, path, pending)
++        ---
++    ---
++    if: input = 0 || actuals\seen[slot] != 0 || (pending[0] = 0 && actuals\named != 0)
++        return: 5
++    ---
++    if: form != 0
++        status := lmx_graph_read_formal_value(g, scope, code, data, slot, raw, actuals\values + actuals\used, (cast: (int) (path\prior = 0)))
++    else:
++        status := lmx_graph_admit_value(g, code, data, slot, @ value, actuals\values + actuals\used)
++    ---
++    if: status = 0
++        if: pending[0] != 0 && p != actuals\used
++            actuals\named := 1
++        ---
++        actuals\seen[slot] := 1
++        actuals\bindings[actuals\used] := slot
++        actuals\used := actuals\used + 1U
++        pending[0] := 0
++    ---
++    return: status
++end: lmx_graph_actual_receive
++
++# The structural head has been selected. Its DATA inputs are read once and each supplied
++# value is retained through the launch. A reached link resumes at its target's first field.
+ fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code; c.Lmx@: expression; int: want_result; c.LmxWalkValue@: out; int: by_name) int
+     c.Lmx@: code (cast: (c.Lmx@) c.lmx_graph_target(g, (cast: (@) given_code)))
+     c.Lmx@: data 0
+-    @: target void 0
+-    @: referent void 0
+     char@: result 0
+     c.Lmx@: described 0
+-    c.LmxWalkValue@: values 0
+-    size_t@: bindings 0
+-    c.LmxWalkValue: whole
+-    c.LmxExecutionRoots: whole_roots
+-    c.LmxExecutionRoots: code_roots
+-    c.LmxExecutionRoots: actual_roots
+-    c.LmxExecutionRoots@: roots_mark 0
+-    @@: carry 0
+-    size_t: count c.lmx_graph_count(expression)
+-    size_t: supplied 0U
++    c.LmxGraphActuals: storage
++    c.LmxGraphActuals@: actuals @ storage
++    c.LmxGraphInputCursor: cursor
++    c.LmxExecutionRoots: code_root
++    c.LmxExecutionRoots: values_root
++    c.LmxExecutionRoots@: mark 0
++    char@: pending 0
+     size_t: width 0U
+-    size_t: room 0U
+-    int: stage 0
+-    int: reached 0
+-    int: admitted 0
+-    int: opened 0
+-    int: written 0
+-    @: formal void 0
++    size_t: i 0U
++    int: next 1
+     int: status 0
+     if: out = 0 || c.lmx_graph_kind(g, (cast: (@) code)) != 4
+         return: 5
++    ---
+     c.lmx_walk_value_clear(out)
+-    if: count = 0U
++    if: c.lmx_graph_count(expression) = 0U
+         return: lmx_graph_launch_structure_value(g, code, expression, want_result, out, by_name)
++    ---
+     data := lmx_graph_callee_data(g, code, by_name)
+     if: data = code || c.lmx_graph_method(g, code) != 0
+-        # A Structure that keeps the reading over itself keeps it for a record with actuals too
+-        # (lmx_graph_eval_launch_given).
+         return: lmx_graph_eval_launch_given(g, scope, expression, code)
++    ---
+     lmx_graph_structure_result(g, data, @ result, @ described)
+-    # A consumed value with no described result is refused before any effect.
+     if: want_result != 0 && result = 0 && described = 0
+         return: 5
+-    if: count = 1U && lmx_graph_written_group(g, c.lmx_graph_get_in(g, expression, 0U)) != 0
+-        written := 1
++    ---
+     width := lmx_graph_formal_width(g, data)
+-    # The buffers take one entry per input and one per actual, as in the structural diagnosis: the pairs clear an entry
+-    # per actual (lmx_graph_pair_structural), and data 0 -- a Structure with no parent -- have no input at all.
+-    room := width
+-    if: room < count
+-        room := count
+-    values := (cast: (c.LmxWalkValue@) c.calloc(room + 1U, c.sizeof(c.LmxWalkValue)))
+-    bindings := (cast: (size_t@) c.calloc(room + 1U, sizeof(size_t)))
+-    if: values = 0 || bindings = 0
++    c.memset((cast: (@) actuals), 0, c.sizeof(c.LmxGraphActuals))
++    c.memset((cast: (@) (@ cursor)), 0, c.sizeof(c.LmxGraphInputCursor))
++    actuals\inputs := (cast: (c.LmxGraphInput@) c.calloc(width + 1U, c.sizeof(c.LmxGraphInput)))
++    actuals\seen := (cast: (int@) c.calloc(width + 1U, sizeof(int)))
++    actuals\values := (cast: (c.LmxWalkValue@) c.calloc(width + 1U, c.sizeof(c.LmxWalkValue)))
++    actuals\bindings := (cast: (size_t@) c.calloc(width + 1U, sizeof(size_t)))
++    if: actuals\inputs = 0 || actuals\seen = 0 || actuals\values = 0 || actuals\bindings = 0
+         status := 4
+-    if: status = 0 && lmx_graph_carry_needed(g, expression) != 0
+-        carry := (cast: (@@) c.calloc(2U * count + 1U, sizeof(@)))
+-        if: carry = 0
+-            status := 4
+-        ---
+-    ---
+-    c.lmx_walk_value_clear(@ whole)
+-    roots_mark := c.lmx_execution_roots_mark(g\arena)
++    ---
++    while: status = 0 && next = 1
++        next := lmx_graph_input_next(g, data, @ cursor, actuals\inputs + actuals\input_count)
++        if: next = 1
++            actuals\input_count := actuals\input_count + 1U
++        ---
++        if: next = 2
++            status := 5
++        ---
++    ---
++    mark := c.lmx_execution_roots_mark(g\arena)
+     if: status = 0
+-        # The whole, C, its data and the admitted Values stay live through the choice, the effects of the actuals, the
+-        # launch and the collection.
+-        c.lmx_execution_roots_push(g\arena, @ whole_roots, (cast: (@) (@ whole)), 1U, 0, 0U, 0, 0)
+-        c.lmx_execution_roots_push(g\arena, @ code_roots, 0, 0U, 0, 0U, (cast: (@) code), 0)
+-        c.lmx_execution_roots_push(g\arena, @ actual_roots, (cast: (@) values), width, 0, 0U, (cast: (@) data), 0)
+-        status := lmx_graph_select_whole(g, scope, expression, @ whole, carry)
++        c.lmx_execution_roots_push(g\arena, @ code_root, 0, 0U, 0, 0U, (cast: (@) code), 0)
++        c.lmx_execution_roots_push(g\arena, @ values_root, (cast: (@) actuals\values), width, 0, 0U, (cast: (@) data), 0)
++        status := lmx_graph_actual_sequence(g, scope, code, data, expression, actuals, 0, @ pending)
++        while: status = 0 && i < actuals\input_count
++            c.LmxGraphInput@: input actuals\inputs + i
++            size_t: slot input\formal
++            if: actuals\seen[slot] = 0 && lmx_graph_formal_required(g, data, slot) != 0
++                status := 5
++            ---
++            i := i + 1U
++        ---
+         if: status = 0
+-            status := lmx_graph_pair_structural(g, scope, code, data, expression, @ whole, values, bindings, @ stage, 0, carry)
+-            if: stage = 2
+-                reached := 1
+-            if: status = 0 && stage = 0
+-                admitted := 1
+-            if: status = 0 && whole\present != 0 && whole\kind = c.LMX_WALK_VALUE_REFERENCE
+-                referent := whole\ref
+-                target := c.lmx_graph_target(g, referent)
+-                if: c.lmx_graph_kind(g, target) = 4 && c.lmx_graph_method(g, (cast: (c.Lmx@) target)) = 0
+-                    status := lmx_graph_pair_structural_opened(g, scope, code, data, @ whole, written, values, bindings, @ stage, @ supplied)
+-                    if: stage = 2
+-                        reached := 1
+-                    if: status = 0 && stage = 0
+-                        admitted := admitted + 1
+-                        opened := 1
+-                    ---
+-                ---
+-            ---
+-        ---
+-        if: status = 0 && admitted > 1
+-            status := 3
+-        if: status = 0 && admitted = 0 && reached != 0
+-            status := 4
+-        if: status = 0 && admitted = 0
+-            status := 5
+-        # The one actual obtained by execution (the whole stays empty, lmx_graph_select_whole): the reading as written
+-        # admitted it by its description, and the fields of its value are not known. The input that takes it receives
+-        # no primitive value alone, so it receives a Structure -- and a Structure of one field is admitted by the opened
+-        # reading with the same map: both readings for one admissible value, 3 before the actual runs. An input that
+-        # takes a primitive value admits no Structure whole, and the opened reading admits no primitive: for every
+-        # value one reading alone (the author's clarification of 2026-11-26).
+-        if: status = 0 && admitted = 1 && lmx_graph_actual_pure(g, expression, 0U) = 0 && lmx_graph_single_candidate(g, scope, expression) != 0
+-            formal := lmx_graph_formal_raw(g, data, bindings[0])
+-            if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0
+-                status := 3
+-            ---
+-        # The call of the one admitted pair as written: each actual evaluated once, in written order. The opened pair
+-        # keeps the map and the Values the choice admitted; nothing is read again.
+-        if: status = 0 && opened = 0
+-            status := lmx_graph_pair_structural(g, scope, code, data, expression, @ whole, values, bindings, @ stage, 1, carry)
+-            if: status = 0 && stage != 0
+-                status := 5
+-            ---
+-        ---
+-        if: opened != 0
+-            count := supplied
+-        # The launch runs under the same roots: the admitted Values are borrows of this lane and live until it returns.
+-        if: status = 0
+-            status := lmx_graph_launch_structure_values(g, code, values, count, bindings, want_result, out, by_name)
+-        ---
+-        c.lmx_execution_roots_restore(g\arena, roots_mark)
+-    ---
+-    lmx_graph_carry_free(g, carry, expression)
+-    c.free((cast: (@) values))
+-    c.free((cast: (@) bindings))
++            status := lmx_graph_launch_structure_values(g, code, (cast: (c.LmxWalkValue@) actuals\values), (cast: (size_t) actuals\used), (cast: (size_t@) actuals\bindings), want_result, out, by_name)
++        ---
++    ---
++    c.lmx_execution_roots_restore(g\arena, mark)
++    c.free((cast: (@) actuals\bindings))
++    c.free((cast: (@) actuals\values))
++    c.free((cast: (@) actuals\seen))
++    c.free((cast: (@) actuals\inputs))
+     return: status
+ end: lmx_graph_eval_structural
+-
+-# The diagnosis of the structural call C(A) at translation (lmx_graph_eval_structural; the author's clarification of
+-# 2026-11-26): the emitter asks it with the Structure C it resolved here, and nothing is evaluated. 0 -- no ambiguity: no
+-# one actual that may be a Structure, a named actual, a reading that does not admit, or a call the program will refuse
+-# for another reason; 3 -- an ambiguity (a Structure of the lexical space is admitted as written and opened) or a
+-# potential one (the actual is obtained by execution, the reading as written admits it by description, and its input
+-# receives a Structure); 1 -- the value of the actual is not known here, the question stays with the preparation of the
+-# call; 4 without memory.
+-fn: lmx_graph_structural_diagnosis (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: expression; char@: head_name; @: resolved) int
+-    int: by_name lmx_graph_head_bound(g, head_name, resolved)
+-    c.Lmx@: data 0
+-    @: target void 0
+-    @: referent void 0
+-    @: formal void 0
+-    c.LmxWalkValue@: values 0
+-    size_t@: bindings 0
+-    c.LmxWalkValue: whole
+-    c.LmxExecutionRoots: whole_roots
+-    c.LmxExecutionRoots@: roots_mark 0
+-    size_t: width 0U
+-    size_t: count c.lmx_graph_count(expression)
+-    size_t: supplied 0U
+-    int: stage 0
+-    int: admitted 0
+-    int: written 0
+-    int: status 0
+-    if: count != 1U || lmx_graph_single_candidate(g, scope, expression) = 0
+-        return: 0
+-    if: c.lmx_graph_kind(g, (cast: (@) code)) != 4
+-        return: 1
+-    # The same data as the launch (lmx_graph_callee_data, with the sign of the head).
+-    data := lmx_graph_callee_data(g, code, by_name)
+-    if: data = code || c.lmx_graph_method(g, code) != 0
+-        return: 0
+-    width := lmx_graph_formal_width(g, data)
+-    if: width < count
+-        width := count
+-    values := (cast: (c.LmxWalkValue@) c.calloc(width + 1U, c.sizeof(c.LmxWalkValue)))
+-    bindings := (cast: (size_t@) c.calloc(width + 1U, sizeof(size_t)))
+-    if: values = 0 || bindings = 0
+-        status := 4
+-    c.lmx_walk_value_clear(@ whole)
+-    roots_mark := c.lmx_execution_roots_mark(g\arena)
+-    c.lmx_execution_roots_push(g\arena, @ whole_roots, (cast: (@) (@ whole)), 1U, 0, 0U, 0, 0)
+-    if: status = 0 && lmx_graph_written_group(g, c.lmx_graph_get_in(g, expression, 0U)) != 0
+-        written := 1
+-    if: status = 0 && lmx_graph_actual_pure(g, expression, 0U) = 0
+-        # Obtained by execution: judged by its description, the whole stays empty (lmx_graph_select_whole).
+-        status := lmx_graph_pair_structural(g, scope, code, data, expression, @ whole, values, bindings, @ stage, 0, 0)
+-        if: status = 0 && stage = 0
+-            formal := lmx_graph_formal_raw(g, data, bindings[0])
+-            if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0
+-                status := 3
+-            ---
+-        ---
+-    if: status = 0 && lmx_graph_actual_pure(g, expression, 0U) != 0
+-        status := lmx_graph_select_whole(g, scope, expression, @ whole, 0)
+-        if: status = 0 && whole\present = 0
+-            status := 1
+-        if: status = 0
+-            status := lmx_graph_pair_structural(g, scope, code, data, expression, @ whole, values, bindings, @ stage, 0, 0)
+-            if: status = 0 && stage = 0
+-                admitted := 1
+-            if: status = 0 && whole\present != 0 && whole\kind = c.LMX_WALK_VALUE_REFERENCE
+-                referent := whole\ref
+-                target := c.lmx_graph_target(g, referent)
+-                if: c.lmx_graph_kind(g, target) = 4 && c.lmx_graph_method(g, (cast: (c.Lmx@) target)) = 0
+-                    status := lmx_graph_pair_structural_opened(g, scope, code, data, @ whole, written, values, bindings, @ stage, @ supplied)
+-                    if: status = 0 && stage = 0
+-                        admitted := admitted + 1
+-                    ---
+-                ---
+-            ---
+-            if: status = 0 && admitted > 1
+-                status := 3
+-            ---
+-        ---
+-    ---
+-    c.lmx_execution_roots_restore(g\arena, roots_mark)
+-    c.free((cast: (@) values))
+-    c.free((cast: (@) bindings))
+-    # An answer of a pair is the answer the call gives when it runs: not an ambiguity reported here.
+-    if: status != 0 && status != 3 && status != 1 && status != 4
+-        status := 0
+-    return: status
+
+ # The same selected head uses the existing callable binder/admission, or the
+ # ordinary launch contract. A value context requires a declared result before

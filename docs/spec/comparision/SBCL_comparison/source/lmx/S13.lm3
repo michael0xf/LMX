@@ -1,0 +1,18 @@
+Reading:
+    context: int: scale := 2, value
+    Eval:
+        return: int
+        read:
+            return: value * scale
+
+Bound:
+    scale :int
+    return: int
+    read:
+        return: Reading\Eval\read()
+
+Example:
+    int: value factor
+    return: @
+    run:
+        return: (Bound\read(factor); Reading\Eval\read())

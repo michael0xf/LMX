@@ -1,0 +1,2 @@
+status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+failed :int (status < 0)

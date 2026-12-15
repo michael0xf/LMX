@@ -1,0 +1,10 @@
+# schar_largest_read: a path reads the largest value (schar).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    schar: x 127
+)
+int: a 41
+if: S\x = 127
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

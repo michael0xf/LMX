@@ -1,0 +1,2 @@
+address :@image\gpu\sdl\SDL_GPUBuffer image\gpu\sdl\CreateGPUBuffer(device createinfo)
+hasAddress :int (address != 0)

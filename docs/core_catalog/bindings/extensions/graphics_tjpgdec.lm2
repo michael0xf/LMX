@@ -1,0 +1,31 @@
+include: "../image.lm2"
+include: "../../examples/more_systems_tjpg_callbacks.h"
+
+TjpgNative:
+    Transfer:
+        lmxType :[]char "Transfer"
+        cType :[]char "more_systems_jpeg_io"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_systems_tjpg_callbacks.h"
+        binding :[]char "native_alias"
+    inputCallbackCall:
+        return: image\tjpgdec\jd_prepare_infunc_callback
+        run:
+            return: c.more_systems_jpeg_read
+    ---
+    inputCallbackCallSignature :: inputCallbackCall
+    inputCallback :@inputCallbackCallSignature @(inputCallbackCall\run)
+    outputCallbackCall:
+        return: image\tjpgdec\jd_decomp_outfunc_callback
+        run:
+            return: c.more_systems_jpeg_write
+    ---
+    outputCallbackCallSignature :: outputCallbackCall
+    outputCallback :@outputCallbackCallSignature @(outputCallbackCall\run)
+    JDR_OKCall:
+        return: image\tjpgdec\JRESULT
+        run:
+            return: c.JDR_OK
+    ---
+    JDR_OKCallSignature :: JDR_OKCall
+    JDR_OK :@JDR_OKCallSignature @(JDR_OKCall\run)

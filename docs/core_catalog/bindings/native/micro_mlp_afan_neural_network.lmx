@@ -1,0 +1,189 @@
+C99Native_micro_mlp_afan_neural_network:
+    component :[]char "micro_mlp:afan_neural_network"
+    Types:
+        lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_micro_mlp_afan_neural_network_readonly_double_4429459082:
+            source :[]char "const double *"
+            role :[]char "parameter"
+        lmx_micro_mlp_afan_neural_network_readonly_int_83ab415c6f:
+            source :[]char "const int *"
+            role :[]char "parameter"
+    Entries:
+        capi_4740df7b22b29d1d:
+            symbol :[]char "activation_function"
+            header :[]char "neural_network.h"
+            signature :[]char "double activation_function ( double x , ActivationFunction func )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 52
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_2e329ad92dbc0d2c:
+            symbol :[]char "activation_function_derivative"
+            header :[]char "neural_network.h"
+            signature :[]char "double activation_function_derivative ( double x , ActivationFunction func )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 53
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_e56fc63f281e8470:
+            symbol :[]char "backward_propagation"
+            header :[]char "neural_network.h"
+            signature :[]char "void backward_propagation ( NeuralNetwork * network , double * expected_output , double learning_rate )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 51
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_c55981e6d1e00d43:
+            symbol :[]char "compute_error"
+            header :[]char "neural_network.h"
+            signature :[]char "double compute_error ( double output , double expected_output )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 56
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_4c5c719b086d7fe8:
+            symbol :[]char "compute_loss"
+            header :[]char "neural_network.h"
+            signature :[]char "double compute_loss ( double * output , double * expected_output , int length , LossFunction loss_function )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 54
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_abaccd0c59cda47f:
+            symbol :[]char "compute_loss_derivative"
+            header :[]char "neural_network.h"
+            signature :[]char "double compute_loss_derivative ( double output , double expected_output , LossFunction loss_function )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 55
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_f72c89f5c15a80d2:
+            symbol :[]char "create_network"
+            header :[]char "neural_network.h"
+            signature :[]char "NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "NeuralNetwork *"
+            line :size_t 47
+            Aliases:
+                item0 :[]char "lmx_micro_mlp_afan_neural_network_readonly_int_83ab415c6f"
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_ed0faad8871e1ca0:
+            symbol :[]char "forward_propagation"
+            header :[]char "neural_network.h"
+            signature :[]char "void forward_propagation ( NeuralNetwork * network , const double * input )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 50
+            Aliases:
+                item0 :[]char "lmx_micro_mlp_afan_neural_network_readonly_double_4429459082"
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_c8c0c1b569cb694b:
+            symbol :[]char "free_network"
+            header :[]char "neural_network.h"
+            signature :[]char "void free_network ( NeuralNetwork * network )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 48
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_6a8dea120ad65df6:
+            symbol :[]char "initialize_weights"
+            header :[]char "neural_network.h"
+            signature :[]char "void initialize_weights ( NeuralNetwork * network , double min , double max )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 49
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_6dd628d2b2abb103:
+            symbol :[]char "load_network"
+            header :[]char "neural_network.h"
+            signature :[]char "NeuralNetwork * load_network ( const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "NeuralNetwork *"
+            line :size_t 58
+            Aliases:
+                item0 :[]char "lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105"
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"
+        capi_f698e816fb4822c1:
+            symbol :[]char "save_network"
+            header :[]char "neural_network.h"
+            signature :[]char "void save_network ( NeuralNetwork * network , const char * filename )"
+            source :[]char "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 57
+            Aliases:
+                item0 :[]char "lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105"
+            Conditions:
+                item0 :[]char "ifndef NEURAL_NETWORK_H"
+            Targets:
+                item0 :[]char "LMX::afan_neural_network"

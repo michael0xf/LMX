@@ -1,0 +1,13 @@
+Example:
+    []int: left right
+    return: int
+    run:
+        int:
+            total := 0
+            i := 0
+        while: i < length(left) && i < length(right)
+            gap :int (left[i] - right[i])
+            if: gap > 0
+                total += gap
+            i += 1
+        return: total

@@ -1,0 +1,2 @@
+@: O (float: x 1.5f; float: r 1.5f; int: k 0)
+O\r := O\x

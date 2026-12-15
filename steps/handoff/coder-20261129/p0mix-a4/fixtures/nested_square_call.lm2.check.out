@@ -1,0 +1,15 @@
+GRAPH-BEFORE-BEGIN
+L2:
+    z: 0
+    x: (f (a + 1) (g 2 3))
+    y: 7
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    z: 0
+    x: (f (a + 1) (g 2 3))
+    y: 7
+end: L2
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

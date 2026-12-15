@@ -1,0 +1,21 @@
+{
+  "name": "draft_examples",
+  "cwd": "/workspace/scratch/1e645dba9ee8/LMX",
+  "argv": [
+    "python3",
+    "-B",
+    "tests/draft_examples/check_sync.py",
+    "--project",
+    "/workspace/scratch/1e645dba9ee8/LMX",
+    "--report",
+    "/workspace/scratch/79fc3ca11f58/final-doc-checks/draft_examples.json"
+  ],
+  "started_at_utc": "2026-12-14T21:18:18.942380+00:00",
+  "finished_at_utc": "2026-12-14T21:18:18.996444+00:00",
+  "elapsed_seconds": 0.054,
+  "returncode": 0,
+  "status": "STATIC_SYNC_PASS",
+  "report": "/workspace/scratch/79fc3ca11f58/final-doc-checks/draft_examples.json",
+  "stdout_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/draft_examples.stdout.log",
+  "stderr_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/draft_examples.stderr.log"
+}

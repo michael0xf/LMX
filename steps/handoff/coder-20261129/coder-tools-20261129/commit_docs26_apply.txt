@@ -1,0 +1,29 @@
+[coder] Apply the author's C99 packets of 2026-11-25 (2) and (3): catalogue, archive and compact bundle
+
+Working form of the packets archived as received in 52e461425 (Sol and Astra,
+CODER-DOCS26-20261125-01-ASTRA-ANSWER):
+
+- docs/core_catalog (484 files) and docs/c99_archive (10 files) are the working
+  documents of packets 2 and 3. The archive front page of packet 3 is placed as
+  docs/c99_archive/README.ru.md with its ten relative links resolved for that
+  directory and one note of the project before the build command of the standalone
+  delivery; BUILD_AND_VERIFY.ru.md names the working command
+  cmake -S third_party/lmx_c99_compact -B <build-dir> -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_ARCHIVE_VERIFY=ON.
+  The root CMake file of the packet stays in the archival snapshot only.
+- third_party/lmx_c99_compact takes the bundle of packet 3: 2854 new files and 7
+  replaced ones; 2526 of these 2861 blobs are the author's bytes. The other 335
+  text files are stored with LF line ends (CRLF -> LF, nothing else); 24 sources
+  under two build/ directories are added by list past the root ignore rule.
+- Seven sources keep the bytes their authors gave them, by exact -text attributes
+  in .gitattributes: libtess2 geom.c and geom.h, libfixmath fix16.h, fract32.h and
+  uint32.h, softfloat.h and softfloat_types.h. Their SHA-256 is pinned by
+  extensions/text_hash_extra/PROVENANCE.json (119 of 119) and by C99SourceCoverage of
+  docs/core_catalog/catalog/schema.lmx (1058 of 1058); both hold on the tree.
+- README.ru.md keeps its text and gains one link line to the catalogue and the archive.
+
+Receipt: 3357 paths staged by exact paths; every staged blob equals the working file
+(3357 of 3357); docs check 304 OK (line endings LF in the index for all 50284 tracked
+files); 1328 relative links of the 154 Markdown files of the catalogue, the archive and
+the root READMEs resolve.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

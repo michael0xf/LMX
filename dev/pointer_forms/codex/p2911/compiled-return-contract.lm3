@@ -1,0 +1,31 @@
+size_t: before 0U
+size_t: after 0U
+D:
+    size_t: n 3000000000U
+    int: marker 77
+    return: size_t
+    C:
+        return: node\n
+    end: C
+end: D
+E:
+    int: marker 19
+    return: int
+    int: replacement 19
+end: E
+Capsule:
+    @: packet ()
+end: Capsule
+Translate:
+    Capsule\packet := sys\translate(@D\C)
+end: Translate
+Trial:
+    node\before := D\C()
+    D[2] := E[1]
+    node\after := D\C()
+end: Trial
+NoReturn:
+    node\before := D\C()
+    D[2] := E[2]
+    node\after := D\C()
+end: NoReturn

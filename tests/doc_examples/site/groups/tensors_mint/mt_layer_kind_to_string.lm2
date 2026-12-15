@@ -1,0 +1,2 @@
+const: address :@char tensor\mint\mt_layer_kind_to_string(kind)
+hasAddress :int (address != 0)

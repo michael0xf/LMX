@@ -1,0 +1,2 @@
+observed :os\thread\apr\apr_status_t os\thread\apr\setup_signal_thread()
+matched :int (observed = expectedStatus)

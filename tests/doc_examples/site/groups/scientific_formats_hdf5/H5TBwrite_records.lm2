@@ -1,0 +1,2 @@
+status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+failed :int (status < 0)

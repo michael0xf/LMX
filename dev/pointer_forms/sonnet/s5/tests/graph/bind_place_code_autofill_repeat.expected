@@ -1,0 +1,19 @@
+---
+    Observed:
+        int: seen 0
+    end: Observed
+---
+fn: work () int
+    int: x 3
+    int: x
+    return: x
+end: work
+fn: caller () int
+    int: x 7
+    return: (work)
+end: caller
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) (caller)
+end: main
+main:

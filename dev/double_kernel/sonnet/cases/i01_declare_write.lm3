@@ -1,0 +1,6 @@
+(
+    Values:
+        int: r 0
+)
+int: x 1
+Values\r := x

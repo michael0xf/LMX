@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sokol\sapp_show_mouse(show)
+    calls += 1

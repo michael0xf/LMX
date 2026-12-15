@@ -1,0 +1,5 @@
+LetterCheck:
+    return: int
+    run:
+        ascii :int 45
+        return: text\sdl\isalpha(ascii)

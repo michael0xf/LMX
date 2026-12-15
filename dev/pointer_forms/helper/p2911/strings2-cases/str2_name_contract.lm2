@@ -1,0 +1,8 @@
+doc:
+'''part''': 5
+end: doc
+@: doc d
+c.printf("%d\n", d\part)
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return
+

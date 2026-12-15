@@ -1,0 +1,3 @@
+probe:
+    run:
+        @: merged (merge(@probe (int: y 9)))

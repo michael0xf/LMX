@@ -1,0 +1,129 @@
+include: "<stddef.h>"
+
+# Check of the name of a called method (L1Callee, kernel/l1_callee.lm2) and of the full path of a method (L1Path, kernel/l1_path.lm2),
+# P2-C-BODIES section 7q. The test binds the walk first, as the driver does, and the printer reads the result afterwards. A call of
+# Clock\ticks() names l_Clock_ticks_...; a call of Clock\ulong\now(), a method nested at two levels, names its full path, and the
+# path of that method is Clock\ulong\now. The hashes are the ones section 7n fixes (FNV-1a 64, computed apart). Each failed step
+# returns its own code.
+L1CalleeCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result L1CalleeCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_callee: PASS")
+        return: result
+    arena_root:
+        @KernelArena: arena
+        return: int
+        # the text is the expected one when the two are equal byte for byte
+        same:
+            @char: text
+            @char: expected
+            return: int
+            run:
+                if: text = 0 || expected = 0
+                    return: 1
+                size_t: count Memory\text\measure(expected)
+                if: Memory\text\measure(text) != count
+                    return: 1
+                if: Memory\left_right_count\compare(text expected count) != 0
+                    return: 1
+                return: 0
+        ---
+        # the C name of the first call in the walk that is bound to a method, from its result: 0 where there is none
+        first_call:
+            @KernelArena: call_arena
+            @BindingWalk: call_walk
+            @lmx: call_unit
+            return: @char
+            read:
+                size_t: i 0U
+                while: i < call_walk\result_count
+                    if: call_walk\results[i]\noun = Binding\nouns\call && call_walk\results[i]\kind = Binding\denotes\method
+                        return: L1Callee\text(arena := call_arena, unit_body := call_unit, result := call_walk\results + i)
+                    i := i + 1U
+                return: 0
+            ---
+        ---
+        checks:
+            # a call of a method of a top-level group: Clock\ticks() in now, bound by the test, names the function of Clock\ticks
+            @lmx: flat L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    ticks:\n        return: 1\n    now:\n        Clock\\ticks()\n"))
+            if: flat = 0
+                return: 10
+            @@: flat_group_cell L1Graph\slot_at\address(flat 0U)
+            @lmx: flat_group \flat_group_cell
+            @@: now_cell L1Graph\slot_at\address(flat_group 1U)
+            @lmx: now_code \now_cell
+            @lmx: flat_roots Graph\arena_parent_count\create(arena 0 1U)
+            if: flat_roots = 0
+                return: 11
+            @@: flat_held (cast: (@@) flat_roots\storage)
+            flat_held[0] := (cast: (@) flat)
+            @BindingWalk: flat_walk Binding\arena_roots_target_to_ref_walk\make(arena flat_roots 0)
+            if: flat_walk = 0
+                return: 12
+            @BindingRefusal: flat_refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: flat_refusal = 0
+                return: 13
+            if: Binding\walk_group_code_refusal_work_to_int\bind(flat_walk flat_group now_code flat_refusal 0) != 0
+                return: 20
+            @char: flat_name first_call\read(arena flat_walk flat)
+            if: flat_name = 0
+                return: 21
+            if: same\run(flat_name "l_Clock_ticks_8d65bb7db5b03e5b") != 0
+                return: 22
+            # a call of a method nested at two levels: Clock\ulong\now() in run, which is in Clock; the name is the full path
+            @lmx: nested L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    ulong:\n        now:\n            return: 1\nProbe:\n    run:\n        Clock\\ulong\\now()\n"))
+            if: nested = 0
+                return: 30
+            @@: nested_clock_cell L1Graph\slot_at\address(nested 0U)
+            @lmx: clock_value \nested_clock_cell
+            @@: nested_probe_cell L1Graph\slot_at\address(nested 1U)
+            @lmx: probe_value \nested_probe_cell
+            @@: run_cell L1Graph\slot_at\address(probe_value 0U)
+            @lmx: run_code \run_cell
+            @lmx: nested_roots Graph\arena_parent_count\create(arena 0 1U)
+            if: nested_roots = 0
+                return: 31
+            @@: nested_held (cast: (@@) nested_roots\storage)
+            nested_held[0] := (cast: (@) nested)
+            @BindingWalk: nested_walk Binding\arena_roots_target_to_ref_walk\make(arena nested_roots 0)
+            if: nested_walk = 0
+                return: 32
+            @BindingRefusal: nested_refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: nested_refusal = 0
+                return: 33
+            if: Binding\walk_group_code_refusal_work_to_int\bind(nested_walk probe_value run_code nested_refusal 0) != 0
+                return: 34
+            @char: nested_name first_call\read(arena nested_walk nested)
+            if: nested_name = 0
+                return: 35
+            if: same\run(nested_name "l_Clock_ulong_now_14bc9bfa61860438") != 0
+                return: 36
+            # the full path of the method nested at two levels is Clock\ulong\now: the way up from it passes ulong and then Clock
+            @@: ulong_cell L1Graph\slot_at\address(clock_value 0U)
+            @lmx: ulong_value \ulong_cell
+            @@: deep_cell L1Graph\slot_at\address(ulong_value 0U)
+            @lmx: deep_value \deep_cell
+            @char: deep_path L1Path\of(arena := arena, unit_body := nested, structure := deep_value)
+            if: deep_path = 0
+                return: 40
+            if: same\run(deep_path "Clock\\ulong\\now") != 0
+                return: 41
+            Memory\address\free(deep_path)
+            return: 0

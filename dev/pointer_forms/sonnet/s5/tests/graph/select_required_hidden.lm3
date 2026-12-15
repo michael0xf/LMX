@@ -1,0 +1,17 @@
+# book #selection-examples: f(int a) and f(int a; required int b), the caller has b: f(5) selects the first; the hidden b does
+# not rescue the second (the book, #required-receiver).
+# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+(
+    Observed:
+        int: seen 0
+)
+fn: f (int: a) int
+    return: a
+fn: f (int: a; required: int: b) int
+    return: a * 10 + b
+sub: main () (
+    int: b 6
+)
+    @: shared node[0]
+    shared\Observed\seen := f(5)
+main()

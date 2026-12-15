@@ -1,0 +1,19 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g3/path_write_native_level2.lm2 
+L2:
+    Holder:
+        int: x 1
+    end: Holder
+    Target:
+        int: y 7
+    end: Target
+    Source:
+        int: x 9
+        @: p int @y
+    end: Source
+    main_case:
+        main: (:= (Holder [] 0) (@ (Source \ x))) (:= (Source \ x) 9) (:= (Source \ p) (@ (Target \ y)))
+    end: main_case
+    main_case\main()
+end: L2
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-646

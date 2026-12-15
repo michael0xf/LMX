@@ -1,0 +1,18 @@
+Example:
+    items :[]int
+    return: @
+    run:
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
+        i :int 0
+        while: i < length(items)
+            j :int 0
+            while: j < length(out) && (out[j]\[0])@ != items[i]
+                j += 1
+            if: j = length(out)
+                FxSeqPush\append(out, (record((items[i]; 0))))
+            row :@ out[j]
+            count :int row[1]@
+            row[1] := (record((count + 1)))
+            i += 1
+        return: out

@@ -1,0 +1,110 @@
+# ONE preparation/execution path. sourceKind 0=text, 1=ready graph reference.
+# prepareText uses the common parser, including its [] subparser; this file
+# contains no method-name evaluator, second parser, hidden executable graph,
+# or object-ID registry. All integration providers are declared in ports.lmx.
+
+LmxServerApply:
+    runtime :@LmxServerRuntimePort
+    stage :@LmxServerStage
+    return: @LmxServerReceipt
+    apply:
+        throws: copy(@LmxServerPortThrows)
+        if: stage\ready = 0
+            return: stage\payload
+        if: stage\ready = 1
+            return: runtime\execute(prepared := stage\payload)
+        throw: LmxServerPortFailure(stage)
+
+LmxServerDispatch:
+    runtime :@LmxServerRuntimePort
+    scope :@
+    sourceKind :int
+    source :@
+    return: @LmxServerReceipt
+    execute:
+        throws: copy(@LmxServerPortThrows)
+        if: sourceKind = 0
+            stage :@LmxServerStage runtime\prepareText(source := source@, scope := scope)
+            return: LmxServerApply\apply(runtime := runtime, stage := stage)
+        if: sourceKind = 1
+            stage :@LmxServerStage runtime\prepareGraph(graph := source, scope := scope)
+            return: LmxServerApply\apply(runtime := runtime, stage := stage)
+        diagnostic :@ (merge(@LmxServerSourceDiagnostic, ()))
+        diagnostic\sourceKind := sourceKind
+        diagnostic\source := source
+        throw: LmxServerPortFailure(diagnostic)
+
+# The mutable slot contains the selected CODE itself, not its DATA owner.
+# These entries execute on this Service's owner lane. Read \handler here,
+# after delivery; a sender must post submitText/submitGraph, not the slot.
+# The physical fields are ordinary graph state. They are not security secrets.
+LmxServerService:
+    runtime :@LmxServerRuntimePort 0
+    scope :@ 0
+    handler :@LmxServerHandlerAPI @(LmxServerDispatch\execute)
+    source :[]char
+    graph :@
+    replacement :@LmxServerHandlerAPI
+    return: @LmxServerReceipt
+    submitText:
+        throws: copy(@LmxServerPortThrows)
+        selected :@LmxServerHandlerAPI \handler
+        return: selected(runtime := \runtime, scope := \scope, sourceKind := 0, source := source)
+    submitGraph:
+        throws: copy(@LmxServerPortThrows)
+        selected :@LmxServerHandlerAPI \handler
+        return: selected(runtime := \runtime, scope := \scope, sourceKind := 1, source := graph)
+    replaceHandler:
+        throws: copy(@LmxServerPortThrows)
+        admitted :@LmxServerHandlerAPI \runtime\admitHandler(candidate := replacement, scope := \scope)
+        \handler := admitted
+        return: LmxServerReceiptMake\make(ok := 1, payload := \handler)
+
+LmxServerCreate:
+    runtime :@LmxServerRuntimePort
+    scope :@
+    return: @LmxServerService
+    create:
+        throws: copy(@LmxServerPortThrows)
+        service :@ (merge(@LmxServerService, ()))
+        service\runtime := runtime
+        service\scope := scope
+        service\handler := runtime\admitHandler(candidate := @(LmxServerDispatch\execute), scope := scope)
+        return: service
+
+# Ordinary application facades from normative section 36.
+# insert places source and does not invoke a newly declared callable.
+# copyTo means ordinary copy plus explicit placement, not a transaction.
+# step acts on the supplied execution, not on an implicit global debugger.
+LmxServerInspect:
+    runtime :@LmxServerRuntimePort
+    @: scope target projection
+    return: @LmxServerReceipt
+    inspect:
+        throws: copy(@(runtime\inspect\throws))
+        return: runtime\inspect(scope := scope, target := target, projection := projection)
+
+LmxServerInsert:
+    runtime :@LmxServerRuntimePort
+    @: scope target source
+    return: @LmxServerReceipt
+    insert:
+        throws: copy(@(runtime\insert\throws))
+        return: runtime\insert(scope := scope, target := target, source := source)
+
+LmxServerCopyTo:
+    runtime :@LmxServerRuntimePort
+    @: scope target source
+    return: @LmxServerReceipt
+    copyTo:
+        throws: copy(@(runtime\copyTo\throws))
+        return: runtime\copyTo(scope := scope, target := target, source := source)
+
+LmxServerStep:
+    runtime :@LmxServerRuntimePort
+    @: scope execution
+    action :[]char
+    return: @LmxServerReceipt
+    step:
+        throws: copy(@(runtime\step\throws))
+        return: runtime\step(scope := scope, execution := execution, action := action)

@@ -1,0 +1,13 @@
+# string_quotes_puts: the program prints the length and the bytes of the string value (length + puts)
+# Norm: next_core_tasks_v3.md#triple-quotes-parser-first-20261204; docs/spec/LMX_grammar.en.md#raw-quotes
+# The value of """a""""b""" is a"""b (the inner run of 4 keeps 3 quotes); puts carries it out.
+Case:
+    int: seen 0
+    run:
+        @char: s """a""""b"""
+        int: n 0
+        while: s[n] != 0
+            n := n + 1
+        if: n != 5
+            data\seen := 1
+        c.puts(s)

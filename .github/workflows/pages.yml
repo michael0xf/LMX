@@ -1,0 +1,72 @@
+# Curated GitHub Pages deploy. Legacy Jekyll on main:/ published ~800MB / 14k
+# files and timed out. Workflow staging still left ~540MB (bindings/source+native
+# bulk + full-repo search-index); deploy-pages caps poll at 10m and flaked.
+# Stage a leaner site: skip unlinked source/native bulk, rebuild site-scoped search.
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Do not cancel in-flight deploys: rapid main pushes previously left Pages in
+# deployment_queued then "Deployment failed, try again later" while the next
+# run superseded the artifact. Queue instead so one deploy finishes cleanly.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Stage committed site tree
+        run: python3 tools/build_site_index.py --publish-to _site --publish-committed
+      - name: Report staged size
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("_site")
+          files = [p for p in root.rglob("*") if p.is_file()]
+          total = sum(p.stat().st_size for p in files)
+          print(f"files={len(files)} bytes={total}")
+          # Hard budget: deploy-pages aborts after 10m stuck in syncing_files.
+          # Keep under the ~406MB tree that still flaked in deployment_queued.
+          limit = 390 * 1024 * 1024
+          if total > limit:
+              raise SystemExit(f"staged site {total} bytes exceeds {limit} budget")
+          for child in sorted(root.iterdir(), key=lambda p: (-sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) if p.is_dir() else -p.stat().st_size, p.name)):
+              if child.is_dir():
+                  size = sum(f.stat().st_size for f in child.rglob("*") if f.is_file())
+              else:
+                  size = child.stat().st_size
+              print(f"{size:12d}  {child.name}")
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          # Max allowed by the action is 600000ms; larger values are clamped.
+          timeout: 600000

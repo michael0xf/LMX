@@ -1,0 +1,94 @@
+C99Help_base_sobol:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:sobol"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "random.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_sobol.lmx"
+    methodGuide :[]char "help/base_sobol.md#method-capi_e2f2b23ce8df5e52"
+    Brief:
+        title :[]char "Sobol low-discrepancy sequences"
+        summary :[]char "Sobol sequence generation and integer helpers under the collection namespace. Seed/state updates are explicit and sequence buffers are caller owned."
+        operation :[]char "Find the one-based position of the most significant set bit."
+        nativeSymbol :[]char "lmx_sobol_i4_bit_hi1"
+        cDeclaration :[]char "int lmx_sobol_i4_bit_hi1 ( int n )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "upstream-snapshot-2026-11-25"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Sobol — квазислучайные последовательности"
+            summary :[]char "Последовательности Соболя и целочисленные операции в пространстве имён коллекции. Начальное значение и состояние обновляются явно; буферы последовательности принадлежат вызывающему."
+            operation :[]char "Поиск позиции старшего установленного бита с нумерацией от единицы."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_e2f2b23ce8df5e52"
+        adapter :[]char "random\\lmx_sobol_i4_bit_hi1"
+        call :[]char "random\\lmx_sobol_i4_bit_hi1"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            n :int 1024
+            return: int
+            run:
+                return: random\lmx_sobol_i4_bit_hi1(n)
+    ---
+    Tests:
+        file :[]char "base_sobol.help.lm2"
+        entry :[]char "C99Help_base_sobol\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_sobol\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Find the one-based position of the most significant set bit."
+        behavior:
+            return: int
+            check:
+                int:
+                    input00_00 := 1024
+                    actual00 := C99Help_base_sobol\Examples\usage\run(input00_00)
+                if: actual00 != (11)
+                    return: 0
+                int:
+                    input01_00 := 0
+                    actual01 := C99Help_base_sobol\Examples\usage\run(input01_00)
+                if: actual01 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/src/quadrature/sobol_c99.c"
+            line :int 36
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Documented table includes 1024 -> 11 and 0 -> 0."
+            sha256 :[]char "92c78ea4816e0b56e418dc65d413053a59dafff1ec8405017229612defa521c6"
+        upstream000:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.cpp"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.hpp"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            url :[]char "https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.sh"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/src/quadrature/sobol_c99.c"
+            line :int 36
+            kind :[]char "c_source"
+            symbol :[]char "lmx_sobol_i4_bit_hi1"
+            sha256 :[]char "92c78ea4816e0b56e418dc65d413053a59dafff1ec8405017229612defa521c6"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-36"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-36"

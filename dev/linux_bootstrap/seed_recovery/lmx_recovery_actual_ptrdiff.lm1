@@ -1,0 +1,8 @@
+# Historical recovery only: subtract typed element pointers, preserving element scaling.
+# Both operands retain their source pointer type. The caller retains its original cast.
+include: "<stddef.h>"
+predef: "l2src/l2_application.h.lm1"
+
+fn: lmx_recovery_actual_ptrdiff (const: @(L2ApplicationActual left); const: @(L2ApplicationActual right)) ptrdiff_t
+    return: left - right
+end: lmx_recovery_actual_ptrdiff

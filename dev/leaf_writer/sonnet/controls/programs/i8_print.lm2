@@ -1,0 +1,9 @@
+# i8_print: the declarations are printed from type, value and name (i8).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    i8: x -3
+    i8: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

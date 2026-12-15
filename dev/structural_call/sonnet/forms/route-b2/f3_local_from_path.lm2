@@ -1,0 +1,7 @@
+# f3_local_from_path
+Observed:
+    int: seen 7
+end: Observed
+int: code Observed\seen
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

@@ -1,0 +1,566 @@
+--- a/src/l2src/l2_graph_build.lm2
++++ b/src/l2src/l2_graph_build.lm2
+@@ -225,18 +225,19 @@
+     return: lm_graph_build_atom_bytes(lm_graph_p0_data(token), lm_graph_p0_length(token), b)
+ end: lm_graph_build_atom_is
+
+-# The step of an occurrence (the book, fields: `s\[N]field` selects the record N of field at the root level of s; plan
+-# M11 5a): when the atoms after the operator `\` at item are `[`, a number N, `]` and a name, written without a
+-# separator, out takes an anonymous pair [WORD(digits), WORD(name)], distinct from every literal WORD name.
+-# The common path reader consumes it without evaluation; the cursor moves past the name. Other atoms leave out 0 and
+-# the cursor where it was. 0, or 1 without memory.
+-fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.LmP0Field@: item; c.LmP0Field@@: cursor; int@: boundary; @@: out) int
++# A decimal ordinal keeps its literal WORD. Other ordinals keep the ordinary expression
++# inside a single-field Structure so a bare index name differs from a quoted field name.
++fn: lm_graph_build_occurrence (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Field@: item; c.LmP0Field@@: cursor; int@: boundary; int: described; @@: out) int
+     c.LmP0Field@: open 0
+     c.LmP0Field@: number 0
+     c.LmP0Field@: close 0
+     c.LmP0Field@: name 0
+     c.LmP0Node@: nd 0
+     c.LmP0Text@: digits 0
++    c.Lmx@: group 0
++    @: expression void 0
++    int: ended 0
++    int: status 0
+     c.LmP0Text@: label 0
+     char@: label_name 0
+     c.Lmx@: occurrence 0
+@@ -255,15 +256,27 @@
+     if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
+         return: 0
+     number := lm_graph_next_active(lm_graph_p0_next(open))
+-    if: lm_graph_build_atom_is(number, 0) = 0
+-        return: 0
+-    nd := lm_graph_p0_value(number)
+-    if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
+-        return: 0
+-    digits := lm_graph_p0_atom(nd)
++    if: number = 0 || lm_graph_build_atom_is(number, 93) != 0
++        return: 0
+     close := lm_graph_next_active(lm_graph_p0_next(number))
+-    if: lm_graph_build_atom_is(close, 93) = 0
+-        return: 0
++    if: lm_graph_build_atom_is(number, 0) != 0 && lm_graph_build_atom_is(close, 93) != 0
++        nd := lm_graph_p0_value(number)
++        if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
++            return: 0
++        digits := lm_graph_p0_atom(nd)
++        ordinal := c.lmx_graph_word(g, lm_graph_p0_data(digits), lm_graph_p0_length(digits))
++    else:
++        close := number
++        status := lm_graph_build_expression(g, scope, @ close, 1, @ ended, described, @ expression)
++        if: status != 0
++            return: status
++        if: ended != 0 || lm_graph_build_atom_is(close, 93) = 0
++            return: 0
++        group := c.lmx_graph_lmx(g, 0, 1U)
++        if: group = 0 || lm_graph_build_put(g, group, 0U, expression) != 0
++            return: 1
++        ordinal := (cast: (@) group)
++    ---
+     nd := lm_graph_p0_value(close)
+     if: (nd\flags & c.LM_P0_NODE_SEPARATOR_AFTER) != 0U
+         return: 0
+@@ -278,7 +291,6 @@
+     if: label_name = 0
+         return: 1
+     occurrence := c.lmx_graph_lmx(g, 0, 2U)
+-    ordinal := c.lmx_graph_word(g, lm_graph_p0_data(digits), lm_graph_p0_length(digits))
+     field := c.lmx_graph_word_of(g, label_name)
+     if: occurrence = 0 || ordinal = 0 || field = 0 || lm_graph_build_put(g, occurrence, 0U, ordinal) != 0 || lm_graph_build_put(g, occurrence, 1U, field) != 0
+         return: 1
+@@ -382,7 +394,7 @@
+             continue
+         # The occurrence step is a structural unit after the path operator, not an encoded name.
+         if: word = state\w_deref && 150 >= least
+-            status := lm_graph_build_occurrence(g, item, cursor, boundary, @ right)
++            status := lm_graph_build_occurrence(g, scope, item, cursor, boundary, described, @ right)
+             if: status != 0
+                 return: status
+             if: right != 0
+@@ -2068,11 +2080,8 @@
+         i := i + 1U
+         f := lm_graph_next_active(lm_graph_p0_next(f))
+     ---
+-    # Construction is its own walk. Its retained reference values are graph
+-    # contents; the following pure preflight owns a different empty namespace.
++    # Retain constructed graph values. The selected invocation checks its own scope.
+     r := c.lmx_graph_construct(g, root)
+-    if: r = 0
+-        r := c.lmx_graph_preflight(g, root)
+     if: r != 0
+         return: r
+     out[0] := root
+--- a/src/l2src/l2_graph_tool.lm2
++++ b/src/l2src/l2_graph_tool.lm2
+@@ -847,7 +847,7 @@
+             if: status != 0
+                 return: status
+             # The path step, through an atom too, as the interpreter takes it (lmx_graph_step; plan M11 5a).
+-            c.fputs("        if: lmx_graph_step(l2_g, l2_v", f)
++            c.fputs("        if: lmx_graph_step_in(l2_g, lmx_call_code, l2_v", f)
+             c.fprintf(f, "%d, ", value)
+             c.fputs("lmx_graph_get_in(l2_g, ", f)
+             if: lm_graph_emit_address(g, f, scope, expression) != 0
+@@ -1594,7 +1594,7 @@
+         return: status
+     # The Structure holding the written place and its slot, as in the interpreter: the owner, or the target of a
+     # reference to it; through an atom, the record the atom refers to.
+-    c.fprintf(f, "        size_t: l2_s%d 0U\n        if: lmx_graph_step_place(l2_g, l2_v%d, ", owner, owner)
++    c.fprintf(f, "        size_t: l2_s%d 0U\n        if: lmx_graph_step_place_in(l2_g, lmx_call_code, l2_v%d, ", owner, owner)
+     c.fputs("lmx_graph_get_in(l2_g, ", f)
+     status := lm_graph_emit_address(g, f, code, path)
+     c.fputs(", 2U)", f)
+@@ -2902,7 +2902,7 @@
+     size_t: size 0U
+     size_t: slot 0U
+     if: entry = 0
+-        return: c.lmx_graph_call_levels(g, 0, scope)
++        return: c.lmx_graph_compile_levels(g, 0, scope)
+     size := c.strlen(entry)
+     while: start < size
+         stop := start
+@@ -2919,7 +2919,7 @@
+             return: 0
+         start := stop + 1U
+     ---
+-    return: c.lmx_graph_call_levels(g, parent, scope)
++    return: c.lmx_graph_compile_levels(g, parent, scope)
+ end: lm_graph_emit_entry_levels
+
+ fn: lm_graph_emit_program (c.LmxGraph@: g; c.Lmx@: root; const: (char@: out_path); int: forced; int: check_root; int: runs; const: (char@: entry)) int
+@@ -3310,6 +3310,8 @@
+             first := 0
+         start := stop + 1U
+     ---
++    if: status = 0
++        status := c.lmx_graph_compile_levels(g, parent, scope)
+     if: status = 0
+         status := c.lmx_graph_call_data(g, parent, scope, 0)
+     c.lmx_graph_space_close(g, opened)
+--- a/src/l2src/lmx_graph.lm2
++++ b/src/l2src/lmx_graph.lm2
+@@ -5092,6 +5092,23 @@
+     return: 1
+ end: lmx_graph_occurrence
+
++# Return the written ordinal expression and the field name without evaluating either.
++fn: lmx_graph_occurrence_expr (c.LmxGraph@: g; @: raw; char@@: name_out) @
++    c.Lmx@: step (cast: (c.Lmx@) raw)
++    @: group void 0
++    char@: name 0
++    if: name_out = 0 || lmx_graph_kind(g, raw) != 4 || lmx_graph_name_of(g, raw) != 0 || lmx_graph_count(step) != 2U
++        return: 0
++    group := lmx_graph_get_in(g, step, 0U)
++    if: lmx_graph_kind(g, group) != 4 || lmx_graph_name_of(g, group) != 0 || lmx_graph_count((cast: (c.Lmx@) group)) != 1U
++        return: 0
++    name := lmx_graph_word_text(g, lmx_graph_get_in(g, step, 1U))
++    if: name = 0
++        return: 0
++    name_out[0] := name
++    return: lmx_graph_get_in(g, (cast: (c.Lmx@) group), 0U)
++end: lmx_graph_occurrence_expr
++
+ # Protect a selector component's exact boundary in the textual graph view.
+ fn: lmx_graph_dump_selector_name (char@: text; c.FILE@: f) int
+     size_t: i 0U
+@@ -5128,6 +5145,13 @@
+         return: lmx_graph_dump_selector_name(name, f)
+     if: lmx_graph_occurrence(g, raw, @ index, @ name) != 0
+         c.fprintf(f, "[%zu]", index)
++        return: lmx_graph_dump_selector_name(name, f)
++    @: expr void lmx_graph_occurrence_expr(g, raw, @ name)
++    if: expr != 0
++        c.fputc(91, f)
++        if: lmx_graph_dump_token(g, expr, f, path) != 0
++            return: 1
++        c.fputc(93, f)
+         return: lmx_graph_dump_selector_name(name, f)
+     return: lmx_graph_dump_token(g, raw, f, path)
+ end: lmx_graph_dump_selector
+--- a/src/l2src/lmx_graph_run.lm2
++++ b/src/l2src/lmx_graph_run.lm2
+@@ -3541,7 +3541,7 @@
+         status := lmx_graph_holder_path(g, owner, slot, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 0U), @ left)
+         if: status != 0
+             return: status
+-        return: lmx_graph_step(g, left, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 2U), out)
++        return: lmx_graph_step_in(g, owner, left, c.lmx_graph_get_in(g, (cast: (c.Lmx@) inner), 2U), out)
+     name := c.lmx_graph_word_text(g, inner)
+     if: name = 0
+         return: 0 - 1
+@@ -3728,7 +3728,7 @@
+     status := lmx_graph_read_received_value(g, code, c.lmx_graph_get_in(g, path, 0U), 2, @ value)
+     if: status != 0
+         return: status
+-    status := lmx_graph_step_place(g, value, c.lmx_graph_get_in(g, path, 2U), @ value, @ slot)
++    status := lmx_graph_step_place_in(g, code, value, c.lmx_graph_get_in(g, path, 2U), @ value, @ slot)
+     if: status != 0
+         return: status
+     owner_out[0] := (cast: (c.Lmx@) value)
+@@ -4531,6 +4531,39 @@
+     return: at
+ end: lmx_graph_step_index
+
++# Only a reached path evaluates its ordinal. The base stays live even if the index
++# calls a method which rebinds its last reference or requests collection.
++fn: lmx_graph_step_slot (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: owner; @: step; size_t@: slot) int
++    char@: name 0
++    @: expr void c.lmx_graph_occurrence_expr(g, step, @ name)
++    c.LmxExecutionRoots: roots
++    c.LmxExecutionRoots@: mark 0
++    c.LmxWalkValue: ordinal
++    ullong: magnitude 0U
++    int: negative 0
++    int: status 0
++    size_t: index 0U
++    size_t: found 0U
++    if: expr = 0 || scope = 0
++        slot[0] := lmx_graph_step_index(g, owner, step)
++        return: 0
++    mark := c.lmx_execution_roots_mark(g\arena)
++    c.lmx_execution_roots_push(g\arena, @ roots, 0, 0U, 0, 0U, (cast: (@) owner), expr)
++    status := lmx_graph_eval_record(g, scope, expr, @ ordinal)
++    c.lmx_execution_roots_restore(g\arena, mark)
++    if: status != 0
++        return: status
++    if: c.lmx_type_base(ordinal\type) != c.LMX_TYPE_SIZE_T || c.lmx_walk_value_magnitude(@ ordinal, @ magnitude, @ negative) != c.LMX_WALK_OK
++        return: 4
++    index := (cast: (size_t) magnitude)
++    if: negative != 0 || (cast: (ullong) index) != magnitude
++        return: 4
++    found := lmx_graph_data_find(g, owner, name, 0, index, slot)
++    if: index >= found
++        return: 3
++    return: 0
++end: lmx_graph_step_slot
++
+ # Consume a declaration through the ordinary scope preparation. Pure name and
+ # binding queries never enter this path: a receiver may query its own name while
+ # it is being built. The reached scope uses the same declaration order as entry,
+@@ -4662,6 +4695,10 @@
+ # (lmx_graph_path_value; #path-reads-no-execution). 0 and the value in out; 3 for no such field, an ambiguous name
+ # or an atom that refers to nothing.
+ fn: lmx_graph_step (c.LmxGraph@: g; @: value; @: step; @@: out) int
++    return: lmx_graph_step_in(g, 0, value, step, out)
++end: lmx_graph_step
++
++fn: lmx_graph_step_in (c.LmxGraph@: g; c.Lmx@: scope; @: value; @: step; @@: out) int
+     @: base void c.lmx_graph_target(g, value)
+     c.Lmx@: owner 0
+     @: field void 0
+@@ -4670,7 +4707,9 @@
+     if: out = 0 || c.lmx_graph_kind(g, base) != 4
+         return: 3
+     owner := (cast: (c.Lmx@) base)
+-    slot := lmx_graph_step_index(g, owner, step)
++    status := lmx_graph_step_slot(g, scope, owner, step, @ slot)
++    if: status != 0
++        return: status
+     if: slot >= c.lmx_graph_count(owner)
+         return: 3
+     # A declaration record of the graph that no activation has opened (`@int: p @i`, `@@int: pp @p` in DATA) is opened by the ONE materialization when a PATH reaches it, before the read, as the write route does
+@@ -4704,6 +4743,10 @@
+ # instance. 0 with the Structure holding the place in owner_out and its slot in slot_out; 3 for no such field, an
+ # ambiguous name or an atom that refers to no record; 4 for a value that is no Structure.
+ fn: lmx_graph_step_place (c.LmxGraph@: g; @: value; @: step; @@: owner_out; size_t@: slot_out) int
++    return: lmx_graph_step_place_in(g, 0, value, step, owner_out, slot_out)
++end: lmx_graph_step_place
++
++fn: lmx_graph_step_place_in (c.LmxGraph@: g; c.Lmx@: scope; @: value; @: step; @@: owner_out; size_t@: slot_out) int
+     @: base void c.lmx_graph_target(g, value)
+     c.Lmx@: owner 0
+     @: field void 0
+@@ -4714,7 +4757,9 @@
+     if: c.lmx_graph_kind(g, base) != 4
+         return: 4
+     owner := (cast: (c.Lmx@) base)
+-    slot := lmx_graph_step_index(g, owner, step)
++    status := lmx_graph_step_slot(g, scope, owner, step, @ slot)
++    if: status != 0
++        return: status
+     if: slot >= c.lmx_graph_count(owner)
+         return: 3
+     field := c.lmx_graph_get_in(g, owner, slot)
+@@ -4729,7 +4774,7 @@
+     owner_out[0] := (cast: (@) owner)
+     slot_out[0] := slot
+     return: 0
+-end: lmx_graph_step_place
++end: lmx_graph_step_place_in
+
+ # The answers of the interpreter: 0 done; 1 an address has no int representation where an int is needed; 2 a malformed
+ # expression (an operator without an operand, two operands in a row, an unknown token); 3 an unknown name; 4 a write
+@@ -6404,7 +6449,96 @@
+     return: (cast: (int) (kind = 1 || kind = 3 || c.lmx_graph_name_of(g, field) = state\w_int))
+ end: lmx_graph_preflight_numeric_place
+
+-fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx@: data; c.Lmx@: args) int
++# Find the local Structure literal reaching a call. Walk back from the actual
++# use in physical operand order and across its active lexical levels. Stop at
++# any intervening operation which could rebind the root or change a child.
++fn: lmx_graph_call_literal (c.LmxGraph@: g; c.Lmx@: body; c.Lmx@: use; char@: name) @
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: part use
++    c.Lmx@: holder 0
++    @: prior void 0
++    @: value void 0
++    c.Lmx@: literal 0
++    c.Lmx@: written 0
++    char@: head 0
++    size_t: i 0U
++    int: level 0
++    while: part != 0 && part != body
++        holder := (cast: (c.Lmx@) part\parent)
++        if: holder = 0
++            return: 0
++        level := lmx_graph_code_within(g, body, holder)
++        i := 0U
++        while: i < c.lmx_graph_count(holder) && c.lmx_graph_get_in(g, holder, i) != part
++            i := i + 1U
++        if: i = c.lmx_graph_count(holder)
++            return: 0
++        while: i != 0U
++            i := i - 1U
++            prior := c.lmx_graph_get_in(g, holder, i)
++            head := c.lmx_graph_name_of(g, prior)
++            if: level != 0 && c.lmx_graph_kind(g, prior) = 4 && head = state\w_at && c.lmx_graph_count((cast: (c.Lmx@) prior)) = 2U
++                value := c.lmx_graph_get_in(g, (cast: (c.Lmx@) prior), 1U)
++                if: lmx_graph_written_group(g, value) = 0 || lmx_graph_group_composes(g, value) != 0
++                    return: 0
++                if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) prior), 0U)) = name
++                    return: value
++                continue
++            ---
++            if: level != 0 && head = name
++                # Construction folds an immediately written @ literal into a named
++                # pointer leaf. Check its original declaration before using that value.
++                if: c.lmx_graph_pointer_leaf(g, prior) = 0
++                    return: 0
++                value := c.lmx_graph_target(g, prior)
++                if: c.lmx_graph_kind(g, value) != 4 || lmx_graph_written_group(g, value) = 0 || lmx_graph_group_composes(g, value) != 0
++                    return: 0
++                literal := (cast: (c.Lmx@) value)
++                written := (cast: (c.Lmx@) literal\parent)
++                if: c.lmx_graph_name_of(g, (cast: (@) written)) = state\w_at && c.lmx_graph_count(written) = 2U && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, written, 0U)) = name && c.lmx_graph_get_in(g, written, 1U) = value
++                    return: value
++                return: 0
++            if: c.lmx_graph_kind(g, prior) = 4
++                return: 0
++        ---
++        head := c.lmx_graph_name_of(g, (cast: (@) holder))
++        if: head = state\w_for || head = state\w_while || head = state\w_until
++            return: 0
++        part := holder
++    ---
++    return: 0
++end: lmx_graph_call_literal
++
++# Follow a source-proved head without opening a declaration or evaluating a step.
++fn: lmx_graph_call_written_head (c.LmxGraph@: g; c.Lmx@: body; c.Lmx@: use; @: raw) @
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: path (cast: (c.Lmx@) raw)
++    @: owner void 0
++    c.Lmx@: selected 0
++    char@: name c.lmx_graph_word_text(g, raw)
++    size_t: slot 0U
++    if: name != 0
++        return: lmx_graph_call_literal(g, body, use, name)
++    if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 || c.lmx_graph_count(path) != 3U || c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, path, 1U)) != state\w_deref
++        return: 0
++    owner := lmx_graph_call_written_head(g, body, use, c.lmx_graph_get_in(g, path, 0U))
++    if: c.lmx_graph_kind(g, owner) != 4
++        return: 0
++    slot := lmx_graph_step_index(g, (cast: (c.Lmx@) owner), c.lmx_graph_get_in(g, path, 2U))
++    if: slot >= c.lmx_graph_count((cast: (c.Lmx@) owner))
++        return: 0
++    selected := (cast: (c.Lmx@) c.lmx_graph_get_in(g, (cast: (c.Lmx@) owner), slot))
++    if: c.lmx_graph_kind(g, selected) != 4 || selected\parent != owner
++        return: 0
++    name := c.lmx_graph_name_of(g, selected)
++    if: name = state\w_fn || name = state\w_sub
++        return: (cast: (@) lmx_graph_binding_method(g, (cast: (c.Lmx@) owner), selected))
++    if: name = 0 || c.lmx_graph_declaration_receiver(name) != 0
++        return: 0
++    return: selected
++end: lmx_graph_call_written_head
++
++fn: lmx_graph_preflight_scope (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; c.Lmx@: data; c.Lmx@: args; c.Lmx@@@: calls; size_t@: count; size_t@: cap) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+     c.LmxGraphFrame: frame
+     c.Lmx@@: statements 0
+@@ -6486,6 +6620,19 @@
+         if: applied != 0
+             if: head != 0 && lmx_graph_language_word(state, head) = 0 && c.lmx_graph_language_receiver(head) = 0
+                 target := lmx_graph_preflight_target(g, @ frame, head)
++            if: calls != 0
++                c.Lmx@: called target
++                if: head_expr != 0
++                    called := (cast: (c.Lmx@) lmx_graph_call_written_head(g, body, current, head_expr))
++                if: called != 0
++                    status := c.lmx_graph_scan_add(calls, count, cap, called)
++                    if: status != 0
++                        break
++                    ---
++                if: called = 0 && head != 0 && lmx_graph_language_word(state, head) = 0 && c.lmx_graph_language_receiver(head) = 0 && c.lmx_graph_declaration_receiver(head) = 0
++                    # A named Structure stored here is not CODE of this call.
++                    continue
++            ---
+             if: target != 0
+                 n := c.lmx_graph_count(actuals)
+                 bindings := (cast: (size_t@) c.calloc(n + 1U, sizeof(size_t)))
+@@ -6543,6 +6690,34 @@
+     c.free((cast: (@) bindings))
+     return: status
+ end: lmx_graph_preflight_scope
++
++# Visit only calls whose targets the selected entry proves. Deduplicate recursive
++# calls by the exact callable address; dynamic heads are checked on invocation.
++fn: lmx_graph_compile_levels (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: body) int
++    c.Lmx@@: calls 0
++    c.Lmx@: callee body
++    size_t: count 0U
++    size_t: cap 0U
++    size_t: at 0U
++    int: status 0
++    while: callee != 0 && status = 0
++        status := lmx_graph_call_levels(g, data, body)
++        if: status = 0
++            status := lmx_graph_preflight_scope(g, callee, body, data, data, @ calls, @ count, @ cap)
++        if: at >= count
++            break
++        callee := calls[at]
++        at := at + 1U
++        body := callee
++        data := (cast: (c.Lmx@) callee\parent)
++        if: c.lmx_graph_method(g, callee) != 0
++            body := c.lmx_graph_method_code(g, callee)
++            data := c.lmx_graph_method_data(g, callee)
++        ---
++    ---
++    c.free((cast: (@) calls))
++    return: status
++end: lmx_graph_compile_levels
+
+ # Construction keeps only temporary role queues. Expression operands are not
+ # lexical DATA scopes; fn signatures and method DATA never enter these queues.
+@@ -7205,45 +7380,14 @@
+     return: status
+ end: lmx_graph_construct
+
+-# Construction uses a fresh traversal namespace and the same declaring contracts and binder as execution.
+-# No activation, capture, default, actual or test runs here; no namespace survives this pass.
++# An explicit preflight selects the root invocation and reaches only its known callees.
+ fn: lmx_graph_preflight (c.LmxGraph@: g; c.Lmx@: root) int
+-    c.LmxGraphSpace@: space 0
+-    c.LmxGraphSpaceRow@: row 0
+-    c.Lmx@@: functions 0
+-    c.Lmx@: made 0
+-    @: raw void 0
+-    char@: head 0
+-    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+-    size_t: count 0U
+-    size_t: cap 0U
+-    size_t: at 0U
+-    size_t: i 0U
++    c.Lmx@: body c.lmx_graph_file_code(g, root)
+     int: opened 0
+-    int: status lmx_graph_space_open(g, root, @ opened)
+-    if: status != 0 || opened = 0
++    int: status lmx_graph_space_open(g, body, @ opened)
++    if: status != 0
+         return: status
+-    status := lmx_graph_preflight_scope(g, root, root, 0, 0)
+-    space := c.lmx_graph_space(g)
+-    while: status = 0
+-        while: i < space\count && status = 0
+-            row := space\rows + i
+-            made := (cast: (c.Lmx@) row\value)
+-            raw := 0
+-            if: c.lmx_graph_kind(g, (cast: (@) made)) = 4 && c.lmx_graph_fn_result(g, (cast: (@) made)) != 0
+-                raw := (cast: (@) made\parent)
+-            head := c.lmx_graph_name_of(g, raw)
+-            if: (head = state\w_fn || head = state\w_sub) && lmx_graph_binding_method(g, (cast: (c.Lmx@) row\scope), raw) = made && c.lmx_graph_method_code(g, made) != 0
+-                status := c.lmx_graph_scan_add(@ functions, @ count, @ cap, made)
+-            i := i + 1U
+-        ---
+-        if: at >= count || status != 0
+-            break
+-        made := functions[at]
+-        at := at + 1U
+-        status := lmx_graph_preflight_scope(g, made, c.lmx_graph_method_code(g, made), c.lmx_graph_method_data(g, made), c.lmx_graph_method_data(g, made))
+-    ---
+-    c.free((cast: (@) functions))
++    status := lmx_graph_compile_levels(g, 0, body)
+     lmx_graph_space_close(g, opened)
+     return: status
+ end: lmx_graph_preflight
+@@ -10182,7 +10326,7 @@
+                     if: status != 0
+                         return: status
+                     # The path step, through an atom too (lmx_graph_step; plan M11 5a).
+-                    status := lmx_graph_step(g, value, c.lmx_graph_get_in(g, expression, 2U), @ value)
++                    status := lmx_graph_step_in(g, scope, value, c.lmx_graph_get_in(g, expression, 2U), @ value)
+                     if: status != 0
+                         return: status
+                     ---
+@@ -10553,11 +10697,12 @@
+     # A file wrapped in the record L2 runs as the content of the record (lmx_graph_file_code): its traversal, its native
+     # entry and its activation are the record's.
+     root := c.lmx_graph_file_code(g, file)
+-    status := lmx_graph_call_levels(g, 0, root)
++    status := lmx_graph_space_open(g, root, @ opened)
+     if: status != 0
+         return: status
+-    status := lmx_graph_space_open(g, root, @ opened)
++    status := lmx_graph_compile_levels(g, 0, root)
+     if: status != 0
++        lmx_graph_space_close(g, opened)
+         return: status
+     if: c.lmx_native_entry(g\arena, root) != 0
+         status := c.lmx_call0(g\arena, root, @ value)
+--- a/tools/build.lm2
++++ b/tools/build.lm2
+@@ -2402,8 +2402,8 @@
+     char@@: checks_names c.calloc(5U, sizeof(char@))
+     char@@: convert_impl_names c.calloc(72U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+-    char@@: graph_names c.calloc(166U, sizeof(char@))
+-    char@@: graph_run_names c.calloc(104U, sizeof(char@))
++    char@@: graph_names c.calloc(167U, sizeof(char@))
++    char@@: graph_run_names c.calloc(107U, sizeof(char@))
+     char@: src txt_path(stage, "src")
+     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
+         return: 1
+@@ -2506,6 +2506,7 @@
+     graph_names[163] := "lmx_expr_tree_ready"
+     graph_names[164] := "lmx_expr_unit_ready"
+     graph_names[165] := "lmx_graph_index_base"
++    graph_names[166] := "lmx_graph_occurrence_expr"
+     graph_names[58] := "lmx_graph_index_form"
+     graph_names[59] := "lmx_graph_index"
+     graph_names[60] := "lmx_graph_index_write"
+@@ -2773,6 +2774,9 @@
+     graph_run_names[101] := "lmx_graph_write_index_at"
+     graph_run_names[102] := "lmx_graph_mixed_region"
+     graph_run_names[103] := "lmx_graph_call_levels"
++    graph_run_names[104] := "lmx_graph_step_in"
++    graph_run_names[105] := "lmx_graph_step_place_in"
++    graph_run_names[106] := "lmx_graph_compile_levels"
+     clock_names[0] := "lmx_clock_now"
+     clock_names[1] := "lmx_clock_ticks"
+     clock_names[2] := "lmx_clock_since"
+@@ -3671,9 +3675,9 @@
+     language_names[2] := "lmx_language_call_word"
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 166, 1) != 0
+-        return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 104, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 167, 1) != 0
++        return: 1
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 107, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
+         return: 1

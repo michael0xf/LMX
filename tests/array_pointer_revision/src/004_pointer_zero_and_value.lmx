@@ -1,0 +1,21 @@
+PointerAddressData:
+    value :int 17
+
+PointerZeroAndValue:
+    return: int
+    run:
+        selected :@int @(PointerAddressData\value)
+        savedType :@ type(selected)
+        selected := 0
+        if: selected != 0 || type(selected) != savedType
+            return: 81
+        selected := @(PointerAddressData\value)
+        selected@ := 18
+        alias :@int selected
+        if: alias != selected || PointerAddressData\value != 18
+            return: 82
+        raw :@ 16384
+        raw := 0
+        if: raw != 0
+            return: 83
+        return: 7

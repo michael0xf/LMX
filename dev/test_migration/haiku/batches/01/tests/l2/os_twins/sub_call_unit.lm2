@@ -1,0 +1,19 @@
+# The unit twin of sub_call_os.lm2: the unit's own sub, called twice. Entry 7.
+@: sub_call_state (
+    int: hits 0
+)
+@: tick_case (
+    os_tick:
+        sub_call_state\hits := sub_call_state\hits + 1
+    end: os_tick
+)
+@: count_case (
+    return: int
+    count:
+        return: sub_call_state\hits
+    end: count
+)
+tick_case\os_tick()
+tick_case\os_tick()
+send: exit(exit_code: count_case\count() + 5; stdout: ""; stderr: "")
+return

@@ -1,0 +1,1 @@
+float: observed := document\pdf\pdfgen\pdf_height(pdf), difference := observed - reference

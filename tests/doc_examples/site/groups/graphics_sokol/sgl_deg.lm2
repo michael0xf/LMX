@@ -1,0 +1,1 @@
+float: radians := 3.14159265, degrees := image\gpu\sokol\sgl_deg(radians)

@@ -1,0 +1,861 @@
+C99Native_netsurf_extra_libparserutils:
+    component :[]char "netsurf_extra:libparserutils"
+    Types:
+        lmx_netsurf_extra_libparserutils_readonly_char_034aaf17aa:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libparserutils_readonly_parserutils_vector_e8f6544983:
+            source :[]char "const parserutils_vector *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3:
+            source :[]char "const uint8_t * *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c:
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
+        lmx_netsurf_extra_libparserutils_readonly_void_5e0bc07181:
+            source :[]char "const void *"
+            role :[]char "result"
+        lmx_netsurf_extra_libparserutils_readonly_void_6c6be85fbc:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_d21de8e81c08d6f6:
+            symbol :[]char "parserutils_buffer_append"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , const uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 31
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_1e156a884096905a:
+            symbol :[]char "parserutils_buffer_appendv"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , size_t count , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 33
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_a69a57eb940bae13:
+            symbol :[]char "parserutils_buffer_create"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 28
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_b619cbe29f2671f5:
+            symbol :[]char "parserutils_buffer_destroy"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 29
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_10d0a5d1797e2861:
+            symbol :[]char "parserutils_buffer_discard"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , size_t offset , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 37
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_cb8a4a9f70641602:
+            symbol :[]char "parserutils_buffer_grow"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 40
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_acf24a41f17c67d9:
+            symbol :[]char "parserutils_buffer_insert"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size_t offset , const uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 35
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_93d408d1105e17fa:
+            symbol :[]char "parserutils_buffer_randomise"
+            header :[]char "parserutils/utils/buffer.h"
+            signature :[]char "parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/buffer.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 42
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_buffer_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_04c781057d8334f5:
+            symbol :[]char "parserutils_charset_codec_create"
+            header :[]char "parserutils/charset/codec.h"
+            signature :[]char "parserutils_error parserutils_charset_codec_create ( const char * charset , parserutils_charset_codec * * codec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/codec.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 92
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_codec_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_c049d180df59dd7c:
+            symbol :[]char "parserutils_charset_codec_decode"
+            header :[]char "parserutils/charset/codec.h"
+            signature :[]char "parserutils_error parserutils_charset_codec_decode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/codec.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 111
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_codec_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_debcb3d5f7419d5a:
+            symbol :[]char "parserutils_charset_codec_destroy"
+            header :[]char "parserutils/charset/codec.h"
+            signature :[]char "parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec * codec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/codec.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 95
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_codec_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_7bd8f79ee87a27f5:
+            symbol :[]char "parserutils_charset_codec_encode"
+            header :[]char "parserutils/charset/codec.h"
+            signature :[]char "parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/codec.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 105
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_codec_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_4ddda6200d64308c:
+            symbol :[]char "parserutils_charset_codec_reset"
+            header :[]char "parserutils/charset/codec.h"
+            signature :[]char "parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * codec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/codec.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 117
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_codec_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_ef302159dd710cef:
+            symbol :[]char "parserutils_charset_codec_setopt"
+            header :[]char "parserutils/charset/codec.h"
+            signature :[]char "parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec * codec , parserutils_charset_codec_opttype type , parserutils_charset_codec_optparams * params )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/codec.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 99
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_codec_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_3cad491b1a01facf:
+            symbol :[]char "parserutils_charset_mibenum_from_name"
+            header :[]char "parserutils/charset/mibenum.h"
+            signature :[]char "uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/mibenum.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint16_t"
+            line :size_t 23
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_mibenum_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_cdf1f7738e4412c0:
+            symbol :[]char "parserutils_charset_mibenum_is_unicode"
+            header :[]char "parserutils/charset/mibenum.h"
+            signature :[]char "bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/mibenum.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 27
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_mibenum_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_6840abf2d887854c:
+            symbol :[]char "parserutils_charset_mibenum_to_name"
+            header :[]char "parserutils/charset/mibenum.h"
+            signature :[]char "const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/mibenum.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 25
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_034aaf17aa"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_mibenum_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_93f153b163b8b053:
+            symbol :[]char "parserutils_charset_utf16_char_byte_length"
+            header :[]char "parserutils/charset/utf16.h"
+            signature :[]char "parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 31
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf16_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_26c262fad9d07c2d:
+            symbol :[]char "parserutils_charset_utf16_from_ucs4"
+            header :[]char "parserutils/charset/utf16.h"
+            signature :[]char "parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t * s , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 26
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf16_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_4dea5386af0e80ae:
+            symbol :[]char "parserutils_charset_utf16_length"
+            header :[]char "parserutils/charset/utf16.h"
+            signature :[]char "parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t max , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 29
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf16_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_160b021ed14ce03c:
+            symbol :[]char "parserutils_charset_utf16_next"
+            header :[]char "parserutils/charset/utf16.h"
+            signature :[]char "parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 36
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf16_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_0452c044155478b6:
+            symbol :[]char "parserutils_charset_utf16_next_paranoid"
+            header :[]char "parserutils/charset/utf16.h"
+            signature :[]char "parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 39
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf16_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_d47d8579e47d8dd3:
+            symbol :[]char "parserutils_charset_utf16_prev"
+            header :[]char "parserutils/charset/utf16.h"
+            signature :[]char "parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 34
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf16_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_f463b7e3aae915c8:
+            symbol :[]char "parserutils_charset_utf16_to_ucs4"
+            header :[]char "parserutils/charset/utf16.h"
+            signature :[]char "parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 24
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf16_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_1463e704c4b4154e:
+            symbol :[]char "parserutils_charset_utf8_char_byte_length"
+            header :[]char "parserutils/charset/utf8.h"
+            signature :[]char "parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 31
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf8_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_adc30cec288227d4:
+            symbol :[]char "parserutils_charset_utf8_from_ucs4"
+            header :[]char "parserutils/charset/utf8.h"
+            signature :[]char "parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t * * s , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 26
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf8_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_2dff577fc7fcdab5:
+            symbol :[]char "parserutils_charset_utf8_length"
+            header :[]char "parserutils/charset/utf8.h"
+            signature :[]char "parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t max , size_t * len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 29
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf8_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_2ae203aaf4047d5e:
+            symbol :[]char "parserutils_charset_utf8_next"
+            header :[]char "parserutils/charset/utf8.h"
+            signature :[]char "parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 36
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf8_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_8dd06372deeb00e9:
+            symbol :[]char "parserutils_charset_utf8_next_paranoid"
+            header :[]char "parserutils/charset/utf8.h"
+            signature :[]char "parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 39
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf8_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_a13930b2a05273c6:
+            symbol :[]char "parserutils_charset_utf8_prev"
+            header :[]char "parserutils/charset/utf8.h"
+            signature :[]char "parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 34
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf8_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_cd9cb5717e85bcd9:
+            symbol :[]char "parserutils_charset_utf8_to_ucs4"
+            header :[]char "parserutils/charset/utf8.h"
+            signature :[]char "parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/utf8.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 24
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_charset_utf8_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_99e3cf4a3252993f:
+            symbol :[]char "parserutils_error_from_string"
+            header :[]char "parserutils/errors.h"
+            signature :[]char "parserutils_error parserutils_error_from_string ( const char * str , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/errors.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 33
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8"
+            Conditions:
+                item0 :[]char "ifndef parserutils_errors_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_63e55d793af8587b:
+            symbol :[]char "parserutils_error_to_string"
+            header :[]char "parserutils/errors.h"
+            signature :[]char "const char * parserutils_error_to_string ( parserutils_error error )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/errors.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 31
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_034aaf17aa"
+            Conditions:
+                item0 :[]char "ifndef parserutils_errors_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_2c34957c0bb6eecd:
+            symbol :[]char "parserutils_inputstream_advance"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "static inline void parserutils_inputstream_advance ( parserutils_inputstream * stream , size_t bytes )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_7942889af8a252d3:
+            symbol :[]char "parserutils_inputstream_append"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "parserutils_error parserutils_inputstream_append ( parserutils_inputstream * stream , const uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 57
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_b0ea4f7728cf491e:
+            symbol :[]char "parserutils_inputstream_change_charset"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstream * stream , const char * enc , uint32_t source )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 175
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8"
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_4df13508fa7c1813:
+            symbol :[]char "parserutils_inputstream_create"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t encsrc , parserutils_charset_detect_func csdetect , parserutils_inputstream * * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 49
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8"
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_9cf443765e870cef:
+            symbol :[]char "parserutils_inputstream_destroy"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * stream )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 53
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_935aadb691a208c5:
+            symbol :[]char "parserutils_inputstream_insert"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * stream , const uint8_t * data , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 61
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c"
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_4a25dca357aa3913:
+            symbol :[]char "parserutils_inputstream_peek"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "static inline parserutils_error parserutils_inputstream_peek ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 91
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3"
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_b79a2aa160f8aa4c:
+            symbol :[]char "parserutils_inputstream_peek_slow"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "parserutils_error parserutils_inputstream_peek_slow ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 66
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3"
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_b4999d551a756095:
+            symbol :[]char "parserutils_inputstream_read_charset"
+            header :[]char "parserutils/input/inputstream.h"
+            signature :[]char "const char * parserutils_inputstream_read_charset ( parserutils_inputstream * stream , uint32_t * source )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/input/inputstream.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 172
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_char_034aaf17aa"
+            Conditions:
+                item0 :[]char "ifndef parserutils_input_inputstream_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_9ff3080f9aa1aa5d:
+            symbol :[]char "parserutils_stack_create"
+            header :[]char "parserutils/utils/stack.h"
+            signature :[]char "parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_size , parserutils_stack * * stack )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/stack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 24
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_stack_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_ef8677069caf987b:
+            symbol :[]char "parserutils_stack_destroy"
+            header :[]char "parserutils/utils/stack.h"
+            signature :[]char "parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/stack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 26
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_stack_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_911edf4d67cb15ec:
+            symbol :[]char "parserutils_stack_get_current"
+            header :[]char "parserutils/utils/stack.h"
+            signature :[]char "void * parserutils_stack_get_current ( parserutils_stack * stack )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/stack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 32
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_stack_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_62acb99751c38669:
+            symbol :[]char "parserutils_stack_pop"
+            header :[]char "parserutils/utils/stack.h"
+            signature :[]char "parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/stack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 30
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_stack_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_8ab6e302a470f631:
+            symbol :[]char "parserutils_stack_push"
+            header :[]char "parserutils/utils/stack.h"
+            signature :[]char "parserutils_error parserutils_stack_push ( parserutils_stack * stack , const void * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/stack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 28
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_void_6c6be85fbc"
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_stack_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_711ead8bf76592cd:
+            symbol :[]char "parserutils_vector_append"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "parserutils_error parserutils_vector_append ( parserutils_vector * vector , void * item )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 28
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_184c390952db5836:
+            symbol :[]char "parserutils_vector_clear"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "parserutils_error parserutils_vector_clear ( parserutils_vector * vector )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 30
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_08a182e582fef122:
+            symbol :[]char "parserutils_vector_create"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_size , parserutils_vector * * vector )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 24
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_74e0c63baae83f74:
+            symbol :[]char "parserutils_vector_destroy"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 26
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_8c0aae38811a975b:
+            symbol :[]char "parserutils_vector_get_length"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , size_t * length )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 32
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_0682add936719ca5:
+            symbol :[]char "parserutils_vector_iterate"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "const void * parserutils_vector_iterate ( const parserutils_vector * vector , int32_t * ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const void *"
+            line :size_t 34
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_parserutils_vector_e8f6544983"
+                item1 :[]char "lmx_netsurf_extra_libparserutils_readonly_void_5e0bc07181"
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_ab370ec5422c0da5:
+            symbol :[]char "parserutils_vector_peek"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "const void * parserutils_vector_peek ( const parserutils_vector * vector , int32_t ctx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const void *"
+            line :size_t 36
+            Aliases:
+                item0 :[]char "lmx_netsurf_extra_libparserutils_readonly_parserutils_vector_e8f6544983"
+                item1 :[]char "lmx_netsurf_extra_libparserutils_readonly_void_5e0bc07181"
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"
+        capi_185e653fa767d1be:
+            symbol :[]char "parserutils_vector_remove_last"
+            header :[]char "parserutils/utils/vector.h"
+            signature :[]char "parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/utils/vector.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "parserutils_error"
+            line :size_t 31
+            Conditions:
+                item0 :[]char "ifndef parserutils_utils_vector_h_"
+            Targets:
+                item0 :[]char "LMX::parserutils"

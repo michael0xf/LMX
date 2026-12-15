@@ -1,0 +1,11 @@
+# S4D_holder_nested_group: the name p inside the group `(p)` of a graph record's value is the holder's p (the graph's), not the working copy of the activation: the path write and the read through data\pp meet in one place
+# Form: @@int: pp @(p), p opened by the path read of pp
+# Norm: LMX_semantics #pointer-assignment; ARRAY_STORAGE.en.md:532-545; LMX_grammar.en.md:846 (`@x` obtains a numeric address); ARRAY_EXPRESSIONS.en.md:11; design/revision-20261202/STEP4-POINTER-ASSIGN.md; plan 29.12 step 4
+Case:
+    int: seen 0
+    int: i 5
+    @int: p
+    @@int: pp @(p)
+    run:
+        data\p := @(data\i)
+        data\seen := \(\(data\pp)) + 37

@@ -1,0 +1,7 @@
+ReadZipEntriesDelete:
+    zip :@archive\kuba_zip\struct_zip_t
+    const: entries :@[]@char
+    len :size_t
+    return: native_ssize_t
+    run:
+        return: archive\kuba_zip\zip_entries_delete(zip entries len)

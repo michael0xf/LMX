@@ -1,0 +1,93 @@
+C99Help_base_libsodium:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:libsodium"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "crypto.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_libsodium.lmx"
+    methodGuide :[]char "help/base_libsodium.md#method-capi_4ef88f9e4de8749e"
+    Brief:
+        title :[]char "libsodium cryptography"
+        summary :[]char "Authenticated encryption, hashing and secure-memory utilities. Cryptographic operations require algorithm-specific key/nonce sizes and successful initialization."
+        operation :[]char "Query the authentication-tag length of the pinned AEGIS-128L API."
+        nativeSymbol :[]char "crypto_aead_aegis128l_abytes"
+        cDeclaration :[]char "SODIUM_EXPORT size_t crypto_aead_aegis128l_abytes ( void )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "1.0.22-stable"
+        license :[]char "ISC"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "Call sodium_init before other Sodium functions; zero and one are successful outcomes, while minus one is failure."
+        upstreamNote01 :[]char "Initialization is repeatable; do not mistake its already-initialized result for an error."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "libsodium — криптография"
+            summary :[]char "Аутентифицированное шифрование, хеширование и защищённая память. Требуются успешная инициализация и заданные алгоритмом размеры ключей и nonce."
+            operation :[]char "Чтение длины тега аутентификации AEGIS-128L."
+            upstreamNote00 :[]char "Перед другими функциями Sodium вызовите sodium_init: 0 и 1 означают успех, -1 — ошибку."
+            upstreamNote01 :[]char "Инициализацию можно повторять; результат «уже инициализировано» не является ошибкой."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_4ef88f9e4de8749e"
+        adapter :[]char "crypto\\crypto_aead_aegis128l_abytes"
+        call :[]char "crypto\\crypto_aead_aegis128l_abytes"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: size_t
+            run:
+                return: crypto\crypto_aead_aegis128l_abytes()
+    ---
+    Tests:
+        file :[]char "base_libsodium.help.lm2"
+        entry :[]char "C99Help_base_libsodium\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_libsodium\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Query the authentication-tag length of the pinned AEGIS-128L API."
+        behavior:
+            return: int
+            check:
+                actual00 :size_t C99Help_base_libsodium\Examples\usage\run()
+                if: actual00 != (32)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h"
+            line :int 27
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The pinned API defines ABYTES as 32U; this query performs no encryption."
+            sha256 :[]char "ded06ba339dfb2e2a5442f8838b7dd1428879828b88c79f20b72c1b3f85782a2"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/checks/network/sodium_crypto.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "786831e0bdc02eb3844615c9adc2b9631557aa9ead89111c18a700ba25ceb181"
+        upstream000:
+            url :[]char "https://doc.libsodium.org/usage"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-stable.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://libsodium.org/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c"
+            line :int 43
+            kind :[]char "c_source"
+            symbol :[]char "crypto_aead_aegis128l_abytes"
+            sha256 :[]char "96b73322fa01edd4c0eb8eb6105a49bf1603154f998745c49a4b9aa2e56ea092"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-43"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-43"

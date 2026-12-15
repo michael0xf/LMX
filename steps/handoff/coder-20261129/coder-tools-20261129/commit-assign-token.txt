@@ -1,0 +1,35 @@
+[coder] Read the token `:=` at the start of a field as an atom in the common P0
+
+The norm gives the positional form `(a b c) := f()` (docs/spec/LMX_grammar.ru.md:61,
+:424): a non-empty bounded group before `:=` is the left side of a write, P0 keeps
+the group and the role is chosen by the consumer. The common P0 refused the form with
+code 6 on the token.
+
+- p0_parser.lm2: one condition beside the atom `::` -- a field with an empty head that
+  starts with the two bytes `:=` takes them as its head; the compact atom path gives
+  the atom `:=`. `(a b c) := f()` is Structure(a, b, c), atom `:=`, Frame `f`. The
+  ASSIGN Frame with a non-empty head, slice separators, `::` and the conditional
+  colon do not change; every tree the base accepted stays.
+- l2_graph_build.lm2: the builder refuses the atom `:=` where it stands ("bare :=
+  requires its Expression projection"); the program is not handed to an executor or a
+  generator, so nothing runs.
+- Parser suite, 593 cases: 9 new cases, 12 controls with the trees of the base, 1
+  refused control; the expectation of `():= 5` is updated in place (the group stays a
+  group, the token is the atom, the value follows).
+- 46 sources under docs that the P0 refused on this form are read now: 18 live
+  examples of the spec (place rotation, returned array, sibling groups, group
+  rotation, assignment levels, union-find, double buffer, receivers, R02) and their
+  copies in task snapshots.
+
+Set coder-assign01 (tool 900292fc, frontend 8e2e6b80, Graph b067417a), built from
+coder-depth02: parser-suite 593/0, parser-bounds 501 cases 535 rows 0 failed, 28 forms
+as written before the run, three builder programs (the positive control runs the call
+and observes 1; the group form and the bare form are refused at the token by check, run
+and emit, with no run and no emitted file), lmx-dev check:syntax passed. The wide
+checks of this set are owed to the next session.
+
+Design agreed with Sol before the code (DESIGN-ASSIGN-1,
+SOL-CODER-P0-DEPTH-V3-20261128).
+Witness: steps/witnesses/p0-assign-token-20261128/notes.md
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

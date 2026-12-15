@@ -1,0 +1,689 @@
+C99Native_numeric_extra_libfixmath:
+    component :[]char "numeric_extra:libfixmath"
+    Types:
+        lmx_numeric_extra_libfixmath_readonly_char_0d7e747b47:
+            source :[]char "const char *"
+            role :[]char "parameter"
+    Entries:
+        capi_f581149da0d44ac4:
+            symbol :[]char "fix16_abs"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_abs ( fix16_t x )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 106
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_6054a6a29935a63c:
+            symbol :[]char "fix16_acos"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 190
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_be05e5e850bf4240:
+            symbol :[]char "fix16_add"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 127
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_30833f9368e6b123:
+            symbol :[]char "fix16_asin"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 186
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_2eb2d97760baedd6:
+            symbol :[]char "fix16_atan"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 194
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_faa89674796e4407:
+            symbol :[]char "fix16_atan2"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 198
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_5c0074ee8322ff16:
+            symbol :[]char "fix16_ceil"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_ceil ( fix16_t x )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 110
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_bfe4e31e1a1a5f32:
+            symbol :[]char "fix16_clamp"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 116
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_f2280b5d9af141f7:
+            symbol :[]char "fix16_cos"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 178
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_4ced96fa229099f7:
+            symbol :[]char "fix16_deg_to_rad"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 205
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_472d068a83364174:
+            symbol :[]char "fix16_div"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 142
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_e5be00fd202178d4:
+            symbol :[]char "fix16_exp"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 221
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_c3a4ffc35ab3cc8a:
+            symbol :[]char "fix16_floor"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_floor ( fix16_t x )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 108
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_0b74335b08296221:
+            symbol :[]char "fix16_from_dbl"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_from_dbl ( double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 85
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_cb945eb05321070c:
+            symbol :[]char "fix16_from_float"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_from_float ( float a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 76
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_cd4c00569622717f:
+            symbol :[]char "fix16_from_int"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_from_int ( int a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 57
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_98f8c7b426021d21:
+            symbol :[]char "fix16_from_str"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_from_str ( const char * buf )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 244
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_libfixmath_readonly_char_0d7e747b47"
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_55ece7578072760e:
+            symbol :[]char "fix16_lerp16"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 163
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_5dcf640c7bc03370:
+            symbol :[]char "fix16_lerp32"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 164
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_6a73e0cff94b57dd:
+            symbol :[]char "fix16_lerp8"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 162
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_bd92956fb2a056d2:
+            symbol :[]char "fix16_log"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 225
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_ea6f20bd7953971d:
+            symbol :[]char "fix16_log2"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 229
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_f1fe33966d5d494f:
+            symbol :[]char "fix16_max"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_max ( fix16_t x , fix16_t y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 114
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_b5ca9808dbb2600b:
+            symbol :[]char "fix16_min"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_min ( fix16_t x , fix16_t y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 112
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_498a72045e026dfe:
+            symbol :[]char "fix16_mod"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 156
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_dd1cc40a9a41698c:
+            symbol :[]char "fix16_mul"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 138
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_0b3b143c38652344:
+            symbol :[]char "fix16_rad_to_deg"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_rad_to_deg ( fix16_t radians )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 201
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_42c3fc7a50803630:
+            symbol :[]char "fix16_sadd"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 131
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_3767905c9b5ab296:
+            symbol :[]char "fix16_sdiv"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+                item1 :[]char "ifndef FIXMATH_NO_OVERFLOW"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_fec4d45ce59e88c5:
+            symbol :[]char "fix16_sin"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 174
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_e120abc61c965d4c:
+            symbol :[]char "fix16_sin_parabola"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 170
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_5ead741d9d33ef88:
+            symbol :[]char "fix16_slog2"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 233
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_18cdc5209b5d00e9:
+            symbol :[]char "fix16_smul"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 147
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+                item1 :[]char "ifndef FIXMATH_NO_OVERFLOW"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_0516cccff336be1e:
+            symbol :[]char "fix16_sq"
+            header :[]char "fix16.h"
+            signature :[]char "static inline fix16_t fix16_sq ( fix16_t x )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 216
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_160cee2b171c190d:
+            symbol :[]char "fix16_sqrt"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 212
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_c0e4bdc947968493:
+            symbol :[]char "fix16_ssub"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 132
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_0844185161ffa34f:
+            symbol :[]char "fix16_sub"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 128
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+                item1 :[]char "else"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_8627d20720866ff6:
+            symbol :[]char "fix16_tan"
+            header :[]char "fix16.h"
+            signature :[]char "extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fix16_t"
+            line :size_t 182
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_c269317eb1c9bd72:
+            symbol :[]char "fix16_to_dbl"
+            header :[]char "fix16.h"
+            signature :[]char "static inline double fix16_to_dbl ( fix16_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 59
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_1dd2bf772f44f74d:
+            symbol :[]char "fix16_to_float"
+            header :[]char "fix16.h"
+            signature :[]char "static inline float fix16_to_float ( fix16_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float"
+            line :size_t 58
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_52b512171b319b92:
+            symbol :[]char "fix16_to_int"
+            header :[]char "fix16.h"
+            signature :[]char "static inline int fix16_to_int ( fix16_t a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 61
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_1cde697f21d1a5fd:
+            symbol :[]char "fix16_to_str"
+            header :[]char "fix16.h"
+            signature :[]char "extern void fix16_to_str ( fix16_t value , char * buf , int decimals )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 238
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_1a4383b698cc066d:
+            symbol :[]char "fix_abs"
+            header :[]char "fix16.h"
+            signature :[]char "static inline uint32_t fix_abs ( fix16_t in )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 246
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fix16_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_618bdcb3cef9e74d:
+            symbol :[]char "fract32_create"
+            header :[]char "fract32.h"
+            signature :[]char "extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fract32_t"
+            line :size_t 22
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fract32_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_2ba7596543c72b46:
+            symbol :[]char "fract32_invert"
+            header :[]char "fract32.h"
+            signature :[]char "extern fract32_t fract32_invert ( fract32_t inFract )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "fract32_t"
+            line :size_t 26
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fract32_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_c700a5e255bdb3df:
+            symbol :[]char "fract32_smul"
+            header :[]char "fract32.h"
+            signature :[]char "extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int32_t"
+            line :size_t 35
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fract32_h__"
+                item1 :[]char "ifndef FIXMATH_NO_64BIT"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_3bb07d635308c741:
+            symbol :[]char "fract32_usmul"
+            header :[]char "fract32.h"
+            signature :[]char "extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 31
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_fract32_h__"
+                item1 :[]char "ifndef FIXMATH_NO_64BIT"
+            Targets:
+                item0 :[]char "LMX::fixmath"
+        capi_f94f26a077d4e61b:
+            symbol :[]char "uint32_log2"
+            header :[]char "uint32.h"
+            signature :[]char "extern uint32_t uint32_log2 ( uint32_t inVal )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/uint32.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "uint32_t"
+            line :size_t 17
+            Conditions:
+                item0 :[]char "ifndef __libfixmath_uint32_h__"
+            Targets:
+                item0 :[]char "LMX::fixmath"

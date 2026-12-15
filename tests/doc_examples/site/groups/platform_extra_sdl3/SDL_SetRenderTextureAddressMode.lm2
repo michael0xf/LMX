@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool image\gpu\sdl\SetRenderTextureAddressMode(renderer u_mode v_mode)
+if: flag
+    matches += 1

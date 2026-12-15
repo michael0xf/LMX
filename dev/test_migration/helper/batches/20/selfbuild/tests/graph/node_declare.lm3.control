@@ -1,0 +1,12 @@
+# CONTROL for node_declare: the name is node5 (not the word node); the same declaration passes: seen 1.
+@: main_case (
+    int: node5 5
+    main:
+        int: k 0
+        Observed\seen := 1
+    end: main
+)
+@: Observed (
+    int: seen 0
+)
+main_case\main()

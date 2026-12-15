@@ -1,0 +1,5 @@
+Lamp:
+    state :int 0
+    command :int
+    set:
+        \state := command

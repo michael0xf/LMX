@@ -1,0 +1,12 @@
+# G3_length_refused: []Model admits [3]Model by type, but a is empty: refused by length
+# Form: []Model: a
+# Norm: ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing)
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        [3]Model: m [Model Model Model]
+        []Model: a
+        a := m
+        data\seen := 1

@@ -1,0 +1,5 @@
+PendingOutput:
+    decoder :@archive\heatshrink\heatshrink_decoder
+    return: archive\heatshrink\HSD_finish_res
+    run:
+        return: archive\heatshrink\heatshrink_decoder_finish(decoder)

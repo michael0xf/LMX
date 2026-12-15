@@ -1,0 +1,74 @@
+Observed:
+    int: seen 0
+    int: calls 0
+    int: made 0
+    int: a 2
+    int: b 3
+Binary:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    add:
+        Observed\calls := Observed\calls + 1
+        return: \left + \right
+    end: add
+Prefix:
+    int: depth
+    @int: right
+    const: int: PRIORITY 100
+    return: int
+    negate:
+        Observed\calls := Observed\calls + 1
+        return: 0 - \right
+    end: negate
+Suffix:
+    @int: left
+    int: depth
+    const: int: PRIORITY 100
+    return: int
+    twice:
+        Observed\calls := Observed\calls + 1
+        return: (\left) * 2
+    end: twice
+Factory:
+    return: lmx
+    get:
+        Observed\made := Observed\made + 1
+        return: @Binary\add
+    end: get
+Grouped:
+    @int: left
+    int: depth
+    @: right
+    const: int: PRIORITY 100
+    return: int
+    digits:
+        Observed\calls := Observed\calls + 1
+        @: values \right
+        return: (\left) * 100 + (\values[0]) * 10 + (\values[1])
+    end: digits
+
+Case:
+    explicit:
+        Observed\seen := Binary\add(@(Observed\a); 0; @(Observed\b))
+    literal:
+        Observed\seen := (2 Binary\add 3)
+    computed:
+        Observed\seen := (2 Factory\get() 3)
+    prefix:
+        Observed\seen := (Prefix\negate 3)
+    suffix:
+        Observed\seen := (4 Suffix\twice)
+    precedence:
+        Observed\seen := (2 Binary\add 3 * 4)
+    right_group:
+        Observed\seen := (2 Grouped\digits (3 4))
+    builtin:
+        Observed\seen := 2 + 3 * 4
+    skipped:
+        if: 0
+            Observed\seen := (2 Factory\get() 3)
+        ---
+        Observed\seen := 1

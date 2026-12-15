@@ -1,0 +1,62 @@
+--- a/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
++++ b/dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2
+@@ -1589,2 +1589,17 @@
+             return: c.lmx_types_absent_of(held)
++        return: 0
++    if: c.lmx_graph_type_form(g, raw) = 3
++        c.Lmx@: declaration (cast: (c.Lmx@) raw)
++        c.Lmx@: pieces (cast: (c.Lmx@) c.lmx_graph_get_in(g, declaration, 0U))
++        char@: first c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, pieces, 0U))
++        if: first = 0 || first[0] != 64
++            return: 0
++        # A TYPE over a program name is written at this declaration. Its spelling is resolved from here even if the
++        # caller has its own variable of the same name. Composing the pointer evaluates no default or count.
++        c.Lmx@: base lmx_graph_array_base(g, (cast: (c.Lmx@) declaration\parent), pieces, 1)
++        char@: last c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, pieces, c.lmx_graph_count(pieces) - 1U))
++        if: base = 0 && last != 0 && last[0] != 64
++            return: 0
++        if: c.lmx_graph_pieces_compose(g, pieces, 0U, base, @ held) = 0 && held != 0 && c.lmx_graph_leaf_kind(held) = 2
++            return: held
+         return: 0
+@@ -7544,4 +7559,13 @@
+                     ---
+-                    if: c.lmx_walk_value_cell(g\arena, cell, item) != c.LMX_WALK_OK
+-                        status := 4
++                    # The raw C invocation API passes an admitted Structure by address for a pointer formal.
++                    # Reconstruct its pointer value with the target's own TYPE before opening the frame.
++                    # Language calls already supply complete values in the branch above.
++                    if: c.lmx_graph_kind(g, cell) = 4 && lmx_graph_formal_pointer_type(g, lmx_graph_formal_raw(g, data, slot)) != 0
++                        cell := c.lmx_graph_ref_of(g, cell)
++                    if: c.lmx_graph_pointer_class(g, cell) != 0
++                        status := c.lmx_graph_leaf_walk_value(g, cell, item)
++                    else:
++                        if: c.lmx_walk_value_cell(g\arena, cell, item) != c.LMX_WALK_OK
++                            status := 4
++                        ---
+                     ---
+@@ -8227,3 +8251,3 @@
+ # model it resolves to from code. 0 when the pieces end in a prefix (a void Array) or in a word that is neither. Without it the composition left every element void, which an instance cannot hold.
+-fn: lmx_graph_array_base (c.LmxGraph@: g; c.Lmx@: code; @: pieces) c.Lmx@
++fn: lmx_graph_array_base (c.LmxGraph@: g; c.Lmx@: code; @: pieces; int: lexical) c.Lmx@
+     size_t: n c.lmx_graph_count(pieces)
+@@ -8240,3 +8264,14 @@
+         return: row
+-    model := lmx_graph_resolve(g, code, word)
++    if: lexical != 0
++        c.LmxGraphWork@: selected 0
++        c.LmxWalkValue@: held 0
++        @: declared void 0
++        int: status 0
++        model := lmx_graph_lexical_binding(g, code, word, @ selected, @ held, @ declared, 0, @ status)
++        if: status != 0 || c.lmx_graph_kind(g, model) != 4
++            return: 0
++        ---
++    else:
++        model := lmx_graph_resolve(g, code, word)
++    ---
+     if: model = 0
+@@ -8289,3 +8324,3 @@
+     ---
+-    c.Lmx@: base lmx_graph_array_base(g, code, pieces)
++    c.Lmx@: base lmx_graph_array_base(g, code, pieces, 0)
+     status := c.lmx_graph_pieces_compose(g, pieces, 0U, base, @ reference)

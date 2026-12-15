@@ -1,0 +1,9 @@
+# bool_print: the declarations are printed from type, value and name (bool).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    bool: x 1
+    bool: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,37 @@
+# A reference variable through the transparent place is retargeted in the caller (§3, #binding-caller-place); an own
+# autofilled input changes only its own copy: 4, then 9.
+@: Observed (int: seen 0)
+@: First (int: marker 4)
+@: Second (int: marker 9)
+@: ReplaceArea (
+    return: int
+    replace(
+        selected := Observed\Second
+        return: 0
+    )
+)
+@: KeepArea (
+    @: selected
+    return: int
+    keep(
+        selected := Observed\Second
+        return: 0
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        @: selected Observed\First
+        int: k KeepArea\keep()
+        int: first selected\marker
+        int: r ReplaceArea\replace()
+        return: first * 10 + selected\marker
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

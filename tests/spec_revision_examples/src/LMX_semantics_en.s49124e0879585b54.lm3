@@ -1,0 +1,3 @@
+T :lmx type(point)
+var :T @ColoredPoint
+lmx: declared := type(var), actual := type@(var)

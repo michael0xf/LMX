@@ -1,0 +1,95 @@
+C99Help_nnom_nnom:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "nnom:nnom"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ml.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/nnom_nnom.lmx"
+    methodGuide :[]char "help/nnom_nnom.md#method-capi_dc6db9b05e593795"
+    Brief:
+        title :[]char "NNoM: shape element count"
+        summary :[]char "Small neural-network inference for embedded systems. A three-dimensional shape records height, width and channel count."
+        operation :[]char "Calculate the scalar element count for height 2, width 3, channels 4."
+        nativeSymbol :[]char "shape_size"
+        cDeclaration :[]char "size_t shape_size ( nnom_3d_shape_t * s )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "0.4.3 API, pinned post-release snapshot 2024-04-08"
+        license :[]char "Apache-2.0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "NNoM — число элементов формы"
+            summary :[]char "Компактное исполнение нейронных сетей для встраиваемых систем. Трёхмерная форма хранит высоту, ширину и число каналов."
+            operation :[]char "Вычисление числа скалярных элементов при высоте 2, ширине 3 и четырёх каналах."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "All dimensions are small enough that their product fits size_t."
+        condition01 :[]char "shape_size borrows the shape and does not allocate a tensor."
+    ---
+    Fixture:
+        entry :[]char "capi_dc6db9b05e593795"
+        adapter :[]char "ml\\shape_size"
+        call :[]char "ml\\shape_size"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "s"
+            meaning :[]char "A live native nnom_3d_shape_t with h=2, w=3, c=4, created with shape(2,3,4) or the equivalent admitted native initializer."
+    ---
+    Examples:
+        usage:
+            s :@ml\nnom\nnom_3d_shape_t
+            return: size_t
+            run:
+                return: ml\shape_size(s)
+    ---
+    Tests:
+        file :[]char "nnom_nnom.help.lm2"
+        entry :[]char "C99Help_nnom_nnom\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_nnom_nnom\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Calculate the scalar element count for height 2, width 3, channels 4."
+        behavior:
+            s :@ml\nnom\nnom_3d_shape_t
+            return: int
+            check:
+                input00_00 :@ml\nnom\nnom_3d_shape_t s
+                actual00 :size_t C99Help_nnom_nnom\Examples\usage\run(input00_00)
+                if: actual00 != (24)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h"
+            line :int 34
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for shape_size."
+            sha256 :[]char "823c4bc19e915e3bdd4db3d128c17ccc8bb9d33f5d361b8e8776de043b44be48"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnom/src/core/nnom_layers.c"
+            line :int 21
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns s->h * s->w * s->c; a null shape is handled separately."
+            sha256 :[]char "e41aa59c81e538062fe75ce307980a22982a9ff2244d2821bdfd761b91f83201"
+        upstream000:
+            url :[]char "https://github.com/majianjia/nnom"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/majianjia/nnom/tar.gz/4d1d8fc05999e239ca2f3c482fc028362a52e3af"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nnom/src/core/nnom_layers.c"
+            line :int 21
+            kind :[]char "c_source"
+            symbol :[]char "shape_size"
+            sha256 :[]char "e41aa59c81e538062fe75ce307980a22982a9ff2244d2821bdfd761b91f83201"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-21"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-21"

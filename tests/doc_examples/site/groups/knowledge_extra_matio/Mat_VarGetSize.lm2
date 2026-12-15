@@ -1,0 +1,5 @@
+ReadMatVarGetSize:
+    const: matvar :@document\matrix\matio\matvar_t
+    return: document\matrix\matio\EXTERN_size_t
+    run:
+        return: document\matrix\matio\Mat_VarGetSize(matvar)

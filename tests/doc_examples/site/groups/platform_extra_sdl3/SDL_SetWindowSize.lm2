@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool ui\window\sdl\SetWindowSize(window w h)
+if: flag
+    matches += 1

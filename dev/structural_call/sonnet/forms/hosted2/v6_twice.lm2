@@ -1,0 +1,14 @@
+# v6_twice: exit code Counter steps + 20.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+Step\add()
+Step\add()
+send: exit(exit_code: Counter\steps + 20; stdout: ""; stderr: "")
+return

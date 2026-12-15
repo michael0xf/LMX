@@ -1,0 +1,8 @@
+Observed:
+    int: seen 21
+end: Observed
+Inner:
+    int: x 21
+    Step: (:= (data \ x) ((data \ x) + 10))
+end: Inner
+Main: Inner\Step() Inner\Step() (:= (Observed \ seen) (Inner \ x))

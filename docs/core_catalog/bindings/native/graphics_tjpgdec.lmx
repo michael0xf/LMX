@@ -1,0 +1,42 @@
+C99Native_graphics_tjpgdec:
+    component :[]char "graphics:tjpgdec"
+    Types:
+        lmx_graphics_tjpgdec_int_JDEC_void_JRECT_5fd10576d8:
+            source :[]char "int ( * ) ( JDEC * , void * , JRECT * )"
+            role :[]char "parameter"
+        lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf:
+            source :[]char "size_t ( * ) ( JDEC * , uint8_t * , size_t )"
+            role :[]char "parameter"
+    Entries:
+        capi_ad25fd77f65640fe:
+            symbol :[]char "jd_decomp"
+            header :[]char "tjpgd.h"
+            signature :[]char "JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) , uint8_t scale )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "JRESULT"
+            line :size_t 95
+            Aliases:
+                item0 :[]char "lmx_graphics_tjpgdec_int_JDEC_void_JRECT_5fd10576d8"
+            Conditions:
+                item0 :[]char "ifndef DEF_TJPGDEC"
+            Targets:
+                item0 :[]char "LMX::tjpgdec"
+        capi_2d369764c2d816c7:
+            symbol :[]char "jd_prepare"
+            header :[]char "tjpgd.h"
+            signature :[]char "JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "JRESULT"
+            line :size_t 94
+            Aliases:
+                item0 :[]char "lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf"
+            Conditions:
+                item0 :[]char "ifndef DEF_TJPGDEC"
+            Targets:
+                item0 :[]char "LMX::tjpgdec"

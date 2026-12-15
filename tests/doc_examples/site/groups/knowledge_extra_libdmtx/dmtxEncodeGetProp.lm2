@@ -1,0 +1,3 @@
+int:
+    observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
+    matches := observed = expected

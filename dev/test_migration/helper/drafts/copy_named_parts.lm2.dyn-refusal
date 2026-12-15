@@ -1,0 +1,17 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правило 48 (-49): одна Observed, релея main нет. Анонимная пара с name: и merge(Scope) сохранены как написано.
+@: Observed (
+    int: source 0
+    int: copied 0
+)
+@: Scope (
+    return: int
+    (name: name; args: (); return: int; code: (return: 7))
+)
+
+int: source Scope\name()
+@: duplicate merge(Scope)
+int: copied duplicate\name()
+
+Observed\source := source
+Observed\copied := copied

@@ -1,0 +1,20 @@
+DefaultSource:
+    calls :int 0
+    return: [2]int
+    build:
+        \calls += 1
+        return: [8 9]
+
+ArrayReceiver:
+    values :[2]int DefaultSource\build()
+    return: int
+    read:
+        return: values[0] + values[1]
+
+ArrayActualSuppressesDefault:
+    return: int
+    run:
+        result :int ArrayReceiver\read([3 4])
+        if: DefaultSource\calls != 0
+            return: 81
+        return: result

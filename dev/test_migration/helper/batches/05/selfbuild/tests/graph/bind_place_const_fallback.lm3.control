@@ -1,0 +1,30 @@
+# CONTROL: the refused construction is fixed - exit 0 with the former value expected.
+@: Observed (int: seen 0)
+@: CArea (
+    return: int
+    c(
+        x := 6
+        return: x
+    )
+)
+@: BArea (
+    return: int
+    b(
+        return: CArea\c()
+    )
+)
+@: AArea (
+    return: int
+    a(
+        int: x 5
+        int: r BArea\b()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := AArea\a()
+    )
+)
+MainArea\main()

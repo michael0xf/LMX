@@ -1,0 +1,11 @@
+# signed_write: a write into the clean graph stores a second literal (signed).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    signed: x -3
+)
+S\x := -4
+int: a 41
+if: S\x = -4
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

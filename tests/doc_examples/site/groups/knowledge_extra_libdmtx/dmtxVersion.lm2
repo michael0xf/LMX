@@ -1,0 +1,2 @@
+address :@char image\barcode\libdmtx\dmtxVersion()
+hasAddress :int (address != 0)

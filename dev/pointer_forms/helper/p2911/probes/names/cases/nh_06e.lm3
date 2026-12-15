@@ -1,0 +1,13 @@
+# nh_06e — check 6, a named actual with the same spelling as the formal (projects/graph-input.md :29) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/LMX_grammar.ru.md :131 (formals and named actuals use the one rule); field-name-keys.md :38.
+# Expected by the norm: foo(v: 7) fills the formal v; the call answers 7.
+Observed:
+    int: seen 0
+fn: foo (int: v) int
+    return: v
+end: foo
+Case:
+    int: seen 0
+    run:
+        data\seen := foo(v: 7)

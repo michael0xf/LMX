@@ -1,0 +1,15 @@
+# z2_independent_empty: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+independent:
+    Lone:
+        int: a 2
+        int: b 3
+        out := a + b
+    end: Lone
+Main:
+    int: out 0
+    int: a 9
+    Lone()
+    Observed\seen := out

@@ -1,0 +1,1112 @@
+C99Native_systems_libvterm:
+    component :[]char "systems:libvterm"
+    Types:
+        lmx_systems_libvterm_int_VTermRect_rect_int_selective_void_user_fa025860b8:
+            source :[]char "int ( * ) ( VTermRect rect , int selective , void * user )"
+            role :[]char "parameter"
+        lmx_systems_libvterm_int_VTermRect_src_VTermRect_dest_void_user_c0d333cc58:
+            source :[]char "int ( * ) ( VTermRect src , VTermRect dest , void * user )"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermColor_ee44e2df15:
+            source :[]char "const VTermColor *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermLineInfo_5c4c109d6d:
+            source :[]char "const VTermLineInfo *"
+            role :[]char "result"
+        lmx_systems_libvterm_readonly_VTermParserCallbacks_2bd0a4d1b5:
+            source :[]char "const VTermParserCallbacks *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermRect_8b72588425:
+            source :[]char "const VTermRect"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermScreenCallbacks_3ac22c13c6:
+            source :[]char "const VTermScreenCallbacks *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6:
+            source :[]char "const VTermScreen *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermSelectionCallbacks_210dcf155b:
+            source :[]char "const VTermSelectionCallbacks *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermStateCallbacks_e8732e562f:
+            source :[]char "const VTermStateCallbacks *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa:
+            source :[]char "const VTermStateFallbacks *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTermState_a62c68f072:
+            source :[]char "const VTermState *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_VTerm_45aa829726:
+            source :[]char "const VTerm *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_char_397309c12c:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_readonly_struct_VTermBuilder_a300f84264:
+            source :[]char "const struct VTermBuilder *"
+            role :[]char "parameter"
+        lmx_systems_libvterm_void_VTermPos_dest_VTermPos_src_void_user_7ad30b8e87:
+            source :[]char "void ( * ) ( VTermPos dest , VTermPos src , void * user )"
+            role :[]char "parameter"
+    Entries:
+        capi_f1bdb717b32b3dfe:
+            symbol :[]char "vterm_build"
+            header :[]char "vterm.h"
+            signature :[]char "VTerm * vterm_build ( const struct VTermBuilder * builder )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VTerm *"
+            line :size_t 338
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_struct_VTermBuilder_a300f84264"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_f67aa59dbb9b9df8:
+            symbol :[]char "vterm_check_version"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_check_version ( int major , int minor )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 323
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_be609c042b02976e:
+            symbol :[]char "vterm_color_indexed"
+            header :[]char "vterm.h"
+            signature :[]char "static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 199
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_227a9c57f3389ea0:
+            symbol :[]char "vterm_color_is_equal"
+            header :[]char "vterm.h"
+            signature :[]char "int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 208
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermColor_ee44e2df15"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_83ea1f683507bbe2:
+            symbol :[]char "vterm_color_rgb"
+            header :[]char "vterm.h"
+            signature :[]char "static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 186
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_019a709477c59251:
+            symbol :[]char "vterm_copy_cells"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( VTermPos dest , VTermPos src , void * user ) , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 628
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_void_VTermPos_dest_VTermPos_src_void_user_7ad30b8e87"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_07121186a227ba91:
+            symbol :[]char "vterm_free"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_free ( VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 345
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_f01f95274566fd96:
+            symbol :[]char "vterm_get_attr_type"
+            header :[]char "vterm.h"
+            signature :[]char "VTermValueType vterm_get_attr_type ( VTermAttr attr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VTermValueType"
+            line :size_t 618
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_30fadd04f31dc713:
+            symbol :[]char "vterm_get_prop_type"
+            header :[]char "vterm.h"
+            signature :[]char "VTermValueType vterm_get_prop_type ( VTermProp prop )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VTermValueType"
+            line :size_t 619
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_04ecb73768a778a9:
+            symbol :[]char "vterm_get_size"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 347
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTerm_45aa829726"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_a997d3a3397f5c92:
+            symbol :[]char "vterm_get_utf8"
+            header :[]char "vterm.h"
+            signature :[]char "int vterm_get_utf8 ( const VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 350
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTerm_45aa829726"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_1c04d5e5b12cc7e6:
+            symbol :[]char "vterm_input_write"
+            header :[]char "vterm.h"
+            signature :[]char "size_t vterm_input_write ( VTerm * vt , const char * bytes , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 353
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_char_397309c12c"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_90536870260477b1:
+            symbol :[]char "vterm_keyboard_end_paste"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_keyboard_end_paste ( VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 372
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_f505fd0f1bb22226:
+            symbol :[]char "vterm_keyboard_key"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 369
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_7aa2b2b1cb10b997:
+            symbol :[]char "vterm_keyboard_start_paste"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_keyboard_start_paste ( VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 371
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_8ba2589fb922ce4e:
+            symbol :[]char "vterm_keyboard_unichar"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 368
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_efd529beb786bf8f:
+            symbol :[]char "vterm_mouse_button"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier mod )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 375
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_3e384bf9a2a1a9ce:
+            symbol :[]char "vterm_mouse_move"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 374
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_89640449f9e1bbb3:
+            symbol :[]char "vterm_new"
+            header :[]char "vterm.h"
+            signature :[]char "VTerm * vterm_new ( int rows , int cols )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VTerm *"
+            line :size_t 341
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_492ac9a7dec72247:
+            symbol :[]char "vterm_new_with_allocator"
+            header :[]char "vterm.h"
+            signature :[]char "VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VTerm *"
+            line :size_t 343
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_1a9f4034070d4c76:
+            symbol :[]char "vterm_obtain_screen"
+            header :[]char "vterm.h"
+            signature :[]char "VTermScreen * vterm_obtain_screen ( VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VTermScreen *"
+            line :size_t 546
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_d1da4cd62d5f5846:
+            symbol :[]char "vterm_obtain_state"
+            header :[]char "vterm.h"
+            signature :[]char "VTermState * vterm_obtain_state ( VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "VTermState *"
+            line :size_t 457
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_bc77f92f848ea8a1:
+            symbol :[]char "vterm_output_get_buffer_current"
+            header :[]char "vterm.h"
+            signature :[]char "size_t vterm_output_get_buffer_current ( const VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 362
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTerm_45aa829726"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_1e940cdd92a9508d:
+            symbol :[]char "vterm_output_get_buffer_remaining"
+            header :[]char "vterm.h"
+            signature :[]char "size_t vterm_output_get_buffer_remaining ( const VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 363
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTerm_45aa829726"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_4189fea112c1b213:
+            symbol :[]char "vterm_output_get_buffer_size"
+            header :[]char "vterm.h"
+            signature :[]char "size_t vterm_output_get_buffer_size ( const VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 361
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTerm_45aa829726"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_2f4df65fd6cac47e:
+            symbol :[]char "vterm_output_read"
+            header :[]char "vterm.h"
+            signature :[]char "size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 366
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_fcb66b4b84a3f48b:
+            symbol :[]char "vterm_output_set_callback"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 357
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_b56507befabaa18b:
+            symbol :[]char "vterm_parser_get_cbdata"
+            header :[]char "vterm.h"
+            signature :[]char "void * vterm_parser_get_cbdata ( VTerm * vt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 416
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_73924eec648e5832:
+            symbol :[]char "vterm_parser_set_callbacks"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_parser_set_callbacks ( VTerm * vt , const VTermParserCallbacks * callbacks , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 415
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermParserCallbacks_2bd0a4d1b5"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_4452c67a1ff86acb:
+            symbol :[]char "vterm_parser_set_emit_nul"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 421
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_e5cf20a7d347d0f6:
+            symbol :[]char "vterm_pos_cmp"
+            header :[]char "vterm.h"
+            signature :[]char "static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 38
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_eaa1e66a9ccf2476:
+            symbol :[]char "vterm_rect_contains"
+            header :[]char "vterm.h"
+            signature :[]char "static inline int vterm_rect_contains ( VTermRect r , VTermPos p )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 51
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_458aa5ed4a42d0b0:
+            symbol :[]char "vterm_rect_move"
+            header :[]char "vterm.h"
+            signature :[]char "static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_delta )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 58
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_045d2378cdbcc563:
+            symbol :[]char "vterm_screen_convert_color_to_rgb"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 606
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_05c683806eaffc60:
+            symbol :[]char "vterm_screen_enable_altscreen"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 559
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_ed1341e7a5f773e4:
+            symbol :[]char "vterm_screen_enable_reflow"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 554
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_fd754292cb5c7dd3:
+            symbol :[]char "vterm_screen_flush_damage"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_flush_damage ( VTermScreen * screen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 570
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_683b0a4f8e541da8:
+            symbol :[]char "vterm_screen_get_attrs_extent"
+            header :[]char "vterm.h"
+            signature :[]char "int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * extent , VTermPos pos , VTermAttrMask attrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 596
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_c0e2b2ac90c6fc92:
+            symbol :[]char "vterm_screen_get_cbdata"
+            header :[]char "vterm.h"
+            signature :[]char "void * vterm_screen_get_cbdata ( VTermScreen * screen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 549
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_785d273718067876:
+            symbol :[]char "vterm_screen_get_cell"
+            header :[]char "vterm.h"
+            signature :[]char "int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 598
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_7fa46852b5b4ab83:
+            symbol :[]char "vterm_screen_get_chars"
+            header :[]char "vterm.h"
+            signature :[]char "size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 576
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6"
+                item1 :[]char "lmx_systems_libvterm_readonly_VTermRect_8b72588425"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_b3d6ef158424b050:
+            symbol :[]char "vterm_screen_get_text"
+            header :[]char "vterm.h"
+            signature :[]char "size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t len , const VTermRect rect )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 577
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6"
+                item1 :[]char "lmx_systems_libvterm_readonly_VTermRect_8b72588425"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_cd6e95f0fd7d1944:
+            symbol :[]char "vterm_screen_get_unrecognised_fbdata"
+            header :[]char "vterm.h"
+            signature :[]char "void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 552
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_1efba1fdf20de5cb:
+            symbol :[]char "vterm_screen_is_eol"
+            header :[]char "vterm.h"
+            signature :[]char "int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 600
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_5ce61d39f0b6a75b:
+            symbol :[]char "vterm_screen_reset"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_reset ( VTermScreen * screen , int hard )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 573
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_f0098d09cae5d12a:
+            symbol :[]char "vterm_screen_set_callbacks"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallbacks * callbacks , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 548
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermScreenCallbacks_3ac22c13c6"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_aee53d16e0045d42:
+            symbol :[]char "vterm_screen_set_damage_merge"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 571
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_2cffd7d8c381b9e0:
+            symbol :[]char "vterm_screen_set_default_colors"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 612
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermColor_ee44e2df15"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_886cfa9f8a24aec6:
+            symbol :[]char "vterm_screen_set_unrecognised_fallbacks"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTermStateFallbacks * fallbacks , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 551
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_fccd963344d5302c:
+            symbol :[]char "vterm_scroll_rect"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( * moverect ) ( VTermRect src , VTermRect dest , void * user ) , int ( * eraserect ) ( VTermRect rect , int selective , void * user ) , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 621
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_int_VTermRect_src_VTermRect_dest_void_user_c0d333cc58"
+                item1 :[]char "lmx_systems_libvterm_int_VTermRect_rect_int_selective_void_user_fa025860b8"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_b7a6ef968218c237:
+            symbol :[]char "vterm_set_size"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_set_size ( VTerm * vt , int rows , int cols )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 348
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_ca8bfde612dab884:
+            symbol :[]char "vterm_set_utf8"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_set_utf8 ( VTerm * vt , int is_utf8 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 351
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_8c9ee29f273bbf0e:
+            symbol :[]char "vterm_state_convert_color_to_rgb"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 488
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermState_a62c68f072"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_faf312a9966e23c4:
+            symbol :[]char "vterm_state_focus_in"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_focus_in ( VTermState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 474
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_a14240399b2d9956:
+            symbol :[]char "vterm_state_focus_out"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_focus_out ( VTermState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 475
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_c137b70e854df2ee:
+            symbol :[]char "vterm_state_get_cbdata"
+            header :[]char "vterm.h"
+            signature :[]char "void * vterm_state_get_cbdata ( VTermState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 460
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_34ca528ffcc31c4e:
+            symbol :[]char "vterm_state_get_cursorpos"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 466
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermState_a62c68f072"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_3e04f86b8912a23e:
+            symbol :[]char "vterm_state_get_default_colors"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_get_default_colors ( const VTermState * state , VTermColor * default_fg , VTermColor * default_bg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 467
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermState_a62c68f072"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_fb542d4f37658ab1:
+            symbol :[]char "vterm_state_get_lineinfo"
+            header :[]char "vterm.h"
+            signature :[]char "const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int row )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const VTermLineInfo *"
+            line :size_t 476
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermState_a62c68f072"
+                item1 :[]char "lmx_systems_libvterm_readonly_VTermLineInfo_5c4c109d6d"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_bf437423a05bbe50:
+            symbol :[]char "vterm_state_get_palette_color"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_get_palette_color ( const VTermState * state , int index , VTermColor * col )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 468
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermState_a62c68f072"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_fa8c8c1620e2089c:
+            symbol :[]char "vterm_state_get_penattr"
+            header :[]char "vterm.h"
+            signature :[]char "int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermValue * val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 472
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermState_a62c68f072"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_c4a6ca7ba3adeca6:
+            symbol :[]char "vterm_state_get_unrecognised_fbdata"
+            header :[]char "vterm.h"
+            signature :[]char "void * vterm_state_get_unrecognised_fbdata ( VTermState * state )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void *"
+            line :size_t 463
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_19941ef2b7805c22:
+            symbol :[]char "vterm_state_reset"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_reset ( VTermState * state , int hard )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 465
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_28bf56124e7472eb:
+            symbol :[]char "vterm_state_send_selection"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask , VTermStringFragment frag )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 493
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_11e3f68f71657fea:
+            symbol :[]char "vterm_state_set_bold_highbright"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbright )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 471
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_63fc385ca2cbf368:
+            symbol :[]char "vterm_state_set_callbacks"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks * callbacks , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 459
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermStateCallbacks_e8732e562f"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_6d26dc0bcdfb03b0:
+            symbol :[]char "vterm_state_set_default_colors"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 469
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermColor_ee44e2df15"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_487c619a32b5f535:
+            symbol :[]char "vterm_state_set_palette_color"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 470
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermColor_ee44e2df15"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_da1727c93f89e1a5:
+            symbol :[]char "vterm_state_set_selection_callbacks"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelectionCallbacks * callbacks , void * user , char * buffer , size_t buflen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 490
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermSelectionCallbacks_210dcf155b"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_8c3ccc8ff2f4f1e0:
+            symbol :[]char "vterm_state_set_termprop"
+            header :[]char "vterm.h"
+            signature :[]char "int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue * val )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 473
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"
+        capi_ea995af0b7f35903:
+            symbol :[]char "vterm_state_set_unrecognised_fallbacks"
+            header :[]char "vterm.h"
+            signature :[]char "void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermStateFallbacks * fallbacks , void * user )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 462
+            Aliases:
+                item0 :[]char "lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa"
+            Conditions:
+                item0 :[]char "ifndef __VTERM_H__"
+            Targets:
+                item0 :[]char "LMX::vterm"

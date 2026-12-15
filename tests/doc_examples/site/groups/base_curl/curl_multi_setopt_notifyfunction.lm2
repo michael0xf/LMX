@@ -1,0 +1,2 @@
+status :net\curl\CURLMcode net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
+notifierReady :int (status = 0)

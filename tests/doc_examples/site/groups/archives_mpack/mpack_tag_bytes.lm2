@@ -1,0 +1,2 @@
+measured :uint32_t document\binary\mpack\mpack_tag_bytes(tag)
+atLeast16 :int (measured >= 16)

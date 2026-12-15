@@ -1,0 +1,16 @@
+# expect: refusal
+# The spelling `int: sum a` of an unmigrated source.  It used to declare sum
+# with the initial value a, so twice(21) gave 42.  Under the rules of
+# 14 December it is a group of two new locals: the local a hides the formal a.
+# An unmigrated source must be refused, not translated into another number.
+Demo:
+    return: int
+    area:
+        a :int
+        return: int
+        twice:
+            int: sum a
+            sum := a + a
+            return: sum
+    run:
+        return: area\twice(21)

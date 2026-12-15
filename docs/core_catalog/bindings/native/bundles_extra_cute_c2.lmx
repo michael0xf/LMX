@@ -1,0 +1,1189 @@
+C99Native_bundles_extra_cute_c2:
+    component :[]char "bundles_extra:cute_c2"
+    Types:
+        lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3:
+            source :[]char "const c2Poly *"
+            role :[]char "parameter"
+        lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72:
+            source :[]char "const c2x *"
+            role :[]char "parameter"
+        lmx_bundles_extra_cute_c2_readonly_void_cd3214058c:
+            source :[]char "const void *"
+            role :[]char "parameter"
+    Entries:
+        capi_1f7619bffab42ace:
+            symbol :[]char "c2AABBtoAABB"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 289
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_f7c8f917aa244f58:
+            symbol :[]char "c2AABBtoAABBManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 314
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_caac0f126563c0df:
+            symbol :[]char "c2AABBtoCapsule"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 290
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_2164ef3867deaa90:
+            symbol :[]char "c2AABBtoCapsuleManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 315
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_e19f2804269d45a0:
+            symbol :[]char "c2AABBtoPoly"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 293
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_05fcbf54452de098:
+            symbol :[]char "c2AABBtoPolyManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x * bx , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 318
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_b9a7de0b6dac141a:
+            symbol :[]char "c2Absv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Absv ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 474
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_ca799efe0a30c69f:
+            symbol :[]char "c2Add"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Add ( c2v a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 462
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_1b7869f7eba89ded:
+            symbol :[]char "c2BBVerts"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE void"
+            line :size_t 521
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_be2125befcecddff:
+            symbol :[]char "c2CCW90"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2CCW90 ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 469
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_52b77997513b0e97:
+            symbol :[]char "c2CapsuletoCapsule"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 291
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_576e713c2fcbef54:
+            symbol :[]char "c2CapsuletoCapsuleManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 316
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_1b96a912e50f5a2c:
+            symbol :[]char "c2CapsuletoPoly"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * bx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 294
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_e243a2dbb850e17d:
+            symbol :[]char "c2CapsuletoPolyManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , const c2x * bx , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 319
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_055bc5d59d206cf4:
+            symbol :[]char "c2CastRay"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE typeB , c2Raycast * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 429
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_void_cd3214058c"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_1894ad112fcaaf21:
+            symbol :[]char "c2CircletoAABB"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 287
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_be428887cfa981cd:
+            symbol :[]char "c2CircletoAABBManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 312
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_c819d89ca70b8a41:
+            symbol :[]char "c2CircletoCapsule"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 288
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_9906dc148100cb9c:
+            symbol :[]char "c2CircletoCapsuleManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 313
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_c7c06695b6a0cf60:
+            symbol :[]char "c2CircletoCircle"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 286
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_61ba49f01970b4b9:
+            symbol :[]char "c2CircletoCircleManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 311
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_7919335e68a0564b:
+            symbol :[]char "c2CircletoPoly"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 292
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_4448a7849196aca6:
+            symbol :[]char "c2CircletoPolyManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const c2x * bx , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 317
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_bbeb0aef16e7b22b:
+            symbol :[]char "c2Clampv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 473
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_4d9fc477aaf8834d:
+            symbol :[]char "c2Collide"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 428
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_void_cd3214058c"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_2a2e753ef9aa55f9:
+            symbol :[]char "c2Collided"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 427
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_void_cd3214058c"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_7ac7997858a16472:
+            symbol :[]char "c2Det2"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE float c2Det2 ( c2v a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE float"
+            line :size_t 470
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_12ddcb4e56d43fc9:
+            symbol :[]char "c2Dist"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE float c2Dist ( c2h h , c2v p )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE float"
+            line :size_t 515
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_c81faf46273d02a5:
+            symbol :[]char "c2Div"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Div ( c2v a , float b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 467
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_88ea02d6ebf2df28:
+            symbol :[]char "c2Dot"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE float c2Dot ( c2v a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE float"
+            line :size_t 464
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_7ceb1872dc84d7b0:
+            symbol :[]char "c2GJK"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v * outA , c2v * outB , int use_radius , int * iterations , c2GJKCache * cache )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float"
+            line :size_t 358
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_void_cd3214058c"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_b2f7e81014b74b83:
+            symbol :[]char "c2Hmax"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE float c2Hmax ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE float"
+            line :size_t 476
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_c6cde31c783ab631:
+            symbol :[]char "c2Hmin"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE float c2Hmin ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE float"
+            line :size_t 475
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_3e522ed6e3d77237:
+            symbol :[]char "c2Hull"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2Hull ( c2v * verts , int count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 417
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_eadfeede3e68a243:
+            symbol :[]char "c2Inflate"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 413
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_b021649bf645ab0c:
+            symbol :[]char "c2Intersect"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 519
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_5ba1c9535dcd7c18:
+            symbol :[]char "c2Len"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE float c2Len ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE float"
+            line :size_t 477
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_49359d19b3e9c8d1:
+            symbol :[]char "c2Lerp"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 481
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_0905d734027bce8c:
+            symbol :[]char "c2MakePoly"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2MakePoly ( c2Poly * p )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 421
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_870fb96f32e3cd08:
+            symbol :[]char "c2Maxv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Maxv ( c2v a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 472
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_cdc81af6b117d57a:
+            symbol :[]char "c2Minv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Minv ( c2v a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 471
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_b0e6e39224bd9ad0:
+            symbol :[]char "c2Mulmm"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2m c2Mulmm ( c2m a , c2m b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2m"
+            line :size_t 502
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_17a42b77ed2e75aa:
+            symbol :[]char "c2MulmmT"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2m c2MulmmT ( c2m a , c2m b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2m"
+            line :size_t 503
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_306c0ae98c8c896a:
+            symbol :[]char "c2Mulmv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Mulmv ( c2m a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 500
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_cc3917f65799ab84:
+            symbol :[]char "c2MulmvT"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2MulmvT ( c2m a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 501
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_3bea752901c588eb:
+            symbol :[]char "c2Mulrr"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2r c2Mulrr ( c2r a , c2r b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2r"
+            line :size_t 497
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_641d7d6099c28a85:
+            symbol :[]char "c2MulrrT"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2r c2MulrrT ( c2r a , c2r b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2r"
+            line :size_t 498
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_316a29dcf84e3ee7:
+            symbol :[]char "c2Mulrv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Mulrv ( c2r a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 495
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_3eaeb4232e4f10c3:
+            symbol :[]char "c2MulrvT"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2MulrvT ( c2r a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 496
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_131a5aea0bf81ac8:
+            symbol :[]char "c2Mulvs"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Mulvs ( c2v a , float b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 465
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_0ea98f9859ae4f14:
+            symbol :[]char "c2Mulvv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Mulvv ( c2v a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 466
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_f865084132de49d5:
+            symbol :[]char "c2Mulxh"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2h c2Mulxh ( c2x a , c2h b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2h"
+            line :size_t 517
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_26270bc9116224df:
+            symbol :[]char "c2MulxhT"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2h c2MulxhT ( c2x a , c2h b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2h"
+            line :size_t 518
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_be6ea5534d175035:
+            symbol :[]char "c2Mulxv"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Mulxv ( c2x a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 507
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_cd7217af35070468:
+            symbol :[]char "c2MulxvT"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2MulxvT ( c2x a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 508
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_f3fdfcd919f841f5:
+            symbol :[]char "c2Mulxx"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2x c2Mulxx ( c2x a , c2x b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2x"
+            line :size_t 509
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_5b04858576c94dd6:
+            symbol :[]char "c2MulxxT"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2x c2MulxxT ( c2x a , c2x b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2x"
+            line :size_t 510
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_d3e4b43f5bf1ba24:
+            symbol :[]char "c2Neg"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Neg ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 480
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_1179e64d6de84967:
+            symbol :[]char "c2Norm"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Norm ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 478
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_3cca7066ae2f56b0:
+            symbol :[]char "c2Norms"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 418
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_1d00b18f9f17d0a9:
+            symbol :[]char "c2Origin"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Origin ( c2h h )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 514
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_a050842712e1f701:
+            symbol :[]char "c2Parallel"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE int"
+            line :size_t 482
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_a3a0c33938ca43e7:
+            symbol :[]char "c2PolytoPoly"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 295
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_a31968e15b3df06d:
+            symbol :[]char "c2PolytoPolyManifold"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx , c2Manifold * m )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 320
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_6ae29fa33ad71b6d:
+            symbol :[]char "c2Project"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Project ( c2h h , c2v p )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 516
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_47d8caef8e09a0e3:
+            symbol :[]char "c2RaytoAABB"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 302
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_22e87aaee1258a76:
+            symbol :[]char "c2RaytoCapsule"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 303
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_6e06e5206151a291:
+            symbol :[]char "c2RaytoCircle"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 301
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_734348796b887bfd:
+            symbol :[]char "c2RaytoPoly"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , c2Raycast * out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 304
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_c8d948d0d4b2b826:
+            symbol :[]char "c2Rot"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2r c2Rot ( float radians )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2r"
+            line :size_t 491
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_63e02f002374c80d:
+            symbol :[]char "c2RotIdentity"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2r c2RotIdentity ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2r"
+            line :size_t 492
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_d7e47d1318d6199b:
+            symbol :[]char "c2RotX"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2RotX ( c2r r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 493
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_ffd0c710f631085c:
+            symbol :[]char "c2RotY"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2RotY ( c2r r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 494
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_521b2a5c55901219:
+            symbol :[]char "c2SafeNorm"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2SafeNorm ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 479
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_208a01a5937e2dae:
+            symbol :[]char "c2SinCos"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE void c2SinCos ( float radians , float * s , float * c )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE void"
+            line :size_t 447
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_ca6aa26a754ed7ef:
+            symbol :[]char "c2Skew"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Skew ( c2v a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 468
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_2b4562bc06015fea:
+            symbol :[]char "c2Sub"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2Sub ( c2v a , c2v b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 463
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_4702357cd5335eb2:
+            symbol :[]char "c2TOI"
+            header :[]char "cute_c2.h"
+            signature :[]char "CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , c2v vA , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v vB , int use_radius )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "c2TOIResult"
+            line :size_t 399
+            Aliases:
+                item0 :[]char "lmx_bundles_extra_cute_c2_readonly_void_cd3214058c"
+                item1 :[]char "lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72"
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_a57e3a1f847aca53:
+            symbol :[]char "c2Transform"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2x c2Transform ( c2v p , float radians )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2x"
+            line :size_t 511
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_c53f564f8928f7a7:
+            symbol :[]char "c2V"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2v c2V ( float x , float y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2v"
+            line :size_t 461
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"
+        capi_114e3c20083ecd0c:
+            symbol :[]char "c2xIdentity"
+            header :[]char "cute_c2.h"
+            signature :[]char "C2_INLINE c2x c2xIdentity ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "C2_INLINE c2x"
+            line :size_t 506
+            Conditions:
+                item0 :[]char "if !defined(CUTE_C2_H)"
+            Targets:
+                item0 :[]char "LMX::cute_c2"

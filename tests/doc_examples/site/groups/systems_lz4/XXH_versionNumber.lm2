@@ -1,0 +1,2 @@
+versionCode :uint archive\lz4\XXH_versionNumber()
+sameVersion :int (versionCode = expectedVersion)

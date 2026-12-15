@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-02T03:17:44.318991+00:00",
+  "historical_files_checked": 12,
+  "unchanged_history_files": [
+    "tests/doc_examples/history/merge_receipt_138b1690cf908753.json",
+    "tests/doc_examples/history/merge_receipt_708abfcdac55cc9c.json",
+    "tests/doc_examples/history/merge_receipt_10e1379c67b70f02.json",
+    "tests/doc_examples/history/merge_receipt_98aeb413406e9284.json",
+    "tests/doc_examples/history/merge_receipt_465b75c75ee88f3a.json",
+    "tests/doc_examples/history/merge_receipt_131c97c25bee4cc7.json",
+    "tests/doc_examples/history/merge_receipt_7dc9fe5ebe0f31d9.json",
+    "tests/spec_revision_examples/history/README_2026-11-29.md.txt",
+    "tests/spec_revision_examples/history/README.md",
+    "tests/spec_revision_examples/history/manifest_2026-11-29.json",
+    "docs/spec/validation/operator_depth_examples_20261126.json",
+    "docs/spec/validation/operator_depth_examples_20261127.json"
+  ],
+  "new_main_texts_with_NOT_RUN": 224,
+  "original_main_merge_receipt_preserved": true,
+  "original_spec_manifest_preserved": true,
+  "problems": [],
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN"
+}

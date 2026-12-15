@@ -1,0 +1,12 @@
+# A nested ordinary method reads its active lexical owner's local variable.
+# The historical filename is retained; production admission/runtime are NOT_RUN.
+NoCapture:
+    return: int
+    run:
+        secret :int 7
+        catch:
+            return: int
+            Probe:
+                return: secret
+        ---
+        return: NoCapture\run\catch\Probe()

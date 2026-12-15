@@ -1,0 +1,16 @@
+Target:
+    int: x
+    int: y
+    return: int
+    run:
+        return: x * 10 + y
+CallGroups:
+    return: int
+    two:
+        return: Target\run(1 2)
+    one:
+        return: Target\run((1 2))
+    none:
+        return: Target\run()
+    empty:
+        return: Target\run(())

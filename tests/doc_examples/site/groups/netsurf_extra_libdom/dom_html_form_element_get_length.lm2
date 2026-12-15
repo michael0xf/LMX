@@ -1,0 +1,2 @@
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_form_element_get_length(ele len)
+matched :int (observed = expectedStatus)

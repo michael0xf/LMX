@@ -1,0 +1,8 @@
+ValueMessage:
+    newValue :int, value :int 10
+    return: int
+    read:
+        return: \value
+    write:
+        \value := newValue
+        return: read()

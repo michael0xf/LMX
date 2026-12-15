@@ -1,0 +1,1 @@
+double: observed := seq\klib\kf_lgamma(z), difference := observed - reference

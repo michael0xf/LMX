@@ -1,0 +1,2 @@
+observed :hash\apr_util\apr_status_t hash\apr_util\md4_init(context)
+matched :int (observed = expectedStatus)

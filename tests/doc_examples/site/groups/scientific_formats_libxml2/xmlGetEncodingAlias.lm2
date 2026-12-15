@@ -1,0 +1,2 @@
+address :@document\xml\libxml2\XML_DEPRECATED_const_char document\xml\libxml2\xmlGetEncodingAlias(alias)
+hasAddress :int (address != 0)

@@ -1,0 +1,93 @@
+include: "<stdio.h>"
+
+PlacesCheck:
+    a:
+        int: a
+        return: int
+        read:
+            return: a
+        fill:
+            a := 1
+            int: first read()
+            read(7)
+            return: first * 10 + read()
+    ---
+    x:
+        int: x 3
+        return: int
+        read:
+            return: x
+        write:
+            return: x
+        check:
+            int: before read()
+            @int: original @x
+            @int: nested ref_int\get()
+            if: original != nested || original = @PlacesCheck\x\x
+                return: -1
+            write(9)
+            if: \original != 9 || PlacesCheck\x\x != 3
+                return: -2
+            return: before * 100 + read() * 10 + x
+        ---
+        ref_int:
+            return: @int
+            get:
+                return: @x
+    ---
+    n:
+        int: n
+        return: int
+        kept:
+            int: mine n
+            if: mine <= 1
+                return: 1
+            int: product kept(mine - 1)
+            return: mine * product
+        shared:
+            if: n <= 1
+                return: 1
+            int: product shared(n - 1)
+            return: product * n
+        check:
+            int: product kept(5)
+            return: product * 10 + n
+    ---
+    pair:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: a + b
+    ---
+    doubled:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: PlacesCheck\pair\sum(a, b) * 2
+    ---
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    return: int
+    run:
+        if: a\fill() != 17
+            return: 10
+        if: x\check() != 399
+            return: 11
+        if: PlacesCheck\x\x != 3 || x\read() != 3
+            return: 12
+        if: n\check() != 1201
+            return: 13
+        if: n\shared(5) != 1
+            return: 14
+        # every actual is evaluated before any place takes it, though a later one reaches the same places: the same method
+        # again, one that calls it, and a typed reference
+        @S: chosen @PlacesCheck\pair\sum
+        if: pair\sum(1, pair\sum(10, 20)) != 31 || pair\sum(5, doubled\sum(1, 2)) != 11 || chosen(1, chosen(10, 20)) != 31
+            return: 15
+        Platform\text\line("DATA places: PASS")
+        return: 0

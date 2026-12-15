@@ -1,0 +1,3 @@
+int:
+    observed := net\dns\cares\ares_set_servers_csv(channel servers)
+    matches := observed = expected

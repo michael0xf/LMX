@@ -1,0 +1,16 @@
+# expect: 106
+# bump(5) writes its own x.  The caller's x stays 1, so outer returns 105 + 1.
+# One shared place for x would give 105 + 105.
+Demo:
+    return: int
+    area:
+        x :int 1
+        return: int
+        bump:
+            x += 100
+            return: x
+        outer:
+            b :int bump(5)
+            return: b + x
+    run:
+        return: area\outer()

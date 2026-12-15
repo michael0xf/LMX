@@ -1,0 +1,137 @@
+C99Help_bundles_extra_cute_png:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "bundles_extra:cute_png"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/bundles_extra_cute_png.lmx"
+    methodGuide :[]char "help/bundles_extra_cute_png.md#method-capi_aaeba1d4aaa853bc"
+    Brief:
+        title :[]char "cute_png PNG images"
+        summary :[]char "PNG image helpers and a raw DEFLATE decoder. The decoder borrows input/output buffers and reports success separately from the output contents."
+        operation :[]char "Inflate a single stored DEFLATE block containing the bytes abc."
+        nativeSymbol :[]char "cp_inflate"
+        cDeclaration :[]char "int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.06"
+        license :[]char "zlib (selected alternative; public-domain alternative also retained)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "cute_png — PNG"
+            summary :[]char "Операции с PNG и декодер DEFLATE без обёртки. Декодер заимствует входной и выходной буферы и отдельно сообщает об успешном завершении."
+            operation :[]char "Распаковка одного несжатого блока DEFLATE с байтами abc."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Keep both bounded buffers alive through the call; the fixture harness should also compare the decoded output with [97, 98, 99]."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_aaeba1d4aaa853bc"
+        adapter :[]char "image\\cp_inflate"
+        call :[]char "image\\cp_inflate"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "in"
+            meaning :[]char "Readable bytes [1, 3, 0, 252, 255, 97, 98, 99]: final stored block, LEN = 3, complement 0xFFFC, payload abc."
+        argument01:
+            name :[]char "in_bytes"
+            meaning :[]char "Exact compressed byte count."
+            valueNotation :[]char "8"
+        argument02:
+            name :[]char "out"
+            meaning :[]char "A writable native output buffer of exactly three bytes, initially all zero."
+        argument03:
+            name :[]char "out_bytes"
+            meaning :[]char "Output capacity in bytes."
+            valueNotation :[]char "3"
+    ---
+    Contracts:
+        ObserveOutputBytes :: (input0 :@; input1 :int; input2 :@; int: input3 nativeResult; return: []uint8_t)
+    ---
+    Examples:
+        usage:
+            in :@
+            in_bytes :int
+            out :@
+            out_bytes :int
+            return: int
+            run:
+                return: image\cp_inflate(in in_bytes out out_bytes)
+    ---
+    Tests:
+        file :[]char "bundles_extra_cute_png.help.lm2"
+        entry :[]char "C99Help_bundles_extra_cute_png\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_bundles_extra_cute_png\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Inflate a single stored DEFLATE block containing the bytes abc."
+        observationOutputBytes:
+            argument :[]char "observeOutputBytes"
+            meaning :[]char "Read the bytes produced in out. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            resultType :[]char "[]uint8_t"
+            expected :[]char "[97, 98, 99]"
+        behavior:
+            in :@
+            in_bytes :int
+            out :@
+            out_bytes :int
+            observeOutputBytes :@C99Help_bundles_extra_cute_png\Contracts\ObserveOutputBytes
+            return: int
+            check:
+                throws: copy(@(observeOutputBytes\throws))
+                savedOutputBytes :@C99Help_bundles_extra_cute_png\Contracts\ObserveOutputBytes observeOutputBytes
+                input00_00 :@ in
+                input00_01 :int in_bytes
+                input00_02 :@ out
+                int:
+                    input00_03 := out_bytes
+                    actual00 := C99Help_bundles_extra_cute_png\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                if: actual00 != (1)
+                    return: 0
+                observed0OutputBytes :[]uint8_t savedOutputBytes(input00_00 input00_01 input00_02 input00_03 actual00)
+                if: length(observed0OutputBytes) != 3
+                    return: 0
+                if: observed0OutputBytes[0] != 97
+                    return: 0
+                if: observed0OutputBytes[1] != 98
+                    return: 0
+                if: observed0OutputBytes[2] != 99
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h"
+            line :int 661
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Decoder reads raw DEFLATE blocks into the bounded output buffer."
+            sha256 :[]char "f5b224bfc6fbbca43243c5121cb94365c6d1c5c6087c26396983f9dc8e905443"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h"
+            line :int 708
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns 1 for a successfully decoded final block, 0 on error."
+            sha256 :[]char "f5b224bfc6fbbca43243c5121cb94365c6d1c5c6087c26396983f9dc8e905443"
+        upstream000:
+            url :[]char "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h"
+            line :int 661
+            kind :[]char "header_implementation"
+            symbol :[]char "cp_inflate"
+            sha256 :[]char "f5b224bfc6fbbca43243c5121cb94365c6d1c5c6087c26396983f9dc8e905443"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-661"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-661"

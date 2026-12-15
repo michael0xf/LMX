@@ -1,0 +1,16 @@
+# Native materialisation, pinning and release stay in BridgeLower; no raw pointer
+# is accepted here and no live Resource/Callback graph is deep-copied.
+BridgeDraftRequest:
+    context :@
+    arguments :[]@
+    expectedArity :size_t
+    return: @BridgeData\CallRequest
+    make:
+        throws: BridgeLowerError
+        if: length(arguments) != expectedArity
+            throw: BridgeLowerError(3 "Adapter argument count differs from its exact declaration")
+        result :@ (merge(@(BridgeData\CallRequest), ()))
+        result\context := context
+        sys.resize(result\arguments, length(arguments))
+        result\arguments := arguments
+        return: result

@@ -1,0 +1,5 @@
+ReadCcdQuatLen2:
+    const: q :@geo\collision\libccd\ccd_quat_t
+    return: geo\collision\libccd\ccd_inline_ccd_real_t
+    run:
+        return: geo\collision\libccd\ccdQuatLen2(q)

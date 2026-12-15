@@ -1,0 +1,2 @@
+const: address :@char net\modbus\nanomodbus\nmbs_strerror(givenError)
+hasAddress :int (address != 0)

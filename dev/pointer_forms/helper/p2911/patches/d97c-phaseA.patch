@@ -1,0 +1,54 @@
+diff --git a/a/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2 b/b/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2
+index b93360c0c..8e25444d2 100644
+--- a/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2
++++ b/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2
+@@ -496,6 +496,8 @@ end: l1_emit_expr_range
+ fn: l1_emit_cast (c.FILE@: out; const: (c.LmP0Structure@: body); const: (char@: path)) int
+     c.LmP0Field@: field
+     c.LmP0Field@: inner
++    c.LmP0Field@: type_field 0
++    int: depth 0
+     if: body = 0
+         return: (cast: (int) (c.l1_error(path, 0, "cast missing type")))
+     field := body\first_field
+@@ -505,6 +507,40 @@ fn: l1_emit_cast (c.FILE@: out; const: (c.LmP0Structure@: body); const: (char@:
+         return: (cast: (int) (c.l1_error(path, 0, "cast missing type")))
+     if: c.l1_write_cstr(out, "((") != 0
+         return: (cast: (int) (1))
++    # D-97 phase A: the prefix spelling written as separate atoms (`@`, `int`) is the
++    # pointer depth over the base word -- the same C the `(@: int)` group spelling gives.
++    if: field\value\kind = c.LM_P0_NODE_ATOM && field\value\as\atom != 0 && field\value\as\atom\length = 1U && field\value\as\atom\data[0] = 64
++        type_field := field
++        while: type_field != 0 && type_field\value != 0 && type_field\value\kind = c.LM_P0_NODE_ATOM && type_field\value\as\atom != 0 && type_field\value\as\atom\length = 1U && type_field\value\as\atom\data[0] = 64
++            depth := depth + 1
++            type_field := type_field\next
++            while: type_field != 0 && c.l1_node_ignored((cast: (const: c.LmP0Node@) (type_field\value)))
++                type_field := type_field\next
++            ---
++        ---
++        if: type_field = 0 || type_field\value = 0 || type_field\value\kind != c.LM_P0_NODE_ATOM
++            return: (cast: (int) (c.l1_error(path, (cast: (const: c.LmP0Node@) (field\value)), "cast missing type")))
++        ---
++        if: c.l1_write_type_spelling(out, (cast: (const: c.LmP0Text@) (type_field\value\as\atom)), path, (cast: (const: c.LmP0Node@) (type_field\value))) != 0
++            return: (cast: (int) (1))
++        while: depth > 0
++            if: c.l1_write_cstr(out, " *") != 0
++                return: (cast: (int) (1))
++            depth := depth - 1
++        ---
++        if: c.l1_write_cstr(out, ")") != 0
++            return: (cast: (int) (1))
++        field := type_field\next
++        while: field != 0 && c.l1_node_ignored((cast: (const: c.LmP0Node@) (field\value)))
++            field := field\next
++        ---
++        if: field != 0
++            if: l1_emit_expr_range(out, field, 0, path, 0) != 0
++                return: (cast: (int) (1))
++            ---
++        ---
++        return: (cast: (int) (c.l1_write_cstr(out, ")")))
++    ---
+     if: field\value\kind = c.LM_P0_NODE_STRUCTURE
+         inner := field\value\as\structure\first_field
+         while: inner != 0 && c.l1_node_ignored((cast: (const: c.LmP0Node@) (inner\value)))

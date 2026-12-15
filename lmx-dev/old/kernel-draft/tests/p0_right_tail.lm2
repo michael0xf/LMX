@@ -1,0 +1,251 @@
+include: "<stddef.h>"
+
+# Source fixture for the editable right-tail P0 graph. This tests parsing and
+# printing, not whether any expression or TYPE is semantically admissible.
+P0RightTailCheck:
+    return: int
+    run:
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            result := P0RightTailCheck\arena_source_mode\trip(arena "[k]field\n" 0)
+            if: result = 0
+                result := P0RightTailCheck\arena_source_mode\trip(arena "[k] field\n" 1)
+            if: result = 0
+                result := P0RightTailCheck\arena_source_mode\trip(arena "field[k]\n" 2)
+            if: result = 0
+                result := P0RightTailCheck\arena_source_mode\trip(arena "[myIndex([j])]field\n" 3)
+            if: result = 0
+                result := P0RightTailCheck\arena_source_mode\trip(arena "[a;b]field\n" 4)
+            if: result = 0
+                result := P0RightTailCheck\arena_source_mode\trip(arena "[myIndex() + (j[k])]field\n" 7)
+            if: result = 0
+                result := P0RightTailCheck\arena_source_mode\trip(arena "struct\\ [i]field\n" 5)
+            if: result = 0
+                result := P0RightTailCheck\arena_source_mode\trip(arena "struct[ii] \\ [i] \\ [j] \\ [k]field\n" 6)
+            if: result = 0
+                result := P0RightTailCheck\arena_to_int\edited(arena)
+        Arena\arena\release(arena)
+        if: result = 0
+            Platform\text\line("p0 right tail: PASS")
+        return: result
+    ---
+    arena_source_mode:
+        @KernelArena: arena
+        @char: source
+        int: mode
+        return: int
+        trip:
+            @P0Document: first Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: first = 0
+                return: 3
+            int: result 4
+            if: first\code = 0 && first\root != 0
+                result := P0RightTailCheck\arena_graph_mode\shape(arena first\root mode)
+                if: result = 0
+                    result := P0RightTailCheck\arena_graph\roundtrip(arena first\root)
+            if: result != 0
+                Platform\text\line(source)
+                Platform\text_code\line("right-tail graph failure" result)
+            Parser\document\close(first)
+            return: result
+    ---
+    arena_graph_mode:
+        @KernelArena: arena
+        @lmx: graph
+        int: mode
+        return: int
+        shape:
+            if: graph = 0 || graph\storage = 0
+                return: 10
+            if: mode = 5 || mode = 6
+                return: P0RightTailCheck\arena_graph_mode_path\check(arena graph mode)
+            size_t: wanted 1U
+            if: mode = 1
+                wanted := 2U
+            if: length(graph) != wanted
+                return: 12
+            @@: fields (cast: (@@) graph\storage)
+            if: fields[0] = 0 || Records\value\type_of((cast: (@byte) fields[0])) != Types\arena_to_ref_lmx\structure(arena)
+                return: 13
+            @lmx: square (cast: (@lmx) fields[0])
+            if: parent(square) != graph || Printer\arena_place\field(arena @fields[0]) != Printer\field\square
+                return: 14
+            @char: head "["
+            if: mode = 2
+                head := "field["
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[0]) head) = 0
+                return: 15
+            if: square\storage = 0 || length(square) = 0U
+                return: 16
+            @@: parts (cast: (@@) square\storage)
+            size_t: last length(square) - 1U
+            if: mode = 1 || mode = 2
+                if: length(square) != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") = 0
+                    return: 17
+                if: mode = 1 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[1]) "field") = 0
+                    return: 18
+                return: 0
+            if: parts[last] = 0 || Records\value\type_of((cast: (@byte) parts[last])) != Types\arena_to_ref_lmx\name(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[last]) "]field") = 0
+                return: 19
+            if: last = 0U
+                return: 20
+            if: mode = 0 && (last != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") = 0)
+                return: 21
+            if: mode = 3
+                if: last != 1U || parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 22
+                @lmx: call (cast: (@lmx) parts[0])
+                if: parent(call) != square || Printer\arena_place\field(arena @parts[0]) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "myIndex") = 0
+                    return: 23
+                if: length(call) != 1U || call\storage = 0
+                    return: 24
+                @@: args (cast: (@@) call\storage)
+                if: args[0] = 0 || Records\value\type_of((cast: (@byte) args[0])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_place\field(arena @args[0]) != Printer\field\square
+                    return: 25
+                @lmx: nested (cast: (@lmx) args[0])
+                if: parent(nested) != call || length(nested) != 1U || nested\storage = 0
+                    return: 26
+                @@: inner (cast: (@@) nested\storage)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @inner[0]) "j") = 0
+                    return: 27
+            if: mode = 4 && (P0RightTailCheck\arena_graph_name\contains(arena square "a") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "b") = 0)
+                return: 37
+            if: mode = 7 && (P0RightTailCheck\arena_graph_name\contains(arena square "myIndex") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "+") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "j[") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "k") = 0)
+                return: 38
+            return: 0
+    ---
+    arena_graph_name:
+        @KernelArena: arena
+        @lmx: graph
+        @char: name
+        return: int
+        contains:
+            @@lmx: pending (cast: (@@lmx) Memory\count_size\allocate(64U sizeof(@)))
+            if: pending = 0
+                return: 0
+            pending[0] := graph
+            size_t: open 1U
+            int: found 0
+            while: open != 0U && found = 0
+                open := open - 1U
+                @lmx: current pending[open]
+                @@: slots (cast: (@@) current\storage)
+                size_t: i 0U
+                while: i < length(current)
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i]) name) != 0
+                        found := 1
+                        break
+                    if: slots[i] != 0 && Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena)
+                        if: open >= 64U
+                            found := 0
+                            open := 0U
+                            break
+                        pending[open] := (cast: (@lmx) slots[i])
+                        open := open + 1U
+                    i := i + 1U
+            Memory\address\free(pending)
+            return: found
+    ---
+    arena_graph_mode_path:
+        @KernelArena: arena
+        @lmx: graph
+        int: mode
+        return: int
+        # Walk actual Structures; do not infer path or actual argument boundaries.
+        check:
+            if: graph = 0 || parent(graph) != 0
+                return: 28
+            @@lmx: pending (cast: (@@lmx) Memory\count_size\allocate(64U sizeof(@)))
+            if: pending = 0
+                return: 29
+            pending[0] := graph
+            size_t: open 1U
+            size_t: found 0U
+            int: seen 0
+            int: result 0
+            while: open != 0U && result = 0
+                open := open - 1U
+                @lmx: current pending[open]
+                @@: slots (cast: (@@) current\storage)
+                size_t: i 0U
+                while: i < length(current)
+                    if: slots[i] != 0 && Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena)
+                        @lmx: child (cast: (@lmx) slots[i])
+                        if: parent(child) != current || open >= 64U
+                            result := 35
+                            break
+                        if: Printer\arena_place\field(arena @slots[i]) = Printer\field\square && length(child) != 0U && child\storage != 0
+                            @@: parts (cast: (@@) child\storage)
+                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i]) "struct[") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "ii") != 0
+                                seen := seen | 1
+                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i]) "[") != 0
+                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "i") != 0
+                                    seen := seen | 2
+                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "j") != 0
+                                    seen := seen | 4
+                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") != 0
+                                    seen := seen | 8
+                                size_t: last length(child) - 1U
+                                if: parts[last] != 0 && Records\value\type_of((cast: (@byte) parts[last])) = Types\arena_to_ref_lmx\name(arena) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[last]) "]field") != 0
+                                    if: last = 0U
+                                        result := 36
+                                        break
+                                    found := found + 1U
+                                ---
+                            ---
+                        pending[open] := child
+                        open := open + 1U
+                        ---
+                    i := i + 1U
+            Memory\address\free(pending)
+            if: result != 0
+                return: result
+            if: found != 1U || (mode = 5 && (seen & 2) = 0) || (mode = 6 && seen != 15)
+                return: 11
+            return: 0
+    ---
+    arena_graph:
+        @KernelArena: arena
+        @lmx: graph
+        return: int
+        roundtrip:
+            @lmx: text Printer\arena_structure\text(arena graph)
+            if: text = 0
+                return: 30
+            @P0Document: second Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+            if: second = 0
+                return: 31
+            int: equal 0
+            if: second\code = 0 && second\root != 0
+                equal := PrinterCheck\arena_left_right\equal(arena graph second\root)
+            Parser\document\close(second)
+            if: equal = 0
+                return: 32
+            return: 0
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        edited:
+            @char: source "[k]field\n"
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document = 0
+                return: 33
+            int: result 34
+            if: document\code = 0 && document\root != 0 && P0RightTailCheck\arena_graph_mode\shape(arena document\root 0) = 0
+                @lmx: root document\root
+                @@: fields (cast: (@@) root\storage)
+                @lmx: square (cast: (@lmx) fields[0])
+                @@: parts (cast: (@@) square\storage)
+                @byte: old_index (cast: (@byte) parts[0])
+                @byte: old_tail (cast: (@byte) parts[1])
+                @lmx: replacement Names\arena_bytes_count\intern(arena "q" 1U)
+                @lmx: tail Names\arena_bytes_count\intern(arena "]other" 6U)
+                if: replacement != 0 && tail != 0 && Names\arena_slot_record\rename(arena @parts[0] replacement) = 0 && Names\arena_slot_record\rename(arena @parts[1] tail) = 0
+                    if: fields[0] = (cast: (@) square) && parts[0] = (cast: (@) old_index) && parts[1] = (cast: (@) old_tail) && parent(square) = root
+                        result := P0RightTailCheck\arena_graph\roundtrip(arena root)
+            Parser\document\close(document)
+            return: result

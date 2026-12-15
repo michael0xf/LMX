@@ -1,0 +1,130 @@
+C99Native_graphics_nanojpeg:
+    component :[]char "graphics:nanojpeg"
+    Types:
+        lmx_graphics_nanojpeg_readonly_int_6d25af5a9d:
+            source :[]char "const int"
+            role :[]char "parameter"
+        lmx_graphics_nanojpeg_readonly_void_f2c9c02075:
+            source :[]char "const void *"
+            role :[]char "parameter"
+        lmx_graphics_nanojpeg_unsigned_char_c56ac3113e:
+            source :[]char "unsigned char *"
+            role :[]char "result"
+    Entries:
+        capi_1fe68c07d348c766:
+            symbol :[]char "njDecode"
+            header :[]char "nanojpeg.c"
+            signature :[]char "nj_result_t njDecode ( const void * jpeg , const int size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nj_result_t"
+            line :size_t 138
+            Aliases:
+                item0 :[]char "lmx_graphics_nanojpeg_readonly_void_f2c9c02075"
+                item1 :[]char "lmx_graphics_nanojpeg_readonly_int_6d25af5a9d"
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"
+        capi_7ebc52cc054eafed:
+            symbol :[]char "njDone"
+            header :[]char "nanojpeg.c"
+            signature :[]char "void njDone ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 171
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"
+        capi_37f50cffca86a3bb:
+            symbol :[]char "njGetHeight"
+            header :[]char "nanojpeg.c"
+            signature :[]char "int njGetHeight ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 146
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"
+        capi_837502caa5cd4d3b:
+            symbol :[]char "njGetImage"
+            header :[]char "nanojpeg.c"
+            signature :[]char "unsigned char * njGetImage ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "unsigned char *"
+            line :size_t 160
+            Aliases:
+                item0 :[]char "lmx_graphics_nanojpeg_unsigned_char_c56ac3113e"
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"
+        capi_6f2a7ce8bcc9359a:
+            symbol :[]char "njGetImageSize"
+            header :[]char "nanojpeg.c"
+            signature :[]char "int njGetImageSize ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 165
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"
+        capi_ce856e10ad48ded1:
+            symbol :[]char "njGetWidth"
+            header :[]char "nanojpeg.c"
+            signature :[]char "int njGetWidth ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 142
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"
+        capi_c0e83c8c0708b7a8:
+            symbol :[]char "njInit"
+            header :[]char "nanojpeg.c"
+            signature :[]char "void njInit ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 130
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"
+        capi_782971db28315e2c:
+            symbol :[]char "njIsColor"
+            header :[]char "nanojpeg.c"
+            signature :[]char "int njIsColor ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef _NANOJPEG_H"
+            Targets:
+                item0 :[]char "LMX::nanojpeg"

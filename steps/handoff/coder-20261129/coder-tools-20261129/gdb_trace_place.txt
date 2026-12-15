@@ -1,0 +1,34 @@
+set pagination off
+set confirm off
+break lmx_graph_reach_array_place
+commands
+silent
+printf "REACH owner=%p slot=%d\n", $r8, $r9
+continue
+end
+break lmx_graph_array_place
+commands
+silent
+printf "ARRAY_PLACE declaration=%p\n", $r8
+continue
+end
+break lmx_graph_use_type_entry
+commands
+silent
+printf "TYPE_ENTRY field=%p run=%d\n", $r8, $r9d
+continue
+end
+break lmx_graph_array_literal
+commands
+silent
+printf "ARRAY_LITERAL reference=%p init=%p\n", $r8, $r9
+continue
+end
+break *lmx_graph_length
+commands
+silent
+printf "LENGTH\n"
+continue
+end
+run
+quit

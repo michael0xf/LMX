@@ -1,0 +1,10 @@
+LazyMessage:
+    build :@
+    ready :int 0
+    value :int 0
+    return: int
+    get:
+        if: \ready = 0
+            \value := build()
+            \ready := 1
+        return: \value

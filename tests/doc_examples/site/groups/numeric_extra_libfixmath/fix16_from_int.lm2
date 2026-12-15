@@ -1,0 +1,5 @@
+ReadFix16FromInt:
+    a :int
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_from_int(a)

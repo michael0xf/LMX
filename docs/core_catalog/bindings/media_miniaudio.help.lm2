@@ -1,0 +1,105 @@
+C99Help_media_miniaudio:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "media:miniaudio"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "audio.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/media_miniaudio.lmx"
+    methodGuide :[]char "help/media_miniaudio.md#method-capi_9a2f8cee60c4d8f0"
+    Brief:
+        title :[]char "Audio gain conversion"
+        summary :[]char "Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device."
+        operation :[]char "Zero decibels corresponds to linear amplitude gain 1."
+        nativeSymbol :[]char "ma_volume_db_to_linear"
+        cDeclaration :[]char "MA_API float ma_volume_db_to_linear ( float gain )"
+        nativeResult :[]char "float"
+        resultModel :[]char "float"
+        adapterResult :[]char "float"
+        version :[]char "0.11.26"
+        license :[]char "Unlicense OR MIT-0"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "An initialized object must keep the same memory address for its lifetime; copying the native structure is not a valid ownership transfer."
+        upstreamNote01 :[]char "Do not initialize, start, stop or uninitialize a device from its data callback. A callback must deliver the requested buffer synchronously."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Преобразование усиления звука"
+            summary :[]char "Создание аудиоустройств и обработка PCM с явным владением. Скалярное преобразование усиления не требует аудиоустройства."
+            operation :[]char "Нулю децибел соответствует линейное усиление амплитуды 1."
+            upstreamNote00 :[]char "Инициализированный объект должен оставаться по одному адресу до конца своего времени жизни; копирование нативной структуры не передаёт владение."
+            upstreamNote01 :[]char "В обработчике аудиоданных нельзя инициализировать, запускать, останавливать или освобождать устройство. Обработчик должен синхронно предоставить запрошенный буфер."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_9a2f8cee60c4d8f0"
+        adapter :[]char "audio\\ma_volume_db_to_linear"
+        call :[]char "audio\\ma_volume_db_to_linear"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "gain"
+            meaning :[]char "Gain in decibels."
+            valueNotation :[]char "0.0"
+    ---
+    Examples:
+        usage:
+            gain :float
+            return: float
+            run:
+                return: audio\ma_volume_db_to_linear(gain)
+    ---
+    Tests:
+        file :[]char "media_miniaudio.help.lm2"
+        entry :[]char "C99Help_media_miniaudio\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_media_miniaudio\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Zero decibels corresponds to linear amplitude gain 1."
+        behavior:
+            gain :float
+            return: int
+            check:
+                float:
+                    input00_00 := gain
+                    actual00 := C99Help_media_miniaudio\Examples\usage\run(input00_00)
+                if: actual00 != (1.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h"
+            line :int 45240
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Conversion returns pow(10,gain/20)."
+            sha256 :[]char "6b376c7fbb1352ba1e0e432ab66069b335ea9405e45cb6c30b97ef0f3c9c3e0e"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback_sine.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "fe36947e9c25e88b20df0b4609743890a102f4b8d8b981ba0c631cbf38a7c7ef"
+        upstream000:
+            url :[]char "https://miniaud.io/docs/manual/index.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://codeload.github.com/mackron/miniaudio/tar.gz/0.11.26"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/mackron/miniaudio"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            url :[]char "https://github.com/mackron/miniaudio/releases/tag/0.11.26"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h"
+            line :int 45240
+            kind :[]char "header_implementation"
+            symbol :[]char "ma_volume_db_to_linear"
+            sha256 :[]char "6b376c7fbb1352ba1e0e432ab66069b335ea9405e45cb6c30b97ef0f3c9c3e0e"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45240"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45240"

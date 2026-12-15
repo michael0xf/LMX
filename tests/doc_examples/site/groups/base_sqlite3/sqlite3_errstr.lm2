@@ -1,0 +1,2 @@
+const: address :@char db\sql\sqlite3\errstr(inputInt1)
+hasAddress :int (address != 0)

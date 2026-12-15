@@ -1,0 +1,1 @@
+int: product := math\linear\cglm\ivec2_dot(first second), perpendicular := product = 0

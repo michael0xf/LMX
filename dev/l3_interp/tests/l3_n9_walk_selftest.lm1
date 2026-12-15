@@ -1,0 +1,388 @@
+predef: "l3_interp/l3_thread.lm1"
+predef: "l2src/lmx_thread.lm1"
+predef: "l2src/lmx_call.lm1"
+predef: "l2src/lmx_turn.lm1"
+predef: "l2src/lmx_child.lm1"
+predef: "l2src/lmx_post.lm1"
+predef: "l2src/lmx_schedule.lm1"
+predef: "l2src/lmx_manager.lm1"
+predef: "l2src/lmx_pool.lm1"
+predef: "l2src/lmx_gc.lm1"
+predef: "l2src/lmx_arena.lm1"
+predef: "l2src/lmx_arena_blocks.lm1"
+predef: "l2src/lmx_range.lm1"
+predef: "l2src/lmx_implements.lm1"
+predef: "l2src/lmx_value_owned.lm1"
+predef: "l2src/lmx_arena_refs.lm1"
+predef: "l2src/lmx_chars_owned.lm1"
+predef: "l2src/lmx_array_owned.lm1"
+predef: "l2src/lmx_array_ref_owned.lm1"
+predef: "l2src/lmx_graph_copy_owned.lm1"
+predef: "l2src/lmx_clock.lm1"
+predef: "l2src/lmx_scratch.lm1"
+predef: "l2src/lmx_walk.lm1"
+predef: "l1src/libc_abi.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+# N9 on the runtime path: l3_thread_dispatch -> lmx_interp_apply -> lmx_walk.
+# Frame nodes carry typed OP records in their own arena; the role table is
+# builder vocabulary, not an address identity required for execution.
+# Evidence is the own cell after the turn.
+
+@: LmxArena gb 0
+@: Lmx groles 0
+int: broken 0
+int: native_hits 0
+
+sub: fail (@: int counts; int: ok; const: @(char label))
+    counts[0]: counts[0] + 1
+    if: ok = 0
+        counts[1]: counts[1] + 1
+        c.printf("FAIL %s\n", label)
+    ---
+end: fail
+
+fn: local_op (@: Lmx frame; int: code) int
+    @: void head 0
+    if: frame = 0
+        return: 0
+    head: lmx_arena_ref_value(frame, 0U)
+return: (cast: (int) (head != 0 && lmx_range_home(gb, head) = gb && lmx_walk_role_in(gb, head) = code))
+
+fn: native_noop (@: Lmx node) int
+    native_hits: native_hits + 1
+return: 0
+
+fn: fr (@: Lmx parent; size_t: slot; int: op; size_t: children) @: Lmx
+    @: Lmx n lmx_walk_frame(gb, groles, parent, op, children)
+    if: n = 0 || lmx_arena_ref_store(parent, slot, (cast: (@: void) n)) != 0
+        broken: broken + 1
+        return: 0
+    ---
+return: n
+
+fn: pl (@: Lmx parent; size_t: slot; size_t: children) @: Lmx
+    @: Lmx n lmx_walk_plain(gb, parent, children)
+    if: n = 0 || lmx_arena_ref_store(parent, slot, (cast: (@: void) n)) != 0
+        broken: broken + 1
+        return: 0
+    ---
+return: n
+
+sub: ref (@: Lmx code; size_t: slot; @: Lmx target)
+    if: code = 0 || target = 0 || lmx_arena_ref_store(code, slot, (cast: (@: void) target)) != 0
+        broken: broken + 1
+    ---
+end: ref
+
+sub: sz (@: Lmx code; size_t: slot; size_t: value)
+    if: code = 0 || lmx_walk_store_size(gb, code, slot, value) != c.LMX_WALK_OK
+        broken: broken + 1
+    ---
+end: sz
+
+fn: own (@: Lmx parent; size_t: slot; @: Lmx holder; size_t: index) @: Lmx
+    @: Lmx n fr(parent, slot, c.LMX_WALK_OP_OWN, 3U)
+    ref(n, 1U, holder)
+    sz(n, 2U, index)
+return: n
+
+fn: lit (@: Lmx parent; size_t: slot; int: value) @: Lmx
+    @: Lmx n fr(parent, slot, c.LMX_WALK_OP_LIT, 2U)
+    if: n != 0 && lmx_walk_store_int(gb, n, 1U, value) != c.LMX_WALK_OK
+        broken: broken + 1
+    ---
+return: n
+
+sub: icell (@: Lmx holder; size_t: slot; int: value)
+    if: holder = 0 || lmx_walk_store_int(gb, holder, slot, value) != c.LMX_WALK_OK
+        broken: broken + 1
+    ---
+end: icell
+
+fn: field (@: Lmx m; size_t: slot) int
+    @: void cell lmx_arena_ref_value(m, slot)
+    if: cell = 0
+        return: -999
+return: lmx_int_value_known(cell)
+
+# k.4 (c.3): a plain occurrence, slot 0 reserved/unused.
+fn: mk_m (size_t: children) @: Lmx
+    @: Lmx unit lmx_node_new_owned(gb)
+    @: Lmx m 0
+    if: unit = 0 || lmx_arena_refs_open_owned(gb, unit, 1U) != 0
+        broken: broken + 1
+        return: 0
+    ---
+    m: lmx_walk_plain(gb, unit, children)
+    if: m = 0 || lmx_arena_ref_store(unit, 0U, (cast: (@: void) m)) != 0
+        broken: broken + 1
+        return: 0
+    ---
+return: m
+
+fn: mk_dummy (@: LmxArena a) @: Lmx
+    @: Lmx m lmx_node_new_owned(a)
+    if: m = 0 || lmx_arena_refs_open_owned(a, m, 1U) != 0
+        return: 0
+return: m
+
+fn: mk_thread (@: LmxArena arena; @: Lmx graph; @@: LmxThread out_t) int
+    @: LmxThread t
+    @: LmxPost mail
+    @: LmxSchedule sched
+    \out_t: 0
+    t: (cast: (@: LmxThread) lmx_arena_take(arena, c.sizeof(c.LmxThread), c.LMX_DOMAIN_KIND_MSG_RECORD, c.LMX_DOMAIN_THREAD))
+    mail: (cast: (@: LmxPost) lmx_arena_take(arena, c.sizeof(c.LmxPost), c.LMX_DOMAIN_KIND_POST, c.LMX_DOMAIN_POST))
+    sched: (cast: (@: LmxSchedule) lmx_arena_take(arena, c.sizeof(c.LmxSchedule), c.LMX_DOMAIN_KIND_SCHEDULE, c.LMX_DOMAIN_SCHEDULE))
+    if: t = 0 || mail = 0 || sched = 0
+        return: 0
+    if: lmx_post_init(arena, mail) != c.LMX_POST_OK || lmx_schedule_init(sched, arena, (cast: (@: void) t), 1000U) != c.LMX_SCHEDULE_OK
+        return: 0
+    if: lmx_thread_init(arena, t, graph, mail, sched) != c.LMX_THREAD_OK
+        return: 0
+    \out_t: t
+return: 1
+
+# own n 0; if 1 then n: 7
+fn: mk_if_true () @: Lmx
+    @: Lmx m mk_m(3U)
+    @: Lmx n 0
+    @: Lmx body 0
+    icell(m, 1U, 0)
+    n: fr(m, 2U, c.LMX_WALK_OP_IF, 3U)
+    lit(n, 1U, 1)
+    body: pl(n, 2U, 1U)
+    n: fr(body, 0U, c.LMX_WALK_OP_SET, 3U)
+    own(n, 1U, m, 1U)
+    lit(n, 2U, 7)
+return: m
+
+# own n 0; if 0 then n: 7 else n: 3
+fn: mk_if_false () @: Lmx
+    @: Lmx m mk_m(3U)
+    @: Lmx n 0
+    @: Lmx thenb 0
+    @: Lmx otherwise 0
+    @: Lmx elseb 0
+    icell(m, 1U, 0)
+    n: fr(m, 2U, c.LMX_WALK_OP_IF, 4U)
+    lit(n, 1U, 0)
+    thenb: pl(n, 2U, 1U)
+    # Keep the written else application and its body as separate Structures.
+    otherwise: fr(n, 3U, c.LMX_WALK_OP_ELSE, 2U)
+    elseb: pl(otherwise, 1U, 1U)
+    n: fr(thenb, 0U, c.LMX_WALK_OP_SET, 3U)
+    own(n, 1U, m, 1U)
+    lit(n, 2U, 7)
+    n: fr(elseb, 0U, c.LMX_WALK_OP_SET, 3U)
+    own(n, 1U, m, 1U)
+    lit(n, 2U, 3)
+return: m
+
+# own n 0; while n < 3 { n: n + 1 }
+fn: mk_while () @: Lmx
+    @: Lmx m mk_m(3U)
+    @: Lmx n 0
+    @: Lmx body 0
+    @: Lmx e 0
+    icell(m, 1U, 0)
+    n: fr(m, 2U, c.LMX_WALK_OP_WHILE, 3U)
+    e: fr(n, 1U, c.LMX_WALK_OP_LT, 3U)
+    own(e, 1U, m, 1U)
+    lit(e, 2U, 3)
+    body: pl(n, 2U, 1U)
+    n: fr(body, 0U, c.LMX_WALK_OP_SET, 3U)
+    own(n, 1U, m, 1U)
+    e: fr(n, 2U, c.LMX_WALK_OP_ADD, 3U)
+    own(e, 1U, m, 1U)
+    lit(e, 2U, 1)
+return: m
+
+# own n 0; if 1 { n: 11; return }; n: 99
+# Same shape as if-true / while, but child[0] of the frame is a private LmxOp
+# whose .code equals IF/WHILE. Address is not the shared role record.
+fn: plant_fake (@: Lmx m; size_t: slot; int: code) @: LmxOp
+    @: Lmx frame lmx_arena_ref_struct(m, slot)
+    @: LmxOp fake lmx_op_new_owned(gb, code)
+    if: m = 0 || frame = 0 || fake = 0
+        broken: broken + 1
+        return: 0
+    ---
+    if: lmx_arena_ref_store(frame, 0U, (cast: (@: void) fake)) != 0
+        broken: broken + 1
+        return: 0
+    ---
+return: fake
+
+fn: mk_ret_in_if () @: Lmx
+    @: Lmx m mk_m(4U)
+    @: Lmx n 0
+    @: Lmx body 0
+    icell(m, 1U, 0)
+    n: fr(m, 2U, c.LMX_WALK_OP_IF, 3U)
+    lit(n, 1U, 1)
+    body: pl(n, 2U, 2U)
+    n: fr(body, 0U, c.LMX_WALK_OP_SET, 3U)
+    own(n, 1U, m, 1U)
+    lit(n, 2U, 11)
+    fr(body, 1U, c.LMX_WALK_OP_RET, 1U)
+    n: fr(m, 3U, c.LMX_WALK_OP_SET, 3U)
+    own(n, 1U, m, 1U)
+    lit(n, 2U, 99)
+return: m
+
+fn: run_graph (@: LmxThread t; @: Lmx m) int
+    @: LmxMsg msg lmx_thread_message(t)
+    int: st
+    # A refusal of THIS helper is -1, never 1: LMX_THREAD_INVALID is 1, and a check that
+    # expects a failed turn must not be satisfiable by the helper declining to run one.
+    if: t = 0 || m = 0 || msg = 0
+        return: -1
+    msg\graph: m
+    st: lmx_thread_turn(t, 0, 8U)
+    # Nothing to refresh: the role records live in sealed exact-profile ranges of the
+    # owner arena, which end-turn collection does not sweep.
+    groles: l3_thread_roles(t)
+    if: groles = 0
+        return: -1
+    ---
+return: st
+
+fn: main () int
+    @: int counts (cast: (@: int) calloc(2U, c.sizeof(int)))
+    LmxArena: arena
+    LmxArena: context_arena
+    LmxPool: context_cells
+    LmxScratch: store
+    LmxWalkContext: context
+    @: Lmx dummy 0
+    @: LmxThread t 0
+    @: Lmx m 0
+    @: Lmx if_role 0
+    @: Lmx while_role 0
+    @: LmxOp fake 0
+    @: Lmx frame 0
+    @: Lmx roles_at_bind 0
+    @: void probe 0
+    int: probe_before 0
+    @: void if_at_bind 0
+    @: void while_at_bind 0
+    if: counts = 0
+        return: 2
+    memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    memset((cast: (@: void) (@ context_arena)), 0, c.sizeof(c.LmxArena))
+    memset((cast: (@: void) (@ context_cells)), 0, c.sizeof(c.LmxPool))
+    memset((cast: (@: void) (@ store)), 0, c.sizeof(c.LmxScratch))
+    memset((cast: (@: void) (@ context)), 0, c.sizeof(c.LmxWalkContext))
+    if: lmx_arena_open(@ arena) != 0
+        fputs("l3_n9_walk: arena\n", l1_stdout())
+        free(counts)
+        return: 2
+    ---
+    if: lmx_arena_open(@ context_arena) != 0 || lmx_scratch_open(@ store, @ context_arena, @ context_cells, 16U) != c.LMX_SCRATCH_OK
+        fputs("l3_n9_walk: context\n", l1_stdout())
+        free(counts)
+        return: 2
+    ---
+    gb: @ arena
+    dummy: mk_dummy(gb)
+    if: dummy = 0 || mk_thread(gb, dummy, @ t) = 0
+        free(counts)
+        return: 2
+    ---
+    fail(counts, lmx_thread_turn(t, native_noop, 1U) = c.LMX_THREAD_OK, "commit mode on native turn")
+    fail(counts, native_hits = 1, "native ran once")
+    fail(counts, l3_thread_bind(gb, t) = c.LMX_THREAD_OK, "bind walk dispatch")
+    groles: l3_thread_roles(t)
+    fail(counts, groles != 0, "shared walk roles")
+    if_role: lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_IF))
+    while_role: lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_WHILE))
+    fail(counts, if_role != 0 && while_role != 0 && if_role != while_role, "IF and WHILE are distinct role records")
+    roles_at_bind: groles
+    if_at_bind: (cast: (@: void) if_role)
+    while_at_bind: (cast: (@: void) while_role)
+    fail(counts, lmx_range_home(gb, (cast: (@: void) groles)) = gb && lmx_range_profile(gb, (cast: (@: void) groles)) != 0 && lmx_pool_is_sealed(lmx_range_pool(gb, (cast: (@: void) groles))) != 0, "the role table is a sealed exact-profile range of the owner arena")
+
+    m: mk_if_true()
+    if_role: lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_IF))
+    fail(counts, broken = 0 && m != 0, "if-true construction")
+    fail(counts, lmx_arena_ref_value(m, 2U) != 0 && local_op(lmx_arena_ref_struct(m, 2U), c.LMX_WALK_OP_IF) != 0, "if-true child[0] owns its typed IF record")
+    fail(counts, run_graph(t, m) = c.LMX_THREAD_OK, "if-true turn")
+    fail(counts, field(m, 1U) = 7, "if true assigned 7")
+    fail(counts, native_hits = 1, "if-true did not call native")
+
+    m: mk_if_false()
+    fail(counts, broken = 0 && m != 0, "if-false construction")
+    fail(counts, run_graph(t, m) = c.LMX_THREAD_OK, "if-false turn")
+    fail(counts, field(m, 1U) = 3, "if false took else and assigned 3")
+    fail(counts, native_hits = 1, "if-false did not call native")
+
+    m: mk_while()
+    while_role: lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_WHILE))
+    fail(counts, broken = 0 && m != 0, "while construction")
+    fail(counts, local_op(lmx_arena_ref_struct(m, 2U), c.LMX_WALK_OP_WHILE) != 0, "while child[0] owns its typed WHILE record")
+    fail(counts, run_graph(t, m) = c.LMX_THREAD_OK, "while turn")
+    fail(counts, field(m, 1U) = 3, "while n < 3 terminated at 3")
+    fail(counts, native_hits = 1, "while did not call native")
+
+    m: mk_ret_in_if()
+    fail(counts, broken = 0 && m != 0, "ret-in-if construction")
+    fail(counts, run_graph(t, m) = c.LMX_THREAD_OK, "ret-in-if turn")
+    fail(counts, field(m, 1U) = 11, "return inside if skipped the later assignment")
+    fail(counts, native_hits = 1, "ret-in-if did not call native")
+
+    # A distinct typed OP with the same code is a valid copy of that role.
+    context.arena: gb
+    context.scratch: @ store
+    context.roles: groles
+    m: mk_if_true()
+    if_role: lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_IF))
+    fake: plant_fake(m, 2U, c.LMX_WALK_OP_IF)
+    frame: lmx_arena_ref_struct(m, 2U)
+    fail(counts, broken = 0 && m != 0 && fake != 0 && frame != 0, "if-impostor construction")
+    fail(counts, (cast: (@: void) fake) != if_role, "if-impostor address is not the shared IF record")
+    fail(counts, lmx_arena_ref_value(frame, 0U) = (cast: (@: void) fake), "if-impostor planted at child[0]")
+    fail(counts, lmx_interp_run(@ context, m) = c.LMX_INTERP_OK, "distinct typed IF record executes")
+    fail(counts, field(m, 1U) = 7, "distinct IF record ran the then-body")
+    # A successful turn still performs end-turn collection.
+    probe: lmx_int_new_owned(gb)
+    probe_before: lmx_range_classify(gb, probe)
+    fail(counts, run_graph(t, m) = c.LMX_THREAD_OK, "distinct IF record runs through the Thread boundary")
+    fail(counts, probe != 0 && probe_before = c.LMX_KIND_PRIMITIVE && lmx_range_classify(gb, probe) = c.LMX_KIND_NONE, "if-impostor: the boundary still ran -- its collection swept a cell nothing references")
+    fail(counts, field(m, 1U) = 7, "distinct IF record publishes the same value through the turn")
+    fail(counts, native_hits = 1, "if-impostor did not call native")
+
+    context.roles: groles
+    m: mk_while()
+    while_role: lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_WHILE))
+    fake: plant_fake(m, 2U, c.LMX_WALK_OP_WHILE)
+    frame: lmx_arena_ref_struct(m, 2U)
+    fail(counts, broken = 0 && m != 0 && fake != 0 && frame != 0, "while-impostor construction")
+    fail(counts, (cast: (@: void) fake) != while_role, "while-impostor address is not the shared WHILE record")
+    fail(counts, lmx_interp_run(@ context, m) = c.LMX_INTERP_OK, "distinct typed WHILE record executes")
+    fail(counts, field(m, 1U) = 3, "distinct WHILE record ran the loop body")
+    probe: lmx_int_new_owned(gb)
+    probe_before: lmx_range_classify(gb, probe)
+    fail(counts, run_graph(t, m) = c.LMX_THREAD_OK, "distinct WHILE record runs through the Thread boundary")
+    fail(counts, probe != 0 && probe_before = c.LMX_KIND_PRIMITIVE && lmx_range_classify(gb, probe) = c.LMX_KIND_NONE, "while-impostor: the boundary still ran -- its collection swept a cell nothing references")
+    fail(counts, field(m, 1U) = 3, "distinct WHILE record preserves the completed loop value")
+    fail(counts, native_hits = 1, "while-impostor did not call native")
+
+    m: mk_if_true()
+    fake: plant_fake(m, 2U, c.LMX_WALK_OP_COUNT * c.LMX_WALK_SOURCE_COUNT + 1)
+    fail(counts, fake != 0 && lmx_interp_run(@ context, m) = c.LMX_INTERP_INVALID, "an out-of-vocabulary OP is still refused")
+    fail(counts, field(m, 1U) = 0, "a refused OP did not execute the then-body")
+
+    # Every run_graph above was a real turn with its end-turn collection.
+    fail(counts, groles = roles_at_bind && lmx_range_classify(gb, (cast: (@: void) groles)) = c.LMX_KIND_STRUCT, "after all turns the role table is the same live Structure")
+    fail(counts, lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_IF)) = if_at_bind && lmx_arena_ref_value(groles, (cast: (size_t) c.LMX_WALK_OP_WHILE)) = while_at_bind, "and IF and WHILE are the records they were at bind")
+
+    if: counts[1] != 0
+        c.printf("%d failed of %d\n", counts[1], counts[0])
+        free(counts)
+        return: 1
+    ---
+    c.printf("l3_n9_walk: %d checks\n", counts[0])
+    free(counts)
+return: 0

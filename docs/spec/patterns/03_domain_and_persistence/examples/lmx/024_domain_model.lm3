@@ -1,0 +1,10 @@
+Account:
+    balance :int 100
+    amount :int
+    return: int
+    debit:
+        throws: Funds
+        if: amount < 0 || amount > \balance
+            throw: Funds()
+        \balance -= amount
+        return: \balance

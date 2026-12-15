@@ -1,0 +1,20 @@
+# h16_call_args_structure: Counter\steps is 2 by the norm.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+Args:
+    int: x 2
+end: Args
+call(Args Step\add)
+int: code 7
+if: Counter\steps != 2
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

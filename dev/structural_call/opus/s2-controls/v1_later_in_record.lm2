@@ -1,0 +1,15 @@
+# v1 (Fable, section 20.6): the record const: holds Inner(return: Later()) and below it Later(return: 7).
+# Judged by the trace: Inner's own registry (dynamic 0) gives no Later; the exit depends on the debt of
+# the caller's frame until the binding step.
+@: D (
+    return: int
+    const:
+        Inner(return: Later())
+        Later(return: 7)
+    end: const
+    Call(return: Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

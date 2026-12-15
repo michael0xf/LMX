@@ -1,0 +1,300 @@
+{
+  "status": "PASS",
+  "note": "`@Pair` передаёт структуру целиком; `copy` поверхностно переносит хранимые адреса её полей. Вычисленный lmx-link раскрывается внутри RHS-группы `(copy(@Pair))`. Обе формы совпадают: правые значения получены до записей a=2 и b=7; результат 27.",
+  "note_characters": 242,
+  "owner_fields": [
+    "variants.json records/R02 variants/*/notes_ru",
+    "variants.json records/R02 style_note",
+    "haskell_comparision/comparison_index.json entries/R02 style_note"
+  ],
+  "checked_clients": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R06a",
+    "R06b",
+    "R07",
+    "R09",
+    "A01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "M01",
+    "M05"
+  ],
+  "changed_pages": [
+    {
+      "id": "H01",
+      "page": "docs/spec/patterns/examples/haskell_comparision/H01_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 193,
+          "nonblank_lines": 14
+        },
+        "functional": {
+          "characters": 193,
+          "nonblank_lines": 14
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "page": "docs/spec/patterns/examples/haskell_comparision/H02_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 246,
+          "nonblank_lines": 14
+        },
+        "functional": {
+          "characters": 216,
+          "nonblank_lines": 12
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "page": "docs/spec/patterns/examples/haskell_comparision/H03_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 503,
+          "nonblank_lines": 31
+        },
+        "functional": {
+          "characters": 241,
+          "nonblank_lines": 14
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "page": "docs/spec/patterns/examples/haskell_comparision/H04_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 266,
+          "nonblank_lines": 17
+        },
+        "functional": {
+          "characters": 206,
+          "nonblank_lines": 13
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "page": "docs/spec/patterns/examples/haskell_comparision/H05_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 269,
+          "nonblank_lines": 19
+        },
+        "functional": {
+          "characters": 257,
+          "nonblank_lines": 17
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "page": "docs/spec/patterns/examples/haskell_comparision/H07_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 325,
+          "nonblank_lines": 22
+        },
+        "functional": {
+          "characters": 325,
+          "nonblank_lines": 22
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "page": "docs/spec/patterns/examples/haskell_comparision/R01_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 186,
+          "nonblank_lines": 11
+        },
+        "functional": {
+          "characters": 185,
+          "nonblank_lines": 11
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "page": "docs/spec/patterns/examples/haskell_comparision/R02_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 96,
+          "nonblank_lines": 10
+        },
+        "functional": {
+          "characters": 96,
+          "nonblank_lines": 10
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "page": "docs/spec/patterns/examples/haskell_comparision/R03_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 231,
+          "nonblank_lines": 15
+        },
+        "functional": {
+          "characters": 231,
+          "nonblank_lines": 15
+        }
+      }
+    },
+    {
+      "id": "R06a",
+      "page": "docs/spec/patterns/examples/haskell_comparision/R06a_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 196,
+          "nonblank_lines": 11
+        },
+        "functional": {
+          "characters": 196,
+          "nonblank_lines": 11
+        }
+      }
+    },
+    {
+      "id": "R06b",
+      "page": "docs/spec/patterns/examples/haskell_comparision/R06b_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 146,
+          "nonblank_lines": 10
+        },
+        "functional": {
+          "characters": 146,
+          "nonblank_lines": 10
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "page": "docs/spec/patterns/examples/haskell_comparision/R07_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 156,
+          "nonblank_lines": 12
+        },
+        "functional": {
+          "characters": 156,
+          "nonblank_lines": 12
+        }
+      }
+    },
+    {
+      "id": "A01",
+      "page": "docs/spec/patterns/examples/haskell_comparision/A01_comparision.md",
+      "actual": {
+        "procedural": {
+          "characters": 128,
+          "nonblank_lines": 11
+        },
+        "functional": {
+          "characters": 128,
+          "nonblank_lines": 11
+        }
+      }
+    }
+  ],
+  "all_code_fences_unchanged": true,
+  "source_files_unchanged": true,
+  "source_files_checked": 57,
+  "metrics_provider": "docs/spec/patterns/tools/lmx_style_variants.py:measure, metric_note",
+  "source_hashes": {
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H02.hs": "4ea9ead4b5afbcdc86961a4fab5966f3de3fdbaaeb416c33305654cfd9634f4c",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H05.hs": "efa2740820fbeb935035a890ec140926fa074523856bd7ba536e9a4a5c821071",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H03.hs": "aa35945a80c0442c4a8234e553a6258e21ac9da9a259fd76efee4656065797a4",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R09.hs": "5747789bdc0734447646131e843c56d2e811073c22d7caf7a611ead5d634c074",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/V04.hs": "a2237d6d6a1b45271cca556d3d495ec78d5400280c68ea30d1e327d9f1a3bd73",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/V05.hs": "48b8949186ca57d98fdc0618d4a9947186da675f50fb660800f093384224282f",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H07.hs": "6fb23930abc8194707c3c9041f4531f92fef0c27583986117289bb0a46dbc8b3",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R03.hs": "0454c46c2fb6a3586b90f3650aa9a600825d81ef35cbf6a048749f29a82f38f7",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R06b.hs": "b5b190261d619b62370fbb531126cfe9f4b0a9cd17fde517aa07122bf94c0d65",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/M01.hs": "115e23bdb255a1ce07d13c07cdcbd7a23175bce91c852c9f571425ab21f7ddcd",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H06.hs": "24187ef17c41a921992df8942a69366ab01560b913589b47c346788216d047d5",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/V02.hs": "8451352597c287b2c644b2c7c5e4679b6976d1a9b819cc66fb92ff0156da5aea",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R02.hs": "468a55faef67ebc2a2b221cdfbb6af0a060aaf8c4c9a5c0154a526c0b3c50f04",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R07.hs": "da9a60bce4f372b7d11b316f3d51c497f89aa7f572c4421f43ba61c435db319d",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R01.hs": "0eb6653e88f16b830f9e5fd0d4c573f4e6cf3dbaaa61954e80a9efeb3e303e85",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H01.hs": "7e1874922576fdd675f8c89d3e34db03cb4fc680043f3a7ac38ccf5ffcb466c2",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H08.hs": "a2bd9158799751db24beb8c2a8ea968f7ecfc74cb597c326fb8f557ab41b2e8e",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/A01.hs": "25aefd134be0a8636fa14cf049070a1a07b66c8bb220be344d838b213da2334f",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/V03.hs": "e8e480a131cf14d9503735aa24fb790ec4f2af21054ee0253ccd8ce410714f4a",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H09.hs": "e62f260a4e6c59a5f68f7bcb2a06d9bf980e1f09429204a104d6f76617b89cb2",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/H04.hs": "d8f5833a04aede8126694a83a9c9ac71b46baf031080fdb3605d828da804c447",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/M05.hs": "c5fcc43cc7967f60be720bbc6858a1dbcd9a423c847952a3a3b75e4a71cd05c1",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/GraphCopy.hs": "0a7714d6299bedc65ca1676b18bce888c549ab1a25e6a708c92ba4bb3b787ebe",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R06a.hs": "a6b6c6a9c24f64156b4e46f188aa6490fe1c72e8c18da55fe081503663524414",
+    "docs/spec/patterns/examples/haskell_comparision/source/haskell/R04.hs": "e9365cdb28f2ba715f2131eb6f26b59d05c6173d3da0179689fcf924f0cd5f28",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H03.lm3": "d19bc66d2fdf5dd8d04331fbc98e21aa95045dd7aa2b723947d5873b10a4b73f",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H05.lm3": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R01.lm3": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R04.lm3": "5f9c0d63ff8e857abe5103b9e1b2f2ff573413b21746d50b6ced2f8b40b7bbed",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H08.lm3": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R06b.lm3": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R06a.lm3": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/V02.lm3": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/M05.lm3": "718e22e1385ae361666370a044ac07f89728f867a8bcabbb8464a42b3607e1eb",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/V05.lm3": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/M01.lm3": "f83d23836f4fd74f0842162e723736fa68fd1f851a7bdfbd484e042f47b5eae2",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/V03.lm3": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R03.lm3": "28e4acf03eedb3643d767bf85efa9899021865e7449af6cf2beff835fbc79f5d",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H02.lm3": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R09.lm3": "97e5e04d20f6d69074278ad57cb6f2a022825ff3fd553a211b22c7b671d70c73",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/V04.lm3": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H01.lm3": "1b2329d7dbea9f72313db3c125ceea1268a8176b94a51d2d62595f3de46b34a1",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/A01.lm3": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R07.lm3": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H09.lm3": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/R02.lm3": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H06.lm3": "087e663312eef267106bea154c2762a5facf5e88e7e45b98eb1bbe460a16fe2d",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H07.lm3": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/H04.lm3": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/H03.lm3": "ae38b07daab4d98f010632be8f98aa2715033f417deec0b72d1b584715b47891",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/H05.lm3": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/R01.lm3": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/V02.lm3": "7b2ede7752f8dfe0e5636e0e543ab32f5242d47d9aa056815733bd07eefd07ce",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/V03.lm3": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/H02.lm3": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/H06.lm3": "f6742f1da51a267be70b3ec7a51b150f6eed38242e9c75e1f5c301aa725501c2",
+    "docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/H04.lm3": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41"
+  },
+  "parser_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "verification": {
+    "status": "PASS",
+    "clients_checked": 24,
+    "style_metrics_checked": 48,
+    "guide_sections_checked": 24,
+    "source_files_checked": 57,
+    "issues": []
+  },
+  "commands": [
+    "python -B /workspace/scratch/440a6671cc93/revision_20261202_v3/editing/refresh_haskell_client_notes.py",
+    "python -B docs/spec/patterns/examples/tools/select_variants.py --guide-only",
+    "python -B docs/spec/patterns/examples/tools/refresh_examples_statistics.py",
+    "python -B docs/spec/patterns/tools/refresh_statistics.py --metadata-only --report-date 2026-12-02",
+    "python -B docs/spec/patterns/tools/build_publication_data.py --text --changed-only --report-date 2026-12-02"
+  ]
+}

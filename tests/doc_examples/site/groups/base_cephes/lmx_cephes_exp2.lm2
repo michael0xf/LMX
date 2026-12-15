@@ -1,0 +1,5 @@
+ColorCount:
+    return: double
+    run:
+        bits :double 8.0
+        return: math\cephes\exp2(bits)

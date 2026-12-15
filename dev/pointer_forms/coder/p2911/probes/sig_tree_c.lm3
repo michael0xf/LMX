@@ -1,0 +1,14 @@
+# sig_tree_c, 4 Dec 2026 (coder): P0 boundaries of the compact spellings the grammar names for `::` and `->`.
+# LMX_grammar.ru.md :62: `Name::A`, `Name ::A`, `Name:: A` and `Name :: A` have the same operator and operand
+# boundaries. :854: `->` is one token, not a sequence of `-` and `>`.
+Case:
+    int: seen 0
+    run:
+        Name::A
+        Name ::A
+        Name:: A
+        Name :: A
+        f::int->(int int)
+        int->int
+        int ->(int int)
+        data\seen := 42

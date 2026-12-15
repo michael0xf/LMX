@@ -1,0 +1,20 @@
+# A bare return at the level that opens a sub closes it (the grammar, section 17). The sub written with no body is a callable, the return is the last
+# statement of its body; the sub written with a body gets the return at the end of that body (the receiver form sub [name args code]).
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: with_body 0
+)
+@: bump_empty_case (
+    bump_empty:
+    end: bump_empty
+)
+return
+@: bump_body_case (
+    bump_body:
+        Observed\with_body := 5
+    end: bump_body
+)
+return
+bump_empty_case\bump_empty()
+bump_body_case\bump_body()
+

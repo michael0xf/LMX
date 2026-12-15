@@ -1,0 +1,3 @@
+bytes :net\curl\curl_off_t 8388608
+status :net\curl\CURLcode net\curl\curl_easy_setopt_infilesize_large(easy bytes)
+sizeSet :int (status = 0)

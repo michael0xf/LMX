@@ -1,0 +1,95 @@
+# The retained service instance is ordinary DATA. Its lower field is resolved
+# through actual lexical parents; no hidden closure/reparenting is introduced.
+include: "sqlite_catalog.h"
+
+SqlCatalogNative:
+    # Allocated service state. NativeBind installs its actual lower before use.
+    lower :@SqlCatalogLowerPort 0
+    Open:
+        []char: file table
+        return: @BridgeData\Resource
+        run:
+            throws: copy(@SqlCatalogThrows)
+            activeLower :@SqlCatalogLowerPort lower
+            frame :@ activeLower\open(operation := SqlCatalogOperations\open, arguments := (file; table))
+            finally:
+                activeLower\release(frame := frame)
+            status :int c.lmx_sqlcat_open(frame)
+            return: activeLower\finish(frame := frame, status := status)
+    ---
+    Begin:
+        session :@BridgeData\Resource
+        snapshot :[]char
+        basis :@SqlCatalogBasis
+        graphLmx :[]char
+        run:
+            throws: copy(@SqlCatalogThrows)
+            activeLower :@SqlCatalogLowerPort lower
+            frame :@ activeLower\open(operation := SqlCatalogOperations\begin, arguments := (session; snapshot; basis\ownerKey; "runtime-graph"; graphLmx; basis\coverageJSON; basis\sourceDigest; basis\createdUTC))
+            finally:
+                activeLower\release(frame := frame)
+            status :int c.lmx_sqlcat_begin(frame)
+            activeLower\finish(frame := frame, status := status)
+    ---
+    Append:
+        session :@BridgeData\Resource
+        fact :@LmxCatalogueFact
+        run:
+            throws: copy(@SqlCatalogThrows)
+            activeLower :@SqlCatalogLowerPort lower
+            fields :@SqlCatalogFactFields fact\fields
+            frame :@ activeLower\open(operation := SqlCatalogOperations\fact, arguments := (session; fact\recordKey; fact\kind; fields\subjectKey; fields\predicate; fields\objectKey; fields\ordinal; fields\name; fields\typeLmx; fields\valueLmx; fields\evidence))
+            finally:
+                activeLower\release(frame := frame)
+            status :int c.lmx_sqlcat_fact(frame)
+            activeLower\finish(frame := frame, status := status)
+    ---
+    Commit:
+        session :@BridgeData\Resource
+        run:
+            throws: copy(@SqlCatalogThrows)
+            activeLower :@SqlCatalogLowerPort lower
+            @:
+                arguments := (copy(()); session)
+                frame := activeLower\open(operation := SqlCatalogOperations\commit, arguments := arguments)
+            finally:
+                activeLower\release(frame := frame)
+            status :int c.lmx_sqlcat_commit(frame)
+            activeLower\finishCommit(frame := frame, status := status)
+    ---
+    Rollback:
+        session :@BridgeData\Resource
+        run:
+            activeLower :@SqlCatalogLowerPort lower
+            frame :@ activeLower\cleanupOpen(operation := SqlCatalogOperations\rollback, session := session)
+            finally:
+                activeLower\release(frame := frame)
+            status :int c.lmx_sqlcat_rollback(frame)
+            activeLower\cleanup(frame := frame, status := status)
+    ---
+    Close:
+        session :@BridgeData\Resource
+        run:
+            activeLower :@SqlCatalogLowerPort lower
+            frame :@ activeLower\cleanupOpen(operation := SqlCatalogOperations\close, session := session)
+            finally:
+                activeLower\release(frame := frame)
+            status :int c.lmx_sqlcat_close(frame)
+            activeLower\cleanup(frame := frame, status := status)
+
+SqlCatalogNativeBind:
+    lower :@SqlCatalogLowerPort
+    return: @SqlCatalogSqlPort
+    bind:
+        @:
+            service := (merge(@SqlCatalogNative, ()))
+            owner := parent(@(service\Open))
+        owner\lower := lower
+        result :@ (merge(@SqlCatalogSqlPort, ()))
+        result\open := @(service\Open\run)
+        result\begin := @(service\Begin\run)
+        result\append := @(service\Append\run)
+        result\commit := @(service\Commit\run)
+        result\rollback := @(service\Rollback\run)
+        result\close := @(service\Close\run)
+        return: result

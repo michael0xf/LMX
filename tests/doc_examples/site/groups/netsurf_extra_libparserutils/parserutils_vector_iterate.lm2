@@ -1,0 +1,2 @@
+const: address :@ text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+hasAddress :int (address != 0)

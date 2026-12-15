@@ -1,0 +1,3 @@
+int:
+    measured := math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+    atLeast16 := measured >= 16

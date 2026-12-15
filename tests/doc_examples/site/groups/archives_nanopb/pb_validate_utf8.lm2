@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool document\binary\nanopb\pb_validate_utf8(s)
+if: flag
+    matches += 1

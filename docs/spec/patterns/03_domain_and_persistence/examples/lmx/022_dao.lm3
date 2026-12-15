@@ -1,0 +1,19 @@
+DbDao:
+    db :@
+    id :int
+    return: int
+    readBalance:
+        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
+
+FixedDao:
+    id :int
+    return: int
+    readBalance:
+        return: 25
+
+Service:
+    dao :@
+    id :int
+    return: int
+    read:
+        return: dao\readBalance(id)

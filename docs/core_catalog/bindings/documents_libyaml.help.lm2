@@ -1,0 +1,91 @@
+C99Help_documents_libyaml:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "documents:libyaml"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/documents_libyaml.lmx"
+    methodGuide :[]char "help/documents_libyaml.md#method-capi_1a91736824a0826b"
+    Brief:
+        title :[]char "LibYAML events and documents"
+        summary :[]char "YAML scanning, parsing and emitting with explicit parser/emitter and event lifetimes. Input/output callbacks and documents must remain valid for their operations."
+        operation :[]char "Read the default nesting limit of the pinned parser."
+        nativeSymbol :[]char "yaml_get_max_nest_level"
+        cDeclaration :[]char "YAML_DECLARE ( int ) yaml_get_max_nest_level ( void )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "0.2.7"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "LibYAML — события и документы"
+            summary :[]char "Сканирование, разбор и вывод YAML с явным временем жизни парсера, средства вывода и событий. Обработчики ввода-вывода и документы должны оставаться доступными до завершения своих операций."
+            operation :[]char "Чтение стандартного предела вложенности парсера."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        condition00 :[]char "Run in a fresh library context before any yaml_set_max_nest_level call."
+        condition01 :[]char "Admit YAML_DECLARE(int) as the exact signed-int return ABI before extracting the primitive result."
+    ---
+    Fixture:
+        entry :[]char "capi_1a91736824a0826b"
+        adapter :[]char "document\\config\\yaml_get_max_nest_level"
+        call :[]char "document\\config\\yaml_get_max_nest_level"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: document\config\yaml_get_max_nest_level()
+    ---
+    Tests:
+        file :[]char "documents_libyaml.help.lm2"
+        entry :[]char "C99Help_documents_libyaml\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_documents_libyaml\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read the default nesting limit of the pinned parser."
+        behavior:
+            return: int
+            check:
+                actual00 :int C99Help_documents_libyaml\Examples\usage\run()
+                if: actual00 != (1000)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libyaml/src/parser.c"
+            line :int 67
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "MAX_NESTING_LEVEL is initialized to 1000."
+            sha256 :[]char "07166f896195b6244eacc11b582dd0eeae9ae0eba5e077b794f830c2f5a5729a"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libyaml/src/parser.c"
+            line :int 172
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Getter returns the current nesting limit."
+            sha256 :[]char "07166f896195b6244eacc11b582dd0eeae9ae0eba5e077b794f830c2f5a5729a"
+        upstream000:
+            url :[]char "https://codeload.github.com/yaml/libyaml/tar.gz/1ebd83d894d4fc476a23977e85a2164c28aadf6b"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/yaml/libyaml"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://github.com/yaml/libyaml/releases/tag/0.2.7"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libyaml/src/parser.c"
+            line :int 172
+            kind :[]char "c_source"
+            symbol :[]char "yaml_get_max_nest_level"
+            sha256 :[]char "07166f896195b6244eacc11b582dd0eeae9ae0eba5e077b794f830c2f5a5729a"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=en#line-172"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-172"

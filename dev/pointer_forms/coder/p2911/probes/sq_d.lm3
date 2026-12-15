@@ -1,0 +1,11 @@
+# sq_d, 4 Dec 2026 (coder): the three square defects of the inventory S3 in one tree (D1 glued compact production, D2 glued axis rule, D3 the conditional colon against the slice colon).
+Case:
+    int: flag 1
+    run:
+        A[*]B
+        A [*] B
+        A [*1:0] B
+        A [* 1:0] B
+        a[flag ? 1 : 2:6]
+        a[flag ? 1 : 2 : 6]
+        a[(flag ? 1 : 2):6]

@@ -1,0 +1,2 @@
+nextTime :double 2.0
+int: status := math\ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2

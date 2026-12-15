@@ -1,0 +1,15 @@
+# v3 (Fable, section 20.6): K(return: 1) in D; the record const: holds K(return: 2) and below it
+# Inner(return: K()). The nearer level answers first: 2.
+@: D (
+    return: int
+    K(return: 1)
+    const:
+        K(return: 2)
+        Inner(return: K())
+    end: const
+    Call(return: Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

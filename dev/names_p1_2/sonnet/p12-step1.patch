@@ -1,0 +1,33 @@
+diff --git a/selfbuild/src/l2src/l2_graph_build.lm2 b/selfbuild/src/l2src/l2_graph_build.lm2
+index 1a3583d..d2b5c42 100644
+--- a/selfbuild/src/l2src/l2_graph_build.lm2
++++ b/selfbuild/src/l2src/l2_graph_build.lm2
+@@ -1172,19 +1172,22 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
+             ---
+         ---
+     ---
+-    # A base of char engages the construction of an array only for a written square literal: without one the Frame is
+-    # left to the later branches, as it was before the base was known. With one, every number among the elements is
+-    # received by the char row here, at its place (lm_graph_char_literals); what the row does not take is refused.
++    # A char head with a written value that is not square stays a Frame, left to the later branches. A char head
++    # without a value is the typed place an int head is (TYPE_DECLARATION_FORMS.md:92-96). With a square literal, every
++    # number among the elements is received by the char row here, at its place (lm_graph_char_literals); what the row
++    # does not take is refused.
+     size_t@: char_axes 0
+     size_t: char_rank 0U
+     size_t: char_depth 0U
+     int: char_base 0
+     if: c.lmx_types_reference_details(g\arena, reference, @ char_axes, @ char_rank, @ char_depth, @ char_base) != 0 && char_base = c.LMX_TYPE_CHAR
+-        if: item = 0 || (item\flags & c.LM_P0_NODE_SQUARE) = 0U
++        if: item != 0 && (item\flags & c.LM_P0_NODE_SQUARE) = 0U
+             return: 0
+         ---
+-        if: lm_graph_char_literals(g, lm_graph_p0_structure(item)) = 0
+-            return: 2
++        if: item != 0
++            if: lm_graph_char_literals(g, lm_graph_p0_structure(item)) = 0
++                return: 2
++            ---
+         ---
+     ---
+     if: bytes[0] = '@' && item != 0

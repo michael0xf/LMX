@@ -1,0 +1,2 @@
+address :@ml\kann\kad_node_t ml\kann\kad_matmul(x y)
+hasAddress :int (address != 0)

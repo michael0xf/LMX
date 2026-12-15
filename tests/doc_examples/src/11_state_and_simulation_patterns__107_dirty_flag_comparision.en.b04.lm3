@@ -1,0 +1,41 @@
+CachedMaximum:
+    values :@ 0
+    dirty :int 1
+    cached :int 0
+    rebuilds :int 0
+
+CacheMake:
+    values :[]int
+    return: @
+    make:
+        state :@ (merge(@CachedMaximum, ()))
+        return: CacheWrite\reset(state values)
+
+CacheWrite:
+    state :@CachedMaximum
+    values :[]int
+    int: index value
+    return: @
+    reset:
+        owned :[]int [copy(values)]
+        state\values := @owned
+        state\dirty := 1
+        return: state
+    set:
+        throws: InvalidIndex
+        if: index < 0 || index >= length(state\values)
+            throw: InvalidIndex()
+        state\values[index] := value
+        state\dirty := 1
+        return: state
+
+CacheRead:
+    state :@CachedMaximum
+    return: int
+    get:
+        throws: copy(@(Maximum\calculate\throws))
+        if: state\dirty != 0
+            state\cached := Maximum\calculate(state\values)
+            state\dirty := 0
+            state\rebuilds += 1
+        return: state\cached

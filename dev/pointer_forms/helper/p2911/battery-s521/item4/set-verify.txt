@@ -1,0 +1,5 @@
+set copied from /mnt/c/Nyasha_Planet/LMX/dev/leaf_writer/sonnet/controls/frame_read at 2026-12-05 16:32:50 -0300
+EXPECTED.tsv:
+ad467694384e898c4cceff1ecae3c8d48e906097c2f642b715144b5dd3cd968f  /home/mtk/bats521/item4/set/EXPECTED.tsv
+programs: 107 files
+VERIFY: byte-identical copy

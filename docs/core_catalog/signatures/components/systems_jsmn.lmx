@@ -1,0 +1,44 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99SignatureData_systems_jsmn:
+    d_1d3a7885ac6fe7591ba8:
+        @BridgeAbi\Pointer: arg_parser arg_js
+        arg_len :size_t
+        arg_tokens :@BridgeAbi\Pointer
+        arg_num_tokens :size_t
+        return: int
+    d_2bf77991cd0ba1717b27:
+        arg_token :@BridgeAbi\Pointer
+        arg_type :@BridgeAbi\NativeValue
+        int: arg_start arg_end
+    d_67508b76ce2dab5daca1:
+        @BridgeAbi\Pointer: arg_parser arg_tokens
+        arg_num_tokens :size_t
+        return: @BridgeAbi\Pointer
+
+C99Signatures_systems_jsmn:
+    Facades:
+        jsmn_init :: document\json\jsmn\case\ref_jsmn_parser\parser_to_void
+        jsmn_parse :: document\json\jsmn\case\mixed_ref_jsmn_parser_const_char_ptr_const_size_t_ref_jsmntok_t_const_uint\parser_js_len_tokens_num_tokens_to_int
+    Native:
+        jsmn_alloc_token :: C99SignatureData_systems_jsmn\d_67508b76ce2dab5daca1
+        jsmn_fill_token :: C99SignatureData_systems_jsmn\d_2bf77991cd0ba1717b27
+        jsmn_init :: document\json\jsmn\case\ref_jsmn_parser\parser_to_void
+        jsmn_parse :: document\json\jsmn\case\mixed_ref_jsmn_parser_const_char_ptr_const_size_t_ref_jsmntok_t_const_uint\parser_js_len_tokens_num_tokens_to_int
+        jsmn_parse_primitive :: C99SignatureData_systems_jsmn\d_1d3a7885ac6fe7591ba8
+        jsmn_parse_string :: C99SignatureData_systems_jsmn\d_1d3a7885ac6fe7591ba8
+
+C99SignatureIndex_systems_jsmn:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "systems:jsmn"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_8cc94ccc45e4b33d :@ ("jsmn_parse_string";"static_header_function";"";"C99Signatures_systems_jsmn\\Native\\jsmn_parse_string";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_systems_jsmn\\Entries\\capi_8cc94ccc45e4b33d";"")
+        capi_9ce7ca0b18ad1db1 :@ ("jsmn_init";"function";"C99Signatures_systems_jsmn\\Facades\\jsmn_init";"C99Signatures_systems_jsmn\\Native\\jsmn_init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_systems_jsmn\\Entries\\capi_9ce7ca0b18ad1db1";"")
+        capi_b1195cdde2e425a5 :@ ("jsmn_fill_token";"static_header_function";"";"C99Signatures_systems_jsmn\\Native\\jsmn_fill_token";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_systems_jsmn\\Entries\\capi_b1195cdde2e425a5";"")
+        capi_b68087f984a35ebb :@ ("jsmn_parse";"function";"C99Signatures_systems_jsmn\\Facades\\jsmn_parse";"C99Signatures_systems_jsmn\\Native\\jsmn_parse";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_systems_jsmn\\Entries\\capi_b68087f984a35ebb";"")
+        capi_e9b339eb7274afe3 :@ ("jsmn_parse_primitive";"static_header_function";"";"C99Signatures_systems_jsmn\\Native\\jsmn_parse_primitive";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_systems_jsmn\\Entries\\capi_e9b339eb7274afe3";"")
+        capi_ef7cf2e1c462cf8d :@ ("jsmn_alloc_token";"static_header_function";"";"C99Signatures_systems_jsmn\\Native\\jsmn_alloc_token";"";"";"SOURCE_DECLARATION_CONTRACT_ONLY";"implementation_helper";"C99AdapterPlans_systems_jsmn\\Entries\\capi_ef7cf2e1c462cf8d";"")

@@ -1,0 +1,2 @@
+measured :size_t math\spline\tinyspline\ts_bspline_num_knots(spline)
+atLeast16 :int (measured >= 16)

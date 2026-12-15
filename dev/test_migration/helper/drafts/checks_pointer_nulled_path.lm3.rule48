@@ -1,0 +1,22 @@
+# Slice C2 (пин: отказ 3) — обнуление ссылочных полей Observed, затем seen.
+# Перевод (правило 48). Негативный; контроль — та же запись без обнулений.
+@: Observed (
+    int: seen 0
+    @: p 0
+    @: q int
+)
+@: main_case (
+    @: A (
+        int: v 1
+    )
+    int: x 5
+    main:
+        int: kk 0
+        Observed\p := A
+        Observed\p := 0
+        Observed\q := @x
+        Observed\q := 0
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

@@ -1,0 +1,24 @@
+# Autofill (the book, #binding-autofill): an own input with no actual and no value takes, at entry, the value of the
+# same-named place of the immediate caller.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    int: x
+    return: int
+    callee(
+        return: x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        return: CalleeArea\callee()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

@@ -1,0 +1,1 @@
+int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0

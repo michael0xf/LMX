@@ -1,0 +1,8 @@
+s:
+===
+
+===
+c.puts(s)
+c.puts("|")
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

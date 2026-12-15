@@ -1,0 +1,16 @@
+PairOperation :: (int: a b; return: int)
+
+Candidate:
+    int: b a
+    return: int
+    encode:
+        return: b * 10 + a
+
+SignatureProbe:
+    return: int
+    run:
+        selected :@PairOperation @(Candidate\encode)
+        int:
+            first := selected(a := 2, b := 7)
+            second := Candidate\encode(a := 2, b := 7)
+        return: first * 100 + second

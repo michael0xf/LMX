@@ -1,0 +1,88 @@
+C99Help_http_parser_llhttp:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "http_parser:llhttp"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/http_parser_llhttp.lmx"
+    methodGuide :[]char "help/http_parser_llhttp.md#method-capi_1a66d89f3f5099e5"
+    Brief:
+        title :[]char "HTTP message versions"
+        summary :[]char "Parse HTTP messages incrementally with explicit parser settings and optional synchronous callbacks."
+        operation :[]char "Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request."
+        nativeSymbol :[]char "llhttp_get_http_major"
+        cDeclaration :[]char "LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )"
+        nativeResult :[]char "uint8_t"
+        resultModel :[]char "uint8_t"
+        adapterResult :[]char "uint8_t"
+        version :[]char "9.4.4"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Версии сообщений HTTP"
+            summary :[]char "Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками."
+            operation :[]char "Чтение старшего номера версии HTTP, равного 1, после разбора полного запроса GET HTTP/1.1."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The fixture checks HPE_OK before inspecting version fields and keeps parser settings/callbacks live through parsing."
+    ---
+    Fixture:
+        entry :[]char "capi_1a66d89f3f5099e5"
+        adapter :[]char "net\\http\\llhttp_get_http_major"
+        call :[]char "net\\http\\llhttp_get_http_major"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "parser"
+            meaning :[]char "Live LLHTTP request parser after successful llhttp_execute of ASCII \"GET / HTTP/1.1\\r\\nHost: example\\r\\n\\r\\n\" using initialized settings."
+    ---
+    Examples:
+        usage:
+            parser :@net\http\llhttp\llhttp_t
+            return: uint8_t
+            run:
+                return: net\http\llhttp_get_http_major(parser)
+    ---
+    Tests:
+        file :[]char "http_parser_llhttp.help.lm2"
+        entry :[]char "C99Help_http_parser_llhttp\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_http_parser_llhttp\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request."
+        behavior:
+            parser :@net\http\llhttp\llhttp_t
+            return: int
+            check:
+                input00_00 :@net\http\llhttp\llhttp_t parser
+                actual00 :uint8_t C99Help_http_parser_llhttp\Examples\usage\run(input00_00)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/llhttp/src/api.c"
+            line :int 89
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The getter returns parser->http_major."
+            sha256 :[]char "0f8590206fe2f264db2825401b5fb856b979ee1363dc88b06f36dc9577afb941"
+        upstream000:
+            url :[]char "https://codeload.github.com/nodejs/llhttp/tar.gz/refs/tags/release/v9.4.4"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/nodejs/llhttp/releases/tag/release/v9.4.4"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/llhttp/src/api.c"
+            line :int 89
+            kind :[]char "c_source"
+            symbol :[]char "llhttp_get_http_major"
+            sha256 :[]char "0f8590206fe2f264db2825401b5fb856b979ee1363dc88b06f36dc9577afb941"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-89"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-89"

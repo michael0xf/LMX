@@ -1,0 +1,2 @@
+address :@document\xml\libxml2\xmlDoc document\xml\libxml2\xmlParseFile(filename)
+hasAddress :int (address != 0)

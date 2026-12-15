@@ -1,0 +1,10 @@
+# Slice R6 / R6-2 (1): `@: p Model` names the type p, which the common body construction refuses as unknown, where it stands.
+Model:
+    size_t: x 1U
+end: Model
+
+R: merge: Model
+    @: p Model
+end: merge
+sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
+return

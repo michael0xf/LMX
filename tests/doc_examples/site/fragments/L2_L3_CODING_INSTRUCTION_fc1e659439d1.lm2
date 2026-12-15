@@ -1,0 +1,19 @@
+refs:
+    arena_refs_item:
+        arena :@Arena
+        refs :@Lmx
+        item :@
+        return: int
+        append:
+            if: room\grow(need := refs\length + 1U) != 0
+                return: 1
+            refs\storage[refs\length] := item
+            refs\length := refs\length + 1U
+            return: 0
+        room:
+            need :size_t
+            return: int
+            grow:
+                if: need <= reserve\of(arena refs)
+                    return: 0
+                return: reserve\extend(arena refs need)

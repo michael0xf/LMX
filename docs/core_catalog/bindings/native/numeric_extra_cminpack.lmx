@@ -1,0 +1,386 @@
+C99Native_numeric_extra_cminpack:
+    component :[]char "numeric_extra:cminpack"
+    Types:
+        lmx_numeric_extra_cminpack_readonly_double_4d0578473b:
+            source :[]char "const double *"
+            role :[]char "parameter"
+        lmx_numeric_extra_cminpack_readonly_int_ea10642047:
+            source :[]char "const int *"
+            role :[]char "parameter"
+    Entries:
+        capi_7774c65c31c0e1dd:
+            symbol :[]char "chkder"
+            header :[]char "cminpack.h"
+            signature :[]char "void chkder ( int m , int n , const double * x , double * fvec , double * fjac , int ldfjac , double * xp , double * fvecp , int mode , double * err )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 311
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_124d7695c502971c:
+            symbol :[]char "covar"
+            header :[]char "cminpack.h"
+            signature :[]char "void covar ( int n , double * r , int ldr , const int * ipvt , double tol , double * wa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 343
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_int_ea10642047"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_87fc9bbdeb00a280:
+            symbol :[]char "covar1"
+            header :[]char "cminpack.h"
+            signature :[]char "int covar1 ( int m , int n , double fsumsq , double * r , int ldr , const int * ipvt , double tol , double * wa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 354
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_int_ea10642047"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_cdfb1223f9c4875b:
+            symbol :[]char "dogleg"
+            header :[]char "cminpack.h"
+            signature :[]char "void dogleg ( int n , const double * r , int lr , const double * diag , const double * qtb , double delta , double * x , double * wa1 , double * wa2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 359
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_aa549ecdc1e6355d:
+            symbol :[]char "dpmpar"
+            header :[]char "cminpack.h"
+            signature :[]char "double dpmpar ( int i )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 316
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_a3b86c2a6774e584:
+            symbol :[]char "enorm"
+            header :[]char "cminpack.h"
+            signature :[]char "double enorm ( int n , const double * x )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 319
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_0938c6c6897a4a61:
+            symbol :[]char "fdjac1"
+            header :[]char "cminpack.h"
+            signature :[]char "int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const double * fvec , double * fjac , int ldfjac , int ml , int mu , double epsfcn , double * wa1 , double * wa2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 334
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_6597ddabd45c6292:
+            symbol :[]char "fdjac2"
+            header :[]char "cminpack.h"
+            signature :[]char "int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , const double * fvec , double * fjac , int ldfjac , double epsfcn , double * wa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 325
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_ac25b6f8d8f3096c:
+            symbol :[]char "hybrd"
+            header :[]char "cminpack.h"
+            signature :[]char "int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double xtol , int maxfev , int ml , int mu , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 223
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_2ba09feffb6cabc4:
+            symbol :[]char "hybrd1"
+            header :[]char "cminpack.h"
+            signature :[]char "int hybrd1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double tol , double * wa , int lwa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 215
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_8171e2837f370054:
+            symbol :[]char "hybrj"
+            header :[]char "cminpack.h"
+            signature :[]char "int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double xtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 241
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_7369ca7ac0515fd8:
+            symbol :[]char "hybrj1"
+            header :[]char "cminpack.h"
+            signature :[]char "int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , double * wa , int lwa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 233
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_145d7be088dce97c:
+            symbol :[]char "lmder"
+            header :[]char "cminpack.h"
+            signature :[]char "int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 282
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_426e4f1dc54bb345:
+            symbol :[]char "lmder1"
+            header :[]char "cminpack.h"
+            signature :[]char "int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 273
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_ebba22cf594ca118:
+            symbol :[]char "lmdif"
+            header :[]char "cminpack.h"
+            signature :[]char "int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double ftol , double xtol , double gtol , int maxfev , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 261
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_cedcb3f6954005a6:
+            symbol :[]char "lmdif1"
+            header :[]char "cminpack.h"
+            signature :[]char "int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double tol , int * iwa , double * wa , int lwa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 252
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_18d5e629fc8b1c52:
+            symbol :[]char "lmpar"
+            header :[]char "cminpack.h"
+            signature :[]char "void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double delta , double * par , double * x , double * sdiag , double * wa1 , double * wa2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 380
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_int_ea10642047"
+                item1 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_b23100bb9a977a8d:
+            symbol :[]char "lmstr"
+            header :[]char "cminpack.h"
+            signature :[]char "int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 302
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_0bc0c6425b59a728:
+            symbol :[]char "lmstr1"
+            header :[]char "cminpack.h"
+            signature :[]char "int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 294
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_c2c36b97ffc4f9f5:
+            symbol :[]char "qform"
+            header :[]char "cminpack.h"
+            signature :[]char "void qform ( int m , int n , double * q , int ldq , double * wa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 371
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_a50d792843e5bdbb:
+            symbol :[]char "qrfac"
+            header :[]char "cminpack.h"
+            signature :[]char "void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int lipvt , double * rdiag , double * acnorm , double * wa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 363
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_1c4b0c1a60bf29d9:
+            symbol :[]char "qrsolv"
+            header :[]char "cminpack.h"
+            signature :[]char "void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double * x , double * sdiag , double * wa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 367
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_int_ea10642047"
+                item1 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_51818d7d8ba22d95:
+            symbol :[]char "r1mpyq"
+            header :[]char "cminpack.h"
+            signature :[]char "void r1mpyq ( int m , int n , double * a , int lda , const double * v , const double * w )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 377
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_714df8fa0032c0f6:
+            symbol :[]char "r1updt"
+            header :[]char "cminpack.h"
+            signature :[]char "void r1updt ( int m , int n , double * s , int ls , const double * u , double * v , double * w , int * sing )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 374
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"
+        capi_0ae54311ed6ae7be:
+            symbol :[]char "rwupdt"
+            header :[]char "cminpack.h"
+            signature :[]char "void rwupdt ( int n , double * r , int ldr , const double * w , double * b , double * alpha , double * cos , double * sin )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 385
+            Aliases:
+                item0 :[]char "lmx_numeric_extra_cminpack_readonly_double_4d0578473b"
+            Conditions:
+                item0 :[]char "isolated header preprocessing; dependency includes masked"
+            Targets:
+                item0 :[]char "LMX::cminpack"

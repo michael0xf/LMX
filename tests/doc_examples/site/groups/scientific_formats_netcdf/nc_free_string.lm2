@@ -1,0 +1,1 @@
+int: status := document\netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0

@@ -1,0 +1,2 @@
+address :@tensor\utensil\ut_tensor tensor\utensil\ut_randn(ndim dim mean stddev dev)
+hasAddress :int (address != 0)

@@ -1,0 +1,3 @@
+probe:
+    run:
+        int: r c.puts("x")

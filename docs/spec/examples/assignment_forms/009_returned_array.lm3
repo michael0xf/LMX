@@ -1,0 +1,16 @@
+ValuesProducer:
+    return: @
+    make:
+        values :[]int [20 30 10]
+        return: values
+
+ReturnedArray:
+    return: @
+    run:
+        throws: copy(@(`:=`\throws))
+        int:
+            a := 1
+            b := 2
+            c := 3
+        (a b c) := ValuesProducer\make()
+        return: (a b c)

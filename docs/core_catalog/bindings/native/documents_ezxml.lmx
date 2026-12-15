@@ -1,0 +1,301 @@
+C99Native_documents_ezxml:
+    component :[]char "documents:ezxml"
+    Types:
+        lmx_documents_ezxml_readonly_char_1e105e2e39:
+            source :[]char "const char * *"
+            role :[]char "result"
+        lmx_documents_ezxml_readonly_char_5a2ccfaee5:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_documents_ezxml_readonly_char_8c60f8b37f:
+            source :[]char "const char *"
+            role :[]char "result"
+    Entries:
+        capi_5e5993d402406093:
+            symbol :[]char "ezxml_add_child"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 126
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_d40db43917262b03:
+            symbol :[]char "ezxml_attr"
+            header :[]char "ezxml.h"
+            signature :[]char "const char * ezxml_attr ( ezxml_t xml , const char * attr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 94
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+                item1 :[]char "lmx_documents_ezxml_readonly_char_8c60f8b37f"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_992928b90745f64e:
+            symbol :[]char "ezxml_child"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_child ( ezxml_t xml , const char * name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 77
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_23e3cb58bf89e52b:
+            symbol :[]char "ezxml_cut"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_cut ( ezxml_t xml )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 151
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_faee904cba24c597:
+            symbol :[]char "ezxml_error"
+            header :[]char "ezxml.h"
+            signature :[]char "const char * ezxml_error ( ezxml_t xml )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 116
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_8c60f8b37f"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_29727c81456c35c2:
+            symbol :[]char "ezxml_free"
+            header :[]char "ezxml.h"
+            signature :[]char "void ezxml_free ( ezxml_t xml )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 113
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_e15635c914c8e95e:
+            symbol :[]char "ezxml_get"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_get ( ezxml_t xml , ... )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "SOURCE_REQUIREMENTS"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 102
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+            Requirements:
+                item0 :[]char "variadic arguments require a finite typed specialization"
+        capi_e808c9fb7010b0a3:
+            symbol :[]char "ezxml_idx"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_idx ( ezxml_t xml , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 85
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_6f2046823b043242:
+            symbol :[]char "ezxml_insert"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 154
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_9bc2d779acaa09fb:
+            symbol :[]char "ezxml_new"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_new ( const char * name )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 119
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_e05c0ef009c8dde9:
+            symbol :[]char "ezxml_parse_fd"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_parse_fd ( int fd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 65
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_465a455d60beba97:
+            symbol :[]char "ezxml_parse_file"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_parse_file ( const char * file )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 68
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_1db9d26b8a0fa878:
+            symbol :[]char "ezxml_parse_fp"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_parse_fp ( FILE * fp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 73
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_fda3a8e750816438:
+            symbol :[]char "ezxml_parse_str"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_parse_str ( char * s , size_t len )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 60
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_98090be0e798bf9f:
+            symbol :[]char "ezxml_pi"
+            header :[]char "ezxml.h"
+            signature :[]char "const char * * ezxml_pi ( ezxml_t xml , const char * target )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char * *"
+            line :size_t 110
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+                item1 :[]char "lmx_documents_ezxml_readonly_char_1e105e2e39"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_de5b4a1fa60dd301:
+            symbol :[]char "ezxml_set_attr"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 141
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_bbe2b58e6c125af7:
+            symbol :[]char "ezxml_set_flag"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 148
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_d1e703225cac16c7:
+            symbol :[]char "ezxml_set_txt"
+            header :[]char "ezxml.h"
+            signature :[]char "ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "ezxml_t"
+            line :size_t 133
+            Aliases:
+                item0 :[]char "lmx_documents_ezxml_readonly_char_5a2ccfaee5"
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"
+        capi_3f78ca0b18a71760:
+            symbol :[]char "ezxml_toxml"
+            header :[]char "ezxml.h"
+            signature :[]char "char * ezxml_toxml ( ezxml_t xml )"
+            source :[]char "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char *"
+            line :size_t 106
+            Conditions:
+                item0 :[]char "ifndef _EZXML_H"
+            Targets:
+                item0 :[]char "LMX::ezxml"

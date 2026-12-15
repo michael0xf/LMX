@@ -1,0 +1,19 @@
+# Initialize these direct forms before translating user expressions.
+# asOperand publications register themselves; adaptive profiles register the
+# real prepared method, never their construction factory.
+
+RegisterPublicOperators:
+    register:
+        FxRegisterOperator\register(@(FxToOperand\`->`), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(FxIdentity\identity), @(FxOperatorTemplates\prefix))
+        FxRegisterOperator\register(@(FxMaybeBindOperand\bind), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(FxResultBindOperand\bind), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(FxRecordOperands\record), @(FxOperatorTemplates\suffix))
+        FxRegisterOperator\register(@(RxThenOperand\then), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(RxRepeatOperands\times), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(RxRepeatOperands\atLeast), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(RxRepeatOperands\atMost), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(RxOptionalOperand\optional), @(FxOperatorTemplates\suffix))
+        FxRegisterOperator\register(@(FxBetween\between), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(FxIterateUntilStop\iterateUntilStop), @(FxOperatorTemplates\binary))
+        FxRegisterOperator\register(@(FxValueType\type), @(FxOperatorTemplates\suffix))

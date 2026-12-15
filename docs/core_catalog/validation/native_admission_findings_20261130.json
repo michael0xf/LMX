@@ -1,0 +1,1858 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "scope": "Explicitly reviewed definitions in pinned source and selected native archives; not a blanket missing-nm classification. Preserve all declarations and stable IDs.",
+  "source_archive": "LMX-30-Nov-2026-3.tar.gz",
+  "source_archive_sha256": "4e5e3d59916c1c3428fe6efa7b811df32de94641b58d9bc3f80f9598498fd55d",
+  "entries": [
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_b0bb096e16acb95b",
+      "symbol": "liquid_vectorcf_init",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 11093
+      },
+      "reason": "Public generated API declares vector init/pnorm/sumsq, but retained portable/SIMD vector implementations provide no matching templates or definitions; norm/normalize and other vector operations are separate working functions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorcf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_norm.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_0e38ab058af05a89",
+      "symbol": "liquid_vectorcf_pnorm",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 11093
+      },
+      "reason": "Public generated API declares vector init/pnorm/sumsq, but retained portable/SIMD vector implementations provide no matching templates or definitions; norm/normalize and other vector operations are separate working functions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorcf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_norm.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_4a4efd7a166ac5e4",
+      "symbol": "liquid_vectorcf_sumsq",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 11093
+      },
+      "reason": "Public generated API declares vector init/pnorm/sumsq, but retained portable/SIMD vector implementations provide no matching templates or definitions; norm/normalize and other vector operations are separate working functions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorcf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_norm.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_a8644c103975aab8",
+      "symbol": "liquid_vectorf_init",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 11092
+      },
+      "reason": "Public generated API declares vector init/pnorm/sumsq, but retained portable/SIMD vector implementations provide no matching templates or definitions; norm/normalize and other vector operations are separate working functions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorcf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_norm.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_7ef07890663f7be8",
+      "symbol": "liquid_vectorf_pnorm",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 11092
+      },
+      "reason": "Public generated API declares vector init/pnorm/sumsq, but retained portable/SIMD vector implementations provide no matching templates or definitions; norm/normalize and other vector operations are separate working functions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorcf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_norm.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_97972fa471d7d59d",
+      "symbol": "liquid_vectorf_sumsq",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 11092
+      },
+      "reason": "Public generated API declares vector init/pnorm/sumsq, but retained portable/SIMD vector implementations provide no matching templates or definitions; norm/normalize and other vector operations are separate working functions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vectorcf.port.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/vector/src/vector_norm.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_77bf02802b8b9abe",
+      "symbol": "modem_copy",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8966
+      },
+      "reason": "Backward-compatible modem API declares modem_copy, but modem.shim.c has no copy wrapper. modemcf_copy exists under its own public symbol; no modem_copy alias is defined.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/modem/src/modem.shim.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/modem/src/modem_common.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_809342120ac699ce",
+      "symbol": "poly_findroots_bairstow",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8156
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_171fdad98ae31e9c",
+      "symbol": "poly_findroots_durandkerner",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8156
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_9dc111f7a461d871",
+      "symbol": "polyc_findroots_bairstow",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8164
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_0f32d2228a61ca86",
+      "symbol": "polyc_findroots_durandkerner",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8164
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_117a5fcd194c62d6",
+      "symbol": "polycf_findroots_bairstow",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8168
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_c58b131823cdf0ca",
+      "symbol": "polycf_findroots_durandkerner",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8168
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_1fa607c128c66e8e",
+      "symbol": "polyf_findroots_bairstow",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8160
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_7f4dcfac3dc36578",
+      "symbol": "polyf_findroots_durandkerner",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 8160
+      },
+      "reason": "Generic public POLY API declares this root-finding specialization, but no matching POLY template or per-type wrapper exists. Internal liquid_poly_findroots_* names are distinct definitions, not macro/ABI aliases of these public spellings.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/polyf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/poly.findroots.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_d91f8fe106895be7",
+      "symbol": "resamp_cccf_get_scale",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 5202
+      },
+      "action": "outside_selected_profile",
+      "actionUnavailableFlag": true,
+      "selectedProfile": "Pinned Liquid-DSP filter_cccf.c/filter_crcf.c/filter_rrrf.c select fixed-point-phase resamp.fixed.proto.c, not floating-point-phase resamp.proto.c.",
+      "reason": "Scale accessors are implemented only by the retained alternative floating-point-phase template. The selected fixed-point-phase template provides no scale accessors; its production instantiations export none. This does not forbid a separately admitted future floating-point-phase target.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_crcf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.fixed.proto.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.proto.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "set": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_0d6381a2b45ac2f5",
+      "symbol": "resamp_cccf_set_scale",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 5202
+      },
+      "action": "outside_selected_profile",
+      "actionUnavailableFlag": true,
+      "selectedProfile": "Pinned Liquid-DSP filter_cccf.c/filter_crcf.c/filter_rrrf.c select fixed-point-phase resamp.fixed.proto.c, not floating-point-phase resamp.proto.c.",
+      "reason": "Scale accessors are implemented only by the retained alternative floating-point-phase template. The selected fixed-point-phase template provides no scale accessors; its production instantiations export none. This does not forbid a separately admitted future floating-point-phase target.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_crcf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.fixed.proto.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.proto.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "set": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_56529b48446f92e8",
+      "symbol": "resamp_crcf_get_scale",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 5197
+      },
+      "action": "outside_selected_profile",
+      "actionUnavailableFlag": true,
+      "selectedProfile": "Pinned Liquid-DSP filter_cccf.c/filter_crcf.c/filter_rrrf.c select fixed-point-phase resamp.fixed.proto.c, not floating-point-phase resamp.proto.c.",
+      "reason": "Scale accessors are implemented only by the retained alternative floating-point-phase template. The selected fixed-point-phase template provides no scale accessors; its production instantiations export none. This does not forbid a separately admitted future floating-point-phase target.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_crcf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.fixed.proto.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.proto.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "set": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_6d84e3a845a89c85",
+      "symbol": "resamp_crcf_set_scale",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 5197
+      },
+      "action": "outside_selected_profile",
+      "actionUnavailableFlag": true,
+      "selectedProfile": "Pinned Liquid-DSP filter_cccf.c/filter_crcf.c/filter_rrrf.c select fixed-point-phase resamp.fixed.proto.c, not floating-point-phase resamp.proto.c.",
+      "reason": "Scale accessors are implemented only by the retained alternative floating-point-phase template. The selected fixed-point-phase template provides no scale accessors; its production instantiations export none. This does not forbid a separately admitted future floating-point-phase target.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_crcf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.fixed.proto.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.proto.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "set": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_f4078595de5d3916",
+      "symbol": "resamp_rrrf_get_scale",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 5192
+      },
+      "action": "outside_selected_profile",
+      "actionUnavailableFlag": true,
+      "selectedProfile": "Pinned Liquid-DSP filter_cccf.c/filter_crcf.c/filter_rrrf.c select fixed-point-phase resamp.fixed.proto.c, not floating-point-phase resamp.proto.c.",
+      "reason": "Scale accessors are implemented only by the retained alternative floating-point-phase template. The selected fixed-point-phase template provides no scale accessors; its production instantiations export none. This does not forbid a separately admitted future floating-point-phase target.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_crcf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.fixed.proto.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.proto.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "set": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_4b9cc68419a514f8",
+      "symbol": "resamp_rrrf_set_scale",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 5192
+      },
+      "action": "outside_selected_profile",
+      "actionUnavailableFlag": true,
+      "selectedProfile": "Pinned Liquid-DSP filter_cccf.c/filter_crcf.c/filter_rrrf.c select fixed-point-phase resamp.fixed.proto.c, not floating-point-phase resamp.proto.c.",
+      "reason": "Scale accessors are implemented only by the retained alternative floating-point-phase template. The selected fixed-point-phase template provides no scale accessors; its production instantiations export none. This does not forbid a separately admitted future floating-point-phase target.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_crcf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/filter_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.fixed.proto.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/filter/src/resamp.proto.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "set": {
+        "availability": "outside_selected_profile",
+        "ffi_disposition": "outside_selected_profile"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_013eedb0f79a86bb",
+      "symbol": "symtrack_rrrf_adjust_frequency",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_2c540e890fb3a738",
+      "symbol": "symtrack_rrrf_adjust_phase",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_b1b5ec780ece677c",
+      "symbol": "symtrack_rrrf_create",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_f190add9301b3fa2",
+      "symbol": "symtrack_rrrf_create_default",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_03c689bd644b2f4e",
+      "symbol": "symtrack_rrrf_destroy",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_f228807633edba96",
+      "symbol": "symtrack_rrrf_execute",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_32d68101cf100a11",
+      "symbol": "symtrack_rrrf_execute_block",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_dfa33606af8d558f",
+      "symbol": "symtrack_rrrf_get_bandwidth",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_eec915961345aa5c",
+      "symbol": "symtrack_rrrf_get_beta",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_c035ff596806c80f",
+      "symbol": "symtrack_rrrf_get_ftype",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_0aaf2048b5696631",
+      "symbol": "symtrack_rrrf_get_k",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_645f6a76d355f107",
+      "symbol": "symtrack_rrrf_get_m",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_460c4778e9c95902",
+      "symbol": "symtrack_rrrf_get_modscheme",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_e889bd8411cbb7a0",
+      "symbol": "symtrack_rrrf_print",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_f3baf8bfc919497e",
+      "symbol": "symtrack_rrrf_reset",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_4744ad802839fb0b",
+      "symbol": "symtrack_rrrf_set_bandwidth",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_5f9fe4faab3eb300",
+      "symbol": "symtrack_rrrf_set_eq_cm",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_04187354ecb3ee8a",
+      "symbol": "symtrack_rrrf_set_eq_dd",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_3d53b22cc449aad5",
+      "symbol": "symtrack_rrrf_set_eq_off",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:liquid_dsp",
+      "id": "capi_2bf56faadc73a478",
+      "symbol": "symtrack_rrrf_set_modscheme",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "line": 7786
+      },
+      "reason": "Public header expands real symtrack_rrrf declarations, but retained framing_rrrf.c never defines SYMTRACK or includes symtrack.proto.c. Only complex symtrack_cccf is instantiated in framing_cccf.c; no real instance is built.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_rrrf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/framing_cccf.c",
+        "third_party/lmx_c99_compact/vendor/liquid_dsp/src/framing/src/symtrack.proto.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a"
+    },
+    {
+      "component": "acoustic:quiet",
+      "id": "capi_92bd1a36c7925ba7",
+      "symbol": "quiet_encoder_set_emit_blocking",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+        "line": 809
+      },
+      "reason": "Header-only declaration in pinned source: no definition or macro alias occurs in retained quiet sources; production archive has no symbol. Existing quiet_encoder_set_blocking/nonblocking have a different, send-side contract.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+        "third_party/lmx_c99_compact/vendor/quiet/src/encoder.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "573158b39ea44a2c80310d086eb5a4df8fc139a07354bfe4d628eeb3f39c2f95"
+    },
+    {
+      "component": "acoustic:quiet",
+      "id": "capi_f012e4e3e11e5ee1",
+      "symbol": "quiet_encoder_set_emit_nonblocking",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+        "line": 820
+      },
+      "reason": "Header-only declaration in pinned source: no definition or macro alias occurs in retained quiet sources; production archive has no symbol. Existing quiet_encoder_set_blocking/nonblocking have a different, send-side contract.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h",
+        "third_party/lmx_c99_compact/vendor/quiet/src/encoder.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "573158b39ea44a2c80310d086eb5a4df8fc139a07354bfe4d628eeb3f39c2f95"
+    },
+    {
+      "component": "archives:lzma_sdk",
+      "id": "capi_891e9f66a39807ee",
+      "symbol": "SzArEx_GetFolderFullPackSize",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h",
+        "line": 138
+      },
+      "reason": "7z.h retains declarations without definitions or aliases in the pinned C sources, including selected 7zArcIn.c. This is separate from the intentional Z7_EXTRACT_ONLY exclusions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h",
+        "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zArcIn.c",
+        "third_party/lmx_c99_compact/extensions/archives/CMakeLists.txt"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "b3f59ce743927000b704d925aa6e31795c572acb43814a7e50ebbcc785bfccf1"
+    },
+    {
+      "component": "archives:lzma_sdk",
+      "id": "capi_402528a16b0f02bc",
+      "symbol": "SzArEx_GetFolderStreamPos",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h",
+        "line": 137
+      },
+      "reason": "7z.h retains declarations without definitions or aliases in the pinned C sources, including selected 7zArcIn.c. This is separate from the intentional Z7_EXTRACT_ONLY exclusions.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h",
+        "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zArcIn.c",
+        "third_party/lmx_c99_compact/extensions/archives/CMakeLists.txt"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "b3f59ce743927000b704d925aa6e31795c572acb43814a7e50ebbcc785bfccf1"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_d610d69a996555e0",
+      "symbol": "denoise",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 37
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_9642732f986c3705",
+      "symbol": "denoise_free",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 47
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_db1209f59b05c66c",
+      "symbol": "denoise_init",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 15
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_0c1d0e18a62c03e8",
+      "symbol": "getDWTRecCoeff",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 49
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_953e0b2b1aed8f89",
+      "symbol": "mad",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 52
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_b0e045fa22c4dbad",
+      "symbol": "modwtshrink",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 35
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_48c76368f5cc260a",
+      "symbol": "setDenoiseMethod",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 39
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_91b5dfa30ee38f07",
+      "symbol": "setDenoiseParameters",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 45
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_4c3dca67b4a11b16",
+      "symbol": "setDenoiseWTExtension",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 43
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_4590f3bda001078f",
+      "symbol": "setDenoiseWTMethod",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 41
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_b628ba5f93808aad",
+      "symbol": "sureshrink",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 33
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "base:wavelib",
+      "id": "capi_70adcb569b4fe9bf",
+      "symbol": "visushrink",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "line": 31
+      },
+      "reason": "Retained wauxlib.h declares this function, but no auxiliary denoising implementation exists in the current vendor tree or original LMX-30-Nov-2026-3.tar.gz; core 9-source wavelib target cannot provide it.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+        "third_party/lmx_c99_compact/cmake/Scientific.cmake"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "386dfeb62529ba10325823ebf38d3c7da53c2c5a2a6fe707d57d19767d515e22"
+    },
+    {
+      "component": "netsurf_extra:libdom",
+      "id": "capi_ddccbd493f1616c9",
+      "symbol": "dom_html_opt_group_element_get_form",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/libdom/include/dom/html/html_opt_group_element.h",
+        "line": 18
+      },
+      "reason": "Retained public declaration has no definition or alias anywhere in retained libdom sources and no selected production symbol.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/libdom/include/dom/html/html_opt_group_element.h",
+        "third_party/lmx_c99_compact/vendor/libdom/src/html/html_opt_group_element.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "86732ba3afd55c116c2460d61b40a85a35f3b14bb13c6cd52855f2954f497f3f"
+    },
+    {
+      "component": "nnom:nnom",
+      "id": "capi_700b76a322c16251",
+      "symbol": "avgpooling_build",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_avgpool.h",
+        "line": 35
+      },
+      "reason": "Layer header retains declaration with no implementation or alias in pinned nnom sources; selected native archive contains no symbol. Other working layer lifecycle functions do not provide this spelling.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/nnom/inc/layers",
+        "third_party/lmx_c99_compact/vendor/nnom/src/layers",
+        "third_party/lmx_c99_compact/extensions/nnom/CMakeLists.txt"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "adeb8597042322ac68db98ccc3d47bab00a2ef72cdd806ed508da85627b5dc15"
+    },
+    {
+      "component": "nnom:nnom",
+      "id": "capi_f75e4129521a3dce",
+      "symbol": "output_build",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_output.h",
+        "line": 32
+      },
+      "reason": "Layer header retains declaration with no implementation or alias in pinned nnom sources; selected native archive contains no symbol. Other working layer lifecycle functions do not provide this spelling.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/nnom/inc/layers",
+        "third_party/lmx_c99_compact/vendor/nnom/src/layers",
+        "third_party/lmx_c99_compact/extensions/nnom/CMakeLists.txt"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "1be00b737d337068c17290999497c811593c485284e3b0e0b269544be2bda17c"
+    },
+    {
+      "component": "nnom:nnom",
+      "id": "capi_c71e432e90c94d8a",
+      "symbol": "reshape_free",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/nnom/inc/layers/nnom_reshape.h",
+        "line": 47
+      },
+      "reason": "Layer header retains declaration with no implementation or alias in pinned nnom sources; selected native archive contains no symbol. Other working layer lifecycle functions do not provide this spelling.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/nnom/inc/layers",
+        "third_party/lmx_c99_compact/vendor/nnom/src/layers",
+        "third_party/lmx_c99_compact/extensions/nnom/CMakeLists.txt"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "2f17a00bef568553647ee25008a76ddc28848e40cf6f49b35bba16f619a9ba77"
+    },
+    {
+      "component": "scientific_formats:netcdf",
+      "id": "capi_9a4e5a4e9ba3f22d",
+      "symbol": "nc_filter_path_query",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h",
+        "line": 114
+      },
+      "reason": "Retained public declaration has no definition or alias in pinned netCDF source and no production symbol. For copy operations separate public nc_copy_data/nc_copy_data_all implementations exist; those are distinct entrypoints and signatures.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h",
+        "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h",
+        "third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "99f6ea9151b1ff97c4edba02ffd1f52ce006b5746da29439fe3756a0ae3a937d"
+    },
+    {
+      "component": "scientific_formats:netcdf",
+      "id": "capi_ecfbcbfadedf9650",
+      "symbol": "ncaux_copy_data",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h",
+        "line": 51
+      },
+      "reason": "Retained public declaration has no definition or alias in pinned netCDF source and no production symbol. For copy operations separate public nc_copy_data/nc_copy_data_all implementations exist; those are distinct entrypoints and signatures.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h",
+        "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h",
+        "third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "1b85edb53d5206dfdca561a807eaf6053345db1d6a3475906737171175604879"
+    },
+    {
+      "component": "scientific_formats:netcdf",
+      "id": "capi_fddf07b7e34051e8",
+      "symbol": "ncaux_copy_data_all",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h",
+        "line": 52
+      },
+      "reason": "Retained public declaration has no definition or alias in pinned netCDF source and no production symbol. For copy operations separate public nc_copy_data/nc_copy_data_all implementations exist; those are distinct entrypoints and signatures.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h",
+        "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h",
+        "third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "1b85edb53d5206dfdca561a807eaf6053345db1d6a3475906737171175604879"
+    },
+    {
+      "component": "text_hash_extra:isocline",
+      "id": "capi_2ba5b3b835203e44",
+      "symbol": "ic_completion_input",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h",
+        "line": 415
+      },
+      "reason": "Retained declaration has no exact definition or alias in pinned isocline sources and no selected symbol. ic_init_custom_alloc has a differently named implementation ic_init_custom_malloc in src/isocline.c; do not silently call an undeclared spelling. ic_completion_input has no implementation.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h",
+        "third_party/lmx_c99_compact/vendor/isocline/src/isocline.c",
+        "third_party/lmx_c99_compact/vendor/isocline/src/completions.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "b8f41b1c53af1f0bdcb9d8b5077a30451710e34d76732c8e9b4ddd1623ec06f3"
+    },
+    {
+      "component": "text_hash_extra:isocline",
+      "id": "capi_657f2b3320c8eced",
+      "symbol": "ic_init_custom_alloc",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h",
+        "line": 610
+      },
+      "reason": "Retained declaration has no exact definition or alias in pinned isocline sources and no selected symbol. ic_init_custom_alloc has a differently named implementation ic_init_custom_malloc in src/isocline.c; do not silently call an undeclared spelling. ic_completion_input has no implementation.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h",
+        "third_party/lmx_c99_compact/vendor/isocline/src/isocline.c",
+        "third_party/lmx_c99_compact/vendor/isocline/src/completions.c"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "b8f41b1c53af1f0bdcb9d8b5077a30451710e34d76732c8e9b4ddd1623ec06f3"
+    },
+    {
+      "component": "text_paths:utf8",
+      "id": "capi_54e0658770c43c1e",
+      "symbol": "utf8coll",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h",
+        "line": 429
+      },
+      "reason": "Unlike the other 38 header-implemented utf8 functions, utf8coll/utf8fry appear only as forward declarations in utf8.h, without bodies. LMX::utf8_headers is an INTERFACE target, so it cannot fill a missing definition.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/utf8/utf8.h",
+        "third_party/lmx_c99_compact/extensions/text_paths/CMakeLists.txt"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+    },
+    {
+      "component": "text_paths:utf8",
+      "id": "capi_dc43988428ce0c5f",
+      "symbol": "utf8fry",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h",
+        "line": 540
+      },
+      "reason": "Unlike the other 38 header-implemented utf8 functions, utf8coll/utf8fry appear only as forward declarations in utf8.h, without bodies. LMX::utf8_headers is an INTERFACE target, so it cannot fill a missing definition.",
+      "references": [
+        "third_party/lmx_c99_compact/vendor/utf8/utf8.h",
+        "third_party/lmx_c99_compact/extensions/text_paths/CMakeLists.txt"
+      ],
+      "actionUnavailableFlag": true,
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN",
+      "action": "declared_unimplemented",
+      "set": {
+        "availability": "declared_unimplemented",
+        "ffi_disposition": "unimplemented_declaration_contract"
+      },
+      "header_sha256": "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "id": "capi_5afbbd2e0744d75a",
+      "symbol": "tml_free",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h",
+        "line": 141
+      },
+      "header_sha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+      "reason": "TML_IMPLEMENTATION is compiled by extensions/media/adapters/tinymidiloader.c. Use tml.h from the LMX::tml target-generated C99 view; its named data payload and checked synchronous stream contract are shared by library and consumer. Original vendor header remains immutable; see extensions/media/TINY_MIDI_PROFILE.ru.md. Native linking/behavior tests do not validate LMX execution.",
+      "set": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "references": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/tinymidiloader.c",
+        "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py",
+        "third_party/lmx_c99_compact/extensions/media/tests/midi_check.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "id": "capi_4ad8a8d6d2152512",
+      "symbol": "tml_get_info",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h",
+        "line": 135
+      },
+      "header_sha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+      "reason": "TML_IMPLEMENTATION is compiled by extensions/media/adapters/tinymidiloader.c. Use tml.h from the LMX::tml target-generated C99 view; its named data payload and checked synchronous stream contract are shared by library and consumer. Original vendor header remains immutable; see extensions/media/TINY_MIDI_PROFILE.ru.md. Native linking/behavior tests do not validate LMX execution.",
+      "set": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "references": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/tinymidiloader.c",
+        "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py",
+        "third_party/lmx_c99_compact/extensions/media/tests/midi_check.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "id": "capi_7a84557756d9192b",
+      "symbol": "tml_get_tempo_value",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h",
+        "line": 138
+      },
+      "header_sha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+      "reason": "TML_IMPLEMENTATION is compiled by extensions/media/adapters/tinymidiloader.c. Use tml.h from the LMX::tml target-generated C99 view; its named data payload and checked synchronous stream contract are shared by library and consumer. Original vendor header remains immutable; see extensions/media/TINY_MIDI_PROFILE.ru.md. Native linking/behavior tests do not validate LMX execution.",
+      "set": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "references": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/tinymidiloader.c",
+        "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py",
+        "third_party/lmx_c99_compact/extensions/media/tests/midi_check.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "id": "capi_ddc63b9a40b06947",
+      "symbol": "tml_load",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h",
+        "line": 154
+      },
+      "header_sha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+      "reason": "TML_IMPLEMENTATION is compiled by extensions/media/adapters/tinymidiloader.c. Use tml.h from the LMX::tml target-generated C99 view; its named data payload and checked synchronous stream contract are shared by library and consumer. Original vendor header remains immutable; see extensions/media/TINY_MIDI_PROFILE.ru.md. Native linking/behavior tests do not validate LMX execution.",
+      "set": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "references": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/tinymidiloader.c",
+        "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py",
+        "third_party/lmx_c99_compact/extensions/media/tests/midi_check.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "id": "capi_c493c7a42dd2b68f",
+      "symbol": "tml_load_filename",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h",
+        "line": 121
+      },
+      "header_sha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+      "reason": "TML_IMPLEMENTATION is compiled by extensions/media/adapters/tinymidiloader.c. Use tml.h from the LMX::tml target-generated C99 view; its named data payload and checked synchronous stream contract are shared by library and consumer. Original vendor header remains immutable; see extensions/media/TINY_MIDI_PROFILE.ru.md. Native linking/behavior tests do not validate LMX execution.",
+      "set": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "references": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/tinymidiloader.c",
+        "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py",
+        "third_party/lmx_c99_compact/extensions/media/tests/midi_check.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "id": "capi_8f224458342e90f4",
+      "symbol": "tml_load_memory",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h",
+        "line": 125
+      },
+      "header_sha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+      "reason": "TML_IMPLEMENTATION is compiled by extensions/media/adapters/tinymidiloader.c. Use tml.h from the LMX::tml target-generated C99 view; its named data payload and checked synchronous stream contract are shared by library and consumer. Original vendor header remains immutable; see extensions/media/TINY_MIDI_PROFILE.ru.md. Native linking/behavior tests do not validate LMX execution.",
+      "set": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "references": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/tinymidiloader.c",
+        "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py",
+        "third_party/lmx_c99_compact/extensions/media/tests/midi_check.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN"
+    },
+    {
+      "component": "media:TinySoundFont",
+      "id": "capi_89daeabab65789da",
+      "symbol": "tml_load_tsf_stream",
+      "header": {
+        "path": "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h",
+        "line": 158
+      },
+      "header_sha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+      "reason": "TML_IMPLEMENTATION is compiled by extensions/media/adapters/tinymidiloader.c. Use tml.h from the LMX::tml target-generated C99 view; its named data payload and checked synchronous stream contract are shared by library and consumer. Original vendor header remains immutable; see extensions/media/TINY_MIDI_PROFILE.ru.md. Native linking/behavior tests do not validate LMX execution.",
+      "set": {
+        "availability": "native_selected_profile_link_checked",
+        "targets": [
+          "LMX::tinysoundfont",
+          "LMX::tsf",
+          "LMX::tml"
+        ]
+      },
+      "references": [
+        "third_party/lmx_c99_compact/extensions/media/adapters/tinymidiloader.c",
+        "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py",
+        "third_party/lmx_c99_compact/extensions/media/tests/midi_check.c"
+      ],
+      "nativeArchiveEvidence": "docs/c99_archive/validation/runtime_native_symbols_20261130.json",
+      "lmRuntimeValidation": "NOT_RUN"
+    }
+  ]
+}

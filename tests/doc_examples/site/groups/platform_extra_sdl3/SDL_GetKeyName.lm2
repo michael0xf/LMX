@@ -1,0 +1,2 @@
+const: address :@char io\input\sdl\GetKeyName(key)
+hasAddress :int (address != 0)

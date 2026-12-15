@@ -1,0 +1,20 @@
+WriteMessage:
+    balance :int 0
+    amount :int
+    transport :@
+    add:
+        throws: Amount
+        if: amount < 0
+            throw: Amount()
+        \balance += amount
+        \transport\publish(\balance)
+
+ReadMessage:
+    visible :int 0
+    snapshot :int
+    return: int
+    apply:
+        \visible := snapshot
+        return: query()
+    query:
+        return: \visible

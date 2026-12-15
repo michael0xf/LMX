@@ -1,0 +1,15 @@
+# Norm: an optional input without a value; Counter\steps 10.
+Counter:
+    int: steps 0
+end: Counter
+E:
+    int: x
+    step:
+        int: i
+        i := 5
+        Counter\steps := Counter\steps + i
+    end: step
+end: E
+Main:
+    E\step()
+    call(E\step)

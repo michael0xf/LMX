@@ -1,0 +1,14 @@
+Producer:
+    calls :int 0
+    return: int
+    make:
+        \calls += 1
+        return: 9
+
+Deferred:
+    value :int Producer\make()
+    return: int
+    ignore:
+        return: 4
+    twice:
+        return: value + value

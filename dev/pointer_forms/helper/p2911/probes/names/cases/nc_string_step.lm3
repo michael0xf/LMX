@@ -1,0 +1,9 @@
+# nc_string_step: a string-keyed path step written as Owner:\"x" -- the most natural spelling.
+# The norm gives no written form for a string-keyed path step (norm is silent, grammar #identifiers :129
+# leaves the key to the consumer's contract); this records what P0/build answers for the attempt.
+Owner:
+    int: x 11
+Case:
+    int: seen 0
+    run:
+        data\seen := Owner:\"x"

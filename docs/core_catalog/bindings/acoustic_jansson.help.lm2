@@ -1,0 +1,108 @@
+C99Help_acoustic_jansson:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "acoustic:jansson"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/acoustic_jansson.lmx"
+    methodGuide :[]char "help/acoustic_jansson.md#method-capi_49f65f3906c14e7d"
+    Brief:
+        title :[]char "Jansson JSON values"
+        summary :[]char "Parse, build and serialize JSON with reference-counted values. New references must be released with json_decref; borrowed references remain owned by their parent."
+        operation :[]char "Compare the pinned Jansson version with 2.15.1."
+        nativeSymbol :[]char "jansson_version_cmp"
+        cDeclaration :[]char "int jansson_version_cmp ( int major , int minor , int micro )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "2.15.1"
+        license :[]char "MIT AND LicenseRef-Lucent-dtoa-permissive AND LicenseRef-lookup3-Public-Domain"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "A lookup commonly returns a borrowed reference; retain it explicitly if it must outlive its owner."
+        upstreamNote01 :[]char "Functions with _new in their names consume a reference; do not release that same reference twice."
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Jansson — JSON"
+            summary :[]char "Разбор, построение и сериализация JSON со счётчиком ссылок. Новые ссылки освобождаются через json_decref; заимствованными ссылками владеет родитель."
+            operation :[]char "Сравнение версии Jansson с 2.15.1."
+            upstreamNote00 :[]char "Поиск обычно возвращает заимствованную ссылку. Чтобы использовать объект после уничтожения владельца, явно увеличьте счётчик ссылок."
+            upstreamNote01 :[]char "Функции с _new в имени принимают владение ссылкой; повторно освобождать эту ссылку нельзя."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        entry :[]char "capi_49f65f3906c14e7d"
+        adapter :[]char "document\\json\\jansson_version_cmp"
+        call :[]char "document\\json\\jansson_version_cmp"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            int:
+                major := 2
+                minor := 15
+                micro := 1
+            return: int
+            run:
+                return: document\json\jansson_version_cmp(major minor micro)
+    ---
+    Tests:
+        file :[]char "acoustic_jansson.help.lm2"
+        entry :[]char "C99Help_acoustic_jansson\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_acoustic_jansson\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compare the pinned Jansson version with 2.15.1."
+        behavior:
+            return: int
+            check:
+                int:
+                    input00_00 := 2
+                    input00_01 := 15
+                    input00_02 := 1
+                    actual00 := C99Help_acoustic_jansson\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (0)
+                    return: 0
+                int:
+                    input01_00 := 2
+                    input01_01 := 15
+                    input01_02 := 0
+                    actual01 := C99Help_acoustic_jansson\Examples\usage\run(input01_00 input01_01 input01_02)
+                if: actual01 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            line :int 23
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned version is 2.15.1."
+            sha256 :[]char "899dc9038f70430e7c5fc6d76cfc85bd0bd7dab04e600ef8be882e097838c627"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/jansson/src/version.c"
+            line :int 16
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns the first nonzero major/minor/micro difference."
+            sha256 :[]char "d7b8a2d504bc00fe354e4d4ac83cbcbe0b08f8c32583f837b6f39f9f25eb40b7"
+        upstream000:
+            url :[]char "https://jansson.readthedocs.io/en/latest/apiref.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            url :[]char "https://github.com/akheron/jansson"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            url :[]char "https://codeload.github.com/akheron/jansson/tar.gz/dbb5fb3636e155fccfce4cd215de752779bd6971"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/jansson/src/version.c"
+            line :int 16
+            kind :[]char "c_source"
+            symbol :[]char "jansson_version_cmp"
+            sha256 :[]char "d7b8a2d504bc00fe354e4d4ac83cbcbe0b08f8c32583f837b6f39f9f25eb40b7"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-16"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-16"

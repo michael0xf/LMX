@@ -1,0 +1,109 @@
+include: "<stddef.h>"
+
+# Physical, read-only view of the contents of a square. A trailing NAME atom
+# ]field is metadata of the square, not part of its index expression. A caller
+# keeps the source graph held and unchanged for as long as it uses the slot.
+# These operations do not decide whether the containing occurrence is a TYPE,
+# a path step, an expression, or another use of the square.
+SquareParts:
+    status:
+        int: absent 0
+        int: present 1
+        int: invalid 2
+        int: allocation 3
+    ---
+    arena_square_end_to_int:
+        @KernelArena: arena
+        @lmx: square
+        @size_t: end
+        return: int
+        # A physical [0,end) view. On present the original terminal slot is
+        # storage+end; its lifetime requires a held graph and unchanged storage.
+        # No allocations, semantic grouping, or source mutation occur here.
+        view:
+            if: end = 0
+                return: SquareParts\status\invalid
+            \end := 0U
+            if: arena = 0 || square = 0 || Records\value\type_of((cast: (@byte) square)) != Types\arena_to_ref_lmx\structure(arena)
+                return: SquareParts\status\invalid
+            size_t: count length(square)
+            if: count > (cast: (size_t) -1) / sizeof(@) || (count != 0U && square\storage = 0)
+                return: SquareParts\status\invalid
+            \end := count
+            if: count = 0U
+                return: SquareParts\status\absent
+            @@: slots (cast: (@@) square\storage)
+            @@: last slots + (count - 1U)
+            if: \last = 0 || Records\value\type_of((cast: (@byte) \last)) != Types\arena_to_ref_lmx\name(arena)
+                return: SquareParts\status\absent
+            @lmx: name Names\arena_slot\lookup(arena last)
+            if: name = 0
+                \end := 0U
+                return: SquareParts\status\invalid
+            @lmx: name_type Records\value\type_of((cast: (@byte) name))
+            if: name_type = Types\arena_to_ref_lmx\structure(arena)
+                return: SquareParts\status\absent
+            if: name_type != Types\arena_to_ref_lmx\characters(arena) || length(name) = 0U || name\storage = 0
+                \end := 0U
+                return: SquareParts\status\invalid
+            @char: bytes (cast: (@char) name\storage)
+            if: bytes[0] != ']'
+                return: SquareParts\status\absent
+            if: length(name) < 2U || (bytes[1] != '`' && Scan\character\is_word_start_byte(bytes[1]) = 0)
+                \end := 0U
+                return: SquareParts\status\invalid
+            \end := count - 1U
+            return: SquareParts\status\present
+    ---
+    arena_square_to_ref_slot:
+        @KernelArena: arena
+        @lmx: square
+        return: @@
+        terminal:
+            size_t: end 0U
+            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present
+                return: 0
+            return: (cast: (@@) square\storage) + end
+    ---
+    arena_square_to_size_t:
+        @KernelArena: arena
+        @lmx: square
+        return: size_t
+        index_count:
+            size_t: end 0U
+            SquareParts\arena_square_end_to_int\view(arena square @end)
+            return: end
+    ---
+    arena_square_output_to_int:
+        @KernelArena: arena
+        @lmx: square
+        @@lmx: output
+        return: int
+        # 0 ready, 1 absent, 2 invalid, 3 failure to intern the base.
+        base:
+            if: output = 0
+                return: SquareParts\status\invalid
+            \output := 0
+            size_t: end 0U
+            int: status SquareParts\arena_square_end_to_int\view(arena square @end)
+            if: status = SquareParts\status\absent
+                return: 1
+            if: status != SquareParts\status\present
+                return: SquareParts\status\invalid
+            @@: slot (cast: (@@) square\storage) + end
+            @lmx: name Names\arena_slot\lookup(arena slot)
+            @lmx: spelling Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage) + 1U, length(name) - 1U)
+            if: spelling = 0
+                return: SquareParts\status\allocation
+            \output := spelling
+            return: 0
+    ---
+    arena_square_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: square
+        return: @lmx
+        # Compatibility accessor; a caller needing the reason must use base().
+        base:
+            @lmx: spelling 0
+            SquareParts\arena_square_output_to_int\base(arena square @spelling)
+            return: spelling

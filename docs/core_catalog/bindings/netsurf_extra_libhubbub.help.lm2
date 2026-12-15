@@ -1,0 +1,131 @@
+C99Help_netsurf_extra_libhubbub:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "netsurf_extra:libhubbub"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "document.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/netsurf_extra_libhubbub.lmx"
+    methodGuide :[]char "help/netsurf_extra_libhubbub.md#method-capi_4cd886a8d69706ad"
+    Brief:
+        title :[]char "HTML end-of-input handling"
+        summary :[]char "Tokenize and build HTML trees incrementally, using parser options and synchronous callbacks."
+        operation :[]char "Complete parsing <p>LMX</p> and receive exactly one EOF token."
+        nativeSymbol :[]char "hubbub_parser_completed"
+        cDeclaration :[]char "hubbub_error hubbub_parser_completed ( hubbub_parser * parser )"
+        nativeResult :[]char "hubbub_error"
+        resultModel :[]char "hubbub_error"
+        adapterResult :[]char "hubbub_error"
+        version :[]char "0.3.8"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Завершение ввода HTML"
+            summary :[]char "Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками."
+            operation :[]char "Завершение разбора <p>LMX</p> с получением ровно одного токена EOF."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The synchronous token handler records token data immediately and returns HUBBUB_OK; it does not keep borrowed pointers beyond their valid callback lifetime."
+        condition01 :[]char "Admit a hubbub_error ordinal observer, keep parser and handler state live, and destroy the parser after checks."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        entry :[]char "capi_4cd886a8d69706ad"
+        adapter :[]char "document\\html\\hubbub_parser_completed"
+        call :[]char "document\\html\\hubbub_parser_completed"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "parser"
+            meaning :[]char "Live UTF-8 hubbub parser with an admitted token handler installed through HUBBUB_PARSER_TOKEN_HANDLER, after successfully feeding exactly the bytes <p>LMX</p>; completion has not been called before."
+    ---
+    Contracts:
+        ObserveEofTokens :: (input0 :@document\html\libhubbub\hubbub_parser; nativeResult :document\html\libhubbub\hubbub_error; return: int)
+        ObserveTextIsLmx :: (input0 :@document\html\libhubbub\hubbub_parser; nativeResult :document\html\libhubbub\hubbub_error; return: []uint8_t)
+    ---
+    Examples:
+        usage:
+            parser :@document\html\libhubbub\hubbub_parser
+            return: document\html\libhubbub\hubbub_error
+            run:
+                return: document\html\hubbub_parser_completed(parser)
+    ---
+    Tests:
+        file :[]char "netsurf_extra_libhubbub.help.lm2"
+        entry :[]char "C99Help_netsurf_extra_libhubbub\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_netsurf_extra_libhubbub\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Complete parsing <p>LMX</p> and receive exactly one EOF token."
+        observationEofTokens:
+            argument :[]char "observeEofTokens"
+            meaning :[]char "Read the fixture token-handler count for HUBBUB_TOKEN_EOF after exactly one completion call."
+            resultType :[]char "int"
+            expected :[]char "1"
+        observationTextIsLmx:
+            argument :[]char "observeTextIsLmx"
+            meaning :[]char "Compare the accumulated character-token bytes to ASCII LMX, independently of how the parser chunks tokens. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            resultType :[]char "[]uint8_t"
+            expected :[]char "[76, 77, 88]"
+        behavior:
+            parser :@document\html\libhubbub\hubbub_parser
+            observeEofTokens :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens
+            observeTextIsLmx :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx
+            return: int
+            check:
+                throws: copy(@(observeEofTokens\throws)) copy(@(observeTextIsLmx\throws))
+                savedEofTokens :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens observeEofTokens
+                savedTextIsLmx :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx observeTextIsLmx
+                input00_00 :@document\html\libhubbub\hubbub_parser parser
+                actual00 :document\html\libhubbub\hubbub_error C99Help_netsurf_extra_libhubbub\Examples\usage\run(input00_00)
+                if: actual00 != (0)
+                    return: 0
+                observed0EofTokens :int savedEofTokens(input00_00 actual00)
+                if: observed0EofTokens != (1)
+                    return: 0
+                observed0TextIsLmx :[]uint8_t savedTextIsLmx(input00_00 actual00)
+                if: length(observed0TextIsLmx) != 3
+                    return: 0
+                if: observed0TextIsLmx[0] != 76
+                    return: 0
+                if: observed0TextIsLmx[1] != 77
+                    return: 0
+                if: observed0TextIsLmx[2] != 88
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/errors.h"
+            line :int 19
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "HUBBUB_OK is enum ordinal 0."
+            sha256 :[]char "0a6132c40da3dc1ca6812a47087ba0ab1c29a65dbd22d37bc3176d7b6edc94ae"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libhubbub/src/parser.c"
+            line :int 273
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Completion appends EOF to the input stream and runs the tokeniser."
+            sha256 :[]char "11fb1c95b642143a5cdefc0d06dda2790ca8f4f5220c1718d7565a7f922abca3"
+        local002:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libhubbub/src/tokeniser/tokeniser.c"
+            line :int 807
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "At stream EOF the tokeniser emits HUBBUB_TOKEN_EOF."
+            sha256 :[]char "a17aa96dffe43a40aaac577f7d292004c537785bc5a74335409775af6242b45b"
+        upstream000:
+            url :[]char "https://github.com/netsurf-browser/libhubbub/tree/68989e60c786f1ee490db95c44769c368d135262"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libhubbub/src/parser.c"
+            line :int 279
+            kind :[]char "c_source"
+            symbol :[]char "hubbub_parser_completed"
+            sha256 :[]char "11fb1c95b642143a5cdefc0d06dda2790ca8f4f5220c1718d7565a7f922abca3"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-279"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-279"

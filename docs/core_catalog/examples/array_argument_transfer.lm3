@@ -1,0 +1,22 @@
+ArrayArgumentTransfer:
+    Copy:
+        intArr :[]int [0 0]
+        return: int
+        setFirst:
+            intArr[0] := 77
+            return: intArr[0]
+    Borrow:
+        intArr :@[]int
+        setFirst:
+            intArr[0] := 99
+    ---
+    Seen:
+        copied :int 0
+        originalAfterCopy :int 0
+        originalAfterBorrow :int 0
+    run:
+        source :[]int [10 20]
+        Seen\copied := Copy\setFirst(source)
+        Seen\originalAfterCopy := source[0]
+        Borrow\setFirst(@source)
+        Seen\originalAfterBorrow := source[0]

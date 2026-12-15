@@ -1,0 +1,71 @@
+{
+  "purpose": "continue remaining current machine modules after recorded grouping recovery; reuse eight proven modules",
+  "status": "RUNNING",
+  "argv": [
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/lmxtool",
+    "build-frontend-part",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_bootstrap_stage_01",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/selfbuild",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_bootstrap_stage_01/producer/l2trans.exe",
+    "plain05",
+    "l2_frontend_values,l2_frontend_views,l2_frontend_context,l2_frontend_types,l2_frontend_coords,l2_frontend_resolve,l2_frontend_intern,l2_frontend_useplan,l2_frontend_lower,l2_receiving_source,l2_consumer_uses,l2_frontend_core,l2_frontend_emit",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_frontend_resume_05/reuse.sha256",
+    "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_frontend_resume_05/abi.sha256"
+  ],
+  "cwd": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_bootstrap_stage_01/work",
+  "expected_exit": 0,
+  "timeout_seconds": null,
+  "started_unix": 1796223805.404394,
+  "log": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_bootstrap_stage_01/plain05.console.log",
+  "leaf_parent_death_signal": null,
+  "hashes_before": {
+    "inputs": [
+      {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_frontend_resume_05/abi.sha256",
+        "exists": true,
+        "bytes": 1178,
+        "sha256": "e3824abbafbe7799dd120e1ac437aad58ef6246f2833f69b4599fef431ca9a14",
+        "changed_while_hashing": false
+      },
+      {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_frontend_resume_05/receipt.json",
+        "exists": true,
+        "bytes": 19162,
+        "sha256": "c3b6c18eb07719f4158cc57e9359a76cffe1af22a4f29c463bda43ebebde5962",
+        "changed_while_hashing": false
+      },
+      {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_frontend_resume_05/reuse.sha256",
+        "exists": true,
+        "bytes": 217233,
+        "sha256": "d643b6e71287b660413e3dfb0ffc959af32e63b4a8a5f7d7a68cc475844820e6",
+        "changed_while_hashing": false
+      },
+      {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_recovery_driver_08/lmxtool",
+        "exists": true,
+        "bytes": 888416,
+        "sha256": "bd7c68279355954b445fd757e79496e8b4e74d7dbba26ef1137c21006d5d3c24",
+        "changed_while_hashing": false
+      }
+    ],
+    "outputs": [
+      {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_bootstrap_stage_01/plain05/l1trans.exe",
+        "exists": false
+      },
+      {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_bootstrap_stage_01/plain05/l2_libc.o",
+        "exists": false
+      },
+      {
+        "path": "/workspace/scratch/440a6671cc93/lmx_linux_20261202/repo/build/linux_bootstrap_stage_01/plain05/l2trans.exe",
+        "exists": false
+      }
+    ]
+  },
+  "subreaper_previous": 0,
+  "pid": 6,
+  "pgid": 6
+}

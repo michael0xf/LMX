@@ -1,0 +1,986 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-02T11:37:33.240828+00:00",
+  "reviewer": "matrix_review_v5",
+  "scope": "Read-only visual layout review of final publication exports listed in publication_scope.json. All 24 final sheet PNGs and every one of the 26 pages in 12 unique PDFs were directly inspected. No source/publication/fixture was edited by this task.",
+  "status": "PASS_VISUAL",
+  "scope_manifest_sha256": "6628b4634ec083c334ef18c95a2d6a568836bfe63be0766ab87e5997e8a1c0a0",
+  "export_seal_report_sha256": "cf527fe598e1cc33993ecde74bb8d14bf2fd069ff9a692fe4601ede69a15764b",
+  "export_seal_status": "PASS_WITH_BASELINE_FINDINGS",
+  "source_model_sha256_from_export_seal": "685138852aad0cf1c20879ec9d40f2fcd60885cbb0f89799ec5aa16626d8c7e9",
+  "renderers": {
+    "pdf": "Poppler pdftoppm -r 140 -png",
+    "workbook": "Final worksheet PNGs supplied by publish_final.py in audits/workbook_publication; *.before.png excluded."
+  },
+  "coverage": {
+    "unique_workbooks": 12,
+    "worksheet_images_expected": 24,
+    "worksheet_images_viewed": 24,
+    "unique_pdfs_expected": 12,
+    "unique_pdfs_viewed": 12,
+    "pdf_pages_expected": 26,
+    "pdf_pages_viewed": 26,
+    "baseline_pages_viewed_for_comparison": 4,
+    "mirrored_publications_excluded": 2
+  },
+  "visual_checks": [
+    "Complete title bands and table headers; readable Cyrillic/Latin glyphs.",
+    "No new clipped text, overlapped rows/cells, obscured values or #### markers.",
+    "All final table columns and totals visible; wrapped explanatory notes remain within their cells/page margins.",
+    "Green underlining and alternating table fills visually consistent.",
+    "PDF continuation headers and page numbers present; tables and notes remain clear of footers.",
+    "All 26 final export hashes (including the two mirrored files) still match publication_baseline_relative.json at review completion."
+  ],
+  "blocking_findings": [],
+  "new_layout_findings": [],
+  "baseline_observations": [
+    {
+      "id": "VIS-B01",
+      "severity": "minor",
+      "files": [
+        {
+          "file": "docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.pdf",
+          "page": 1
+        },
+        {
+          "file": "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+          "page": 1
+        },
+        {
+          "file": "docs/spec/patterns/STATISTICS_2026-11-22.pdf",
+          "page": 1
+        }
+      ],
+      "observation": "Narrow table columns split a long Russian style-name word inside the word: functional in chapters 10/11; procedural and functional in the statistics group header. All characters are visible and the header remains readable.",
+      "baseline_comparison": "The same word wrapping is visible in the directly rendered and viewed corresponding input PDF pages. It is an inherited template layout detail, not a newly introduced clipping defect.",
+      "disposition": "Preserved in this read-only review; optional future template polish."
+    },
+    {
+      "id": "VIS-B02",
+      "severity": "informational",
+      "files": [
+        {
+          "file": "docs/spec/patterns/STATISTICS_2026-11-22.pdf",
+          "page": 2
+        }
+      ],
+      "observation": "The functional implementation subsection occupies a sparse continuation page with four data rows and substantial white space.",
+      "baseline_comparison": "The corresponding input PDF page has the same continuation structure. The heading, full table and footer are present.",
+      "disposition": "Preserved template pagination; no content loss."
+    }
+  ],
+  "limitations": [
+    "Visual layout approval is not execution of Excel formulas or the LMX runtime. The associated data/formula/native-template checks are in publication_baseline_relative.json.",
+    "These PASS_VISUAL statuses apply only to the exact source export and image hashes recorded below."
+  ],
+  "workbooks": [
+    {
+      "file": "docs/spec/patterns/03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+      "sha256": "99b55b48647ae0ea389f8bd278937226455a1ce710b8cab6995f6833b5b03611",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Сравнение",
+          "image": "audits/workbook_publication/03_domain_and_persistence__LMX_Comparison_03_domain_and_persistence_Сравнение.png",
+          "image_sha256": "eaff1c4d3a7446c59d711dc2f0c8c7dfbc835e6a888502c0e4d06192c3b7fb24",
+          "dimensions_px": [
+            1134,
+            1609
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+      "sha256": "3cc723b945f5951f2db6401a04e222797d6429d161f4c5c0d420194bfad72369",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Сравнение",
+          "image": "audits/workbook_publication/04_events_and_consistency__LMX_Comparison_04_events_and_consistency_Сравнение.png",
+          "image_sha256": "1ee810f16fbbf39eeec6781be6696526edeb5c2240ada93707366188d6b24552",
+          "dimensions_px": [
+            1134,
+            1196
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+      "sha256": "cb7da161896f42413261b3ede85b51595fd50a6cdd480336e8f9f93b629f6df1",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Сравнение",
+          "image": "audits/workbook_publication/05_cloud_and_resilience__LMX_Comparison_05_cloud_and_resilience_Сравнение.png",
+          "image_sha256": "6a0d19c4c268d644dacf5b30a6055310caf79281b7d6f93206fb3113724d8402",
+          "dimensions_px": [
+            1134,
+            1215
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "sha256": "49cd536b8ddd1d02b00b5ab35b44d5eab2ffa29ffde027e461086ec73f072144",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Сравнение",
+          "image": "audits/workbook_publication/09_functional_computation__LMX_Comparison_09_functional_computation_Сравнение.png",
+          "image_sha256": "5ef9378282e9e906213aba179d309a5a9238cc3f13c553d2f8412bf4ab057515",
+          "dimensions_px": [
+            1160,
+            1240
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+      "sha256": "3d33bcf89ab62b13ff4abb96fbdbaf982babb0c92ca3fbfb30beb4263b7277c1",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Сравнение",
+          "image": "audits/workbook_publication/10_algorithms__LMX_Comparison_10_algorithms_Сравнение.png",
+          "image_sha256": "9d070cb3b4f01440c154c22f942baf67578b8c39341d216ee11d23ac3a9f716d",
+          "dimensions_px": [
+            1394,
+            953
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+      "sha256": "efe5ec9cd42b7e2443857a4500105c9e7716d7888806f711dfa09c0f6a5563d7",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Сравнение",
+          "image": "audits/workbook_publication/11_state_and_simulation_patterns__LMX_Comparison_11_state_and_simulation_patterns_Сравнение.png",
+          "image_sha256": "ee4ea6679d87e2634d55edcbb8eaf1a386a7f9d4c9e5b58279ad9b253f9e4288",
+          "dimensions_px": [
+            1394,
+            828
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/STATISTICS.xlsx",
+      "sha256": "3cc8a8002ca39f178150e80fb7d05aa23609a3bfbf0fe69e120e7fdcad27b2e3",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Haskell",
+          "image": "audits/workbook_publication/examples__STATISTICS_Haskell.png",
+          "image_sha256": "10ff953a26ba740e25ee4b62e8090f6dd618d7d4e14784fe08158976086cc564",
+          "dimensions_px": [
+            1173,
+            1664
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Julia",
+          "image": "audits/workbook_publication/examples__STATISTICS_Julia.png",
+          "image_sha256": "fd77792f628f2f7919a5cfc77ea7c781de55ac0c57f03b024173bd0cdcf21ca1",
+          "dimensions_px": [
+            1173,
+            1744
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Perl",
+          "image": "audits/workbook_publication/examples__STATISTICS_Perl.png",
+          "image_sha256": "ed9d1b26ac9d9226f29844c2a1a13f2bfbfcbfa9a77c407804c240c7f9822400",
+          "dimensions_px": [
+            1173,
+            1657
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "SBCL",
+          "image": "audits/workbook_publication/examples__STATISTICS_SBCL.png",
+          "image_sha256": "d52892b8a85479f07201d74e8c9f325f3751603ba07cde6d221740cc5bc728b0",
+          "dimensions_px": [
+            1173,
+            1617
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Обзор",
+          "image": "audits/workbook_publication/examples__STATISTICS_Обзор.png",
+          "image_sha256": "563bb8666b25cea1af4a5f3f9b5da97c770af83f578b695ea34290d25382f820",
+          "dimensions_px": [
+            1067,
+            800
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Реализации",
+          "image": "audits/workbook_publication/examples__STATISTICS_Реализации.png",
+          "image_sha256": "5697f96c2a15d44cf685c2d3f909ff2cd433174d34cb2348d90f3f5dd0173d43",
+          "dimensions_px": [
+            1086,
+            1471
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "sha256": "93ce316ea6edc1403d5e628ec39d4a45f0343b665af563131f7739ce2dcd1859",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Примеры",
+          "image": "audits/workbook_publication/examples__haskell_comparision__LMX_Comparison_Haskell_Примеры.png",
+          "image_sha256": "10ff953a26ba740e25ee4b62e8090f6dd618d7d4e14784fe08158976086cc564",
+          "dimensions_px": [
+            1173,
+            1664
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Реализации",
+          "image": "audits/workbook_publication/examples__haskell_comparision__LMX_Comparison_Haskell_Реализации.png",
+          "image_sha256": "d38296f0066fff7cf40fbeea23c75480fba7b7770adad2bf6d4eb123c414ae2c",
+          "dimensions_px": [
+            1086,
+            796
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+      "sha256": "bdf45b244a1ade0eeed8f7778401f0d2ad2ff06500cfd4bf7a5ca03a140d123f",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Примеры",
+          "image": "audits/workbook_publication/examples__julia_comparison__LMX_Comparison_Julia_Примеры.png",
+          "image_sha256": "fd77792f628f2f7919a5cfc77ea7c781de55ac0c57f03b024173bd0cdcf21ca1",
+          "dimensions_px": [
+            1173,
+            1744
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Реализации",
+          "image": "audits/workbook_publication/examples__julia_comparison__LMX_Comparison_Julia_Реализации.png",
+          "image_sha256": "c01f2b0a0e8a54ec68fabde0e683f499f807fba1f1dcb2bac6237f0dd559a642",
+          "dimensions_px": [
+            1086,
+            684
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "sha256": "57b98355055bab7e6d26d7e299f0c629b305053adb9e222199c252b97f3a504f",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Примеры",
+          "image": "audits/workbook_publication/examples__perl_comparison__LMX_Comparison_Perl_Примеры.png",
+          "image_sha256": "ed9d1b26ac9d9226f29844c2a1a13f2bfbfcbfa9a77c407804c240c7f9822400",
+          "dimensions_px": [
+            1173,
+            1657
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Реализации",
+          "image": "audits/workbook_publication/examples__perl_comparison__LMX_Comparison_Perl_Реализации.png",
+          "image_sha256": "f0c742e6d38501b0db4b1e90b5da37cfaaec821650bb57a179bc6cc366688ffd",
+          "dimensions_px": [
+            1086,
+            796
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "sha256": "00631902b0a00408b4498e074b403b77a0a656907de03fef877859924ba9d9a5",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "Реализации",
+          "image": "audits/workbook_publication/examples__SBCL_comparison__LMX_Comparison_SBCL_Реализации.png",
+          "image_sha256": "221024f0035c24358348bd80343149c68d9c6edf6277a4c1dde7a22c6ed659a0",
+          "dimensions_px": [
+            1086,
+            849
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Сравнения",
+          "image": "audits/workbook_publication/examples__SBCL_comparison__LMX_Comparison_SBCL_Сравнения.png",
+          "image_sha256": "265f914ee17c138d2ff48a3febc1ac7976da40c0e37074ff977956a318678362",
+          "dimensions_px": [
+            1173,
+            1787
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/STATISTICS_2026-11-22.xlsx",
+      "sha256": "6c3203c6036454f4c786e64bf42f1c84c2e42af7ec531b9eac210e8b3d9feaf6",
+      "visual_status": "PASS_VISUAL",
+      "sheets": [
+        {
+          "sheet": "GoF",
+          "image": "audits/workbook_publication/STATISTICS_2026-11-22_GoF.png",
+          "image_sha256": "a6bd4c2b99fe0e57b67096aaffe7cdef0641c0d61c3d3b9012c86333d1c27cb0",
+          "dimensions_px": [
+            1340,
+            528
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Варианты",
+          "image": "audits/workbook_publication/STATISTICS_2026-11-22_Варианты.png",
+          "image_sha256": "1426d5daa57b6c7acef6b1b6a96b97a708f454c22d8593e6dfbf2ddf3992061c",
+          "dimensions_px": [
+            1251,
+            2532
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Группы",
+          "image": "audits/workbook_publication/STATISTICS_2026-11-22_Группы.png",
+          "image_sha256": "faad95cabb2a4d72f1ce106a15c72a860f0faf5ba83dc484ce3eec6914cc028e",
+          "dimensions_px": [
+            2107,
+            1964
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "sheet": "Примеры",
+          "image": "audits/workbook_publication/STATISTICS_2026-11-22_Примеры.png",
+          "image_sha256": "b8e6f7ba04a303a833f769806dfb57596242eb04748cd71974c85ec57db431fc",
+          "dimensions_px": [
+            1173,
+            1664
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    }
+  ],
+  "pdfs": [
+    {
+      "file": "docs/spec/patterns/03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.pdf",
+      "sha256": "b60e8ad62a4e1222dd1dbc9a918f351017c35aa78fec350a2d3274e25699142c",
+      "page_count": 1,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/03_domain_and_persistence__LMX_Comparison_03_domain_and_persistence-1.png",
+          "image_sha256": "06ba9433690f950f32b61257c7d590bcd80a31a9dc26119d27083b0f799688fb",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.pdf",
+      "sha256": "f6f979ec14164f630bd5bcac6c0d663c8f5b6bf7c447eecf7748240c5d9bceeb",
+      "page_count": 1,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/04_events_and_consistency__LMX_Comparison_04_events_and_consistency-1.png",
+          "image_sha256": "b88e31308ef72e667657b0207f3e2afd5964ca71c9dde96dd4d6708e4914a90c",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
+      "sha256": "2a3a6646177c1523bc8e2bafaeb1a0b212098b76d4884859aef9dbca401a17af",
+      "page_count": 1,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/05_cloud_and_resilience__LMX_Comparison_05_cloud_and_resilience-1.png",
+          "image_sha256": "4278f63ce4c74d553d0e94244e8b7cf8dfa593c46a04f7a43af3ffa0268cec7a",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+      "sha256": "2f651415bc2ae4d197f2f7019218ddced11ec8bd1d567d5eb850ed6c328bb7ba",
+      "page_count": 1,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/09_functional_computation__LMX_Comparison_09_functional_computation-1.png",
+          "image_sha256": "1b516ad4e04cb9729fcd92c913b736eeaca0e4bae4c45f1117a0051d4d22d1c1",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.pdf",
+      "sha256": "88533cadc8de9e97deda1f98c14717e87236bc54898604e17fc74b77317cfe77",
+      "page_count": 1,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/10_algorithms__LMX_Comparison_10_algorithms-1.png",
+          "image_sha256": "8fe85e786bd946c34b015adfc676058517043077487ef9ede813c7b39703d100",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+      "sha256": "528a3a69fb0f77bbcd604b45e80052adf24b5739b82d2c053a71cbca5424c85e",
+      "page_count": 1,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/11_state_and_simulation_patterns__LMX_Comparison_11_state_and_simulation_patterns-1.png",
+          "image_sha256": "92a489bbc3959ca1f8175f6fd99389619bc97fc2af8d71371d38c82bb5bae631",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/STATISTICS.pdf",
+      "sha256": "a3ba923212d1576337d89dc07df7751ffad79971f574f6d756bf5596cdd9d672",
+      "page_count": 6,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/examples__STATISTICS-1.png",
+          "image_sha256": "f92f23cb40b31ab2679cbaf12794f0f0ac5584d24feb79b7361ac7f9e9263762",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 2,
+          "image": "audits/publication_visual_pages/examples__STATISTICS-2.png",
+          "image_sha256": "999cd2f679d6433311c0fc45191ce224bc4aa8065e3e65dcf7177c5b52b73004",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 3,
+          "image": "audits/publication_visual_pages/examples__STATISTICS-3.png",
+          "image_sha256": "4906a45a3bf51614c36d5cd8c1876524f9c57b7b61e7769f6741edfc06470094",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 4,
+          "image": "audits/publication_visual_pages/examples__STATISTICS-4.png",
+          "image_sha256": "886fa3ace57d3aefe03ca670ed0929ba64a3d5616bf257a9ddfd902eecbacac2",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 5,
+          "image": "audits/publication_visual_pages/examples__STATISTICS-5.png",
+          "image_sha256": "4b258f5d3b298fc96d19730f9a6d748c7dd204a3c944bbdcbd7903febeb597e8",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 6,
+          "image": "audits/publication_visual_pages/examples__STATISTICS-6.png",
+          "image_sha256": "63f63e3ae4fa628da62de5fbfd50389324be384286a28575b0de8fcbffd9d3dd",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "sha256": "ba6094eb9ca5df5e42289f1b7f793a251946a79aaf9d004597a1f3db2fee5348",
+      "page_count": 2,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/examples__haskell_comparision__LMX_Comparison_Haskell-1.png",
+          "image_sha256": "f9813b63212c4dc5280044b7b809ed2d875947eab6e035d159ca692cfd77e384",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 2,
+          "image": "audits/publication_visual_pages/examples__haskell_comparision__LMX_Comparison_Haskell-2.png",
+          "image_sha256": "505b41dba20fb4c7e239f38b07c387a9910dec55076fb4b8452b688d19a0b544",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/julia_comparison/LMX_Comparison_Julia.pdf",
+      "sha256": "b63bfd6c4ab15865bf74d822e3380df07e759cb94ffc57b6c60c06c16df2375b",
+      "page_count": 2,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/examples__julia_comparison__LMX_Comparison_Julia-1.png",
+          "image_sha256": "7cda0358143ada2888742debe252a638e5c2a0f8add46e00f6c0d83465352813",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 2,
+          "image": "audits/publication_visual_pages/examples__julia_comparison__LMX_Comparison_Julia-2.png",
+          "image_sha256": "17ec3783db9e7a8f80773f66d0e7664f0f33bbd1cea1c5a8e149bc5321b32ff4",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "sha256": "a12e640944ceec265f45d90e2b0405f4794393c897c1effe31fcd321b26d1950",
+      "page_count": 2,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/examples__perl_comparison__LMX_Comparison_Perl-1.png",
+          "image_sha256": "fcb860f3b2fcae7ce8e3784c4e389bb8216b4329d2d49494bf2671c394065ee0",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 2,
+          "image": "audits/publication_visual_pages/examples__perl_comparison__LMX_Comparison_Perl-2.png",
+          "image_sha256": "1199fee9fc36274ced7d9e639a38c2b4063e5713f5aade614be9ebce6a879e37",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "sha256": "6ba62c3ebdb84ed679f682df8d245239eccc09e54977895e59445d2919e542f2",
+      "page_count": 2,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/examples__SBCL_comparison__LMX_Comparison_SBCL-1.png",
+          "image_sha256": "f8a9ccb09d94e91a5b67e633afb76749b812e02553df4a02cabe1663b9731241",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 2,
+          "image": "audits/publication_visual_pages/examples__SBCL_comparison__LMX_Comparison_SBCL-2.png",
+          "image_sha256": "434e3f95d5e38db226cf8475d55747c85a3edda2a48deca4141eac29d426064d",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    },
+    {
+      "file": "docs/spec/patterns/STATISTICS_2026-11-22.pdf",
+      "sha256": "0c2f456cc3c3a1f6997c64180577838b0b3c8732e6bba18ee3c5d28c9930595f",
+      "page_count": 6,
+      "visual_status": "PASS_VISUAL",
+      "pages": [
+        {
+          "page": 1,
+          "image": "audits/publication_visual_pages/STATISTICS_2026-11-22-1.png",
+          "image_sha256": "808fb8bb6ae0d6d82875212d1d224d6a8bd4eb5baf84d98b10ac3099f5def548",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 2,
+          "image": "audits/publication_visual_pages/STATISTICS_2026-11-22-2.png",
+          "image_sha256": "5b80fc116ca922005b7df26b6dafd816519ab320d2eac9d289e04fd27e00d002",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 3,
+          "image": "audits/publication_visual_pages/STATISTICS_2026-11-22-3.png",
+          "image_sha256": "5fede2d95af8ed1022bf8fdccaa75e0019f554741b87f69dca0e07800f21b564",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 4,
+          "image": "audits/publication_visual_pages/STATISTICS_2026-11-22-4.png",
+          "image_sha256": "6d36812ed34399cb614e61aa656acf89c0b674e065ad5635095f1da3f96ea6d4",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 5,
+          "image": "audits/publication_visual_pages/STATISTICS_2026-11-22-5.png",
+          "image_sha256": "3425fc5d6c35c1170a7f5c7ead203f702752b3fc73f0ea52efb269b29fdfb367",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        },
+        {
+          "page": 6,
+          "image": "audits/publication_visual_pages/STATISTICS_2026-11-22-6.png",
+          "image_sha256": "92ab4881fa8c557138bdb60077ce145b8fb967963068ff0e49ca08b6514bbc14",
+          "dimensions_px": [
+            1638,
+            1158
+          ],
+          "visual_status": "PASS_VISUAL",
+          "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+        }
+      ]
+    }
+  ],
+  "baseline_comparison_images": [
+    {
+      "file": "baseline/LMX/docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.pdf",
+      "sha256": "10c5004d0eaccd042e083bdad0b69b5cb99289f0086c2c7666b9eada03da087a",
+      "page": 1,
+      "image": "audits/publication_visual_baseline/10_algorithms__LMX_Comparison_10_algorithms-1.png",
+      "image_sha256": "dcbae1cab3559e17e29cdb83ce56cf1b372f70a9d07d74c3e90c68c135c32ffa",
+      "dimensions_px": [
+        1638,
+        1158
+      ],
+      "visual_status": "PASS_VISUAL",
+      "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+    },
+    {
+      "file": "baseline/LMX/docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+      "sha256": "1a1013df0d97a21a0a93a8926747ec29a26eaa175279999323da1297b129562c",
+      "page": 1,
+      "image": "audits/publication_visual_baseline/11_state_and_simulation_patterns__LMX_Comparison_11_state_and_simulation_patterns-1.png",
+      "image_sha256": "0b1f4d8081816af8dc52d36761f6852fc3c12d5e651d7015dccc98322fb1b180",
+      "dimensions_px": [
+        1638,
+        1158
+      ],
+      "visual_status": "PASS_VISUAL",
+      "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+    },
+    {
+      "file": "baseline/LMX/docs/spec/patterns/STATISTICS_2026-11-22.pdf",
+      "sha256": "6248ae0c973dd785cb9c32579b4020516794811d9c30ecef858bc730a274c1bc",
+      "page": 1,
+      "image": "audits/publication_visual_baseline/STATISTICS_2026-11-22-1.png",
+      "image_sha256": "2d0261c1f9cfe3818ee8de43427183e5a46071835a15eb33543c351c0d23876b",
+      "dimensions_px": [
+        1638,
+        1158
+      ],
+      "visual_status": "PASS_VISUAL",
+      "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+    },
+    {
+      "file": "baseline/LMX/docs/spec/patterns/STATISTICS_2026-11-22.pdf",
+      "sha256": "6248ae0c973dd785cb9c32579b4020516794811d9c30ecef858bc730a274c1bc",
+      "page": 2,
+      "image": "audits/publication_visual_baseline/STATISTICS_2026-11-22-2.png",
+      "image_sha256": "bb1db31163ca651c667bef36d5c870bfd8f44feeb663fac09787e64f4f981f19",
+      "dimensions_px": [
+        1638,
+        1158
+      ],
+      "visual_status": "PASS_VISUAL",
+      "inspection": "Full image directly viewed, not inferred from text extraction or another publication."
+    }
+  ],
+  "mirrors": [
+    {
+      "file": "docs/spec/patterns/examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+      "same_bytes_as": "docs/spec/patterns/examples/STATISTICS.xlsx",
+      "sha256": "3cc8a8002ca39f178150e80fb7d05aa23609a3bfbf0fe69e120e7fdcad27b2e3",
+      "visual_status": "EXCLUDED_IDENTICAL_MIRROR",
+      "reason": "Excluded from duplicate visual review per scope; source publication was fully viewed and exact bytes were compared."
+    },
+    {
+      "file": "docs/spec/patterns/examples/LMX_Examples_Statistics_2026-11-23.pdf",
+      "same_bytes_as": "docs/spec/patterns/examples/STATISTICS.pdf",
+      "sha256": "a3ba923212d1576337d89dc07df7751ffad79971f574f6d756bf5596cdd9d672",
+      "visual_status": "EXCLUDED_IDENTICAL_MIRROR",
+      "reason": "Excluded from duplicate visual review per scope; source publication was fully viewed and exact bytes were compared."
+    }
+  ],
+  "sealed_exports": [
+    {
+      "file": "docs/spec/patterns/03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
+      "sha256": "99b55b48647ae0ea389f8bd278937226455a1ce710b8cab6995f6833b5b03611"
+    },
+    {
+      "file": "docs/spec/patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
+      "sha256": "3cc723b945f5951f2db6401a04e222797d6429d161f4c5c0d420194bfad72369"
+    },
+    {
+      "file": "docs/spec/patterns/05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
+      "sha256": "cb7da161896f42413261b3ede85b51595fd50a6cdd480336e8f9f93b629f6df1"
+    },
+    {
+      "file": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "sha256": "49cd536b8ddd1d02b00b5ab35b44d5eab2ffa29ffde027e461086ec73f072144"
+    },
+    {
+      "file": "docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+      "sha256": "3d33bcf89ab62b13ff4abb96fbdbaf982babb0c92ca3fbfb30beb4263b7277c1"
+    },
+    {
+      "file": "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
+      "sha256": "efe5ec9cd42b7e2443857a4500105c9e7716d7888806f711dfa09c0f6a5563d7"
+    },
+    {
+      "file": "docs/spec/patterns/examples/STATISTICS.xlsx",
+      "sha256": "3cc8a8002ca39f178150e80fb7d05aa23609a3bfbf0fe69e120e7fdcad27b2e3"
+    },
+    {
+      "file": "docs/spec/patterns/examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "sha256": "93ce316ea6edc1403d5e628ec39d4a45f0343b665af563131f7739ce2dcd1859"
+    },
+    {
+      "file": "docs/spec/patterns/examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+      "sha256": "bdf45b244a1ade0eeed8f7778401f0d2ad2ff06500cfd4bf7a5ca03a140d123f"
+    },
+    {
+      "file": "docs/spec/patterns/examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "sha256": "57b98355055bab7e6d26d7e299f0c629b305053adb9e222199c252b97f3a504f"
+    },
+    {
+      "file": "docs/spec/patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "sha256": "00631902b0a00408b4498e074b403b77a0a656907de03fef877859924ba9d9a5"
+    },
+    {
+      "file": "docs/spec/patterns/STATISTICS_2026-11-22.xlsx",
+      "sha256": "6c3203c6036454f4c786e64bf42f1c84c2e42af7ec531b9eac210e8b3d9feaf6"
+    },
+    {
+      "file": "docs/spec/patterns/examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+      "sha256": "3cc8a8002ca39f178150e80fb7d05aa23609a3bfbf0fe69e120e7fdcad27b2e3"
+    },
+    {
+      "file": "docs/spec/patterns/03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.pdf",
+      "sha256": "b60e8ad62a4e1222dd1dbc9a918f351017c35aa78fec350a2d3274e25699142c"
+    },
+    {
+      "file": "docs/spec/patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.pdf",
+      "sha256": "f6f979ec14164f630bd5bcac6c0d663c8f5b6bf7c447eecf7748240c5d9bceeb"
+    },
+    {
+      "file": "docs/spec/patterns/05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
+      "sha256": "2a3a6646177c1523bc8e2bafaeb1a0b212098b76d4884859aef9dbca401a17af"
+    },
+    {
+      "file": "docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+      "sha256": "2f651415bc2ae4d197f2f7019218ddced11ec8bd1d567d5eb850ed6c328bb7ba"
+    },
+    {
+      "file": "docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.pdf",
+      "sha256": "88533cadc8de9e97deda1f98c14717e87236bc54898604e17fc74b77317cfe77"
+    },
+    {
+      "file": "docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+      "sha256": "528a3a69fb0f77bbcd604b45e80052adf24b5739b82d2c053a71cbca5424c85e"
+    },
+    {
+      "file": "docs/spec/patterns/examples/STATISTICS.pdf",
+      "sha256": "a3ba923212d1576337d89dc07df7751ffad79971f574f6d756bf5596cdd9d672"
+    },
+    {
+      "file": "docs/spec/patterns/examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "sha256": "ba6094eb9ca5df5e42289f1b7f793a251946a79aaf9d004597a1f3db2fee5348"
+    },
+    {
+      "file": "docs/spec/patterns/examples/julia_comparison/LMX_Comparison_Julia.pdf",
+      "sha256": "b63bfd6c4ab15865bf74d822e3380df07e759cb94ffc57b6c60c06c16df2375b"
+    },
+    {
+      "file": "docs/spec/patterns/examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "sha256": "a12e640944ceec265f45d90e2b0405f4794393c897c1effe31fcd321b26d1950"
+    },
+    {
+      "file": "docs/spec/patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "sha256": "6ba62c3ebdb84ed679f682df8d245239eccc09e54977895e59445d2919e542f2"
+    },
+    {
+      "file": "docs/spec/patterns/STATISTICS_2026-11-22.pdf",
+      "sha256": "0c2f456cc3c3a1f6997c64180577838b0b3c8732e6bba18ee3c5d28c9930595f"
+    },
+    {
+      "file": "docs/spec/patterns/examples/LMX_Examples_Statistics_2026-11-23.pdf",
+      "sha256": "a3ba923212d1576337d89dc07df7751ffad79971f574f6d756bf5596cdd9d672"
+    }
+  ]
+}

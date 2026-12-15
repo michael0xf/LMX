@@ -1,0 +1,3 @@
+milliseconds :long 1500
+status :net\curl\CURLcode net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
+configured :int (status = 0)

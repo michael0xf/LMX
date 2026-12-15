@@ -1,0 +1,14 @@
+Observed:
+    int: entered 0
+Seen:
+    int: value -1
+
+Q:
+    int: x 0
+
+fn: use (@: value Q) int
+    return: value\x
+
+Wrap:
+    five:
+        Seen\value := use((int: x 7))

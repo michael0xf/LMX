@@ -1,0 +1,36 @@
+# Both groups of the fn header are one input data: x объявлен дважды (формал и int: x 100) — вызов отказывает 3;
+# корневые вычислимые объявления остаются записями графа (правило 44). Правило 48: одна Observed.
+@: Observed (
+    int: declared_result 0
+    int: declared_data 0
+    int: bare_result 0
+    int: bare_data 0
+)
+@: DeclarationArea (
+    int: x
+    int: x 100
+    return: int
+    declaration(
+        int: x 2
+        return: x
+    )
+)
+@: BareArea (
+    int: x
+    int: x 100
+    return: int
+    bare(
+        x := 2
+        return: x
+    )
+)
+
+int: caller 7
+int: declared_result DeclarationArea\declaration(caller)
+int: declared_data DeclarationArea\declaration\data\x
+int: bare_result BareArea\bare(caller)
+int: bare_data BareArea\bare\data\x
+Observed\declared_result := declared_result
+Observed\declared_data := declared_data
+Observed\bare_result := bare_result
+Observed\bare_data := bare_data

@@ -1,0 +1,21 @@
+Probe:
+    S:
+        item :int 3, other :int 8
+    D:
+        a :@D copy(@D)
+        return: int
+        run:
+            return: 0
+    Referenced:
+        a :@S @(Probe\S)
+        return: int
+        read:
+            return: a\item * 10 + a\other
+    Verify:
+        return: int
+        run:
+            if: D\run() != 0
+                return: 11
+            if: Referenced\read() != 38
+                return: 12
+            return: 0

@@ -1,0 +1,21 @@
+# With no pending local declarations, a missing free input is refused before
+# the data initializer can call tick or publish seeded. The body is not entered.
+# Правило 44 (пересмотр -37): корневые объявления переводятся; счётчик вызовов наблюдается через Observed
+# (правило 25, место наблюдения сменено — прежний корневой calls с записью node\calls из тела недостижим).
+@: Observed (int: calls 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\calls := Observed\calls + 1
+        return: 1
+    )
+)
+@: MissingArea (
+    int: seeded tick()
+    return: int
+    missing(
+        return: absent
+    )
+)
+
+int: result MissingArea\missing()

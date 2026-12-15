@@ -1,0 +1,7 @@
+makeAdder :: int -> (int -> int)
+invoke :: (int -> int) -> (int int)
+compose :: (int -> int) -> ((int -> int) (int -> int))
+transform :: (int -> int) -> ([]int []int)
+thunkFactory :: int -> (`->`(int))
+acceptThunk :: (`->`(int)) -> int
+curried3 :: int -> (int -> (int -> int))

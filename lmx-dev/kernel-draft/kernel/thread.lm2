@@ -1,0 +1,764 @@
+Thread:
+    Call :: @(Thread\item_to_int)
+    Current :: @(Thread\ref_lmx)
+    Enter :: @(Thread\payload)
+    API:
+        enter :@Call @(Thread\item_to_int\enter)
+        leave :@Call @(Thread\item_to_int\leave)
+        running :@Call @(Thread\item_to_int\running)
+        current :@Current @(Thread\ref_lmx\current)
+    status:
+        ok :int 0
+        invalid :int 1
+        stopped :int 2
+        owner_refused :int 3
+    state:
+        idle :int 0
+        turn :int 1
+        done :int 2
+    item_to_ref_ThreadFields:
+        item :@KernelLmx
+        return: @ThreadFields
+        fields:
+            if: Message\item_to_int\is_thread(item) = 0
+                return: 0
+            return: (cast: (@ThreadFields) item\storage)
+        ---
+    # the counters of the current Thread: a Thread owns its counters, so there are no globals; with no current Thread
+    # (a pure C carrier) an increment is skipped and a read is 0
+    count:
+        adjust:
+            thread :@KernelLmx
+            delta :int
+            return: int
+            run:
+                # an arena counts on the Thread that created it, so the count is adjusted on that Thread, whoever is current
+                owner :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: owner = 0
+                    return: 0
+                record :@KernelLmx (cast: (@KernelLmx) (owner\counts)@)
+                if: record = 0
+                    return: 0
+                # the live arenas are the fifth value of the record (see Counts)
+                counts :@size_t (cast: (@size_t) record\storage)
+                if: delta > 0
+                    counts[4] := counts[4] + 1U
+                if: delta < 0
+                    counts[4] := counts[4] - 1U
+                return: 1
+        value:
+            which :int
+            return: size_t
+            run:
+                # the counters of the current Thread, read through Counts (4 is the diagnostic, 5 the live arenas)
+                return: Counts\value\run(which)
+        ---
+    ref_lmx:
+        return: @KernelLmx
+        current:
+            return: (cast: (@KernelLmx) c.lmx_thread_current)
+        ---
+    item:
+        item :@KernelLmx
+        make_current:
+            c.lmx_thread_current := item
+            # the counters of the Thread become the current ones (Memory counts on them through Counts); none for 0
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+            record :@KernelLmx 0
+            if: fields != 0
+                record := (cast: (@KernelLmx) (fields\counts)@)
+            Counts\set\run(record)
+        ---
+    item_to_ref_lmx:
+        item :@KernelLmx
+        return: @KernelLmx
+        parent:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\parent)@)
+        children:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\children)@)
+        service:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\service)@)
+        manager:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\manager)@)
+        schedule:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: (cast: (@KernelLmx) (fields\slot)@)
+        first:
+            return: item_index\at(item 0U)
+        next:
+            parent :@KernelLmx
+            parent := item_to_ref_lmx\parent(item)
+            size_t: index count
+            index := 0U
+            count := item_to_size_t\count(parent)
+            while: index < count
+                if: item_index\at(parent index) = item
+                    return: item_index\at(parent, index + 1U)
+                index += 1U
+            return: 0
+        ---
+    item_to_ref_KernelArena:
+        item :@KernelLmx
+        return: @KernelArena
+        arena:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
+            if: slot = 0
+                return: 0
+            return: (cast: (@KernelArena) (slot\arena)@)
+        ---
+    arena_graph_limit:
+        arena :@KernelArena
+        graph :@KernelLmx
+        limit :ulong
+        return: @KernelLmx
+        create:
+            return: arena_graph_limit_view\create(arena graph limit arena)
+        ---
+    arena_graph_limit_view:
+        arena :@KernelArena
+        graph :@KernelLmx
+        limit :ulong
+        view :@KernelArena
+        return: @KernelLmx
+        arena_item:
+            arena :@KernelArena
+            item :@KernelLmx
+            return: int
+            children_open:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0 || arena = 0 || (fields\children)@ != 0
+                    return: status\invalid
+                if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+                    return: status\invalid
+                children :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena item 0U)
+                if: children = 0
+                    return: status\invalid
+                (fields\children)@ := children
+                return: status\ok
+            scheduler_open:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0 || arena = 0 || (fields\manager)@ != 0
+                    return: status\invalid
+                if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0
+                    return: status\invalid
+                manager :@KernelLmx Manager\arena_owner\create(arena item)
+                if: manager = 0
+                    return: status\invalid
+                (fields\manager)@ := manager
+                return: status\ok
+            ---
+        create:
+            if: graph = 0 || limit = 0U
+                return: 0
+            item :@KernelLmx
+            item := Message\arena_graph_view\thread(arena graph view)
+            if: item = 0
+                return: 0
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            (fields\mail_api)@ := @(ThreadMail\API)
+            @KernelLmx:
+                mail := Post\arena\create(arena)
+                slot := Schedule\arena_owner_limit\create(arena item limit)
+            if: mail = 0 || slot = 0
+                if: mail != 0
+                    Post\arena_box_to_int\close(arena mail)
+                return: 0
+            if: arena_item_graph_mail_schedule_view\bind(arena item graph mail slot view) != status\ok
+                Post\arena_box_to_int\close(arena mail)
+                return: 0
+            if: arena_item\children_open(arena item) != status\ok || arena_item\scheduler_open(arena item) != status\ok
+                Post\arena_box_to_int\close(arena mail)
+                return: 0
+            return: item
+        ---
+    arena_item_graph_mail_schedule:
+        arena :@KernelArena
+        @KernelLmx: item graph mail schedule
+        return: int
+        bind:
+            return: arena_item_graph_mail_schedule_view\bind(arena item graph mail schedule arena)
+        ---
+    arena_item_graph_mail_schedule_view:
+        arena :@KernelArena
+        @KernelLmx: item graph mail schedule
+        view :@KernelArena
+        return: int
+        bind:
+            if: arena = 0 || item = 0 || graph = 0 || mail = 0 || schedule = 0
+                return: status\invalid
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0 || Message\arena_item_view\graph(arena graph view) = 0
+                return: status\invalid
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) mail)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) schedule)) = 0
+                return: status\invalid
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: fields = 0 || slot = 0 || length(mail) != sizeof(PostFields) / sizeof(@)
+                return: status\invalid
+            if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena)
+                return: status\invalid
+            if: (slot\owner)@ != item || (slot\arena)@ != arena || (slot\started)@ != 0U || (slot\limit)@ = 0U || (slot\state)@ != Schedule\state\idle || (slot\lane)@ != 0
+                return: status\invalid
+            if: (fields\mail)@ != 0 || (fields\slot)@ != 0 || (fields\graph)@ != graph
+                return: status\invalid
+            # a graph of another arena brings the body its binder has for it: the Thread never reads that arena's table
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) graph)) = 0
+                body :@ 0
+                if: Tables\arena_key_body\read(view graph @body) != 0
+                    return: status\invalid
+                if: body != 0 && Calls\arena_graph_body\install(arena, graph, (cast: (@Calls\Body) body)) != 0
+                    return: status\invalid
+                ---
+            (fields\mail)@ := mail,
+            (fields\slot)@ := schedule,
+            (fields\api)@ := @API
+            return: status\ok
+        ---
+    item_to_size_t:
+        item :@KernelLmx
+        return: size_t
+        count:
+            children :@KernelLmx item_to_ref_lmx\children(item)
+            if: children = 0
+                return: 0U
+            return: children\length
+        read:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0U
+            return: Memory\counter\load(fields\close_deadline)
+        ---
+    item_index:
+        item :@KernelLmx
+        index :size_t
+        return: @KernelLmx
+        at:
+            children :@KernelLmx item_to_ref_lmx\children(item)
+            if: children = 0 || index >= length(children)
+                return: 0
+            values :@@ (cast: (@@) children\storage)
+            return: (cast: (@KernelLmx) values[index])
+        ---
+    parent_child:
+        @KernelLmx: parent child
+        return: int
+        contains:
+            size_t: index count
+            index := 0U
+            count := item_to_size_t\count(parent)
+            while: index < count
+                if: item_index\at(parent index) = child
+                    return: 1
+                index += 1U
+            return: 0
+        removable:
+            # the child is a member and, where the parent has a registry of its children, is listed in it
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+            if: fields = 0 || (fields\parent)@ != parent || contains() = 0
+                return: 0
+            registry :@KernelLmx item_to_ref_lmx\service(parent)
+            return: registry = 0 || Service\service_address_to_ref_lmx\find(registry child) = child
+        # The capacity of the children Array stays when a child leaves it. A full Array has no reserve row, so its capacity reads as its
+        # length, and the shrunk Array would lose the room its storage still has; the row that records it is made here, in the arena
+        # that holds the Array. A parent that holds children has that arena, which its children Array was made in. It allocates and
+        # changes no membership: a composite operation makes it with its other allocations, before its first change (R7), and the
+        # remove that follows finds the row made
+        keep:
+            children :@KernelLmx item_to_ref_lmx\children(parent)
+            home :@KernelArena item_to_ref_KernelArena\arena(parent)
+            capacity :size_t 0U
+            if: children = 0 || home = 0 || Arrays\arena_item_result\read(home children @capacity) != 0
+                return: status\invalid
+            if: capacity > length(children) - 1U
+                if: Arrays\arena_item_capacity_count\put(home children capacity length(children) - 1U) != 0
+                    return: status\invalid
+            return: status\ok
+        remove:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+            if: fields = 0 || (fields\parent)@ != parent
+                return: status\invalid
+            # the array shrinks in place and the child leaves the registry with it: the storage stays and keep has made the row of its
+            # capacity before the membership changes
+            children :@KernelLmx item_to_ref_lmx\children(parent)
+            if: children = 0
+                return: status\invalid
+            index :size_t 0U
+            values :@@ (cast: (@@) children\storage)
+            while: index < length(children)
+                if: values[index] = child
+                    if: keep() != status\ok
+                        return: status\invalid
+                    following :size_t (index + 1U)
+                    if: following < length(children)
+                        Memory\destination_source_count\move(@values[index], @values[following], (length(children) - following) * sizeof(@))
+                    children\length := length(children) - 1U
+                    values[length(children)] := 0,
+                    (fields\parent)@ := 0
+                    registry :@KernelLmx item_to_ref_lmx\service(parent)
+                    if: registry != 0
+                        Service\service_target\unregister(registry child)
+                    return: status\ok
+                index += 1U
+            return: status\invalid
+        ---
+    arena_parent_count:
+        arena :@KernelArena
+        parent :@KernelLmx
+        count :size_t
+        return: int
+        reserve:
+            # the room of count more children: in Thread.children and in the registry of the parent's own children, which is made
+            # at its first child, in its own arena; it allocates and changes no membership
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(parent)
+            children :@KernelLmx item_to_ref_lmx\children(parent)
+            if: fields = 0 || children = 0 || count = 0U
+                return: status\invalid
+            if: Arrays\arena_item_count\reserve(arena, children, length(children) + count) != 0
+                return: status\invalid
+            registry :@KernelLmx (cast: (@KernelLmx) (fields\service)@)
+            if: registry = 0
+                registry := Service\arena\create(arena)
+                if: registry = 0
+                    return: status\invalid
+                (fields\service)@ := registry
+            listed :@ServiceFields Service\service_to_ref_ServiceFields\fields(registry)
+            if: Service\arena_service_need\reserve(arena, registry, (listed\count)@ + count) != Service\status\ok
+                return: status\invalid
+            return: status\ok
+        ---
+    arena_parent_child:
+        arena :@KernelArena
+        @KernelLmx: parent child
+        return: int
+        addable:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+            if: fields = 0 || parent = child || parent_child\contains(parent child) != 0
+                return: status\invalid
+            if: Reparent\child_proposed\preflight(child parent) != 0
+                return: status\owner_refused
+            children :@KernelLmx item_to_ref_lmx\children(parent)
+            if: arena = 0 || children = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) children)) = 0
+                return: status\invalid
+            if: length(children) = (cast: (size_t) -1)
+                return: status\invalid
+            home :@KernelArena item_to_ref_KernelArena\arena(child)
+            if: home = 0
+                return: status\invalid
+            registry :@KernelLmx item_to_ref_lmx\service(parent)
+            if: registry != 0 && Service\arena_service_target_target_arena\registrable(arena registry child home) != Service\status\ok
+                return: status\invalid
+            return: status\ok
+        add:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+            # a child has one parent at a time; an adoption leaves the previous parent first and does not use this form
+            if: fields != 0 && (fields\parent)@ != 0
+                return: status\invalid
+            admission :int addable()
+            if: admission != status\ok
+                return: admission
+            row :@KernelLmx arena_parent_child_to_ref_lmx\prepare(arena parent child)
+            if: row = 0
+                return: status\invalid
+            return: arena_parent_child_row\append(arena parent child row)
+        ---
+    arena_parent_child_to_ref_lmx:
+        arena :@KernelArena
+        @KernelLmx: parent child
+        return: @KernelLmx
+        # what the joining of a child allocates, made before the first change: the room in the parent and the record of the
+        # registration with its fields. It changes no membership; 0 where memory runs out
+        prepare:
+            if: arena_parent_count\reserve(arena parent 1U) != status\ok
+                return: 0
+            return: Service\arena_service_target_target_arena_to_ref_lmx\prepare(arena item_to_ref_lmx\service(parent) child item_to_ref_KernelArena\arena(child))
+        ---
+    arena_parent_child_row:
+        arena :@KernelArena
+        @KernelLmx: parent child row
+        return: int
+        # the child joins the parent with the registration made for it: the room is reserved, so nothing here refuses
+        append:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+            children :@KernelLmx item_to_ref_lmx\children(parent)
+            previous :size_t length(children)
+            Arrays\arena_item_count\resize(arena, children, previous + 1U)
+            values :@@ (cast: (@@) children\storage)
+            values[previous] := child,
+            (fields\parent)@ := parent
+            Service\service_row\attach(item_to_ref_lmx\service(parent) row)
+            return: status\ok
+        ---
+    child_parent:
+        @KernelLmx: child parent
+        return: int
+        move:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+            if: fields = 0 || parent = 0
+                return: status\invalid
+            previous :@KernelLmx (cast: (@KernelLmx) (fields\parent)@)
+            if: previous = parent
+                return: status\invalid
+            arena :@KernelArena item_to_ref_KernelArena\arena(parent)
+            admission :int arena_parent_child\addable(arena parent child)
+            if: admission != status\ok
+                return: admission
+            if: previous != 0 && parent_child\removable(previous child) = 0
+                return: status\invalid
+            # the first change is made of what the move allocates: the room in the new parent with the record of the registration, made
+            # whole, and the capacity row of the previous parent's Array; it changes no membership
+            row :@KernelLmx arena_parent_child_to_ref_lmx\prepare(arena parent child)
+            if: row = 0 || (previous != 0 && parent_child\keep(previous child) != status\ok)
+                return: status\invalid
+            # the child is a member of previous (checked above) and everything is made: the changes below have nothing to refuse
+            if: previous != 0
+                parent_child\remove(previous child)
+            return: arena_parent_child_row\append(arena parent child row)
+        ---
+    item_to_int:
+        item :@KernelLmx
+        return: int
+        running:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: Memory\flag\load(fields\running)
+        enter:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            if: (fields\state)@ = state\done
+                return: status\stopped
+            if: (fields\state)@ = state\turn
+                return: status\invalid
+            if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
+                (fields\state)@ := state\done
+                return: status\stopped
+            (fields\turn)@ += 1U,
+            (fields\state)@ := state\turn,
+            (fields\entered_from)@ := Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            return: status\ok
+        leave:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            if: (fields\state)@ = state\turn
+                (fields\state)@ := state\idle
+            # leaving gives the current Thread back to the one that was current when this Thread was entered; a Thread that is
+            # not the current one (never entered) gives nothing back, so no arena is released under a current Thread
+            if: Thread\ref_lmx\current() = item
+                Thread\item\make_current((cast: (@KernelLmx) (fields\entered_from)@))
+            (fields\entered_from)@ := 0
+            if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
+                Memory\flag_value\store(fields\handoff_ready 1)
+                Memory\flag_value\store(fields\running 0)
+            return: status\ok
+        lane_ended:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: RunningLane\schedule\ended((cast: (@KernelLmx) (fields\slot)@))
+        ---
+    item_now_deadline:
+        item :@KernelLmx
+        now :ulong
+        deadline :size_t
+        return: int
+        item_deadline:
+            item :@KernelLmx
+            deadline :size_t
+            return: int
+            publish:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+                if: fields = 0 || deadline = 0U
+                    return: 0
+                if: Memory\counter\load(fields\close_deadline) != 0U
+                    return: 0
+                Memory\counter_value\store(fields\close_deadline deadline)
+                return: 1
+            ---
+        request:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            Memory\flag_value\store(fields\running 0)
+            if: (fields\stopped)@ = 0U
+                (fields\stopped)@ := now
+                if: now = 0U
+                    (fields\stopped)@ := 1U
+                ---
+            item_deadline\publish(item deadline)
+            return: status\ok
+        children:
+            owner :@KernelLmx item
+            size_t: count index
+            count := item_to_size_t\count(item)
+            index := 0U
+            while: index < count
+                child :@KernelLmx item_index\at(owner index)
+                if: item_now_deadline\request(child now deadline) != status\ok || item_now\close(child now) != status\ok
+                    return: status\invalid
+                index += 1U
+            return: status\ok
+        ---
+    item_now:
+        item :@KernelLmx
+        now :ulong
+        return: int
+        close:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            if: (fields\stopped)@ = 0U
+                return: status\ok
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
+            if: slot != 0 && (slot\limit)@ != 0U
+                if: Clock\stamp_now\read((fields\stopped)@ now) >= (slot\limit)@
+                    Memory\flag_value\store(fields\handoff_ready 1)
+                ---
+            return: status\ok
+        poll_children:
+            owner :@KernelLmx item
+            size_t: count index
+            count := item_to_size_t\count(item)
+            index := 0U
+            while: index < count
+                child :@KernelLmx item_index\at(owner index)
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(child)
+                if: fields = 0
+                    return: status\invalid
+                mark :size_t Memory\counter\load(fields\alive)
+                if: mark != 0U
+                    slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields((cast: (@KernelLmx) (fields\slot)@))
+                    overdue :int 0
+                    if: slot != 0 && (slot\limit)@ != 0U
+                        if: Clock\stamp_now\read((cast: (ulong) mark) now) >= (slot\limit)@
+                            overdue := 1
+                        ---
+                    if: overdue = 0
+                        Memory\counter_value\store(fields\alive 0U)
+                    else:
+                        item_now_deadline\request(child now 0U)
+                        item_now\close(child now)
+                    ---
+                index += 1U
+            return: status\ok
+        ---
+    returned:
+        return: int
+        escape:
+            item :@KernelLmx
+            item := ref_lmx\current()
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: Memory\flag\load(fields\running) = 0
+        abort:
+            item :@KernelLmx
+            item := ref_lmx\current()
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: 0
+            return: Memory\flag\load(fields\success) != 0
+        ---
+    # The activation context of a Thread: made at its first turn, entered by every turn and step of that Thread, and
+    # released with its arena (Arena\arena\release_attached). The DATA of a turn lives in it, so the turns of two Threads
+    # share none, whoever drives them.
+    arena_item:
+        arena :@KernelArena
+        item :@KernelLmx
+        return: int
+        open_context:
+            if: arena\context != 0
+                return: 0
+            context :@KernelContext Memory\count_size\allocate(1U sizeof(KernelContext))
+            if: context = 0
+                return: 1
+            context\item := item
+            target :@Enter @(payload\run)
+            context\packet := sys.c\callback(target context)
+            arena\context := context
+            return: 0
+        ---
+    activation:
+        activation :@KernelContext
+        return: int
+        enter:
+            return: c.lmx_callback_call(activation\packet)
+        ---
+    payload:
+        payload :@
+        return: int
+        run:
+            context :@KernelContext (cast: (@KernelContext) payload)
+            if: context\whole != 0
+                return: item_ticks_now\within(context\item context\ticks context\now)
+            return: item_entry_now\within(context\item, (cast: (@Calls\Host) context\entry), context\now)
+        ---
+    item_entry_now:
+        item :@KernelLmx
+        entry :@Calls\Host
+        now :ulong
+        return: int
+        turn:
+            arena :@KernelArena item_to_ref_KernelArena\arena(item)
+            # not a Thread, or one that has lost its arena and so is done: it runs no code
+            if: arena = 0
+                return: item_to_int\enter(item)
+            if: arena_item\open_context(arena item) != 0
+                return: status\invalid
+            arena\context\whole := 0
+            arena\context\entry := entry
+            arena\context\now := now
+            previous :@KernelLmx ref_lmx\current()
+            outcome :int activation\enter(arena\context)
+            Thread\item\make_current(previous)
+            return: outcome
+        within:
+            current :@KernelLmx item
+            action :@Calls\Host entry
+            stamp :ulong now
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(current)
+            if: fields = 0
+                return: status\invalid
+            (fields\body_status)@ := 0
+            entered :int item_to_int\enter(current)
+            if: entered != status\ok
+                if: entered = status\stopped && Memory\flag\load(fields\running) = 0
+                    arena :@KernelArena item_to_ref_KernelArena\arena(current)
+                    if: arena != 0
+                        inherited :size_t item_to_size_t\read(current)
+                        if: Settle\item_arena_deadline\one_level(current arena inherited) != 0
+                            return: status\invalid
+                        ---
+                    ---
+                return: entered
+            body :int item_entry\dispatch(current action)
+            (fields\body_status)@ := body
+            item_to_int\leave(current)
+            boundary :int Turn\item_now_body_status\finish(current stamp body)
+            if: boundary != 0 || body != 0
+                return: status\invalid
+            return: status\ok
+        ---
+    # The step of a Thread: its turn, the count of its own wait, then its work as a parent over its own Thread.children (a round
+    # of its manager, the orphans it holds, the settle of the ready children). Its own OS lane, its parent's manager and the
+    # executor stub call it; no other code of the kernel runs a turn.
+    item_ticks_now:
+        item :@KernelLmx
+        ticks :uint
+        now :ulong
+        return: int
+        step:
+            schedule :@KernelLmx item_to_ref_lmx\schedule(item)
+            if: Schedule\item_to_ref_ScheduleFields\fields(schedule) = 0
+                return: status\invalid
+            arena :@KernelArena item_to_ref_KernelArena\arena(item)
+            # a Thread that has lost its arena is done: its step only counts its wait
+            if: arena = 0
+                answer :int item_to_int\enter(item)
+                Schedule\item_now\tick(schedule now)
+                return: answer
+            if: arena_item\open_context(arena item) != 0
+                return: status\invalid
+            arena\context\whole := 1
+            arena\context\ticks := ticks
+            arena\context\now := now
+            previous :@KernelLmx ref_lmx\current()
+            # the scheduler works for this subject: its activation, its collection and its turn bookkeeping are counted on it
+            Thread\item\make_current(item)
+            outcome :int activation\enter(arena\context)
+            Thread\item\make_current(previous)
+            return: outcome
+        within:
+            # a child is stepped from here, in its own context, and writes this DATA: the inputs are kept in locals
+            subject :@KernelLmx item
+            budget :uint ticks
+            reading :ulong now
+            schedule :@KernelLmx item_to_ref_lmx\schedule(subject)
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            previous :@KernelLmx ref_lmx\current()
+            Thread\item\make_current(subject)
+            outcome :int item_entry_now\within(subject, (cast: (@Calls\Host) (slot\body)@), reading)
+            Schedule\item_now\tick(schedule reading)
+            if: outcome = status\ok
+                outcome := children(subject budget reading)
+            Thread\item\make_current(previous)
+            return: outcome
+        children:
+            owner :@KernelLmx item
+            reading :ulong now
+            if: Manager\item_ticks_now\round(item_to_ref_lmx\manager(owner) ticks reading) != Manager\status\ok
+                return: status\invalid
+            if: Orphan\owner_now\maintain(owner reading) != Orphan\status\ok
+                return: status\invalid
+            # the top of the supervision tree has no supervising parent and does not settle in its step: its exit settles them
+            if: item_to_ref_lmx\parent(owner) = 0
+                return: status\ok
+            if: Settle\item_arena_now\children(owner item_to_ref_KernelArena\arena(owner) reading) != Settle\status\ok
+                return: status\invalid
+            return: status\ok
+        ---
+    arena_graph:
+        arena :@KernelArena
+        graph :@KernelLmx
+        return: @KernelLmx
+        body_row:
+            # A Thread reads only the table of its own arena; a graph of another arena brought its body at the binding.
+            # The row is searched once, for a new graph or, while there is no row, once the table changes.
+            context :@KernelContext arena\context
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            if: context\graph = graph && (context\row != 0 || context\table = (roots\native)@)
+                return: context\row
+            context\graph := graph
+            context\row := Tables\arena_key\native_row(arena graph)
+            context\table := (roots\native)@
+            return: context\row
+        ---
+    item_entry:
+        item :@KernelLmx
+        entry :@Calls\Host
+        return: int
+        bind:
+            # the body the host supplies for the turns of this Thread; 0 leaves its graph as the body
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(item_to_ref_lmx\schedule(item))
+            if: slot = 0
+                return: status\invalid
+            (slot\body)@ := entry
+            return: status\ok
+        dispatch:
+            fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
+            if: fields = 0
+                return: status\invalid
+            graph :@KernelLmx (cast: (@KernelLmx) (fields\graph)@)
+            if: graph = 0
+                return: 0
+            if: entry != 0
+                return: Calls\entry_lexical\invoke(entry parent(graph))
+            arena :@KernelArena item_to_ref_KernelArena\arena(item)
+            if: arena = 0
+                return: status\invalid
+            int:
+                value := 0
+                outcome := Calls\arena_graph_row_result\call(arena graph arena_graph\body_row(arena graph) @value)
+            if: outcome != 0
+                Memory\flag_value\store(fields\running 0)
+            return: outcome

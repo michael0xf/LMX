@@ -1,0 +1,5 @@
+# Unknown Nope in Nope: x declares Structure Nope. It is not a primitive
+# variable inferred from x, and it is not an unresolved name.
+Nope: x
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

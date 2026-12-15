@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
+    succeeded := status = 0

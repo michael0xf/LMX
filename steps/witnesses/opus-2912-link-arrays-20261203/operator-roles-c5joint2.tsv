@@ -1,0 +1,12 @@
+data	code	status	sides	priority	expected_sides	expected_priority
+Binary	add	0	3	100	3	100
+Prefix	negate	0	2	100	2	100
+Suffix	twice	0	1	100	1	100
+Grouped	digits	0	3	100	3	100
+Low	add	0	3	100	3	100
+High	add	0	3	120	3	120
+Plain	Pair	0	0	0	0	0
+NoSides	Pair	0	0	0	0	0
+WrongSide	Pair	0	0	0	0	0
+Mutable	Pair	0	0	0	0	0
+WrongDepth	Pair	0	0	0	0	0

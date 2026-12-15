@@ -1,0 +1,75 @@
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
+# A live parent drains, requests child close, then closes itself safely.
+PhasedParentMessage:
+    childId :int
+    epoch :i64
+    ok :int
+    @: first second lifecycle events
+    generation :i64 1
+    phase :int 0
+    failed :int 0
+    pendingDrain :int 2
+    pendingStop :int 2
+    drainedSeen :[]int [0 0]
+    stoppedSeen :[]int [0 0]
+    beginStop:
+        if: \phase != 0
+            return
+        \phase := 1
+        post:
+            ask:
+                first\drain(epoch := \generation)
+                second\drain(epoch := \generation)
+    drained:
+        if: \phase != 1 || epoch != \generation || childId < 0 || childId > 1
+            return
+        if: \drainedSeen[childId] = 1
+            return
+        \drainedSeen[childId] := 1
+        if: ok != 1
+            \failed := 1
+        \pendingDrain -= 1
+        if: \pendingDrain = 0
+            \phase := 2
+            lifecycle\requestChildrenClose(\generation)
+    stopped:
+        if: \phase != 2 || epoch != \generation || childId < 0 || childId > 1
+            return
+        if: \stoppedSeen[childId] = 1
+            return
+        \stoppedSeen[childId] := 1
+        \pendingStop -= 1
+        if: \pendingStop = 0
+            \phase := 3
+            events\finished(1 - \failed)
+            lifecycle\requestOwnerClose()
+    query:
+        events\status(\phase \pendingDrain \pendingStop)
+
+PhasedChildMessage:
+    epoch :i64
+    int: ok value
+    @: parentAddress selfAddress native events
+    childId :int
+    generation :i64 1
+    phase :int 0
+    work:
+        if: \phase != 0
+            events\rejected()
+            return
+        events\value(value * 2)
+    drain:
+        if: \phase != 0 || epoch != \generation
+            return
+        \phase := 1
+        native\beginFlush(\generation selfAddress)
+    flushed:
+        if: \phase != 1 || epoch != \generation
+            return
+        native\releaseCompleted()
+        \phase := 2
+        post:
+            ask:
+                parentAddress\drained(childId := \childId, epoch := \generation, ok := ok)
+    query:
+        events\childStatus(\childId \phase)

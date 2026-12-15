@@ -1,0 +1,628 @@
+C99Native_documents_tomlc99:
+    component :[]char "documents:tomlc99"
+    Types:
+        lmx_documents_tomlc99_char_6_b5d1cc9200:
+            source :[]char "char [ 6 ]"
+            role :[]char "parameter"
+        lmx_documents_tomlc99_readonly_char_26dbd1e9e3:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_documents_tomlc99_readonly_char_70617638dd:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e:
+            source :[]char "const toml_array_t *"
+            role :[]char "parameter"
+        lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41:
+            source :[]char "const toml_table_t *"
+            role :[]char "parameter"
+        lmx_documents_tomlc99_void_size_t_bc99b3d275:
+            source :[]char "void * ( * ) ( size_t )"
+            role :[]char "parameter"
+        lmx_documents_tomlc99_void_void_6f36107ec3:
+            source :[]char "void ( * ) ( void * )"
+            role :[]char "parameter"
+    Entries:
+        capi_9210f89c0c483df3:
+            symbol :[]char "toml_array_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_array_t * toml_array_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_array_t *"
+            line :size_t 103
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_77e21fd890345d6b:
+            symbol :[]char "toml_array_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_array_t *"
+            line :size_t 121
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_9f74ed88731bde31:
+            symbol :[]char "toml_array_key"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 139
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_70617638dd"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_6bac848a8e56de2f:
+            symbol :[]char "toml_array_kind"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN char toml_array_kind ( const toml_array_t * arr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char"
+            line :size_t 130
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_f17a05b71ce615c8:
+            symbol :[]char "toml_array_nelem"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 95
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_637e536d5d965baf:
+            symbol :[]char "toml_array_type"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN char toml_array_type ( const toml_array_t * arr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "char"
+            line :size_t 136
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_b4e770b49faa2f07:
+            symbol :[]char "toml_bool_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_bool_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 98
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_ea0cd8ac819a0185:
+            symbol :[]char "toml_bool_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_bool_in ( const toml_table_t * arr , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 114
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_f21c5d51df147b8d:
+            symbol :[]char "toml_double_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_double_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 100
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_730875c89f027077:
+            symbol :[]char "toml_double_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_double_in ( const toml_table_t * arr , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 116
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_7a6fd6cc0cb8d1f7:
+            symbol :[]char "toml_free"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN void toml_free ( toml_table_t * tab )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 62
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_4374b2a1f03ccada:
+            symbol :[]char "toml_int_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_int_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 99
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_bb64740d2b42fc09:
+            symbol :[]char "toml_int_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_int_in ( const toml_table_t * arr , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_59e49fa8ca06d773:
+            symbol :[]char "toml_key_exists"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 110
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_013ef6d12a9986db:
+            symbol :[]char "toml_key_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN const char * toml_key_in ( const toml_table_t * tab , int keyidx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 108
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_70617638dd"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_e9da4580c34079bf:
+            symbol :[]char "toml_parse"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbufsz )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_table_t *"
+            line :size_t 55
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_a7e2c8a4373ace87:
+            symbol :[]char "toml_parse_file"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_table_t * toml_parse_file ( FILE * fp , char * errbuf , int errbufsz )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_table_t *"
+            line :size_t 49
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_ac66702396f1ee0a:
+            symbol :[]char "toml_raw_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_raw_t toml_raw_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_raw_t"
+            line :size_t 167
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_84c69666f59c6af0:
+            symbol :[]char "toml_raw_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_raw_t toml_raw_in ( const toml_table_t * tab , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_raw_t"
+            line :size_t 166
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_e50847cc2583c521:
+            symbol :[]char "toml_rtob"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 169
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_3b2dc3718998dc4e:
+            symbol :[]char "toml_rtod"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_rtod ( toml_raw_t s , double * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 171
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_8568099e3eb2b62c:
+            symbol :[]char "toml_rtod_ex"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int buflen )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 172
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_aa4ef7b1d4a1edb2:
+            symbol :[]char "toml_rtoi"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_rtoi ( toml_raw_t s , int64_t * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 170
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_67f34b1f9c2c77e8:
+            symbol :[]char "toml_rtos"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_rtos ( toml_raw_t s , char * * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 168
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_27222b4a885694a1:
+            symbol :[]char "toml_rtots"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 173
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_6addb3a4df304d5a:
+            symbol :[]char "toml_set_memutil"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * xxfree ) ( void * ) )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 158
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_void_size_t_bc99b3d275"
+                item1 :[]char "lmx_documents_tomlc99_void_void_6f36107ec3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_01b0211771c2d7b3:
+            symbol :[]char "toml_string_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_string_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 97
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_0094f31730766ec6:
+            symbol :[]char "toml_string_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_string_in ( const toml_table_t * arr , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 112
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_84c3a3ce64cc9632:
+            symbol :[]char "toml_table_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_table_t * toml_table_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_table_t *"
+            line :size_t 104
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_75f98c4e30a945af:
+            symbol :[]char "toml_table_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_table_t *"
+            line :size_t 123
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_1161bfb9f7724054:
+            symbol :[]char "toml_table_key"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 151
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_70617638dd"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_68b9cbed05e47c9a:
+            symbol :[]char "toml_table_narr"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 145
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_378a55c6d3ed52a8:
+            symbol :[]char "toml_table_nkval"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 142
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_0eade40fe32480b6:
+            symbol :[]char "toml_table_ntab"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 148
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_c38484a05faf165c:
+            symbol :[]char "toml_timestamp_at"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_timestamp_at ( const toml_array_t * arr , int idx )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 101
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_17a10be1d9259004:
+            symbol :[]char "toml_timestamp_in"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN toml_datum_t toml_timestamp_in ( const toml_table_t * arr , const char * key )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "toml_datum_t"
+            line :size_t 118
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41"
+                item1 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_47901208b90c119c:
+            symbol :[]char "toml_ucs_to_utf8"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 157
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_char_6_b5d1cc9200"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"
+        capi_d2ce916e8e035c7e:
+            symbol :[]char "toml_utf8_to_ucs"
+            header :[]char "toml.h"
+            signature :[]char "TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )"
+            source :[]char "third_party/lmx_c99_compact/vendor/tomlc99/toml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 156
+            Aliases:
+                item0 :[]char "lmx_documents_tomlc99_readonly_char_26dbd1e9e3"
+            Conditions:
+                item0 :[]char "ifndef TOML_H"
+            Targets:
+                item0 :[]char "LMX::tomlc99"

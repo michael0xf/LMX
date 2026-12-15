@@ -1,0 +1,3 @@
+int: matches := 0, flag := audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+if: flag
+    matches += 1

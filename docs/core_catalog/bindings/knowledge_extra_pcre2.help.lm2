@@ -1,0 +1,91 @@
+C99Help_knowledge_extra_pcre2:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "knowledge_extra:pcre2"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "text.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/knowledge_extra_pcre2.lmx"
+    methodGuide :[]char "help/knowledge_extra_pcre2.md#method-capi_0000e6895c02782f"
+    Brief:
+        title :[]char "Regular-expression capture storage"
+        summary :[]char "Compile and match regular expressions with explicit match contexts, match-data storage and code-unit width."
+        operation :[]char "Inspect match data with room for three capture-offset pairs."
+        nativeSymbol :[]char "pcre2_get_ovector_count_8"
+        cDeclaration :[]char "extern uint32_t pcre2_get_ovector_count_8 ( pcre2_match_data_8 * )"
+        nativeResult :[]char "uint32_t"
+        resultModel :[]char "uint32_t"
+        adapterResult :[]char "uint32_t"
+        version :[]char "10.49"
+        license :[]char "BSD-3-Clause WITH PCRE2-exception; retained JIT source notices BSD-2-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Хранение смещений групп регулярного выражения"
+            summary :[]char "Компиляция и сопоставление регулярных выражений с явными контекстами, хранилищем результатов и шириной кодовой единицы."
+            operation :[]char "Проверка хранилища результата, рассчитанного на три пары смещений захваченных групп."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use the 8-bit PCRE2 profile consistently; free the match data with pcre2_match_data_free_8 after use."
+    ---
+    Fixture:
+        entry :[]char "capi_0000e6895c02782f"
+        adapter :[]char "text\\regex\\pcre2_get_ovector_count_8"
+        call :[]char "text\\regex\\pcre2_get_ovector_count_8"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "arg1"
+            meaning :[]char "Non-null pcre2_match_data_8 created successfully by pcre2_match_data_create_8(3,NULL)."
+    ---
+    Examples:
+        usage:
+            arg1 :@text\regex\pcre2\pcre2_match_data_8
+            return: uint32_t
+            run:
+                return: text\regex\pcre2_get_ovector_count_8(arg1)
+    ---
+    Tests:
+        file :[]char "knowledge_extra_pcre2.help.lm2"
+        entry :[]char "C99Help_knowledge_extra_pcre2\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_knowledge_extra_pcre2\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Inspect match data with room for three capture-offset pairs."
+        behavior:
+            arg1 :@text\regex\pcre2\pcre2_match_data_8
+            return: int
+            check:
+                input00_00 :@text\regex\pcre2\pcre2_match_data_8 arg1
+                actual00 :uint32_t C99Help_knowledge_extra_pcre2\Examples\usage\run(input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_match_data.c"
+            line :int 50
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The creation API stores the requested count of offset pairs, clamped to supported bounds."
+            sha256 :[]char "c9b6b970ed1e8a6d52635f6476274ff28682c55614b100799e482ecbcb1f1857"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_match_data.c"
+            line :int 141
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The getter returns oveccount, a count of pairs, not raw individual offsets."
+            sha256 :[]char "c9b6b970ed1e8a6d52635f6476274ff28682c55614b100799e482ecbcb1f1857"
+        upstream000:
+            url :[]char "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_match_data.c"
+            line :int 142
+            kind :[]char "c_source"
+            symbol :[]char "pcre2_get_ovector_count"
+            sha256 :[]char "c9b6b970ed1e8a6d52635f6476274ff28682c55614b100799e482ecbcb1f1857"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-142"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-142"

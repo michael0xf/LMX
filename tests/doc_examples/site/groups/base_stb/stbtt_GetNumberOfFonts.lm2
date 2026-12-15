@@ -1,0 +1,1 @@
+int: measured := text\font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16

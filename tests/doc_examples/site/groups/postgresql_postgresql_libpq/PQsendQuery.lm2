@@ -1,0 +1,3 @@
+int:
+    observed := db\sql\postgresql_libpq\PQsendQuery(conn query)
+    matches := observed = expected

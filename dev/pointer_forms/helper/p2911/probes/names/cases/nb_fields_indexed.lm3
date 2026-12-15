@@ -1,0 +1,35 @@
+# NB (names-keys B), occurrence indexes: the two built fields carry one key `x` (the print of nb_fields_decl),
+# so the written occurrence index picks each of them. Write 33 through index 1 and read both back.
+(
+    Observed:
+        int: first 0
+        int: second 0
+        int: second_after 0
+        int: first_after 0
+)
+sub: main () (
+    S:
+        int: x 11
+        int: `x` 22
+    int: first 0
+    int: second 0
+    int: second_after 0
+    int: first_after 0
+)
+    data\first := S\[0]x
+    data\second := S\[1]x
+    S\[1]x := 33
+    data\second_after := S\[1]x
+    data\first_after := S\[0]x
+main()
+int: first main\data\first
+int: second main\data\second
+int: second_after main\data\second_after
+int: first_after main\data\first_after
+sub: observe ()
+    @: shared node[0]
+    shared\Observed\first := first
+    shared\Observed\second := second
+    shared\Observed\second_after := second_after
+    shared\Observed\first_after := first_after
+observe()

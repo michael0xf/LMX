@@ -1,0 +1,3851 @@
+C99Native_science_extra_erfa:
+    component :[]char "science_extra:erfa"
+    Types:
+        lmx_science_extra_erfa_double_2_3_63cc005da6:
+            source :[]char "double [ 2 ] [ 3 ]"
+            role :[]char "parameter"
+        lmx_science_extra_erfa_double_2_94299801b3:
+            source :[]char "double [ 2 ]"
+            role :[]char "parameter"
+        lmx_science_extra_erfa_double_3_3_d12f7bb3c5:
+            source :[]char "double [ 3 ] [ 3 ]"
+            role :[]char "parameter"
+        lmx_science_extra_erfa_double_3_76a2e11537:
+            source :[]char "double [ 3 ]"
+            role :[]char "parameter"
+        lmx_science_extra_erfa_eraLDBODY_6042e8b6d2:
+            source :[]char "eraLDBODY [ ]"
+            role :[]char "parameter"
+        lmx_science_extra_erfa_int_4_fff91b6e71:
+            source :[]char "int [ 4 ]"
+            role :[]char "parameter"
+        lmx_science_extra_erfa_readonly_char_307e5c8482:
+            source :[]char "const char *"
+            role :[]char "parameter"
+        lmx_science_extra_erfa_readonly_char_eba4a46b67:
+            source :[]char "const char *"
+            role :[]char "result"
+    Entries:
+        capi_bde448c0023b3706:
+            symbol :[]char "eraA2af"
+            header :[]char "erfa.h"
+            signature :[]char "void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 443
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_int_4_fff91b6e71"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3ea308b92df3baa5:
+            symbol :[]char "eraA2tf"
+            header :[]char "erfa.h"
+            signature :[]char "void eraA2tf ( int ndp , double angle , char * sign , int ihmsf [ 4 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 444
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_int_4_fff91b6e71"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ff365e3a0423b5da:
+            symbol :[]char "eraAb"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double ppr [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 61
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f1f961242d064650:
+            symbol :[]char "eraAe2hd"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAe2hd ( double az , double el , double phi , double * ha , double * dec )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 424
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_4129ce2fef72493d:
+            symbol :[]char "eraAf2a"
+            header :[]char "erfa.h"
+            signature :[]char "int eraAf2a ( char s , int ideg , int iamin , double asec , double * rad )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 445
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d75e5c4f7bf302fb:
+            symbol :[]char "eraAnp"
+            header :[]char "erfa.h"
+            signature :[]char "double eraAnp ( double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 446
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f8c98d4361137977:
+            symbol :[]char "eraAnpm"
+            header :[]char "erfa.h"
+            signature :[]char "double eraAnpm ( double a )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 447
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9641288de014e81e:
+            symbol :[]char "eraApcg"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApcg ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 63
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_c18a7e65781cbb04:
+            symbol :[]char "eraApcg13"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApcg13 ( double date1 , double date2 , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 66
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b1ce12b61a28f528:
+            symbol :[]char "eraApci"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApci ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 67
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f752eef5efb3ff57:
+            symbol :[]char "eraApci13"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApci13 ( double date1 , double date2 , eraASTROM * astrom , double * eo )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 71
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2cabe8723cb5562f:
+            symbol :[]char "eraApco"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApco ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , double x , double y , double s , double theta , double elong , double phi , double hm , double xp , double yp , double sp , double refa , double refb , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 73
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_6392f7b04d673f98:
+            symbol :[]char "eraApco13"
+            header :[]char "erfa.h"
+            signature :[]char "int eraApco13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom , double * eo )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 80
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_11f913ec19c559ef:
+            symbol :[]char "eraApcs"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApcs ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , double ebpv [ 2 ] [ 3 ] , double ehp [ 3 ] , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 84
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b997d9b7d2b39929:
+            symbol :[]char "eraApcs13"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApcs13 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 87
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b994973c0d659b75:
+            symbol :[]char "eraAper"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAper ( double theta , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 89
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_da0fc0d436c2e8a7:
+            symbol :[]char "eraAper13"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAper13 ( double ut11 , double ut12 , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 90
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1b652591afe78167:
+            symbol :[]char "eraApio"
+            header :[]char "erfa.h"
+            signature :[]char "void eraApio ( double sp , double theta , double elong , double phi , double hm , double xp , double yp , double refa , double refb , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 91
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7d16dc7a278e65c0:
+            symbol :[]char "eraApio13"
+            header :[]char "erfa.h"
+            signature :[]char "int eraApio13 ( double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , eraASTROM * astrom )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 95
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_35e679a3d0933544:
+            symbol :[]char "eraAtcc13"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtcc13 ( double rc , double dc , double pr , double pd , double px , double rv , double date1 , double date2 , double * ra , double * da )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 99
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_5f36dfcc0cef4539:
+            symbol :[]char "eraAtccq"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtccq ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , double * ra , double * da )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 103
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9b9506036c1f2dc4:
+            symbol :[]char "eraAtci13"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtci13 ( double rc , double dc , double pr , double pd , double px , double rv , double date1 , double date2 , double * ri , double * di , double * eo )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 106
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_6de117ee0c709430:
+            symbol :[]char "eraAtciq"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtciq ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , double * ri , double * di )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 110
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e79a904e5f5a16e2:
+            symbol :[]char "eraAtciqn"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtciqn ( double rc , double dc , double pr , double pd , double px , double rv , eraASTROM * astrom , int n , eraLDBODY b [ ] , double * ri , double * di )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 113
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_eraLDBODY_6042e8b6d2"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e2f7313009c21a01:
+            symbol :[]char "eraAtciqz"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtciqz ( double rc , double dc , eraASTROM * astrom , double * ri , double * di )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 116
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ff2ea1a979a80e1f:
+            symbol :[]char "eraAtco13"
+            header :[]char "erfa.h"
+            signature :[]char "int eraAtco13 ( double rc , double dc , double pr , double pd , double px , double rv , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob , double * eo )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 118
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3697f0fcb511338c:
+            symbol :[]char "eraAtic13"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtic13 ( double ri , double di , double date1 , double date2 , double * rc , double * dc , double * eo )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 125
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7e1fa7c37acdbbbe:
+            symbol :[]char "eraAticq"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAticq ( double ri , double di , eraASTROM * astrom , double * rc , double * dc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 128
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_677019739754799e:
+            symbol :[]char "eraAticqn"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAticqn ( double ri , double di , eraASTROM * astrom , int n , eraLDBODY b [ ] , double * rc , double * dc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 130
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_eraLDBODY_6042e8b6d2"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_eca2081316433be3:
+            symbol :[]char "eraAtio13"
+            header :[]char "erfa.h"
+            signature :[]char "int eraAtio13 ( double ri , double di , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * aob , double * zob , double * hob , double * dob , double * rob )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 132
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_c3f2da91d5d49571:
+            symbol :[]char "eraAtioq"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtioq ( double ri , double di , eraASTROM * astrom , double * aob , double * zob , double * hob , double * dob , double * rob )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 138
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_38f8cab91a6cb835:
+            symbol :[]char "eraAtoc13"
+            header :[]char "erfa.h"
+            signature :[]char "int eraAtoc13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * rc , double * dc )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 141
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_readonly_char_307e5c8482"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_4bc39aa12870d107:
+            symbol :[]char "eraAtoi13"
+            header :[]char "erfa.h"
+            signature :[]char "int eraAtoi13 ( const char * type , double ob1 , double ob2 , double utc1 , double utc2 , double dut1 , double elong , double phi , double hm , double xp , double yp , double phpa , double tc , double rh , double wl , double * ri , double * di )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 146
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_readonly_char_307e5c8482"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d852a2cf08b186c0:
+            symbol :[]char "eraAtoiq"
+            header :[]char "erfa.h"
+            signature :[]char "void eraAtoiq ( const char * type , double ob1 , double ob2 , eraASTROM * astrom , double * ri , double * di )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 151
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_readonly_char_307e5c8482"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1382de5cd58da2b9:
+            symbol :[]char "eraBi00"
+            header :[]char "erfa.h"
+            signature :[]char "void eraBi00 ( double * dpsibi , double * depsbi , double * dra )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 195
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0f1392ca24809929:
+            symbol :[]char "eraBp00"
+            header :[]char "erfa.h"
+            signature :[]char "void eraBp00 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 196
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_cae8a0298ff8d917:
+            symbol :[]char "eraBp06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraBp06 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 198
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e6cd1feb1ba521aa:
+            symbol :[]char "eraBpn2xy"
+            header :[]char "erfa.h"
+            signature :[]char "void eraBpn2xy ( double rbpn [ 3 ] [ 3 ] , double * x , double * y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 200
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0d6bcb59a4b60397:
+            symbol :[]char "eraC2i00a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2i00a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 201
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b926a4079219f0dd:
+            symbol :[]char "eraC2i00b"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2i00b ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 202
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a604c98d74210608:
+            symbol :[]char "eraC2i06a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2i06a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 203
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_eefcf8047ca96e1b:
+            symbol :[]char "eraC2ibpn"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2ibpn ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] , double rc2i [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 204
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_bd77b5e2a75decb6:
+            symbol :[]char "eraC2ixy"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2ixy ( double date1 , double date2 , double x , double y , double rc2i [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 206
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3985e7f0805b1e70:
+            symbol :[]char "eraC2ixys"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2ixys ( double x , double y , double s , double rc2i [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 208
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e197142b743eb051:
+            symbol :[]char "eraC2s"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2s ( double p [ 3 ] , double * theta , double * phi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 491
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d026b92b33e5e607:
+            symbol :[]char "eraC2t00a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2t00a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 209
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_80cce4532c2f5aa0:
+            symbol :[]char "eraC2t00b"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2t00b ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 211
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_322d0f7f73d34ac8:
+            symbol :[]char "eraC2t06a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2t06a ( double tta , double ttb , double uta , double utb , double xp , double yp , double rc2t [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 213
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_20856b3514f7a915:
+            symbol :[]char "eraC2tcio"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2tcio ( double rc2i [ 3 ] [ 3 ] , double era , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 215
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ffbb72c297b40898:
+            symbol :[]char "eraC2teqx"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2teqx ( double rbpn [ 3 ] [ 3 ] , double gst , double rpom [ 3 ] [ 3 ] , double rc2t [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 217
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a8e722688b787874:
+            symbol :[]char "eraC2tpe"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2tpe ( double tta , double ttb , double uta , double utb , double dpsi , double deps , double xp , double yp , double rc2t [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 219
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_aaa8b17238543440:
+            symbol :[]char "eraC2txy"
+            header :[]char "erfa.h"
+            signature :[]char "void eraC2txy ( double tta , double ttb , double uta , double utb , double x , double y , double xp , double yp , double rc2t [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 222
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d862494f7b336d95:
+            symbol :[]char "eraCal2jd"
+            header :[]char "erfa.h"
+            signature :[]char "int eraCal2jd ( int iy , int im , int id , double * djm0 , double * djm )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 51
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f257df4a71838d8e:
+            symbol :[]char "eraCp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraCp ( double p [ 3 ] , double c [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 458
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1a7bf4f302bc16f0:
+            symbol :[]char "eraCpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraCpv ( double pv [ 2 ] [ 3 ] , double c [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 459
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0c4ddeb7a8f5c811:
+            symbol :[]char "eraCr"
+            header :[]char "erfa.h"
+            signature :[]char "void eraCr ( double r [ 3 ] [ 3 ] , double c [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 460
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_84563a7958ef2fa5:
+            symbol :[]char "eraD2dtf"
+            header :[]char "erfa.h"
+            signature :[]char "int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy , int * im , int * id , int ihmsf [ 4 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 391
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_readonly_char_307e5c8482"
+                item1 :[]char "lmx_science_extra_erfa_int_4_fff91b6e71"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_cc8390b8546f6d6f:
+            symbol :[]char "eraD2tf"
+            header :[]char "erfa.h"
+            signature :[]char "void eraD2tf ( int ndp , double days , char * sign , int ihmsf [ 4 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 448
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_int_4_fff91b6e71"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1672d6a71f0d69de:
+            symbol :[]char "eraDat"
+            header :[]char "erfa.h"
+            signature :[]char "int eraDat ( int iy , int im , int id , double fd , double * deltat )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 393
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_491474806ca8e7d9:
+            symbol :[]char "eraDtdb"
+            header :[]char "erfa.h"
+            signature :[]char "double eraDtdb ( double date1 , double date2 , double ut , double elong , double u , double v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 394
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_14e353024bc3ffa7:
+            symbol :[]char "eraDtf2d"
+            header :[]char "erfa.h"
+            signature :[]char "int eraDtf2d ( const char * scale , int iy , int im , int id , int ihr , int imn , double sec , double * d1 , double * d2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 396
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_readonly_char_307e5c8482"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_5795082fb0d9b156:
+            symbol :[]char "eraEceq06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraEceq06 ( double date1 , double date2 , double dl , double db , double * dr , double * dd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 366
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a140c0a9261f6966:
+            symbol :[]char "eraEcm06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraEcm06 ( double date1 , double date2 , double rm [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 368
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_22796729158b9a98:
+            symbol :[]char "eraEe00"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEe00 ( double date1 , double date2 , double epsa , double dpsi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 304
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7b97cc4d4fbe88d2:
+            symbol :[]char "eraEe00a"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEe00a ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 305
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_15fdbada9272dd7e:
+            symbol :[]char "eraEe00b"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEe00b ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 306
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_886720143bbb84d1:
+            symbol :[]char "eraEe06a"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEe06a ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 307
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_168114aa60da3dfd:
+            symbol :[]char "eraEect00"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEect00 ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 308
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0c754ba51202fdf5:
+            symbol :[]char "eraEform"
+            header :[]char "erfa.h"
+            signature :[]char "int eraEform ( int n , double * a , double * f )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 380
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e5bb57e8fb25c33c:
+            symbol :[]char "eraEo06a"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEo06a ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 225
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_c424759edced09b1:
+            symbol :[]char "eraEors"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEors ( double rnpb [ 3 ] [ 3 ] , double s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 226
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_cff463e139ba6d73:
+            symbol :[]char "eraEpb"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEpb ( double dj1 , double dj2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 52
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1e81448e2b4dbbc3:
+            symbol :[]char "eraEpb2jd"
+            header :[]char "erfa.h"
+            signature :[]char "void eraEpb2jd ( double epb , double * djm0 , double * djm )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 53
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2d019c8fcddcccef:
+            symbol :[]char "eraEpj"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEpj ( double dj1 , double dj2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 54
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_6020d808bfe2a7d3:
+            symbol :[]char "eraEpj2jd"
+            header :[]char "erfa.h"
+            signature :[]char "void eraEpj2jd ( double epj , double * djm0 , double * djm )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 55
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a181ee2fab5178d3:
+            symbol :[]char "eraEpv00"
+            header :[]char "erfa.h"
+            signature :[]char "int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 173
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_22ac651c50c352a5:
+            symbol :[]char "eraEqec06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraEqec06 ( double date1 , double date2 , double dr , double dd , double * dl , double * db )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 369
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9de21b86113e84d5:
+            symbol :[]char "eraEqeq94"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEqeq94 ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 309
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0dc6ed437c19e835:
+            symbol :[]char "eraEra00"
+            header :[]char "erfa.h"
+            signature :[]char "double eraEra00 ( double dj1 , double dj2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 310
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_22047e155dbb40be:
+            symbol :[]char "eraFad03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFad03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 179
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_5bf2fc2cec699fa1:
+            symbol :[]char "eraFae03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFae03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 180
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_5f8c48e8a8d6b6e7:
+            symbol :[]char "eraFaf03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFaf03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 181
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_eb8db714fce43f5c:
+            symbol :[]char "eraFaju03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFaju03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 182
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d3fbc4ea010dd6ef:
+            symbol :[]char "eraFal03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFal03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 183
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_464f30d393b4fe0d:
+            symbol :[]char "eraFalp03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFalp03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 184
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3356a2b1cb73824a:
+            symbol :[]char "eraFama03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFama03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 185
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d240f645b1163ca6:
+            symbol :[]char "eraFame03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFame03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 186
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ff8d4cffa8328b35:
+            symbol :[]char "eraFane03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFane03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 187
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b61a57aed52c8178:
+            symbol :[]char "eraFaom03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFaom03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 188
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_655d1eda1c937779:
+            symbol :[]char "eraFapa03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFapa03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 189
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_fb7d125a0bace9bc:
+            symbol :[]char "eraFasa03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFasa03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 190
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a40e58ed44e8337f:
+            symbol :[]char "eraFaur03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFaur03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 191
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a61f8622bd5a590f:
+            symbol :[]char "eraFave03"
+            header :[]char "erfa.h"
+            signature :[]char "double eraFave03 ( double t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 192
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_80a86ba93eaa0b89:
+            symbol :[]char "eraFk425"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFk425 ( double r1950 , double d1950 , double dr1950 , double dd1950 , double p1950 , double v1950 , double * r2000 , double * d2000 , double * dr2000 , double * dd2000 , double * p2000 , double * v2000 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 329
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b68a9880a1b134c6:
+            symbol :[]char "eraFk45z"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFk45z ( double r1950 , double d1950 , double bepoch , double * r2000 , double * d2000 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 335
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_cdacf2dd329e4716:
+            symbol :[]char "eraFk524"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFk524 ( double r2000 , double d2000 , double dr2000 , double dd2000 , double p2000 , double v2000 , double * r1950 , double * d1950 , double * dr1950 , double * dd1950 , double * p1950 , double * v1950 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 337
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_aedb50d0e2d979ca:
+            symbol :[]char "eraFk52h"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFk52h ( double r5 , double d5 , double dr5 , double dd5 , double px5 , double rv5 , double * rh , double * dh , double * drh , double * ddh , double * pxh , double * rvh )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 343
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_61666c86b501ed2e:
+            symbol :[]char "eraFk54z"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFk54z ( double r2000 , double d2000 , double bepoch , double * r1950 , double * d1950 , double * dr1950 , double * dd1950 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 347
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_8e7131031ffefe61:
+            symbol :[]char "eraFk5hip"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFk5hip ( double r5h [ 3 ] [ 3 ] , double s5h [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 350
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9e7dcf4d5f6e6ec4:
+            symbol :[]char "eraFk5hz"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFk5hz ( double r5 , double d5 , double date1 , double date2 , double * rh , double * dh )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 351
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_4309205f39b217ca:
+            symbol :[]char "eraFw2m"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFw2m ( double gamb , double phib , double psi , double eps , double r [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 227
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_61da7f64009d3585:
+            symbol :[]char "eraFw2xy"
+            header :[]char "erfa.h"
+            signature :[]char "void eraFw2xy ( double gamb , double phib , double psi , double eps , double * x , double * y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 229
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_8a89ac616fdf1860:
+            symbol :[]char "eraG2icrs"
+            header :[]char "erfa.h"
+            signature :[]char "void eraG2icrs ( double dl , double db , double * dr , double * dd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 376
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9319bd88f71867a4:
+            symbol :[]char "eraGc2gd"
+            header :[]char "erfa.h"
+            signature :[]char "int eraGc2gd ( int n , double xyz [ 3 ] , double * elong , double * phi , double * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 381
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_38e80c6131081f35:
+            symbol :[]char "eraGc2gde"
+            header :[]char "erfa.h"
+            signature :[]char "int eraGc2gde ( double a , double f , double xyz [ 3 ] , double * elong , double * phi , double * height )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 383
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_001e11d2b327849b:
+            symbol :[]char "eraGd2gc"
+            header :[]char "erfa.h"
+            signature :[]char "int eraGd2gc ( int n , double elong , double phi , double height , double xyz [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 385
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_8a269af365036b05:
+            symbol :[]char "eraGd2gce"
+            header :[]char "erfa.h"
+            signature :[]char "int eraGd2gce ( double a , double f , double elong , double phi , double height , double xyz [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 387
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a8c0d5ac95784893:
+            symbol :[]char "eraGetLeapSeconds"
+            header :[]char "erfaextra.h"
+            signature :[]char "int eraGetLeapSeconds ( eraLEAPSECOND * * leapseconds )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 74
+            Conditions:
+                item0 :[]char "ifndef _ERFA_EXTRA_H"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_935565e21b67b9de:
+            symbol :[]char "eraGmst00"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGmst00 ( double uta , double utb , double tta , double ttb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 311
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_53e5e20ffcb5d3f3:
+            symbol :[]char "eraGmst06"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGmst06 ( double uta , double utb , double tta , double ttb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 312
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_eda3c471c61a9754:
+            symbol :[]char "eraGmst82"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGmst82 ( double dj1 , double dj2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 313
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_20d4792532a4304b:
+            symbol :[]char "eraGst00a"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGst00a ( double uta , double utb , double tta , double ttb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 314
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_36a43bea025a80f9:
+            symbol :[]char "eraGst00b"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGst00b ( double uta , double utb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 315
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a8489185266070a3:
+            symbol :[]char "eraGst06"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGst06 ( double uta , double utb , double tta , double ttb , double rnpb [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 316
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7ff690c64216005a:
+            symbol :[]char "eraGst06a"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGst06a ( double uta , double utb , double tta , double ttb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 318
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a1706a175bf5c7d5:
+            symbol :[]char "eraGst94"
+            header :[]char "erfa.h"
+            signature :[]char "double eraGst94 ( double uta , double utb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 319
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_c42ee8ccb204c2c7:
+            symbol :[]char "eraH2fk5"
+            header :[]char "erfa.h"
+            signature :[]char "void eraH2fk5 ( double rh , double dh , double drh , double ddh , double pxh , double rvh , double * r5 , double * d5 , double * dr5 , double * dd5 , double * px5 , double * rv5 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 353
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_c1d9a23f88e92484:
+            symbol :[]char "eraHd2ae"
+            header :[]char "erfa.h"
+            signature :[]char "void eraHd2ae ( double ha , double dec , double phi , double * az , double * el )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 426
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ce86a33a043a00e4:
+            symbol :[]char "eraHd2pa"
+            header :[]char "erfa.h"
+            signature :[]char "double eraHd2pa ( double ha , double dec , double phi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 428
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d9cf81620e119b33:
+            symbol :[]char "eraHfk5z"
+            header :[]char "erfa.h"
+            signature :[]char "void eraHfk5z ( double rh , double dh , double date1 , double date2 , double * r5 , double * d5 , double * dr5 , double * dd5 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 357
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d0f1c8dab6ba3b1b:
+            symbol :[]char "eraIcrs2g"
+            header :[]char "erfa.h"
+            signature :[]char "void eraIcrs2g ( double dr , double dd , double * dl , double * db )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 377
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7448f064615586d6:
+            symbol :[]char "eraIr"
+            header :[]char "erfa.h"
+            signature :[]char "void eraIr ( double r [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 465
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_306e36455a585a81:
+            symbol :[]char "eraJd2cal"
+            header :[]char "erfa.h"
+            signature :[]char "int eraJd2cal ( double dj1 , double dj2 , int * iy , int * im , int * id , double * fd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 56
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9ddad21dc7040360:
+            symbol :[]char "eraJdcalf"
+            header :[]char "erfa.h"
+            signature :[]char "int eraJdcalf ( int ndp , double dj1 , double dj2 , int iymdf [ 4 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 58
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_int_4_fff91b6e71"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e5e07e6896ff9648:
+            symbol :[]char "eraLd"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLd ( double bm , double p [ 3 ] , double q [ 3 ] , double e [ 3 ] , double em , double dlim , double p1 [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 154
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_60fe4944af12c910:
+            symbol :[]char "eraLdn"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLdn ( int n , eraLDBODY b [ ] , double ob [ 3 ] , double sc [ 3 ] , double sn [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 156
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_eraLDBODY_6042e8b6d2"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_10be2e4f54b9597d:
+            symbol :[]char "eraLdsun"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLdsun ( double p [ 3 ] , double e [ 3 ] , double em , double p1 [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 158
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_07ff2b10d45d65c3:
+            symbol :[]char "eraLteceq"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLteceq ( double epj , double dl , double db , double * dr , double * dd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 371
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b0646f3beb0ed6da:
+            symbol :[]char "eraLtecm"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLtecm ( double epj , double rm [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 372
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_bc07d0569f2bfc6b:
+            symbol :[]char "eraLteqec"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLteqec ( double epj , double dr , double dd , double * dl , double * db )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 373
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b7f2f61b98cebd22:
+            symbol :[]char "eraLtp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLtp ( double epj , double rp [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 231
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_8e021044852681f3:
+            symbol :[]char "eraLtpb"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLtpb ( double epj , double rpb [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 232
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d686904272bfb00e:
+            symbol :[]char "eraLtpecl"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLtpecl ( double epj , double vec [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 233
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_c98496e6d1d2fc6d:
+            symbol :[]char "eraLtpequ"
+            header :[]char "erfa.h"
+            signature :[]char "void eraLtpequ ( double epj , double veq [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 234
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_efc8851b3578c9d6:
+            symbol :[]char "eraMoon98"
+            header :[]char "erfa.h"
+            signature :[]char "void eraMoon98 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 175
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_04dbe3231e82a72c:
+            symbol :[]char "eraNum00a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNum00a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 235
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_46e1a617821dc77c:
+            symbol :[]char "eraNum00b"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNum00b ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 236
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7fb9df4aa33a644a:
+            symbol :[]char "eraNum06a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNum06a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 237
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f7e99c4c45207030:
+            symbol :[]char "eraNumat"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNumat ( double epsa , double dpsi , double deps , double rmatn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 238
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_65927e5a5251823d:
+            symbol :[]char "eraNut00a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNut00a ( double date1 , double date2 , double * dpsi , double * deps )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 239
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_44ac6eb22c3f483c:
+            symbol :[]char "eraNut00b"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNut00b ( double date1 , double date2 , double * dpsi , double * deps )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 240
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_993933c37341d545:
+            symbol :[]char "eraNut06a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNut06a ( double date1 , double date2 , double * dpsi , double * deps )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 241
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2c18d5b542494ebb:
+            symbol :[]char "eraNut80"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNut80 ( double date1 , double date2 , double * dpsi , double * deps )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 242
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_bcd9d64dcb182e0b:
+            symbol :[]char "eraNutm80"
+            header :[]char "erfa.h"
+            signature :[]char "void eraNutm80 ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 243
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_cf96cef6d16df9e8:
+            symbol :[]char "eraObl06"
+            header :[]char "erfa.h"
+            signature :[]char "double eraObl06 ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 244
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d5faa0c84fc2ba63:
+            symbol :[]char "eraObl80"
+            header :[]char "erfa.h"
+            signature :[]char "double eraObl80 ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 245
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e73dd73718b7d56b:
+            symbol :[]char "eraP06e"
+            header :[]char "erfa.h"
+            signature :[]char "void eraP06e ( double date1 , double date2 , double * eps0 , double * psia , double * oma , double * bpa , double * bqa , double * pia , double * bpia , double * epsa , double * chia , double * za , double * zetaa , double * thetaa , double * pa , double * gam , double * phi , double * psi )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 246
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_03f0bbbee1018129:
+            symbol :[]char "eraP2pv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraP2pv ( double p [ 3 ] , double pv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 461
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+                item1 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_fddd09db243795cd:
+            symbol :[]char "eraP2s"
+            header :[]char "erfa.h"
+            signature :[]char "void eraP2s ( double p [ 3 ] , double * theta , double * phi , double * r )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 492
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a0caf67b36370b1e:
+            symbol :[]char "eraPap"
+            header :[]char "erfa.h"
+            signature :[]char "double eraPap ( double a [ 3 ] , double b [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 485
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_55eb6951dec08043:
+            symbol :[]char "eraPas"
+            header :[]char "erfa.h"
+            signature :[]char "double eraPas ( double al , double ap , double bl , double bp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 486
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0617d01ad64e9ba2:
+            symbol :[]char "eraPb06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPb06 ( double date1 , double date2 , double * bzeta , double * bz , double * btheta )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 252
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_46012da0a9b23792:
+            symbol :[]char "eraPdp"
+            header :[]char "erfa.h"
+            signature :[]char "double eraPdp ( double a [ 3 ] , double b [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 503
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a9fed392bd892dfa:
+            symbol :[]char "eraPfw06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPfw06 ( double date1 , double date2 , double * gamb , double * phib , double * psib , double * epsa )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 254
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2e4a79ca59c0ab83:
+            symbol :[]char "eraPlan94"
+            header :[]char "erfa.h"
+            signature :[]char "int eraPlan94 ( double date1 , double date2 , int np , double pv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 176
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1211587f2ddd1f98:
+            symbol :[]char "eraPm"
+            header :[]char "erfa.h"
+            signature :[]char "double eraPm ( double p [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 504
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_725fd345760f7b12:
+            symbol :[]char "eraPmat00"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPmat00 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 256
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e13128b09ebee9e1:
+            symbol :[]char "eraPmat06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPmat06 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 257
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_431601e72cc80bd3:
+            symbol :[]char "eraPmat76"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPmat76 ( double date1 , double date2 , double rmatp [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 258
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_89c0a274ef433bf9:
+            symbol :[]char "eraPmp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPmp ( double a [ 3 ] , double b [ 3 ] , double amb [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 505
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9146216701150a2b:
+            symbol :[]char "eraPmpx"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPmpx ( double rc , double dc , double pr , double pd , double px , double rv , double pmt , double pob [ 3 ] , double pco [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 159
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a03069dffbf7f552:
+            symbol :[]char "eraPmsafe"
+            header :[]char "erfa.h"
+            signature :[]char "int eraPmsafe ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 162
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_58a213635e1f3c33:
+            symbol :[]char "eraPn"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPn ( double p [ 3 ] , double * r , double u [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 506
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_31173781bb289bc3:
+            symbol :[]char "eraPn00"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPn00 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 259
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_dd5b54774aeb471d:
+            symbol :[]char "eraPn00a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPn00a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 263
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_bbfb71eb1e1cf729:
+            symbol :[]char "eraPn00b"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPn00b ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 267
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2b0c4287886e31d5:
+            symbol :[]char "eraPn06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPn06 ( double date1 , double date2 , double dpsi , double deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 271
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f31af7d836933260:
+            symbol :[]char "eraPn06a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPn06a ( double date1 , double date2 , double * dpsi , double * deps , double * epsa , double rb [ 3 ] [ 3 ] , double rp [ 3 ] [ 3 ] , double rbp [ 3 ] [ 3 ] , double rn [ 3 ] [ 3 ] , double rbpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 275
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3a564a5b0ac52a3a:
+            symbol :[]char "eraPnm00a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPnm00a ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 279
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_c3b1c88c57b0326e:
+            symbol :[]char "eraPnm00b"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPnm00b ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 280
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_467676fb91f33166:
+            symbol :[]char "eraPnm06a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPnm06a ( double date1 , double date2 , double rnpb [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 281
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_bb18df9a705af6c8:
+            symbol :[]char "eraPnm80"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPnm80 ( double date1 , double date2 , double rmatpn [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 282
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_630ad5a4c70b413d:
+            symbol :[]char "eraPom00"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPom00 ( double xp , double yp , double sp , double rpom [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 283
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_5aea49dd05f0f6a2:
+            symbol :[]char "eraPpp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPpp ( double a [ 3 ] , double b [ 3 ] , double apb [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 507
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_14a5de8fcc65b38e:
+            symbol :[]char "eraPpsp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPpsp ( double a [ 3 ] , double s , double b [ 3 ] , double apsb [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 508
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b711333f615992c4:
+            symbol :[]char "eraPr00"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPr00 ( double date1 , double date2 , double * dpsipr , double * depspr )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 284
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_53ae70c91e9d5979:
+            symbol :[]char "eraPrec76"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPrec76 ( double date01 , double date02 , double date11 , double date12 , double * zeta , double * z , double * theta )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 286
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ccea65c4d349e75f:
+            symbol :[]char "eraPv2p"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPv2p ( double pv [ 2 ] [ 3 ] , double p [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 462
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_72c52fa57a85e345:
+            symbol :[]char "eraPv2s"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPv2s ( double pv [ 2 ] [ 3 ] , double * theta , double * phi , double * r , double * td , double * pd , double * rd )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 493
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_924e83b3e06c27a0:
+            symbol :[]char "eraPvdpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvdpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double adb [ 2 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 509
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+                item1 :[]char "lmx_science_extra_erfa_double_2_94299801b3"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f30f3d104f504308:
+            symbol :[]char "eraPvm"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvm ( double pv [ 2 ] [ 3 ] , double * r , double * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 510
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1650c429e91e1fce:
+            symbol :[]char "eraPvmpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvmpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double amb [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 511
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_fc091eb467fb53e6:
+            symbol :[]char "eraPvppv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvppv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double apb [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 512
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_247e308844c15175:
+            symbol :[]char "eraPvstar"
+            header :[]char "erfa.h"
+            signature :[]char "int eraPvstar ( double pv [ 2 ] [ 3 ] , double * ra , double * dec , double * pmr , double * pmd , double * px , double * rv )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 322
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_6f80fdd849af0442:
+            symbol :[]char "eraPvtob"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvtob ( double elong , double phi , double height , double xp , double yp , double sp , double theta , double pv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 167
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_6255a08c7a492a19:
+            symbol :[]char "eraPvu"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvu ( double dt , double pv [ 2 ] [ 3 ] , double upv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 513
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_173cbac2f675ecbe:
+            symbol :[]char "eraPvup"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvup ( double dt , double pv [ 2 ] [ 3 ] , double p [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 514
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_62a289c32c42fc7f:
+            symbol :[]char "eraPvxpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPvxpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double axb [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 515
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_914b5519b824f9c3:
+            symbol :[]char "eraPxp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraPxp ( double a [ 3 ] , double b [ 3 ] , double axb [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 516
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b00c1b2a57321d9b:
+            symbol :[]char "eraRefco"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRefco ( double phpa , double tc , double rh , double wl , double * refa , double * refb )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 169
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0003c13aa1446c24:
+            symbol :[]char "eraRm2v"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 481
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1aad26e2bf9fe3b5:
+            symbol :[]char "eraRv2m"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRv2m ( double w [ 3 ] , double r [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 482
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+                item1 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ffafccf0aa489ca5:
+            symbol :[]char "eraRx"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRx ( double phi , double r [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 453
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_13a0b2a5781299af:
+            symbol :[]char "eraRxp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 475
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d4b1dfb196dac001:
+            symbol :[]char "eraRxpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double rpv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 476
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+                item1 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9d724135dc16fb82:
+            symbol :[]char "eraRxr"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 471
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2878fa4197ef9687:
+            symbol :[]char "eraRy"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRy ( double theta , double r [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 454
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7af55ce6e6145a79:
+            symbol :[]char "eraRz"
+            header :[]char "erfa.h"
+            signature :[]char "void eraRz ( double psi , double r [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 455
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_621d64311cdf694a:
+            symbol :[]char "eraS00"
+            header :[]char "erfa.h"
+            signature :[]char "double eraS00 ( double date1 , double date2 , double x , double y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 289
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0afe551e5626306b:
+            symbol :[]char "eraS00a"
+            header :[]char "erfa.h"
+            signature :[]char "double eraS00a ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 290
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3ff6f16c46bab0df:
+            symbol :[]char "eraS00b"
+            header :[]char "erfa.h"
+            signature :[]char "double eraS00b ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 291
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_7dfbcb94d5e76607:
+            symbol :[]char "eraS06"
+            header :[]char "erfa.h"
+            signature :[]char "double eraS06 ( double date1 , double date2 , double x , double y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 292
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0ca2aeb745da2c50:
+            symbol :[]char "eraS06a"
+            header :[]char "erfa.h"
+            signature :[]char "double eraS06a ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 293
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_00e949a4d10d7562:
+            symbol :[]char "eraS2c"
+            header :[]char "erfa.h"
+            signature :[]char "void eraS2c ( double theta , double phi , double c [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 496
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3c83e5d66dd6caa0:
+            symbol :[]char "eraS2p"
+            header :[]char "erfa.h"
+            signature :[]char "void eraS2p ( double theta , double phi , double r , double p [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 497
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b60d234589f2793a:
+            symbol :[]char "eraS2pv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraS2pv ( double theta , double phi , double r , double td , double pd , double rd , double pv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 498
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_42e45fe6f38ba8f1:
+            symbol :[]char "eraS2xpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraS2xpv ( double s1 , double s2 , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 517
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_790e032e5187fc2c:
+            symbol :[]char "eraSepp"
+            header :[]char "erfa.h"
+            signature :[]char "double eraSepp ( double a [ 3 ] , double b [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 487
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_72017a131272651b:
+            symbol :[]char "eraSeps"
+            header :[]char "erfa.h"
+            signature :[]char "double eraSeps ( double al , double ap , double bl , double bp )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 488
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ad160e1e554f91c6:
+            symbol :[]char "eraSetLeapSeconds"
+            header :[]char "erfaextra.h"
+            signature :[]char "void eraSetLeapSeconds ( eraLEAPSECOND * leapseconds , int count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 75
+            Conditions:
+                item0 :[]char "ifndef _ERFA_EXTRA_H"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_829cb52971946b97:
+            symbol :[]char "eraSofaVersion"
+            header :[]char "erfaextra.h"
+            signature :[]char "const char * eraSofaVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 62
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_readonly_char_eba4a46b67"
+            Conditions:
+                item0 :[]char "ifndef _ERFA_EXTRA_H"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ad401db7ee77dc28:
+            symbol :[]char "eraSp00"
+            header :[]char "erfa.h"
+            signature :[]char "double eraSp00 ( double date1 , double date2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "double"
+            line :size_t 294
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_03ba7de34033ed33:
+            symbol :[]char "eraStarpm"
+            header :[]char "erfa.h"
+            signature :[]char "int eraStarpm ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px1 , double rv1 , double ep1a , double ep1b , double ep2a , double ep2b , double * ra2 , double * dec2 , double * pmr2 , double * pmd2 , double * px2 , double * rv2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 359
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e1de34387e2598da:
+            symbol :[]char "eraStarpv"
+            header :[]char "erfa.h"
+            signature :[]char "int eraStarpv ( double ra , double dec , double pmr , double pmd , double px , double rv , double pv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 324
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_3e7ffb75bee67400:
+            symbol :[]char "eraSxp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraSxp ( double s , double p [ 3 ] , double sp [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 518
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_013c165b836e2c08:
+            symbol :[]char "eraSxpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraSxpv ( double s , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 519
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_720b0ecd03d398dd:
+            symbol :[]char "eraTaitt"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTaitt ( double tai1 , double tai2 , double * tt1 , double * tt2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 398
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_69e08451d8750d34:
+            symbol :[]char "eraTaiut1"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTaiut1 ( double tai1 , double tai2 , double dta , double * ut11 , double * ut12 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 399
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_da4fad6d481de084:
+            symbol :[]char "eraTaiutc"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTaiutc ( double tai1 , double tai2 , double * utc1 , double * utc2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 401
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2bf88bd9a8ffa433:
+            symbol :[]char "eraTcbtdb"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTcbtdb ( double tcb1 , double tcb2 , double * tdb1 , double * tdb2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 402
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_100cca20ceb1c1db:
+            symbol :[]char "eraTcgtt"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTcgtt ( double tcg1 , double tcg2 , double * tt1 , double * tt2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 403
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_77b21084c415350d:
+            symbol :[]char "eraTdbtcb"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTdbtcb ( double tdb1 , double tdb2 , double * tcb1 , double * tcb2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 404
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_9114d3b4d1f7bdd8:
+            symbol :[]char "eraTdbtt"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTdbtt ( double tdb1 , double tdb2 , double dtr , double * tt1 , double * tt2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 405
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1466c81d2dad6cc5:
+            symbol :[]char "eraTf2a"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTf2a ( char s , int ihour , int imin , double sec , double * rad )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 449
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_6a25e7f41335fe72:
+            symbol :[]char "eraTf2d"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTf2d ( char s , int ihour , int imin , double sec , double * days )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 450
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ab7954310ea5d9d6:
+            symbol :[]char "eraTpors"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTpors ( double xi , double eta , double a , double b , double * a01 , double * b01 , double * a02 , double * b02 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 431
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a55945cd2b0f7321:
+            symbol :[]char "eraTporv"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTporv ( double xi , double eta , double v [ 3 ] , double v01 [ 3 ] , double v02 [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 433
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_199e0fdcff3ffb67:
+            symbol :[]char "eraTpsts"
+            header :[]char "erfa.h"
+            signature :[]char "void eraTpsts ( double xi , double eta , double a0 , double b0 , double * a , double * b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 435
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1a3f84e6700c045c:
+            symbol :[]char "eraTpstv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraTpstv ( double xi , double eta , double v0 [ 3 ] , double v [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 437
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_fccf0ba41cb92f11:
+            symbol :[]char "eraTpxes"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTpxes ( double a , double b , double a0 , double b0 , double * xi , double * eta )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 438
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_2748d3262367a39b:
+            symbol :[]char "eraTpxev"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTpxev ( double v [ 3 ] , double v0 [ 3 ] , double * xi , double * eta )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 440
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_fe6e091c5096977d:
+            symbol :[]char "eraTr"
+            header :[]char "erfa.h"
+            signature :[]char "void eraTr ( double r [ 3 ] [ 3 ] , double rt [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 472
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e40fc85faea00690:
+            symbol :[]char "eraTrxp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraTrxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double trp [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 477
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+                item1 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_39e7252d42c6300e:
+            symbol :[]char "eraTrxpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraTrxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double trpv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 478
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+                item1 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_4b2d637c0c9698ed:
+            symbol :[]char "eraTttai"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTttai ( double tt1 , double tt2 , double * tai1 , double * tai2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 407
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_e1226554e9e2cfe1:
+            symbol :[]char "eraTttcg"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTttcg ( double tt1 , double tt2 , double * tcg1 , double * tcg2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 408
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1cb9cb9f27cba9bc:
+            symbol :[]char "eraTttdb"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTttdb ( double tt1 , double tt2 , double dtr , double * tdb1 , double * tdb2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 409
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_0544b8941b15bf93:
+            symbol :[]char "eraTtut1"
+            header :[]char "erfa.h"
+            signature :[]char "int eraTtut1 ( double tt1 , double tt2 , double dt , double * ut11 , double * ut12 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 411
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f9f4c81d988afe20:
+            symbol :[]char "eraUt1tai"
+            header :[]char "erfa.h"
+            signature :[]char "int eraUt1tai ( double ut11 , double ut12 , double dta , double * tai1 , double * tai2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 413
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d352980bb2e0c9e8:
+            symbol :[]char "eraUt1tt"
+            header :[]char "erfa.h"
+            signature :[]char "int eraUt1tt ( double ut11 , double ut12 , double dt , double * tt1 , double * tt2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 415
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_f3b8a0f419dad119:
+            symbol :[]char "eraUt1utc"
+            header :[]char "erfa.h"
+            signature :[]char "int eraUt1utc ( double ut11 , double ut12 , double dut1 , double * utc1 , double * utc2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 417
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_43b09af049d9ef69:
+            symbol :[]char "eraUtctai"
+            header :[]char "erfa.h"
+            signature :[]char "int eraUtctai ( double utc1 , double utc2 , double * tai1 , double * tai2 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 419
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d4f8240129e0d054:
+            symbol :[]char "eraUtcut1"
+            header :[]char "erfa.h"
+            signature :[]char "int eraUtcut1 ( double utc1 , double utc2 , double dut1 , double * ut11 , double * ut12 )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 420
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_a3fc426a4cda2cba:
+            symbol :[]char "eraVersion"
+            header :[]char "erfaextra.h"
+            signature :[]char "const char * eraVersion ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 34
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_readonly_char_eba4a46b67"
+            Conditions:
+                item0 :[]char "ifndef _ERFA_EXTRA_H"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b4865be6302a62a2:
+            symbol :[]char "eraVersionMajor"
+            header :[]char "erfaextra.h"
+            signature :[]char "int eraVersionMajor ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 41
+            Conditions:
+                item0 :[]char "ifndef _ERFA_EXTRA_H"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_fdd537f651c29220:
+            symbol :[]char "eraVersionMicro"
+            header :[]char "erfaextra.h"
+            signature :[]char "int eraVersionMicro ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 55
+            Conditions:
+                item0 :[]char "ifndef _ERFA_EXTRA_H"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_1912fd28910e6539:
+            symbol :[]char "eraVersionMinor"
+            header :[]char "erfaextra.h"
+            signature :[]char "int eraVersionMinor ( void )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 48
+            Conditions:
+                item0 :[]char "ifndef _ERFA_EXTRA_H"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_d9a2cc0853c4b5fc:
+            symbol :[]char "eraXy06"
+            header :[]char "erfa.h"
+            signature :[]char "void eraXy06 ( double date1 , double date2 , double * x , double * y )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 295
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_13024ac1d68b8a86:
+            symbol :[]char "eraXys00a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraXys00a ( double date1 , double date2 , double * x , double * y , double * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 296
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_ab74c5ba44fee39c:
+            symbol :[]char "eraXys00b"
+            header :[]char "erfa.h"
+            signature :[]char "void eraXys00b ( double date1 , double date2 , double * x , double * y , double * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 298
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_436c8f93896a53b3:
+            symbol :[]char "eraXys06a"
+            header :[]char "erfa.h"
+            signature :[]char "void eraXys06a ( double date1 , double date2 , double * x , double * y , double * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 300
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_4066e082bc59350a:
+            symbol :[]char "eraZp"
+            header :[]char "erfa.h"
+            signature :[]char "void eraZp ( double p [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 466
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_76a2e11537"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_5d0bd9d99c1e60d3:
+            symbol :[]char "eraZpv"
+            header :[]char "erfa.h"
+            signature :[]char "void eraZpv ( double pv [ 2 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 467
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_2_3_63cc005da6"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"
+        capi_b944969d956b00fb:
+            symbol :[]char "eraZr"
+            header :[]char "erfa.h"
+            signature :[]char "void eraZr ( double r [ 3 ] [ 3 ] )"
+            source :[]char "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 468
+            Aliases:
+                item0 :[]char "lmx_science_extra_erfa_double_3_3_d12f7bb3c5"
+            Conditions:
+                item0 :[]char "ifndef ERFAHDEF"
+            Targets:
+                item0 :[]char "LMX::erfa"

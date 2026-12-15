@@ -1,0 +1,3 @@
+chain :@net\curl\struct_curl_certinfo
+status :net\curl\CURLcode net\curl\curl_easy_getinfo_certinfo(easy, @chain)
+readable :int (status = 0 && chain != 0)

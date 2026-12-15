@@ -1,0 +1,2 @@
+sum(M, axis := 1)
+reduce(op, M, axes := [0 2], init := seed)

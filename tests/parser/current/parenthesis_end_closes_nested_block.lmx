@@ -1,0 +1,8 @@
+D: (
+    Outer:
+        Inner:
+            x :int 1
+        end: Inner
+        z :int 3
+    end: Outer
+)

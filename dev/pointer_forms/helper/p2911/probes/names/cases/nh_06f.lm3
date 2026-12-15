@@ -1,0 +1,13 @@
+# nh_06f — check 6, a named actual with a different spelling does not fill the formal (projects/graph-input.md :29) (helper, 4 Dec 2026)
+# Request CODER-HELPER-S2-NAMES-KEYS-20261204-S2, section H.
+# Norm: docs/spec/LMX_grammar.ru.md :131; field-name-keys.md :38 (w and v are different keys).
+# Expected by the norm: foo(w: 7) does not match the formal v — a refusal of the named argument.
+Observed:
+    int: seen 0
+fn: foo (int: v) int
+    return: v
+end: foo
+Case:
+    int: seen 0
+    run:
+        data\seen := foo(w: 7)

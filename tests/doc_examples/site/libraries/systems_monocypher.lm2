@@ -1,0 +1,7 @@
+SameBlock:
+    const: first :@[]uint8_t
+    const: second :@[]uint8_t
+    return: int
+    run:
+        status :int crypto\monocypher\crypto_verify16(first second)
+        return: status = 0

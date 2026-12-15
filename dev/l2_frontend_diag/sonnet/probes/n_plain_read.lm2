@@ -1,0 +1,6 @@
+fn: probe_value (int: v) int
+    return: v + missing_name
+end: probe_value
+fn: main () int
+    return: probe_value(0)
+end: main

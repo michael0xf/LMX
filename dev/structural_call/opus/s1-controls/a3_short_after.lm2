@@ -1,0 +1,6 @@
+# a3: After, below const:, by the short name: the declaration is reached. Expected 5.
+@: D (return: int; const: SumContext(int: first 0; int: second 0; return: int; sum(return: first + second)); After(return: SumContext\sum(first := 2; second := 3)))
+int: a 0
+a := D\After()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

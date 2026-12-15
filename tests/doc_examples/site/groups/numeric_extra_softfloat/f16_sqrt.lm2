@@ -1,0 +1,5 @@
+ReadF16Sqrt:
+    inputFloat16T1 :number\float\softfloat\float16_t
+    return: number\float\softfloat\float16_t
+    run:
+        return: number\float\softfloat\f16_sqrt(inputFloat16T1)

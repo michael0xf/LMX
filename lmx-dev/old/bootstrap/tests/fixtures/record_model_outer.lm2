@@ -1,0 +1,27 @@
+# A constructed record's Array initializer reads an outer name through the caller's reserve of a group that does not
+# run: make writes 40 into its reserve of holder, so the model's pair is [40 80]; a DATA field of the same model is
+# constructed by its fill and sees 50.
+probe:
+    area:
+        holder:
+            int: base 10
+            Model:
+                [2]int: pair [base, base * 2]
+            ---
+            maker:
+                Model: kept
+                return: int
+                make:
+                    base := 40
+                    Model: m
+                    return: m\pair[0] + m\pair[1]
+                through:
+                    base := 50
+                    return: kept\pair[0] + kept\pair[1]
+    ---
+    Seen:
+        int: local 0
+        int: field 0
+    run:
+        Seen\local := area\holder\maker\make()
+        Seen\field := area\holder\maker\through()

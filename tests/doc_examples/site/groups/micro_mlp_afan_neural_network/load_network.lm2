@@ -1,0 +1,2 @@
+address :@ml\afan_neural_network\NeuralNetwork ml\afan_neural_network\load_network(filename)
+hasAddress :int (address != 0)

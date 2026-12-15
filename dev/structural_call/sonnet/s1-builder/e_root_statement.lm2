@@ -1,0 +1,7 @@
+# Probe for the emitter (S1-BUILDER): `independent` written in the code of R0, where the compiled root body meets the
+# record whose written Structure the builder rule detaches.
+int: a 0
+independent: Box(int: n 3; Read(return: n))
+const: independent: Cell(int: m 4)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

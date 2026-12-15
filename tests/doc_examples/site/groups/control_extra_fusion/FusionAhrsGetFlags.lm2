@@ -1,0 +1,5 @@
+ReadFusionAhrsGetFlags:
+    const: ahrs :@sensor\fusion\FusionAhrs
+    return: sensor\fusion\FusionAhrsFlags
+    run:
+        return: sensor\fusion\FusionAhrsGetFlags(ahrs)

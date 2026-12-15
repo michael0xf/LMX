@@ -1,0 +1,16 @@
+CoordinateModel:
+    x :int
+    y :int
+
+Scrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+
+CoordinateProbe:
+    return: int
+    run:
+        view :@CoordinateModel @Scrambled
+        before :int (view\x * 10 + view\y)
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y

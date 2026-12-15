@@ -1,0 +1,6 @@
+Owner:
+    return: int
+    run:
+        a :int 1
+        buf :[]char [0 0 0 0 0 0 0 0]
+        return: a

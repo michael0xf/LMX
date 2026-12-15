@@ -1,0 +1,2 @@
+observed :uint db\redis\hiredis\dictGenHashFunction(buf len)
+matches :int (observed = expected)

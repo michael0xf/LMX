@@ -1,0 +1,52 @@
+{
+  "schema": "lmx-map-catch-group-static-check-v1",
+  "revision": "2026-12-01",
+  "status": "BOUNDED_STATIC_CHECKS_PASS",
+  "source": "docs/com.mtk.map/p0/example.lmx",
+  "input_sha256": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
+  "baseline_sha256": "63b4481d519069e56c79d9d5b3206bb7f0fd97d7843e52800b564c39efa32b91",
+  "bytes_before": 7924,
+  "bytes_after": 7844,
+  "lines_before": 195,
+  "lines_after": 191,
+  "group": {
+    "enclosing_code": "P0MixEditAtCursor\\replaceByte",
+    "enclosing_operation": "post",
+    "data": [
+      "@: cause"
+    ],
+    "handlers": [
+      "MapFailure",
+      "P0MixFailure",
+      "P0MixPortFailure"
+    ],
+    "containers_before": 3,
+    "containers_after": 1,
+    "handler_bodies_byte_identical": true,
+    "all_other_source_bytes_preserved": true,
+    "scope": "Same post and failure-delivery region; no intervening executable statements were moved.",
+    "cutters": "Two sibling CODE cutters are now inside the common catch; the outer post-to-return cutter is unchanged."
+  },
+  "static_checker": {
+    "path": "docs/core_catalog/tools/check_lmx_sources.py",
+    "sha256": "d4a4f0736fff2f9d9b88378ba86ce7424de5c8ec796c2e7638e3261d49d602ac",
+    "result": {
+      "file": "docs/com.mtk.map/p0/example.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    }
+  },
+  "mapping": {
+    "changed_declaration_coordinates": 0,
+    "referenced_src_bytes_unchanged": true,
+    "receipt": "source_locations_20261201.json"
+  },
+  "production_parser": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "production_runtime": "NOT_RUN",
+  "limitations": [
+    "Bounded textual layout and delimiter check, not P0.",
+    "Exact source preservation does not establish runtime failure delivery or ordinary handler calls."
+  ]
+}

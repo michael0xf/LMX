@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool orbit\sgp4\sgp4init(opsmode satrec)
+if: flag
+    matches += 1

@@ -1,0 +1,6 @@
+TitleStorage:
+    const: title :@char
+    return: size_t
+    run:
+        length :size_t text\sdl\strlen(title)
+        return: length + 1

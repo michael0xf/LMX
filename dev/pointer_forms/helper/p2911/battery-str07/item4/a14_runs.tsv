@@ -1,0 +1,369 @@
+resume_chunk_cr.lmx	whole	0	exit=0
+resume_chunk_cr.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_chunk_cr.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 3
+resume_chunk_cr.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_chunk_cr.lmx	bytes	0	PARTS parts 10 need-more 10 readings 1 equal 1 moves 5
+resume_chunk_cr.lmx	each-bytes	0	PARTS parts 18 need-more 9 readings 9 equal 9 moves 18
+resume_chunk_cr.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+resume_chunk_cr.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_chunk_crlf.lmx	whole	0	exit=0
+resume_chunk_crlf.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_chunk_crlf.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 3
+resume_chunk_crlf.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_chunk_crlf.lmx	bytes	0	PARTS parts 11 need-more 11 readings 1 equal 1 moves 5
+resume_chunk_crlf.lmx	each-bytes	0	PARTS parts 20 need-more 10 readings 10 equal 10 moves 20
+resume_chunk_crlf.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+resume_chunk_crlf.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_empty_line.lmx	whole	0	exit=0
+resume_empty_line.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_empty_line.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_empty_line.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_empty_line.lmx	bytes	0	PARTS parts 19 need-more 19 readings 1 equal 1 moves 6
+resume_empty_line.lmx	each-bytes	0	PARTS parts 36 need-more 18 readings 18 equal 18 moves 36
+resume_empty_line.lmx	lines	0	PARTS parts 3 need-more 3 readings 1 equal 1 moves 3
+resume_empty_line.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_empty_line_crlf.lmx	whole	0	exit=0
+resume_empty_line_crlf.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_empty_line_crlf.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_empty_line_crlf.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_empty_line_crlf.lmx	bytes	0	PARTS parts 22 need-more 22 readings 1 equal 1 moves 6
+resume_empty_line_crlf.lmx	each-bytes	0	PARTS parts 42 need-more 21 readings 21 equal 21 moves 42
+resume_empty_line_crlf.lmx	lines	0	PARTS parts 3 need-more 3 readings 1 equal 1 moves 3
+resume_empty_line_crlf.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_escaped_crlf.lmx	whole	0	exit=0
+resume_escaped_crlf.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_escaped_crlf.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_escaped_crlf.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_escaped_crlf.lmx	bytes	0	PARTS parts 16 need-more 16 readings 1 equal 1 moves 5
+resume_escaped_crlf.lmx	each-bytes	0	PARTS parts 30 need-more 15 readings 15 equal 15 moves 30
+resume_escaped_crlf.lmx	lines	0	PARTS parts 3 need-more 3 readings 1 equal 1 moves 3
+resume_escaped_crlf.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_fence_crlf.lmx	whole	0	exit=0
+resume_fence_crlf.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_fence_crlf.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_fence_crlf.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_fence_crlf.lmx	bytes	0	PARTS parts 30 need-more 30 readings 1 equal 1 moves 6
+resume_fence_crlf.lmx	each-bytes	0	PARTS parts 58 need-more 29 readings 29 equal 29 moves 58
+resume_fence_crlf.lmx	lines	0	PARTS parts 5 need-more 5 readings 1 equal 1 moves 4
+resume_fence_crlf.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_long_depth.lmx	whole	0	exit=0
+resume_long_depth.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_long_depth.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_long_depth.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_long_depth.lmx	bytes	0	PARTS parts 333 need-more 333 readings 1 equal 1 moves 10
+resume_long_depth.lmx	each-bytes	0	PARTS parts 664 need-more 332 readings 332 equal 332 moves 664
+resume_long_depth.lmx	lines	0	PARTS parts 5 need-more 5 readings 1 equal 1 moves 4
+resume_long_depth.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_long_prefix.lmx	whole	0	exit=0
+resume_long_prefix.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_long_prefix.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_long_prefix.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_long_prefix.lmx	bytes	0	PARTS parts 332 need-more 332 readings 1 equal 1 moves 10
+resume_long_prefix.lmx	each-bytes	0	PARTS parts 662 need-more 331 readings 331 equal 331 moves 662
+resume_long_prefix.lmx	lines	0	PARTS parts 5 need-more 5 readings 1 equal 1 moves 4
+resume_long_prefix.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_nested.lmx	whole	0	exit=0
+resume_nested.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_nested.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_nested.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_nested.lmx	bytes	0	PARTS parts 50 need-more 50 readings 1 equal 1 moves 7
+resume_nested.lmx	each-bytes	0	PARTS parts 98 need-more 49 readings 49 equal 49 moves 98
+resume_nested.lmx	lines	0	PARTS parts 6 need-more 6 readings 1 equal 1 moves 5
+resume_nested.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+resume_split_depth.lmx	whole	0	exit=0
+resume_split_depth.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+resume_split_depth.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+resume_split_depth.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+resume_split_depth.lmx	bytes	0	PARTS parts 73 need-more 73 readings 1 equal 1 moves 8
+resume_split_depth.lmx	each-bytes	0	PARTS parts 144 need-more 72 readings 72 equal 72 moves 144
+resume_split_depth.lmx	lines	0	PARTS parts 5 need-more 5 readings 1 equal 1 moves 4
+resume_split_depth.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_constructs.lmx	whole	0	exit=0
+parts_constructs.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_constructs.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_constructs.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_constructs.lmx	bytes	0	PARTS parts 207 need-more 207 readings 1 equal 1 moves 9
+parts_constructs.lmx	each-bytes	0	PARTS parts 412 need-more 206 readings 206 equal 206 moves 412
+parts_constructs.lmx	lines	0	PARTS parts 25 need-more 25 readings 1 equal 1 moves 6
+parts_constructs.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_crlf.lmx	whole	0	exit=0
+parts_crlf.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_crlf.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_crlf.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_crlf.lmx	bytes	0	PARTS parts 96 need-more 96 readings 1 equal 1 moves 8
+parts_crlf.lmx	each-bytes	0	PARTS parts 190 need-more 95 readings 95 equal 95 moves 190
+parts_crlf.lmx	lines	0	PARTS parts 12 need-more 12 readings 1 equal 1 moves 5
+parts_crlf.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_disabled_long.lmx	whole	0	exit=0
+parts_disabled_long.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_disabled_long.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_disabled_long.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_disabled_long.lmx	bytes	0	PARTS parts 431 need-more 431 readings 1 equal 1 moves 10
+parts_disabled_long.lmx	each-bytes	0	PARTS parts 860 need-more 430 readings 430 equal 430 moves 860
+parts_disabled_long.lmx	lines	0	PARTS parts 32 need-more 32 readings 1 equal 1 moves 6
+parts_disabled_long.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_dotted_prefix.lmx	whole	0	exit=0
+parts_dotted_prefix.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_dotted_prefix.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_dotted_prefix.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_dotted_prefix.lmx	bytes	0	PARTS parts 48 need-more 48 readings 1 equal 1 moves 7
+parts_dotted_prefix.lmx	each-bytes	0	PARTS parts 94 need-more 47 readings 47 equal 47 moves 94
+parts_dotted_prefix.lmx	lines	0	PARTS parts 6 need-more 6 readings 1 equal 1 moves 4
+parts_dotted_prefix.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_empty.lmx	whole	0	exit=0
+parts_marks_multiline.lmx	whole	0	exit=0
+parts_marks_multiline.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_marks_multiline.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_marks_multiline.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_marks_multiline.lmx	bytes	0	PARTS parts 41 need-more 41 readings 1 equal 1 moves 7
+parts_marks_multiline.lmx	each-bytes	0	PARTS parts 80 need-more 40 readings 40 equal 40 moves 80
+parts_marks_multiline.lmx	lines	0	PARTS parts 5 need-more 5 readings 1 equal 1 moves 4
+parts_marks_multiline.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_mix_pending.lmx	whole	0	exit=0
+parts_mix_pending.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_mix_pending.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_mix_pending.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_mix_pending.lmx	bytes	0	PARTS parts 17 need-more 17 readings 1 equal 1 moves 6
+parts_mix_pending.lmx	each-bytes	0	PARTS parts 32 need-more 16 readings 16 equal 16 moves 32
+parts_mix_pending.lmx	lines	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_mix_pending.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_newline_in_string.lmx	whole	1	exit=1
+parts_newline_in_string.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_newline_in_string.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_newline_in_string.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_newline_in_string.lmx	bytes	0	PARTS parts 13 need-more 13 readings 1 equal 1 moves 5
+parts_newline_in_string.lmx	each-bytes	0	PARTS parts 24 need-more 12 readings 12 equal 12 moves 24
+parts_newline_in_string.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+parts_newline_in_string.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_split_dotted_prefix.lmx	whole	1	exit=1
+parts_split_dotted_prefix.lmx	chunk	0	PARTS parts 1 need-more 0 readings 1 equal 1 moves 1
+parts_split_dotted_prefix.lmx	offsets	0	PARTS parts 4 need-more 2 readings 1 equal 1 moves 4
+parts_split_dotted_prefix.lmx	each-offsets	0	PARTS parts 6 need-more 2 readings 3 equal 3 moves 6
+parts_split_dotted_prefix.lmx	bytes	0	PARTS parts 33 need-more 14 readings 1 equal 1 moves 7
+parts_split_dotted_prefix.lmx	each-bytes	0	PARTS parts 64 need-more 14 readings 32 equal 32 moves 64
+parts_split_dotted_prefix.lmx	lines	0	PARTS parts 5 need-more 2 readings 1 equal 1 moves 3
+parts_split_dotted_prefix.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 2 readings 1 equal 1
+parts_tokens.lmx	whole	0	exit=0
+parts_tokens.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_tokens.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_tokens.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_tokens.lmx	bytes	0	PARTS parts 452 need-more 452 readings 1 equal 1 moves 10
+parts_tokens.lmx	each-bytes	0	PARTS parts 902 need-more 451 readings 451 equal 451 moves 902
+parts_tokens.lmx	lines	0	PARTS parts 11 need-more 11 readings 1 equal 1 moves 6
+parts_tokens.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_unclosed_paren.lmx	whole	1	exit=1
+parts_unclosed_paren.lmx	chunk	0	PARTS parts 1 need-more 0 readings 1 equal 1 moves 1
+parts_unclosed_paren.lmx	offsets	0	PARTS parts 4 need-more 2 readings 1 equal 1 moves 4
+parts_unclosed_paren.lmx	each-offsets	0	PARTS parts 6 need-more 2 readings 3 equal 3 moves 6
+parts_unclosed_paren.lmx	bytes	0	PARTS parts 60 need-more 33 readings 1 equal 1 moves 7
+parts_unclosed_paren.lmx	each-bytes	0	PARTS parts 118 need-more 33 readings 59 equal 59 moves 118
+parts_unclosed_paren.lmx	lines	0	PARTS parts 6 need-more 3 readings 1 equal 1 moves 4
+parts_unclosed_paren.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 2 readings 1 equal 1
+parts_unterminated_disabled.lmx	whole	1	exit=1
+parts_unterminated_disabled.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_unterminated_disabled.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_unterminated_disabled.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_unterminated_disabled.lmx	bytes	0	PARTS parts 31 need-more 31 readings 1 equal 1 moves 6
+parts_unterminated_disabled.lmx	each-bytes	0	PARTS parts 60 need-more 30 readings 30 equal 30 moves 60
+parts_unterminated_disabled.lmx	lines	0	PARTS parts 3 need-more 3 readings 1 equal 1 moves 3
+parts_unterminated_disabled.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+parts_unterminated_fence.lmx	whole	1	exit=1
+parts_unterminated_fence.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+parts_unterminated_fence.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+parts_unterminated_fence.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+parts_unterminated_fence.lmx	bytes	0	PARTS parts 15 need-more 15 readings 1 equal 1 moves 5
+parts_unterminated_fence.lmx	each-bytes	0	PARTS parts 28 need-more 14 readings 14 equal 14 moves 28
+parts_unterminated_fence.lmx	lines	0	PARTS parts 3 need-more 3 readings 1 equal 1 moves 3
+parts_unterminated_fence.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_81_double_refused.lmx	whole	1	exit=1
+quotes_81_double_refused.lmx	chunk	1	PARTS parts 1 need-more 0 readings 1 equal 0 moves 1
+quotes_81_double_refused.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_81_double_refused.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_81_double_refused.lmx	bytes	0	PARTS parts 88 need-more 87 readings 1 equal 1 moves 8
+quotes_81_double_refused.lmx	each-bytes	1	PARTS parts 174 need-more 83 readings 87 equal 83 moves 174
+quotes_81_double_refused.lmx	lines	1	PARTS parts 1 need-more 0 readings 1 equal 0 moves 1
+quotes_81_double_refused.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_81_single_refused.lmx	whole	1	exit=1
+quotes_81_single_refused.lmx	chunk	1	PARTS parts 1 need-more 0 readings 1 equal 0 moves 1
+quotes_81_single_refused.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_81_single_refused.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_81_single_refused.lmx	bytes	0	PARTS parts 88 need-more 87 readings 1 equal 1 moves 8
+quotes_81_single_refused.lmx	each-bytes	1	PARTS parts 174 need-more 83 readings 87 equal 83 moves 174
+quotes_81_single_refused.lmx	lines	1	PARTS parts 1 need-more 0 readings 1 equal 0 moves 1
+quotes_81_single_refused.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_adjacent_separate.lmx	whole	0	exit=0
+quotes_adjacent_separate.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_adjacent_separate.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 3
+quotes_adjacent_separate.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_adjacent_separate.lmx	bytes	0	PARTS parts 11 need-more 11 readings 1 equal 1 moves 5
+quotes_adjacent_separate.lmx	each-bytes	0	PARTS parts 20 need-more 10 readings 10 equal 10 moves 20
+quotes_adjacent_separate.lmx	lines	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_adjacent_separate.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_backslash.lmx	whole	0	exit=0
+quotes_backslash.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_backslash.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_backslash.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_backslash.lmx	bytes	0	PARTS parts 30 need-more 30 readings 1 equal 1 moves 6
+quotes_backslash.lmx	each-bytes	0	PARTS parts 58 need-more 29 readings 29 equal 29 moves 58
+quotes_backslash.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+quotes_backslash.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_block_n3.lmx	whole	0	exit=0
+quotes_block_n3.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_block_n3.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_block_n3.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_block_n3.lmx	bytes	0	PARTS parts 45 need-more 45 readings 1 equal 1 moves 7
+quotes_block_n3.lmx	each-bytes	0	PARTS parts 88 need-more 44 readings 44 equal 44 moves 88
+quotes_block_n3.lmx	lines	0	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_block_n3.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_block_n4.lmx	whole	0	exit=0
+quotes_block_n4.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_block_n4.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_block_n4.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_block_n4.lmx	bytes	0	PARTS parts 50 need-more 50 readings 1 equal 1 moves 7
+quotes_block_n4.lmx	each-bytes	0	PARTS parts 98 need-more 49 readings 49 equal 49 moves 98
+quotes_block_n4.lmx	lines	0	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_block_n4.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_block_n80.lmx	whole	0	exit=0
+quotes_block_n80.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_block_n80.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_block_n80.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_block_n80.lmx	bytes	0	PARTS parts 430 need-more 430 readings 1 equal 1 moves 10
+quotes_block_n80.lmx	each-bytes	0	PARTS parts 858 need-more 429 readings 429 equal 429 moves 858
+quotes_block_n80.lmx	lines	0	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_block_n80.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_dash_81_refused.lmx	whole	1	exit=1
+quotes_dash_81_refused.lmx	chunk	0	PARTS parts 1 need-more 0 readings 1 equal 1 moves 1
+quotes_dash_81_refused.lmx	offsets	0	PARTS parts 4 need-more 3 readings 1 equal 1 moves 4
+quotes_dash_81_refused.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_dash_81_refused.lmx	bytes	0	PARTS parts 92 need-more 86 readings 1 equal 1 moves 8
+quotes_dash_81_refused.lmx	each-bytes	0	PARTS parts 182 need-more 86 readings 91 equal 91 moves 182
+quotes_dash_81_refused.lmx	lines	0	PARTS parts 3 need-more 1 readings 1 equal 1 moves 3
+quotes_dash_81_refused.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 3 readings 1 equal 1
+quotes_dash_lengths.lmx	whole	0	exit=0
+quotes_dash_lengths.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_dash_lengths.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_dash_lengths.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_dash_lengths.lmx	bytes	0	PARTS parts 203 need-more 203 readings 1 equal 1 moves 9
+quotes_dash_lengths.lmx	each-bytes	0	PARTS parts 404 need-more 202 readings 202 equal 202 moves 404
+quotes_dash_lengths.lmx	lines	0	PARTS parts 12 need-more 12 readings 1 equal 1 moves 6
+quotes_dash_lengths.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_field_and_nested.lmx	whole	0	exit=0
+quotes_field_and_nested.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_field_and_nested.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_field_and_nested.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_field_and_nested.lmx	bytes	0	PARTS parts 48 need-more 48 readings 1 equal 1 moves 7
+quotes_field_and_nested.lmx	each-bytes	0	PARTS parts 94 need-more 47 readings 47 equal 47 moves 94
+quotes_field_and_nested.lmx	lines	0	PARTS parts 5 need-more 5 readings 1 equal 1 moves 4
+quotes_field_and_nested.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_inner_n3.lmx	whole	0	exit=0
+quotes_inner_n3.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_inner_n3.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_inner_n3.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_inner_n3.lmx	bytes	0	PARTS parts 124 need-more 124 readings 1 equal 1 moves 8
+quotes_inner_n3.lmx	each-bytes	0	PARTS parts 246 need-more 123 readings 123 equal 123 moves 246
+quotes_inner_n3.lmx	lines	0	PARTS parts 9 need-more 9 readings 1 equal 1 moves 5
+quotes_inner_n3.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_inner_n4.lmx	whole	0	exit=0
+quotes_inner_n4.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_inner_n4.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_inner_n4.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_inner_n4.lmx	bytes	0	PARTS parts 146 need-more 146 readings 1 equal 1 moves 9
+quotes_inner_n4.lmx	each-bytes	0	PARTS parts 290 need-more 145 readings 145 equal 145 moves 290
+quotes_inner_n4.lmx	lines	0	PARTS parts 9 need-more 9 readings 1 equal 1 moves 5
+quotes_inner_n4.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_inner_n80.lmx	whole	0	exit=0
+quotes_inner_n80.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_inner_n80.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_inner_n80.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_inner_n80.lmx	bytes	0	PARTS parts 1818 need-more 1818 readings 1 equal 1 moves 12
+quotes_inner_n80.lmx	each-bytes	0	PARTS parts 3634 need-more 1817 readings 1817 equal 1817 moves 3634
+quotes_inner_n80.lmx	lines	0	PARTS parts 9 need-more 9 readings 1 equal 1 moves 4
+quotes_inner_n80.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_n3.lmx	whole	0	exit=0
+quotes_n3.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_n3.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_n3.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_n3.lmx	bytes	0	PARTS parts 26 need-more 26 readings 1 equal 1 moves 6
+quotes_n3.lmx	each-bytes	0	PARTS parts 50 need-more 25 readings 25 equal 25 moves 50
+quotes_n3.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+quotes_n3.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_n4.lmx	whole	0	exit=0
+quotes_n4.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_n4.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_n4.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_n4.lmx	bytes	0	PARTS parts 30 need-more 30 readings 1 equal 1 moves 6
+quotes_n4.lmx	each-bytes	0	PARTS parts 58 need-more 29 readings 29 equal 29 moves 58
+quotes_n4.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+quotes_n4.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_n80.lmx	whole	0	exit=0
+quotes_n80.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_n80.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_n80.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_n80.lmx	bytes	0	PARTS parts 334 need-more 334 readings 1 equal 1 moves 10
+quotes_n80.lmx	each-bytes	0	PARTS parts 666 need-more 333 readings 333 equal 333 moves 666
+quotes_n80.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+quotes_n80.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_nul.lmx	whole	0	exit=0
+quotes_nul.lmx	chunk	0	
+quotes_nul.lmx	offsets	0	
+quotes_nul.lmx	each-offsets	0	
+quotes_nul.lmx	bytes	0	
+quotes_nul.lmx	each-bytes	0	
+quotes_nul.lmx	lines	0	
+quotes_nul.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_raw_n3.lmx	whole	0	exit=0
+quotes_raw_n3.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_raw_n3.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_raw_n3.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_raw_n3.lmx	bytes	0	PARTS parts 37 need-more 37 readings 1 equal 1 moves 7
+quotes_raw_n3.lmx	each-bytes	0	PARTS parts 72 need-more 36 readings 36 equal 36 moves 72
+quotes_raw_n3.lmx	lines	0	PARTS parts 8 need-more 8 readings 1 equal 1 moves 4
+quotes_raw_n3.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_raw_n4.lmx	whole	0	exit=0
+quotes_raw_n4.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_raw_n4.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_raw_n4.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_raw_n4.lmx	bytes	0	PARTS parts 42 need-more 42 readings 1 equal 1 moves 7
+quotes_raw_n4.lmx	each-bytes	0	PARTS parts 82 need-more 41 readings 41 equal 41 moves 82
+quotes_raw_n4.lmx	lines	0	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_raw_n4.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_raw_n80.lmx	whole	0	exit=0
+quotes_raw_n80.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_raw_n80.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_raw_n80.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_raw_n80.lmx	bytes	0	PARTS parts 422 need-more 422 readings 1 equal 1 moves 10
+quotes_raw_n80.lmx	each-bytes	0	PARTS parts 842 need-more 421 readings 421 equal 421 moves 842
+quotes_raw_n80.lmx	lines	0	PARTS parts 8 need-more 8 readings 1 equal 1 moves 5
+quotes_raw_n80.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_table_examples.lmx	whole	0	exit=0
+quotes_table_examples.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_table_examples.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_table_examples.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_table_examples.lmx	bytes	0	PARTS parts 34 need-more 34 readings 1 equal 1 moves 7
+quotes_table_examples.lmx	each-bytes	0	PARTS parts 66 need-more 33 readings 33 equal 33 moves 66
+quotes_table_examples.lmx	lines	0	PARTS parts 2 need-more 2 readings 1 equal 1 moves 2
+quotes_table_examples.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_unclosed_double_refused.lmx	whole	1	exit=1
+quotes_unclosed_double_refused.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_unclosed_double_refused.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 3
+quotes_unclosed_double_refused.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_unclosed_double_refused.lmx	bytes	0	PARTS parts 10 need-more 10 readings 1 equal 1 moves 5
+quotes_unclosed_double_refused.lmx	each-bytes	0	PARTS parts 18 need-more 9 readings 9 equal 9 moves 18
+quotes_unclosed_double_refused.lmx	lines	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_unclosed_double_refused.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_unclosed_n80_refused.lmx	whole	1	exit=1
+quotes_unclosed_n80_refused.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_unclosed_n80_refused.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 4
+quotes_unclosed_n80_refused.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_unclosed_n80_refused.lmx	bytes	0	PARTS parts 87 need-more 87 readings 1 equal 1 moves 8
+quotes_unclosed_n80_refused.lmx	each-bytes	0	PARTS parts 172 need-more 86 readings 86 equal 86 moves 172
+quotes_unclosed_n80_refused.lmx	lines	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_unclosed_n80_refused.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+quotes_unclosed_single_refused.lmx	whole	1	exit=1
+quotes_unclosed_single_refused.lmx	chunk	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_unclosed_single_refused.lmx	offsets	0	PARTS parts 4 need-more 4 readings 1 equal 1 moves 3
+quotes_unclosed_single_refused.lmx	each-offsets	0	PARTS parts 6 need-more 3 readings 3 equal 3 moves 6
+quotes_unclosed_single_refused.lmx	bytes	0	PARTS parts 10 need-more 10 readings 1 equal 1 moves 5
+quotes_unclosed_single_refused.lmx	each-bytes	0	PARTS parts 18 need-more 9 readings 9 equal 9 moves 18
+quotes_unclosed_single_refused.lmx	lines	0	PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+quotes_unclosed_single_refused.lmx	graph-offsets	0	GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1

@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-23",
+  "baseline_public_count": 121,
+  "entries": [
+    {
+      "name": "sort",
+      "api": "FxSort\\sort",
+      "source": "corePerlExamples",
+      "arguments": "items; compare",
+      "scope": "stable nonmutating generic merge sort; three-way int comparator; fresh outer array preserving source profile and element identity; empty/singleton supported; callback failure does not modify input",
+      "source_file": "src/corePerlExamples.lmx",
+      "definition": "FxSort",
+      "characters": 1071,
+      "sha256": "f051b32d171f073fb893ee01ab8b7c263bd31b3e535b85e745b17d57035be8dc",
+      "family": "default",
+      "call": {
+        "target": "FxSort\\sort",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\sort",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/corePerlExamples.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: compare"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxSort:\n    @: items compare\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "unique",
+      "api": "FxUnique\\unique",
+      "source": "corePerlExamples",
+      "arguments": "items; same=0",
+      "scope": "stable storage-preserving distinct values; optional shared equality; finite acyclic sequence recursion",
+      "source_file": "src/corePerlExamples.lmx",
+      "definition": "FxUnique",
+      "characters": 543,
+      "sha256": "4946a0422d9962dd590c1d5687dbff1ad9a5336fe3fe668a7525a20b6a30d2ba",
+      "family": "default",
+      "call": {
+        "target": "FxUnique\\unique",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\const\\unique",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
+      },
+      "implementation_contract": {
+        "source": "src/corePerlExamples.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: same := 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxUnique:\n    @: items same := 0\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    }
+  ],
+  "canonical_inventory": "catalog.json",
+  "canonical_migration": "CANONICAL_MIGRATION.json",
+  "runtime_executed": false
+}

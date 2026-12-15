@@ -1,0 +1,11 @@
+# Witness: до: без открытого цикла — отказ 2.
+# Перевод. Негативный.
+@: main_case (
+    int: x 1
+    main:
+        int: k 0
+        x := 2
+        until: x > 3
+    end: main
+)
+main_case\main()

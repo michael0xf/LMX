@@ -1,0 +1,5 @@
+# f_priority_dot_assign: `sys\priority(".:")` -- the norm says the scale is common for all operands (TERNARY_AND_SLICES 1); today `.:` has no row.
+Case:
+    int: seen 0
+    run:
+        data\seen := sys\priority(".:")

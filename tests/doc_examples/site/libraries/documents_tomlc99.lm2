@@ -1,0 +1,5 @@
+ValuesCount:
+    const: values :@document\config\tomlc99\toml_array_t
+    return: int
+    run:
+        return: document\config\tomlc99\toml_array_nelem(values)

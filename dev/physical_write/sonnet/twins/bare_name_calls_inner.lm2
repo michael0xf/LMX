@@ -1,0 +1,12 @@
+# bare_name_frame where Call returns Inner() by the bare name: the name is known in that frame, 40 + 7.
+@: D (
+    Inner(return: 7)
+    return: int
+    Call(
+        return: Inner()
+    )
+)
+int: a 0
+a := 40 + D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

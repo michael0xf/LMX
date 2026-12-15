@@ -1,0 +1,7 @@
+IntersectingCubes:
+    const: first :@
+    const: second :@
+    const: geometry :@geo\collision\libccd\ccd_t
+    return: int
+    run:
+        return: geo\collision\libccd\ccdGJKIntersect(first second geometry)

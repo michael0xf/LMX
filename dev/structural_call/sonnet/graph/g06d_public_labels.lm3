@@ -1,0 +1,16 @@
+# Norm #fn-public-labels: labels of the signature select positions; the candidate names differ: seen 12.
+PairSignature :: (int: p; int: q; return: int)
+Observed:
+    int: seen 0
+end: Observed
+Other:
+    int: x
+    int: y
+    return: int
+    pick:
+        return: x * 10 + y
+    end: pick
+end: Other
+Main:
+    @PairSignature: chosen Other\pick
+    Observed\seen := chosen(q := 2; p := 1)

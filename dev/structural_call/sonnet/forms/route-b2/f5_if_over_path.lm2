@@ -1,0 +1,10 @@
+# f5_if_over_path
+Observed:
+    int: seen 7
+end: Observed
+int: code 1
+if: Observed\seen = 7
+    code := 7
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

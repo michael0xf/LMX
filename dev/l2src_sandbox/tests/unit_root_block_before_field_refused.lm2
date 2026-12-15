@@ -1,0 +1,9 @@
+# Historical filename retained. Unknown x declares its ordinary source body;
+# the later int receiver declares another x cell, not a forbidden collision.
+# Source order/name/parent/cell witnesses are supplied by the actual driver.
+x:
+    size_t: p 2U
+end: x
+int: x 5
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

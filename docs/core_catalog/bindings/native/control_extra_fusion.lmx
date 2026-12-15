@@ -1,0 +1,961 @@
+C99Native_control_extra_fusion:
+    component :[]char "control_extra:fusion"
+    Types:
+        lmx_control_extra_fusion_FusionAhrs_const_54b6221583:
+            source :[]char "FusionAhrs * const"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_FusionBias_const_e1b145b95d:
+            source :[]char "FusionBias * const"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e:
+            source :[]char "const FusionAhrsSettings * const"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089:
+            source :[]char "const FusionAhrs * const"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f:
+            source :[]char "const FusionBiasSettings * const"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931:
+            source :[]char "const FusionBias * const"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a:
+            source :[]char "const FusionConvention"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a:
+            source :[]char "const FusionMatrix"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882:
+            source :[]char "const FusionQuaternion"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98:
+            source :[]char "const FusionRemapAlignment"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5:
+            source :[]char "const FusionVector"
+            role :[]char "parameter"
+        lmx_control_extra_fusion_readonly_char_4e86193128:
+            source :[]char "const char *"
+            role :[]char "result"
+        lmx_control_extra_fusion_readonly_float_b970c677c6:
+            source :[]char "const float"
+            role :[]char "parameter"
+    Entries:
+        capi_42ea576fdd179681:
+            symbol :[]char "FusionAhrsGetEarthAcceleration"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionVector"
+            line :size_t 127
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_8e43735e0344f0a3:
+            symbol :[]char "FusionAhrsGetFlags"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionAhrsFlags"
+            line :size_t 131
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_be1318cb7cc1a833:
+            symbol :[]char "FusionAhrsGetGravity"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionVector"
+            line :size_t 123
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_31623832b395a578:
+            symbol :[]char "FusionAhrsGetInternalStates"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionAhrsInternalStates"
+            line :size_t 129
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_3271a64aea65db7a:
+            symbol :[]char "FusionAhrsGetLinearAcceleration"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionVector"
+            line :size_t 125
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_5e37f6e3b0ff843b:
+            symbol :[]char "FusionAhrsGetQuaternion"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionQuaternion"
+            line :size_t 119
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_c67c71481b79fcca:
+            symbol :[]char "FusionAhrsInitialise"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsInitialise ( FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 103
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_7ff3f79cec07aebb:
+            symbol :[]char "FusionAhrsRestart"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsRestart ( FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 109
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_f5c7bea81bbc53e6:
+            symbol :[]char "FusionAhrsSetHeading"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 133
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+                item1 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_9fa27daae68e38bf:
+            symbol :[]char "FusionAhrsSetQuaternion"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion quaternion )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 121
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_e44944b8c962200d:
+            symbol :[]char "FusionAhrsSetSamplePeriod"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePeriod )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 107
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+                item1 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_59fca9fc6c8a3e2f:
+            symbol :[]char "FusionAhrsSetSettings"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings * const settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 105
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_78a42c12935d4572:
+            symbol :[]char "FusionAhrsSkipStartup"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 111
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_1cd9124b3ec908f2:
+            symbol :[]char "FusionAhrsUpdate"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const FusionVector magnetometer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 113
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_8c2330c4add6a873:
+            symbol :[]char "FusionAhrsUpdateExternalHeading"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const float heading )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 117
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+                item2 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_54055d5cdb39db85:
+            symbol :[]char "FusionAhrsUpdateNoMagnetometer"
+            header :[]char "FusionAhrs.h"
+            signature :[]char "void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 115
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionAhrs_const_54b6221583"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_AHRS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_b18000eeb1985988:
+            symbol :[]char "FusionArcSin"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionArcSin ( const float value )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 145
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_be0112f7c0cc6633:
+            symbol :[]char "FusionBiasGetOffset"
+            header :[]char "FusionBias.h"
+            signature :[]char "FusionVector FusionBiasGetOffset ( const FusionBias * const bias )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionVector"
+            line :size_t 53
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931"
+            Conditions:
+                item0 :[]char "ifndef FUSION_BIAS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_34fbc5f6932b6c23:
+            symbol :[]char "FusionBiasInitialise"
+            header :[]char "FusionBias.h"
+            signature :[]char "void FusionBiasInitialise ( FusionBias * const bias )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 47
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionBias_const_e1b145b95d"
+            Conditions:
+                item0 :[]char "ifndef FUSION_BIAS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_9162f777b693ce80:
+            symbol :[]char "FusionBiasSetOffset"
+            header :[]char "FusionBias.h"
+            signature :[]char "void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 55
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionBias_const_e1b145b95d"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_BIAS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_dbfb7945985828c5:
+            symbol :[]char "FusionBiasSetSettings"
+            header :[]char "FusionBias.h"
+            signature :[]char "void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings * const settings )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 49
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionBias_const_e1b145b95d"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f"
+            Conditions:
+                item0 :[]char "ifndef FUSION_BIAS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_59c9f5d3e31cdfd0:
+            symbol :[]char "FusionBiasUpdate"
+            header :[]char "FusionBias.h"
+            signature :[]char "FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FusionVector"
+            line :size_t 51
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_FusionBias_const_e1b145b95d"
+            Conditions:
+                item0 :[]char "ifndef FUSION_BIAS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_6a728d8d6d52e9bc:
+            symbol :[]char "FusionCompass"
+            header :[]char "FusionCompass.h"
+            signature :[]char "float FusionCompass ( const FusionVector accelerometer , const FusionVector magnetometer , const FusionConvention convention )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "float"
+            line :size_t 19
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a"
+            Conditions:
+                item0 :[]char "ifndef FUSION_COMPASS_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_05764c99e17b0f39:
+            symbol :[]char "FusionConventionToString"
+            header :[]char "FusionConvention.h"
+            signature :[]char "const char * FusionConventionToString ( const FusionConvention convention )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionConvention.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 26
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a"
+                item1 :[]char "lmx_control_extra_fusion_readonly_char_4e86193128"
+            Conditions:
+                item0 :[]char "ifndef FUSION_CONVENTION_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_dfee8ba25a523c7d:
+            symbol :[]char "FusionDegreesToRadians"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 123
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_ec8de1bb8135359f:
+            symbol :[]char "FusionFastInverseSqrt"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionFastInverseSqrt ( const float x )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 166
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+                item1 :[]char "ifndef FUSION_USE_NORMAL_SQRT"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_759132bf635fd23f:
+            symbol :[]char "FusionMatrixMultiply"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , const FusionVector v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 512
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_4d7830d7412f265f:
+            symbol :[]char "FusionMatrixScale"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , const float s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionMatrix"
+            line :size_t 489
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a"
+                item1 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_aa61c5d1e387690f:
+            symbol :[]char "FusionModelInertial"
+            header :[]char "FusionModel.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncalibrated , const FusionMatrix misalignment , const FusionVector sensitivity , const FusionVector offset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 27
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MODEL_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_4771c47c4edbc4f7:
+            symbol :[]char "FusionModelMagnetic"
+            header :[]char "FusionModel.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncalibrated , const FusionMatrix softIronMatrix , const FusionVector hardIronOffset )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 38
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MODEL_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_b4c472f1e46a1b36:
+            symbol :[]char "FusionQuaternionAdd"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaternion a , const FusionQuaternion b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionQuaternion"
+            line :size_t 347
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_72c8501d62a919ac:
+            symbol :[]char "FusionQuaternionHadamard"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQuaternion a , const FusionQuaternion b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionQuaternion"
+            line :size_t 392
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_201b67b38aa81548:
+            symbol :[]char "FusionQuaternionNorm"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 463
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_75befd6da64c69ed:
+            symbol :[]char "FusionQuaternionNormSquared"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 454
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_57cacfb8e74f78b1:
+            symbol :[]char "FusionQuaternionNormalise"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQuaternion q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionQuaternion"
+            line :size_t 472
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_6ae9c3e734513099:
+            symbol :[]char "FusionQuaternionProduct"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuaternion a , const FusionQuaternion b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionQuaternion"
+            line :size_t 410
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_9555842eeb11ffbf:
+            symbol :[]char "FusionQuaternionScale"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuaternion q , const float s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionQuaternion"
+            line :size_t 365
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+                item1 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_2cf6f6c42310e9ac:
+            symbol :[]char "FusionQuaternionSum"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 382
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_03c4e193bdcaf6ff:
+            symbol :[]char "FusionQuaternionToEuler"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternion q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionEuler"
+            line :size_t 571
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_e0e0ed3c0b0faf65:
+            symbol :[]char "FusionQuaternionToMatrix"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuaternion q )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionMatrix"
+            line :size_t 539
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_be35048c3fefb59e:
+            symbol :[]char "FusionQuaternionVectorProduct"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const FusionQuaternion q , const FusionVector v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionQuaternion"
+            line :size_t 433
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_35c7a1c25d1d4f6d:
+            symbol :[]char "FusionRadiansToDegrees"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 132
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_2f13d24f58d1e3fa:
+            symbol :[]char "FusionRemap"
+            header :[]char "FusionRemap.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , const FusionRemapAlignment alignment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 66
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+                item1 :[]char "lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98"
+            Conditions:
+                item0 :[]char "ifndef FUSION_REMAP_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_6b842cf432c65c1e:
+            symbol :[]char "FusionRemapAlignmentToString"
+            header :[]char "FusionRemap.h"
+            signature :[]char "const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 55
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98"
+                item1 :[]char "lmx_control_extra_fusion_readonly_char_4e86193128"
+            Conditions:
+                item0 :[]char "ifndef FUSION_REMAP_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_c7ea014fad2437f9:
+            symbol :[]char "FusionVectorAdd"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const FusionVector b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 209
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_7889087a92396a4d:
+            symbol :[]char "FusionVectorCross"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , const FusionVector b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 286
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_b6b28cbf2b9567e5:
+            symbol :[]char "FusionVectorDot"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const FusionVector b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 303
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_44f740c921eef6bc:
+            symbol :[]char "FusionVectorEqual"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const FusionVector b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE bool"
+            line :size_t 197
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_20d9d586701c5734:
+            symbol :[]char "FusionVectorHadamard"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , const FusionVector b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 269
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_dae2363464d74ddf:
+            symbol :[]char "FusionVectorIsZero"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE bool"
+            line :size_t 187
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_a9bea39014c06d51:
+            symbol :[]char "FusionVectorNorm"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 321
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_a94df8d27e4f179c:
+            symbol :[]char "FusionVectorNormSquared"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 312
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_0b84d7006acb1d6e:
+            symbol :[]char "FusionVectorNormalise"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 330
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_be8af8241c0f719e:
+            symbol :[]char "FusionVectorScale"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , const float s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 243
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+                item1 :[]char "lmx_control_extra_fusion_readonly_float_b970c677c6"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_76a3850b6af6b646:
+            symbol :[]char "FusionVectorSubtract"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , const FusionVector b )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE FusionVector"
+            line :size_t 226
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"
+        capi_c46b4c0d52f40eed:
+            symbol :[]char "FusionVectorSum"
+            header :[]char "FusionMath.h"
+            signature :[]char "static FUSION_INLINE float FusionVectorSum ( const FusionVector v )"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "FUSION_INLINE float"
+            line :size_t 259
+            Aliases:
+                item0 :[]char "lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5"
+            Conditions:
+                item0 :[]char "ifndef FUSION_MATH_H"
+            Targets:
+                item0 :[]char "LMX::fusion"

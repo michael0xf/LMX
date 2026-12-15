@@ -1,0 +1,17 @@
+# The := slice (the book, named-actuals: "Positional actuals precede named ones"): a positional actual after a named one
+# is refused at translation.
+@: TstArea (
+    int: c 3
+    int: a 2
+    return: int
+    tst(
+        return: c * 10 + a
+    )
+)
+
+int: code 7
+if: TstArea\tst(a := 1; 2) != 21
+    code := 81
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

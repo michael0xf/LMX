@@ -1,0 +1,3 @@
+c.puts: "one"
+c.puts: "two"
+return: 0

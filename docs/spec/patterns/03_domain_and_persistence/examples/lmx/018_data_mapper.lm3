@@ -1,0 +1,11 @@
+Mapper:
+    rowStore :@
+    id :int
+    account :@
+    return: @
+    load:
+        row :@ rowStore\read(id)
+        return: (int: id := row[0], cents := row[1])
+    save:
+        rowStore\write(account\id account\cents)
+        return: account

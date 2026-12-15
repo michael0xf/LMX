@@ -1,0 +1,26 @@
+C99CallbackAdapters_documents_gumbo:
+    Callbacks:
+        GumboAllocatorFunction:
+            target :@C99Signatures_documents_gumbo\Callbacks\GumboAllocatorFunction
+            nativeSignature :@BridgeAbi\Signature
+            @: context owner
+            lifetime :[]char
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_documents_gumbo\Callbacks\GumboAllocatorFunction, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_documents_gumbo\capi_9d0e56a019812ed3, sourceId := "capi_9d0e56a019812ed3", context := context, owner := owner, lifetime := lifetime)
+        ---
+        GumboDeallocatorFunction:
+            target :@C99Signatures_documents_gumbo\Callbacks\GumboDeallocatorFunction
+            nativeSignature :@BridgeAbi\Signature
+            @: context owner
+            lifetime :[]char
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_documents_gumbo\Callbacks\GumboDeallocatorFunction, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_documents_gumbo\capi_bad450b40605a959, sourceId := "capi_bad450b40605a959", context := context, owner := owner, lifetime := lifetime)
+
+C99CallbackBuilderSignatures_documents_gumbo:
+    Callbacks:
+        GumboAllocatorFunction :: C99CallbackAdapters_documents_gumbo\Callbacks\GumboAllocatorFunction
+        GumboDeallocatorFunction :: C99CallbackAdapters_documents_gumbo\Callbacks\GumboDeallocatorFunction

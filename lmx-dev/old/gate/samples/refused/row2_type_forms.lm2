@@ -1,0 +1,10 @@
+# row 2: type constructors after their base, a pointer with a separate type word, casts to such types
+Sample:
+    run:
+        char@: name 0
+        int[]: values
+        size_t[3]: sizes
+        @: p int @x
+        @: q char 0
+        @char: r (cast: (char@) 0)
+        @: s cast((int[]) 0)

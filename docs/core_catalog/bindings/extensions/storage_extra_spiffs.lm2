@@ -1,0 +1,104 @@
+include: "../fs.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "../../examples/more_data_spiffs_device.h"
+
+SpiffsNative:
+    ResetMemoryDeviceCall:
+        return: void
+        run:
+            c.memset(@c.more_data_spiffs_flash[0], 255, sizeof(c.more_data_spiffs_flash))
+    ---
+    ResetMemoryDeviceCallSignature :: ResetMemoryDeviceCall
+    resetMemoryDevice :@ResetMemoryDeviceCallSignature @(ResetMemoryDeviceCall\run)
+    MemoryDeviceSizeCall:
+        return: fs\spiffs\u32_t
+        run:
+            return: sizeof(c.more_data_spiffs_flash)
+    ---
+    MemoryDeviceSizeCallSignature :: MemoryDeviceSizeCall
+    memoryDeviceSize :@MemoryDeviceSizeCallSignature @(MemoryDeviceSizeCall\run)
+    ReadCallback:
+        lmxType :[]char "ReadCallback"
+        cType :[]char "spiffs_read"
+        cRole :[]char "any"
+        header :[]char "spiffs.h"
+        binding :[]char "native_alias"
+        component :[]char "storage_extra:spiffs"
+        target :[]char "LMX::spiffs"
+        source :[]char "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    ReadCallbackCall:
+        return: SpiffsNative\ReadCallback
+        run:
+            return: c.more_data_spiffs_read
+    ---
+    ReadCallbackCallSignature :: ReadCallbackCall
+    readCallback :@ReadCallbackCallSignature @(ReadCallbackCall\run)
+    WriteCallback:
+        lmxType :[]char "WriteCallback"
+        cType :[]char "spiffs_write"
+        cRole :[]char "any"
+        header :[]char "spiffs.h"
+        binding :[]char "native_alias"
+        component :[]char "storage_extra:spiffs"
+        target :[]char "LMX::spiffs"
+        source :[]char "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    WriteCallbackCall:
+        return: SpiffsNative\WriteCallback
+        run:
+            return: c.more_data_spiffs_write
+    ---
+    WriteCallbackCallSignature :: WriteCallbackCall
+    writeCallback :@WriteCallbackCallSignature @(WriteCallbackCall\run)
+    EraseCallback:
+        lmxType :[]char "EraseCallback"
+        cType :[]char "spiffs_erase"
+        cRole :[]char "any"
+        header :[]char "spiffs.h"
+        binding :[]char "native_alias"
+        component :[]char "storage_extra:spiffs"
+        target :[]char "LMX::spiffs"
+        source :[]char "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    EraseCallbackCall:
+        return: SpiffsNative\EraseCallback
+        run:
+            return: c.more_data_spiffs_erase
+    ---
+    EraseCallbackCallSignature :: EraseCallbackCall
+    eraseCallback :@EraseCallbackCallSignature @(EraseCallbackCall\run)
+    SPIFFS_CREATCall:
+        return: int
+        run:
+            return: c.SPIFFS_CREAT
+    ---
+    SPIFFS_CREATCallSignature :: SPIFFS_CREATCall
+    SPIFFS_CREAT :@SPIFFS_CREATCallSignature @(SPIFFS_CREATCall\run)
+    SPIFFS_ERR_NOT_A_FSCall:
+        return: int
+        run:
+            return: c.SPIFFS_ERR_NOT_A_FS
+    ---
+    SPIFFS_ERR_NOT_A_FSCallSignature :: SPIFFS_ERR_NOT_A_FSCall
+    SPIFFS_ERR_NOT_A_FS :@SPIFFS_ERR_NOT_A_FSCallSignature @(SPIFFS_ERR_NOT_A_FSCall\run)
+    SPIFFS_OKCall:
+        return: int
+        run:
+            return: c.SPIFFS_OK
+    ---
+    SPIFFS_OKCallSignature :: SPIFFS_OKCall
+    SPIFFS_OK :@SPIFFS_OKCallSignature @(SPIFFS_OKCall\run)
+    SPIFFS_RDONLYCall:
+        return: int
+        run:
+            return: c.SPIFFS_RDONLY
+    ---
+    SPIFFS_RDONLYCallSignature :: SPIFFS_RDONLYCall
+    SPIFFS_RDONLY :@SPIFFS_RDONLYCallSignature @(SPIFFS_RDONLYCall\run)
+    SPIFFS_RDWRCall:
+        return: int
+        run:
+            return: c.SPIFFS_RDWR
+    ---
+    SPIFFS_RDWRCallSignature :: SPIFFS_RDWRCall
+    SPIFFS_RDWR :@SPIFFS_RDWRCallSignature @(SPIFFS_RDWRCall\run)

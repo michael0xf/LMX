@@ -1,0 +1,2 @@
+c.puts("""a"b""c""""d""")
+return: 0

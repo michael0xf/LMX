@@ -1,0 +1,20 @@
+# Facades and direct Native signatures share the actual adapter DATA.
+# Callback conversion contracts are optional, separate from direct C calls.
+
+C99Signatures_control_extra_pid:
+    Facades:
+        PIDController_Init :: control\pid\case\ref_PIDController\pid_to_void
+        PIDController_Update :: control\pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
+    Native:
+        PIDController_Init :: control\pid\case\ref_PIDController\pid_to_void
+        PIDController_Update :: control\pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
+
+C99SignatureIndex_control_extra_pid:
+    format :[]char "lmx.named-c-contracts.v1"
+    component :[]char "control_extra:pid"
+    Columns:
+        Entries :@ ("symbol";"classification";"facade";"native";"callback";"alias";"contractStatus";"availability";"plan";"callbackFrame")
+        CallbackSlots :@ ("entry";"position";"symbol";"targetSignature";"builder";"status";"evidence";"frameSignature")
+    Entries:
+        capi_3b81ddd5a532c191 :@ ("PIDController_Init";"function";"C99Signatures_control_extra_pid\\Facades\\PIDController_Init";"C99Signatures_control_extra_pid\\Native\\PIDController_Init";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_control_extra_pid\\Entries\\capi_3b81ddd5a532c191";"")
+        capi_939f3e869425716a :@ ("PIDController_Update";"function";"C99Signatures_control_extra_pid\\Facades\\PIDController_Update";"C99Signatures_control_extra_pid\\Native\\PIDController_Update";"";"";"DIRECT_NATIVE_CONTRACT";"declared_source_profile_not_link_checked";"C99AdapterPlans_control_extra_pid\\Entries\\capi_939f3e869425716a";"")

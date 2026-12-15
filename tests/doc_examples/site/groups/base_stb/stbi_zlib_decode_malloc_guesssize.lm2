@@ -1,0 +1,2 @@
+address :@char image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+hasAddress :int (address != 0)

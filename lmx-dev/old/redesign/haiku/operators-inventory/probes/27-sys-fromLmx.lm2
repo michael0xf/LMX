@@ -1,0 +1,3 @@
+probe:
+    run:
+        @: g sys\fromLmx("int: x 1")

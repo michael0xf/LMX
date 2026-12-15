@@ -1,0 +1,22 @@
+# Source acceptance fixture, NOT an executed test report.
+# Expected: (1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1).
+# The first case must reject local "a" and revisit the "ab" alternative.
+# The second must see overlapping "aba" at [2,5), after [0,3).
+@:
+    ab := utf8Text("ab")
+    abc := utf8Text("abc")
+    alternatives := (literal("a") | literal("ab"))
+int:
+    alternativeEndsHere := hasSuffix(ab alternatives)
+    overlapEndsHere := hasSuffix(utf8Text("ababa"), "aba")
+    unmatchedBeginning := hasSuffix(utf8Text("zab"), "ab")
+    wrongEnd := hasSuffix(abc "ab")
+    presentEarlier := contains(abc "ab")
+    emptyLiteral := hasSuffix(abc "")
+    emptyPatternSuffix := hasSuffix(abc emptyPattern)
+    emptyInput := hasSuffix(utf8Text(""), "")
+    emptyInputMiss := hasSuffix(utf8Text(""), "a")
+    absent := hasSuffix(ab neverPattern)
+    fullInput := hasSuffix(ab "ab")
+    literalPunctuation := hasSuffix(utf8Text("za.b"), "a.b")
+(alternativeEndsHere; overlapEndsHere; unmatchedBeginning; wrongEnd; presentEarlier; emptyLiteral; emptyPatternSuffix; emptyInput; emptyInputMiss; absent; fullInput; literalPunctuation)

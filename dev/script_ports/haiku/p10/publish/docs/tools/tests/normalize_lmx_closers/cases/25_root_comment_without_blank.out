@@ -1,0 +1,7 @@
+Root:
+    Item:
+        int: x 1
+---
+# not an empty text line
+Next:
+    int: y 2

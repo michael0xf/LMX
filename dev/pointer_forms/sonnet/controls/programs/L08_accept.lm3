@@ -1,0 +1,8 @@
+# L08_accept: the declaration is accepted
+# Form: @: p
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (the first `@: p` declares an absent reference)
+Case:
+    int: seen 0
+    run:
+        @: p
+        data\seen := 42

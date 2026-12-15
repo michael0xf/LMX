@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glProgramParameter4dvNV(target index v)
+    calls += 1

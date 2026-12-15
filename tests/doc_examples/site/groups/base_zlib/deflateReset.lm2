@@ -1,0 +1,1 @@
+int: observed := archive\zlib\deflateReset(strm), matches := observed = expected

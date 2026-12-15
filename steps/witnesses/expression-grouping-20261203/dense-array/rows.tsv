@@ -1,0 +1,8 @@
+name	kind	source	pin	entry
+dense_unsigned_one	graph	tests/graph/dense_unsigned_one.lm3	0 1 0	Trial\read
+dense_unsigned_two	graph	tests/graph/dense_unsigned_two.lm3	0 1 0	Trial\read
+dense_size_t	graph	tests/graph/dense_size_t.lm3	0 1 0	Trial\read
+dense_double	graph	tests/graph/dense_double.lm3	0 1 0	Trial\read
+control_int_same_shape	graph	tests/graph/control_int_same_shape.lm3	0 1 0	Trial\read
+control_no_values	graph	tests/graph/control_no_values.lm3	1 1 7	Trial\read
+control_unsigned_into_int_place	graph	tests/graph/control_unsigned_into_int_place.lm3	0 1 0	Trial\read

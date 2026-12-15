@@ -1,0 +1,2 @@
+address :@tensor\mint\mt_tensor tensor\mint\mt_exp(a)
+hasAddress :int (address != 0)

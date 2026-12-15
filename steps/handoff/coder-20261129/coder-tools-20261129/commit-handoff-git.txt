@@ -1,0 +1,17 @@
+[coder] Put the designs of the grammar line, the hand-over, the preparation of A4 and the tools into git
+
+By the order of the author given in the session after the pause of 29 November 2026. The
+working material of the line lived under build2/, which is ignored: the sixteen design
+documents with the answers of Sol, the hand-over from_coder.md, the preparation of the slice
+P0/MIX A4 (the dry copy, the patch and its base, the prepared cases, the receipts of the
+rehearsals) and the copy of the working tools.
+
+- steps/handoff/coder-20261129/ is the package: README.md describes it, files.sha256 lists
+  every file, .gitattributes keeps the bytes of the files (prints with CRLF, the patch and
+  the sources whose hashes the hand-over names).
+- Not included: object files, the scratch exports of files the repository already holds,
+  the receipts of the published slices (about 9 GB) and the build stages.
+- The hand-over names where the copies stand; its working paths under build2/ do not change.
+- A4 is not built: its first build and its checks stay as the hand-over describes.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

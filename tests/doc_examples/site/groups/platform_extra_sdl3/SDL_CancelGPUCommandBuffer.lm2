@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
+if: flag
+    matches += 1

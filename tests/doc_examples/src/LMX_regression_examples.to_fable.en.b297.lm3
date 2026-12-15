@@ -1,0 +1,21 @@
+Presence:
+    context: value :int
+    return: int
+    is_set:
+        return: value != nil
+    require_value:
+        required: value
+        return: value
+
+PresenceProbe:
+    return: int
+    missing:
+        return: Presence\is_set()
+    zero:
+        return: Presence\is_set(value := 0)
+    autofilled:
+        value :int 7
+        return: Presence\is_set()
+    explicit_nil:
+        value :int 7
+        return: Presence\is_set(value := nil)

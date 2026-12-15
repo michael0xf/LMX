@@ -1,0 +1,8 @@
+# q7_const_data_read
+const:
+    Holder:
+        int: k 3
+    end: Holder
+int: r Holder\k
+send: exit(exit_code: r; stdout: ""; stderr: "")
+return

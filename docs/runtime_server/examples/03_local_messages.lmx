@@ -1,0 +1,50 @@
+# Both forms use the same stable entry and the existing post/answer mechanism.
+# readyGraph is an already constructed command graph/invocation in an admitted
+# live arena, not a string, serialized copy, numeric object ID or evaluated call.
+
+LmxServerExampleLocalText:
+    service :@LmxServerService
+    sink :@
+    source :[]char
+    start:
+        post:
+            ask:
+                service\submitText(source := source)
+            answer:
+                sink\Receiver\accept
+            catch:
+                cause :@
+                LmxServerPortFailure:
+                    sink\Failure\accept(cause := cause)
+
+LmxServerExampleLocalGraph:
+    service :@LmxServerService
+    @: sink readyGraph
+    start:
+        post:
+            ask:
+                service\submitGraph(graph := readyGraph)
+            answer:
+                sink\Receiver\accept
+            catch:
+                cause :@
+                LmxServerPortFailure:
+                    sink\Failure\accept(cause := cause)
+
+# Invoke this receiver with the actual Receipt; it retains the whole outcome.
+# It does not flatten an error, no-result, suspension or turn boundary to @0.
+LmxServerExampleReceiptSink:
+    State:
+        last :@LmxServerReceipt 0
+        failure :@ 0
+    Receiver:
+        receipt :@LmxServerReceipt
+        accept:
+            owner :@ parent(\)
+            owner\State\last := receipt
+    ---
+    Failure:
+        cause :@
+        accept:
+            owner :@ parent(\)
+            owner\State\failure := cause

@@ -1,0 +1,10 @@
+Example:
+    x :int 1
+    return: int
+    change:
+        x := 10
+        return: x
+    outer:
+        x := 5
+        change()
+        return: x

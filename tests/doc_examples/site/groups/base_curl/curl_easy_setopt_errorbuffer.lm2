@@ -1,0 +1,3 @@
+message :[256]char
+status :net\curl\CURLcode net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
+attached :int (status = 0)

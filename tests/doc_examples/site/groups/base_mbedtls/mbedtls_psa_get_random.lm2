@@ -1,0 +1,3 @@
+int:
+    status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+    succeeded := status = 0

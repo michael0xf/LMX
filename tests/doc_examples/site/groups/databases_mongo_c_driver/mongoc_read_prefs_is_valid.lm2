@@ -1,0 +1,4 @@
+matches :int 0
+flag :native_bool db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
+if: flag
+    matches += 1

@@ -1,0 +1,6 @@
+IsBackground:
+    gif :@image\gifdec\gd_GIF
+    rgb :@[]uint8_t
+    return: int
+    run:
+        return: image\gifdec\gd_is_bgcolor(gif rgb)

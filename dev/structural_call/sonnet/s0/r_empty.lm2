@@ -1,0 +1,7 @@
+# s0 empty: Counter steps is 5 by the norm. The program exits with it.
+@: Counter (int: steps 0)
+@: Step (int: x 5; add(Counter\steps := Counter\steps + x))
+@: Args (int: x 2)
+Step\add()
+send: exit(exit_code: Counter\steps; stdout: ""; stderr: "")
+return

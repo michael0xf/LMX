@@ -1,0 +1,100 @@
+C99Help_media_nestegg:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "media:nestegg"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "video.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/media_nestegg.lmx"
+    methodGuide :[]char "help/media_nestegg.md#method-capi_10edd758cdb5fa82"
+    Brief:
+        title :[]char "WebM header sniffing"
+        summary :[]char "Demultiplex WebM/Matroska and inspect container headers without opening a network connection."
+        operation :[]char "Four zero bytes do not begin a WebM EBML header."
+        nativeSymbol :[]char "nestegg_sniff_webm"
+        cDeclaration :[]char "int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "767aab25013acefbdcc6d68a2a7a2c9081303e3f"
+        license :[]char "ISC"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "Распознавание заголовка WebM"
+            summary :[]char "Демультиплексирование WebM/Matroska и проверка заголовков контейнера без сетевого соединения."
+            operation :[]char "Четыре нулевых байта не являются началом EBML-заголовка WebM."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        entry :[]char "capi_10edd758cdb5fa82"
+        adapter :[]char "video\\nestegg_sniff_webm"
+        call :[]char "video\\nestegg_sniff_webm"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "buffer"
+            meaning :[]char "Exactly four readable zero bytes."
+        argument01:
+            name :[]char "length"
+            meaning :[]char "Actual byte count."
+            valueNotation :[]char "4"
+    ---
+    Examples:
+        usage:
+            const: buffer :@uchar
+            length :size_t
+            return: int
+            run:
+                return: video\nestegg_sniff_webm(buffer length)
+    ---
+    Tests:
+        file :[]char "media_nestegg.help.lm2"
+        entry :[]char "C99Help_media_nestegg\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_media_nestegg\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Four zero bytes do not begin a WebM EBML header."
+        behavior:
+            const: buffer :@uchar
+            length :size_t
+            return: int
+            check:
+                const: input00_00 :@uchar buffer
+                input00_01 :size_t length
+                actual00 :int C99Help_media_nestegg\Examples\usage\run(input00_00 input00_01)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nestegg/src/nestegg.c"
+            line :int 2619
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The document-type matcher returns 0 for an unreadable or non-EBML first element."
+            sha256 :[]char "0c80f2e178530c335e431be1eb5ab853a4b789a914284c143e8dcbb6a0d90860"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nestegg/src/nestegg.c"
+            line :int 3959
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The sniff API uses a bounded in-memory reader and the WebM document type."
+            sha256 :[]char "0c80f2e178530c335e431be1eb5ab853a4b789a914284c143e8dcbb6a0d90860"
+        upstream000:
+            url :[]char "https://codeload.github.com/kinetiknz/nestegg/tar.gz/767aab25013acefbdcc6d68a2a7a2c9081303e3f"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://github.com/mozilla/nestegg"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/nestegg/src/nestegg.c"
+            line :int 3976
+            kind :[]char "c_source"
+            symbol :[]char "nestegg_sniff_webm"
+            sha256 :[]char "0c80f2e178530c335e431be1eb5ab853a4b789a914284c143e8dcbb6a0d90860"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3976"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-3976"

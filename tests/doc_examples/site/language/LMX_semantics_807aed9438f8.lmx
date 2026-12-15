@@ -1,0 +1,8 @@
+stream:
+    reads :int 0
+    return: int
+    next:
+        \reads += 1
+        if: \reads <= 3
+            return: \reads * 5
+        return: -1

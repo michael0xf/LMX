@@ -1,0 +1,2 @@
+const: address :@ image\gpu\sokol\sapp_x11_get_window()
+hasAddress :int (address != 0)

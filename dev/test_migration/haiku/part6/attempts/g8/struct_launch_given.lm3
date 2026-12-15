@@ -1,0 +1,24 @@
+# HG2-A (group B): the launch is `call(D; Code)` (data first, #call-receivers); the writes into the given data are explicit (rule Б): `data\x := data\x + 10`, `data\k := data\k + 2`. Pins kept: seen 21, twice 2. Observation: the root values are written explicitly in sub: observe (#flush-receiver-contract; #call-frame-20261115).
+# Step 21.7 K2, S3: the structural link carries the part of Step -- the record Step is written inside Inner and
+# launched by `Inner\Step()` twice over its parent: both explicit writes reach Inner\x, 1 + 10 + 10 = 21 (seen 21).
+# The former records `Step(Inner)` and `Step(data := Inner)` launched Step with an actual; the named `data` is no
+# formal now, and with Step written inside Inner the launch is `Inner\Step()`. The former Twice, launched over
+# itself, accumulated into its own place (twice 2 in the former expectation): that launch is removed -- a launch of a
+# record over itself has no form under the norm (a call executes the chosen record over its parent); the own place
+# and the parent's place are told apart by `call_point_own_and_parent` and `call_own_place_not_published`.
+# Norm: the book #structural-call («The selected Structure C is executed in CODE; its actual parent supplies DATA»),
+# #call-frame-20261115.
+Observed:
+    int: seen 0
+end: Observed
+Inner:
+    int: x 1
+    Step:
+        data\x := data\x + 10
+    end: Step
+end: Inner
+Main:
+    Inner\Step()
+    Inner\Step()
+    Observed\seen := Inner\x
+

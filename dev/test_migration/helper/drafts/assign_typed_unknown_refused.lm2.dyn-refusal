@@ -1,0 +1,12 @@
+# The := slice, Codex's review of 303, item 2: `zz := int: 5` with no place zz known declares nothing -- the typed
+# place is declared by its receiver, `int: zz 5` (plan M9: the composed `zz: int: 5` declares no place either): it is
+# the refusal of a write of no known place, in a method body.
+@: FArea (
+    return: int
+    f(
+        zz := int: 5
+        return: 1
+    )
+)
+
+FArea\f()

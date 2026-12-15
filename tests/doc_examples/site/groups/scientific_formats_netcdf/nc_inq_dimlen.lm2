@@ -1,0 +1,3 @@
+int:
+    status := document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
+    succeeded := status = 0

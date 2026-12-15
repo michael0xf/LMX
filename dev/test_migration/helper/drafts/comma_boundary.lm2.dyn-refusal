@@ -1,0 +1,115 @@
+# Slice 284: a separator ends an operand, spacing does not (the author, 2026-10-27; BARE-DEREF-ACTUAL-MERGED, VALUE-PATH-BY-FIELD-PRESENCE).  Entry 7.
+# The same fields with no separator are one operand whatever a name in them resolves to (the semantics book, "Одна модель, одно разрешение, одно потребление"):
+# `@: p Box \Inner` is the path in every spacing, `@: p Inner, \q` the requirement and the dereference, and `add(x, \px)` two actuals.
+@: Box (
+    @: Inner (
+        int: v 4
+    )
+)
+@: Inner (
+    int: v 3
+)
+@: Twice (
+    int: t 5
+)
+@: r Inner Inner
+@@: q Inner @ r
+@: AddArea (
+    int: a
+    int: b
+    return: int
+    add(
+        return: a + b
+    )
+)
+@: TwoArea (
+    int: a
+    int: b
+    return: int
+    two(
+        return: a * 10 + b
+    )
+)
+@: InMethodArea (
+    return: int
+    in_method(
+        @: local int @ y
+        return: TwoArea\two(x, \local)
+    )
+)
+@: ByFormalArea (
+    @: h Inner
+    return: int
+    by_formal(
+        @: p Inner, \q
+        return: p\v + h\v
+    )
+)
+@: ByIndexArea (
+    return: int
+    by_index(
+        if: TwoArea\two(px[0U], \py) != 34
+            return: 1
+        if: TwoArea\two(px\[0U], \py) != 34
+            return: 2
+        return: 0
+    )
+)
+
+int: x 3
+@: px int @ x
+int: y 4
+@: py int @ y
+@: glued Box\Inner
+@: spaced Box \Inner
+@: wide Box \ Inner
+@: required Inner, \q
+int: code 7
+if: glued\v != 4
+    code := 11
+---
+if: code = 7 && spaced\v != 4
+    code := 12
+---
+if: code = 7 && wide\v != 4
+    code := 13
+---
+if: code = 7 && required\v != 3
+    code := 14
+---
+if: code = 7 && AddArea\add(x, \px) != 6
+    code := 15
+---
+if: code = 7 && AddArea\add(x , \ px) != 6
+    code := 16
+---
+if: code = 7 && TwoArea\two(\px, \py) != 34
+    code := 17
+---
+if: code = 7 && TwoArea\two(y, \px) != 43
+    code := 18
+---
+if: code = 7 && InMethodArea\in_method() != 34
+    code := 19
+---
+if: code = 7 && ByFormalArea\by_formal(r) != 6
+    code := 20
+---
+if: code = 7 && TwoArea\two(x, -y) != 26
+    code := 21
+---
+if: code = 7 && TwoArea\two(glued\v, \px) != 43
+    code := 22
+---
+int: indexed ByIndexArea\by_index()
+if: code = 7 && indexed = 1
+    code := 23
+---
+if: code = 7 && TwoArea\two(Twice\[0]t, \px) != 53
+    code := 24
+---
+if: code = 7 && indexed = 2
+    code := 25
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

@@ -1,0 +1,6 @@
+# [helper S3] probe, form 3: `[5]@` as a standalone TYPE without a name and a colon
+# Norm: plan 29.9 (next_core_tasks_v3.md:1723): `[5]@` in the standalone TYPE role;
+# the plan-cited check selfbuild/tests/graph/address_array_type_refs.lm3 line 2.
+# Expected: the TYPE mention builds; the self-comparison of one TypeRef records 1.
+@: Observed (int: seen 0)
+Observed\seen := sys\descriptor([5]@) = sys\descriptor([5]@)

@@ -1,0 +1,1 @@
+int: measured := os\sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16

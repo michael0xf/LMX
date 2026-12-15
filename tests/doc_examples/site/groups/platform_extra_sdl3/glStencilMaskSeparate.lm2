@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glStencilMaskSeparate(face mask)
+    calls += 1

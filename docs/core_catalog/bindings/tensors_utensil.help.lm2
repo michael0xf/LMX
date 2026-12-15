@@ -1,0 +1,107 @@
+C99Help_tensors_utensil:
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "tensors:utensil"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "tensor.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/tensors_utensil.lmx"
+    methodGuide :[]char "help/tensors_utensil.md#method-capi_39f1c95ba963d9cb"
+    Brief:
+        title :[]char "utensil: mean squared error"
+        summary :[]char "Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination."
+        operation :[]char "Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2."
+        nativeSymbol :[]char "ut_mse"
+        cDeclaration :[]char "float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )"
+        nativeResult :[]char "float"
+        resultModel :[]char "float"
+        adapterResult :[]char "float"
+        version :[]char "pinned upstream snapshot 2026-07-13"
+        license :[]char "Apache-2.0"
+        nativeAvailability :[]char "application_implementation_required"
+    ---
+    BriefTranslations:
+        ru:
+            title :[]char "utensil — средняя квадратичная ошибка"
+            summary :[]char "Тензорные операции и утилиты нейронных сетей. CPU-операция средней квадратичной ошибки поддерживает необязательный буфер градиента."
+            operation :[]char "Сравнение предсказания [1,3] с целью [1,1]: средний квадрат разностей равен 2."
+    ---
+    Requirements:
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Compile the implementation-bearing utensil header in one translation unit and select UT_CPU."
+        condition01 :[]char "Both inputs have the same nonzero element count. No Metal/GPU stub is used."
+        condition02 :[]char "The inputs are borrowed; the fixture releases both tensors with the library's reference-count/lifetime API after the call."
+        nativeBuild00 :[]char "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+        nativeBuild01 :[]char "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+    ---
+    Fixture:
+        entry :[]char "capi_39f1c95ba963d9cb"
+        adapter :[]char "tensor\\ut_mse"
+        call :[]char "tensor\\ut_mse"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            name :[]char "pred"
+            meaning :[]char "A live two-element UT_CPU tensor with data [1.0,3.0]."
+        argument01:
+            name :[]char "target"
+            meaning :[]char "A distinct live UT_CPU tensor of the same shape with data [1.0,1.0]."
+        argument02:
+            name :[]char "grad_in"
+            meaning :[]char "An admitted null ut_tensor pointer, selecting loss calculation without a gradient output."
+    ---
+    Examples:
+        usage:
+            @tensor\utensil\ut_tensor: pred target grad_in
+            return: float
+            run:
+                return: tensor\ut_mse(pred target grad_in)
+    ---
+    Tests:
+        file :[]char "tensors_utensil.help.lm2"
+        entry :[]char "C99Help_tensors_utensil\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_tensors_utensil\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2."
+        behavior:
+            @tensor\utensil\ut_tensor: pred target grad_in
+            return: int
+            check:
+                @tensor\utensil\ut_tensor:
+                    input00_00 := pred
+                    input00_01 := target
+                    input00_02 := grad_in
+                actual00 :float C99Help_tensors_utensil\Examples\usage\run(input00_00 input00_01 input00_02)
+                if: actual00 != (2.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            line :int 2808
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for ut_mse."
+            sha256 :[]char "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742"
+        local001:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            line :int 2808
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Synchronizes the CPU views, sums squared differences and divides by pred->shape.nelem; grad_in is optional."
+            sha256 :[]char "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742"
+        upstream000:
+            url :[]char "https://github.com/zserge/utensil"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            url :[]char "https://codeload.github.com/zserge/utensil/tar.gz/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            line :int 2808
+            kind :[]char "header_implementation"
+            symbol :[]char "ut_mse"
+            sha256 :[]char "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2808"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2808"

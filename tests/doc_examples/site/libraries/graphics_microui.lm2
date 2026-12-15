@@ -1,0 +1,7 @@
+SkipRectangle:
+    context :@ui\microui\mu_Context
+    rectangle :ui\microui\mu_Rect
+    return: int
+    run:
+        clipping :int ui\microui\mu_check_clip(context rectangle)
+        return: clipping = 2

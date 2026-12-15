@@ -1,0 +1,329 @@
+# The state of the L1 writer for phase P2 of stage 3, on the clean graph (L1Graph reads it): the TYPE names, the job record
+# with its lists (the import stack and the done list, the header types, the emitted names, the loaded units, the methods by
+# path). A name is a TYPE when the kernel's closed table of system TYPEs spells it; the former list of C names of the old
+# compiler is not carried, since C names reach L1 only through the doors c.* and the receivers sys\c\... (decision 9 of
+# the lead). The walks are explicit stacks, not recursion.
+L1State:
+    types:
+        system:
+            @KernelArena: arena
+            @char: text
+            size_t: count
+            return: int
+            name:
+                if: text = 0 || count = 0U
+                    return: 0
+                # the table of system TYPEs is read by its counted bytes: no measuring of the text, no interning into the arena
+                return: Types\arena_bytes_description\get(arena text count) != 0
+        ---
+        # a TYPE name: a system TYPE of the kernel's table, or a header type declared in the job
+        name:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            return: int
+            test:
+                if: L1State\types\system\name(arena text count) != 0
+                    return: 1
+                return: L1Headers\types\has\test(arena state text count) != 0
+        ---
+        head_unknown:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            return: int
+            test:
+                if: text = 0 || count = 0U
+                    return: 0
+                size_t: start 0U
+                if: count > 2U && text[0] = 'c' && text[1] = '.'
+                    start := 2U
+                if: text[start] < 'A' || text[start] > 'Z'
+                    return: 0
+                if: start = 0U && L1State\types\name\test(arena state text count) != 0
+                    return: 0
+                return: 1
+        ---
+        # the spelled word of an atom: a cell whose value is a name is the word that names it (its cell name, as the
+        # printer reads it); a cell whose value is characters holds the word in its storage. Any other cell has no word.
+        word:
+            @KernelArena: arena
+            @@: cell
+            return: @lmx
+            of:
+                @lmx: value \cell
+                if: value = 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
+                    return: L1Graph\cell_name\lookup(arena cell)
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                    return: value
+                return: 0
+        ---
+        # a frame at a position is a TYPE when its first field names one, is a pointer, or is const
+        frame_is_type:
+            @KernelArena: arena
+            @lmx: state
+            @lmx: frame
+            return: int
+            test:
+                if: frame = 0
+                    return: 0
+                size_t: at L1Graph\first_active\index(arena frame 0U)
+                if: at >= L1Graph\slots\count(frame)
+                    return: 0
+                @@: cell L1Graph\slot_at\address(frame at)
+                @lmx: value \cell
+                if: value = 0
+                    return: 0
+                @lmx: spelled L1State\types\word\of(arena cell)
+                if: spelled != 0
+                    return: L1State\types\name\test(arena state (cast: (@char) spelled\storage) length(spelled)) != 0
+                if: Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                @lmx: head L1Graph\cell_name\lookup(arena cell)
+                if: head = 0
+                    return: 0
+                if: L1Graph\pointer_depth\leading(arena head) != 0U || L1Graph\head_equals\same(arena head "const") != 0
+                    return: 1
+                return: L1State\types\name\test(arena state (cast: (@char) head\storage) length(head)) != 0
+        ---
+    ---
+    # The state of one writer job is one record of the arena: its cells hold the heads of the lists kept in the arena. Cell 0
+    # is the stack of the imports being read, cell 1 the imports read, cell 2 the header types declared, cell 3 the names
+    # emitted for the importing unit, cell 4 the header units loaded by the platform, cell 5 the methods by path. The names of paths and types are
+    # interned, so equal names are the same record.
+    job:
+        @KernelArena: arena
+        return: @lmx
+        create:
+            return: RuntimeRecords\arena_parent_count\create_shape(arena arena\root 6U)
+    ---
+    # The imports: an item of the stack and of the done list is a record of two cells, its name (cell 0, interned) and the
+    # next item (cell 1).
+    imports:
+        # push the path on the active stack (active != 0) or on the done list
+        push:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            int: active
+            return: int
+            entry:
+                if: state = 0 || path = 0 || count = 0U
+                    return: 1
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena arena\root 2U)
+                if: name = 0 || item = 0
+                    return: 1
+                @@: heads (cast: (@@) state\storage)
+                @@: cells (cast: (@@) item\storage)
+                size_t: list 1U
+                if: active != 0
+                    list := 0U
+                cells[0] := (cast: (@) name)
+                cells[1] := heads[list]
+                heads[list] := (cast: (@) item)
+                return: 0
+        ---
+        # the path is on the active stack (active != 0) or on the done list
+        found:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            int: active
+            return: int
+            entry:
+                if: state = 0 || path = 0 || count = 0U
+                    return: 0
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                @@: heads (cast: (@@) state\storage)
+                size_t: list 1U
+                if: active != 0
+                    list := 0U
+                @lmx: item (cast: (@lmx) heads[list])
+                while: item != 0
+                    @@: cells (cast: (@@) item\storage)
+                    if: (cast: (@lmx) cells[0]) = name
+                        return: 1
+                    item := (cast: (@lmx) cells[1])
+                return: 0
+        ---
+        # the last path pushed on the active stack leaves it
+        pop:
+            @lmx: state
+            return: int
+            entry:
+                if: state = 0
+                    return: 1
+                @@: heads (cast: (@@) state\storage)
+                @lmx: top (cast: (@lmx) heads[0])
+                if: top = 0
+                    return: 0
+                @@: cells (cast: (@@) top\storage)
+                heads[0] := cells[1]
+                return: 0
+        ---
+        # the imports of the job are forgotten (both lists); the interned names stay in the arena with its records
+        reset:
+            @lmx: state
+            return: int
+            entry:
+                if: state = 0
+                    return: 1
+                @@: heads (cast: (@@) state\storage)
+                heads[0] := 0
+                heads[1] := 0
+                return: 0
+        ---
+        # the path of a bare import: the directory of the source path with the file name, as the old writer built it;
+        # a source without a directory gives the file name, a source with a drive gives the drive with the file name.
+        # The result is the interned path, or 0 when a text is missing.
+        resolve:
+            @KernelArena: arena
+            @char: source
+            size_t: source_count
+            @char: file
+            size_t: file_count
+            return: @lmx
+            bare:
+                if: file = 0 || file_count = 0U
+                    return: 0
+                size_t: keep 0U
+                if: source != 0 && source_count != 0U
+                    size_t: slash 0U
+                    size_t: at 0U
+                    while: at < source_count
+                        if: source[at] = '/' || source[at] = '\\'
+                            slash := at + 1U
+                        at := at + 1U
+                    if: slash != 0U
+                        keep := slash
+                    if: slash = 0U && source_count > 1U && source[1] = ':'
+                        keep := 2U
+                size_t: total keep + file_count
+                @char: joined (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+                if: joined = 0
+                    return: 0
+                if: keep != 0U
+                    Memory\destination_source_count\copy(joined source keep)
+                Memory\destination_source_count\copy(joined + keep file file_count)
+                joined[total] := 0
+                @lmx: name Names\arena_bytes_count\intern(arena joined total)
+                Memory\address\free(joined)
+                return: name
+        ---
+    ---
+    # The methods of a unit, by path. The registry points to the target, the Structure that a path names, and holds no copies
+    # of its facts: the formals of a target are the fields of its parent, read by the query of the binding when needed (P3,
+    # Binding\arena_target\formals). The list of the methods is cell 5 of the job: nodes of three cells (path, target, next);
+    # a path is interned, so equal paths are the same record.
+    methods:
+        find:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            return: @lmx
+            get:
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                if: name = 0 || state = 0
+                    return: 0
+                @@: heads (cast: (@@) state\storage)
+                @lmx: item (cast: (@lmx) heads[5])
+                while: item != 0
+                    @@: cells (cast: (@@) item\storage)
+                    if: (cast: (@lmx) cells[0]) = name
+                        return: (cast: (@lmx) cells[1])
+                    item := (cast: (@lmx) cells[2])
+                return: 0
+        ---
+        add:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            @lmx: target
+            return: int
+            run:
+                if: state = 0 || target = 0
+                    return: 2
+                if: L1State\methods\find\get(arena state path count) != 0
+                    return: 1
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena arena\root 3U)
+                if: name = 0 || item = 0
+                    return: 2
+                @@: heads (cast: (@@) state\storage)
+                @@: cells (cast: (@@) item\storage)
+                cells[0] := (cast: (@) name)
+                cells[1] := (cast: (@) target)
+                cells[2] := heads[5]
+                heads[5] := (cast: (@) item)
+                return: 0
+        ---
+        # the named Structure of a Structure with the name of text: a segment of a path, from the root through the groups
+        child:
+            @KernelArena: arena
+            @lmx: structure
+            @char: text
+            size_t: count
+            return: @lmx
+            get:
+                if: structure = 0 || text = 0 || count = 0U
+                    return: 0
+                size_t: total L1Graph\slots\count(structure)
+                size_t: at 0U
+                while: at < total
+                    @@: cell L1Graph\slot_at\address(structure at)
+                    at := at + 1U
+                    if: L1Graph\disabled\named(arena cell) != 0
+                        continue
+                    @lmx: value \cell
+                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    @lmx: name L1Graph\cell_name\lookup(arena cell)
+                    if: name != 0 && length(name) = count && Memory\left_right_count\compare((cast: (@char) name\storage) text count) = 0
+                        return: value
+                return: 0
+        ---
+        # a method by its path: the Structure that the path names from the root through its groups is the target of the path.
+        # Returns 0 on success, 1 where the path names no Structure, 2 where memory is short, 3 where the path is registered.
+        register:
+            @KernelArena: arena
+            @lmx: state
+            @lmx: root
+            @char: path
+            size_t: count
+            return: int
+            run:
+                if: state = 0 || root = 0 || path = 0 || count = 0U
+                    return: 1
+                @lmx: current root
+                size_t: at 0U
+                while: at < count
+                    size_t: start at
+                    while: at < count && path[at] != '\\'
+                        at := at + 1U
+                    size_t: width at - start
+                    if: width = 0U
+                        return: 1
+                    current := L1State\methods\child\get(arena current path + start width)
+                    if: current = 0
+                        return: 1
+                    if: at < count
+                        at := at + 1U
+                if: L1State\methods\find\get(arena state path count) != 0
+                    return: 3
+                int: added L1State\methods\add\run(arena state path count current)
+                if: added = 2
+                    return: 2
+                if: added = 1
+                    return: 3
+                return: 0
+        ---
+    ---

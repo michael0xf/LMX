@@ -1,0 +1,23 @@
+      каждое утверждение проверять своей командой.
+      каждое утверждение проверять своей командой.
+   6b. **П1.1 — В РАБОТЕ (код с 11:46; Sol с Астрой согласовали П1.1 как частичный шаг в 11:40).** Решение по NAMES-3
+      (`DESIGN-NAMES-3.md`): общие предпосылки — П1 обычное значение `[]char` (Array<Char>), П2 вставка поля в ТОТ ЖЕ
+      экземпляр Structure (первая реализация договора книги `sys\reserve`/`sys\resize`), обычный `sys\member` — через
+      заполненную системную Structure (отдельной таблицы диспетчеризации НЕТ); `sys\place`/`sys\field` — рабочие имена,
+      их код — только после точного контроля общего PLACE и обычного пути sys. Проект П1.1 — `DESIGN-P1-1.md`.
+      **Код лежит в рабочем дереве НЕЗАКОММИЧЕННЫМ:** `selfbuild/src/l2src/l2_graph_build.lm2` (база `char` в
+      `lm_graph_build_type_reference`; затвор «квадратный литерал»; статический допуск элементов строкой char
+      `lm_graph_char_literals`), `lmx_graph.lm2` (`lmx_graph_length` знает Array<Char>), `lmx_graph_run.lm2`
+      (`lmx_graph_array_chars`; Array<Char> проходит как значение; слово-литерал как значение → `lmx_graph_literal_chars`;
+      декодер разделён: `lmx_graph_string_bytes` — байты и длина, нуль — данные; `lmx_graph_string_value` — договор
+      имени, отказывает нулю), `selfbuild/inputs.sha256`. Стадия `stage-p1-01` от `stage-assign-02b`; цепочка
+      `k3n_chain.sh` запущена 11:53 (журнал `build2/coder-grammar-20261127/p1-01/chain.out`, конец — `CHAIN-DONE`),
+      тег `coder-p101`. Проверки с ожиданиями до запуска: `python -I p1-01/p1_check.py BASE_GRAPH CAND_GRAPH OUT`
+      (сверена базой самой с собой в 11:54: 13 отказов новых ожиданий, 7 проходов прежних). После цепочки: light
+      (`g1a_light.sh`), набор фикстур графа и корпус, gdb-измерения типа/длины/байтов, свидетельство, коммит.
+      **Если сеанс оборвётся до публикации:** вернуть четыре файла к HEAD (`git checkout HEAD --
+      selfbuild/src/l2src/l2_graph_build.lm2 selfbuild/src/l2src/lmx_graph.lm2
+      selfbuild/src/l2src/lmx_graph_run.lm2 selfbuild/inputs.sha256`); стадия и сценарий сохранены.
+      HEAD = origin/main = `c11c83761` (11:41: широкие проверки набора `coder-assign02` записаны; база Sol
+      `c136ef40f` — реорганизация: ТЗ перенесён в `projects/graph-input.md`, договор —
+      `docs/spec/reference/field-name-keys.md`).

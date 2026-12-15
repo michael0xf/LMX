@@ -1,0 +1,3 @@
+int:
+    versionCode := image\libwebp\WebPGetEncoderVersion()
+    sameVersion := versionCode = expectedVersion

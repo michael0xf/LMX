@@ -1,0 +1,18 @@
+Automatic:
+
+Outer:
+    axisRules:
+
+MatrixProduct:
+    axisRules:
+        contract: 1 0
+
+BatchProduct:
+    axisRules:
+        match: 0 0
+        contract: 2 1
+
+ReorderedProduct:
+    axisRules:
+        contract: 1 0
+    outputOrder: 1 0

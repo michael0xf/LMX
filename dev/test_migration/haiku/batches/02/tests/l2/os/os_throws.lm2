@@ -1,0 +1,43 @@
+# Both branches declare the same throw exit; the translated branch throws for a negative input and the caller
+# catches it. The entry exits 7.
+os:
+    win:
+        @: check_case (
+            int: n
+            return: int
+            os_check:
+                throws: Bad
+                int: k 0 - n
+                if: n < 0
+                    throw: Bad(k)
+                return: n
+            end: os_check
+        )
+    default:
+        @: check_case (
+            int: n
+            return: int
+            os_check:
+                throws: Bad
+                int: k 0 - n
+                if: n < 0
+                    throw: Bad(k)
+                return: n + 0
+            end: os_check
+        )
+end: os
+
+@: run_case (
+    return: int
+    run:
+        int: got 0
+        ---
+            got := check_case\os_check(0 - 5)
+            catch: Bad (int: v)
+                got := v + 2
+        ---
+        return: got
+    end: run
+)
+send: exit(exit_code: run_case\run(); stdout: ""; stderr: "")
+return

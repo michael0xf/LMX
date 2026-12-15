@@ -1,0 +1,2 @@
+size_t: minutes := 1440, capacity := db\flash\flashdb\fdb_tsl_max_blob_count(logStore)
+fullDay :int (capacity >= minutes)

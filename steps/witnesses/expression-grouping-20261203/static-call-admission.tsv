@@ -1,0 +1,38 @@
+file	entry	phase	expected	observed	verdict
+sys-check-records		ok	int: duplicate 1 | int: duplicate 2 | int: called 0	int: called 0 | int: duplicate 1 | int: duplicate 2	PASS
+sys-check-records	Trial\address	ok	int: issue_count 0 | int: issue_code 99 | int: actuals 0 | int: called 0	int: issue_count 0 | int: issue_code 99 | int: called 0 | int: actuals 0	PASS
+sys-check-records	Trial\direct	ok	int: issue_count 0 | int: issue_code 99 | int: actuals 0 | int: called 0	int: issue_count 0 | int: issue_code 99 | int: called 0 | int: actuals 0	PASS
+sys-check-records	Trial\stored	ok	int: issue_count 0 | int: issue_code 99 | int: actuals 0 | int: called 0	int: issue_count 0 | int: issue_code 99 | int: called 0 | int: actuals 0	PASS
+sys-check-records	Trial\produced	ok	int: issue_count 0 | int: issue_code 99 | int: actuals 1 | int: called 0	int: issue_count 0 | int: issue_code 99 | int: called 0 | int: actuals 1	PASS
+sys-check-records	Trial\missing_statement	ok	int: issue_count 1 | int: issue_code 5 | int: called 0	int: issue_count 1 | int: issue_code 5 | int: called 0	PASS
+sys-check-records	Trial\missing_initializer	ok	int: issue_count 1 | int: issue_code 5 | int: called 0	int: issue_count 1 | int: issue_code 5 | int: called 0	PASS
+sys-check-records	Trial\missing_rhs	ok	int: issue_count 1 | int: issue_code 5 | int: called 0	int: issue_count 1 | int: issue_code 5 | int: called 0	PASS
+sys-check-records	Trial\own	ok	int: issue_count 1 | int: issue_code 5 | int: called 0	int: issue_count 1 | int: issue_code 5 | int: called 0	PASS
+sys-check-records	Trial\repeated	ok	int: issue_count 1 | int: issue_code 2 | int: issue_fields 2 | int: called 0 | @: saved ((2 duplicate))	int: issue_count 1 | int: issue_code 2 | int: issue_fields 2 | int: called 0 | @: saved ((2 duplicate))	PASS
+sys-namespace-key	Trial\run	ok	int: user 31 | int: issues 0 | int: called 0	int: user 31 | int: issues 0 | int: called 0	PASS
+sys-lexical-shadow	Trial\local_variable	ok	int: before 0 | int: after 5 | int: called 0	int: before 0 | int: after 5 | int: called 0	PASS
+sys-lexical-shadow	Own\run	ok	int: local_structure 77 | int: called 0	int: local_structure 77 | int: called 0	PASS
+sys-lexical-shadow	Trial\through_method	ok	int: enclosing_structure 77 | int: called 0	int: enclosing_structure 77 | int: called 0	PASS
+sys-lexical-shadow	Trial\sibling	ok	int: sibling 0 | int: called 0	int: sibling 0 | int: called 0	PASS
+sys-root-shadow	Trial\run	ok	int: root_shadow 33	int: root_shadow 33	PASS
+structure-result-composition	Trial\named	ok	int: count 1 | int: called 1	int: count 1 | int: called 1	PASS
+structure-result-composition	Trial\structural	ok	int: count 1 | int: called 1	int: count 1 | int: called 1	PASS
+sys-check-admission	Trial\unknown_head	ok	@: issues ((3 missing)) | int: effects 0	@: issues ((3 missing)) | int: effects 0	PASS
+sys-check-admission	Trial\wrapped_head	ok	@: issues ((3 missing)) | int: effects 0	@: issues ((3 missing)) | int: effects 0	PASS
+sys-check-admission	Trial\wrong_type	ok	@: issues ((4 need)) | int: effects 0	@: issues ((4 need)) | int: effects 0	PASS
+sys-check-admission	Trial\ambiguous	ok	@: issues ((3 choose)) | int: effects 0	@: issues ((3 choose)) | int: effects 0	PASS
+sys-check-admission	Trial\method	ok	@: issues ((3 missing)) | int: effects 0	@: issues ((3 missing)) | int: effects 0	PASS
+sys-check-admission	Trial\known_prefix	ok	@: issues ((4 pair)) | int: effects 0	@: issues ((4 pair)) | int: effects 0	PASS
+sys-check-admission	Trial\written	ok	@: issues () | int: effects 0 | int: written 99	@: issues () | int: effects 0 | int: written 99	PASS
+sys-check-admission	Trial\computed	ok	@: issues () | int: effects 0 | int: written 99	@: issues () | int: effects 0 | int: written 99	PASS
+sys-check-admission	Trial\int_variant	ok	@: issues () | int: effects 0 | int: written 99	@: issues () | int: effects 0 | int: written 99	PASS
+sys-check-admission	Trial\address_variant	ok	@: issues () | int: effects 0 | int: written 99	@: issues () | int: effects 0 | int: written 99	PASS
+sys-check-admission	Trial\shadow	ok	@: issues () | int: effects 0 | int: written 99	@: issues () | int: effects 0 | int: written 99	PASS
+sys-check-caller-binding	Caller\check	ok	int: diagnostics 0 | int: effects 0	int: diagnostics 0 | int: effects 0	PASS
+sys-check-caller-binding	Caller\run	ok	int: diagnostics 99 | int: effects 1	int: diagnostics 99 | int: effects 1	PASS
+sys-check-admission	Cases\unknown_head	native/emit-3	emit-3	L1 written 0	PASS
+sys-check-admission	Cases\unknown_head	forced/emit-3	emit-3	L1 written 0	PASS
+sys-check-admission	Cases\wrong_type	native/emit-4	emit-4	L1 written 0	PASS
+sys-check-admission	Cases\wrong_type	forced/emit-4	emit-4	L1 written 0	PASS
+sys-check-admission	Cases\ambiguous	native/emit-3	emit-3	L1 written 0	PASS
+sys-check-admission	Cases\ambiguous	forced/emit-3	emit-3	L1 written 0	PASS

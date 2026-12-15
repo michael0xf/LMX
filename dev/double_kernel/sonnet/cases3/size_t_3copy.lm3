@@ -1,0 +1,2 @@
+@: O (size_t: x 1U; size_t: r 1U; int: k 0)
+O\r := O\x

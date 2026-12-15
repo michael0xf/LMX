@@ -1,0 +1,3 @@
+if: settingsChanged
+    ui\terminal\libvterm\vterm_set_utf8(vt is_utf8)
+    settingsChanged := 0

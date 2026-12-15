@@ -1,0 +1,1767 @@
+
+# Port of docs/tools/normalize_lmx_closers.py on L2 (bounded lexical/layout closer normalizer). The scan, the
+# normalization, the markdown fences, the report and the command line follow the script.
+
+# Unsigned byte at position i of a string, as the static check reads it.
+fn: byte_at (char@: s; size_t: i) unsigned
+    unsigned: b 0U
+    b := (cast: (unsigned) s[i]) & 255U
+    return: b
+end: byte_at
+
+# Appends a value to a growable list of strings (the list, its count and its capacity).
+fn: vpush_char (char@@@: items; size_t@: count; size_t@: cap; char@: value) int
+    if: count[0] = cap[0]
+        size_t: nc 2U * cap[0] + 16U
+        char@@: grown (cast: (char@@) c.realloc(items[0], nc * sizeof(char@)))
+        if: grown = 0
+            return: 1
+        ---
+        items[0] := grown
+        cap[0] := nc
+    ---
+    char@@: arr items[0]
+    arr[count[0]] := value
+    count[0] := count[0] + 1U
+    return: 0
+end: vpush_char
+
+# Appends n bytes of s to the buffer (buf, len, cap); the buffer stays NUL-terminated.
+fn: p4_put (char@@: buf; size_t@: len; size_t@: cap; char@: s; size_t: n) int
+    if: len[0] + n + 1U > cap[0]
+        size_t: want (len[0] + n + 1U) * 2U
+        char@: grown (cast: (char@) c.realloc(buf[0], want))
+        if: grown = 0
+            return: 1
+        ---
+        buf[0] := grown
+        cap[0] := want
+    ---
+    char@: b buf[0]
+    size_t: k 0U
+    while: k < n
+        b[len[0] + k] := s[k]
+        k := k + 1U
+    ---
+    len[0] := len[0] + n
+    b[len[0]] := 0
+    return: 0
+end: p4_put
+
+# Appends the C string s.
+fn: p4_puts (char@@: buf; size_t@: len; size_t@: cap; char@: s) int
+    return: p4_put(buf, len, cap, s, c.strlen(s))
+end: p4_puts
+
+# Appends one byte.
+fn: p4_put_byte (char@@: buf; size_t@: len; size_t@: cap; unsigned: b) int
+    char@: one c.malloc(2U)
+    if: one = 0
+        return: 1
+    ---
+    one[0] := (cast: (char) b)
+    one[1] := 0
+    int: rc p4_put(buf, len, cap, one, 1U)
+    c.free(one)
+    return: rc
+end: p4_put_byte
+
+# Appends a decimal number formatted with the given C conversion ("%zu" or "%d").
+fn: p4_put_size (char@@: buf; size_t@: len; size_t@: cap; size_t: value) int
+    char@: tmp c.malloc(32U)
+    if: tmp = 0
+        return: 1
+    ---
+    c.snprintf(tmp, 32U, "%zu", value)
+    int: rc p4_puts(buf, len, cap, tmp)
+    c.free(tmp)
+    return: rc
+end: p4_put_size
+
+fn: p4_put_int (char@@: buf; size_t@: len; size_t@: cap; int: value) int
+    char@: tmp c.malloc(32U)
+    if: tmp = 0
+        return: 1
+    ---
+    c.snprintf(tmp, 32U, "%d", value)
+    int: rc p4_puts(buf, len, cap, tmp)
+    c.free(tmp)
+    return: rc
+end: p4_put_int
+
+# Appends a JSON string with the escapes of json.dumps(ensure_ascii=False).
+fn: p4_put_json (char@@: buf; size_t@: len; size_t@: cap; char@: s) int
+    char@: tmp c.malloc(32U)
+    if: tmp = 0
+        return: 1
+    ---
+    p4_put_byte(buf, len, cap, 34U)
+    size_t: i 0U
+    while: s[i] != 0
+        unsigned: b byte_at(s, i)
+        if: b = 34U
+            p4_puts(buf, len, cap, "\\\"")
+        ---
+        if: b = 92U
+            p4_puts(buf, len, cap, "\\\\")
+        ---
+        if: b = 10U
+            p4_puts(buf, len, cap, "\\n")
+        ---
+        if: b = 13U
+            p4_puts(buf, len, cap, "\\r")
+        ---
+        if: b = 9U
+            p4_puts(buf, len, cap, "\\t")
+        ---
+        if: b = 8U
+            p4_puts(buf, len, cap, "\\b")
+        ---
+        if: b = 12U
+            p4_puts(buf, len, cap, "\\f")
+        ---
+        if: b < 32U && b != 8U && b != 9U && b != 10U && b != 12U && b != 13U
+            c.snprintf(tmp, 32U, "\\u%04x", (cast: (unsigned) b))
+            p4_puts(buf, len, cap, tmp)
+        ---
+        if: b >= 32U && b != 34U && b != 92U
+            p4_put_byte(buf, len, cap, b)
+        ---
+        i := i + 1U
+    ---
+    p4_put_byte(buf, len, cap, 34U)
+    c.free(tmp)
+    return: 0
+end: p4_put_json
+
+# str.isspace() for one code point (the same set as the regular expression \s).
+fn: p4_isspace (unsigned: cp) int
+    if: (cp >= 9U && cp <= 13U) || (cp >= 28U && cp <= 32U) || cp = 133U || cp = 160U
+        return: 1
+    ---
+    if: cp = 5760U || (cp >= 8192U && cp <= 8202U) || cp = 8232U || cp = 8233U
+        return: 1
+    ---
+    if: cp = 8239U || cp = 8287U || cp = 12288U
+        return: 1
+    ---
+    return: 0
+end: p4_isspace
+
+# [A-Za-z0-9_] as used by the regular expression of the check.
+fn: p4_isword (unsigned: cp) int
+    if: (cp >= 48U && cp <= 57U) || (cp >= 65U && cp <= 90U) || (cp >= 97U && cp <= 122U) || cp = 95U
+        return: 1
+    ---
+    return: 0
+end: p4_isword
+
+# Decodes the UTF-8 sequence at position at; the input is already validated. Returns its width in bytes.
+fn: p4_decode (char@: data; size_t: n; size_t: at; unsigned@: cp) size_t
+    unsigned: b (cast: (unsigned) data[at]) & 255U
+    if: b < 128U
+        cp[0] := b
+        return: 1U
+    ---
+    size_t: w 0U
+    unsigned: v 0U
+    if: b >= 192U && b < 224U
+        w := 2U
+        v := b & 31U
+    ---
+    if: b >= 224U && b < 240U
+        w := 3U
+        v := b & 15U
+    ---
+    if: b >= 240U && b < 248U
+        w := 4U
+        v := b & 7U
+    ---
+    if: w = 0U
+        cp[0] := 65533U
+        return: 1U
+    ---
+    size_t: k 1U
+    while: k < w
+        if: at + k >= n
+            cp[0] := 65533U
+            return: 1U
+        ---
+        v := v * 64U + (((cast: (unsigned) data[at + k]) & 255U) & 63U)
+        k := k + 1U
+    ---
+    cp[0] := v
+    return: w
+end: p4_decode
+
+# Appends the UTF-8 encoding of one code point.
+fn: p4_put_cp (char@@: buf; size_t@: len; size_t@: cap; unsigned: cp) int
+    char@: enc c.malloc(8U)
+    if: enc = 0
+        return: 1
+    ---
+    size_t: w 0U
+    if: cp < 128U
+        enc[0] := (cast: (char) cp)
+        w := 1U
+    ---
+    if: cp >= 128U && cp < 2048U
+        enc[0] := (cast: (char) (192U | (cp >> 6U)))
+        enc[1] := (cast: (char) (128U | (cp & 63U)))
+        w := 2U
+    ---
+    if: cp >= 2048U && cp < 65536U
+        enc[0] := (cast: (char) (224U | (cp >> 12U)))
+        enc[1] := (cast: (char) (128U | ((cp >> 6U) & 63U)))
+        enc[2] := (cast: (char) (128U | (cp & 63U)))
+        w := 3U
+    ---
+    if: cp >= 65536U
+        enc[0] := (cast: (char) (240U | (cp >> 18U)))
+        enc[1] := (cast: (char) (128U | ((cp >> 12U) & 63U)))
+        enc[2] := (cast: (char) (128U | ((cp >> 6U) & 63U)))
+        enc[3] := (cast: (char) (128U | (cp & 63U)))
+        w := 4U
+    ---
+    int: rc p4_put(buf, len, cap, enc, w)
+    c.free(enc)
+    return: rc
+end: p4_put_cp
+
+# Code points that str.isprintable() rejects, for the characters the check can meet in a file name:
+# C1 controls, the Unicode space separators other than U+0020, and the common format characters.
+# Unassigned and private-use code points are not covered (recorded as a difference).
+fn: p4_nonprintable (unsigned: cp) int
+    if: (cp >= 128U && cp <= 159U) || cp = 160U || cp = 173U || cp = 5760U
+        return: 1
+    ---
+    if: (cp >= 8192U && cp <= 8207U) || (cp >= 8232U && cp <= 8239U) || (cp >= 8287U && cp <= 8303U)
+        return: 1
+    ---
+    if: cp = 12288U || cp = 65279U || (cp >= 65529U && cp <= 65531U) || (cp >= 55296U && cp <= 57343U)
+        return: 1
+    ---
+    return: 0
+end: p4_nonprintable
+
+# Python repr() of a str: quote choice, escapes of the quote, the backslash and non-printable code points.
+fn: p4_repr (char@: s) char@
+    size_t: n c.strlen(s)
+    int: has_single 0
+    int: has_double 0
+    size_t: i 0U
+    while: i < n
+        if: s[i] = 39
+            has_single := 1
+        ---
+        if: s[i] = 34
+            has_double := 1
+        ---
+        i := i + 1U
+    ---
+    unsigned: q 39U
+    if: has_single != 0 && has_double = 0
+        q := 34U
+    ---
+    size_t: rcap 10U * n + 8U
+    char@: rb c.malloc(rcap)
+    if: rb = 0
+        return: "<repr failed>"
+    ---
+    size_t: rl 0U
+    rb[0] := 0
+    p4_put_byte(@ rb, @ rl, @ rcap, q)
+    char@: esc c.malloc(16U)
+    size_t: i2 0U
+    while: i2 < n
+        unsigned: cp 0U
+        size_t: w p4_decode(s, n, i2, @ cp)
+        if: cp = q || cp = 92U
+            p4_put_byte(@ rb, @ rl, @ rcap, 92U)
+            p4_put_byte(@ rb, @ rl, @ rcap, cp)
+        ---
+        if: cp = 9U
+            p4_puts(@ rb, @ rl, @ rcap, "\\t")
+        ---
+        if: cp = 10U
+            p4_puts(@ rb, @ rl, @ rcap, "\\n")
+        ---
+        if: cp = 13U
+            p4_puts(@ rb, @ rl, @ rcap, "\\r")
+        ---
+        if: (cp < 32U || cp = 127U) && cp != 9U && cp != 10U && cp != 13U
+            c.snprintf(esc, 16U, "\\x%02x", cp)
+            p4_puts(@ rb, @ rl, @ rcap, esc)
+        ---
+        if: cp >= 32U && cp < 127U && cp != q && cp != 92U
+            p4_put_byte(@ rb, @ rl, @ rcap, cp)
+        ---
+        if: cp >= 128U && p4_nonprintable(cp) != 0
+            if: cp < 256U
+                c.snprintf(esc, 16U, "\\x%02x", cp)
+            else:
+                if: cp < 65536U
+                    c.snprintf(esc, 16U, "\\u%04x", cp)
+                else:
+                    c.snprintf(esc, 16U, "\\U%08x", cp)
+                ---
+            ---
+            p4_puts(@ rb, @ rl, @ rcap, esc)
+        ---
+        if: cp >= 128U && p4_nonprintable(cp) = 0
+            p4_put_cp(@ rb, @ rl, @ rcap, cp)
+        ---
+        i2 := i2 + w
+    ---
+    p4_put_byte(@ rb, @ rl, @ rcap, q)
+    c.free(esc)
+    return: rb
+end: p4_repr
+
+fn: p4_normalize (char@: raw) char@
+    size_t: n c.strlen(raw)
+    char@: p c.malloc(n + 4U)
+    char@: out c.malloc(n + 4U)
+    if: p = 0 || out = 0
+        return: "."
+    ---
+    size_t: q 0U
+    while: q < n
+        if: raw[q] = 47
+            p[q] := 92
+        else:
+            p[q] := raw[q]
+        ---
+        q := q + 1U
+    ---
+    p[n] := 0
+    size_t: dend 0U
+    size_t: at 0U
+    int: root 0
+    if: n >= 2U && p[0] = 92 && p[1] = 92
+        size_t: s1 p4_find_sep(p, n, 2U)
+        if: s1 >= n
+            dend := n
+            at := n
+        else:
+            size_t: s2 p4_find_sep(p, n, s1 + 1U)
+            if: s2 >= n
+                int: device 0
+                if: s1 = 3U && (p[2] = 63 || p[2] = 46)
+                    device := 1
+                ---
+                dend := n
+                at := n
+                if: s1 > 2U && s1 + 1U < n && device = 0
+                    root := 1
+                ---
+            else:
+                dend := s2
+                at := s2 + 1U
+                root := 1
+            ---
+        ---
+    else:
+        if: n >= 2U && p[1] = 58
+            dend := 2U
+            at := 2U
+            if: n > 2U && p[2] = 92
+                root := 1
+                at := 3U
+            ---
+        else:
+            if: n >= 1U && p[0] = 92
+                root := 1
+                at := 1U
+            ---
+        ---
+    ---
+    size_t: o 0U
+    size_t: k 0U
+    while: k < dend
+        out[o] := p[k]
+        o := o + 1U
+        k := k + 1U
+    ---
+    if: root != 0
+        out[o] := 92
+        o := o + 1U
+    ---
+    size_t: parts 0U
+    size_t: w at
+    while: w < n
+        size_t: s w
+        while: w < n && p[w] != 92
+            w := w + 1U
+        ---
+        size_t: e w
+        if: e > s && (e - s != 1U || p[s] != 46)
+            if: parts > 0U
+                out[o] := 92
+                o := o + 1U
+            ---
+            size_t: z s
+            while: z < e
+                out[o] := p[z]
+                o := o + 1U
+                z := z + 1U
+            ---
+            parts := parts + 1U
+        ---
+        while: w < n && p[w] = 92
+            w := w + 1U
+        ---
+    ---
+    if: o = 0U
+        out[0] := 46
+        o := 1U
+    ---
+    out[o] := 0
+    return: out
+end: p4_normalize
+
+# Lookup key of a normalized path: Unicode simple lowercase per code point (Windows case-insensitive comparison);
+# U+0130 takes its full lowercase mapping, U+0069 U+0307, as str.lower() does.
+fn: p4_key (char@: norm) char@
+    size_t: n c.strlen(norm)
+    size_t: kcap 4U * n + 8U
+    char@: kb c.malloc(kcap)
+    if: kb = 0
+        return: norm
+    ---
+    size_t: kl 0U
+    kb[0] := 0
+    size_t: i 0U
+    while: i < n
+        unsigned: cp 0U
+        size_t: w p4_decode(norm, n, i, @ cp)
+        if: cp = 304U
+            p4_put_cp(@ kb, @ kl, @ kcap, 105U)
+            p4_put_cp(@ kb, @ kl, @ kcap, 775U)
+        else:
+            p4_put_cp(@ kb, @ kl, @ kcap, uc_simple_lower(cp))
+        ---
+        i := i + w
+    ---
+    return: kb
+end: p4_key
+
+# Python PurePath ordering on Windows: parts compared one by one on the lowercase keys; a prefix is smaller.
+fn: p4_key_less (char@: a; char@: b) int
+    size_t: na c.strlen(a)
+    size_t: nb c.strlen(b)
+    size_t: i 0U
+    size_t: j 0U
+    while: 1 = 1
+        size_t: ea i
+        while: ea < na && a[ea] != 92
+            ea := ea + 1U
+        ---
+        size_t: eb j
+        while: eb < nb && b[eb] != 92
+            eb := eb + 1U
+        ---
+        size_t: la ea - i
+        size_t: lb eb - j
+        size_t: k 0U
+        int: res 0
+        while: k < la && k < lb && res = 0
+            unsigned: x byte_at(a, i + k)
+            unsigned: y byte_at(b, j + k)
+            if: x < y
+                res := -1
+            ---
+            if: x > y
+                res := 1
+            ---
+            k := k + 1U
+        ---
+        if: res < 0
+            return: 1
+        ---
+        if: res > 0
+            return: 0
+        ---
+        if: la < lb
+            return: 1
+        ---
+        if: la > lb
+            return: 0
+        ---
+        if: ea >= na && eb >= nb
+            return: 0
+        ---
+        if: ea >= na
+            return: 1
+        ---
+        if: eb >= nb
+            return: 0
+        ---
+        i := ea + 1U
+        j := eb + 1U
+    ---
+    return: 0
+end: p4_key_less
+
+# Python Path.suffix of a name (genericpath._splitext): leading dots are skipped, the suffix starts at the last dot.
+# Returns the index where the suffix starts, or the length of the name when there is none.
+fn: p4_suffix_at (char@: name) size_t
+    size_t: n c.strlen(name)
+    size_t: lead 0U
+    while: lead < n && name[lead] = 46
+        lead := lead + 1U
+    ---
+    size_t: dot n
+    size_t: k lead
+    while: k < n
+        if: name[k] = 46
+            dot := k
+        ---
+        k := k + 1U
+    ---
+    return: dot
+end: p4_suffix_at
+
+# Suffix of the last component is one of .lmx, .lm2, .lm3 (case-sensitive, as the directory scan uses it).
+fn: p4_suffix_ok (char@: name) int
+    size_t: n c.strlen(name)
+    size_t: sfx p4_suffix_at(name)
+    if: sfx >= n
+        return: 0
+    ---
+    if: c.strcmp(name + sfx, ".lmx") = 0 || c.strcmp(name + sfx, ".lm2") = 0 || c.strcmp(name + sfx, ".lm3") = 0
+        return: 1
+    ---
+    return: 0
+end: p4_suffix_ok
+
+# File name of a path, after the last separator.
+fn: p4_basename (char@: path) char@
+    size_t: n c.strlen(path)
+    size_t: s 0U
+    size_t: k 0U
+    while: k < n
+        if: path[k] = 47 || path[k] = 92
+            s := k + 1U
+        ---
+        k := k + 1U
+    ---
+    return: txt_dup(path + s)
+end: p4_basename
+
+# Parent of a normalized path: "." for a bare name, the root for a root.
+fn: p4_parent (char@: norm) char@
+    size_t: n c.strlen(norm)
+    size_t: cut n
+    size_t: k 0U
+    while: k < n
+        if: norm[k] = 92
+            cut := k
+        ---
+        k := k + 1U
+    ---
+    if: cut = n
+        return: "."
+    ---
+    if: cut = 0U
+        return: "\\"
+    ---
+    if: cut = 2U && norm[1] = 58
+        return: txt_ndup(norm, 3U)
+    ---
+    return: txt_ndup(norm, cut)
+end: p4_parent
+
+# Python Path(str) on Windows, as text, with the root split measured on Python 3.14: a UNC root keeps its server
+# and share, a device prefix keeps its parts, any character followed by ":" is a drive, "." and empty parts are
+# dropped, "/" becomes "\". An empty result is ".".
+fn: p4_find_sep (char@: p; size_t: n; size_t: from) size_t
+    size_t: k from
+    while: k < n && p[k] != 92
+        k := k + 1U
+    ---
+    return: k
+end: p4_find_sep
+
+# Appends "<line>: <text>" (or "<text>" when line is 0) to the list.
+fn: p4_push_line (char@@@: list; size_t@: count; size_t@: cap; size_t: line; char@: text) int
+    size_t: tl c.strlen(text)
+    char@: m c.malloc(tl + 40U)
+    if: m = 0
+        return: 1
+    ---
+    if: line = 0U
+        c.snprintf(m, tl + 40U, "%s", text)
+    else:
+        c.snprintf(m, tl + 40U, "%zu: %s", line, text)
+    ---
+    vpush_char(list, count, cap, m)
+    return: 0
+end: p4_push_line
+
+# Prefix test of argparse abbreviations: pre is a prefix of word.
+fn: p4_prefix_of (char@: pre; char@: word) int
+    size_t: lp c.strlen(pre)
+    if: lp > c.strlen(word)
+        return: 0
+    ---
+    return: c.strncmp(word, pre, lp) = 0
+end: p4_prefix_of
+
+fn: p4_ignored_msg (char@: value) char@
+    return: txt_cat("argument -h/--help: ignored explicit argument ", p4_repr(value))
+end: p4_ignored_msg
+
+# The short "-h" cluster as consume_optional reads it: "-hx" is help, "-h-x" and "-hh-x" are errors.
+fn: p4_short_help (char@: tok; char@@: msg) int
+    size_t: n c.strlen(tok)
+    size_t: e 2U
+    while: 1 = 1
+        if: e >= n
+            return: 1
+        ---
+        if: tok[e] = 45
+            msg[0] := p4_ignored_msg(tok + e)
+            return: 5
+        ---
+        if: tok[e] != 104
+            return: 1
+        ---
+        e := e + 1U
+        if: e >= n
+            return: 1
+        ---
+        if: tok[e] = 61
+            msg[0] := p4_ignored_msg(tok + e + 1U)
+            return: 5
+        ---
+    ---
+    return: 1
+end: p4_short_help
+
+# Kind of a path as Python sees it (is_dir, is_file): 0 absent, 1 file, 2 directory. When the operating system
+# cannot stat the path itself (no access to it), the entry is looked up in the listing of its parent, as
+# Python's stat does on Windows.
+fn: p4_kind (char@: path) int
+    int: k os_path_kind(path)
+    if: k != 0
+        return: k
+    ---
+    char@: par p4_parent(path)
+    char@: nm p4_basename(path)
+    char@@: names 0
+    unsigned@: kinds 0
+    size_t: cnt 0U
+    if: os_directory_entries(par, @ names, @ kinds, @ cnt) != 0
+        return: 0
+    ---
+    char@: want p4_key(nm)
+    int: found 0
+    size_t: j 0U
+    while: j < cnt && found = 0
+        if: c.strcmp(p4_key(names[j]), want) = 0
+            if: kinds[j] = 2U
+                found := 2
+            else:
+                found := 1
+            ---
+        ---
+        j := j + 1U
+    ---
+    fs_entries_free(names, kinds, cnt)
+    return: found
+end: p4_kind
+
+# mkdir with parents and exist_ok for the final directory: a file in the way is an error.
+fn: p4_mkdirs (char@: path) int
+    int: kind os_path_kind(path)
+    if: kind = 2
+        return: 0
+    ---
+    if: kind = 1
+        return: 1
+    ---
+    char@: par p4_parent(path)
+    if: c.strcmp(par, path) != 0
+        if: p4_mkdirs(par) != 0
+            return: 1
+        ---
+    ---
+    if: c._mkdir(path) != 0 && os_path_kind(path) != 2
+        return: 1
+    ---
+    return: 0
+end: p4_mkdirs
+
+# Decoder model of Python's text reading: 8192-byte blocks, an incomplete sequence at the end of a block
+# is kept for the next block, and the positions of an error are counted from the start of that data.
+# Returns 1 on an error; kind 1 invalid start byte, 2 invalid continuation byte, 3 unexpected end of data.
+fn: p4_utf8_chunk (char@: data; size_t: n; int: final; size_t@: es; size_t@: ee; size_t@: kind; size_t@: pend) int
+    size_t: s 0U
+    pend[0] := 0U
+    while: s < n
+        unsigned: b (cast: (unsigned) data[s]) & 255U
+        if: b < 128U
+            s := s + 1U
+        else:
+            size_t: need 0U
+            unsigned: lo1 128U
+            unsigned: hi1 191U
+            if: b >= 194U && b <= 223U
+                need := 2U
+            ---
+            if: b = 224U
+                need := 3U
+                lo1 := 160U
+            ---
+            if: b >= 225U && b <= 236U
+                need := 3U
+            ---
+            if: b = 237U
+                need := 3U
+                hi1 := 159U
+            ---
+            if: b >= 238U && b <= 239U
+                need := 3U
+            ---
+            if: b = 240U
+                need := 4U
+                lo1 := 144U
+            ---
+            if: b >= 241U && b <= 243U
+                need := 4U
+            ---
+            if: b = 244U
+                need := 4U
+                hi1 := 143U
+            ---
+            if: need = 0U
+                es[0] := s
+                ee[0] := s + 1U
+                kind[0] := 1U
+                return: 1
+            ---
+            size_t: k 1U
+            while: k < need
+                if: s + k >= n
+                    if: final != 0
+                        es[0] := s
+                        ee[0] := n
+                        kind[0] := 3U
+                        return: 1
+                    ---
+                    pend[0] := n - s
+                    return: 0
+                ---
+                unsigned: c2 (cast: (unsigned) data[s + k]) & 255U
+                unsigned: lo 128U
+                unsigned: hi 191U
+                if: k = 1U
+                    lo := lo1
+                    hi := hi1
+                ---
+                if: c2 < lo || c2 > hi
+                    es[0] := s
+                    ee[0] := s + k
+                    kind[0] := 2U
+                    return: 1
+                ---
+                k := k + 1U
+            ---
+            s := s + need
+        ---
+    ---
+    return: 0
+end: p4_utf8_chunk
+
+# Python's UnicodeDecodeError text for the error found by p4_utf8_chunk; positions count from errbase.
+fn: p4_decode_message (char@: buf; size_t: errbase; size_t: es; size_t: ee; size_t: kind) char@
+    char@: reason "unexpected end of data"
+    if: kind = 1U
+        reason := "invalid start byte"
+    ---
+    if: kind = 2U
+        reason := "invalid continuation byte"
+    ---
+    char@: text c.malloc(256U)
+    if: text = 0
+        return: "'utf-8' codec can't decode"
+    ---
+    if: ee - es = 1U
+        c.snprintf(text, 256U, "'utf-8' codec can't decode byte 0x%02x in position %zu: %s", (cast: (unsigned) ((cast: (unsigned) buf[errbase + es]) & 255U)), es, reason)
+    else:
+        c.snprintf(text, 256U, "'utf-8' codec can't decode bytes in position %zu-%zu: %s", es, ee - 1U, reason)
+    ---
+    return: text
+end: p4_decode_message
+
+# Reads a file the way the reference does: open (errno on failure), then 8192-byte blocks. Each block is decoded
+# before the next one is read, so a decoding error in an earlier block wins over a later read error.
+# stage: 0 ok, 1 open failed (code = errno), 2 read failed (code = errno), 3 decoding failed (msg = text).
+fn: p4_read_text (char@: path; size_t@: len; size_t@: stage; size_t@: code; char@@: msg) char@
+    len[0] := 0U
+    stage[0] := 0U
+    code[0] := 0U
+    msg[0] := 0
+    c.FILE@: f os_file_open(path, "rb")
+    if: f = 0
+        stage[0] := 1U
+        code[0] := (cast: (size_t) c.errno)
+        return: 0
+    ---
+    size_t: cap 16384U
+    char@: buf c.malloc(cap + 1U)
+    if: buf = 0
+        c.fclose(f)
+        stage[0] := 2U
+        code[0] := 12U
+        return: 0
+    ---
+    size_t: got 0U
+    size_t: pos 0U
+    size_t: pend 0U
+    size_t: es 0U
+    size_t: ee 0U
+    size_t: kind 0U
+    size_t: pp 0U
+    size_t: errbase 0U
+    int: bad 0
+    int: eof 0
+    while: eof = 0 && bad = 0
+        if: got + 8192U + 1U > cap
+            size_t: ncap cap * 2U + 8192U
+            char@: grown (cast: (char@) c.realloc(buf, ncap + 1U))
+            if: grown = 0
+                c.free(buf)
+                c.fclose(f)
+                stage[0] := 2U
+                code[0] := 12U
+                return: 0
+            ---
+            buf := grown
+            cap := ncap
+        ---
+        size_t: r c.fread(buf + got, 1U, 8192U, f)
+        got := got + r
+        if: r < 8192U && c.ferror(f) != 0
+            stage[0] := 2U
+            code[0] := (cast: (size_t) c.errno)
+            c.free(buf)
+            c.fclose(f)
+            return: 0
+        ---
+        if: r < 8192U
+            eof := 1
+        ---
+        if: got > pos
+            size_t: start pos - pend
+            if: p4_utf8_chunk(buf + start, got - start, 0, @ es, @ ee, @ kind, @ pp) != 0
+                bad := 1
+                errbase := start
+            else:
+                pend := pp
+                pos := got
+            ---
+        ---
+    ---
+    if: bad = 0 && pend > 0U
+        errbase := got - pend
+        if: p4_utf8_chunk(buf + errbase, pend, 1, @ es, @ ee, @ kind, @ pp) != 0
+            bad := 1
+        ---
+    ---
+    c.fclose(f)
+    if: bad != 0
+        msg[0] := p4_decode_message(buf, errbase, es, ee, kind)
+        stage[0] := 3U
+        c.free(buf)
+        return: 0
+    ---
+    buf[got] := 0
+    len[0] := got
+    return: buf
+end: p4_read_text
+
+# Python's OSError text for a failed open: "[Errno N] strerror: repr(path)".
+fn: p4_oserror (char@: path; size_t: code) char@
+    char@: rp p4_repr(path)
+    size_t: cap c.strlen(rp) + 160U
+    char@: out c.malloc(cap)
+    if: out = 0
+        return: rp
+    ---
+    c.snprintf(out, cap, "[Errno %d] %s: %s", (cast: (int) code), c.strerror((cast: (int) code)), rp)
+    return: out
+end: p4_oserror
+
+# Python's OSError text for a failed read (no file name): "[Errno N] strerror".
+fn: p4_readerror (size_t: code) char@
+    char@: out c.malloc(160U)
+    if: out = 0
+        return: "read error"
+    ---
+    c.snprintf(out, 160U, "[Errno %d] %s", (cast: (int) code), c.strerror((cast: (int) code)))
+    return: out
+end: p4_readerror
+
+
+# ---- 10_scan.lm2 ----
+# Row arrays of the scan: ri holds 10 integers per row (line number, raw offset, raw length including the terminator,
+# kind, level, has-level, cut, comment offset, comment length, paired depth at the start of the line); rs holds three
+# strings per row (code, target, name). Kinds: 0 item, 1 blank, 2 comment, 3 protected, 4 cutter. Cut: 0 none,
+# 1 dash, 2 end.
+
+# A code point of a closer target: not white space and not one of :;()[]{}
+fn: p10_name_ok (unsigned: cp) int
+    if: p4_isspace(cp) != 0
+        return: 0
+    ---
+    if: cp = 58U || cp = 59U || cp = 40U || cp = 41U || cp = 91U || cp = 93U || cp = 123U || cp = 125U
+        return: 0
+    ---
+    return: 1
+end: p10_name_ok
+
+# Text of the code points in [from, to) as UTF-8 (the empty string when there are none).
+fn: p10_utf8_range (unsigned@: cps; size_t: from; size_t: to) char@
+    char@: rb 0
+    size_t: rl 0U
+    size_t: rc 0U
+    size_t: k from
+    while: k < to
+        p4_put_cp(@ rb, @ rl, @ rc, cps[k])
+        k := k + 1U
+    ---
+    if: rb = 0
+        return: ""
+    ---
+    return: rb
+end: p10_utf8_range
+
+# CUTTER: ^(?:-{3,80}|end\s*:\s*([^\s:;()\[\]{}]+))\s*$ on the code points in [from, to). Returns 0 when it does
+# not match, 1 for a dash cutter, 2 for a named end cutter (the target is then set).
+fn: p10_cut_match (unsigned@: cps; size_t: from; size_t: to; char@@: target) int
+    size_t: k from
+    size_t: d 0U
+    while: k < to && cps[k] = 45U
+        k := k + 1U
+        d := d + 1U
+    ---
+    if: d >= 3U && d <= 80U
+        size_t: t k
+        while: t < to && p4_isspace(cps[t]) != 0
+            t := t + 1U
+        ---
+        if: t = to
+            return: 1
+        ---
+    ---
+    if: to - from >= 3U && cps[from] = 101U && cps[from + 1U] = 110U && cps[from + 2U] = 100U
+        size_t: e from + 3U
+        while: e < to && p4_isspace(cps[e]) != 0
+            e := e + 1U
+        ---
+        if: e < to && cps[e] = 58U
+            e := e + 1U
+            while: e < to && p4_isspace(cps[e]) != 0
+                e := e + 1U
+            ---
+            size_t: ns e
+            while: e < to && p10_name_ok(cps[e]) != 0
+                e := e + 1U
+            ---
+            if: e > ns
+                size_t: ne e
+                while: e < to && p4_isspace(cps[e]) != 0
+                    e := e + 1U
+                ---
+                if: e = to
+                    target[0] := p10_utf8_range(cps, ns, ne)
+                    return: 2
+                ---
+            ---
+        ---
+    ---
+    return: 0
+end: p10_cut_match
+
+# ^([^\s:]+)\s*: on the code points [0, to): the name before the first colon, when only white space precedes the colon.
+fn: p10_name_match (unsigned@: cps; size_t: to; char@@: name) int
+    size_t: e 0U
+    while: e < to && p4_isspace(cps[e]) = 0 && cps[e] != 58U
+        e := e + 1U
+    ---
+    if: e = 0U
+        return: 0
+    ---
+    size_t: t e
+    while: t < to && p4_isspace(cps[t]) != 0
+        t := t + 1U
+    ---
+    if: t < to && cps[t] = 58U
+        name[0] := p10_utf8_range(cps, 0U, e)
+        return: 1
+    ---
+    return: 0
+end: p10_name_match
+
+# ^(={3,80}|\*{3,80})[ \t]*$ on the code points of a body: the length of the fence, or 0.
+fn: p10_fence_len (unsigned@: cps; size_t: m) size_t
+    if: m = 0U
+        return: 0U
+    ---
+    unsigned: fc cps[0]
+    if: fc != 61U && fc != 42U
+        return: 0U
+    ---
+    size_t: k 0U
+    while: k < m && cps[k] = fc
+        k := k + 1U
+    ---
+    if: k < 3U || k > 80U
+        return: 0U
+    ---
+    size_t: t k
+    while: t < m && (cps[t] = 32U || cps[t] = 9U)
+        t := t + 1U
+    ---
+    if: t = m
+        return: k
+    ---
+    return: 0U
+end: p10_fence_len
+
+# \.+[ \t]*-{3,80}[ \t]*(?:#.*)? fullmatch on the code points of a body.
+fn: p10_dash_line (unsigned@: cps; size_t: m) int
+    size_t: k 0U
+    while: k < m && cps[k] = 46U
+        k := k + 1U
+    ---
+    if: k = 0U
+        return: 0
+    ---
+    while: k < m && (cps[k] = 32U || cps[k] = 9U)
+        k := k + 1U
+    ---
+    size_t: d 0U
+    while: k < m && cps[k] = 45U
+        k := k + 1U
+        d := d + 1U
+    ---
+    if: d < 3U || d > 80U
+        return: 0
+    ---
+    while: k < m && (cps[k] = 32U || cps[k] = 9U)
+        k := k + 1U
+    ---
+    if: k = m
+        return: 1
+    ---
+    if: cps[k] = 35U
+        return: 1
+    ---
+    return: 0
+end: p10_dash_line
+
+# ^\.[+*/%=<>!&|^:~0-9-] on the code points of a body.
+fn: p10_dot_token (unsigned@: cps; size_t: m) int
+    if: m < 2U || cps[0] != 46U
+        return: 0
+    ---
+    unsigned: c cps[1]
+    if: c = 43U || c = 42U || c = 47U || c = 37U || c = 61U || c = 60U || c = 62U || c = 33U || c = 38U
+        return: 1
+    ---
+    if: c = 124U || c = 94U || c = 58U || c = 126U || c = 45U || (c >= 48U && c <= 57U)
+        return: 1
+    ---
+    return: 0
+end: p10_dot_token
+
+# Writes the row r of ri and rs (ten integers and three strings per row).
+fn: p10_put_row (int@: ri; char@@: rs; size_t: r; size_t: num; size_t: off; size_t: rawlen; int: kind; int: level; int: haslevel; int: cut; size_t: coff; size_t: clen; size_t: depth; char@: code; char@: target; char@: name) int
+    ri[r * 10U + 0U] := (cast: (int) num)
+    ri[r * 10U + 1U] := (cast: (int) off)
+    ri[r * 10U + 2U] := (cast: (int) rawlen)
+    ri[r * 10U + 3U] := kind
+    ri[r * 10U + 4U] := level
+    ri[r * 10U + 5U] := haslevel
+    ri[r * 10U + 6U] := cut
+    ri[r * 10U + 7U] := (cast: (int) coff)
+    ri[r * 10U + 8U] := (cast: (int) clen)
+    ri[r * 10U + 9U] := (cast: (int) depth)
+    rs[r * 3U + 0U] := code
+    rs[r * 3U + 1U] := target
+    rs[r * 3U + 2U] := name
+    return: 0
+end: p10_put_row
+
+# scan(): the physical lines of text as the reference reads them. Fills ri and rs (room for cap rows) and appends the
+# warnings unsorted, as "N: text". Returns the number of rows.
+fn: p10_scan (char@: buf; size_t: n; int@: ri; char@@: rs; size_t: cap; char@@@: warn; size_t@: nwarn; size_t@: cwarn) size_t
+    unsigned@: cps c.calloc(n + 2U, 4U)
+    size_t@: boff c.calloc(n + 2U, c.sizeof(c.size_t))
+    unsigned@: clean c.calloc(n + 2U, 4U)
+    unsigned@: pst c.calloc(n + 2U, 4U)
+    size_t@: cols c.calloc(n + 2U, c.sizeof(c.size_t))
+    char@: fence c.calloc(n + 2U, 1U)
+    if: cps = 0 || boff = 0 || clean = 0 || pst = 0 || cols = 0 || fence = 0
+        c.free(cps)
+        c.free(boff)
+        c.free(clean)
+        c.free(pst)
+        c.free(cols)
+        c.free(fence)
+        return: 0U
+    ---
+    int: qk 0
+    int: fence_open 0
+    size_t: fence_len 0U
+    size_t: np 0U
+    size_t: nc 1U
+    cols[0] := 0U
+    size_t: nrows 0U
+    size_t: pos 0U
+    size_t: line_no 0U
+    while: pos < n
+        size_t: lstart pos
+        while: pos < n && buf[pos] != 10 && buf[pos] != 13
+            pos := pos + 1U
+        ---
+        size_t: lend pos
+        int: crlf 0
+        if: pos < n && buf[pos] = 13 && pos + 1U < n && buf[pos + 1U] = 10
+            crlf := 1
+        ---
+        if: crlf != 0
+            pos := pos + 2U
+        else:
+            if: pos < n
+                pos := pos + 1U
+            ---
+        ---
+        size_t: rawlen pos - lstart
+        line_no := line_no + 1U
+        size_t: m 0U
+        size_t: k lstart
+        while: k < lend
+            unsigned: cp 0U
+            size_t: w p4_decode(buf, n, k, @ cp)
+            cps[m] := cp
+            boff[m] := k
+            m := m + 1U
+            k := k + w
+        ---
+        boff[m] := lend
+        size_t: r nrows
+        int: start_quote qk
+        size_t: init_depth np
+        # a raw fence line: a closing line of an open fence, or an opening fence outside a literal
+        if: fence_open != 0
+            int: closes 0
+            if: m >= fence_len
+                int: same 1
+                size_t: f 0U
+                while: f < fence_len
+                    if: cps[f] != (cast: (unsigned) fence[f])
+                        same := 0
+                    ---
+                    f := f + 1U
+                ---
+                size_t: t fence_len
+                while: t < m && (cps[t] = 32U || cps[t] = 9U)
+                    t := t + 1U
+                ---
+                if: same != 0 && t = m
+                    closes := 1
+                ---
+            ---
+            if: closes != 0
+                fence_open := 0
+            ---
+            p10_put_row(ri, rs, r, line_no, lstart, rawlen, 3, 0, 0, 0, 0U, 0U, init_depth, "", 0, 0)
+            nrows := nrows + 1U
+            continue
+        ---
+        if: qk = 0 && p10_fence_len(cps, m) != 0U
+            fence_len := p10_fence_len(cps, m)
+            size_t: fx 0U
+            while: fx < fence_len
+                fence[fx] := (cast: (char) cps[fx])
+                fx := fx + 1U
+            ---
+            fence_open := 1
+            p10_put_row(ri, rs, r, line_no, lstart, rawlen, 3, 0, 0, 0, 0U, 0U, init_depth, "", 0, 0)
+            nrows := nrows + 1U
+            continue
+        ---
+        # the clean line: literals and comments become spaces, and the comment starts at #
+        size_t: cl 0U
+        int: have_comment 0
+        size_t: ccut 0U
+        size_t: i 0U
+        while: i < m
+            unsigned: ch cps[i]
+            if: qk != 0
+                if: qk = 4 || qk = 5
+                    unsigned: tq 34U
+                    if: qk = 5
+                        tq := 39U
+                    ---
+                    if: i + 2U < m && cps[i] = tq && cps[i + 1U] = tq && cps[i + 2U] = tq
+                        size_t: e i
+                        while: e < m && cps[e] = tq
+                            e := e + 1U
+                        ---
+                        if: e - i = 3U
+                            qk := 0
+                        ---
+                        size_t: z i
+                        while: z < e
+                            clean[cl] := 32U
+                            cl := cl + 1U
+                            z := z + 1U
+                        ---
+                        i := e
+                    else:
+                        clean[cl] := 32U
+                        cl := cl + 1U
+                        i := i + 1U
+                    ---
+                    continue
+                ---
+                if: qk = 3
+                    if: ch = 96U
+                        if: i + 1U < m && cps[i + 1U] = 96U
+                            clean[cl] := 32U
+                            clean[cl + 1U] := 32U
+                            cl := cl + 2U
+                            i := i + 2U
+                            continue
+                        ---
+                        qk := 0
+                    ---
+                    clean[cl] := 32U
+                    cl := cl + 1U
+                    i := i + 1U
+                    continue
+                ---
+                if: ch = 92U
+                    size_t: wd 2U
+                    if: m - i < 2U
+                        wd := m - i
+                    ---
+                    size_t: wz 0U
+                    while: wz < wd
+                        clean[cl] := 32U
+                        cl := cl + 1U
+                        wz := wz + 1U
+                    ---
+                    i := i + wd
+                    continue
+                ---
+                unsigned: qc 39U
+                if: qk = 1
+                    qc := 34U
+                ---
+                if: ch = qc
+                    qk := 0
+                ---
+                clean[cl] := 32U
+                cl := cl + 1U
+                i := i + 1U
+                continue
+            ---
+            if: ch = 35U
+                have_comment := 1
+                ccut := i
+                break
+            ---
+            if: ch = 34U || ch = 39U || ch = 96U
+                int: triple 0
+                if: ch != 96U && i + 2U < m && cps[i + 1U] = ch && cps[i + 2U] = ch
+                    triple := 1
+                ---
+                if: ch = 96U
+                    qk := 3
+                else:
+                    if: ch = 34U
+                        qk := 1
+                        if: triple != 0
+                            qk := 4
+                        ---
+                    else:
+                        qk := 2
+                        if: triple != 0
+                            qk := 5
+                        ---
+                    ---
+                ---
+                size_t: ql 1U
+                if: triple != 0
+                    ql := 3U
+                ---
+                clean[cl] := 76U
+                cl := cl + 1U
+                size_t: sp 1U
+                while: sp < ql
+                    clean[cl] := 32U
+                    cl := cl + 1U
+                    sp := sp + 1U
+                ---
+                i := i + ql
+                continue
+            ---
+            if: p4_isspace(ch) != 0 && ch != 32U && ch != 9U
+                p4_push_line(warn, nwarn, cwarn, line_no, "non-layout whitespace outside a literal or comment; code unit preserved")
+            ---
+            if: ch = 123U || ch = 125U
+                p4_push_line(warn, nwarn, cwarn, line_no, "Mix requires production P0; code unit preserved")
+            ---
+            if: ch = 40U || ch = 91U || ch = 123U
+                pst[np] := ch
+                np := np + 1U
+            else:
+                if: ch = 41U || ch = 93U || ch = 125U
+                    unsigned: want 40U
+                    if: ch = 93U
+                        want := 91U
+                    ---
+                    if: ch = 125U
+                        want := 123U
+                    ---
+                    if: np = 0U || pst[np - 1U] != want
+                        p4_push_line(warn, nwarn, cwarn, line_no, "unmatched paired delimiter; code unit preserved")
+                    else:
+                        np := np - 1U
+                    ---
+                ---
+            ---
+            clean[cl] := ch
+            cl := cl + 1U
+            i := i + 1U
+        ---
+        size_t: coff 0U
+        size_t: clen 0U
+        if: have_comment != 0
+            coff := boff[ccut]
+            clen := lend - boff[ccut]
+        ---
+        size_t: ce cl
+        while: ce > 0U && p4_isspace(clean[ce - 1U]) != 0
+            ce := ce - 1U
+        ---
+        int: blank_body 1
+        size_t: bz 0U
+        while: bz < m
+            if: cps[bz] != 32U && cps[bz] != 9U
+                blank_body := 0
+            ---
+            bz := bz + 1U
+        ---
+        int: kind 0
+        int: level 0
+        int: haslevel 0
+        int: cut 0
+        char@: code_text ""
+        char@: target_text 0
+        char@: name_text 0
+        if: start_quote != 0
+            kind := 3
+        else:
+            if: blank_body != 0 && qk = 0
+                if: init_depth != 0U
+                    p4_push_line(warn, nwarn, cwarn, line_no, "blank boundary in paired form; code unit preserved")
+                ---
+                kind := 1
+                haslevel := 1
+                level := -1
+                nc := 1U
+                cols[0] := 0U
+            else:
+                if: ce = 0U
+                    kind := 2
+                else:
+                    kind := 0
+                    size_t: cs 0U
+                    if: cps[0] = 46U
+                        # dotted layout: the level is the number of dots in the leading run
+                        size_t: lj 0U
+                        while: lj < m && (cps[lj] = 46U || cps[lj] = 32U || cps[lj] = 9U)
+                            lj := lj + 1U
+                        ---
+                        if: p10_dot_token(cps, m) != 0 && p10_dash_line(cps, m) = 0
+                            p4_push_line(warn, nwarn, cwarn, line_no, "leading dot token needs production P0; code unit preserved")
+                        ---
+                        size_t: dz 0U
+                        size_t: dx 0U
+                        while: dx < lj
+                            if: cps[dx] = 46U
+                                dz := dz + 1U
+                            ---
+                            dx := dx + 1U
+                        ---
+                        haslevel := 1
+                        level := (cast: (int) dz)
+                        cs := lj
+                        if: cs > ce
+                            cs := ce
+                        ---
+                        while: cs < ce && p4_isspace(clean[cs]) != 0
+                            cs := cs + 1U
+                        ---
+                    else:
+                        size_t: lj2 0U
+                        while: lj2 < m && (cps[lj2] = 32U || cps[lj2] = 9U)
+                            lj2 := lj2 + 1U
+                        ---
+                        int: tabbed 0
+                        size_t: lt 0U
+                        size_t: col 0U
+                        while: lt < lj2
+                            if: cps[lt] = 9U
+                                tabbed := 1
+                                col := (col / 8U + 1U) * 8U
+                            else:
+                                col := col + 1U
+                            ---
+                            lt := lt + 1U
+                        ---
+                        if: tabbed != 0
+                            p4_push_line(warn, nwarn, cwarn, line_no, "tab layout not normalized")
+                        ---
+                        if: col > cols[nc - 1U]
+                            cols[nc] := col
+                            nc := nc + 1U
+                        else:
+                            if: col < cols[nc - 1U]
+                                int: seen 0
+                                size_t: cj 0U
+                                while: cj < nc
+                                    if: cols[cj] = col
+                                        seen := 1
+                                    ---
+                                    cj := cj + 1U
+                                ---
+                                if: seen = 0
+                                    p4_push_line(warn, nwarn, cwarn, line_no, "unknown dedent column; code unit preserved")
+                                ---
+                                while: nc > 1U && cols[nc - 1U] > col
+                                    nc := nc - 1U
+                                ---
+                            ---
+                        ---
+                        haslevel := 1
+                        level := (cast: (int) nc) - 1
+                        cs := 0U
+                        while: cs < ce && p4_isspace(clean[cs]) != 0
+                            cs := cs + 1U
+                        ---
+                    ---
+                    code_text := p10_utf8_range(clean, cs, ce)
+                    if: init_depth = 0U
+                        cut := p10_cut_match(clean, cs, ce, @ target_text)
+                    ---
+                    if: cut != 0
+                        kind := 4
+                    else:
+                        target_text := 0
+                    ---
+                    if: p10_name_match(clean + cs, ce - cs, @ name_text) = 0
+                        name_text := 0
+                    ---
+                ---
+            ---
+        ---
+        if: kind = 2
+            code_text := ""
+        ---
+        if: kind = 3
+            code_text := ""
+        ---
+        if: kind = 1
+            code_text := ""
+        ---
+        p10_put_row(ri, rs, r, line_no, lstart, rawlen, kind, level, haslevel, cut, coff, clen, init_depth, code_text, target_text, name_text)
+        nrows := nrows + 1U
+    ---
+    if: qk != 0 || fence_open != 0 || np > 0U
+        p4_push_line(warn, nwarn, cwarn, 0U, "EOF: unclosed protected or paired form; code unit preserved")
+    ---
+    c.free(cps)
+    c.free(boff)
+    c.free(clean)
+    c.free(pst)
+    c.free(cols)
+    c.free(fence)
+    return: nrows
+end: p10_scan
+
+# ---- 11_norm.lm2 ----
+# known_end_target(): a named end closer needs a visible matching head; anything else is a checked unknown close.
+fn: p10_known_end (int@: ri; char@@: rs; size_t: at) int
+    if: ri[at * 10U + 6U] != 2
+        return: 1
+    ---
+    int: rlev ri[at * 10U + 4U]
+    size_t: j at
+    while: j > 0U
+        j := j - 1U
+        int: pk ri[j * 10U + 3U]
+        if: pk = 1
+            return: 0
+        ---
+        if: ri[j * 10U + 5U] = 0
+            continue
+        ---
+        int: plev ri[j * 10U + 4U]
+        if: plev > rlev
+            continue
+        ---
+        if: plev < rlev
+            return: 0
+        ---
+        if: pk = 4
+            return: 0
+        ---
+        if: rs[j * 3U + 2U] != 0 && c.strcmp(rs[j * 3U + 2U], rs[at * 3U + 1U]) = 0
+            return: 1
+        ---
+        return: 0
+    ---
+    return: 0
+end: p10_known_end
+
+# next_event() and previous_event(): the nearest row that is not removed, not a comment and not protected.
+fn: p10_next_event (int@: ri; int@: removed; size_t: nrows; size_t: at) size_t
+    size_t: j at + 1U
+    while: j < nrows
+        if: removed[j] = 0 && ri[j * 10U + 3U] != 2 && ri[j * 10U + 3U] != 3
+            return: j
+        ---
+        j := j + 1U
+    ---
+    return: nrows
+end: p10_next_event
+
+fn: p10_prev_event (int@: ri; int@: removed; size_t: nrows; size_t: at) size_t
+    size_t: j at
+    while: j > 0U
+        j := j - 1U
+        if: removed[j] = 0 && ri[j * 10U + 3U] != 2 && ri[j * 10U + 3U] != 3
+            return: j
+        ---
+    ---
+    return: nrows
+end: p10_prev_event
+
+# Projection bytes of one scanned text: kind, level, and the code (or the raw protected line), each length-prefixed;
+# cutters and comments are not part of the projection.
+fn: p10_projection (char@: buf; int@: ri; char@@: rs; size_t: nrows; char@@: pb; size_t@: pl; size_t@: pc) int
+    size_t: i 0U
+    while: i < nrows
+        int: pk ri[i * 10U + 3U]
+        if: pk != 4 && pk != 2
+            p4_put_byte(pb, pl, pc, (cast: (unsigned) (48 + pk)))
+            p4_put_int(pb, pl, pc, ri[i * 10U + 4U])
+            p4_put_byte(pb, pl, pc, 59U)
+            if: pk = 3
+                size_t: rl2 (cast: (size_t) ri[i * 10U + 2U])
+                p4_put_size(pb, pl, pc, rl2)
+                p4_put_byte(pb, pl, pc, 58U)
+                size_t: q 0U
+                while: q < rl2
+                    p4_put_byte(pb, pl, pc, (cast: (unsigned) ((cast: (unsigned) buf[(cast: (size_t) ri[i * 10U + 1U]) + q]) & 255U)))
+                    q := q + 1U
+                ---
+            else:
+                size_t: cl2 c.strlen(rs[i * 3U + 0U])
+                p4_put_size(pb, pl, pc, cl2)
+                p4_put_byte(pb, pl, pc, 58U)
+                p4_puts(pb, pl, pc, rs[i * 3U + 0U])
+            ---
+            p4_put_byte(pb, pl, pc, 10U)
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: p10_projection
+
+# normalize_text(): the removal loop to a fixed point, the output text, the records and the projection check.
+# Returns 0 for a normal result, 1 when the scan reports warnings (the text is kept, the warnings are the detail),
+# 2 when the retained projection changed (the reference raises there).
+fn: p10_norm_text (char@: buf; size_t: n; size_t: lineoff; char@@: out; size_t@: outn; size_t@: rl; char@@: rc; int@: rr; size_t@: nrec; char@@@: wl; size_t@: nwl; size_t@: cwl; int@: early; int@: proj) int
+    size_t: cap n + 2U
+    int@: ri c.calloc(cap * 10U, 4U)
+    char@@: rs c.calloc(cap * 3U, c.sizeof(c.size_t))
+    int@: removed c.calloc(cap, 4U)
+    int@: reason c.calloc(cap, 4U)
+    if: ri = 0 || rs = 0 || removed = 0 || reason = 0
+        return: 2
+    ---
+    nrec[0] := 0U
+    size_t: nrows p10_scan(buf, n, ri, rs, cap, wl, nwl, cwl)
+    if: nwl[0] > 0U
+        p10_warn_unique(wl, nwl)
+        early[0] := 1
+        proj[0] := 1
+        out[0] := buf
+        outn[0] := n
+        c.free(ri)
+        c.free(rs)
+        c.free(removed)
+        c.free(reason)
+        return: 1
+    ---
+    early[0] := 0
+    int: changed 1
+    while: changed != 0
+        changed := 0
+        size_t: ii nrows
+        while: ii > 0U
+            ii := ii - 1U
+            if: removed[ii] != 0 || ri[ii * 10U + 3U] != 4
+                continue
+            ---
+            if: p10_known_end(ri, rs, ii) = 0
+                continue
+            ---
+            size_t: nx p10_next_event(ri, removed, nrows, ii)
+            size_t: pv p10_prev_event(ri, removed, nrows, ii)
+            int: why 0
+            if: nx = nrows
+                why := 1
+            else:
+                if: ri[nx * 10U + 3U] = 1
+                    why := 2
+                else:
+                    if: ri[nx * 10U + 3U] = 0 && ri[nx * 10U + 4U] <= ri[ii * 10U + 4U] && pv != nrows && ri[pv * 10U + 3U] = 0 && ri[pv * 10U + 4U] >= ri[ii * 10U + 4U]
+                        int: gap ri[pv * 10U + 4U] - ri[nx * 10U + 4U]
+                        if: gap >= 0 && gap <= 1
+                            why := 3
+                        ---
+                    ---
+                ---
+            ---
+            if: why != 0
+                removed[ii] := 1
+                reason[ii] := why
+                changed := 1
+            ---
+        ---
+    ---
+    # the output: kept lines verbatim, a removed closer keeps its comment on its own line
+    char@: ob c.malloc(n + 16U)
+    if: ob = 0
+        return: 2
+    ---
+    size_t: ol 0U
+    size_t: i 0U
+    while: i < nrows
+        size_t: off (cast: (size_t) ri[i * 10U + 1U])
+        size_t: rawl (cast: (size_t) ri[i * 10U + 2U])
+        if: removed[i] = 0
+            size_t: q 0U
+            while: q < rawl
+                ob[ol] := buf[off + q]
+                ol := ol + 1U
+                q := q + 1U
+            ---
+        else:
+            if: ri[i * 10U + 8U] > 0
+                size_t: px 0U
+                while: px < rawl && (buf[off + px] = 32 || buf[off + px] = 9)
+                    ob[ol] := buf[off + px]
+                    ol := ol + 1U
+                    px := px + 1U
+                ---
+                size_t: cofs (cast: (size_t) ri[i * 10U + 7U])
+                size_t: cln (cast: (size_t) ri[i * 10U + 8U])
+                size_t: cz 0U
+                while: cz < cln
+                    ob[ol] := buf[cofs + cz]
+                    ol := ol + 1U
+                    cz := cz + 1U
+                ---
+                size_t: tend rawl
+                while: tend > 0U && (buf[off + tend - 1U] = 10 || buf[off + tend - 1U] = 13)
+                    tend := tend - 1U
+                ---
+                size_t: ez tend
+                while: ez < rawl
+                    ob[ol] := buf[off + ez]
+                    ol := ol + 1U
+                    ez := ez + 1U
+                ---
+            ---
+            rl[nrec[0]] := (cast: (size_t) ri[i * 10U + 0U]) + lineoff
+            rc[nrec[0]] := rs[i * 3U + 0U]
+            rr[nrec[0]] := reason[i]
+            nrec[0] := nrec[0] + 1U
+        ---
+        i := i + 1U
+    ---
+    ob[ol] := 0
+    # the retained projection must be equal; the scan of the output must be warning-free
+    char@: pa 0
+    size_t: pal 0U
+    size_t: pac 0U
+    char@: pbz 0
+    size_t: pbl 0U
+    size_t: pbc 0U
+    p10_projection(buf, ri, rs, nrows, @ pa, @ pal, @ pac)
+    int@: ri2 c.calloc((n + ol + 2U) * 10U, 4U)
+    char@@: rs2 c.calloc((n + ol + 2U) * 3U, c.sizeof(c.size_t))
+    char@@: w2 0
+    size_t: nw2 0U
+    size_t: cw2 0U
+    size_t: nrows2 p10_scan(ob, ol, ri2, rs2, n + ol + 2U, @ w2, @ nw2, @ cw2)
+    if: nw2 > 0U
+        return: 2
+    ---
+    p10_projection(ob, ri2, rs2, nrows2, @ pbz, @ pbl, @ pbc)
+    if: pal != pbl || (pal > 0U && c.memcmp(pa, pbz, pal) != 0)
+        return: 2
+    ---
+    c.free(pa)
+    c.free(pbz)
+    c.free(ri2)
+    c.free(rs2)
+    c.free(w2)
+    c.free(ri)
+    c.free(rs)
+    c.free(removed)
+    c.free(reason)
+    out[0] := ob
+    outn[0] := ol
+    proj[0] := 1
+    return: 0
+end: p10_norm_text
+
+# sorted(set(warnings)): the warnings are sorted by their text and the repeated ones are dropped.
+fn: p10_warn_unique (char@@@: wl; size_t@: nwl) int
+    char@@: w wl[0]
+    size_t: i 1U
+    while: i < nwl[0]
+        char@: v w[i]
+        size_t: j i
+        while: j > 0U && c.strcmp(w[j - 1U], v) > 0
+            w[j] := w[j - 1U]
+            j := j - 1U
+        ---
+        w[j] := v
+        i := i + 1U
+    ---
+    size_t: k 0U
+    size_t: m 0U
+    while: k < nwl[0]
+        if: m = 0U || c.strcmp(w[m - 1U], w[k]) != 0
+            w[m] := w[k]
+            m := m + 1U
+        ---
+        k := k + 1U
+    ---
+    nwl[0] := m
+    return: 0
+end: p10_warn_unique
+

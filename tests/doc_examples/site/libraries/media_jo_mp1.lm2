@@ -1,0 +1,8 @@
+CheckAudioHeader:
+    const: data :@
+    samples :@@short
+    @int: sampleCount rate channels
+    return: native_bool
+    run:
+        length :int 8
+        return: audio\jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)

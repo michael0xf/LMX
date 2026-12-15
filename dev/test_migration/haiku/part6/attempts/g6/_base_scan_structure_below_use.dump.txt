@@ -1,0 +1,18 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/selfbuild/tests/graph/scan_structure_below_use.lm3 
+---
+    Observed:
+        int: seen 5
+        int: after 3
+    end: Observed
+---
+sub: main () (
+    Pt: a b c
+)
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) 5
+    int: n (length Pt)
+    :=: ((shared \ Observed) \ after) n
+end: main
+main:
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-894

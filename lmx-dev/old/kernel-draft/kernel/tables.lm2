@@ -1,0 +1,108 @@
+Tables:
+    arena_key_body:
+        @KernelArena: arena
+        @: key
+        @@: body
+        return: int
+        read:
+            if: body = 0
+                return: 1
+            \body := 0
+            if: arena = 0 || arena\root = 0 || key = 0
+                return: 1
+            @lmx: row Tables\arena_key\native_row(arena key)
+            if: row = 0
+                return: 0
+            return: Tables\row_body\read(row body)
+        ---
+    row_body:
+        @lmx: row
+        @@: body
+        return: int
+        read:
+            # the body of the native entry a row of the table holds
+            @KernelAssociationFields: association (cast: (@KernelAssociationFields) row\storage)
+            @lmx: native (cast: (@lmx) association\value)
+            if: native = 0 || length(native) != sizeof(NativeEntryFields) / sizeof(@) || native\storage = 0
+                return: 1
+            @NativeEntryFields: fields (cast: (@NativeEntryFields) native\storage)
+            if: fields\body = 0 || \fields\body = 0
+                return: 1
+            \body := \fields\body
+            return: 0
+        ---
+    arena_key:
+        @KernelArena: arena
+        @: key
+        return: @lmx
+        native:
+            if: arena = 0 || arena\root = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: head\lookup(roots\native)
+        native_row:
+            if: arena = 0 || arena\root = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: Tables\head_key\find(roots\native key)
+        head:
+            @@: head
+            return: @lmx
+            lookup:
+                @lmx: row Tables\head_key\find(head key)
+                if: row = 0
+                    return: 0
+                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
+                return: (cast: (@lmx) fields\value)
+            ---
+        ---
+    arena_key_value:
+        @KernelArena: arena
+        @: key
+        @lmx: value
+        return: int
+        native:
+            if: arena = 0 || arena\root = 0
+                return: 1
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: head\install(roots\native)
+        head:
+            @@: head
+            return: int
+            install:
+                if: key = 0 || value = 0 || head = 0
+                    return: 1
+                @lmx: row Tables\head_key\find(head key)
+                if: row != 0
+                    @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
+                    fields\value := value
+                    return: 0
+                row := Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAssociationFields) / sizeof(@))
+                if: row = 0
+                    return: 1
+                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
+                @: previous \head
+                fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @key))
+                fields\value := value
+                fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
+                if: fields\key = 0 || fields\next = 0
+                    return: 1
+                \head := row
+                return: 0
+            ---
+        ---
+    head_key:
+        @@: head
+        @: key
+        return: @lmx
+        find:
+            if: head = 0 || key = 0
+                return: 0
+            Memory\observed\search()
+            @lmx: row (cast: (@lmx) \head)
+            while: row != 0
+                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) row\storage)
+                if: \fields\key = key
+                    return: row
+                row := (cast: (@lmx) \fields\next)
+            return: 0

@@ -1,0 +1,24 @@
+{
+  "status": "HOST_SQLITE_IMPORT_PASS",
+  "assertions": 49,
+  "component": "genann:genann",
+  "counts": {
+    "files": 5,
+    "components": 1,
+    "symbols": 17,
+    "parameters": 31,
+    "types": 9,
+    "type_uses": 47,
+    "headers": 1,
+    "adapter_plans": 17,
+    "callable_adapter_plans": 15,
+    "adapter_parameters": 48,
+    "abi_descriptors": 10,
+    "facts": 97
+  },
+  "exact_source_export": "PASS",
+  "all_entry_fields": "PASS",
+  "all_plan_fields": "PASS",
+  "lmx_execution": "NOT_RUN",
+  "schema_sha256": "e9c18b7d64533a66fc0df969c1666cf59b212d9116e5843e5ed1616d77970440"
+}

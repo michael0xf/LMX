@@ -1,0 +1,4 @@
+entry145 (suite/145 stdout, driver tail dropped) == updated stdout_exact: True | bytes 216 vs 216
+suite/426 == parts_constructs.parts-lines.out (driver tail dropped): True | bytes 1126 vs 1126
+suite/427 == parts_constructs.parts-bytes.out (driver tail dropped): True | bytes 1128 vs 1128
+suite/428 == parts_constructs.parts-offsets.out (driver tail dropped): True | bytes 1126 vs 1126

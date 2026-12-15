@@ -1,0 +1,5 @@
+PacketNumber:
+    session :@net\mqtt\coremqtt\MQTTContext_t
+    return: uint16_t
+    run:
+        return: net\mqtt\coremqtt\MQTT_GetPacketId(session)

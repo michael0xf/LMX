@@ -1,0 +1,2 @@
+const: address :@char number\decimal\decnumber\decQuadVersion()
+hasAddress :int (address != 0)

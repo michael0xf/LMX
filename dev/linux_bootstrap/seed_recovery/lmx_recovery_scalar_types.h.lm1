@@ -1,0 +1,2 @@
+# Recovery-only machine ABI spelling. This is the C99 kind, not a width alias.
+type: LmxRecoveryUllong unsigned long long

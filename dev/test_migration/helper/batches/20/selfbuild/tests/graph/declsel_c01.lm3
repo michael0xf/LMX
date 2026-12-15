@@ -1,0 +1,15 @@
+# Witness: a code block declared inside the data of main is called with call(C) and runs
+# Перевод (правило 48): блок C в DATA main_case; форма call(C) сохранена (пин: seen 7).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: C (
+        Observed\seen := 7
+    )
+    main:
+        int: k 0
+        call(C)
+    end: main
+)
+main_case\main()

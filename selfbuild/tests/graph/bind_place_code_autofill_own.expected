@@ -1,0 +1,21 @@
+---
+    Observed:
+        int: seen 559
+    end: Observed
+---
+fn: work () int
+    int: x
+    int: got x
+    :=: x 9
+    return: ((got * 10) + x)
+end: work
+fn: caller () int
+    int: x 5
+    int: r (work)
+    return: ((x * 100) + r)
+end: caller
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) (caller)
+end: main
+main:

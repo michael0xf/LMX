@@ -1,0 +1,21 @@
+# A method precedes a distinct primitive field in the same source Structure.
+# Invoke that method before observing its declared p.
+fn: hMethod () int
+    int: p 3
+    return: p
+end: hMethod
+int: hInt 77
+Model:
+    int: first 0
+    int: last 0
+    first: node\hMethod()
+    first: node\hMethod\p
+    last: node\hInt
+end: Model
+hInt: 91
+Model
+int: ok 7
+if: Model\first != 3 || Model\last != 91
+    ok: 81
+sendMessage: exit(exit_code: ok; stdout: ""; stderr: "")
+return

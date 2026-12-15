@@ -1,0 +1,1079 @@
+l2src/lmxtool_dry.c: In function 'test_timeout':
+l2src/lmxtool_dry.c:2231:9: warning: variable 'l2_t45' set but not used [-Wunused-but-set-variable]
+ 2231 |     int l2_t45;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2182:9: warning: variable 'l2_t10' set but not used [-Wunused-but-set-variable]
+ 2182 |     int l2_t10;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'test_hash_stream':
+l2src/lmxtool_dry.c:2336:9: warning: variable 'l2_t10' set but not used [-Wunused-but-set-variable]
+ 2336 |     int l2_t10;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'test_hash':
+l2src/lmxtool_dry.c:2536:9: warning: variable 'l2_t82' set but not used [-Wunused-but-set-variable]
+ 2536 |     int l2_t82;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2528:9: warning: variable 'l2_t74' set but not used [-Wunused-but-set-variable]
+ 2528 |     int l2_t74;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2612:9: warning: variable 'l2_t133' set but not used [-Wunused-but-set-variable]
+ 2612 |     int l2_t133;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:2795:9: warning: variable 'l2_t222' set but not used [-Wunused-but-set-variable]
+ 2795 |     int l2_t222;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:2746:9: warning: variable 'l2_t197' set but not used [-Wunused-but-set-variable]
+ 2746 |     int l2_t197;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:2726:9: warning: variable 'l2_t185' set but not used [-Wunused-but-set-variable]
+ 2726 |     int l2_t185;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:2706:9: warning: variable 'l2_t173' set but not used [-Wunused-but-set-variable]
+ 2706 |     int l2_t173;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:2456:9: warning: variable 'l2_t27' set but not used [-Wunused-but-set-variable]
+ 2456 |     int l2_t27;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2436:9: warning: variable 'l2_t15' set but not used [-Wunused-but-set-variable]
+ 2436 |     int l2_t15;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'test_evidence':
+l2src/lmxtool_dry.c:3184:9: warning: variable 'l2_t252' set but not used [-Wunused-but-set-variable]
+ 3184 |     int l2_t252;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:3145:9: warning: variable 'l2_t218' set but not used [-Wunused-but-set-variable]
+ 3145 |     int l2_t218;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:3000:9: warning: variable 'l2_t113' set but not used [-Wunused-but-set-variable]
+ 3000 |     int l2_t113;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:2985:9: warning: variable 'l2_t103' set but not used [-Wunused-but-set-variable]
+ 2985 |     int l2_t103;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:2954:9: warning: variable 'l2_t81' set but not used [-Wunused-but-set-variable]
+ 2954 |     int l2_t81;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2937:9: warning: variable 'l2_t69' set but not used [-Wunused-but-set-variable]
+ 2937 |     int l2_t69;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2889:9: warning: variable 'l2_t39' set but not used [-Wunused-but-set-variable]
+ 2889 |     int l2_t39;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2883:9: warning: variable 'l2_t35' set but not used [-Wunused-but-set-variable]
+ 2883 |     int l2_t35;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2874:9: warning: variable 'l2_t28' set but not used [-Wunused-but-set-variable]
+ 2874 |     int l2_t28;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:2845:9: warning: variable 'l2_t9' set but not used [-Wunused-but-set-variable]
+ 2845 |     int l2_t9;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'test_record':
+l2src/lmxtool_dry.c:3336:9: warning: variable 'l2_t57' set but not used [-Wunused-but-set-variable]
+ 3336 |     int l2_t57;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3277:9: warning: variable 'l2_t25' set but not used [-Wunused-but-set-variable]
+ 3277 |     int l2_t25;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3272:9: warning: variable 'l2_t21' set but not used [-Wunused-but-set-variable]
+ 3272 |     int l2_t21;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'test_suite_schema':
+l2src/lmxtool_dry.c:3905:9: warning: variable 'l2_t339' set but not used [-Wunused-but-set-variable]
+ 3905 |     int l2_t339;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:3825:9: warning: variable 'l2_t270' set but not used [-Wunused-but-set-variable]
+ 3825 |     int l2_t270;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:3599:9: warning: variable 'l2_t127' set but not used [-Wunused-but-set-variable]
+ 3599 |     int l2_t127;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:3537:9: warning: variable 'l2_t82' set but not used [-Wunused-but-set-variable]
+ 3537 |     int l2_t82;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3467:9: warning: variable 'l2_t31' set but not used [-Wunused-but-set-variable]
+ 3467 |     int l2_t31;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3456:9: warning: variable 'l2_t24' set but not used [-Wunused-but-set-variable]
+ 3456 |     int l2_t24;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3447:9: warning: variable 'l2_t17' set but not used [-Wunused-but-set-variable]
+ 3447 |     int l2_t17;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3438:9: warning: variable 'l2_t10' set but not used [-Wunused-but-set-variable]
+ 3438 |     int l2_t10;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'test_replay_rows':
+l2src/lmxtool_dry.c:4035:9: warning: variable 'l2_t54' set but not used [-Wunused-but-set-variable]
+ 4035 |     int l2_t54;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:4024:9: warning: variable 'l2_t47' set but not used [-Wunused-but-set-variable]
+ 4024 |     int l2_t47;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:4015:9: warning: variable 'l2_t40' set but not used [-Wunused-but-set-variable]
+ 4015 |     int l2_t40;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:4006:9: warning: variable 'l2_t33' set but not used [-Wunused-but-set-variable]
+ 4006 |     int l2_t33;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3997:9: warning: variable 'l2_t26' set but not used [-Wunused-but-set-variable]
+ 3997 |     int l2_t26;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3988:9: warning: variable 'l2_t19' set but not used [-Wunused-but-set-variable]
+ 3988 |     int l2_t19;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:3981:9: warning: variable 'l2_t14' set but not used [-Wunused-but-set-variable]
+ 3981 |     int l2_t14;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'test_check_lists':
+l2src/lmxtool_dry.c:4383:9: warning: variable 'l2_t140' set but not used [-Wunused-but-set-variable]
+ 4383 |     int l2_t140;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:4338:9: warning: variable 'l2_t110' set but not used [-Wunused-but-set-variable]
+ 4338 |     int l2_t110;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:4299:9: warning: variable 'l2_t86' set but not used [-Wunused-but-set-variable]
+ 4299 |     int l2_t86;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:4255:9: warning: variable 'l2_t59' set but not used [-Wunused-but-set-variable]
+ 4255 |     int l2_t59;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:4211:9: warning: variable 'l2_t32' set but not used [-Wunused-but-set-variable]
+ 4211 |     int l2_t32;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:4190:9: warning: variable 'l2_t18' set but not used [-Wunused-but-set-variable]
+ 4190 |     int l2_t18;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'child':
+l2src/lmxtool_dry.c:4674:9: warning: variable 'l2_t71' set but not used [-Wunused-but-set-variable]
+ 4674 |     int l2_t71;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'sha_finish':
+l2src/lmxtool_dry.c:7845:9: warning: variable 'l2_t22' set but not used [-Wunused-but-set-variable]
+ 7845 |     int l2_t22;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:7837:9: warning: variable 'l2_t16' set but not used [-Wunused-but-set-variable]
+ 7837 |     int l2_t16;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:7830:9: warning: variable 'l2_t10' set but not used [-Wunused-but-set-variable]
+ 7830 |     int l2_t10;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:7825:9: warning: variable 'l2_t6' set but not used [-Wunused-but-set-variable]
+ 7825 |     int l2_t6;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'sha256_bytes':
+l2src/lmxtool_dry.c:7932:9: warning: variable 'l2_t13' set but not used [-Wunused-but-set-variable]
+ 7932 |     int l2_t13;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:7916:9: warning: variable 'l2_t5' set but not used [-Wunused-but-set-variable]
+ 7916 |     int l2_t5;
+      |         ^~~~~
+l2src/lmxtool_dry.c:7913:9: warning: variable 'l2_t3' set but not used [-Wunused-but-set-variable]
+ 7913 |     int l2_t3;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'sha256_stream':
+l2src/lmxtool_dry.c:8034:9: warning: variable 'l2_t17' set but not used [-Wunused-but-set-variable]
+ 8034 |     int l2_t17;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:8005:9: warning: variable 'l2_t7' set but not used [-Wunused-but-set-variable]
+ 8005 |     int l2_t7;
+      |         ^~~~~
+l2src/lmxtool_dry.c:8002:9: warning: variable 'l2_t5' set but not used [-Wunused-but-set-variable]
+ 8002 |     int l2_t5;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'path_make_parent':
+l2src/lmxtool_dry.c:8112:9: warning: variable 'l2_t17' set but not used [-Wunused-but-set-variable]
+ 8112 |     int l2_t17;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'dir_make':
+l2src/lmxtool_dry.c:8136:9: warning: variable 'l2_t4' set but not used [-Wunused-but-set-variable]
+ 8136 |     int l2_t4;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'file_copy':
+l2src/lmxtool_dry.c:8162:9: warning: variable 'l2_t4' set but not used [-Wunused-but-set-variable]
+ 8162 |     int l2_t4;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'replay_one':
+l2src/lmxtool_dry.c:9931:9: warning: variable 'l2_t19' set but not used [-Wunused-but-set-variable]
+ 9931 |     int l2_t19;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'replay':
+l2src/lmxtool_dry.c:10492:9: warning: variable 'l2_t307' set but not used [-Wunused-but-set-variable]
+10492 |     int l2_t307;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:10559:9: warning: variable 'l2_t354' set but not used [-Wunused-but-set-variable]
+10559 |     int l2_t354;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:10550:9: warning: variable 'l2_t346' set but not used [-Wunused-but-set-variable]
+10550 |     int l2_t346;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:10087:9: warning: variable 'l2_t21' set but not used [-Wunused-but-set-variable]
+10087 |     int l2_t21;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:10084:9: warning: variable 'l2_t19' set but not used [-Wunused-but-set-variable]
+10084 |     int l2_t19;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:10081:9: warning: variable 'l2_t17' set but not used [-Wunused-but-set-variable]
+10081 |     int l2_t17;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_step_t':
+l2src/lmxtool_dry.c:10788:9: warning: variable 'l2_t6' set but not used [-Wunused-but-set-variable]
+10788 |     int l2_t6;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'bld_cflags':
+l2src/lmxtool_dry.c:11169:59: warning: unused parameter 'l2_p90_2_repo' [-Wunused-parameter]
+11169 | int bld_cflags(char ** l2_p90_0_a, int l2_p90_1_n, char * l2_p90_2_repo, char * l2_p90_3_stage, char * l2_p90_4_base, char * l2_p90_5_opt, int l2_p90_6_with_build2, int l2_p90_7_hooks, int l2_p90_8_observe_walk)
+      |                                                    ~~~~~~~^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:11169:104: warning: unused parameter 'l2_p90_4_base' [-Wunused-parameter]
+11169 | int bld_cflags(char ** l2_p90_0_a, int l2_p90_1_n, char * l2_p90_2_repo, char * l2_p90_3_stage, char * l2_p90_4_base, char * l2_p90_5_opt, int l2_p90_6_with_build2, int l2_p90_7_hooks, int l2_p90_8_observe_walk)
+      |                                                                                                 ~~~~~~~^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:11169:144: warning: unused parameter 'l2_p90_6_with_build2' [-Wunused-parameter]
+11169 | int bld_cflags(char ** l2_p90_0_a, int l2_p90_1_n, char * l2_p90_2_repo, char * l2_p90_3_stage, char * l2_p90_4_base, char * l2_p90_5_opt, int l2_p90_6_with_build2, int l2_p90_7_hooks, int l2_p90_8_observe_walk)
+      |                                                                                                                                            ~~~~^~~~~~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'bld_run':
+l2src/lmxtool_dry.c:11825:9: warning: variable 'l2_t27' set but not used [-Wunused-but-set-variable]
+11825 |     int l2_t27;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'os_walk_witness':
+l2src/lmxtool_dry.c:12387:9: warning: variable 'l2_t53' set but not used [-Wunused-but-set-variable]
+12387 |     int l2_t53;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:12300:9: warning: variable 'l2_t7' set but not used [-Wunused-but-set-variable]
+12300 |     int l2_t7;
+      |         ^~~~~
+l2src/lmxtool_dry.c:12221:12: warning: variable 'l2_q488_modes' set but not used [-Wunused-but-set-variable]
+12221 |     char * l2_q488_modes = 0;
+      |            ^~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'bld_child':
+l2src/lmxtool_dry.c:12985:9: warning: variable 'l2_t63' set but not used [-Wunused-but-set-variable]
+12985 |     int l2_t63;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_frontend_selected':
+l2src/lmxtool_dry.c:13795:9: warning: variable 'l2_t164' set but not used [-Wunused-but-set-variable]
+13795 |     int l2_t164;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13787:9: warning: variable 'l2_t158' set but not used [-Wunused-but-set-variable]
+13787 |     int l2_t158;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13708:9: warning: variable 'l2_t109' set but not used [-Wunused-but-set-variable]
+13708 |     int l2_t109;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13704:9: warning: variable 'l2_t106' set but not used [-Wunused-but-set-variable]
+13704 |     int l2_t106;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13834:9: warning: variable 'l2_t188' set but not used [-Wunused-but-set-variable]
+13834 |     int l2_t188;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13931:9: warning: variable 'l2_t260' set but not used [-Wunused-but-set-variable]
+13931 |     int l2_t260;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13927:9: warning: variable 'l2_t257' set but not used [-Wunused-but-set-variable]
+13927 |     int l2_t257;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13923:9: warning: variable 'l2_t254' set but not used [-Wunused-but-set-variable]
+13923 |     int l2_t254;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13919:9: warning: variable 'l2_t251' set but not used [-Wunused-but-set-variable]
+13919 |     int l2_t251;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13841:9: warning: variable 'l2_t191' set but not used [-Wunused-but-set-variable]
+13841 |     int l2_t191;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13826:9: warning: variable 'l2_t183' set but not used [-Wunused-but-set-variable]
+13826 |     int l2_t183;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:13568:9: warning: variable 'l2_t26' set but not used [-Wunused-but-set-variable]
+13568 |     int l2_t26;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_backend_drop_selected':
+l2src/lmxtool_dry.c:14449:9: warning: variable 'l2_t38' set but not used [-Wunused-but-set-variable]
+14449 |     int l2_t38;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:14433:9: warning: variable 'l2_t26' set but not used [-Wunused-but-set-variable]
+14433 |     int l2_t26;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:14417:9: warning: variable 'l2_t14' set but not used [-Wunused-but-set-variable]
+14417 |     int l2_t14;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_p0_parts_remove':
+l2src/lmxtool_dry.c:14528:9: warning: variable 'l2_t37' set but not used [-Wunused-but-set-variable]
+14528 |     int l2_t37;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:14516:9: warning: variable 'l2_t28' set but not used [-Wunused-but-set-variable]
+14516 |     int l2_t28;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_libc':
+l2src/lmxtool_dry.c:14708:9: warning: variable 'l2_t96' set but not used [-Wunused-but-set-variable]
+14708 |     int l2_t96;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:14704:9: warning: variable 'l2_t93' set but not used [-Wunused-but-set-variable]
+14704 |     int l2_t93;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:14610:9: warning: variable 'l2_t19' set but not used [-Wunused-but-set-variable]
+14610 |     int l2_t19;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_machine_module_parts':
+l2src/lmxtool_dry.c:14889:9: warning: variable 'l2_t104' set but not used [-Wunused-but-set-variable]
+14889 |     int l2_t104;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:14903:9: warning: variable 'l2_t114' set but not used [-Wunused-but-set-variable]
+14903 |     int l2_t114;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:14875:9: warning: variable 'l2_t94' set but not used [-Wunused-but-set-variable]
+14875 |     int l2_t94;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:14730:123: warning: unused parameter 'l2_p113_4_base' [-Wunused-parameter]
+14730 | int bld_machine_module_parts(FILE * l2_p113_0_rec, char * l2_p113_1_fe, int l2_p113_2_graph, char * l2_p113_3_src, char * l2_p113_4_base, char * l2_p113_5_out, int * l2_p113_6_res, char * l2_p113_7_stem, char ** l2_p113_8_names, int l2_p113_9_count, int l2_p113_10_header, char * l2_p113_11_primitive)
+      |                                                                                                                    ~~~~~~~^~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'decls_write_all':
+l2src/lmxtool_dry.c:16769:9: warning: variable 'l2_t197' set but not used [-Wunused-but-set-variable]
+16769 |     int l2_t197;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16766:9: warning: variable 'l2_t195' set but not used [-Wunused-but-set-variable]
+16766 |     int l2_t195;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16780:9: warning: variable 'l2_t202' set but not used [-Wunused-but-set-variable]
+16780 |     int l2_t202;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16841:9: warning: variable 'l2_t237' set but not used [-Wunused-but-set-variable]
+16841 |     int l2_t237;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16847:9: warning: variable 'l2_t240' set but not used [-Wunused-but-set-variable]
+16847 |     int l2_t240;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16858:9: warning: variable 'l2_t245' set but not used [-Wunused-but-set-variable]
+16858 |     int l2_t245;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16872:9: warning: variable 'l2_t253' set but not used [-Wunused-but-set-variable]
+16872 |     int l2_t253;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16886:9: warning: variable 'l2_t261' set but not used [-Wunused-but-set-variable]
+16886 |     int l2_t261;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16913:9: warning: variable 'l2_t278' set but not used [-Wunused-but-set-variable]
+16913 |     int l2_t278;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16927:9: warning: variable 'l2_t286' set but not used [-Wunused-but-set-variable]
+16927 |     int l2_t286;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16944:9: warning: variable 'l2_t296' set but not used [-Wunused-but-set-variable]
+16944 |     int l2_t296;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16971:9: warning: variable 'l2_t313' set but not used [-Wunused-but-set-variable]
+16971 |     int l2_t313;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16985:9: warning: variable 'l2_t321' set but not used [-Wunused-but-set-variable]
+16985 |     int l2_t321;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16991:9: warning: variable 'l2_t324' set but not used [-Wunused-but-set-variable]
+16991 |     int l2_t324;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16977:9: warning: variable 'l2_t316' set but not used [-Wunused-but-set-variable]
+16977 |     int l2_t316;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16963:9: warning: variable 'l2_t308' set but not used [-Wunused-but-set-variable]
+16963 |     int l2_t308;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16960:9: warning: variable 'l2_t306' set but not used [-Wunused-but-set-variable]
+16960 |     int l2_t306;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16953:9: warning: variable 'l2_t301' set but not used [-Wunused-but-set-variable]
+16953 |     int l2_t301;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16950:9: warning: variable 'l2_t299' set but not used [-Wunused-but-set-variable]
+16950 |     int l2_t299;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16936:9: warning: variable 'l2_t291' set but not used [-Wunused-but-set-variable]
+16936 |     int l2_t291;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16933:9: warning: variable 'l2_t289' set but not used [-Wunused-but-set-variable]
+16933 |     int l2_t289;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16919:9: warning: variable 'l2_t281' set but not used [-Wunused-but-set-variable]
+16919 |     int l2_t281;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16905:9: warning: variable 'l2_t273' set but not used [-Wunused-but-set-variable]
+16905 |     int l2_t273;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16902:9: warning: variable 'l2_t271' set but not used [-Wunused-but-set-variable]
+16902 |     int l2_t271;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16895:9: warning: variable 'l2_t266' set but not used [-Wunused-but-set-variable]
+16895 |     int l2_t266;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16892:9: warning: variable 'l2_t264' set but not used [-Wunused-but-set-variable]
+16892 |     int l2_t264;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16878:9: warning: variable 'l2_t256' set but not used [-Wunused-but-set-variable]
+16878 |     int l2_t256;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16864:9: warning: variable 'l2_t248' set but not used [-Wunused-but-set-variable]
+16864 |     int l2_t248;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16786:9: warning: variable 'l2_t205' set but not used [-Wunused-but-set-variable]
+16786 |     int l2_t205;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16718:9: warning: variable 'l2_t166' set but not used [-Wunused-but-set-variable]
+16718 |     int l2_t166;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16715:9: warning: variable 'l2_t164' set but not used [-Wunused-but-set-variable]
+16715 |     int l2_t164;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16712:9: warning: variable 'l2_t162' set but not used [-Wunused-but-set-variable]
+16712 |     int l2_t162;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16709:9: warning: variable 'l2_t160' set but not used [-Wunused-but-set-variable]
+16709 |     int l2_t160;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:16700:9: warning: variable 'l2_t156' set but not used [-Wunused-but-set-variable]
+16700 |     int l2_t156;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c: In function 'bld_primitive_profile':
+l2src/lmxtool_dry.c:17061:9: warning: variable 'l2_t44' set but not used [-Wunused-but-set-variable]
+17061 |     int l2_t44;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:17053:9: warning: variable 'l2_t36' set but not used [-Wunused-but-set-variable]
+17053 |     int l2_t36;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_kernel_l2':
+l2src/lmxtool_dry.c:17066:48: warning: unused parameter 'l2_p162_1_repo' [-Wunused-parameter]
+17066 | int bld_kernel_l2(FILE * l2_p162_0_rec, char * l2_p162_1_repo, char * l2_p162_2_stage, char * l2_p162_3_base, char * l2_p162_4_fe, char * l2_p162_5_out, int * l2_p162_6_res)
+      |                                         ~~~~~~~^~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'bld_driver_l2':
+l2src/lmxtool_dry.c:21227:9: warning: variable 'l2_t52' set but not used [-Wunused-but-set-variable]
+21227 |     int l2_t52;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21252:9: warning: variable 'l2_t62' set but not used [-Wunused-but-set-variable]
+21252 |     int l2_t62;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21258:9: warning: variable 'l2_t65' set but not used [-Wunused-but-set-variable]
+21258 |     int l2_t65;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21233:9: warning: variable 'l2_t55' set but not used [-Wunused-but-set-variable]
+21233 |     int l2_t55;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21208:9: warning: variable 'l2_t45' set but not used [-Wunused-but-set-variable]
+21208 |     int l2_t45;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21201:9: warning: variable 'l2_t40' set but not used [-Wunused-but-set-variable]
+21201 |     int l2_t40;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21194:9: warning: variable 'l2_t35' set but not used [-Wunused-but-set-variable]
+21194 |     int l2_t35;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21187:9: warning: variable 'l2_t30' set but not used [-Wunused-but-set-variable]
+21187 |     int l2_t30;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21180:9: warning: variable 'l2_t25' set but not used [-Wunused-but-set-variable]
+21180 |     int l2_t25;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21173:9: warning: variable 'l2_t20' set but not used [-Wunused-but-set-variable]
+21173 |     int l2_t20;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21166:9: warning: variable 'l2_t15' set but not used [-Wunused-but-set-variable]
+21166 |     int l2_t15;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:21163:9: warning: variable 'l2_t13' set but not used [-Wunused-but-set-variable]
+21163 |     int l2_t13;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_runtime':
+l2src/lmxtool_dry.c:21581:9: warning: variable 'l2_t146' set but not used [-Wunused-but-set-variable]
+21581 |     int l2_t146;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:21573:9: warning: variable 'l2_t140' set but not used [-Wunused-but-set-variable]
+21573 |     int l2_t140;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:21565:9: warning: variable 'l2_t134' set but not used [-Wunused-but-set-variable]
+21565 |     int l2_t134;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:21389:9: warning: variable 'l2_t20' set but not used [-Wunused-but-set-variable]
+21389 |     int l2_t20;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_graph':
+l2src/lmxtool_dry.c:21841:9: warning: variable 'l2_t144' set but not used [-Wunused-but-set-variable]
+21841 |     int l2_t144;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:21676:9: warning: variable 'l2_t23' set but not used [-Wunused-but-set-variable]
+21676 |     int l2_t23;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_frontend_objects':
+l2src/lmxtool_dry.c:21913:9: warning: variable 'l2_t20' set but not used [-Wunused-but-set-variable]
+21913 |     int l2_t20;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_frontend_link':
+l2src/lmxtool_dry.c:22296:9: warning: variable 'l2_t137' set but not used [-Wunused-but-set-variable]
+22296 |     int l2_t137;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:22288:9: warning: variable 'l2_t131' set but not used [-Wunused-but-set-variable]
+22288 |     int l2_t131;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:22160:9: warning: variable 'l2_t51' set but not used [-Wunused-but-set-variable]
+22160 |     int l2_t51;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:22148:9: warning: variable 'l2_t45' set but not used [-Wunused-but-set-variable]
+22148 |     int l2_t45;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_graph_check':
+l2src/lmxtool_dry.c:22756:9: warning: variable 'l2_t88' set but not used [-Wunused-but-set-variable]
+22756 |     int l2_t88;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:22639:9: warning: variable 'l2_t23' set but not used [-Wunused-but-set-variable]
+22639 |     int l2_t23;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'bld_self':
+l2src/lmxtool_dry.c:23565:9: warning: variable 'l2_t326' set but not used [-Wunused-but-set-variable]
+23565 |     int l2_t326;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:23538:9: warning: variable 'l2_t304' set but not used [-Wunused-but-set-variable]
+23538 |     int l2_t304;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:23534:9: warning: variable 'l2_t301' set but not used [-Wunused-but-set-variable]
+23534 |     int l2_t301;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:23622:9: warning: variable 'l2_t366' set but not used [-Wunused-but-set-variable]
+23622 |     int l2_t366;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:23614:9: warning: variable 'l2_t360' set but not used [-Wunused-but-set-variable]
+23614 |     int l2_t360;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:23606:9: warning: variable 'l2_t354' set but not used [-Wunused-but-set-variable]
+23606 |     int l2_t354;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c: In function 'bld_p0_l2_selected':
+l2src/lmxtool_dry.c:31669:9: warning: variable 'l2_t7527' set but not used [-Wunused-but-set-variable]
+31669 |     int l2_t7527;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31690:9: warning: variable 'l2_t7535' set but not used [-Wunused-but-set-variable]
+31690 |     int l2_t7535;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31712:9: warning: variable 'l2_t7549' set but not used [-Wunused-but-set-variable]
+31712 |     int l2_t7549;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31738:9: warning: variable 'l2_t7566' set but not used [-Wunused-but-set-variable]
+31738 |     int l2_t7566;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31764:9: warning: variable 'l2_t7583' set but not used [-Wunused-but-set-variable]
+31764 |     int l2_t7583;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31790:9: warning: variable 'l2_t7600' set but not used [-Wunused-but-set-variable]
+31790 |     int l2_t7600;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31816:9: warning: variable 'l2_t7617' set but not used [-Wunused-but-set-variable]
+31816 |     int l2_t7617;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31842:9: warning: variable 'l2_t7634' set but not used [-Wunused-but-set-variable]
+31842 |     int l2_t7634;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31868:9: warning: variable 'l2_t7651' set but not used [-Wunused-but-set-variable]
+31868 |     int l2_t7651;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31894:9: warning: variable 'l2_t7668' set but not used [-Wunused-but-set-variable]
+31894 |     int l2_t7668;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31920:9: warning: variable 'l2_t7685' set but not used [-Wunused-but-set-variable]
+31920 |     int l2_t7685;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31946:9: warning: variable 'l2_t7702' set but not used [-Wunused-but-set-variable]
+31946 |     int l2_t7702;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31972:9: warning: variable 'l2_t7719' set but not used [-Wunused-but-set-variable]
+31972 |     int l2_t7719;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:32478:9: warning: variable 'l2_t8057' set but not used [-Wunused-but-set-variable]
+32478 |     int l2_t8057;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:32504:9: warning: variable 'l2_t8074' set but not used [-Wunused-but-set-variable]
+32504 |     int l2_t8074;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:32514:9: warning: variable 'l2_t8080' set but not used [-Wunused-but-set-variable]
+32514 |     int l2_t8080;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:32488:9: warning: variable 'l2_t8063' set but not used [-Wunused-but-set-variable]
+32488 |     int l2_t8063;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31982:9: warning: variable 'l2_t7725' set but not used [-Wunused-but-set-variable]
+31982 |     int l2_t7725;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31956:9: warning: variable 'l2_t7708' set but not used [-Wunused-but-set-variable]
+31956 |     int l2_t7708;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31930:9: warning: variable 'l2_t7691' set but not used [-Wunused-but-set-variable]
+31930 |     int l2_t7691;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31904:9: warning: variable 'l2_t7674' set but not used [-Wunused-but-set-variable]
+31904 |     int l2_t7674;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31878:9: warning: variable 'l2_t7657' set but not used [-Wunused-but-set-variable]
+31878 |     int l2_t7657;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31852:9: warning: variable 'l2_t7640' set but not used [-Wunused-but-set-variable]
+31852 |     int l2_t7640;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31826:9: warning: variable 'l2_t7623' set but not used [-Wunused-but-set-variable]
+31826 |     int l2_t7623;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31800:9: warning: variable 'l2_t7606' set but not used [-Wunused-but-set-variable]
+31800 |     int l2_t7606;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31774:9: warning: variable 'l2_t7589' set but not used [-Wunused-but-set-variable]
+31774 |     int l2_t7589;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31748:9: warning: variable 'l2_t7572' set but not used [-Wunused-but-set-variable]
+31748 |     int l2_t7572;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31722:9: warning: variable 'l2_t7555' set but not used [-Wunused-but-set-variable]
+31722 |     int l2_t7555;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:31696:9: warning: variable 'l2_t7538' set but not used [-Wunused-but-set-variable]
+31696 |     int l2_t7538;
+      |         ^~~~~~~~
+l2src/lmxtool_dry.c:23935:53: warning: unused parameter 'l2_p192_1_repo' [-Wunused-parameter]
+23935 | int bld_p0_l2_selected(FILE * l2_p192_0_rec, char * l2_p192_1_repo, char * l2_p192_2_stage, char * l2_p192_3_base, char * l2_p192_4_previous_fe, char * l2_p192_5_out, int * l2_p192_6_res, char * l2_p192_7_only)
+      |                                              ~~~~~~~^~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'bld_backend_selected':
+l2src/lmxtool_dry.c:32741:9: warning: variable 'l2_t67' set but not used [-Wunused-but-set-variable]
+32741 |     int l2_t67;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:32758:9: warning: variable 'l2_t75' set but not used [-Wunused-but-set-variable]
+32758 |     int l2_t75;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:33522:9: warning: variable 'l2_t766' set but not used [-Wunused-but-set-variable]
+33522 |     int l2_t766;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:32733:9: warning: variable 'l2_t62' set but not used [-Wunused-but-set-variable]
+32733 |     int l2_t62;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:32730:9: warning: variable 'l2_t60' set but not used [-Wunused-but-set-variable]
+32730 |     int l2_t60;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:32707:9: warning: variable 'l2_t43' set but not used [-Wunused-but-set-variable]
+32707 |     int l2_t43;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:32700:9: warning: variable 'l2_t38' set but not used [-Wunused-but-set-variable]
+32700 |     int l2_t38;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:32697:9: warning: variable 'l2_t36' set but not used [-Wunused-but-set-variable]
+32697 |     int l2_t36;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'suite_runs':
+l2src/lmxtool_dry.c:34752:9: warning: variable 'l2_t24' set but not used [-Wunused-but-set-variable]
+34752 |     int l2_t24;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'suite_machine':
+l2src/lmxtool_dry.c:35114:9: warning: variable 'l2_t76' set but not used [-Wunused-but-set-variable]
+35114 |     int l2_t76;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'suite_links':
+l2src/lmxtool_dry.c:35633:9: warning: variable 'l2_t174' set but not used [-Wunused-but-set-variable]
+35633 |     int l2_t174;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:35381:9: warning: variable 'l2_t19' set but not used [-Wunused-but-set-variable]
+35381 |     int l2_t19;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'suite_refuses':
+l2src/lmxtool_dry.c:35957:9: warning: variable 'l2_t77' set but not used [-Wunused-but-set-variable]
+35957 |     int l2_t77;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:35807:50: warning: unused parameter 'l2_p217_1_base' [-Wunused-parameter]
+35807 | int suite_refuses(char * l2_p217_0_stage, char * l2_p217_1_base, char * l2_p217_2_fe, char * l2_p217_3_source, char * l2_p217_4_needle, char * l2_p217_5_modes, char * l2_p217_6_out, char * l2_p217_7_name, FILE * l2_p217_8_rec, int * l2_p217_9_cls, FILE * l2_p217_10_fl)
+      |                                           ~~~~~~~^~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'suite_twins':
+l2src/lmxtool_dry.c:36258:9: warning: variable 'l2_t61' set but not used [-Wunused-but-set-variable]
+36258 |     int l2_t61;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'fixture_suite':
+l2src/lmxtool_dry.c:36864:9: warning: variable 'l2_t11' set but not used [-Wunused-but-set-variable]
+36864 |     int l2_t11;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'suite_split_rows':
+l2src/lmxtool_dry.c:37451:9: warning: variable 'l2_t9' set but not used [-Wunused-but-set-variable]
+37451 |     int l2_t9;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'gate_snapshot':
+l2src/lmxtool_dry.c:38414:9: warning: variable 'l2_t171' set but not used [-Wunused-but-set-variable]
+38414 |     int l2_t171;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:38250:9: warning: variable 'l2_t56' set but not used [-Wunused-but-set-variable]
+38250 |     int l2_t56;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:38179:9: warning: variable 'l2_t7' set but not used [-Wunused-but-set-variable]
+38179 |     int l2_t7;
+      |         ^~~~~
+l2src/lmxtool_dry.c:38107:50: warning: unused parameter 'l2_p228_1_base' [-Wunused-parameter]
+38107 | int gate_snapshot(char * l2_p228_0_stage, char * l2_p228_1_base, char * l2_p228_2_fe, char * l2_p228_3_source, char * l2_p228_4_out)
+      |                                           ~~~~~~~^~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'gate_os_selection':
+l2src/lmxtool_dry.c:38953:9: warning: variable 'l2_t172' set but not used [-Wunused-but-set-variable]
+38953 |     int l2_t172;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:38939:9: warning: variable 'l2_t160' set but not used [-Wunused-but-set-variable]
+38939 |     int l2_t160;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:38915:9: warning: variable 'l2_t143' set but not used [-Wunused-but-set-variable]
+38915 |     int l2_t143;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:38901:9: warning: variable 'l2_t131' set but not used [-Wunused-but-set-variable]
+38901 |     int l2_t131;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:38713:9: warning: variable 'l2_t3' set but not used [-Wunused-but-set-variable]
+38713 |     int l2_t3;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'run_expect':
+l2src/lmxtool_dry.c:39020:9: warning: variable 'l2_t5' set but not used [-Wunused-but-set-variable]
+39020 |     int l2_t5;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'gate':
+l2src/lmxtool_dry.c:39503:9: warning: variable 'l2_t255' set but not used [-Wunused-but-set-variable]
+39503 |     int l2_t255;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:39640:9: warning: variable 'l2_t351' set but not used [-Wunused-but-set-variable]
+39640 |     int l2_t351;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:39609:9: warning: variable 'l2_t327' set but not used [-Wunused-but-set-variable]
+39609 |     int l2_t327;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:39591:9: warning: variable 'l2_t312' set but not used [-Wunused-but-set-variable]
+39591 |     int l2_t312;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:39584:9: warning: variable 'l2_t307' set but not used [-Wunused-but-set-variable]
+39584 |     int l2_t307;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:39417:9: warning: variable 'l2_t199' set but not used [-Wunused-but-set-variable]
+39417 |     int l2_t199;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:39390:9: warning: variable 'l2_t178' set but not used [-Wunused-but-set-variable]
+39390 |     int l2_t178;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:39135:9: warning: variable 'l2_t9' set but not used [-Wunused-but-set-variable]
+39135 |     int l2_t9;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'tool_works':
+l2src/lmxtool_dry.c:40069:9: warning: variable 'l2_t70' set but not used [-Wunused-but-set-variable]
+40069 |     int l2_t70;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:40026:9: warning: variable 'l2_t32' set but not used [-Wunused-but-set-variable]
+40026 |     int l2_t32;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'rebuild':
+l2src/lmxtool_dry.c:41671:9: warning: variable 'l2_t160' set but not used [-Wunused-but-set-variable]
+41671 |     int l2_t160;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c:41599:9: warning: variable 'l2_t95' set but not used [-Wunused-but-set-variable]
+41599 |     int l2_t95;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'parser_bounds_case':
+l2src/lmxtool_dry.c:42998:9: warning: variable 'l2_t37' set but not used [-Wunused-but-set-variable]
+42998 |     int l2_t37;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'os_directory_entries':
+l2src/lmxtool_dry.c:43986:9: warning: variable 'l2_t40' set but not used [-Wunused-but-set-variable]
+43986 |     int l2_t40;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'fpw_parts':
+l2src/lmxtool_dry.c:44726:14: warning: variable 'l2_q1224_byte' set but not used [-Wunused-but-set-variable]
+44726 |     unsigned l2_q1224_byte = 0;
+      |              ^~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'fpw_norm':
+l2src/lmxtool_dry.c:45508:9: warning: variable 'l2_t68' set but not used [-Wunused-but-set-variable]
+45508 |     int l2_t68;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'fpw_deep':
+l2src/lmxtool_dry.c:45910:9: warning: variable 'l2_t51' set but not used [-Wunused-but-set-variable]
+45910 |     int l2_t51;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'dg_publish':
+l2src/lmxtool_dry.c:49492:9: warning: variable 'l2_t2' set but not used [-Wunused-but-set-variable]
+49492 |     int l2_t2;
+      |         ^~~~~
+l2src/lmxtool_dry.c: In function 'docs_match_opcodes':
+l2src/lmxtool_dry.c:50472:9: warning: variable 'l2_t73' set but not used [-Wunused-but-set-variable]
+50472 |     int l2_t73;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'semantics_book_read':
+l2src/lmxtool_dry.c:51811:9: warning: variable 'l2_t25' set but not used [-Wunused-but-set-variable]
+51811 |     int l2_t25;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'docs_semantics_prepare':
+l2src/lmxtool_dry.c:54399:9: warning: variable 'l2_t23' set but not used [-Wunused-but-set-variable]
+54399 |     int l2_t23;
+      |         ^~~~~~
+l2src/lmxtool_dry.c:54488:9: warning: variable 'l2_t85' set but not used [-Wunused-but-set-variable]
+54488 |     int l2_t85;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'docs_semantics_build':
+l2src/lmxtool_dry.c:57419:9: warning: variable 'l2_t218' set but not used [-Wunused-but-set-variable]
+57419 |     int l2_t218;
+      |         ^~~~~~~
+l2src/lmxtool_dry.c: In function 'pi_represented':
+l2src/lmxtool_dry.c:61069:9: warning: variable 'l2_t79' set but not used [-Wunused-but-set-variable]
+61069 |     int l2_t79;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'pi_walk':
+l2src/lmxtool_dry.c:61298:9: warning: variable 'l2_t58' set but not used [-Wunused-but-set-variable]
+61298 |     int l2_t58;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'pi_sources':
+l2src/lmxtool_dry.c:61415:9: warning: variable 'l2_t50' set but not used [-Wunused-but-set-variable]
+61415 |     int l2_t50;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'dl_group':
+l2src/lmxtool_dry.c:62104:9: warning: variable 'l2_t34' set but not used [-Wunused-but-set-variable]
+62104 |     int l2_t34;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'docs_authored_links_check':
+l2src/lmxtool_dry.c:62270:9: warning: variable 'l2_t59' set but not used [-Wunused-but-set-variable]
+62270 |     int l2_t59;
+      |         ^~~~~~
+l2src/lmxtool_dry.c: In function 'l2_program_qualified_at':
+l2src/lmxtool_dry.c:64180:38: warning: unused parameter 'index' [-Wunused-parameter]
+64180 | Lmx * l2_program_qualified_at(size_t index)
+      |                               ~~~~~~~^~~~~
+l2src/lmxtool_dry.c: In function 'l2_m0':
+l2src/lmxtool_dry.c:64220:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+64220 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/lmxtool_dry.c:64219:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+64219 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/lmxtool_dry.c:64218:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+64218 |     void ** l2_xp = 0;
+      |             ^~~~~
+l2src/lmxtool_dry.c:64199:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+64199 |     Lmx * l2_program_unit = node;
+      |           ^~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:64189:29: warning: unused parameter 'self' [-Wunused-parameter]
+64189 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                       ~~~~~~^~~~
+l2src/lmxtool_dry.c:64189:89: warning: unused parameter 'l2_input_refs' [-Wunused-parameter]
+64189 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                 ~~~~~~~~^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:64189:119: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+64189 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:64189:151: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+64189 | int l2_m0(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context)
+      |                                                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'l2_m1':
+l2src/lmxtool_dry.c:65557:11: warning: unused variable 'l2_path175_model0' [-Wunused-variable]
+65557 |     Lmx * l2_path175_model0 = lmx_walk_slot_model(l2_program_arena, self, 2U);
+      |           ^~~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:65556:11: warning: unused variable 'l2_path175_host0' [-Wunused-variable]
+65556 |     Lmx * l2_path175_host0 = l2_pst;
+      |           ^~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:65319:12: warning: variable 'l2_t136' set but not used [-Wunused-but-set-variable]
+65319 |     char * l2_t136 = 0;
+      |            ^~~~~~~
+l2src/lmxtool_dry.c:65141:11: warning: unused variable 'l2_path105_model0' [-Wunused-variable]
+65141 |     Lmx * l2_path105_model0 = lmx_walk_slot_model(l2_program_arena, self, 2U);
+      |           ^~~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:65140:11: warning: unused variable 'l2_path105_host0' [-Wunused-variable]
+65140 |     Lmx * l2_path105_host0 = l2_pst;
+      |           ^~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:65972:12: warning: unused variable 'l2_t246' [-Wunused-variable]
+65972 |     size_t l2_t246 = l2_q3_n;
+      |            ^~~~~~~
+l2src/lmxtool_dry.c:64905:13: warning: variable 'l2_t73' set but not used [-Wunused-but-set-variable]
+64905 |     char ** l2_t73 = 0;
+      |             ^~~~~~
+l2src/lmxtool_dry.c:64439:11: warning: unused variable 'l2_t2' [-Wunused-variable]
+64439 |     Lmx * l2_t2 = (((Lmx *)(& (l2_cv2)) -> ref));
+      |           ^~~~~
+l2src/lmxtool_dry.c:64422:13: warning: unused variable 'l2_xp' [-Wunused-variable]
+64422 |     void ** l2_xp = 0;
+      |             ^~~~~
+l2src/lmxtool_dry.c:64317:11: warning: unused variable 'l2_h3' [-Wunused-variable]
+64317 |     Lmx * l2_h3 = l2_gp70;
+      |           ^~~~~
+l2src/lmxtool_dry.c:64316:11: warning: unused variable 'l2_h2' [-Wunused-variable]
+64316 |     Lmx * l2_h2 = l2_gp74;
+      |           ^~~~~
+l2src/lmxtool_dry.c:64315:11: warning: unused variable 'l2_h1' [-Wunused-variable]
+64315 |     Lmx * l2_h1 = l2_gp76;
+      |           ^~~~~
+l2src/lmxtool_dry.c:64314:11: warning: unused variable 'l2_h0' [-Wunused-variable]
+64314 |     Lmx * l2_h0 = l2_gp72;
+      |           ^~~~~
+l2src/lmxtool_dry.c:64259:11: warning: unused variable 'l2_program_unit' [-Wunused-variable]
+64259 |     Lmx * l2_program_unit = self;
+      |           ^~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:64253:11: warning: unused variable 'l2_mqleaves' [-Wunused-variable]
+64253 |     Lmx * l2_mqleaves[1];
+      |           ^~~~~~~~~~~
+l2src/lmxtool_dry.c:64252:9: warning: unused variable 'l2_mqopaque' [-Wunused-variable]
+64252 |     int l2_mqopaque[7];
+      |         ^~~~~~~~~~~
+l2src/lmxtool_dry.c:64251:16: warning: unused variable 'l2_mqpending' [-Wunused-variable]
+64251 |     LmxCopyMap l2_mqpending;
+      |                ^~~~~~~~~~~~
+l2src/lmxtool_dry.c:64250:11: warning: unused variable 'l2_mqcopy' [-Wunused-variable]
+64250 |     Lmx * l2_mqcopy = 0;
+      |           ^~~~~~~~~
+l2src/lmxtool_dry.c:64249:11: warning: unused variable 'l2_mqhold' [-Wunused-variable]
+64249 |     Lmx * l2_mqhold = 0;
+      |           ^~~~~~~~~
+l2src/lmxtool_dry.c:64248:11: warning: unused variable 'l2_mqprofile' [-Wunused-variable]
+64248 |     Lmx * l2_mqprofile = 0;
+      |           ^~~~~~~~~~~~
+l2src/lmxtool_dry.c:64247:11: warning: unused variable 'l2_margs' [-Wunused-variable]
+64247 |     Lmx * l2_margs = 0;
+      |           ^~~~~~~~
+l2src/lmxtool_dry.c:64246:13: warning: unused variable 'l2_mxp' [-Wunused-variable]
+64246 |     void ** l2_mxp = 0;
+      |             ^~~~~~
+l2src/lmxtool_dry.c:64245:11: warning: unused variable 'l2_mbody' [-Wunused-variable]
+64245 |     Lmx * l2_mbody = 0;
+      |           ^~~~~~~~
+l2src/lmxtool_dry.c:64244:11: warning: unused variable 'l2_mresult' [-Wunused-variable]
+64244 |     Lmx * l2_mresult = 0;
+      |           ^~~~~~~~~~
+l2src/lmxtool_dry.c:64243:9: warning: unused variable 'l2_mstatus' [-Wunused-variable]
+64243 |     int l2_mstatus = 0;
+      |         ^~~~~~~~~~
+l2src/lmxtool_dry.c:64242:11: warning: unused variable 'l2_mprofiles' [-Wunused-variable]
+64242 |     Lmx * l2_mprofiles[0];
+      |           ^~~~~~~~~~~~
+l2src/lmxtool_dry.c:64241:11: warning: unused variable 'l2_mops' [-Wunused-variable]
+64241 |     Lmx * l2_mops[0];
+      |           ^~~~~~~
+l2src/lmxtool_dry.c:64234:17: warning: unused parameter 'node' [-Wunused-parameter]
+64234 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |           ~~~~~~^~~~
+l2src/lmxtool_dry.c:64234:89: warning: unused parameter 'l2_input_refs' [-Wunused-parameter]
+64234 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                 ~~~~~~~~^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:64234:119: warning: unused parameter 'l2_input_values' [-Wunused-parameter]
+64234 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:64234:151: warning: unused parameter 'l2_result_context' [-Wunused-parameter]
+64234 | int l2_m1(Lmx * node, Lmx * self, LmxArena * l2_call_arena, Lmx * l2_call_code, void ** l2_input_refs, LmxWalkValue * l2_input_values, LmxWalkValue * l2_result_context, Lmx ** l2_out_throw)
+      |                                                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'l2_m0_tr':
+l2src/lmxtool_dry.c:66142:15: warning: comparison of unsigned expression in '< 0' is always false [-Wtype-limits]
+66142 |     if (nargs < 0U || nargs > 0U || out == 0) {
+      |               ^
+l2src/lmxtool_dry.c:66139:63: warning: unused parameter 'dest' [-Wunused-parameter]
+66139 | int l2_m0_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                        ~~~~~~~^~~~
+l2src/lmxtool_dry.c: In function 'l2_m1_tr':
+l2src/lmxtool_dry.c:66173:15: warning: comparison of unsigned expression in '< 0' is always false [-Wtype-limits]
+66173 |     if (nargs < 0U || nargs > 0U || out == 0) {
+      |               ^
+l2src/lmxtool_dry.c:66170:63: warning: unused parameter 'dest' [-Wunused-parameter]
+66170 | int l2_m1_tr(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                        ~~~~~~~^~~~
+l2src/lmxtool_dry.c: In function 'l2_msend0':
+l2src/lmxtool_dry.c:66210:22: warning: unused parameter 'owner' [-Wunused-parameter]
+66210 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |               ~~~~~~~^~~~~
+l2src/lmxtool_dry.c:66210:64: warning: unused parameter 'dest' [-Wunused-parameter]
+66210 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                         ~~~~~~~^~~~
+l2src/lmxtool_dry.c:66210:78: warning: unused parameter 'out' [-Wunused-parameter]
+66210 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                      ~~~~~~~~^~~
+l2src/lmxtool_dry.c:66210:116: warning: unused parameter 'lmx_call_code' [-Wunused-parameter]
+66210 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                              ~~~~~~^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:66210:146: warning: unused parameter 'lmx_input_values' [-Wunused-parameter]
+66210 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                   ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:66210:179: warning: unused parameter 'lmx_result_context' [-Wunused-parameter]
+66210 | int l2_msend0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'l2_uDB064716695E5D4B_frames0':
+l2src/lmxtool_dry.c:66283:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+66283 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/lmxtool_dry.c:66282:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+66282 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/lmxtool_dry.c:66281:11: warning: unused variable 'l2_fkid' [-Wunused-variable]
+66281 |     Lmx * l2_fkid = 0;
+      |           ^~~~~~~
+l2src/lmxtool_dry.c:66280:13: warning: unused variable 'l2_entry_slot' [-Wunused-variable]
+66280 |     void ** l2_entry_slot = 0;
+      |             ^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:66279:11: warning: unused variable 'l2_entry_leaf' [-Wunused-variable]
+66279 |     Lmx * l2_entry_leaf = 0;
+      |           ^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:66277:69: warning: unused parameter 'l2_entry_unit' [-Wunused-parameter]
+66277 | int l2_uDB064716695E5D4B_frames0(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc0)
+      |                                                               ~~~~~~^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:66277:91: warning: unused parameter 'l2_nsp' [-Wunused-parameter]
+66277 | int l2_uDB064716695E5D4B_frames0(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc0)
+      |                                                                                    ~~~~~~~^~~~~~
+l2src/lmxtool_dry.c: In function 'l2_uDB064716695E5D4B_frames1':
+l2src/lmxtool_dry.c:66302:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+66302 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/lmxtool_dry.c:66301:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+66301 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/lmxtool_dry.c:66300:11: warning: unused variable 'l2_fkid' [-Wunused-variable]
+66300 |     Lmx * l2_fkid = 0;
+      |           ^~~~~~~
+l2src/lmxtool_dry.c:66298:11: warning: unused variable 'l2_entry_leaf' [-Wunused-variable]
+66298 |     Lmx * l2_entry_leaf = 0;
+      |           ^~~~~~~~~~~~~
+l2src/lmxtool_dry.c:66296:69: warning: unused parameter 'l2_entry_unit' [-Wunused-parameter]
+66296 | int l2_uDB064716695E5D4B_frames1(LmxArena * l2_program_arena, Lmx * l2_entry_unit, Lmx ** l2_nsp, Lmx * l2_sc1, Lmx * l2_sc2, Lmx * l2_sc3, Lmx * l2_sc4, Lmx * l2_sc5)
+      |                                                               ~~~~~~^~~~~~~~~~~~~
+l2src/lmxtool_dry.c: In function 'l2_program_build':
+l2src/lmxtool_dry.c:68319:11: warning: variable 'l2_b3' set but not used [-Wunused-but-set-variable]
+68319 |     Lmx * l2_b3 = 0;
+      |           ^~~~~
+l2src/lmxtool_dry.c:68318:11: warning: variable 'l2_b2' set but not used [-Wunused-but-set-variable]
+68318 |     Lmx * l2_b2 = 0;
+      |           ^~~~~
+l2src/lmxtool_dry.c:68317:11: warning: variable 'l2_b1' set but not used [-Wunused-but-set-variable]
+68317 |     Lmx * l2_b1 = 0;
+      |           ^~~~~
+l2src/lmxtool_dry.c:68316:11: warning: variable 'l2_b0' set but not used [-Wunused-but-set-variable]
+68316 |     Lmx * l2_b0 = 0;
+      |           ^~~~~
+l2src/lmxtool_dry.c:68315:9: warning: unused variable 'l2_qual_status' [-Wunused-variable]
+68315 |     int l2_qual_status = 0;
+      |         ^~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:68314:19: warning: unused variable 'l2_ulong_probe' [-Wunused-variable]
+68314 |     unsigned long l2_ulong_probe = 0U;
+      |                   ^~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:68313:12: warning: unused variable 'l2_profile_char' [-Wunused-variable]
+68313 |     char * l2_profile_char = 0;
+      |            ^~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:68312:16: warning: unused variable 'l2_profile_array' [-Wunused-variable]
+68312 |     LmxArray * l2_profile_array = 0;
+      |                ^~~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:68311:12: warning: unused variable 'l2_profile_refs' [-Wunused-variable]
+68311 |     void * l2_profile_refs = 0;
+      |            ^~~~~~~~~~~~~~~
+l2src/lmxtool_dry.c:68307:13: warning: unused variable 'l2_pxp' [-Wunused-variable]
+68307 |     void ** l2_pxp = 0;
+      |             ^~~~~~
+l2src/lmxtool_dry.c:68306:11: warning: unused variable 'l2_pst' [-Wunused-variable]
+68306 |     Lmx * l2_pst = 0;
+      |           ^~~~~~
+l2src/lmxtool_dry.c:68305:11: warning: unused variable 'l2_fkid' [-Wunused-variable]
+68305 |     Lmx * l2_fkid = 0;
+      |           ^~~~~~~
+l2src/lmxtool_dry.c:68304:11: warning: unused variable 'l2_ebr' [-Wunused-variable]
+68304 |     Lmx * l2_ebr = 0;
+      |           ^~~~~~
+l2src/lmxtool_dry.c:68299:59: warning: unused parameter 'settings' [-Wunused-parameter]
+68299 | int l2_program_build(LmxArena * arena, Lmx * graph, Lmx * settings)
+      |                                                     ~~~~~~^~~~~~~~
+l2src/lmxtool_dry.c: In function 'uc_lower_equal':
+l2src/lmxtool_dry.c:46962:1: warning: control reaches end of non-void function [-Wreturn-type]
+46962 | }
+      | ^
+l2src/lmxtool_dry.c: In function 'dp_links_equal':
+l2src/lmxtool_dry.c:52393:1: warning: control reaches end of non-void function [-Wreturn-type]
+52393 | }
+      | ^
+l2src/lmxtool_dry.c: In function 'dp_matches_equal':
+l2src/lmxtool_dry.c:52478:1: warning: control reaches end of non-void function [-Wreturn-type]
+52478 | }
+      | ^
+l2src/lmxtool_dry.c: In function 'dr_unique_anchors':
+l2src/lmxtool_dry.c:54658:1: warning: control reaches end of non-void function [-Wreturn-type]
+54658 | }
+      | ^

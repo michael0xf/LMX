@@ -1,0 +1,3 @@
+if: settingsChanged
+    document\schema\libxml2\xmlSchemaValidateSetFilename(vctxt filename)
+    settingsChanged := 0

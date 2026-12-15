@@ -1,0 +1,3 @@
+if: settingsChanged
+    db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(opts str_max_length)
+    settingsChanged := 0

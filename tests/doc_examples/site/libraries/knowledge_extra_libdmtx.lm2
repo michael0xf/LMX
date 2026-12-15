@@ -1,0 +1,5 @@
+EdgeLength:
+    const: edge :@image\barcode\libdmtx\DmtxVector2
+    return: double
+    run:
+        return: image\barcode\libdmtx\dmtxVector2Mag(edge)

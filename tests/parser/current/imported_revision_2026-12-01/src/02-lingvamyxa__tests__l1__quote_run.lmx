@@ -1,0 +1,15 @@
+include: "<stdio.h>"
+external:
+    main:
+        return: int
+        run:
+            c.puts("""a""""b""")
+            c.puts('''a''''b''')
+            c.puts("""x"y""")
+            c.puts("""x""y""")
+            c.puts("""x"""""y""")
+            c.puts("""x""""""y""")
+            c.puts("""a'b""")
+            c.puts("""a\b""")
+            return: 0
+end: external

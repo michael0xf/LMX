@@ -1,0 +1,13 @@
+Parts: 2 7
+Factory:
+    calls :int 0
+    return: lmx
+    produce:
+        \calls += 1
+        return: @Parts
+
+Probe:
+    return: int
+    run:
+        ignored :int (0 && Factory\produce())
+        return: Factory\calls

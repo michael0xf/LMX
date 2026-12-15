@@ -1,0 +1,9 @@
+@: Values (
+    double: d 0.5
+)
+@: main_case (
+    main(
+        Values\d := 2.5
+    )
+)
+main_case\main()

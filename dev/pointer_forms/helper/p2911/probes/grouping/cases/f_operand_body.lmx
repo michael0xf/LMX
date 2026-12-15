@@ -1,0 +1,12 @@
+# f_operand_body: the operand's DATA carries left/depth/right/PRIORITY and an apply body; used infix.
+Case:
+    int: seen 0
+    run:
+        data\seen := 3 myOp 4
+    myOp:
+        left: @int
+        depth: int
+        right: @int
+        PRIORITY: 100
+        apply:
+            return: 7

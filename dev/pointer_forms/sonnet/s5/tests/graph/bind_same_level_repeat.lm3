@@ -1,0 +1,19 @@
+# Повтор объявления на том же уровне — то же место: без правой части 5 сохраняется, с правой частью 7: seen 57.
+# Норма: книга, #shadowing-levels, наблюдение B25.
+# Migration (K13, coder 4 Dec 2026): a second declaration of the variable x on one level is forbidden -- answer 2 at the data
+# opening (book :813, :2526; decision К12, the 1 Dec revision); the header's «то же место» rule is the superseded reading;
+# nothing runs.
+(
+    Observed:
+        int: seen 0
+)
+fn: f () int
+    int: x 5
+    int: x
+    int: a x
+    int: x 7
+    return: a * 10 + x
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := f()
+main()

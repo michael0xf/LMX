@@ -1,0 +1,4 @@
+fn: probe (@[]c.Lmx: m) int
+    @[3]c.Lmx: p 0
+    p := m
+    return: 42

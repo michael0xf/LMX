@@ -1,0 +1,2 @@
+address :@io\input\sdl\SDL_JoystickID io\input\sdl\GetGamepads(count)
+hasAddress :int (address != 0)

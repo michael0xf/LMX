@@ -1,0 +1,7 @@
+AscendingPair:
+    const: first :@number\real\libbf\bf_t
+    const: second :@number\real\libbf\bf_t
+    return: int
+    run:
+        order :int number\real\libbf\cmp(first second)
+        return: order < 0

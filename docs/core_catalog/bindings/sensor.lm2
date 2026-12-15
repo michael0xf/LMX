@@ -1,0 +1,1149 @@
+include: "lmx_native/control_extra_fusion.h"
+include: "lmx_native/platform_extra_sdl3.h"
+
+sensor:
+    fusion:
+        FusionAhrs:
+            lmxType :[]char "FusionAhrs"
+            cType :[]char "FusionAhrs"
+            cRole :[]char "any"
+            header :[]char "FusionAhrs.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionAhrsFlags:
+            lmxType :[]char "FusionAhrsFlags"
+            cType :[]char "FusionAhrsFlags"
+            cRole :[]char "any"
+            header :[]char "FusionAhrs.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionAhrsInternalStates:
+            lmxType :[]char "FusionAhrsInternalStates"
+            cType :[]char "FusionAhrsInternalStates"
+            cRole :[]char "any"
+            header :[]char "FusionAhrs.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionAhrsSettings:
+            lmxType :[]char "FusionAhrsSettings"
+            cType :[]char "FusionAhrsSettings"
+            cRole :[]char "any"
+            header :[]char "FusionAhrs.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionBias:
+            lmxType :[]char "FusionBias"
+            cType :[]char "FusionBias"
+            cRole :[]char "any"
+            header :[]char "FusionBias.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionBiasSettings:
+            lmxType :[]char "FusionBiasSettings"
+            cType :[]char "FusionBiasSettings"
+            cRole :[]char "any"
+            header :[]char "FusionBias.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionConvention:
+            lmxType :[]char "FusionConvention"
+            cType :[]char "FusionConvention"
+            cRole :[]char "any"
+            header :[]char "FusionCompass.h|FusionConvention.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionConvention.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionEuler:
+            lmxType :[]char "FusionEuler"
+            cType :[]char "FusionEuler"
+            cRole :[]char "any"
+            header :[]char "FusionMath.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionMatrix:
+            lmxType :[]char "FusionMatrix"
+            cType :[]char "FusionMatrix"
+            cRole :[]char "any"
+            header :[]char "FusionMath.h|FusionModel.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionQuaternion:
+            lmxType :[]char "FusionQuaternion"
+            cType :[]char "FusionQuaternion"
+            cRole :[]char "any"
+            header :[]char "FusionAhrs.h|FusionMath.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionRemapAlignment:
+            lmxType :[]char "FusionRemapAlignment"
+            cType :[]char "FusionRemapAlignment"
+            cRole :[]char "any"
+            header :[]char "FusionRemap.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionVector:
+            lmxType :[]char "FusionVector"
+            cType :[]char "FusionVector"
+            cRole :[]char "any"
+            header :[]char "FusionAhrs.h|FusionBias.h|FusionCompass.h|FusionMath.h|FusionModel.h|FusionRemap.h"
+            binding :[]char "native_alias"
+            component :[]char "control_extra:fusion"
+            target :[]char "LMX::fusion"
+            source :[]char "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        case:
+            FusionAhrs_ptr_const_arguments:
+                ahrs_to_void:
+                    const: ahrs :@FusionAhrs
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    # Initialises the AHRS structure.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_c67c71481b79fcca
+                    FusionAhrsInitialise:
+                        c.FusionAhrsInitialise(ahrs)
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    # Restarts the AHRS algorithm.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_7ff3f79cec07aebb
+                    FusionAhrsRestart:
+                        c.FusionAhrsRestart(ahrs)
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    # Skips startup. This function is intended to be called before the first algorithm update when the initial
+                    # orientation is already known.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_78a42c12935d4572
+                    FusionAhrsSkipStartup:
+                        c.FusionAhrsSkipStartup(ahrs)
+            ---
+            FusionBias_ptr_const_arguments:
+                bias_to_void:
+                    const: bias :@FusionBias
+                    # Arguments:
+                    #   bias (FusionBias * const): Bias structure.
+                    # Initialises the bias structure.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_34fbc5f6932b6c23
+                    FusionBiasInitialise:
+                        c.FusionBiasInitialise(bias)
+            ---
+            const_FusionAhrs_ptr_const_arguments:
+                ahrs_to_FusionAhrsFlags:
+                    const: ahrs :@FusionAhrs
+                    return: FusionAhrsFlags
+                    # Arguments:
+                    #   ahrs (const FusionAhrs * const): AHRS structure.
+                    # Returns the flags.
+                    # Result: Flags.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_8e43735e0344f0a3
+                    FusionAhrsGetFlags:
+                        return: c.FusionAhrsGetFlags(ahrs)
+                ---
+                ahrs_to_FusionAhrsInternalStates:
+                    const: ahrs :@FusionAhrs
+                    return: FusionAhrsInternalStates
+                    # Arguments:
+                    #   ahrs (const FusionAhrs * const): AHRS structure.
+                    # Returns the internal states.
+                    # Result: Internal states.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_31623832b395a578
+                    FusionAhrsGetInternalStates:
+                        return: c.FusionAhrsGetInternalStates(ahrs)
+                ---
+                ahrs_to_FusionQuaternion:
+                    const: ahrs :@FusionAhrs
+                    return: FusionQuaternion
+                    # Arguments:
+                    #   ahrs (const FusionAhrs * const): AHRS structure.
+                    # Returns the quaternion.
+                    # Result: Quaternion.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_5e37f6e3b0ff843b
+                    FusionAhrsGetQuaternion:
+                        return: c.FusionAhrsGetQuaternion(ahrs)
+                ---
+                ahrs_to_FusionVector:
+                    const: ahrs :@FusionAhrs
+                    return: FusionVector
+                    # Arguments:
+                    #   ahrs (const FusionAhrs * const): AHRS structure.
+                    # Returns the earth acceleration.
+                    # Result: Earth acceleration in g.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_42ea576fdd179681
+                    FusionAhrsGetEarthAcceleration:
+                        return: c.FusionAhrsGetEarthAcceleration(ahrs)
+                    # Arguments:
+                    #   ahrs (const FusionAhrs * const): AHRS structure.
+                    # Returns the direction of gravity.
+                    # Result: Direction of gravity as a unit vector.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_be1318cb7cc1a833
+                    FusionAhrsGetGravity:
+                        return: c.FusionAhrsGetGravity(ahrs)
+                    # Arguments:
+                    #   ahrs (const FusionAhrs * const): AHRS structure.
+                    # Returns the linear acceleration.
+                    # Result: Linear acceleration in g.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_3271a64aea65db7a
+                    FusionAhrsGetLinearAcceleration:
+                        return: c.FusionAhrsGetLinearAcceleration(ahrs)
+            ---
+            const_FusionBias_ptr_const_arguments:
+                bias_to_FusionVector:
+                    const: bias :@FusionBias
+                    return: FusionVector
+                    # Arguments:
+                    #   bias (const FusionBias * const): Bias structure.
+                    # Returns the gyroscope offset.
+                    # Result: Gyroscope offset in degrees per second.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_be0112f7c0cc6633
+                    FusionBiasGetOffset:
+                        return: c.FusionBiasGetOffset(bias)
+            ---
+            const_FusionConvention_arguments:
+                convention_to_const_char_ptr:
+                    const: convention :FusionConvention
+                    return: const: @char
+                    # Arguments:
+                    #   convention (const FusionConvention): Earth axes convention.
+                    # Returns a string representation of the earth axes convention.
+                    # Result: String representation of the earth axes convention.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_05764c99e17b0f39
+                    FusionConventionToString:
+                        return: c.FusionConventionToString(convention)
+            ---
+            const_FusionQuaternion_arguments:
+                ab_to_FusionQuaternion:
+                    const: FusionQuaternion: a b
+                    return: FusionQuaternion
+                    # Arguments:
+                    #   a (const FusionQuaternion): Quaternion a.
+                    #   b (const FusionQuaternion): Quaternion b.
+                    # Returns the sum of two quaternions.
+                    # Result: Sum of two quaternions.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_b4c472f1e46a1b36
+                    FusionQuaternionAdd:
+                        return: c.FusionQuaternionAdd(a b)
+                    # Arguments:
+                    #   a (const FusionQuaternion): Quaternion a.
+                    #   b (const FusionQuaternion): Quaternion b.
+                    # Returns the Hadamard (element-wise) product.
+                    # Result: Hadamard (element-wise) product.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_72c8501d62a919ac
+                    FusionQuaternionHadamard:
+                        return: c.FusionQuaternionHadamard(a b)
+                    # Arguments:
+                    #   a (const FusionQuaternion): Quaternion a.
+                    #   b (const FusionQuaternion): Quaternion b.
+                    # Returns the quaternion product: a * b.
+                    # Result: Quaternion product.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_6ae9c3e734513099
+                    FusionQuaternionProduct:
+                        return: c.FusionQuaternionProduct(a b)
+                ---
+                q_to_FusionEuler:
+                    const: q :FusionQuaternion
+                    return: FusionEuler
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    # Converts a quaternion to Euler angles.
+                    # Result: Euler angles.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_03c4e193bdcaf6ff
+                    FusionQuaternionToEuler:
+                        return: c.FusionQuaternionToEuler(q)
+                ---
+                q_to_FusionMatrix:
+                    const: q :FusionQuaternion
+                    return: FusionMatrix
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    # Converts a quaternion to a rotation matrix.
+                    # Result: Rotation matrix.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_e0e0ed3c0b0faf65
+                    FusionQuaternionToMatrix:
+                        return: c.FusionQuaternionToMatrix(q)
+                ---
+                q_to_FusionQuaternion:
+                    const: q :FusionQuaternion
+                    return: FusionQuaternion
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    # Returns the normalised quaternion.
+                    # Result: Normalised quaternion.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_57cacfb8e74f78b1
+                    FusionQuaternionNormalise:
+                        return: c.FusionQuaternionNormalise(q)
+                ---
+                q_to_float:
+                    const: q :FusionQuaternion
+                    return: float
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    # Returns the quaternion norm.
+                    # Result: Quaternion norm.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_201b67b38aa81548
+                    FusionQuaternionNorm:
+                        return: c.FusionQuaternionNorm(q)
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    # Returns the quaternion norm squared.
+                    # Result: Quaternion norm squared.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_75befd6da64c69ed
+                    FusionQuaternionNormSquared:
+                        return: c.FusionQuaternionNormSquared(q)
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    # Returns the sum of the elements.
+                    # Result: Sum of the elements.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_2cf6f6c42310e9ac
+                    FusionQuaternionSum:
+                        return: c.FusionQuaternionSum(q)
+            ---
+            const_FusionRemapAlignment_arguments:
+                alignment_to_const_char_ptr:
+                    const: alignment :FusionRemapAlignment
+                    return: const: @char
+                    # Arguments:
+                    #   alignment (const FusionRemapAlignment): Alignment.
+                    # Returns a string representation of the alignment.
+                    # Result: String representation of the alignment.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_6b842cf432c65c1e
+                    FusionRemapAlignmentToString:
+                        return: c.FusionRemapAlignmentToString(alignment)
+            ---
+            const_FusionVector_arguments:
+                ab_to_FusionVector:
+                    const: FusionVector: a b
+                    return: FusionVector
+                    # Arguments:
+                    #   a (const FusionVector): Vector a.
+                    #   b (const FusionVector): Vector b.
+                    # Returns the sum of two vectors.
+                    # Result: Sum of two vectors.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_c7ea014fad2437f9
+                    FusionVectorAdd:
+                        return: c.FusionVectorAdd(a b)
+                    # Arguments:
+                    #   a (const FusionVector): Vector a.
+                    #   b (const FusionVector): Vector b.
+                    # Returns the cross product: a cross b.
+                    # Result: Cross product.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_7889087a92396a4d
+                    FusionVectorCross:
+                        return: c.FusionVectorCross(a b)
+                    # Arguments:
+                    #   a (const FusionVector): Vector a.
+                    #   b (const FusionVector): Vector b.
+                    # Returns the Hadamard (element-wise) product.
+                    # Result: Hadamard (element-wise) product.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_20d9d586701c5734
+                    FusionVectorHadamard:
+                        return: c.FusionVectorHadamard(a b)
+                    # Arguments:
+                    #   a (const FusionVector): Vector a.
+                    #   b (const FusionVector): Vector b.
+                    # Returns the subtraction of two vectors: a - b.
+                    # Result: Subtraction of two vectors.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_76a3850b6af6b646
+                    FusionVectorSubtract:
+                        return: c.FusionVectorSubtract(a b)
+                ---
+                ab_to_float:
+                    const: FusionVector: a b
+                    return: float
+                    # Arguments:
+                    #   a (const FusionVector): Vector a.
+                    #   b (const FusionVector): Vector b.
+                    # Returns the dot product.
+                    # Result: Dot product.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_b6b28cbf2b9567e5
+                    FusionVectorDot:
+                        return: c.FusionVectorDot(a b)
+                ---
+                ab_to_native_bool:
+                    const: FusionVector: a b
+                    return: native_bool
+                    # Arguments:
+                    #   a (const FusionVector): Vector a.
+                    #   b (const FusionVector): Vector b.
+                    # Returns true if the vectors are equal.
+                    # Result: True if the vectors are equal.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_44f740c921eef6bc
+                    FusionVectorEqual:
+                        return: c.FusionVectorEqual(a b)
+                ---
+                v_to_FusionVector:
+                    const: v :FusionVector
+                    return: FusionVector
+                    # Arguments:
+                    #   v (const FusionVector): Vector.
+                    # Returns the normalised vector.
+                    # Result: Normalised vector.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_0b84d7006acb1d6e
+                    FusionVectorNormalise:
+                        return: c.FusionVectorNormalise(v)
+                ---
+                v_to_float:
+                    const: v :FusionVector
+                    return: float
+                    # Arguments:
+                    #   v (const FusionVector): Vector.
+                    # Returns the vector magnitude.
+                    # Result: Vector magnitude.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_a9bea39014c06d51
+                    FusionVectorNorm:
+                        return: c.FusionVectorNorm(v)
+                    # Arguments:
+                    #   v (const FusionVector): Vector.
+                    # Returns the vector magnitude squared.
+                    # Result: Vector magnitude squared.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_a94df8d27e4f179c
+                    FusionVectorNormSquared:
+                        return: c.FusionVectorNormSquared(v)
+                    # Arguments:
+                    #   v (const FusionVector): Vector.
+                    # Returns the sum of the elements.
+                    # Result: Sum of the elements.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_c46b4c0d52f40eed
+                    FusionVectorSum:
+                        return: c.FusionVectorSum(v)
+                ---
+                v_to_native_bool:
+                    const: v :FusionVector
+                    return: native_bool
+                    # Arguments:
+                    #   v (const FusionVector): Vector.
+                    # Returns true if the vector is zero.
+                    # Result: True if the vector is zero.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_dae2363464d74ddf
+                    FusionVectorIsZero:
+                        return: c.FusionVectorIsZero(v)
+            ---
+            const_float:
+                degrees_to_float:
+                    const: degrees :float
+                    return: float
+                    # Arguments:
+                    #   degrees (const float): Degrees.
+                    # Converts degrees to radians.
+                    # Result: Radians.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d
+                    FusionDegreesToRadians:
+                        return: c.FusionDegreesToRadians(degrees)
+                ---
+                radians_to_float:
+                    const: radians :float
+                    return: float
+                    # Arguments:
+                    #   radians (const float): Radians.
+                    # Converts radians to degrees.
+                    # Result: Degrees.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_35c7a1c25d1d4f6d
+                    FusionRadiansToDegrees:
+                        return: c.FusionRadiansToDegrees(radians)
+                ---
+                value_to_float:
+                    const: value :float
+                    return: float
+                    # Arguments:
+                    #   value (const float): Value.
+                    # Returns the arc sine of a value. Out of range values are clamped to avoid a NaN result.
+                    # Result: Arc sine of the value.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_b18000eeb1985988
+                    FusionArcSin:
+                        return: c.FusionArcSin(value)
+                ---
+                x_to_float:
+                    const: x :float
+                    return: float
+                    # Arguments:
+                    #   x (const float): Operand.
+                    # Calculates the reciprocal of the square root. See https://pizer.wordpress.com/2008/10/12/fast-inverse-square-
+                    # root/
+                    # Result: Reciprocal of the square root of x.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_ec8de1bb8135359f
+                    FusionFastInverseSqrt:
+                        return: c.FusionFastInverseSqrt(x)
+            ---
+            mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const:
+                ahrs_settings_to_void:
+                    const: ahrs :@FusionAhrs
+                    const: settings :@FusionAhrsSettings
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    #   settings (const FusionAhrsSettings * const): Settings.
+                    # Sets the settings.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_59fca9fc6c8a3e2f
+                    FusionAhrsSetSettings:
+                        c.FusionAhrsSetSettings(ahrs settings)
+            ---
+            mixed_FusionAhrs_ptr_const_const_FusionQuaternion:
+                ahrs_quaternion_to_void:
+                    const: ahrs :@FusionAhrs
+                    const: quaternion :FusionQuaternion
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    #   quaternion (const FusionQuaternion): Quaternion.
+                    # Sets the quaternion.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_9fa27daae68e38bf
+                    FusionAhrsSetQuaternion:
+                        c.FusionAhrsSetQuaternion(ahrs quaternion)
+            ---
+            mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector:
+                ahrs_gyroscope_accelerometer_to_void:
+                    const: ahrs :@FusionAhrs
+                    const: FusionVector: gyroscope accelerometer
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    #   gyroscope (const FusionVector): Gyroscope in degrees per second.
+                    #   accelerometer (const FusionVector): Accelerometer in g.
+                    # Updates the AHRS algorithm using the gyroscope and accelerometer.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_54055d5cdb39db85
+                    FusionAhrsUpdateNoMagnetometer:
+                        c.FusionAhrsUpdateNoMagnetometer(ahrs gyroscope accelerometer)
+            ---
+            mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector:
+                ahrs_gyroscope_accelerometer_magnetometer_to_void:
+                    const: ahrs :@FusionAhrs
+                    const: FusionVector: gyroscope accelerometer magnetometer
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    #   gyroscope (const FusionVector): Gyroscope in degrees per second.
+                    #   accelerometer (const FusionVector): Accelerometer in g.
+                    #   magnetometer (const FusionVector): Magnetometer in any calibrated units.
+                    # Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_1cd9124b3ec908f2
+                    FusionAhrsUpdate:
+                        c.FusionAhrsUpdate(ahrs gyroscope accelerometer magnetometer)
+            ---
+            mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float:
+                ahrs_gyroscope_accelerometer_heading_to_void:
+                    const: ahrs :@FusionAhrs
+                    const: FusionVector: gyroscope accelerometer
+                    const: heading :float
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    #   gyroscope (const FusionVector): Gyroscope in degrees per second.
+                    #   accelerometer (const FusionVector): Accelerometer in g.
+                    #   heading (const float): Heading in degrees.
+                    # Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_8c2330c4add6a873
+                    FusionAhrsUpdateExternalHeading:
+                        c.FusionAhrsUpdateExternalHeading(ahrs gyroscope accelerometer heading)
+            ---
+            mixed_FusionAhrs_ptr_const_const_float:
+                ahrs_heading_to_void:
+                    const: ahrs :@FusionAhrs
+                    const: heading :float
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    #   heading (const float): Heading in degrees.
+                    # Sets the heading.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_f5c7bea81bbc53e6
+                    FusionAhrsSetHeading:
+                        c.FusionAhrsSetHeading(ahrs heading)
+                ---
+                ahrs_samplePeriod_to_void:
+                    const: ahrs :@FusionAhrs
+                    const: samplePeriod :float
+                    # Arguments:
+                    #   ahrs (FusionAhrs * const): AHRS structure.
+                    #   samplePeriod (const float): Sample period in seconds.
+                    # Sets the sample period. The sample period must be approximately equal to the current settings. This function is
+                    # intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_e44944b8c962200d
+                    FusionAhrsSetSamplePeriod:
+                        c.FusionAhrsSetSamplePeriod(ahrs samplePeriod)
+            ---
+            mixed_FusionBias_ptr_const_FusionVector:
+                bias_gyroscope_to_FusionVector:
+                    const: bias :@FusionBias
+                    gyroscope :FusionVector
+                    return: FusionVector
+                    # Arguments:
+                    #   bias (FusionBias * const): Bias structure.
+                    #   gyroscope (FusionVector): Gyroscope in degrees per second.
+                    # Updates the bias algorithm and returns the offset-corrected gyroscope. This function must be called for every
+                    # gyroscope sample at the configured sample rate.
+                    # Result: Offset-corrected gyroscope in degrees per second.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_59c9f5d3e31cdfd0
+                    FusionBiasUpdate:
+                        return: c.FusionBiasUpdate(bias gyroscope)
+            ---
+            mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const:
+                bias_settings_to_void:
+                    const: bias :@FusionBias
+                    const: settings :@FusionBiasSettings
+                    # Arguments:
+                    #   bias (FusionBias * const): Bias structure.
+                    #   settings (const FusionBiasSettings * const): Settings.
+                    # Sets the settings.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_dbfb7945985828c5
+                    FusionBiasSetSettings:
+                        c.FusionBiasSetSettings(bias settings)
+            ---
+            mixed_FusionBias_ptr_const_const_FusionVector:
+                bias_offset_to_void:
+                    const: bias :@FusionBias
+                    const: offset :FusionVector
+                    # Arguments:
+                    #   bias (FusionBias * const): Bias structure.
+                    #   offset (const FusionVector): Gyroscope offset in degrees per second.
+                    # Sets the gyroscope offset.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_9162f777b693ce80
+                    FusionBiasSetOffset:
+                        c.FusionBiasSetOffset(bias offset)
+            ---
+            mixed_const_FusionMatrix_const_FusionVector:
+                mv_to_FusionVector:
+                    const: m :FusionMatrix
+                    const: v :FusionVector
+                    return: FusionVector
+                    # Arguments:
+                    #   m (const FusionMatrix): Matrix.
+                    #   v (const FusionVector): Vector.
+                    # Returns the multiplication of a matrix and a vector: M * v.
+                    # Result: Multiplication of a matrix and a vector.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_759132bf635fd23f
+                    FusionMatrixMultiply:
+                        return: c.FusionMatrixMultiply(m v)
+            ---
+            mixed_const_FusionMatrix_const_float:
+                ms_to_FusionMatrix:
+                    const: m :FusionMatrix
+                    const: s :float
+                    return: FusionMatrix
+                    # Arguments:
+                    #   m (const FusionMatrix): Matrix.
+                    #   s (const float): Scalar.
+                    # Returns a scaled matrix.
+                    # Result: Scaled matrix.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_4d7830d7412f265f
+                    FusionMatrixScale:
+                        return: c.FusionMatrixScale(m s)
+            ---
+            mixed_const_FusionQuaternion_const_FusionVector:
+                qv_to_FusionQuaternion:
+                    const: q :FusionQuaternion
+                    const: v :FusionVector
+                    return: FusionQuaternion
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    #   v (const FusionVector): Vector.
+                    # Returns the quaternion-vector product: q * v. The vector is treated as a quaternion with w = 0.
+                    # Result: Quaternion-vector product.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_be35048c3fefb59e
+                    FusionQuaternionVectorProduct:
+                        return: c.FusionQuaternionVectorProduct(q v)
+            ---
+            mixed_const_FusionQuaternion_const_float:
+                qs_to_FusionQuaternion:
+                    const: q :FusionQuaternion
+                    const: s :float
+                    return: FusionQuaternion
+                    # Arguments:
+                    #   q (const FusionQuaternion): Quaternion.
+                    #   s (const float): Scalar.
+                    # Returns a scaled quaternion.
+                    # Result: Scaled quaternion.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_9555842eeb11ffbf
+                    FusionQuaternionScale:
+                        return: c.FusionQuaternionScale(q s)
+            ---
+            mixed_const_FusionVector_const_FusionMatrix_const_FusionVector:
+                uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector:
+                    const: uncalibrated :FusionVector
+                    const: softIronMatrix :FusionMatrix
+                    const: hardIronOffset :FusionVector
+                    return: FusionVector
+                    # Arguments:
+                    #   uncalibrated (const FusionVector): Uncalibrated magnetometer.
+                    #   softIronMatrix (const FusionMatrix): Soft-iron matrix.
+                    #   hardIronOffset (const FusionVector): Hard-iron offset.
+                    # Magnetometer sensor model.
+                    # Result: Calibrated magnetometer.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_4771c47c4edbc4f7
+                    FusionModelMagnetic:
+                        return: c.FusionModelMagnetic(uncalibrated softIronMatrix hardIronOffset)
+            ---
+            mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector:
+                uncalibrated_misalignment_sensitivity_offset_to_FusionVector:
+                    const: uncalibrated :FusionVector
+                    const: misalignment :FusionMatrix
+                    const: FusionVector: sensitivity offset
+                    return: FusionVector
+                    # Arguments:
+                    #   uncalibrated (const FusionVector): Uncalibrated gyroscope or accelerometer.
+                    #   misalignment (const FusionMatrix): Misalignment matrix.
+                    #   sensitivity (const FusionVector): Sensitivity.
+                    #   offset (const FusionVector): Offset.
+                    # Gyroscope and accelerometer sensor model.
+                    # Result: Calibrated gyroscope or accelerometer.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_aa61c5d1e387690f
+                    FusionModelInertial:
+                        return: c.FusionModelInertial(uncalibrated misalignment sensitivity offset)
+            ---
+            mixed_const_FusionVector_const_FusionRemapAlignment:
+                sensor_alignment_to_FusionVector:
+                    const: sensor :FusionVector
+                    const: alignment :FusionRemapAlignment
+                    return: FusionVector
+                    # Arguments:
+                    #   sensor (const FusionVector): Sensor.
+                    #   alignment (const FusionRemapAlignment): Alignment.
+                    # Remaps the sensor axes to the body frame.
+                    # Result: Sensor remapped to the body frame.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_2f13d24f58d1e3fa
+                    FusionRemap:
+                        return: c.FusionRemap(sensor alignment)
+            ---
+            mixed_const_FusionVector_const_FusionVector_const_FusionConvention:
+                accelerometer_magnetometer_convention_to_float:
+                    const: FusionVector: accelerometer magnetometer
+                    const: convention :FusionConvention
+                    return: float
+                    # Arguments:
+                    #   accelerometer (const FusionVector): Accelerometer in any calibrated units.
+                    #   magnetometer (const FusionVector): Magnetometer in any calibrated units.
+                    #   convention (const FusionConvention): Earth axes convention.
+                    # Calculates magnetic heading.
+                    # Result: Magnetic heading in degrees.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_6a728d8d6d52e9bc
+                    FusionCompass:
+                        return: c.FusionCompass(accelerometer magnetometer convention)
+            ---
+            mixed_const_FusionVector_const_float:
+                vs_to_FusionVector:
+                    const: v :FusionVector
+                    const: s :float
+                    return: FusionVector
+                    # Arguments:
+                    #   v (const FusionVector): Vector.
+                    #   s (const float): Scalar.
+                    # Returns a scaled vector.
+                    # Result: Scaled vector.
+                    # Usage and sources: help/control_extra_fusion.md#method-capi_be8af8241c0f719e
+                    FusionVectorScale:
+                        return: c.FusionVectorScale(v s)
+        ---
+        fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void :: sensor\fusion\case\FusionAhrs_ptr_const_arguments\ahrs_to_void
+        fusion_FusionBias_ptr_const_arguments_bias_to_void :: sensor\fusion\case\FusionBias_ptr_const_arguments\bias_to_void
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsFlags :: sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsFlags
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsInternalStates :: sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsInternalStates
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionQuaternion :: sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionQuaternion
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector :: sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector
+        fusion_const_FusionBias_ptr_const_arguments_bias_to_FusionVector :: sensor\fusion\case\const_FusionBias_ptr_const_arguments\bias_to_FusionVector
+        fusion_const_FusionConvention_arguments_convention_to_const_char_ptr :: sensor\fusion\case\const_FusionConvention_arguments\convention_to_const_char_ptr
+        fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion :: sensor\fusion\case\const_FusionQuaternion_arguments\ab_to_FusionQuaternion
+        fusion_const_FusionQuaternion_arguments_q_to_FusionEuler :: sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionEuler
+        fusion_const_FusionQuaternion_arguments_q_to_FusionMatrix :: sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionMatrix
+        fusion_const_FusionQuaternion_arguments_q_to_FusionQuaternion :: sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionQuaternion
+        fusion_const_FusionQuaternion_arguments_q_to_float :: sensor\fusion\case\const_FusionQuaternion_arguments\q_to_float
+        fusion_const_FusionRemapAlignment_arguments_alignment_to_const_char_ptr :: sensor\fusion\case\const_FusionRemapAlignment_arguments\alignment_to_const_char_ptr
+        fusion_const_FusionVector_arguments_ab_to_FusionVector :: sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector
+        fusion_const_FusionVector_arguments_ab_to_float :: sensor\fusion\case\const_FusionVector_arguments\ab_to_float
+        fusion_const_FusionVector_arguments_ab_to_native_bool :: sensor\fusion\case\const_FusionVector_arguments\ab_to_native_bool
+        fusion_const_FusionVector_arguments_v_to_FusionVector :: sensor\fusion\case\const_FusionVector_arguments\v_to_FusionVector
+        fusion_const_FusionVector_arguments_v_to_float :: sensor\fusion\case\const_FusionVector_arguments\v_to_float
+        fusion_const_FusionVector_arguments_v_to_native_bool :: sensor\fusion\case\const_FusionVector_arguments\v_to_native_bool
+        fusion_const_float_degrees_to_float :: sensor\fusion\case\const_float\degrees_to_float
+        fusion_const_float_radians_to_float :: sensor\fusion\case\const_float\radians_to_float
+        fusion_const_float_value_to_float :: sensor\fusion\case\const_float\value_to_float
+        fusion_const_float_x_to_float :: sensor\fusion\case\const_float\x_to_float
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const_b7d6b136dbb5 :: sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const\ahrs_settings_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionQuaternion_ahrs_quaternion_to_void :: sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionQuaternion\ahrs_quaternion_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_3178d7556af9 :: sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_e977367f9745 :: sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_magnetometer_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_ec3176d961a3 :: sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float\ahrs_gyroscope_accelerometer_heading_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_heading_to_void :: sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_float\ahrs_heading_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_samplePeriod_to_void :: sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_float\ahrs_samplePeriod_to_void
+        fusion_mixed_FusionBias_ptr_const_FusionVector_bias_gyroscope_to_FusionVector :: sensor\fusion\case\mixed_FusionBias_ptr_const_FusionVector\bias_gyroscope_to_FusionVector
+        fusion_mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const_3493d79c60ae :: sensor\fusion\case\mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const\bias_settings_to_void
+        fusion_mixed_FusionBias_ptr_const_const_FusionVector_bias_offset_to_void :: sensor\fusion\case\mixed_FusionBias_ptr_const_const_FusionVector\bias_offset_to_void
+        fusion_mixed_const_FusionMatrix_const_FusionVector_mv_to_FusionVector :: sensor\fusion\case\mixed_const_FusionMatrix_const_FusionVector\mv_to_FusionVector
+        fusion_mixed_const_FusionMatrix_const_float_ms_to_FusionMatrix :: sensor\fusion\case\mixed_const_FusionMatrix_const_float\ms_to_FusionMatrix
+        fusion_mixed_const_FusionQuaternion_const_FusionVector_qv_to_FusionQuaternion :: sensor\fusion\case\mixed_const_FusionQuaternion_const_FusionVector\qv_to_FusionQuaternion
+        fusion_mixed_const_FusionQuaternion_const_float_qs_to_FusionQuaternion :: sensor\fusion\case\mixed_const_FusionQuaternion_const_float\qs_to_FusionQuaternion
+        fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_0d5edead99ef :: sensor\fusion\case\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector\uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector
+        fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_1d42c3d72172 :: sensor\fusion\case\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector\uncalibrated_misalignment_sensitivity_offset_to_FusionVector
+        fusion_mixed_const_FusionVector_const_FusionRemapAlignment_sensor_al_cfe273b09391 :: sensor\fusion\case\mixed_const_FusionVector_const_FusionRemapAlignment\sensor_alignment_to_FusionVector
+        fusion_mixed_const_FusionVector_const_FusionVector_const_FusionConve_8d1a3d97b5e4 :: sensor\fusion\case\mixed_const_FusionVector_const_FusionVector_const_FusionConvention\accelerometer_magnetometer_convention_to_float
+        fusion_mixed_const_FusionVector_const_float_vs_to_FusionVector :: sensor\fusion\case\mixed_const_FusionVector_const_float\vs_to_FusionVector
+        FusionAhrsGetEarthAcceleration :@fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetEarthAcceleration)
+        FusionAhrsGetFlags :@fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsFlags @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsFlags\FusionAhrsGetFlags)
+        FusionAhrsGetGravity :@fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetGravity)
+        FusionAhrsGetInternalStates :@fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsInternalStates @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsInternalStates\FusionAhrsGetInternalStates)
+        FusionAhrsGetLinearAcceleration :@fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetLinearAcceleration)
+        FusionAhrsGetQuaternion :@fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionQuaternion @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionQuaternion\FusionAhrsGetQuaternion)
+        FusionAhrsInitialise :@fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void @(sensor\fusion\case\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsInitialise)
+        FusionAhrsRestart :@fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void @(sensor\fusion\case\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsRestart)
+        FusionAhrsSetHeading :@fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_heading_to_void @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_float\ahrs_heading_to_void\FusionAhrsSetHeading)
+        FusionAhrsSetQuaternion :@fusion_mixed_FusionAhrs_ptr_const_const_FusionQuaternion_ahrs_quaternion_to_void @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionQuaternion\ahrs_quaternion_to_void\FusionAhrsSetQuaternion)
+        FusionAhrsSetSamplePeriod :@fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_samplePeriod_to_void @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_float\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod)
+        FusionAhrsSetSettings :@fusion_mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const_b7d6b136dbb5 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const\ahrs_settings_to_void\FusionAhrsSetSettings)
+        FusionAhrsSkipStartup :@fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void @(sensor\fusion\case\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsSkipStartup)
+        FusionAhrsUpdate :@fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_e977367f9745 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate)
+        FusionAhrsUpdateExternalHeading :@fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_ec3176d961a3 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading)
+        FusionAhrsUpdateNoMagnetometer :@fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_3178d7556af9 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer)
+        FusionArcSin :@fusion_const_float_value_to_float @(sensor\fusion\case\const_float\value_to_float\FusionArcSin)
+        FusionBiasGetOffset :@fusion_const_FusionBias_ptr_const_arguments_bias_to_FusionVector @(sensor\fusion\case\const_FusionBias_ptr_const_arguments\bias_to_FusionVector\FusionBiasGetOffset)
+        FusionBiasInitialise :@fusion_FusionBias_ptr_const_arguments_bias_to_void @(sensor\fusion\case\FusionBias_ptr_const_arguments\bias_to_void\FusionBiasInitialise)
+        FusionBiasSetOffset :@fusion_mixed_FusionBias_ptr_const_const_FusionVector_bias_offset_to_void @(sensor\fusion\case\mixed_FusionBias_ptr_const_const_FusionVector\bias_offset_to_void\FusionBiasSetOffset)
+        FusionBiasSetSettings :@fusion_mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const_3493d79c60ae @(sensor\fusion\case\mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const\bias_settings_to_void\FusionBiasSetSettings)
+        FusionBiasUpdate :@fusion_mixed_FusionBias_ptr_const_FusionVector_bias_gyroscope_to_FusionVector @(sensor\fusion\case\mixed_FusionBias_ptr_const_FusionVector\bias_gyroscope_to_FusionVector\FusionBiasUpdate)
+        FusionCompass :@fusion_mixed_const_FusionVector_const_FusionVector_const_FusionConve_8d1a3d97b5e4 @(sensor\fusion\case\mixed_const_FusionVector_const_FusionVector_const_FusionConvention\accelerometer_magnetometer_convention_to_float\FusionCompass)
+        FusionConventionToString :@fusion_const_FusionConvention_arguments_convention_to_const_char_ptr @(sensor\fusion\case\const_FusionConvention_arguments\convention_to_const_char_ptr\FusionConventionToString)
+        FusionDegreesToRadians :@fusion_const_float_degrees_to_float @(sensor\fusion\case\const_float\degrees_to_float\FusionDegreesToRadians)
+        FusionFastInverseSqrt :@fusion_const_float_x_to_float @(sensor\fusion\case\const_float\x_to_float\FusionFastInverseSqrt)
+        FusionMatrixMultiply :@fusion_mixed_const_FusionMatrix_const_FusionVector_mv_to_FusionVector @(sensor\fusion\case\mixed_const_FusionMatrix_const_FusionVector\mv_to_FusionVector\FusionMatrixMultiply)
+        FusionMatrixScale :@fusion_mixed_const_FusionMatrix_const_float_ms_to_FusionMatrix @(sensor\fusion\case\mixed_const_FusionMatrix_const_float\ms_to_FusionMatrix\FusionMatrixScale)
+        FusionModelInertial :@fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_1d42c3d72172 @(sensor\fusion\case\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector\uncalibrated_misalignment_sensitivity_offset_to_FusionVector\FusionModelInertial)
+        FusionModelMagnetic :@fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_0d5edead99ef @(sensor\fusion\case\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector\uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector\FusionModelMagnetic)
+        FusionQuaternionAdd :@fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionAdd)
+        FusionQuaternionHadamard :@fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionHadamard)
+        FusionQuaternionNorm :@fusion_const_FusionQuaternion_arguments_q_to_float @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNorm)
+        FusionQuaternionNormSquared :@fusion_const_FusionQuaternion_arguments_q_to_float @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNormSquared)
+        FusionQuaternionNormalise :@fusion_const_FusionQuaternion_arguments_q_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionQuaternion\FusionQuaternionNormalise)
+        FusionQuaternionProduct :@fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionProduct)
+        FusionQuaternionScale :@fusion_mixed_const_FusionQuaternion_const_float_qs_to_FusionQuaternion @(sensor\fusion\case\mixed_const_FusionQuaternion_const_float\qs_to_FusionQuaternion\FusionQuaternionScale)
+        FusionQuaternionSum :@fusion_const_FusionQuaternion_arguments_q_to_float @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionSum)
+        FusionQuaternionToEuler :@fusion_const_FusionQuaternion_arguments_q_to_FusionEuler @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionEuler\FusionQuaternionToEuler)
+        FusionQuaternionToMatrix :@fusion_const_FusionQuaternion_arguments_q_to_FusionMatrix @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionMatrix\FusionQuaternionToMatrix)
+        FusionQuaternionVectorProduct :@fusion_mixed_const_FusionQuaternion_const_FusionVector_qv_to_FusionQuaternion @(sensor\fusion\case\mixed_const_FusionQuaternion_const_FusionVector\qv_to_FusionQuaternion\FusionQuaternionVectorProduct)
+        FusionRadiansToDegrees :@fusion_const_float_radians_to_float @(sensor\fusion\case\const_float\radians_to_float\FusionRadiansToDegrees)
+        FusionRemap :@fusion_mixed_const_FusionVector_const_FusionRemapAlignment_sensor_al_cfe273b09391 @(sensor\fusion\case\mixed_const_FusionVector_const_FusionRemapAlignment\sensor_alignment_to_FusionVector\FusionRemap)
+        FusionRemapAlignmentToString :@fusion_const_FusionRemapAlignment_arguments_alignment_to_const_char_ptr @(sensor\fusion\case\const_FusionRemapAlignment_arguments\alignment_to_const_char_ptr\FusionRemapAlignmentToString)
+        FusionVectorAdd :@fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorAdd)
+        FusionVectorCross :@fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorCross)
+        FusionVectorDot :@fusion_const_FusionVector_arguments_ab_to_float @(sensor\fusion\case\const_FusionVector_arguments\ab_to_float\FusionVectorDot)
+        FusionVectorEqual :@fusion_const_FusionVector_arguments_ab_to_native_bool @(sensor\fusion\case\const_FusionVector_arguments\ab_to_native_bool\FusionVectorEqual)
+        FusionVectorHadamard :@fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorHadamard)
+        FusionVectorIsZero :@fusion_const_FusionVector_arguments_v_to_native_bool @(sensor\fusion\case\const_FusionVector_arguments\v_to_native_bool\FusionVectorIsZero)
+        FusionVectorNorm :@fusion_const_FusionVector_arguments_v_to_float @(sensor\fusion\case\const_FusionVector_arguments\v_to_float\FusionVectorNorm)
+        FusionVectorNormSquared :@fusion_const_FusionVector_arguments_v_to_float @(sensor\fusion\case\const_FusionVector_arguments\v_to_float\FusionVectorNormSquared)
+        FusionVectorNormalise :@fusion_const_FusionVector_arguments_v_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\v_to_FusionVector\FusionVectorNormalise)
+        FusionVectorScale :@fusion_mixed_const_FusionVector_const_float_vs_to_FusionVector @(sensor\fusion\case\mixed_const_FusionVector_const_float\vs_to_FusionVector\FusionVectorScale)
+        FusionVectorSubtract :@fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorSubtract)
+        FusionVectorSum :@fusion_const_FusionVector_arguments_v_to_float @(sensor\fusion\case\const_FusionVector_arguments\v_to_float\FusionVectorSum)
+    sdl:
+        SDL_PropertiesID:
+            lmxType :[]char "SDL_PropertiesID"
+            cType :[]char "SDL_PropertiesID"
+            cRole :[]char "any"
+            header :[]char "SDL3/SDL_sensor.h"
+            binding :[]char "native_alias"
+            component :[]char "platform_extra:sdl3"
+            target :[]char "LMX::sdl3|SDL3::SDL3-static"
+            source :[]char "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        SDL_Sensor:
+            lmxType :[]char "SDL_Sensor"
+            cType :[]char "SDL_Sensor"
+            cRole :[]char "any"
+            header :[]char "SDL3/SDL_sensor.h"
+            binding :[]char "native_alias"
+            component :[]char "platform_extra:sdl3"
+            target :[]char "LMX::sdl3|SDL3::SDL3-static"
+            source :[]char "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        SDL_SensorID:
+            lmxType :[]char "SDL_SensorID"
+            cType :[]char "SDL_SensorID"
+            cRole :[]char "any"
+            header :[]char "SDL3/SDL_sensor.h"
+            binding :[]char "native_alias"
+            component :[]char "platform_extra:sdl3"
+            target :[]char "LMX::sdl3|SDL3::SDL3-static"
+            source :[]char "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        SDL_SensorType:
+            lmxType :[]char "SDL_SensorType"
+            cType :[]char "SDL_SensorType"
+            cRole :[]char "any"
+            header :[]char "SDL3/SDL_sensor.h"
+            binding :[]char "native_alias"
+            component :[]char "platform_extra:sdl3"
+            target :[]char "LMX::sdl3|SDL3::SDL3-static"
+            source :[]char "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        case:
+            SDL_SensorID_arguments:
+                instance_id_to_SDL_SensorType:
+                    instance_id :SDL_SensorID
+                    return: SDL_SensorType
+                    # Arguments:
+                    #   instance_id (SDL_SensorID): the sensor instance ID.
+                    # Get the type of a sensor.
+                    # Result: the SDL_SensorType, or `SDL_SENSOR_INVALID` if `instance_id` is not valid.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_00f401ece934abd5
+                    GetSensorTypeForID:
+                        return: c.SDL_GetSensorTypeForID(instance_id)
+                ---
+                instance_id_to_const_char_ptr:
+                    instance_id :SDL_SensorID
+                    return: const: @char
+                    # Arguments:
+                    #   instance_id (SDL_SensorID): the sensor instance ID.
+                    # Get the implementation dependent name of a sensor.
+                    # Result: the sensor name, or NULL if `instance_id` is not valid.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_8966b99c8352ffa6
+                    GetSensorNameForID:
+                        return: c.SDL_GetSensorNameForID(instance_id)
+                ---
+                instance_id_to_int:
+                    instance_id :SDL_SensorID
+                    return: int
+                    # Arguments:
+                    #   instance_id (SDL_SensorID): the sensor instance ID.
+                    # Get the platform dependent type of a sensor.
+                    # Result: the sensor platform dependent type, or -1 if `instance_id` is not valid.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_79f4dfc052322398
+                    GetSensorNonPortableTypeForID:
+                        return: c.SDL_GetSensorNonPortableTypeForID(instance_id)
+                ---
+                instance_id_to_ref_SDL_Sensor:
+                    instance_id :SDL_SensorID
+                    return: @SDL_Sensor
+                    # Arguments:
+                    #   instance_id (SDL_SensorID): the sensor instance ID.
+                    # Return the SDL_Sensor associated with an instance ID.
+                    # Result: an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_950165937fc50292
+                    GetSensorFromID:
+                        return: c.SDL_GetSensorFromID(instance_id)
+                    # Arguments:
+                    #   instance_id (SDL_SensorID): the sensor instance ID.
+                    # Open a sensor for use.
+                    # Result: an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_e1136487c5b20fe1
+                    OpenSensor:
+                        return: c.SDL_OpenSensor(instance_id)
+            ---
+            mixed_ref_SDL_Sensor_ref_float_int:
+                sensor_data_num_values_to_native_bool:
+                    sensor :@SDL_Sensor
+                    data :@float
+                    num_values :int
+                    return: native_bool
+                    # Arguments:
+                    #   sensor (SDL_Sensor *): the SDL_Sensor object to query.
+                    #   data (float *): a pointer filled with the current sensor state.
+                    #   num_values (int): the number of values to write to data.
+                    # Get the current state of an opened sensor.
+                    # Result: true on success or false on failure; call SDL_GetError() for more information.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_35fbd87682928b01
+                    GetSensorData:
+                        return: c.SDL_GetSensorData(sensor data num_values)
+            ---
+            none:
+                empty_to_void:
+                    # Arguments:
+                    #   None.
+                    # Update the current state of the open sensors.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_dffc005f58b07d64
+                    UpdateSensors:
+                        c.SDL_UpdateSensors()
+            ---
+            ref_SDL_Sensor:
+                sensor_to_SDL_PropertiesID:
+                    sensor :@SDL_Sensor
+                    return: SDL_PropertiesID
+                    # Arguments:
+                    #   sensor (SDL_Sensor *): the SDL_Sensor object.
+                    # Get the properties associated with a sensor.
+                    # Result: a valid property ID on success or 0 on failure; call SDL_GetError() for more information.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_f36eeb82a091742d
+                    GetSensorProperties:
+                        return: c.SDL_GetSensorProperties(sensor)
+                ---
+                sensor_to_SDL_SensorID:
+                    sensor :@SDL_Sensor
+                    return: SDL_SensorID
+                    # Arguments:
+                    #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
+                    # Get the instance ID of a sensor.
+                    # Result: the sensor instance ID, or 0 on failure; call SDL_GetError() for more information.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_a17c09194c9795fe
+                    GetSensorID:
+                        return: c.SDL_GetSensorID(sensor)
+                ---
+                sensor_to_SDL_SensorType:
+                    sensor :@SDL_Sensor
+                    return: SDL_SensorType
+                    # Arguments:
+                    #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
+                    # Get the type of a sensor.
+                    # Result: the SDL_SensorType type, or `SDL_SENSOR_INVALID` if `sensor` is NULL.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_cc37b95b3eb3c10d
+                    GetSensorType:
+                        return: c.SDL_GetSensorType(sensor)
+                ---
+                sensor_to_const_char_ptr:
+                    sensor :@SDL_Sensor
+                    return: const: @char
+                    # Arguments:
+                    #   sensor (SDL_Sensor *): the SDL_Sensor object.
+                    # Get the implementation dependent name of a sensor.
+                    # Result: the sensor name or NULL on failure; call SDL_GetError() for more information.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_4a8f8ae1dc5b9b3f
+                    GetSensorName:
+                        return: c.SDL_GetSensorName(sensor)
+                ---
+                sensor_to_int:
+                    sensor :@SDL_Sensor
+                    return: int
+                    # Arguments:
+                    #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
+                    # Get the platform dependent type of a sensor.
+                    # Result: the sensor platform dependent type, or -1 if `sensor` is NULL.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_7b5a7a1707768e01
+                    GetSensorNonPortableType:
+                        return: c.SDL_GetSensorNonPortableType(sensor)
+                ---
+                sensor_to_void:
+                    sensor :@SDL_Sensor
+                    # Arguments:
+                    #   sensor (SDL_Sensor *): the SDL_Sensor object to close.
+                    # Close a sensor previously opened with SDL_OpenSensor().
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_6550226b781facf6
+                    CloseSensor:
+                        c.SDL_CloseSensor(sensor)
+            ---
+            ref_int:
+                count_to_ref_SDL_SensorID:
+                    count :@int
+                    return: @SDL_SensorID
+                    # Arguments:
+                    #   count (int *): a pointer filled in with the number of sensors returned, may be NULL.
+                    # Get a list of currently connected sensors.
+                    # Result: a 0 terminated array of sensor instance IDs or NULL on failure; call SDL_GetError() for more
+                    # information. This should be freed with SDL_free() when it is no longer needed.
+                    # Usage and sources: help/platform_extra_sdl3.md#method-capi_b052d524ffee5cf5
+                    GetSensors:
+                        return: c.SDL_GetSensors(count)
+        ---
+        SDL_SDL_SensorID_arguments_instance_id_to_SDL_SensorType :: sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_SDL_SensorType
+        SDL_SDL_SensorID_arguments_instance_id_to_const_char_ptr :: sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_const_char_ptr
+        SDL_SDL_SensorID_arguments_instance_id_to_int :: sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_int
+        SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor :: sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor
+        SDL_mixed_ref_SDL_Sensor_ref_float_int_sensor_data_num_values_to_native_bool :: sensor\sdl\case\mixed_ref_SDL_Sensor_ref_float_int\sensor_data_num_values_to_native_bool
+        SDL_none_empty_to_void :: sensor\sdl\case\none\empty_to_void
+        SDL_ref_SDL_Sensor_sensor_to_SDL_PropertiesID :: sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_PropertiesID
+        SDL_ref_SDL_Sensor_sensor_to_SDL_SensorID :: sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_SensorID
+        SDL_ref_SDL_Sensor_sensor_to_SDL_SensorType :: sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_SensorType
+        SDL_ref_SDL_Sensor_sensor_to_const_char_ptr :: sensor\sdl\case\ref_SDL_Sensor\sensor_to_const_char_ptr
+        SDL_ref_SDL_Sensor_sensor_to_int :: sensor\sdl\case\ref_SDL_Sensor\sensor_to_int
+        SDL_ref_SDL_Sensor_sensor_to_void :: sensor\sdl\case\ref_SDL_Sensor\sensor_to_void
+        SDL_ref_int_count_to_ref_SDL_SensorID :: sensor\sdl\case\ref_int\count_to_ref_SDL_SensorID
+        CloseSensor :@SDL_ref_SDL_Sensor_sensor_to_void @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_void\CloseSensor)
+        GetSensorData :@SDL_mixed_ref_SDL_Sensor_ref_float_int_sensor_data_num_values_to_native_bool @(sensor\sdl\case\mixed_ref_SDL_Sensor_ref_float_int\sensor_data_num_values_to_native_bool\GetSensorData)
+        GetSensorFromID :@SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\GetSensorFromID)
+        GetSensorID :@SDL_ref_SDL_Sensor_sensor_to_SDL_SensorID @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_SensorID\GetSensorID)
+        GetSensorName :@SDL_ref_SDL_Sensor_sensor_to_const_char_ptr @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_const_char_ptr\GetSensorName)
+        GetSensorNameForID :@SDL_SDL_SensorID_arguments_instance_id_to_const_char_ptr @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_const_char_ptr\GetSensorNameForID)
+        GetSensorNonPortableType :@SDL_ref_SDL_Sensor_sensor_to_int @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_int\GetSensorNonPortableType)
+        GetSensorNonPortableTypeForID :@SDL_SDL_SensorID_arguments_instance_id_to_int @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_int\GetSensorNonPortableTypeForID)
+        GetSensorProperties :@SDL_ref_SDL_Sensor_sensor_to_SDL_PropertiesID @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_PropertiesID\GetSensorProperties)
+        GetSensorType :@SDL_ref_SDL_Sensor_sensor_to_SDL_SensorType @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_SensorType\GetSensorType)
+        GetSensorTypeForID :@SDL_SDL_SensorID_arguments_instance_id_to_SDL_SensorType @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_SDL_SensorType\GetSensorTypeForID)
+        GetSensors :@SDL_ref_int_count_to_ref_SDL_SensorID @(sensor\sdl\case\ref_int\count_to_ref_SDL_SensorID\GetSensors)
+        OpenSensor :@SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\OpenSensor)
+        UpdateSensors :@SDL_none_empty_to_void @(sensor\sdl\case\none\empty_to_void\UpdateSensors)
+    CloseSensor :@sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_void @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_void\CloseSensor)
+    FusionAhrsGetEarthAcceleration :@sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetEarthAcceleration)
+    FusionAhrsGetFlags :@sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsFlags @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsFlags\FusionAhrsGetFlags)
+    FusionAhrsGetGravity :@sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetGravity)
+    FusionAhrsGetInternalStates :@sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsInternalStates @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsInternalStates\FusionAhrsGetInternalStates)
+    FusionAhrsGetLinearAcceleration :@sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetLinearAcceleration)
+    FusionAhrsGetQuaternion :@sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionQuaternion @(sensor\fusion\case\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionQuaternion\FusionAhrsGetQuaternion)
+    FusionAhrsInitialise :@sensor\fusion\fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void @(sensor\fusion\case\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsInitialise)
+    FusionAhrsRestart :@sensor\fusion\fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void @(sensor\fusion\case\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsRestart)
+    FusionAhrsSetHeading :@sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_heading_to_void @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_float\ahrs_heading_to_void\FusionAhrsSetHeading)
+    FusionAhrsSetQuaternion :@sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionQuaternion_ahrs_quaternion_to_void @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionQuaternion\ahrs_quaternion_to_void\FusionAhrsSetQuaternion)
+    FusionAhrsSetSamplePeriod :@sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_samplePeriod_to_void @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_float\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod)
+    FusionAhrsSetSettings :@sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const_b7d6b136dbb5 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const\ahrs_settings_to_void\FusionAhrsSetSettings)
+    FusionAhrsSkipStartup :@sensor\fusion\fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void @(sensor\fusion\case\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsSkipStartup)
+    FusionAhrsUpdate :@sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_e977367f9745 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate)
+    FusionAhrsUpdateExternalHeading :@sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_ec3176d961a3 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading)
+    FusionAhrsUpdateNoMagnetometer :@sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_3178d7556af9 @(sensor\fusion\case\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer)
+    FusionArcSin :@sensor\fusion\fusion_const_float_value_to_float @(sensor\fusion\case\const_float\value_to_float\FusionArcSin)
+    FusionBiasGetOffset :@sensor\fusion\fusion_const_FusionBias_ptr_const_arguments_bias_to_FusionVector @(sensor\fusion\case\const_FusionBias_ptr_const_arguments\bias_to_FusionVector\FusionBiasGetOffset)
+    FusionBiasInitialise :@sensor\fusion\fusion_FusionBias_ptr_const_arguments_bias_to_void @(sensor\fusion\case\FusionBias_ptr_const_arguments\bias_to_void\FusionBiasInitialise)
+    FusionBiasSetOffset :@sensor\fusion\fusion_mixed_FusionBias_ptr_const_const_FusionVector_bias_offset_to_void @(sensor\fusion\case\mixed_FusionBias_ptr_const_const_FusionVector\bias_offset_to_void\FusionBiasSetOffset)
+    FusionBiasSetSettings :@sensor\fusion\fusion_mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const_3493d79c60ae @(sensor\fusion\case\mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const\bias_settings_to_void\FusionBiasSetSettings)
+    FusionBiasUpdate :@sensor\fusion\fusion_mixed_FusionBias_ptr_const_FusionVector_bias_gyroscope_to_FusionVector @(sensor\fusion\case\mixed_FusionBias_ptr_const_FusionVector\bias_gyroscope_to_FusionVector\FusionBiasUpdate)
+    FusionCompass :@sensor\fusion\fusion_mixed_const_FusionVector_const_FusionVector_const_FusionConve_8d1a3d97b5e4 @(sensor\fusion\case\mixed_const_FusionVector_const_FusionVector_const_FusionConvention\accelerometer_magnetometer_convention_to_float\FusionCompass)
+    FusionConventionToString :@sensor\fusion\fusion_const_FusionConvention_arguments_convention_to_const_char_ptr @(sensor\fusion\case\const_FusionConvention_arguments\convention_to_const_char_ptr\FusionConventionToString)
+    FusionDegreesToRadians :@sensor\fusion\fusion_const_float_degrees_to_float @(sensor\fusion\case\const_float\degrees_to_float\FusionDegreesToRadians)
+    FusionFastInverseSqrt :@sensor\fusion\fusion_const_float_x_to_float @(sensor\fusion\case\const_float\x_to_float\FusionFastInverseSqrt)
+    FusionMatrixMultiply :@sensor\fusion\fusion_mixed_const_FusionMatrix_const_FusionVector_mv_to_FusionVector @(sensor\fusion\case\mixed_const_FusionMatrix_const_FusionVector\mv_to_FusionVector\FusionMatrixMultiply)
+    FusionMatrixScale :@sensor\fusion\fusion_mixed_const_FusionMatrix_const_float_ms_to_FusionMatrix @(sensor\fusion\case\mixed_const_FusionMatrix_const_float\ms_to_FusionMatrix\FusionMatrixScale)
+    FusionModelInertial :@sensor\fusion\fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_1d42c3d72172 @(sensor\fusion\case\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector\uncalibrated_misalignment_sensitivity_offset_to_FusionVector\FusionModelInertial)
+    FusionModelMagnetic :@sensor\fusion\fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_0d5edead99ef @(sensor\fusion\case\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector\uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector\FusionModelMagnetic)
+    FusionQuaternionAdd :@sensor\fusion\fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionAdd)
+    FusionQuaternionHadamard :@sensor\fusion\fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionHadamard)
+    FusionQuaternionNorm :@sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_float @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNorm)
+    FusionQuaternionNormSquared :@sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_float @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNormSquared)
+    FusionQuaternionNormalise :@sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionQuaternion\FusionQuaternionNormalise)
+    FusionQuaternionProduct :@sensor\fusion\fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion @(sensor\fusion\case\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionProduct)
+    FusionQuaternionScale :@sensor\fusion\fusion_mixed_const_FusionQuaternion_const_float_qs_to_FusionQuaternion @(sensor\fusion\case\mixed_const_FusionQuaternion_const_float\qs_to_FusionQuaternion\FusionQuaternionScale)
+    FusionQuaternionSum :@sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_float @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionSum)
+    FusionQuaternionToEuler :@sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_FusionEuler @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionEuler\FusionQuaternionToEuler)
+    FusionQuaternionToMatrix :@sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_FusionMatrix @(sensor\fusion\case\const_FusionQuaternion_arguments\q_to_FusionMatrix\FusionQuaternionToMatrix)
+    FusionQuaternionVectorProduct :@sensor\fusion\fusion_mixed_const_FusionQuaternion_const_FusionVector_qv_to_FusionQuaternion @(sensor\fusion\case\mixed_const_FusionQuaternion_const_FusionVector\qv_to_FusionQuaternion\FusionQuaternionVectorProduct)
+    FusionRadiansToDegrees :@sensor\fusion\fusion_const_float_radians_to_float @(sensor\fusion\case\const_float\radians_to_float\FusionRadiansToDegrees)
+    FusionRemap :@sensor\fusion\fusion_mixed_const_FusionVector_const_FusionRemapAlignment_sensor_al_cfe273b09391 @(sensor\fusion\case\mixed_const_FusionVector_const_FusionRemapAlignment\sensor_alignment_to_FusionVector\FusionRemap)
+    FusionRemapAlignmentToString :@sensor\fusion\fusion_const_FusionRemapAlignment_arguments_alignment_to_const_char_ptr @(sensor\fusion\case\const_FusionRemapAlignment_arguments\alignment_to_const_char_ptr\FusionRemapAlignmentToString)
+    FusionVectorAdd :@sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorAdd)
+    FusionVectorCross :@sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorCross)
+    FusionVectorDot :@sensor\fusion\fusion_const_FusionVector_arguments_ab_to_float @(sensor\fusion\case\const_FusionVector_arguments\ab_to_float\FusionVectorDot)
+    FusionVectorEqual :@sensor\fusion\fusion_const_FusionVector_arguments_ab_to_native_bool @(sensor\fusion\case\const_FusionVector_arguments\ab_to_native_bool\FusionVectorEqual)
+    FusionVectorHadamard :@sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorHadamard)
+    FusionVectorIsZero :@sensor\fusion\fusion_const_FusionVector_arguments_v_to_native_bool @(sensor\fusion\case\const_FusionVector_arguments\v_to_native_bool\FusionVectorIsZero)
+    FusionVectorNorm :@sensor\fusion\fusion_const_FusionVector_arguments_v_to_float @(sensor\fusion\case\const_FusionVector_arguments\v_to_float\FusionVectorNorm)
+    FusionVectorNormSquared :@sensor\fusion\fusion_const_FusionVector_arguments_v_to_float @(sensor\fusion\case\const_FusionVector_arguments\v_to_float\FusionVectorNormSquared)
+    FusionVectorNormalise :@sensor\fusion\fusion_const_FusionVector_arguments_v_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\v_to_FusionVector\FusionVectorNormalise)
+    FusionVectorScale :@sensor\fusion\fusion_mixed_const_FusionVector_const_float_vs_to_FusionVector @(sensor\fusion\case\mixed_const_FusionVector_const_float\vs_to_FusionVector\FusionVectorScale)
+    FusionVectorSubtract :@sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector @(sensor\fusion\case\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorSubtract)
+    FusionVectorSum :@sensor\fusion\fusion_const_FusionVector_arguments_v_to_float @(sensor\fusion\case\const_FusionVector_arguments\v_to_float\FusionVectorSum)
+    GetSensorData :@sensor\sdl\SDL_mixed_ref_SDL_Sensor_ref_float_int_sensor_data_num_values_to_native_bool @(sensor\sdl\case\mixed_ref_SDL_Sensor_ref_float_int\sensor_data_num_values_to_native_bool\GetSensorData)
+    GetSensorFromID :@sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\GetSensorFromID)
+    GetSensorID :@sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_SDL_SensorID @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_SensorID\GetSensorID)
+    GetSensorName :@sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_const_char_ptr @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_const_char_ptr\GetSensorName)
+    GetSensorNameForID :@sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_const_char_ptr @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_const_char_ptr\GetSensorNameForID)
+    GetSensorNonPortableType :@sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_int @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_int\GetSensorNonPortableType)
+    GetSensorNonPortableTypeForID :@sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_int @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_int\GetSensorNonPortableTypeForID)
+    GetSensorProperties :@sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_SDL_PropertiesID @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_PropertiesID\GetSensorProperties)
+    GetSensorType :@sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_SDL_SensorType @(sensor\sdl\case\ref_SDL_Sensor\sensor_to_SDL_SensorType\GetSensorType)
+    GetSensorTypeForID :@sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_SDL_SensorType @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_SDL_SensorType\GetSensorTypeForID)
+    GetSensors :@sensor\sdl\SDL_ref_int_count_to_ref_SDL_SensorID @(sensor\sdl\case\ref_int\count_to_ref_SDL_SensorID\GetSensors)
+    OpenSensor :@sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor @(sensor\sdl\case\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\OpenSensor)
+    UpdateSensors :@sensor\sdl\SDL_none_empty_to_void @(sensor\sdl\case\none\empty_to_void\UpdateSensors)

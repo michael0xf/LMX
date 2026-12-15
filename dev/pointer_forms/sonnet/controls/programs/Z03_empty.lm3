@@ -1,0 +1,11 @@
+# Z03_empty: a ready empty array
+# Form: [0][]int: m []
+# Norm: plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)
+Case:
+    int: seen 0
+    run:
+        [0][]int: m []
+        if: m = nil
+            data\seen := 1
+        else:
+            data\seen := 42 + length(m)

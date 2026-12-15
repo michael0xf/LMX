@@ -1,0 +1,5 @@
+IndexedObjects:
+    const: tree :@geo\rtree\struct_rtree
+    return: size_t
+    run:
+        return: geo\rtree\rtree_count(tree)

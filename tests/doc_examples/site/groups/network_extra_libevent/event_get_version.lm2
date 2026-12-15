@@ -1,0 +1,2 @@
+const: address :@char net\event\libevent\get_version()
+hasAddress :int (address != 0)

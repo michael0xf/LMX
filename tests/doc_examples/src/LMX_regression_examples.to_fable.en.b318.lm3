@@ -1,0 +1,29 @@
+Events:
+    value :int
+    last :int 0
+    total :int 0
+    deliveries :int 0
+    first :lmx @remember
+    second :lmx @accumulate
+    return: int
+    remember:
+        \deliveries += 1
+        \last := value
+    accumulate:
+        \deliveries += 1
+        \total += value
+    notify:
+        \first(value)
+        \second(value)
+    demo:
+        \last := 0
+        \total := 0
+        \deliveries := 0
+        \first := @remember
+        \second := @accumulate
+        notify(-2)
+        notify(5)
+        subtotal :int \total
+        \second := @remember
+        notify(7)
+        return: subtotal * 100 + \last * 10 + \total

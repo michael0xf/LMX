@@ -1,0 +1,8 @@
+# Norm: a ready description is accepted again, F :: S.
+S :: (int: a; int: b; return: int)
+F :: S
+Observed:
+    int: seen 0
+end: Observed
+Main:
+    Observed\seen := 1

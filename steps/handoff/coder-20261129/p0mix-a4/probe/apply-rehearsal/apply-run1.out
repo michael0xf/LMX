@@ -1,0 +1,2 @@
+A4-APPLIED: 25 files of the preparation under tests/parser/current; 18 entries added (expectations 715)
+next: git apply p0mix-a4/patch/a4-dry.patch; inputs_rehash.py selfbuild src/l2src/l2_graph_tool.lm2 tools/suite.lm2; the stage; the chain

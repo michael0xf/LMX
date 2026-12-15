@@ -1,0 +1,7 @@
+CrcState:
+    const: bytes :@
+    return: uint32_t
+    run:
+        initial :uint32_t 0xFFFFFFFF
+        count :size_t 9
+        return: fs\littlefs\lfs_crc(initial bytes count)

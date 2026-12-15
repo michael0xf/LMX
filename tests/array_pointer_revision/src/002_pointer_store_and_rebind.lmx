@@ -1,0 +1,21 @@
+PointerArrayStoreAndRebind:
+    return: int
+    run:
+        first :[3]int [1 2 3]
+        source :[3]int [4 5 6]
+        other :[3]int [7 8 9]
+        selected :@[3]int @first
+        original :@ selected
+        firstStorage :@ sys.storage(first)
+        selected := source
+        if: selected != original || sys.storage(first) != firstStorage
+            return: 81
+        if: first[0] != 4 || first[1] != 5 || first[2] != 6
+            return: 82
+        selected := @other
+        if: selected != @other
+            return: 83
+        selected[1] := 90
+        if: other[1] != 90 || first[1] != 5 || source[1] != 5
+            return: 84
+        return: 7

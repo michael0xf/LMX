@@ -1,0 +1,7 @@
+struct D
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+D: d
+@: pick d\[2]field

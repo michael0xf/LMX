@@ -1,0 +1,3 @@
+int:
+    observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+    matches := observed = expected

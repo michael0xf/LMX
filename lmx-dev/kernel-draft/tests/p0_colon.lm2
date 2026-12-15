@@ -1,0 +1,73 @@
+# The leading colon of a single declaration in the reader P0 (work_plan, kernel 3, queue item 1: `x :ldouble 0.1`). The rule, and why
+# it is read here: grammar 5.5.1 («a colon with no head on its left, after a number, after another colon or at the start of the
+# region, is an atom») leaves a colon that follows a field of its region and touches the word after it; it is the head of the single
+# declaration `name :TYPE value`, so P0 reads it as a head, as it reads `head:` -- a Frame whose name keeps the colon (`:int`, `:@Model`,
+# `:[][3]int`, `:T`), whose body is the tail: ONE expression, which the end of its line, a lower level, a ; or --- and a comma end
+# (unlike the list a `head:` takes). The colon is the first piece of the name as a @ is of `@Model`. Settle, Binding and the Printer
+# read the pair afterwards (slices b to d); nothing here types a value. Kept as they were: `head:`, `:=`, `::`, the colon of `c ? a : b`,
+# every colon of a slice (`[1:3]`, `[:n]`, `[1:]`, `[::-1]`, `values[-1:]`), and `#x :int 5`, which stays refused at the `#`. Not
+# decided here: `x :type(sample) 5` (a call head), which P0 gives as its general rules do. Every source is read whole and in every
+# split of parts (ParserSetCheck), and its graph is compared exactly; a refusal by its code and place. The readings before the rule are in
+# p0-colon-before.txt, each under its label.
+P0ColonCheck:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        failed :int 0
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "01 head:" "x: 5\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"5\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "02 :=" "x := 5\n" "structure fields=3\n  atom \"x\"\n  atom \":=\"\n  atom \"5\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "03 ::" "S :: T\n" "structure fields=3\n  atom \"S\"\n  atom \"::\"\n  atom \"T\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "04 conditional" "x: c ? a : b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"c\"\n    atom \"?\"\n    atom \"a\"\n    atom \":\"\n    atom \"b\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "04b spacing5_cond_3" "x: a ?b :c\n" "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    frame head=\":c\" body=structure fields=0\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "05 [1:3]" "x: values[1:3]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=3\n      atom \"1\"\n      atom \":\"\n      atom \"3\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "06 [:3]" "x: [:3]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \":\"\n      atom \"3\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "07 [:n]" "x: [:n]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \":\"\n      atom \"n\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "08 [1:]" "x: [1:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"1\"\n      atom \":\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "09 [::-1]" "x: [::-1]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=3\n      atom \"::\"\n      atom \"-\"\n      atom \"1\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "10 values[-1:]" "x: values[-1:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=3\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "11 x :int 5" "x :int 5\n" "structure fields=2\n  atom \"x\"\n  frame head=\":int\" body=structure fields=1\n    atom \"5\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "12 p :@Model @m" "p :@Model @m\n" "structure fields=2\n  atom \"p\"\n  frame head=\":@Model\" body=structure fields=1\n    atom \"@m\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "13 m :[][3]int" "m :[][3]int\n" "structure fields=2\n  atom \"m\"\n  frame head=\":[][3]int\" body=structure fields=0\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "14 x :T" "x :T\n" "structure fields=2\n  atom \"x\"\n  frame head=\":T\" body=structure fields=0\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "15 x :type(sample)" "x :type(sample)\n" "structure fields=3\n  atom \"x\"\n  atom \":\"\n  frame head=\"type\" body=structure fields=1\n    atom \"sample\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "16 x :(T)" "x :(T)\n" "structure fields=3\n  atom \"x\"\n  atom \":\"\n  structure fields=1\n    atom \"T\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "17 #x :int 5" "#x :int 5\n" "REFUSED 6 1:1\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e1 pages" "pages :@KernelPages\npages := arena\\pages\n" "structure fields=7\n  atom \"pages\"\n  frame head=\":@KernelPages\" body=structure fields=0\n  atom \"pages\"\n  atom \":=\"\n  atom \"arena\"\n  atom \"\\\"\n  atom \"pages\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e2 n and \\p" "n :int 0\n\\p := m\n" "structure fields=6\n  atom \"n\"\n  frame head=\":int\" body=structure fields=1\n    atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e3 a + b" "x :int a + b\n" "structure fields=2\n  atom \"x\"\n  frame head=\":int\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e4 f(a)" "x :int f(a)\n" "structure fields=2\n  atom \"x\"\n  frame head=\":int\" body=structure fields=1\n    frame head=\"f\" body=structure fields=1\n      atom \"a\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e5 (2 * 3)" "x :int (2 * 3)\n" "structure fields=2\n  atom \"x\"\n  frame head=\":int\" body=structure fields=1\n    structure fields=3\n      atom \"2\"\n      atom \"*\"\n      atom \"3\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e6 two lines" "x :int\ny :int 6\n" "structure fields=4\n  atom \"x\"\n  frame head=\":int\" body=structure fields=0\n  atom \"y\"\n  frame head=\":int\" body=structure fields=1\n    atom \"6\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e7 one line" "x :int 5 y :int 6\n" "structure fields=2\n  atom \"x\"\n  frame head=\":int\" body=structure fields=3\n    atom \"5\"\n    atom \"y\"\n    frame head=\":int\" body=structure fields=1\n      atom \"6\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e8 bracket" "D: [\n    x :int 4\n    y :int 2\n]\n" "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=4\n      atom \"x\"\n      frame head=\":int\" body=structure fields=1\n        atom \"4\"\n      atom \"y\"\n      frame head=\":int\" body=structure fields=1\n        atom \"2\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e9 call" "f(x :int 5)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"x\"\n    frame head=\":int\" body=structure fields=1\n      atom \"5\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e10 vertical" "x :int\n    5\n" "structure fields=2\n  atom \"x\"\n  frame head=\":int\" body=structure fields=1\n    atom \"5\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e11 body end" "D:\n    x :T\n" "structure fields=1\n  frame head=\"D\" body=structure fields=2\n    atom \"x\"\n    frame head=\":T\" body=structure fields=0\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e12 comma" "ok :int 0, invalid :int 1\n" "structure fields=4\n  atom \"ok\"\n  frame head=\":int\" body=structure fields=1\n    atom \"0\"\n  atom \"invalid\"\n  frame head=\":int\" body=structure fields=1\n    atom \"1\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e13 semicolon" "static :int 1; expression :int 2\n" "structure fields=3\n  atom \"static\"\n  frame head=\":int\" body=structure fields=1\n    atom \"1\"\n  structure fields=2\n    atom \"expression\"\n    frame head=\":int\" body=structure fields=1\n      atom \"2\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e14 const" "const: text :@char\n" "structure fields=1\n  frame head=\"const\" body=structure fields=2\n    atom \"text\"\n    frame head=\":@char\" body=structure fields=0\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e15 call head value" "x :type(sample) 5\n" "structure fields=4\n  atom \"x\"\n  atom \":\"\n  frame head=\"type\" body=structure fields=1\n    atom \"sample\"\n  atom \"5\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e16 matrix" "x: m[:, 1]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"m[\" body=structure fields=2\n      atom \":\"\n      atom \"1\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e17 slice blank" "x: values[lo :hi]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=2\n      atom \"lo\"\n      frame head=\":hi\" body=structure fields=0\n")
+        Arena\arena\release(arena)
+        if: failed != 0
+            Platform\text_code\line("differing sources:" failed)
+            return: 2
+        return: 0
+    arena_label_source_wanted:
+        arena :@KernelArena
+        @char: label source wanted
+        return: int
+        # 1 where the graph of source, read whole or in parts, is not wanted; the label and the graph read are written then
+        differs:
+            bytes :size_t Memory\text\measure(source)
+            if: ParserSetCheck\source_size_expected_bytes_splits\read(source, bytes, wanted, Memory\text\measure(wanted), 1) != 0
+                return: 0
+            Platform\text\line(label)
+            printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(source bytes bytes 0U)
+            if: printed != 0
+                Platform\text\line(printed)
+                Memory\address\free(printed)
+            return: 1

@@ -57,6 +57,7 @@ CASES = {
     "parser_borrowed": "ParserOutputCheck\\borrowed_case\\run",
     "p0_right_tail": "P0RightTailCheck\\run",
     "p0_square_terminal": "P0SquareTerminalCheck\\run",
+    "p0_colon": "P0ColonCheck\\run",
     "parser_stream": "ParserStreamCheck\\run",
     "parser_set": "ParserSetCheck\\run",
     "parser_service": "ParserServiceCheck\\run",

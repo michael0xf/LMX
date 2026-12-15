@@ -25,6 +25,8 @@ Fields:
         atoms :int 2
         colon_head :int 3
         call_head :int 4
+        # the head of a single declaration, its colon first: the Frame it makes holds the tail of the item
+        colon_form :int 5
     # how a field was written, for the parse only
     flag:
         separated :int 1
@@ -66,6 +68,7 @@ Fields:
             if: item = 0
                 return: Parser\document_to_int\out_of_memory(document)
             item\body := body
+            item\first := body\count
             if: grouped != 0
                 # a field is expected after a separator, a skipped position or a Frame its ; closed
                 item\expect_field := 1
@@ -206,6 +209,9 @@ Fields:
                 ---
             if: context\headless != 0 && Text\value\is_field_separator(here) = 0
                 context\headless := 0
+            # the tail of a single declaration is one expression, which a comma ends as a ; does; the comma is read by the list under
+            if: here = ',' && context\leading != 0
+                return: ended()
             if: Text\value\is_field_separator(here) != 0
                 return: separator()
             if: here = ')'
@@ -339,6 +345,22 @@ Fields:
             if: Scan\document_slice_end_open_out_close_to_int\bracket(document, context\slice, context\end, context\at, @close) = 0
                 return: 1
             return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, context\at, close, Fields\then\field)
+        # whether the colon at the start of this field leads the head after it, as in `name :T`: it follows a blank and a field of its
+        # own region on the line (none before it, or a separator, and it is an atom as 5.5.1 says), and a word, @ or [ touches it
+        leading:
+            text :@char context\slice\text
+            size_t: end := context\end, at := context\at
+            if: at = 0U || at + 1U >= end || text[at] != ':' || Text\value\is_horizontal_space(text[at - 1U]) = 0
+                return: 0
+            next :char text[at + 1U]
+            if: Scan\character\is_word_start_byte(next) = 0 && next != '@' && next != '['
+                return: 0
+            if: context\body\count <= context\first
+                return: 0
+            last :@P0Field Fields\document_body_to_ref_P0Field\last_active(document context\body)
+            if: last = 0 || (last\flags & (Fields\flag\separated | Fields\flag\skipped | Fields\flag\closed)) != 0
+                return: 0
+            return: 1
         # a head span and what follows it: a colon Frame, a call, a mark of the reader, or atoms
         head:
             text :@char context\slice\text
@@ -347,8 +369,23 @@ Fields:
                 start := context\at
                 i := start
             int: quoted := 0, bare := 0
+            lead :int leading()
+            if: lead != 0
+                i := start + 1U
             if: Scan\document_slice_end_cursor_out_quoted_out_implicit_to_int\scan_head(document context\slice end @i @quoted @bare) = 0
                 return: 1
+            # a head that a ( follows is a call: its colon leads nothing, as a call holds the arguments and no value after them
+            if: lead != 0 && (i <= start + 1U || (i < end && text[i] = '('))
+                lead := 0
+                i := start
+                quoted := 0
+                bare := 0
+            if: lead != 0
+                # the colon of a single declaration and the head it touches: one head, the Frame of the rest of its item; a colon
+                # glued after that head makes a Frame as any head: does
+                if: i < end && text[i] = ':' && (i + 1U >= end || (text[i + 1U] != ':' && text[i + 1U] != '='))
+                    return: Fields\document_context_start_stop_implicit_to_int\colon_lead(document context start i bare)
+                return: Fields\document_context_start_stop_implicit_to_int\colon_form(document context start i bare)
             # the sign .: is an atom whatever follows it
             if: i = start + 2U && Scan\text_end_index_start_to_int\dot_operator_at(text end start) != 0
                 context\at := i
@@ -401,6 +438,16 @@ Fields:
             context\at := i
             if: i >= end
                 return: ended()
+            # the colon that leads the head is its first piece, a prefix of what it touches as @ is
+            if: context\leading != 0 && text[i] = ':' && i = context\start
+                if: span\word(i, i + 1U) != 0
+                    return: 1
+                lead :@P0Field (context\body\fields + (context\body\count - 1U))
+                lead\flags := Fields\flag\prefix
+                context\prefix_end := i + 1U
+                context\after_count := 0
+                context\at := i + 1U
+                return: 0
             if: text[i] = '(' && (i = context\start || (context\prefix_chain != 0 && i = context\prefix_end))
                 return: counted()
             if: text[i] = '['
@@ -560,9 +607,23 @@ Fields:
         # a run for the head of a call, whose ( stands at stop
         call_head:
             return: pushed\headed(Fields\then\call_head)
+        # a leading colon and its head: the Frame of a single declaration, its body the tail of the item
+        colon_form:
+            return: pushed\leading(Fields\then\colon_form)
+        # the same head with a colon glued after it: a Frame of a head, whose body is a list of fields
+        colon_lead:
+            return: pushed\leading(Fields\then\colon_head)
         pushed:
             then :int
             return: int
+            # the run of a leading head: the colon is its first piece, and what the run reads is the head
+            leading:
+                if: Fields\document_context_start_stop_then_to_int\head(document context start stop then) != 0
+                    return: 1
+                made :@P0Context document\stream\contexts[document\stream\context_count - 1U]
+                made\implicit := implicit
+                made\leading := 1
+                return: 0
             # the operators written before a head stay fields; a number is no head, and its : or ( is read on its own
             headed:
                 base :size_t Scan\document_slice_start_stop_to_size_t\head_base(document context\slice start stop)
@@ -664,14 +725,18 @@ Fields:
         # the body of a Frame whose head is read: after its colon, or in the parentheses at mark
         headed:
             text :@char context\slice\text
-            if: then = Fields\then\colon_head
+            if: then = Fields\then\colon_head || then = Fields\then\colon_form
                 i :size_t (mark + 1U)
+                if: then = Fields\then\colon_form
+                    i := mark
                 while: i < context\end && Text\value\is_horizontal_space(text[i]) != 0
                     i := i + 1U
                 body :@P0Context Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, Fields\kind\colon, context\slice, i, context\end)
                 if: body = 0
                     return: Parser\document_to_int\out_of_memory(document)
                 body\head := head
+                if: then = Fields\then\colon_form
+                    body\leading := 1
                 if: body\disabled != 0
                     body\head := Parser\document_head_to_ref_lmx\disabled(document head)
                     if: body\head = 0

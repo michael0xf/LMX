@@ -1,0 +1,294 @@
+# The readings of P0 before the leading colon (the diagnostic dump of main 4e1cc018d, Windows llp64); the checked ones are in p0_colon.lm2.
+# A label, the source it names, then the graph; a source whose graph did not change is marked =.
+== 01 head:
+x: 5
+= same graph
+
+== 02 :=
+x := 5
+= same graph
+
+== 03 ::
+S :: T
+= same graph
+
+== 04 conditional
+x: c ? a : b
+= same graph
+
+== 04b spacing5_cond_3
+x: a ?b :c
+--
+structure fields=1
+  frame head="x" body=structure fields=5
+    atom "a"
+    atom "?"
+    atom "b"
+    atom ":"
+    atom "c"
+
+== 05 [1:3]
+x: values[1:3]
+= same graph
+
+== 06 [:3]
+x: [:3]
+= same graph
+
+== 07 [:n]
+x: [:n]
+= same graph
+
+== 08 [1:]
+x: [1:]
+= same graph
+
+== 09 [::-1]
+x: [::-1]
+= same graph
+
+== 10 values[-1:]
+x: values[-1:]
+= same graph
+
+== 11 x :int 5
+x :int 5
+--
+structure fields=4
+  atom "x"
+  atom ":"
+  atom "int"
+  atom "5"
+
+== 12 p :@Model @m
+p :@Model @m
+--
+structure fields=4
+  atom "p"
+  atom ":"
+  atom "@Model"
+  atom "@m"
+
+== 13 m :[][3]int
+m :[][3]int
+--
+structure fields=4
+  atom "m"
+  atom ":"
+  Square structure fields=0
+  Square structure fields=2
+    atom "3"
+    atom "]int"
+
+== 14 x :T
+x :T
+--
+structure fields=3
+  atom "x"
+  atom ":"
+  atom "T"
+
+== 15 x :type(sample)
+x :type(sample)
+= same graph
+
+== 16 x :(T)
+x :(T)
+= same graph
+
+== 17 #x :int 5
+#x :int 5
+= same graph
+
+== e1 pages
+pages :@KernelPages
+pages := arena\pages
+--
+structure fields=8
+  atom "pages"
+  atom ":"
+  atom "@KernelPages"
+  atom "pages"
+  atom ":="
+  atom "arena"
+  atom "\"
+  atom "pages"
+
+== e2 n and \p
+n :int 0
+\p := m
+--
+structure fields=8
+  atom "n"
+  atom ":"
+  atom "int"
+  atom "0"
+  atom "\"
+  atom "p"
+  atom ":="
+  atom "m"
+
+== e3 a + b
+x :int a + b
+--
+structure fields=6
+  atom "x"
+  atom ":"
+  atom "int"
+  atom "a"
+  atom "+"
+  atom "b"
+
+== e4 f(a)
+x :int f(a)
+--
+structure fields=4
+  atom "x"
+  atom ":"
+  atom "int"
+  frame head="f" body=structure fields=1
+    atom "a"
+
+== e5 (2 * 3)
+x :int (2 * 3)
+--
+structure fields=4
+  atom "x"
+  atom ":"
+  atom "int"
+  structure fields=3
+    atom "2"
+    atom "*"
+    atom "3"
+
+== e6 two lines
+x :int
+y :int 6
+--
+structure fields=7
+  atom "x"
+  atom ":"
+  atom "int"
+  atom "y"
+  atom ":"
+  atom "int"
+  atom "6"
+
+== e7 one line
+x :int 5 y :int 6
+--
+structure fields=8
+  atom "x"
+  atom ":"
+  atom "int"
+  atom "5"
+  atom "y"
+  atom ":"
+  atom "int"
+  atom "6"
+
+== e8 bracket
+D: [
+    x :int 4
+    y :int 2
+]
+--
+structure fields=1
+  frame head="D" body=structure fields=1
+    Square structure fields=8
+      atom "x"
+      atom ":"
+      atom "int"
+      atom "4"
+      atom "y"
+      atom ":"
+      atom "int"
+      atom "2"
+
+== e9 call
+f(x :int 5)
+--
+structure fields=1
+  frame head="f" body=structure fields=4
+    atom "x"
+    atom ":"
+    atom "int"
+    atom "5"
+
+== e10 vertical
+x :int
+    5
+--
+structure fields=4
+  atom "x"
+  atom ":"
+  atom "int"
+  structure fields=1
+    atom "5"
+
+== e11 body end
+D:
+    x :T
+--
+structure fields=1
+  frame head="D" body=structure fields=3
+    atom "x"
+    atom ":"
+    atom "T"
+
+== e12 comma
+ok :int 0, invalid :int 1
+--
+structure fields=6
+  atom "ok"
+  atom ":"
+  atom "int"
+  atom "0"
+  structure fields=3
+    atom "invalid"
+    atom ":"
+    atom "int"
+  atom "1"
+
+== e13 semicolon
+static :int 1; expression :int 2
+--
+structure fields=2
+  structure fields=4
+    atom "static"
+    atom ":"
+    atom "int"
+    atom "1"
+  structure fields=4
+    atom "expression"
+    atom ":"
+    atom "int"
+    atom "2"
+
+== e14 const
+const: text :@char
+--
+structure fields=1
+  frame head="const" body=structure fields=3
+    atom "text"
+    atom ":"
+    atom "@char"
+
+== e15 call head value
+x :type(sample) 5
+= same graph
+
+== e16 matrix
+x: m[:, 1]
+= same graph
+
+== e17 slice blank
+x: values[lo :hi]
+--
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="values[" body=structure fields=3
+      atom "lo"
+      atom ":"
+      atom "hi"
+

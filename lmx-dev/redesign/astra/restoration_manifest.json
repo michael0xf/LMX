@@ -8601,8 +8601,8 @@
       "target": "lmx-dev/redesign/sonnet/binding/binding_samples.py",
       "sourceSha256": "3a31b1870315744e6eba9034b1f749f3dd1e97a24ff595f56e8ef6d1c608f1c2",
       "action": "copied_for_migration",
-      "activeSha256": "3a31b1870315744e6eba9034b1f749f3dd1e97a24ff595f56e8ef6d1c608f1c2",
-      "activeDiffersFromArchive": false
+      "activeSha256": "4a1ef791a61aaf09e954fbd5ecc47aac613fd3bcb36208f02bf8f1bb1ce9e756",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/redesign/sonnet/c-door/README.md",
@@ -8721,8 +8721,8 @@
       "target": "lmx-dev/redesign/sonnet/expression/expression_samples.py",
       "sourceSha256": "3c3dacbe62c72ae8596c63b2d565ffde5f1bb14cf6a43a45c75e332b5bfdf306",
       "action": "copied_for_migration",
-      "activeSha256": "3c3dacbe62c72ae8596c63b2d565ffde5f1bb14cf6a43a45c75e332b5bfdf306",
-      "activeDiffersFromArchive": false
+      "activeSha256": "1f3f43d6487ec3ade924248aad74dc4ef1dce1cc7d786123e4efd06c603f3f86",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/redesign/sonnet/gate/FEASIBILITY.md",
@@ -9193,16 +9193,16 @@
       "target": "lmx-dev/redesign/sonnet/typing/static_samples.py",
       "sourceSha256": "ad027fe56d20ad85260687730d9e1995e4209d0c17eead7e7199cf0962edcdf5",
       "action": "copied_for_migration",
-      "activeSha256": "ad027fe56d20ad85260687730d9e1995e4209d0c17eead7e7199cf0962edcdf5",
-      "activeDiffersFromArchive": false
+      "activeSha256": "b104b9f38c11d357161e81b00edcade7fd2059920c201867a182840ed281d655",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/redesign/sonnet/typing/typing_samples.py",
       "target": "lmx-dev/redesign/sonnet/typing/typing_samples.py",
       "sourceSha256": "ec432f9df372b497a798ced1ffad4e0b6dcf0ea3744faf761b2dd29d397fb429",
       "action": "copied_for_migration",
-      "activeSha256": "ec432f9df372b497a798ced1ffad4e0b6dcf0ea3744faf761b2dd29d397fb429",
-      "activeDiffersFromArchive": false
+      "activeSha256": "2890967a6b86ccb0ca71b71b6ce7a402736622345c3ec09ccfd58b98033a1229",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/redesign/terra-dot-kernel/PHASE-MAP.md",

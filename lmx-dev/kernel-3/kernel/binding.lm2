@@ -1038,6 +1038,10 @@ Binding:
             type_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena top\opener @declared_name)
             if: type_head = 0
                 return: absent()
+            # the TYPE a declaration of ONE cell names: its base must name something in scope, or the declaration is refused where it is read (B1, B9)
+            base_status :int Binding\walk_slot_type_base_to_int\unknown(walk top\list slot type_head)
+            if: base_status != 0
+                return: base_status
             if: Printer\arena_name\composite(arena type_head) != 0
                 walk\head_squares := type_head
                 # the squares stand in the cell of the head, the first of the list that holds them, and the Builder bound that cell to the head Structure they belong to: the
@@ -1198,6 +1202,10 @@ Binding:
                     return: 1
                 return: absent()
             if: receiver = Binding\receivers\declaring
+                # the TYPE a group Frame names: its base must name something in scope, or the Frame is refused where it is read (B1, B9)
+                base_status :int Binding\walk_slot_type_base_to_int\unknown(walk top\list slot head)
+                if: base_status != 0
+                    return: base_status
                 return: named_group()
             if: receiver = Binding\receivers\modifier
                 return: modifying()
@@ -2537,6 +2545,68 @@ Binding:
                 walk\alias := target
                 walk\alias_container := target_container
             return: 0
+    ---
+    walk_slot_type_base_to_int:
+        walk :@BindingWalk
+        container :@KernelLmx
+        slot :@@
+        head :@KernelLmx
+        return: int
+        # the one place where a TYPE is refused for the base it names: the TYPE of a declaration (the head the shared reader gives a declaration of
+        # ONE cell, or the head of a group Frame, which is the TYPE it names). Its base is the word after the @ of a pointer, or the one word after the
+        # squares of an array; a TYPE of any other shape decides nothing here (its own walk does). The base is looked up as every word is, back and up
+        # from the declaration and then among the words of the language; where no scope names it, the declaration is refused where it is read: B1, or
+        # B9 where the word stands outside the first build. 0 where the base is named or nothing is decided, 1 where refused, -1 where memory is short
+        unknown:
+            arena :@KernelArena walk\arena
+            if: head = 0 || length(head) = 0U
+                return: 0
+            base :@KernelLmx 0
+            if: Printer\arena_name\composite(arena head) = 0
+                plain_ats :size_t Builder\word\ats(head)
+                if: plain_ats >= length(head)
+                    return: 0
+                base := Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + plain_ats length(head) - plain_ats)
+            if: Printer\arena_name\composite(arena head) != 0
+                parts :@@ (cast: (@@) head\storage)
+                i :size_t 0U
+                word :@KernelLmx 0
+                while: i < length(head)
+                    part_kind :int Printer\arena_place\field(arena parts + i)
+                    if: part_kind = Printer\field\square
+                        i := i + 1U
+                        continue
+                    if: part_kind != Printer\field\atom || word != 0
+                        return: 0
+                    word := Names\arena_slot\lookup(arena parts + i)
+                    i := i + 1U
+                if: word = 0
+                    return: 0
+                part_ats :size_t Builder\word\ats(word)
+                if: part_ats >= length(word)
+                    return: 0
+                base := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + part_ats length(word) - part_ats)
+            if: base = 0
+                return: -1
+            if: Builder\arena_word\base(arena base) != 0
+                return: 0
+            int: saved_kind := walk\kind, saved_place := walk\place
+            held :@@ walk\slot
+            held_container :@KernelLmx walk\container
+            found :int Binding\walk_word_container_first\lookup(walk base container slot)
+            walk\kind := saved_kind
+            walk\place := saved_place
+            walk\slot := held
+            walk\container := held_container
+            if: found < 0
+                return: -1
+            if: found != 0
+                return: 0
+            walk\refusal\rule := "B1"
+            if: Binding\arena_name_to_int\outside(arena base) != 0
+                walk\refusal\rule := "B9"
+            walk\refusal\slot := slot
+            return: 1
     ---
     walk_slot_to_lmx:
         walk :@BindingWalk

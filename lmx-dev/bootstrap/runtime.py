@@ -37,6 +37,15 @@ typedef struct LmChunk {
     unsigned char bytes[];
 } LmChunk;
 typedef struct LmMessage { LmChunk *first; LmChunk *last; } LmMessage;
+/* Temporary dynamic-call storage is separate from graph and durable records.
+   The payload is a malloc object with no declared character-array type. */
+typedef struct LmCallChunk {
+    struct LmCallChunk *next;
+    void *payload;
+    size_t used;
+    size_t capacity;
+} LmCallChunk;
+typedef struct LmCallMark { LmCallChunk *chunk; size_t used; } LmCallMark;
 typedef struct LmActivation {
     const Lmx *owner;
     unsigned char lazy;
@@ -46,6 +55,8 @@ typedef struct LmActivation {
 #endif
 typedef struct LmContext {
     LmMessage message;
+    LmCallChunk *call_first;
+    LmCallChunk *call_current;
     struct LmContext *canonical;
     int sealed;
     Lmx *root;
@@ -83,6 +94,58 @@ static void lm_outside_set(const char *what, const char *name, const char *targe
     fprintf(stderr, "LMX: %s '%s'%s%s%s is outside the set the translation created at the start\n",
             what, name, target ? " of '" : "", target ? target : "", target ? "'" : "");
     exit(70);
+}
+
+/* Push a single dynamically selected call. On pop its storage can be reused;
+   chunks remain owned by this context until it is destroyed. */
+static void *lm_call_push(LmContext *context, size_t size, size_t alignment, LmCallMark *mark) {
+    LmCallChunk *chunk = context->call_current;
+    size_t offset, capacity, padding;
+    uintptr_t start;
+    if (!size || !alignment || size > SIZE_MAX - (alignment - 1)) lm_fail("call storage size overflow");
+    mark->chunk = chunk;
+    mark->used = chunk ? chunk->used : 0;
+    if (!chunk) {
+        chunk = context->call_first;
+        if (chunk) chunk->used = 0;
+    }
+    for (;;) {
+        if (chunk) {
+            start = (uintptr_t)((unsigned char *)chunk->payload + chunk->used);
+            padding = (alignment - start % alignment) % alignment;
+            if (padding <= chunk->capacity - chunk->used &&
+                    size <= chunk->capacity - chunk->used - padding) {
+                offset = chunk->used + padding;
+                chunk->used = offset + size;
+                context->call_current = chunk;
+                return (unsigned char *)chunk->payload + offset;
+            }
+            if (chunk->next) {
+                chunk = chunk->next;
+                chunk->used = 0;
+                continue;
+            }
+        }
+        capacity = size + alignment - 1;
+        if (capacity < 65536) capacity = 65536;
+        LmCallChunk *fresh = (LmCallChunk *)malloc(sizeof *fresh);
+        if (!fresh) lm_fail("out of memory for call stack");
+        lmx_count_allocation();
+        fresh->payload = malloc(capacity);
+        if (!fresh->payload) { free(fresh); lm_fail("out of memory for call stack"); }
+        lmx_count_allocation();
+        fresh->next = NULL;
+        fresh->used = 0;
+        fresh->capacity = capacity;
+        if (chunk) chunk->next = fresh;
+        else context->call_first = fresh;
+        chunk = fresh;
+    }
+}
+
+static void lm_call_pop(LmContext *context, const LmCallMark *mark) {
+    if (mark->chunk) mark->chunk->used = mark->used;
+    context->call_current = mark->chunk;
 }
 
 static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignment, size_t prefix) {
@@ -554,6 +617,9 @@ static void lm_context_fork(LmContext *child, LmContext *parent) {
 #endif
 
 static void lm_context_destroy(LmContext *context) {
+    LmCallChunk *call = context->call_first;
+    while (call) { LmCallChunk *next = call->next; free(call->payload); free(call); call = next; }
+    context->call_first = context->call_current = NULL;
     LmChunk *chunk = context->message.first;
     while (chunk) { LmChunk *next = chunk->next; free(chunk); chunk = next; }
     context->message.first = context->message.last = NULL;

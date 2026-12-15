@@ -262,6 +262,75 @@ class BootstrapTests(unittest.TestCase):
     def test_callback_uses_the_same_lazy_fact_protocol(self):
         self.native([FIXTURES / "call_frame_callback_lazy.lm2"], {}, exit_code=0, libraries=["-pthread"])
 
+    def test_typed_call_stack_reuses_chunks_at_fixed_depth(self):
+        for flags in (("-O0",), ("-O2", "-fstrict-aliasing", "-Wstrict-aliasing=1")):
+            with self.subTest(flags=flags):
+                code = self.native([FIXTURES / "call_stack_typed_reuse.lm2"], {}, compiler_flags=flags)
+                self.assertNotIn(b"unsigned char call_storage[", code)
+                self.assertIn(b"lm_call_push(e,", code)
+                self.assertIn(b"lm_call_pop(e, &call_mark)", code)
+
+    def test_callback_call_stack_reuses_its_own_chunks(self):
+        # Callbacks have one payload; the typed call inside supplies first and omits second.
+        for flags in (("-O0",), ("-O2", "-fstrict-aliasing", "-Wstrict-aliasing=1")):
+            with self.subTest(flags=flags):
+                code = self.native([FIXTURES / "call_stack_callback_reuse.lm2"], {},
+                                   libraries=["-pthread"], compiler_flags=flags)
+                self.assertNotIn(b"unsigned char call_storage[", code)
+                self.assertNotIn(b"unsigned char storage[entry->storage_size", code)
+                self.assertIn(b"lm_call_pop(e, &mark)", code)
+
+    def test_typed_call_stack_scales_with_depth_and_reuses_it(self):
+        for flags in (("-O0",), ("-O2", "-fstrict-aliasing", "-Wstrict-aliasing=1")):
+            with self.subTest(flags=flags):
+                self.native([FIXTURES / "call_stack_typed_depth.lm2"], {}, compiler_flags=flags)
+
+    def test_marker_materializes_before_typed_ancestor_access(self):
+        for flags in (("-O0",), ("-O2", "-fstrict-aliasing", "-Wstrict-aliasing=1")):
+            with self.subTest(flags=flags):
+                self.native([FIXTURES / "call_stack_marker_alignment.lm2"], {}, exit_code=3, compiler_flags=flags)
+
+    def test_typed_call_stack_reuses_storage_for_different_target_layouts(self):
+        for flags in (("-O0",), ("-O2", "-fstrict-aliasing", "-Wstrict-aliasing=1")):
+            with self.subTest(flags=flags):
+                self.native([FIXTURES / "call_stack_typed_alignment.lm2"], {}, exit_code=35, compiler_flags=flags)
+
+    def test_call_stack_nested_marks_and_alignment(self):
+        output = self.work / "program.c"
+        self.require_success(self.translate([FIXTURES / "call_stack_typed_reuse.lm2"], output), "LMX to C translation")
+        harness = self.work / "call-stack-harness.c"
+        harness.write_text(r'''#define main generated_main
+#include "program.c"
+#undef main
+typedef struct Probe { long double value; int number; } Probe;
+int main(void) {
+    LmContext context = {0};
+    LmCallMark outer, inner, repeated;
+    Probe *first = (Probe *)lm_call_push(&context, sizeof(Probe), LM_ALIGN(Probe), &outer);
+    if ((uintptr_t)first % LM_ALIGN(Probe)) return 1;
+    first->value = 7.0L; first->number = 9;
+    void *large = lm_call_push(&context, 70000u, 32u, &inner);
+    if ((uintptr_t)large % 32u || first->value != 7.0L || first->number != 9) return 2;
+    size_t count = lmx_allocations();
+    lm_call_pop(&context, &inner);
+    void *again = lm_call_push(&context, 70000u, 32u, &repeated);
+    if (again != large || lmx_allocations() != count || first->number != 9) return 3;
+    lm_call_pop(&context, &repeated);
+    lm_call_pop(&context, &outer);
+    Probe *reuse = (Probe *)lm_call_push(&context, sizeof(Probe), LM_ALIGN(Probe), &outer);
+    if (reuse != first || lmx_allocations() != count) return 4;
+    lm_call_pop(&context, &outer);
+    lm_context_destroy(&context);
+    if (context.call_first || context.call_current) return 5;
+    return 0;
+}
+''', encoding="utf-8")
+        for flags in (("-O0",), ("-O2", "-fstrict-aliasing", "-Wstrict-aliasing")):
+            with self.subTest(flags=flags):
+                executable = self.work / "call-stack-harness"
+                self.require_success(self.run_process([self.gcc, "-std=c99", *flags, harness, "-o", executable]), "C compilation")
+                self.require_success(self.run_process([executable]), "native execution")
+
     def test_write_during_default_detaches_the_place(self):
         self.native([FIXTURES / "call_frame_lazy_self_write.lm2"], {}, exit_code=75)
 

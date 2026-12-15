@@ -1,0 +1,50 @@
+probe:
+    callback:
+        payload :@int
+        Local:
+            hits :int 0
+            Mark:
+                return: int
+                make:
+                    hits += 1
+                    return: 7
+            Worker:
+                first :int 0
+                second :int Mark\make()
+                return: int
+                leaf:
+                    return: second
+                both:
+                    value :int leaf()
+                    return: first * 100 + value + second
+            Signature :: @Worker
+            return: int
+            run:
+                selected :@Signature @(Worker\both)
+                value :int selected(first := 3)
+                return: hits * 1000 + value
+        return: int
+        run:
+            value :int Local\run()
+            payload@ := value
+            return: 0
+    Signature :: callback
+    return: int
+    run:
+        value :int 0
+        target :@Signature @(callback\run)
+        packet :@c.LmxCallback sys.c\callback(target, @value)
+        status :int c.lmx_callback_call(packet)
+        if: status != 0 || value != 1314
+            return: 1
+        before :size_t c.lmx_allocations()
+        index :int 0
+        while: index < 100000
+            status := c.lmx_callback_call(packet)
+            if: status != 0 || value != 1314
+                return: 2
+            index += 1
+        if: c.lmx_allocations() != before
+            return: 3
+        c.lmx_callback_release(packet)
+        return: 0

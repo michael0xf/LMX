@@ -1,8 +1,10 @@
 """Call frames keep their own places, including when the owner is already active."""
 
 from pathlib import Path
+import json
 import os
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -311,6 +313,39 @@ class CallFrameOwnership(unittest.TestCase):
                 prepare = function_body(code, "prepare_" + backend.name(method))
                 storage = "&local->frame" if expected_stack else "NULL"
                 self.assertIn("lm_prepare_" + backend.name(worker) + "(e, " + storage + ")", prepare)
+
+    def test_indirect_array_address_does_not_escape_unrelated_owners(self):
+        fixture = Path(__file__).parent / "fixtures" / "call_frame_indirect_address.lm2"
+        program = analyze([(str(fixture), fixture.read_text(encoding="utf-8"))], abi=ABI,
+                          entry="probe\\run", target_os="linux")
+        entry = resolve(program.roots[0], "probe\\run", program)
+        unrelated = resolve(program.roots[0], "probe\\Unrelated", program)
+        validate_entry(program, entry)
+        backend = Backend(program, ABI)
+        backend.compile(entry, [])
+        self.assertTrue(backend.stack_safe(unrelated))
+        self.assertNotIn("probe\\Unrelated", [row["owner"] for row in backend.frame_storage_report()["arena"]])
+
+    def test_optional_storage_report_does_not_change_c(self):
+        fixture = Path(__file__).parent / "fixtures" / "call_frame_allocation_escape.lm2"
+        outputs = []
+        with tempfile.TemporaryDirectory() as directory:
+            for enabled in (False, True):
+                env = {"LMX_BOOTSTRAP_FRAME_REPORT_DIR": directory} if enabled else {}
+                with patch.dict(os.environ, env, clear=True):
+                    program = analyze([(str(fixture), fixture.read_text(encoding="utf-8"))], abi=ABI,
+                                      entry="probe\\run", target_os="linux")
+                    entry = resolve(program.roots[0], "probe\\run", program)
+                    validate_entry(program, entry)
+                    outputs.append(Backend(program, ABI).compile(entry, []))
+            reports = list(Path(directory).glob("*.json"))
+            self.assertEqual(len(reports), 1)
+            report = json.loads(reports[0].read_text(encoding="utf-8"))
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(report["entry"], "probe\\run")
+        worker = next(item for item in report["arena"] if item["owner"] == "probe\\Outer\\Worker")
+        self.assertEqual(worker["reasons"][0]["reason"], "address of value")
+        self.assertGreaterEqual(report["stack_count"], 1)
 
     def test_memo_replay_verifies_distinct_alias_targets(self):
         fixture = Path(__file__).parent / "fixtures" / "call_frame_memo_alias.lm2"

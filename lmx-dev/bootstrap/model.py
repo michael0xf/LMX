@@ -181,6 +181,7 @@ class Program:
     # the explicit target data model; TYPE sizes are evaluated by its arithmetic
     abi: NumericABI
     target_os: str | None = None
+    frame_proof_entries: set[Scope] = field(default_factory=set, repr=False)
     files: list[str] = field(default_factory=list)
     roots: list[Scope] = field(default_factory=list)
     scopes: list[Scope] = field(default_factory=list)

@@ -146,10 +146,12 @@ EXPECTED_EXIT = {
 # Extra C sources and link flags of one case. Only the named case receives them: every other case compiles exactly as before.
 # The probe wraps pthread_create, pthread_join and free; those wrappers must not reach any other case.
 # Source paths are relative to the tree named by --tree-root (lmx-dev/kernel-3 or lmx-dev/kernel-draft).
+# "needs": "gnu-ld" marks a link that TinyCC cannot make (it has no --wrap): under TinyCC the case is not applicable, not failed.
 CASE_LINK = {
     "executor_watchdog": {
         "sources": ("tests/watchdog_join.c",),
         "flags": ("-pthread", "-Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=free"),
+        "needs": "gnu-ld",
     },
 }
 
@@ -745,6 +747,17 @@ def case_link(name: str) -> dict:
     return CASE_LINK.get(name, {})
 
 
+class NotApplicableCase(Exception):
+    """A case that the compiler cannot build as it is linked: not a failure of the kernel, and not a pass."""
+
+
+def not_applicable_reason(name: str, family: str) -> str | None:
+    """Why a case cannot run with a compiler of this family, or None. TinyCC has no GNU ld --wrap; GCC and Clang are not refused."""
+    if case_link(name).get("needs") == "gnu-ld" and family == "tcc":
+        return "not applicable: needs GNU ld --wrap (TinyCC has no --wrap)"
+    return None
+
+
 def linked_inventory(name: str, tree_root: str = DEFAULT_TREE) -> dict:
     """SHA-256 of each extra C source of one case, keyed by its path relative to the selected tree."""
     tree = select_tree(ROOT, tree_root).path
@@ -763,6 +776,9 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler,
                  config: dict, shared: bool) -> None:
     """Compile one case and record the executable that will be checked before running it."""
     name = work["case"]
+    reason = not_applicable_reason(name, compiler.family)
+    if reason is not None:
+        raise NotApplicableCase(reason)
     directory = Path(work["directory"])
     artifacts = ctx["artifacts"]
     executable = directory / ("program.exe" if os.name == "nt" else "program")
@@ -938,6 +954,8 @@ def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, canc
     try:
         compile_case(work, ctx, cancel, args, compiler, flags, config, shared)
         execute_case(work, ctx, runner, target, cancel, args, config, shared)
+    except NotApplicableCase as error:
+        work.update(result="notApplicable", message=str(error))
     except Exception as error:
         work.update(result="failed", message=str(error))
 
@@ -973,6 +991,10 @@ def compile_and_queue(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: 
         compile_case(work, ctx, cancel, args, compiler, flags, config, shared=True)
         ledger.merge(case, work)
         execution_pool.submit(execute_and_record, ledger, case, work, ctx, runner, target, cancel, args, config)
+    except NotApplicableCase as error:
+        work.update(result="notApplicable", message=str(error), finishedUtc=utc_now())
+        ledger.merge(case, work)
+        print(work["case"] + ": NOT APPLICABLE", flush=True)
     except Exception as error:
         work.update(result="failed", message=str(error), finishedUtc=utc_now())
         ledger.merge(case, work)
@@ -1392,8 +1414,10 @@ def main(argv=None) -> int:
             except Exception as error:
                 report.update(stale=True, atomicProviderError=str(error))
         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())
+        # a case not applicable to this compiler does not fail the run; it stays visible as its own result
         report["result"] = ("passed" if not report["stale"] and not cancel.is_set()
-                            and all(case["result"] == "passed" for case in report["cases"] + lowered) else "failed")
+                            and all(case["result"] in ("passed", "notApplicable") for case in report["cases"] + lowered)
+                            else "failed")
         write_json(report_path, report)
         for number, handler in previous_handlers.items():
             signal.signal(number, handler)

@@ -252,10 +252,17 @@ Printer:
                 mark := after = Printer\field\mark || after = Printer\field\disabled_mark
                 glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0
             ---
+            kind :int Printer\arena_place\field(arena slots + at)
+            # a single declaration the Builder left as ONE cell is written as it was read: the name, the head with its colon, what follows it
+            if: kind = Printer\field\frame && Builder\arena_place_declared_to_ref_lmx\head(arena slots + at 0) != 0
+                ended :int 2
+                if: mark != 0
+                    ended := 1
+                Printer\state_place_ending\declaration(state slots + at column + 4U ended)
+                return
             if: glued != 0 && Printer\arena_place\callable(arena slots + at) != 0
                 Printer\state_list_at_column_flags\field(state list at column 0)
                 return
-            kind :int Printer\arena_place\field(arena slots + at)
             if: kind = Printer\field\record || (kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena slots + at) != 0)
                 Printer\state_place_colon\record(state slots + at 1)
                 # a mark takes the ; that closes the short form, so that it stays out of it
@@ -326,8 +333,15 @@ Printer:
             if: kind = Printer\field\record || (kind = Printer\field\frame && Printer\arena_wrapper\assigned(arena place) != 0)
                 colon :int (Printer\arena_place\callable(arena place) = 0)
                 Printer\state_place_colon\record(state place colon)
-                if: colon != 0 && Printer\arena_list_at\following(arena list at) < length(list)
+                # a record that stands by itself is the single form, which nothing delimits: a ; ends it where a field follows
+                if: (colon != 0 || kind = Printer\field\record) && Printer\arena_list_at\following(arena list at) < length(list)
                     Printer\state_word\write(state ";")
+                return
+            if: kind = Printer\field\frame && Builder\arena_place_declared_to_ref_lmx\head(arena place 0) != 0
+                ended :int 0
+                if: Printer\arena_list_at\following(arena list at) < length(list)
+                    ended := 1
+                Printer\state_place_ending\declaration(state place state\column + 4U ended)
                 return
             body :@KernelLmx (cast: (@KernelLmx) value)
             inner :size_t (state\column + 4U)
@@ -465,8 +479,7 @@ Printer:
                 i := i + 1U
             ---
     ---
-    # A typed assignment still has its outer head. Flat records belong
-    # to the older input consumed by the bootstrap fixtures.
+    # A typed assignment still has its outer head and is written as the group it was. A record by itself is the single form `name :TYPE value`.
     state_place_colon:
         state :@PrinterState
         place :@@
@@ -475,10 +488,20 @@ Printer:
             arena :@KernelArena state\arena
             entry :@@ place
             value :@byte (cast: (@byte) place@)
-            if: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)
-                body :@KernelLmx (cast: (@KernelLmx) value)
-                entry := (cast: (@@) body\storage)
-                value := (cast: (@byte) entry@)
+            if: Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena)
+                # a record that stands by itself: the single form `name :TYPE value`, the value after a space where one is written
+                Printer\state_name_column\written(state Names\arena_slot\lookup(arena entry) state\column)
+                Printer\state\space(state)
+                Printer\state_word\write(state ":")
+                Printer\state_value\type(state, (cast: (@byte) Printer\arena_value\head(arena value)))
+                if: Printer\arena_value_to_int\written(arena value) != 0
+                    Printer\state\space(state)
+                    Printer\state_value\declared(state value)
+                return
+            # a typed assignment, the record inside the Frame of its TYPE: the group the source wrote, `TYPE: name := value`
+            body :@KernelLmx (cast: (@KernelLmx) value)
+            entry := (cast: (@@) body\storage)
+            value := (cast: (@byte) entry@)
             Printer\state_value\type(state, (cast: (@byte) Printer\arena_value\head(arena value)))
             if: colon != 0
                 Printer\state_word\write(state ":")
@@ -494,6 +517,29 @@ Printer:
                 Printer\state_value\declared(state value)
             if: colon = 0
                 Printer\state_word\write(state ")")
+    ---
+    state_place_ending:
+        state :@PrinterState
+        place :@@
+        column :size_t
+        closing :int
+        # a single declaration the Builder left as ONE cell (the reader is Builder\arena_place_declared_to_ref_lmx): the declared name, the head with its
+        # colon, then what the source wrote after it, as one short form. closing says what ends it: 0 nothing, 1 a ; (a field follows on its line), 2 the line
+        declaration:
+            arena :@KernelArena state\arena
+            body :@KernelLmx (cast: (@KernelLmx) place@)
+            cells :@@ (cast: (@@) body\storage)
+            if: closing = 1
+                Printer\state_text\push(state ";")
+            if: closing = 2
+                Printer\state_kind_list_column_flags\push(state Printer\job\closed 0 0U 0)
+            if: length(body) > 1U
+                Printer\state_kind_list_column_flags\push(state Printer\job\inline body column Printer\flag\led)
+                if: state\failed = 0
+                    state\jobs[state\count - 1U]\at := 1U
+            Printer\state_name_column\written(state Names\arena_slot\lookup(arena place) column)
+            Printer\state\space(state)
+            Printer\state_name_column\written(state Names\arena_slot\lookup(arena cells) column)
     ---
     arena_type_address:
         arena :@KernelArena

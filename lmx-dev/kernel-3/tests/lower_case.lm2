@@ -45,7 +45,9 @@ LowerCaseCheck:
             # the manifest runs this program with no entry named, to see that it is translated and runs: then there is nothing to lower
             if: root != 0 && modules != 0 && path = 0 && written = 0
                 Platform\text\line("kernel lower_case: no entry named in LMX_LOWER_ENTRY; nothing lowered")
-                return: 0
+                # what it does check here, with nothing named, is the lowering of the records that the lowerer writes from the text of the Printer, the three places that cut it by
+                # position: a record with a number, one with a text and one that is an Array, the cases rec_ of the reference of the lowering
+                return: LowerCheck\arena_prefix_to_int\matched(arena "rec_")
             if: root = 0 || modules = 0 || path = 0
                 Platform\text\line("LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES and LMX_LOWER_ENTRY are needed (LMX_LOWER_OUT names the file for the C)")
                 return: 1

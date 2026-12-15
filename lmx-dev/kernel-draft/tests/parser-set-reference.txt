@@ -2108,15 +2108,20 @@ tests/parser/current/t236_q07_c_arrow.lmxstructure fields=1
     atom "q"
 == 256 48 15 0 0 0 0 0 0
 tests/parser/current/t236_q09_string_postfix.lmxREFUSED 18 1:9
-== 257 44 89 0 0 0 0 0 0
-tests/parser/current/t236_g08_index_base.lmxstructure fields=2
-  atom "p"
-  frame head=":@a[1]" body=structure fields=1
+== 257 44 133 0 0 0 0 0 0
+tests/parser/current/t236_g08_index_base.lmxstructure fields=1
+  frame head="p" body=structure fields=3
+    atom ":@a"
+    Square structure fields=1
+      atom "1"
     atom "x"
-== 258 49 91 0 0 0 0 0 0
-tests/parser/current/t236_g09_path_index_base.lmxstructure fields=2
-  atom "p"
-  frame head=":@a\b[1]" body=structure fields=1
+== 258 49 160 0 0 0 0 0 0
+tests/parser/current/t236_g09_path_index_base.lmxstructure fields=1
+  frame head="p" body=structure fields=4
+    atom ":@a"
+    atom "\"
+    frame head="b[" body=structure fields=1
+      atom "1"
     atom "x"
 == 259 45 139 0 0 0 0 0 0
 tests/parser/current/t236_i03_sizeof_bare.lmxstructure fields=1

@@ -120,8 +120,20 @@ PrinterCheck:
             if: Records\value\type_of((cast: (@byte) x@)) != Types\arena_to_ref_lmx\integer(arena) || ((cast: (@int) x@))@ != 5
                 return: 38
             printed_assignment :@KernelLmx sys.toLmx(explicit)
-            if: printed_assignment = 0 || length(printed_assignment) != 11U || Memory\left_right_count\compare(printed_assignment\storage "int: x := 5" 11U) != 0
+            # the single form, as 01 (the one-name declaration) writes it: the name, :TYPE, the value
+            if: printed_assignment = 0 || length(printed_assignment) != 8U || Memory\left_right_count\compare(printed_assignment\storage "x :int 5" 8U) != 0
                 return: 39
+            # a single declaration the Builder keeps as one cell is written as it was read; a group of the old form stays the group
+            tree_text :@KernelLmx sys.toLmx(sys.fromLmx(PrinterCheck\arena_text\made(arena "y :int (x + 1)\nb :@Point 0\np :@Point\nq :[2]Point\nw :ulong (total_count + 1U)\nf :int g(a b)\n")))
+            if: tree_text = 0 || length(tree_text) != 90U || Memory\left_right_count\compare(tree_text\storage "y :int (x + 1)\nb :@Point 0\np :@Point\nq :[2]Point\nw :ulong (total_count + 1U)\nf :int g(a b)" 90U) != 0
+                return: 43
+            single :@char "x :int 5\ny :int (x + 1)\nb :@Point 0\np :@Point\nq :[2]Point\nw :ulong (total_count + 1U)\na :[2][2]int [1 2; 3 -4]\nt :[]char \"abc\"\nz :double -1.5\nf :int g(a b)\nh :int a + b\n"
+            if: PrinterCheck\arena_source_count_label\trip(arena single Memory\text\measure(single) "single declarations") != 0
+                return: 44
+            # inside a group, a Frame or a call: the ; that ends a declaration where a field follows, none where it is last
+            inside :@char "g(x :int 5; y :int (a + 1); z :@Point; 3)\nh:\n    u :int 7\n    v :int (u + 1)\n    w :@Point 0\n"
+            if: PrinterCheck\arena_source_count_label\trip(arena inside Memory\text\measure(inside) "declarations inside") != 0
+                return: 45
             assigned :@char "double: a := -1.5\n[]int: values := [1 2 3]\n@char: text := \"abc\"\n"
             if: PrinterCheck\arena_source_count_label\trip(arena assigned Memory\text\measure(assigned) "typed assignments") != 0
                 return: 40

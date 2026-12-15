@@ -640,11 +640,20 @@ Builder:
         arena :@KernelArena
         slot :@@
         return: int
-        # 1 where the slot holds a Frame the colon names: `:int` is one word, `:[2]int` the Structure of the parts, the colon first
+        # 1 where the slot holds a Frame the colon names (arena_name_to_int\coloned says it of the name)
         declaring:
             if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            return: Builder\arena_name_to_int\coloned(arena Names\arena_slot\lookup(arena slot))
+    ---
+    arena_name_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: int
+        # 1 where the name is the name of a Frame the colon names: the colon takes the first word of its head, so `:int` is one word, `:@a[1]` the Structure of
+        # the parts [`:@a` `[1]`], and `:[2]int` the Structure of the parts [`:` `[2]` `int`], the colon alone where a square or a group follows it; never `::`
+        # or `:=`
+        coloned:
             if: name = 0 || length(name) < 2U
                 return: 0
             if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
@@ -653,7 +662,47 @@ Builder:
             if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             parts :@@ (cast: (@@) name\storage)
-            return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) ":") != 0
+            first :@KernelLmx Names\arena_slot\lookup(arena parts)
+            if: first = 0 || length(first) = 0U || Records\value\type_of((cast: (@byte) first)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            bytes :@char (cast: (@char) first\storage)
+            if: bytes[0] != ':'
+                return: 0
+            if: length(first) = 1U
+                return: 1
+            return: bytes[1] != ':' && bytes[1] != '='
+    ---
+    arena_name_to_ref_lmx:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: @KernelLmx
+        # the TYPE head a colon name writes, the colon taken off: a word (`int`, `@Model`) where the name is one, else the Structure of its parts, whose first is
+        # the word that held the colon without it (`@a` of `:@a`) or, where the colon stood alone, gone; 0 where the name is no colon name
+        head:
+            if: Builder\arena_name_to_int\coloned(arena name) = 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
+                return: Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage) + 1U, length(name) - 1U)
+            parts :@@ (cast: (@@) name\storage)
+            first :@KernelLmx Names\arena_slot\lookup(arena parts)
+            skipped :size_t 0U
+            if: length(first) = 1U
+                skipped := 1U
+            rest :@KernelLmx Graph\arena_parent_count\create(arena 0 length(name) - skipped)
+            if: rest = 0
+                return: 0
+            kept :@@ (cast: (@@) rest\storage)
+            at :size_t 0U
+            if: skipped = 0U
+                word :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+                if: word = 0 || Names\arena_address_record\bind(arena word Names\arena_bytes_count\intern(arena, (cast: (@char) first\storage) + 1U, length(first) - 1U)) != 0
+                    return: 0
+                kept[0] := word
+                at := 1U
+            while: at + skipped < length(name)
+                kept[at] := parts[at + skipped]
+                at := at + 1U
+            return: rest
     ---
     arena_structure_index_pair_to_ref_lmx:
         arena :@KernelArena
@@ -674,45 +723,30 @@ Builder:
             before :@KernelLmx Names\arena_slot\lookup(arena @slots[index - 1U])
             if: Builder\arena_value_name\declared_name(arena, (cast: (@byte) slots[index - 1U]), before) = 0
                 return: 0
-            written :@KernelLmx Names\arena_slot\lookup(arena @slots[index])
             declared@ := before
-            if: Records\value\type_of((cast: (@byte) written)) = Types\arena_to_ref_lmx\characters(arena)
-                return: Names\arena_bytes_count\intern(arena, (cast: (@char) written\storage) + 1U, length(written) - 1U)
-            parts :@@ (cast: (@@) written\storage)
-            rest :@KernelLmx Graph\arena_parent_count\create(arena 0 length(written) - 1U)
-            if: rest = 0
-                return: 0
-            kept :@@ (cast: (@@) rest\storage)
-            i :size_t 1U
-            while: i < length(written)
-                kept[i - 1U] := parts[i]
-                i := i + 1U
-            return: rest
+            return: Builder\arena_name_to_ref_lmx\head(arena Names\arena_slot\lookup(arena @slots[index]))
     ---
-    arena_structure_index_declared_to_ref_lmx:
+    arena_place_declared_to_ref_lmx:
         arena :@KernelArena
-        structure :@KernelLmx
-        index :size_t
+        place :@@
         declared :@@KernelLmx
         return: @KernelLmx
         # THE reader of a single declaration `name :T value` the Builder did not settle, for every pass that reads it after the Builder. It is ONE cell: a
         # Structure named by the declared name (the table, by its address), whose body is the cell of the head `:T` (a name atom, or the Structure of the
         # parts with the colon first) and then what was written after the head. The declared name comes from the table, never from an atom beside the value.
         # It gives the TYPE head, the colon taken off: a word (`int`, `@Model`), or the Structure of the parts after the colon; the declared name through
-        # declared; the tail is the body from its second cell. 0 where the cell at index is no such Structure (a record of a system TYPE is read as a record).
+        # declared; the tail is the body from its second cell. 0 where the cell at place is no such Structure (a record of a system TYPE is read as a record).
+        # Where declared is 0 it only says whether the cell is such a declaration: the result is then no head, and a head of parts is not copied.
         head:
-            if: index >= length(structure)
+            if: Records\value\type_of((cast: (@byte) place@)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            slots :@@ (cast: (@@) structure\storage)
-            if: Records\value\type_of((cast: (@byte) slots[index])) != Types\arena_to_ref_lmx\structure(arena)
-                return: 0
-            name :@KernelLmx Names\arena_slot\lookup(arena @slots[index])
+            name :@KernelLmx Names\arena_slot\lookup(arena place)
             if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             first :char ((cast: (@char) name\storage))@
             if: first != '`' && Scan\character\is_word_start_byte(first) = 0
                 return: 0
-            body :@KernelLmx (cast: (@KernelLmx) slots[index])
+            body :@KernelLmx (cast: (@KernelLmx) place@)
             if: length(body) = 0U
                 return: 0
             cells :@@ (cast: (@@) body\storage)
@@ -721,26 +755,25 @@ Builder:
             written :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
             if: written = 0 || length(written) < 2U
                 return: 0
+            if: Builder\arena_name_to_int\coloned(arena written) = 0
+                return: 0
+            if: declared = 0
+                return: written
             declared@ := name
-            if: Records\value\type_of((cast: (@byte) written)) = Types\arena_to_ref_lmx\characters(arena)
-                bytes :@char (cast: (@char) written\storage)
-                if: bytes[0] != ':' || bytes[1] = ':' || bytes[1] = '='
-                    return: 0
-                return: Names\arena_bytes_count\intern(arena, bytes + 1U, length(written) - 1U)
-            if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\structure(arena)
+            return: Builder\arena_name_to_ref_lmx\head(arena written)
+    ---
+    arena_structure_index_declared_to_ref_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        index :size_t
+        declared :@@KernelLmx
+        return: @KernelLmx
+        # the cell at index of a Structure, read by the reader of a place above
+        head:
+            if: index >= length(structure)
                 return: 0
-            parts :@@ (cast: (@@) written\storage)
-            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) ":") = 0
-                return: 0
-            rest :@KernelLmx Graph\arena_parent_count\create(arena 0 length(written) - 1U)
-            if: rest = 0
-                return: 0
-            kept :@@ (cast: (@@) rest\storage)
-            at :size_t 1U
-            while: at < length(written)
-                kept[at - 1U] := parts[at]
-                at := at + 1U
-            return: rest
+            slots :@@ (cast: (@@) structure\storage)
+            return: Builder\arena_place_declared_to_ref_lmx\head(arena slots + index declared)
     ---
     arena_structure_index_status_to_int:
         arena :@KernelArena

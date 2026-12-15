@@ -117,7 +117,7 @@ PrinterCheck:
                 return: 37
             body :@KernelLmx (cast: (@KernelLmx) head@)
             x :@@ Names\arena_structure_name_index\field(arena body Names\arena_bytes_count\intern(arena "x" 1U) 0U)
-            if: parent(body) != explicit || length(body) != 1U || x = 0 || Records\value\type_of((cast: (@byte) x@)) != Types\arena_to_ref_lmx\integer(arena) || ((cast: (@int) \x))@ != 5
+            if: parent(body) != explicit || length(body) != 1U || x = 0 || Records\value\type_of((cast: (@byte) x@)) != Types\arena_to_ref_lmx\integer(arena) || ((cast: (@int) x@))@ != 5
                 return: 38
             printed_assignment :@KernelLmx sys.toLmx(explicit)
             if: printed_assignment = 0 || length(printed_assignment) != 11U || Memory\left_right_count\compare(printed_assignment\storage "int: x := 5" 11U) != 0

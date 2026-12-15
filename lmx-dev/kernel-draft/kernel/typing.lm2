@@ -70,18 +70,22 @@ Typing:
             return: 0
         # the expression of the square of a head is the extent of an axis, a nonnegative integer obtained when the declaration runs (the
         # book, 12.1.2): where the TYPE of its value is known it must be a number's, as a pointer, a string or a Structure of the program
-        # is none (E21); a floating number is no integer, but whether its value is one the run knows. 0, or 1 where one is refused
+        # is none (E21); a floating number is no integer, but whether its value is one the run knows. The expression of a count group of
+        # the head, the depth after `@` or the rank after `[]`, is a number as well, and the group after `[]` may hold the array of the axis
+        # sizes too (the semantics: «the rank or the array of axis sizes after `[]`, the depth after `@`»). 0, or 1 where one is refused
         extent_values:
             arena :@KernelArena walk\binding\arena
             binding :@BindingWalk walk\binding
             index :size_t 0U
             while: index < binding\list_count
                 if: binding\lists[index]\opening = Binding\openings\head
+                    ranked :int Typing\walk_index_to_int\ranked(walk index)
                     at :size_t 0U
                     while: at < walk\lists[index]\count
                         made :@ExpressionNode (walk\nodes + (walk\roots[walk\lists[index]\first + at] - 1U))
                         if: made\sort != Expression\sorts\type && (made\type != 0 || made\owner != 0) && Typing\arena_made_to_int\number(arena made) = 0
-                            return: Expression\walk_rule_slot_to_int\refused(walk "E21" made\slot)
+                            if: ranked = 0 || Typing\arena_made_to_int\sizes(arena made) = 0
+                                return: Expression\walk_rule_slot_to_int\refused(walk "E21" made\slot)
                         at := at + 1U
                 index := index + 1U
             return: 0
@@ -130,6 +134,29 @@ Typing:
                 number := number + 1U
             Memory\address\free(scratch)
             return: refused
+    ---
+    walk_index_to_int:
+        walk :@ExpressionWalk
+        index :size_t
+        return: int
+        # whether the list at index is the count group of a head that follows a square, the rank group of a `[]` prefix (`[](n)int`, `@(a)[](b)int`),
+        # told by the place of the list among the parts of its head, in the order they are written: the group that may hold the array of the axis
+        # sizes. 0 for every other list, the squares and the group of an `@` among them
+        ranked:
+            arena :@KernelArena walk\binding\arena
+            row :@BindingList (walk\binding\lists + index)
+            if: row\opening != Binding\openings\head || row\squared != 0
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena row\opener)
+            if: head = 0 || Printer\arena_name\composite(arena head) = 0
+                return: 0
+            parts :@@ (cast: (@@) head\storage)
+            at :size_t 1U
+            while: at < length(head)
+                if: Printer\arena_place\field(arena parts + at) = Printer\field\group && (cast: (@KernelLmx) parts[at]) = row\list
+                    return: (cast: (int) (Printer\arena_place_square\square(arena parts + (at - 1U)) != 0))
+                at := at + 1U
+            return: 0
     ---
     walk_index_to_size_t:
         walk :@ExpressionWalk
@@ -784,6 +811,18 @@ Typing:
         # whether it is a number, an integer or a floating one
         number:
             return: (cast: (int) (made\type != 0 && Types\item_to_ref_lmx\numeric(made\type) != 0))
+        # whether it is the array of the axis sizes that the group after `[]` may hold: an Array of ONE axis whose elements are numbers
+        sizes:
+            if: made\type = 0
+                return: 0
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) made\type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+            element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            if: shape = 0 || length(shape) != 1U || element = 0
+                return: 0
+            return: (cast: (int) (Types\item_to_ref_lmx\numeric(element) != 0))
         # one level of pointer less: what the node points to; none where it points to nothing, to a Structure of the program with one
         # level less, to the element of an Array it is not
         target:
@@ -913,7 +952,7 @@ Typing:
         head :@KernelLmx
         found :@StaticValue
         return: int
-        # whether a square of a head holds an extent that is refused: 1 where one does, found carrying the rule where it is not E18. An
+        # whether a square or a count group of a head holds an extent that is refused: 1 where one does, found carrying the rule where it is not E18. An
         # expression of records alone whose evaluation is not defined is E18 (or the rule the value carries, B10); one that is static and
         # below zero, or a floating number written alone, is E20 (the book, 12.1.2: "a noninteger or negative extent ... is invalid"); a
         # square that holds a word or a call is an extent obtained when the declaration runs, a TYPE the translator does not know yet
@@ -921,7 +960,7 @@ Typing:
             parts :@@ (cast: (@@) head\storage)
             i :size_t 0U
             while: i < length(head)
-                if: Builder\arena_slot_to_size_t\type_square(arena parts + i) != 0U
+                if: Builder\arena_slot_to_size_t\type_square(arena parts + i) != 0U || Printer\arena_place\field(arena parts + i) = Printer\field\group
                     square :@KernelLmx (cast: (@KernelLmx) parts[i])
                     found\rule := 0
                     if: SquareParts\arena_square_to_size_t\index_count(arena square) = 1U

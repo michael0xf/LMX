@@ -270,8 +270,9 @@ Executor:
                     Memory\flag_value\store(thread_fields\running 0)
                     (fields\stops)@ := (fields\stops)@ + 1
                     (fields\progress)@ := (fields\progress)@ + bit\stop
-                # the per-child pass is resumable (R8). After a joined watchdog no foreign thread is left, and the remaining stages
-                # are the executor's own work, bounded by the absolute deadline (03 lines 99-101)
+                # the per-child pass is resumable (R8). After a joined watchdog no foreign thread is waited on: the remaining stages
+                # are the executor's own finite work and carry no watchdog. The absolute deadline is the bound of the wait for R0,
+                # stored at the first arm and never re-armed
                 if: ((fields\progress)@ & bit\levels) = 0
                     if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
                         return: 1
@@ -337,7 +338,8 @@ Executor:
                 (fields\state)@ := state\awaiting_release
                 ---
             if: (fields\state)@ = state\stopped
-                # the watchdog has joined: the remaining stages run under the stored deadline and no watchdog (approved, 03)
+                # the watchdog has joined: no foreign thread is waited on, so the remaining stages run without a deadline or a watchdog;
+                # they are the executor's own finite work
                 if: item_deadline\stages(item (fields\deadline)@) != 0
                     return: 1
                 (fields\state)@ := state\awaiting_release

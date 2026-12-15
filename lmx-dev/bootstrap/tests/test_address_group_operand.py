@@ -60,7 +60,7 @@ CAST_TYPE = """probe:
     Seen:
         read :int 0
     run:
-        raw :@byte (cast: (@byte) @Calls\\Body)
+        raw :@byte (cast: (@byte) @(Calls\\Body))
         back :@Calls\\Body (cast: (@Calls\\Body) raw)
         Seen\\read := back\\n
 """

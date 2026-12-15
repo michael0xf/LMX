@@ -57,3 +57,7 @@
 - `L1EmitStmt`: `lmx-dev/kernel-3/kernel/l1_emit_fn.lm2` (209 `block_text`); `lmx-dev/kernel-3/tests/l1_control_flow.lm2` (48 `block_text`); `lmx-dev/kernel-3/tests/l1_emit_stmt.lm2` (49 `block_text`, 73 `block_text`).
 - `L1Receivers`: `lmx-dev/kernel-3/kernel/l1_emit_header.lm2` (244 `include_text`); `lmx-dev/kernel-3/kernel/l1_unit.lm2` (38 `tls_unit_text`, 44 `atomic_text\unit`); `lmx-dev/kernel-3/tests/l1_receivers.lm2` (51 `include_unit_text`, 58 `layout_unit_text`, 65 `layout_unit_text`, 72 `tls_unit_text`, 106 `layout_unit_text`).
 - `L1Text\sink`: `lmx-dev/kernel-3/tests/l1_text.lm2` (40 `ident_job`, 43 `ident_job`, 46 `ident_job`, 48 `c99_job`).
+
+## Архивные хеши, обнаруженные до переноса
+
+При проверке основы `09835dbb` у 12 записей `sourceSha256` в `restoration_manifest.json` обнаружено несовпадение с байтами `lmx-dev/old/kernel-draft`: `kernel/{callback,executor,literal,parser,parser_service,thread}.lm2` и `tests/{binding_draft,callback,executor,lower_draft,parser_output,printer}.lm2`. По проверке Opus эти 12 архивных файлов побайтно совпадают с коммитом архивации `83234535a`, и после архивации они не изменялись; неверны исторические значения в описи. Архив и эти исторические значения данным срезом не изменяются. Для S по решению Opus проверяются активные хеши обоих манифестов и отсутствие изменений в `lmx-dev/old`; исторический `sourceSha256` не является условием этих ворот.

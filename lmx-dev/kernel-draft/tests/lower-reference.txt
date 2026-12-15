@@ -1,6 +1,6 @@
 == return_place 63 79 176
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
         return: a
@@ -35,7 +35,7 @@ probe:
         return: 7
 == void_method 44 79 158
 probe:
-    int: a 1
+    a :int 1
     run:
         a := 2
 include: "<string.h>"
@@ -57,7 +57,7 @@ probe:
 probe:
     return: int
     run:
-        int: x 5
+        x :int 5
         return: x
 include: "<string.h>"
 struct: Ctx
@@ -70,11 +70,11 @@ probe:
         return: x
 == local_expression 116 92 237
 probe:
-    int: a 1
-    int: b 2
+    a :int 1
+    b :int 2
     return: int
     run:
-        int: x a + b
+        x :int a + b
         x := x * 2
         return: x
 include: "<string.h>"
@@ -99,11 +99,11 @@ probe:
         return: x
 == decl_expression_only 97 92 217
 probe:
-    int: a 1
-    int: b 2
+    a :int 1
+    b :int 2
     return: int
     run:
-        int: x a + b
+        x :int a + b
         return: x
 include: "<string.h>"
 struct: Ctx
@@ -128,7 +128,7 @@ probe:
 probe:
     return: int
     run:
-        int: x 5
+        x :int 5
         x := 2
         return: x
 include: "<string.h>"
@@ -143,10 +143,10 @@ probe:
         return: x
 == assign_after_expression_decl 99 79 213
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
-        int: x a + 1
+        x :int a + 1
         x := 2
         return: x
 include: "<string.h>"
@@ -169,7 +169,7 @@ probe:
         return: x
 == assign_then_return 78 79 194
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
         a := 1
@@ -378,7 +378,7 @@ pair:
     sum:
         return: a + b
 probe:
-    int: x 7
+    x :int 7
     return: int
     run:
         return: x + pair\sum(1 2)
@@ -435,7 +435,7 @@ pair:
     sum:
         return: a + b
 probe:
-    int: x 7
+    x :int 7
     return: int
     run:
         return: pair\sum(1 2) + x
@@ -585,7 +585,7 @@ pair:
     sum:
         return: a + b
 probe:
-    int: x 7
+    x :int 7
     return: int
     run:
         return: pair\sum(x 1) + pair\sum(2 3)
@@ -655,7 +655,7 @@ pair:
     sum:
         return: a + b
 probe:
-    int: x 7
+    x :int 7
     return: int
     run:
         return: pair\sum(x pair\sum(1 2))
@@ -858,7 +858,7 @@ probe:
         return: 0
 == lexical_place_default 152 79 477
 outer:
-    int: x 5
+    x :int 5
     inner:
         return: int
         get:
@@ -896,9 +896,9 @@ probe:
         return: lm_r1
 == compound_assignment 142 105 302
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
+    a :int 1
+    b :int 2
+    c :int 3
     return: int
     run:
         a += 2
@@ -930,7 +930,7 @@ probe:
         return: f\a
 == subscript_operand 100 93 206
 probe:
-    int: a 1
+    a :int 1
     @int: p
     return: int
     run:
@@ -982,7 +982,7 @@ probe:
     @char: text
     return: int
     run:
-        const: @char: s text
+        const: s :@char text
         return: 0
 include: "<string.h>"
 struct: Ctx
@@ -1002,7 +1002,7 @@ probe:
         return: 0
 == bare_return 81 79 197
 probe:
-    int: a 1
+    a :int 1
     run:
         if: a = 1
             return
@@ -1049,7 +1049,7 @@ probe:
 probe:
     return: int
     run:
-        size_t: n sys\alignof(int)
+        n :size_t sys\alignof(int)
         return: 0
 include: "<string.h>"
 struct: Ctx
@@ -1120,7 +1120,7 @@ sys:
 probe:
     return: int
     run:
-        size_t: n sys\alignof(int)
+        n :size_t sys\alignof(int)
         return: 0
 include: "<string.h>"
 struct: Ctx
@@ -1133,10 +1133,10 @@ probe:
         return: 0
 == else_after_if 150 79 265
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
-        int: i 0
+        i :int 0
         if: a = 1
             i := 5
         else:
@@ -1190,14 +1190,14 @@ probe:
         return: f\item\length
 == cast_sizeof_door 197 117 279
 probe:
-    int: a 1
+    a :int 1
     @char: text
     size_t: count
     return: int
     run:
-        size_t: n (cast: (size_t) a)
-        size_t: m sizeof(int)
-        size_t: k c.strlen(text)
+        n :size_t (cast: (size_t) a)
+        m :size_t sizeof(int)
+        k :size_t c.strlen(text)
         return: 0
 include: "<string.h>"
 struct: Ctx
@@ -1268,9 +1268,9 @@ probe:
         return: \ (f\p)
 == priorities 97 105 224
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
+    a :int 1
+    b :int 2
+    c :int 3
     return: int
     run:
         return: a + b * c
@@ -1296,9 +1296,9 @@ probe:
         return: f\a + f\b * f\c
 == brackets_kept 99 105 226
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
+    a :int 1
+    b :int 2
+    c :int 3
     return: int
     run:
         return: (a + b) * c
@@ -1324,9 +1324,9 @@ probe:
         return: (f\a + f\b) * f\c
 == chain_and_logic 138 105 277
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
+    a :int 1
+    b :int 2
+    c :int 3
     return: int
     run:
         return: a - b - c
@@ -1354,10 +1354,10 @@ probe:
         return: f\a = f\b && f\b != f\c || f\c < f\a
 == if_while 215 79 329
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
-        int: i 0
+        i :int 0
         while: i < a
             i := i + 1
             if: i = 5
@@ -1390,8 +1390,8 @@ probe:
         return: i
 == prefix 84 92 204
 probe:
-    int: a 1
-    int: b 2
+    a :int 1
+    b :int 2
     return: int
     run:
         return: - a + ! b
@@ -1445,9 +1445,9 @@ Lowered:
 probe:
     return: int
     run:
-        []@char: names ["a" "bb"]
-        int: n length(names)
-        @char: second names[1]
+        names :[]@char ["a" "bb"]
+        n :int length(names)
+        second :@char names[1]
         names[0] := "z"
         return: n
 include: "<string.h>"
@@ -1505,7 +1505,7 @@ Lowered:
 probe:
     return: int
     run:
-        []int: values [3 4]
+        values :[]int [3 4]
         return: values[1]
 include: "<string.h>"
 struct: Ctx
@@ -1596,7 +1596,7 @@ probe:
 probe:
     return: int
     run:
-        []@char: names ["a"]
+        names :[]@char ["a"]
         return: 0
 array_library== refuse_array_element 230 13 0
 Lowered:
@@ -1610,17 +1610,17 @@ probe:
     @char: a
     return: int
     run:
-        []@char: values [a]
+        values :[]@char [a]
         return: 0
 array_element== constant_path 146 50 79
 Static:
     states:
-        int: none 0
-        int: known 1
+        none :int 0
+        known :int 1
 probe:
     return: int
     run:
-        int: v Static\states\known
+        v :int Static\states\known
         return: v
 include: "<string.h>"
 struct: Ctx
@@ -1634,10 +1634,10 @@ probe:
 == constant_in_condition 199 79 216
 Static:
     states:
-        int: none 0
-        int: known 1
+        none :int 0
+        known :int 1
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         if: x = Static\states\known
@@ -1664,8 +1664,8 @@ probe:
 == refuse_constant_written 144 16 0
 Static:
     states:
-        int: none 0
-        int: known 1
+        none :int 0
+        known :int 1
 probe:
     return: int
     run:
@@ -1674,8 +1674,8 @@ probe:
 constant_written== refuse_constant_added 144 16 0
 Static:
     states:
-        int: none 0
-        int: known 1
+        none :int 0
+        known :int 1
 probe:
     return: int
     run:
@@ -1684,12 +1684,12 @@ probe:
 constant_written== refuse_constant_address 148 16 0
 Static:
     states:
-        int: none 0
-        int: known 1
+        none :int 0
+        known :int 1
 probe:
     return: int
     run:
-        @int: p @Static\states\known
+        p :@int @Static\states\known
         return: 0
 constant_address== refuse_reference_signature_count 272 19 0
 probe:
@@ -1707,7 +1707,7 @@ probe:
             return: 0
     return: int
     run:
-        @S: chosen @probe\Wide\sum
+        chosen :@S @probe\Wide\sum
         return: 0
 reference_signature== refuse_reference_signature_type 258 19 0
 probe:
@@ -1724,7 +1724,7 @@ probe:
             return: 0
     return: int
     run:
-        @S: chosen @probe\Wide\sum
+        chosen :@S @probe\Wide\sum
         return: 0
 reference_signature== refuse_reference_signature_result 258 19 0
 probe:
@@ -1741,7 +1741,7 @@ probe:
             return: 0
     return: int
     run:
-        @S: chosen @probe\Wide\sum
+        chosen :@S @probe\Wide\sum
         return: 0
 reference_signature== refuse_reference_signature_default 211 19 0
 Shape:
@@ -1757,7 +1757,7 @@ Wide:
     sum:
         return: 0
 Table:
-    @S: add @Wide\sum
+    add :@S @Wide\sum
     return: int
     run:
         return: 0
@@ -1809,7 +1809,7 @@ Wide:
 probe:
     return: int
     run:
-        @S: chosen @Wide\get
+        chosen :@S @Wide\get
         return: 0
 reference_signature== refuse_reference_signature_nested 282 19 0
 Need:
@@ -1832,13 +1832,13 @@ Wide:
 probe:
     return: int
     run:
-        @S: chosen @Wide\get
+        chosen :@S @Wide\get
         return: 0
 reference_signature== text_local 72 50 98
 probe:
     return: int
     run:
-        @char: s "ab"
+        s :@char "ab"
         return: 0
 include: "<string.h>"
 struct: Ctx
@@ -1954,9 +1954,9 @@ probe:
     @S: held
     return: int
     run:
-        @lmx: raw (cast: (@lmx) held)
-        @S: back (cast: (@S) raw)
-        @probe\S: other (cast: (@probe\S) raw)
+        raw :@lmx (cast: (@lmx) held)
+        back :@S (cast: (@S) raw)
+        other :@probe\S (cast: (@probe\S) raw)
         return: 0
 include: "<string.h>"
 struct: Ctx
@@ -2009,8 +2009,8 @@ probe:
             return: a + b
     return: int
     run:
-        @S: chosen @probe\Pair\sum
-        int: r chosen(1 2)
+        chosen :@S @probe\Pair\sum
+        r :int chosen(1 2)
         return: r
 include: "<string.h>"
 struct: Ctx
@@ -2204,7 +2204,7 @@ Pair:
     sum:
         return: a + b
 Table:
-    @S: add @Pair\sum
+    add :@S @Pair\sum
     return: int
     run:
         return: add(1 2)
@@ -2407,14 +2407,14 @@ LmInstall:
         return: 0
 == occurrence_read 201 206 354
 probe:
-    int: field 10
-    int: a 100
-    int: field 20
-    int: field 30
-    int: b 200
-    int: field 40
-    int: field 50
-    int: field 60
+    field :int 10
+    a :int 100
+    field :int 20
+    field :int 30
+    b :int 200
+    field :int 40
+    field :int 50
+    field :int 60
     return: int
     run:
         return: probe\[5]field
@@ -2450,14 +2450,14 @@ probe:
         return: f\field_5
 == occurrence_first 201 206 354
 probe:
-    int: field 10
-    int: a 100
-    int: field 20
-    int: field 30
-    int: b 200
-    int: field 40
-    int: field 50
-    int: field 60
+    field :int 10
+    a :int 100
+    field :int 20
+    field :int 30
+    b :int 200
+    field :int 40
+    field :int 50
+    field :int 60
     return: int
     run:
         return: probe\[0]field
@@ -2493,14 +2493,14 @@ probe:
         return: f\field_0
 == occurrence_middle 201 206 354
 probe:
-    int: field 10
-    int: a 100
-    int: field 20
-    int: field 30
-    int: b 200
-    int: field 40
-    int: field 50
-    int: field 60
+    field :int 10
+    a :int 100
+    field :int 20
+    field :int 30
+    b :int 200
+    field :int 40
+    field :int 50
+    field :int 60
     return: int
     run:
         return: probe\[3]field
@@ -2536,14 +2536,14 @@ probe:
         return: f\field_3
 == occurrence_write 230 206 379
 probe:
-    int: field 10
-    int: a 100
-    int: field 20
-    int: field 30
-    int: b 200
-    int: field 40
-    int: field 50
-    int: field 60
+    field :int 10
+    a :int 100
+    field :int 20
+    field :int 30
+    b :int 200
+    field :int 40
+    field :int 50
+    field :int 60
     return: int
     run:
         probe\[5]field := 77
@@ -2581,17 +2581,17 @@ probe:
         return: f\field_5
 == occurrence_address 250 206 404
 probe:
-    int: field 10
-    int: a 100
-    int: field 20
-    int: field 30
-    int: b 200
-    int: field 40
-    int: field 50
-    int: field 60
+    field :int 10
+    a :int 100
+    field :int 20
+    field :int 30
+    b :int 200
+    field :int 40
+    field :int 50
+    field :int 60
     return: int
     run:
-        @int: place 0
+        place :@int 0
         place := @probe\[5]field
         return: place[0]
 include: "<string.h>"
@@ -2628,14 +2628,14 @@ probe:
         return: place[0]
 == occurrence_name_once 209 206 366
 probe:
-    int: field 10
-    int: a 100
-    int: field 20
-    int: field 30
-    int: b 200
-    int: field 40
-    int: field 50
-    int: field 60
+    field :int 10
+    a :int 100
+    field :int 20
+    field :int 30
+    b :int 200
+    field :int 40
+    field :int 50
+    field :int 60
     return: int
     run:
         return: a + b + probe\[4]field
@@ -2671,23 +2671,23 @@ probe:
         return: f\a + f\b + f\field_4
 == refuse_occurrence_expression 214 21 0
 probe:
-    int: field 10
-    int: a 100
-    int: field 20
-    int: field 30
-    int: b 200
-    int: field 40
-    int: field 50
-    int: field 60
-    int: k 1
+    field :int 10
+    a :int 100
+    field :int 20
+    field :int 30
+    b :int 200
+    field :int 40
+    field :int 50
+    field :int 60
+    k :int 1
     return: int
     run:
         return: probe\[k]field
 occurrence_expression== refuse_member_name_clash 118 17 0
 probe:
-    int: field 10
-    int: field 20
-    int: field_0 5
+    field :int 10
+    field :int 20
+    field_0 :int 5
     return: int
     run:
         return: probe\[1]field

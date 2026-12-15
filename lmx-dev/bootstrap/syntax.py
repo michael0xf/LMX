@@ -291,7 +291,7 @@ def lex(text: str, source: str = "<input>", *,
             continue
         if ch == "." and re.match(r"\.\s*[A-Za-z_`]", text[pos:]):
             service_entry = (bool(result) and result[-1].kind == "name"
-                             and result[-1].text in {"sys", "math"}
+                             and result[-1].text in STANDARD_NAMESPACES
                              and _touches(result[-1], location))
             if not service_entry:
                 raise BootstrapError("unexpected dot before a designator; native fields use a backslash", location)
@@ -737,15 +737,30 @@ def destination_root(node: Expr) -> Expr:
         node = node.args[0]
 
 
+# The heads of the language's standard namespaces. A dot is written after them and after nothing else (the lexer admits no other
+# dot before a designator); `c.` and `py.` are foreign doors, not namespaces.
+STANDARD_NAMESPACES = frozenset({"sys", "math"})
+
+
+def standard_path(text: str) -> str:
+    """A written path with the dot after a standard-namespace head read as the backslash of an ordinary path: `sys.a\\b` is
+    `sys\\a\\b` (01-LMX-rules section 12, the standard namespace is written with a dot). Every pass that reads or splits a path
+    takes its parts from here, so that marking, framing and compiling agree on what `sys.fromLmx` names."""
+    head, dot, rest = text.partition(".")
+    if dot and head in STANDARD_NAMESPACES and rest[:1] and (rest[0].isalpha() or rest[0] in "_`"):
+        return head + "\\" + rest
+    return text
+
+
 def expr_path(expr: Expr) -> str | None:
-    """The written name or path of a node, with `.` and `\\` as written; `@x` names x."""
+    """The written name or path of a node, with `\\` between its parts (the dot of a standard-namespace head is one); `@x` names x."""
     if expr.kind == "name":
         return expr.value
     if expr.kind == "path":
         prefix = expr_path(expr.args[0])
         if prefix is not None:
             separator = "." if expr.token and expr.token.text == "." else "\\"
-            return prefix + separator + expr.value
+            return standard_path(prefix + separator + expr.value)
     if expr.kind == "unary" and expr.value == "@":
         return expr_path(expr.args[0])
     return None

@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 from syntax import (SCALARS, BootstrapError, Expr, ExprCache, HeadField, Statement, Token, bare, canonical_declaration, closing,
                     head_colon, single_declaration, declaration_type_tokens, is_assignment, parse_expression, parse_source, region_segments, short_body,
-                    split_top_level, written_head_fields)
+                    split_top_level, standard_path, written_head_fields)
 
 if TYPE_CHECKING:
     from numeric import NumericABI
@@ -545,6 +545,7 @@ def declaration_target(scope: Scope, name: str, program: Program, token: Token,
 
 
 def _split_path(pathstr: str) -> list[str]:
+    pathstr = standard_path(pathstr)
     parts: list[str] = []
     start, pos, quoted = 0, 0, False
     while pos < len(pathstr):
@@ -1219,9 +1220,9 @@ def _foreign_scalar(stmt: Statement) -> Type:
 def _expr_path(expr: Expr) -> str | None:
     if expr.kind == "name":
         return _name(expr.token) if expr.token is not None else str(expr.value)
-    if expr.kind == "path" and expr.args and expr.token is not None and expr.token.text == "\\":
+    if expr.kind == "path" and expr.args and expr.token is not None and expr.token.text in ("\\", "."):
         base = _expr_path(expr.args[0])
-        return base + "\\" + str(expr.value) if base is not None else None
+        return standard_path(base + expr.token.text + str(expr.value)) if base is not None else None
     if expr.kind == "unary" and expr.value == "@" and expr.args:
         return _expr_path(bare(expr.args[0]))     # the parentheses of `@(p\field)` only delimit the operand
     return None

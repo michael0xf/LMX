@@ -37,7 +37,7 @@ from model import (Field, Program, Scope, Type, c_member_base, match_actuals, me
 from numeric import (NumericABI, StaticError, arithmetic_type, literal_type, static_binary, static_convert,
                      static_unary)
 from syntax import (ASSIGNMENT_OPERATORS, BootstrapError, Expr, Token, bare, destination_root, expr_path,
-                    is_destination, region_segments, written_actuals)
+                    is_destination, region_segments, standard_path, written_actuals)
 
 PTRDIFF = Type("scalar", "ptrdiff_t")
 FLOATING = frozenset(("float", "double", "ldouble"))
@@ -727,7 +727,7 @@ def written_path(node: Expr) -> str | None:
         return str(node.value)
     if node.kind == "path" and node.token is not None and node.token.text in ("\\", "."):
         head = written_path(node.args[0])
-        return head + "\\" + str(node.value) if head is not None else None
+        return standard_path(head + node.token.text + str(node.value)) if head is not None else None
     return None
 
 

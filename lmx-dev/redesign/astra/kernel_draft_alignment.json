@@ -276,7 +276,7 @@
       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/literal.lm2",
       "previousActiveSha256": "32464a56cc3b6faf9a8f95615e70ae33f290ea0d10b1cf020ed3445c24538cd0",
-      "sha256": "130cea13fc6b54c315605d97c6aa40552ca92f8edff773636bda03081d86046b"
+      "sha256": "be9f9982e88556cd414018ffe29eed183224d1ddd0e046a3a9626ef8d7212064"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/lower.lm2",
@@ -877,6 +877,12 @@
       "activeSource": "lmx-dev/kernel-3/tests/lexer.lm2",
       "previousActiveSha256": "2c9f69ac5c807d9af7cfdc65112818811def27a96f604673f45bd977f3147877",
       "sha256": "f223b34660441deb958956a17c5efacf8791012dff07b9f0537d74b694980c7f"
+    },
+    {
+      "target": "lmx-dev/kernel-draft/tests/literal_typed.lm2",
+      "activeSource": "lmx-dev/kernel-3/tests/literal_typed.lm2",
+      "previousActiveSha256": null,
+      "sha256": "156561f381483c75f23e621674746c187ebe1aab39baf34f51b98d6b78707ffc"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/lower-array-actual.txt",
@@ -1530,7 +1536,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/literal.lm2",
       "previousActiveSha256": "130cea13fc6b54c315605d97c6aa40552ca92f8edff773636bda03081d86046b",
-      "sha256": "130cea13fc6b54c315605d97c6aa40552ca92f8edff773636bda03081d86046b"
+      "sha256": "be9f9982e88556cd414018ffe29eed183224d1ddd0e046a3a9626ef8d7212064"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower.lm2",
@@ -2131,6 +2137,12 @@
       "activeSource": "lmx-dev/kernel-3/tests/lexer.lm2",
       "previousActiveSha256": "c0d71cffa50973800bde026956317ca7f551627df5c52e9145a4b14b48f2bd7b",
       "sha256": "f223b34660441deb958956a17c5efacf8791012dff07b9f0537d74b694980c7f"
+    },
+    {
+      "target": "lmx-dev/redesign/astra/kernel-draft/tests/literal_typed.lm2",
+      "activeSource": "lmx-dev/kernel-3/tests/literal_typed.lm2",
+      "previousActiveSha256": null,
+      "sha256": "156561f381483c75f23e621674746c187ebe1aab39baf34f51b98d6b78707ffc"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower-array-actual.txt",

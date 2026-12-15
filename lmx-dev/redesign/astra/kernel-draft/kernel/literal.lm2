@@ -46,6 +46,25 @@ Literal:
         # word is none, -1 without memory
         floating:
             suffix :char text[count - 1U]
+            precision :int 1
+            if: suffix = 'f' || suffix = 'F'
+                precision := 0
+            if: suffix = 'l' || suffix = 'L'
+                precision := 2
+            return: Literal\text_count_precision_value\floating(text count precision value)
+    ---
+    text_count_precision_value:
+        const: text :@char
+        count :size_t
+        precision :int
+        value :@ldouble
+        return: int
+        # a floating number as written, read with the precision of a float (0), a double (1) or an ldouble (2), the ranks
+        # of floating_spelling: the one who asks chooses it, the suffix names it for a literal of an expression and the
+        # place that takes the number names it for a declaration. A suffix stops the digits and takes no part in the
+        # value. 1 where the value is finite, 2 where it is not, 0 where the word is none, -1 without memory
+        floating:
+            suffix :char text[count - 1U]
             stop :size_t count
             if: suffix = 'f' || suffix = 'F' || suffix = 'l' || suffix = 'L'
                 stop := count - 1U
@@ -64,10 +83,10 @@ Literal:
             copy[stop] := 0
             end :@char 0
             read :ldouble 0
-            if: suffix = 'f' || suffix = 'F'
+            if: precision = 0
                 read := (cast: (ldouble) Memory\text_end_to_float\parse(copy @end))
             else:
-                if: suffix = 'l' || suffix = 'L'
+                if: precision = 2
                     read := Memory\text_end_to_ldouble\parse(copy @end)
                 else:
                     read := (cast: (ldouble) Memory\text_end_to_double\parse(copy @end))
@@ -330,6 +349,55 @@ Literal:
             if: units != 0
                 Literal\text_count_units\wide(text count, (cast: (@wchar_t) array\storage))
             return: (cast: (@byte) array)
+    ---
+    arena_type_text_count_negate:
+        arena :@KernelArena
+        type :@KernelLmx
+        const: text :@char
+        count :size_t
+        negate :int
+        return: @byte
+        # The record of TYPE type that a number written as text is where a declaration of that TYPE takes it, as in
+        # `x :ldouble 0.1`; 0 where the word is no number, no TYPE of its kind takes the value or memory is short, which
+        # keeps the tree. A floating number that writes no suffix is read with the precision of the place, so that no
+        # double stands between its digits and a float or an ldouble. A written suffix names the TYPE of the literal and the
+        # place takes the value as it takes any value of that TYPE, as it takes an integer or a floating number given to
+        # an integer or a pointer: the literal of its own TYPE, then the admission of the place (exact for an integer, R137).
+        written:
+            if: count = 0U
+                return: 0
+            real :int Literal\text_count\floating_form(text count)
+            suffix :char text[count - 1U]
+            if: real != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+                return: place()
+            literal :@byte 0
+            if: real != 0
+                literal := Literal\arena_literal_text_count\floating(arena 0 text count)
+            else:
+                literal := Literal\arena_literal_text_count\integer(arena 0 text count)
+            if: literal = 0
+                return: 0
+            return: Admission\arena_type_literal_negate\record(arena type literal negate)
+        # the digits read with the precision of the place, its rank the one of floating_spelling, the value finite
+        place:
+            precision :int 2
+            width :size_t Types\item\bytes(type)
+            if: width = sizeof(float)
+                precision := 0
+            if: width = sizeof(double)
+                precision := 1
+            value :ldouble 0
+            if: Literal\text_count_precision_value\floating(text count precision @value) != 1
+                return: 0
+            if: negate != 0
+                value := -value
+            if: precision = 0
+                single :float (cast: (float) value)
+                return: Records\arena_description_source\write(arena type @single)
+            if: precision = 1
+                twice :double (cast: (double) value)
+                return: Records\arena_description_source\write(arena type @twice)
+            return: Records\arena_description_source\write(arena type @value)
     ---
     arena_text_count:
         arena :@KernelArena
